@@ -40,6 +40,7 @@ MANTLE_MID = (0.235, 0.190)      # the plinth's middle from the asset's origin (
 WALL = dict(x0=3.40, cell=0.36, y=5.72, back=6.08, z0=1.20)   # the record wall (record_wall.build in these shots)
 DIVIDER = 0.025                  # keep a pulled-out sleeve this far inside its cell's sides
 CORE_SKIRT = 0.075
+STAND_COVER = 'tex/cover-07.png'  # BF-6: the gray stripes, no red or orange field
 STAND_RZ = 70.0                  # BF-6: turned so less of the sleeve's red disc faces mantle-bar's camera
 STAND_AT = (8.36, 4.45)          # mantle-bar: the walnut stand behind Mantle's back-left (BF-6: 4 cm left, 2 cm back, clear of the plinth turned)
 GLASS_MOVE = {'bar-hero': {(6.31, 4.18): (6.44, 4.15)}}              # the second drink, out of the Ember Core
@@ -66,6 +67,9 @@ def _near(a, b, tol=1e-3):
 # camera-seen disc would then land in the frame: it stays where it is and is re-aimed at Mantle.
 MANTLE_AT = {'fixed9': (7.95, 3.98)}
 LIGHTS_FOLLOW = {'fixed9': ('track-mantle', 'mantle-front')}
+# BF-5 (b), 30 Nov: re-aimed at the new Mantle, mantle-side left the pool, the far-left and the amber ball dimmer than the
+# live frame; it keeps its live aim (its target at NEW, as in round 1)
+LIVE_AIM = {'fixed9': ('mantle-side',)}
 VOTIVE = (8.55, 3.97)
 
 
@@ -90,6 +94,10 @@ def mantle(s, name, log):
     follow = LIGHTS_FOLLOW.get(name, ())
     for k, L in s.get('lights', {}).items():
         if k in ('track-mantle', 'mantle-front', 'mantle-side') and 'target' in L:
+            if k in LIVE_AIM.get(name, ()):
+                L['target'] = [round(L['target'][0] + NEW[0] - OLD[0], 4), round(L['target'][1] + NEW[1] - OLD[1], 4)] + L['target'][2:]
+                log.append(f'light {k} keeps its live aim')
+                continue
             L['target'] = [round(L['target'][0] + dx, 4), round(L['target'][1] + dy, 4)] + L['target'][2:]
             if k in follow and 'position' in L:
                 L['position'] = [round(L['position'][0] + dx, 4), round(L['position'][1] + dy, 4)] + L['position'][2:]
@@ -179,6 +187,7 @@ def mantle_bar_stand(s, log):
                 for bd in (q or {}).get('boards', []) or []:
                     if bd['image'] == 'tex/cover-00.png' and math.hypot(bd['x'] - ox, bd['y'] - oy) < 0.05:
                         bd['x'], bd['y'] = at(-0.012); bd['z'] = round(TOP + 0.022, 4); bd['rot'] = [-14.0, 0, STAND_RZ]
+                        bd['image'] = STAND_COVER     # BF-6 (30 Nov): no red disc beside the Ember Core's ball
             log.append(f'now-playing stand and sleeve ({ox:.3f}, {oy:.3f}) -> {STAND_AT}, rz {STAND_RZ}; a back rail '
                        f'(0.2 x 0.01 x 0.045) the sleeve leans on, its foot on the block\'s front half')
     for p in props:
