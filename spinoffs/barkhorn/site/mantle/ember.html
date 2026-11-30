@@ -2559,7 +2559,8 @@ opening();
   const h = document.querySelector('#top h1.tagline');
   if (h) { const fit = () => { h.style.removeProperty('font-size'); if (!h.getClientRects().length || h.scrollWidth <= h.clientWidth + 0.5) return;
       h.style.setProperty('font-size', (parseFloat(getComputedStyle(h).fontSize) * h.clientWidth / h.scrollWidth * 0.98) + 'px', 'important'); };      // (the hero's sizes are !important)
-    new ResizeObserver(fit).observe(h); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit); }
+    // C6j-1b: the fit runs a frame later, not inside the observer's own callback (no 'ResizeObserver loop' error)
+    new ResizeObserver(() => requestAnimationFrame(fit)).observe(h); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit); }
 })();</script>
 </body>
 </html>
