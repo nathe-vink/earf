@@ -118,7 +118,7 @@ def mantle(s, name, log):
 CELL_FRONT = {(8, 3): 5.76, (2, 1): 5.84}
 SETBACK_FRONT = WALL['y'] + 0.09
 LEAN = 6.0
-SLEEVE_TURN = {('bar-hero', 'tex/cover-10.png'): 0.0}   # the ring sleeve's turn (BF-2's crops choose it)
+SLEEVE_TURN = {('bar-hero', 'tex/cover-10.png'): -5.0}   # the ring sleeve's turn (BF-2's crops choose it)
 
 
 def pulled_sleeves(s, log, name=''):
