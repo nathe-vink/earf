@@ -265,10 +265,12 @@ def drinks(s, name, log):
 def leftovers(s, log, name=''):
     for p in s['set']['props']:
         if (p or {}).get('fn') == 'remove':
-            for n in ('life-record', 'life-sleeve', 'life-label'):
+            # round 36's lit niche (planet_r36.backbar: x 8.90-9.90, z 1.02-2.08, its front at y 5.78) under the record
+            # wall: the records stood through it and hid it; set back (BF-2) they show its top board across cell (16, 2)
+            for n in ('life-record', 'life-sleeve', 'life-label', 'backbar-niche', 'backbar-niche-strip', 'niche-bottles'):
                 if n not in p['names']:
                     p['names'].append(n)
-            log.append("round 36's record, its label and sleeve removed")
+            log.append("round 36's record, its label and sleeve, and its old lit niche under the record wall, removed")
         if (p or {}).get('fn') == 'fold':
             t = p.get('t', 0.01)
             if p.get('rr', 0.016) > t / 2 + 1e-9:

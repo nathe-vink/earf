@@ -68,6 +68,7 @@ def main():
     ap.add_argument('--threads', type=int, default=0)
     ap.add_argument('--no-render', action='store_true', help='apply and save the shot (--save-shot) without rendering')
     ap.add_argument('--probe', action='append', default=[], help='what a part mirrors into the camera (probe.py); no render')
+    ap.add_argument('--inbox', action='append', default=[], help='x0,y0,z0,x1,y1,z1: every mesh with vertices in that box, and their extent there; no render')
     ap.add_argument('--pick', action='append', default=[], help='U,V (0-1 from the top left): what the camera sees there; no render')
     ap.add_argument('--support', action='store_true', help='what each product and prop stands on (support.py); no render')
     ap.add_argument('--mirrors', action='store_true', help='with the masks, the mirror map (probe.py); --masks-only writes it anyway')
@@ -311,6 +312,40 @@ def main():
         scene.render.image_settings.file_format = 'PNG'; scene.render.image_settings.color_depth = '8'
 
     out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
+    if a.inbox:
+        dg = bpy.context.evaluated_depsgraph_get()
+        for bx in a.inbox:
+            x0, y0, z0, x1, y1, z1 = (float(t) for t in bx.split(','))
+            for ob in bpy.data.objects:
+                if ob.type != 'MESH' or ob.hide_render:
+                    continue
+                oe = ob.evaluated_get(dg); me = oe.to_mesh(); mw = oe.matrix_world
+                pts = [mw @ v.co for v in me.vertices]
+                ins = [q for q in pts if x0 <= q.x <= x1 and y0 <= q.y <= y1 and z0 <= q.z <= z1]
+                oe.to_mesh_clear()
+                if ins:
+                    lo = [min(q[i] for q in ins) for i in range(3)]; hi = [max(q[i] for q in ins) for i in range(3)]
+                    print(f'INBOX {bx}: {ob.name} {len(ins)} verts, x {lo[0]:.4f}-{hi[0]:.4f} y {lo[1]:.4f}-{hi[1]:.4f} z {lo[2]:.4f}-{hi[2]:.4f}')
+            # and whatever crosses the box without a vertex in it: rays along +x through it on a 5 mm grid
+            import support as Su
+            bvh, owner = Su._tree(bpy); hits = {}
+            yy = y0
+            while yy <= y1:
+                zz = z0
+                while zz <= z1:
+                    o = Vector((x0, yy, zz))
+                    for _ in range(12):
+                        loc, _n, idx, dist = bvh.ray_cast(o, Vector((1, 0, 0)), x1 - o.x)
+                        if loc is None:
+                            break
+                        h = hits.setdefault(owner[idx], [9e9, -9e9, 9e9, -9e9, 9e9, -9e9])
+                        h[0] = min(h[0], loc.x); h[1] = max(h[1], loc.x); h[2] = min(h[2], loc.y); h[3] = max(h[3], loc.y); h[4] = min(h[4], loc.z); h[5] = max(h[5], loc.z)
+                        o = loc + Vector((1e-4, 0, 0))
+                    zz += 0.005
+                yy += 0.005
+            for nm, h in sorted(hits.items()):
+                print(f'INBOX {bx}: rays hit {nm}: x {h[0]:.4f}-{h[1]:.4f} y {h[2]:.4f}-{h[3]:.4f} z {h[4]:.4f}-{h[5]:.4f}')
+        return
     if a.pick:
         bpy.context.view_layer.update()
         dg = bpy.context.evaluated_depsgraph_get()
