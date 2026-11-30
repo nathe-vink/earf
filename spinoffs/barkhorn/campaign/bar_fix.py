@@ -40,7 +40,8 @@ MANTLE_MID = (0.235, 0.190)      # the plinth's middle from the asset's origin (
 WALL = dict(x0=3.40, cell=0.36, y=5.72, back=6.08, z0=1.20)   # the record wall (record_wall.build in these shots)
 DIVIDER = 0.025                  # keep a pulled-out sleeve this far inside its cell's sides
 CORE_SKIRT = 0.075
-STAND_AT = (8.40, 4.43)          # mantle-bar: the walnut stand's new place, behind Mantle's back-left on the counter
+STAND_RZ = 70.0                  # BF-6: turned so less of the sleeve's red disc faces mantle-bar's camera
+STAND_AT = (8.36, 4.45)          # mantle-bar: the walnut stand behind Mantle's back-left (BF-6: 4 cm left, 2 cm back, clear of the plinth turned)
 GLASS_MOVE = {'bar-hero': {(6.31, 4.18): (6.44, 4.15)}}              # the second drink, out of the Ember Core
 # (the phone hero's 'pale glass' on Mantle's corner was the room's votive, now out; its drinks stay where they were)
 PULL = 0.05                      # a pulled-out sleeve's front corner, this far past the shelf's lip
@@ -165,12 +166,21 @@ def mantle_bar_stand(s, log):
     for p in props:
         if (p or {}).get('shape') == 'box' and p.get('size') == [0.2, 0.05, 0.022]:
             ox, oy = p['position'][0], p['position'][1]
-            p['position'] = [STAND_AT[0], STAND_AT[1], TOP]
+            p['position'] = [STAND_AT[0], STAND_AT[1], TOP]; p['rotate'] = [0, 0, STAND_RZ]
+            # BF-6: the sleeve's foot on the block's front half and a back rail for it to lean on (a block alone held a
+            # sleeve leaning 14 degrees with its weight behind the edge it stood on); turned so less of its red disc
+            # faces the camera
+            a = math.radians(STAND_RZ); ly = (-math.sin(a), math.cos(a))        # the stand's local +y (its back)
+            at = lambda d: [round(STAND_AT[0] + d * ly[0], 4), round(STAND_AT[1] + d * ly[1], 4)]
+            rail = {**{k: v for k, v in p.items() if k not in ('size', 'position', 'rotate')},
+                    'size': [0.2, 0.01, 0.045], 'position': at(0.0073) + [TOP + 0.022], 'rotate': [0, 0, STAND_RZ]}
+            props.append(rail)
             for q in props:
                 for bd in (q or {}).get('boards', []) or []:
                     if bd['image'] == 'tex/cover-00.png' and math.hypot(bd['x'] - ox, bd['y'] - oy) < 0.05:
-                        bd['x'] = round(STAND_AT[0] + (bd['x'] - ox), 4); bd['y'] = round(STAND_AT[1] + (bd['y'] - oy), 4)
-            log.append(f'now-playing stand and sleeve ({ox:.3f}, {oy:.3f}) -> {STAND_AT}')
+                        bd['x'], bd['y'] = at(-0.012); bd['z'] = round(TOP + 0.022, 4); bd['rot'] = [-14.0, 0, STAND_RZ]
+            log.append(f'now-playing stand and sleeve ({ox:.3f}, {oy:.3f}) -> {STAND_AT}, rz {STAND_RZ}; a back rail '
+                       f'(0.2 x 0.01 x 0.045) the sleeve leans on, its foot on the block\'s front half')
     for p in props:
         if (p or {}).get('fn') == 'remove':
             p['names'] += [n for n in ('glasses-r36', 'pours-r36') if n not in p['names']]
