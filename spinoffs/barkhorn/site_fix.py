@@ -1826,6 +1826,12 @@ LEAD_DOTS_JS = """<script>(function () {   // C6d (3): no line of the hero's nam
   window.leadDots = r => r ? fix(r) : rows().forEach(fix);
   const ro = new ResizeObserver(es => es.forEach(e => fix(e.target))); rows().forEach(r => ro.observe(r));
   if (document.fonts) document.fonts.ready.then(() => leadDots()); addEventListener('load', () => leadDots());
+  // C6j-1 (WCAG 1.4.12): the home headline keeps its one line; if it would run past its box (as under a text-spacing override, which
+  // the hero would cut), it is set just small enough to fit. At default spacing it fits and nothing changes.
+  const h = document.querySelector('#top h1.tagline');
+  if (h) { const fit = () => { h.style.removeProperty('font-size'); if (!h.getClientRects().length || h.scrollWidth <= h.clientWidth + 0.5) return;
+      h.style.setProperty('font-size', (parseFloat(getComputedStyle(h).fontSize) * h.clientWidth / h.scrollWidth * 0.98) + 'px', 'important'); };      // (the hero's sizes are !important)
+    new ResizeObserver(fit).observe(h); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit); }
 })();</script>"""
 
 
