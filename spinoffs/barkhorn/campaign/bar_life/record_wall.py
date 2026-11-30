@@ -196,6 +196,9 @@ def build(bpy, name, p, kit):
     full_counts, shares = [], {'lp': 0, 'gate': 0, 'thin': 0, 'box': 0}
     eye = p.get('eye_z', 1.6)
     plain = {tuple(c) for c in p.get('plain', [])}      # (the coordinator, 23:14: a cell cut by the hero's edge: plain records)
+    # (30 Nov, BF-2: a record cell with a sleeve pulled out to stand face-out in front of it: its records set back as the
+    # wall's own face-out cells do, from yf + 0.09, none proud, so the sleeve leans on them and passes through nothing)
+    setback = {tuple(c) for c in p.get('setback', [])}
     R0 = rnd
     for (i, k) in sorted(cells):
         rnd = R0
@@ -210,6 +213,8 @@ def build(bpy, name, p, kit):
             other.append((xa, xb, z)); continue
         W = xb - xa
         base_y = yf + 0.012 + rnd.uniform(0.0, 0.006)
+        if (i, k) in setback:
+            base_y = yf + 0.09; print('RECORD WALL records set back in cell', (i, k))
         if kind == 'flat':                                   # a flat stack, slightly askew, records upright behind? no room: alone
             n = rnd.randint(5, 10); zz = z
             for j in range(n):
@@ -231,6 +236,8 @@ def build(bpy, name, p, kit):
             off = max(-0.004, min(0.004, off + rnd.gauss(0.0, 0.0015)))
             r = rnd.random()
             dy = -rnd.uniform(0.015, 0.030) if r < 0.05 else (rnd.uniform(0.010, 0.020) if r < 0.10 else 0.0)
+            if (i, k) in setback:
+                dy = max(dy, 0.0); off = max(off, 0.0)       # none proud of the set-back row
             y0 = base_y + off + dy; y1 = min(y0 + 0.315, yb - 0.002)
             if mirror:                                       # filled from the right, leaning to the left
                 xr = xb - u; xl = xr - t; a = -ang; piv = (xl, z)

@@ -60,26 +60,41 @@ def _near(a, b, tol=1e-3):
     return abs(a[0] - b[0]) < tol and abs(a[1] - b[1]) < tol
 
 
+# BF-5 (30 Nov): in fixed9, Mantle at (8.5, 3.98) was cut by the frame's bottom; at (7.95, 3.98) it is whole, on the
+# flat top. Its lights move with it by its whole offset, so each keeps its old angle to it, but for mantle-side, whose
+# camera-seen disc would then land in the frame: it stays where it is and is re-aimed at Mantle.
+MANTLE_AT = {'fixed9': (7.95, 3.98)}
+LIGHTS_FOLLOW = {'fixed9': ('track-mantle', 'mantle-front')}
+VOTIVE = (8.55, 3.97)
+
+
 def mantle(s, name, log):
-    dx, dy = NEW[0] - OLD[0], NEW[1] - OLD[1]
+    new = MANTLE_AT.get(name, NEW)
+    dx, dy = new[0] - OLD[0], new[1] - OLD[1]
     hit = False
     for b in s.get('products', []):
         if 'Mantle' in (b.get('collection') or ''):
             for inst in b['instances']:
                 if _near(inst['position'], OLD):
-                    inst['position'] = [NEW[0], NEW[1]] + inst['position'][2:]; hit = True
+                    inst['position'] = [new[0], new[1]] + inst['position'][2:]; hit = True
     if not hit:
         return
-    log.append(f'Mantle {OLD} -> {NEW}')
-    # the room's votive at (8.55, 3.97) now stands 6 mm off Mantle's front-left corner and reads, from the phone hero,
-    # as a pale candle on the plinth: that one votive out (the room merges all its votives into one mesh)
-    s['set']['props'].append({'kind': 'kit', 'shape': 'ext', 'path': 'spinoffs/barkhorn/campaign/bar_life/bar_life.py',
-                              'fn': 'remove_near', 'names': ['votives', 'tealights', 'flames'], 'at': [[8.55, 3.97]], 'r': 0.05})
-    log.append("the room's votive at (8.55, 3.97), 6 mm off Mantle's corner, out")
+    log.append(f'Mantle {OLD} -> {new}')
+    if math.hypot(VOTIVE[0] - new[0], VOTIVE[1] - new[1]) < 0.1:
+        # the room's votive at (8.55, 3.97) stands 6 mm off Mantle's front-left corner at (8.5, 3.98) and reads, from
+        # the phone hero, as a pale candle on the plinth: that one votive out (the room merges its votives into one mesh)
+        s['set']['props'].append({'kind': 'kit', 'shape': 'ext', 'path': 'spinoffs/barkhorn/campaign/bar_life/bar_life.py',
+                                  'fn': 'remove_near', 'names': ['votives', 'tealights', 'flames'], 'at': [list(VOTIVE)], 'r': 0.05})
+        log.append("the room's votive at (8.55, 3.97), 6 mm off Mantle's corner, out")
+    follow = LIGHTS_FOLLOW.get(name, ())
     for k, L in s.get('lights', {}).items():
         if k in ('track-mantle', 'mantle-front', 'mantle-side') and 'target' in L:
             L['target'] = [round(L['target'][0] + dx, 4), round(L['target'][1] + dy, 4)] + L['target'][2:]
-            log.append(f'light {k} target')
+            if k in follow and 'position' in L:
+                L['position'] = [round(L['position'][0] + dx, 4), round(L['position'][1] + dy, 4)] + L['position'][2:]
+                log.append(f'light {k} moves with Mantle (position and target)')
+            else:
+                log.append(f'light {k} re-aimed at Mantle from where it is')
     if name != 'mantle-bar':
         return
     c0 = (OLD[0] + _rot(*MANTLE_MID, MANTLE_RZ)[0], OLD[1] + _rot(*MANTLE_MID, MANTLE_RZ)[1])
@@ -95,27 +110,43 @@ def mantle(s, name, log):
                     h['x'] = round(h['x'] + dx, 4); h['y'] = round(h['y'] + dy, 4); log.append(f'{key[:-1]} {h["tint"]} follows')
 
 
+# BF-2 (30 Nov): a pulled-out sleeve passes through nothing. Each stands face-out in front of its cell's contents, its
+# bottom edge on the shelf, leaning back 6 degrees (as the wall's own face-out sleeves, record_wall.py) until its top
+# rests on them. The contents' fronts: the 7-inch box in (8, 3) at y 5.76, the books in (2, 1) from 5.84; a record cell
+# has its records set back to 5.81 (record_wall's `setback`), none proud.
+CELL_FRONT = {(8, 3): 5.76, (2, 1): 5.84}
+SETBACK_FRONT = WALL['y'] + 0.09
+LEAN = 6.0
+SLEEVE_TURN = {('bar-hero', 'tex/cover-10.png'): 0.0}   # the ring sleeve's turn (BF-2's crops choose it)
+
+
 def pulled_sleeves(s, log, name=''):
+    build = next((p for p in s['set']['props'] if (p or {}).get('fn') == 'build'), None)
     for p in s['set']['props']:
         for bd in (p or {}).get('boards', []) or []:
             r = bd.get('rot', [0, 0, 0])
             if not (abs(r[0] + 4.0) < 1e-6 and abs(bd['y'] - (WALL['y'] - 0.14)) < 1e-3):
                 continue
-            if name == 'bar-hero' and bd['image'] == 'tex/cover-10.png':
-                # turned more to the room, -25 (from -64), so its face reads to the desktop hero's camera at x 6.9, to its
-                # left (the coordinator, 13:29; +64, tried first, turned it away)
-                r[2] = -25.0; bd['rot'] = r
-                log.append('cover-10 turned to rz -25, its face to the hero camera')
             k = round((bd['z'] - WALL['z0']) / WALL['cell'])
-            ztop = WALL['z0'] + k * WALL['cell']
-            a = math.radians(r[2]); hw = bd['w'] / 2
-            hy, hx = hw * abs(math.sin(a)), hw * abs(math.cos(a))
             i = math.floor((bd['x'] - WALL['x0']) / WALL['cell'])
-            cx0, cx1 = WALL['x0'] + i * WALL['cell'] + DIVIDER, WALL['x0'] + (i + 1) * WALL['cell'] - DIVIDER
-            x = min(max(bd['x'], cx0 + hx), cx1 - hx)
-            old = (bd['x'], bd['y'], bd['z'])
-            bd['x'], bd['y'], bd['z'] = round(x, 4), round(WALL['y'] + hy - PULL, 4), round(ztop + 0.0005, 4)
-            log.append(f'sleeve {bd["image"]} {tuple(round(v, 3) for v in old)} -> ({bd["x"]}, {bd["y"]}, {bd["z"]}) on shelf {k} (top {ztop:.3f})')
+            front = CELL_FRONT.get((i, k))
+            if front is None:                                   # a record cell: its records set back
+                front = SETBACK_FRONT
+                if build is not None and [i, k] not in build.get('setback', []):
+                    build['setback'] = build.get('setback', []) + [[i, k]]
+            rz = SLEEVE_TURN.get((name, bd['image']), 0.0)
+            a, lean = math.radians(rz), math.radians(LEAN)
+            h, t, hw = bd['h'], bd.get('t', 0.003), bd['w'] / 2
+            back = h * math.sin(lean) + t * math.cos(lean) + hw * abs(math.sin(a))   # how far its top-back reaches past its foot's centre
+            y = front - back - 0.0005
+            x = WALL['x0'] + (i + 0.5) * WALL['cell']
+            z = WALL['z0'] + k * WALL['cell'] + 0.0005
+            foot = y - hw * abs(math.sin(a))
+            assert foot >= WALL['y'] - 1e-6, (bd['image'], name, foot)          # its front corner on the shelf
+            old = (bd['x'], bd['y'], bd['z'], r[2])
+            bd['x'], bd['y'], bd['z'], bd['rot'] = round(x, 4), round(y, 4), round(z, 4), [-LEAN, 0, rz]
+            log.append(f'sleeve {bd["image"]} {tuple(round(v, 3) for v in old)} -> face-out at ({bd["x"]}, {bd["y"]}, {bd["z"]}) rz {rz} '
+                       f'in cell ({i}, {k}), leaning on its contents (front {front:.3f})' + (', records set back' if front == SETBACK_FRONT else ''))
 
 
 def stack(s, log):
@@ -172,6 +203,14 @@ def _drink_groups(s):
     return out
 
 
+def _half_height(size, rot):
+    """Half the height of a box of `size` turned by Euler XYZ `rot` (degrees): from its centre to its lowest corner."""
+    x, y, z = (math.radians(v) for v in rot)
+    cx, sx, cy, sy, cz, sz = math.cos(x), math.sin(x), math.cos(y), math.sin(y), math.cos(z), math.sin(z)
+    r20, r21, r22 = -sy, cy * sx, cy * cx                   # the third row of Rz Ry Rx
+    return 0.5 * (abs(r20) * size[0] + abs(r21) * size[1] + abs(r22) * size[2])
+
+
 def drinks(s, name, log):
     gs = _drink_groups(s)
     for g in gs:
@@ -187,7 +226,16 @@ def drinks(s, name, log):
             cx, cy = mv; g['c'] = mv
             log.append(f'drink ({g["c"][0] - dx:.2f}, {g["c"][1] - dy:.2f}) -> {mv}')
         depth = g['liquid'] - g['floor']
+        centred = g['glass'].get('fn') == 'water_glass'      # BF-4: water_glass places each cube by its centre
         for j, q in enumerate(g['ice']):
+            if centred:
+                hz = _half_height(q.get('size', [ICE] * 3), q.get('rotate', [0, 0, 0]))
+                if depth > ICE * 0.95:       # floating, 85 % of its height under the surface
+                    zc = g['liquid'] - 0.85 * ICE + ICE / 2 + (0.0015 if j else 0.0)
+                else:                        # on the floor: its lowest corner touches it
+                    zc = g['floor'] + hz + 0.0003
+                q['position'] = q['position'][:2] + [round(zc, 4)]
+                continue
             if depth > ICE * 0.95:           # it floats: about 85 % under
                 zb = g['liquid'] - 0.85 * ICE + (0.0015 if j else 0.0)
             else:                            # too shallow to float: on the glass's floor (its tilt lifts a corner)
@@ -207,10 +255,10 @@ def drinks(s, name, log):
 def leftovers(s, log, name=''):
     for p in s['set']['props']:
         if (p or {}).get('fn') == 'remove':
-            for n in ('life-record', 'life-sleeve'):
+            for n in ('life-record', 'life-sleeve', 'life-label'):
                 if n not in p['names']:
                     p['names'].append(n)
-            log.append("round 36's record and sleeve removed")
+            log.append("round 36's record, its label and sleeve removed")
         if (p or {}).get('fn') == 'fold':
             t = p.get('t', 0.01)
             if p.get('rr', 0.016) > t / 2 + 1e-9:
@@ -270,9 +318,39 @@ def builds(s, log):
             b['def'] = 'studio/products/barkhorn-cloud.json'; log.append('Tropos from the current cloud build (the scratch detail package is gone)')
 
 
+FIXED9_MOVES = {'stack_x': 8.55, 'drink30': ((8.31, 4.13), (8.42, 4.06)), 'throw_dx': -0.04}
+
+
+def fixed9_props(s, log):
+    """BF-5: clear Mantle's new place in fixed9: the sleeve stack to its right, the 30 mm drink to its front-right, the
+    throw 4 cm left; each still on the flat top."""
+    for p in s['set']['props']:
+        bds = [b for b in (p or {}).get('boards', []) or [] if b.get('rot', [0])[0] == -90.0 and abs(b['y'] - 4.25) < 0.02]
+        if len(bds) == 4:
+            dx = FIXED9_MOVES['stack_x'] - bds[0]['x']
+            for b in bds:
+                b['x'] = round(b['x'] + dx, 4)
+            log.append(f'sleeve stack {dx * 100:+.0f} cm in x, clear of Mantle')
+        if (p or {}).get('fn') == 'fold' and p.get('t', 0) >= 0.008:
+            p['x'] = round(p['x'] + FIXED9_MOVES['throw_dx'], 4); log.append(f'throw {FIXED9_MOVES["throw_dx"] * 100:+.0f} cm in x, clear of Mantle')
+    (ox, oy), (nx, ny) = FIXED9_MOVES['drink30']
+    for p in s['set']['props']:
+        if (p or {}).get('fn') == 'water_glass' and _near(p['position'], (ox, oy)):
+            ddx, ddy = nx - ox, ny - oy
+            p['position'] = [nx, ny] + p['position'][2:]
+            for q in p.get('ice', []):
+                q['position'] = [round(q['position'][0] + ddx, 4), round(q['position'][1] + ddy, 4)] + q['position'][2:]
+            for q in s['set']['props']:
+                if (q or {}).get('shape') == 'tube' and math.hypot(q['points'][1][0] - ox, q['points'][1][1] - oy) < 0.06:
+                    q['points'] = [[round(v[0] + ddx, 4), round(v[1] + ddy, 4), v[2]] for v in q['points']]
+            log.append(f'30 mm drink ({ox}, {oy}) -> ({nx}, {ny}), clear of Mantle, its ice and twist with it')
+
+
 def fix(s, name):
     s = copy.deepcopy(s); log = []
     builds(s, log)
+    if name == 'fixed9':
+        fixed9_props(s, log)
     if name == 'bar-hero':
         # the 14 Nov patch made cell (18, 1), a 7-inch box cut by the right edge, plain records, but only in its blend:
         # the shot file never carried it, so every rebuild brought the box back (the coordinator, 14:46, BF-1)
