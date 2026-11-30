@@ -132,8 +132,19 @@ LEAN = 6.0
 SLEEVE_TURN = {('bar-hero', 'tex/cover-10.png'): -5.0}   # the ring sleeve's turn (BF-2's crops choose it)
 
 
+# BF-2 (c), 30 Nov: face-out, cover-14 made a big pale panel between the hero's Acid and Ember shades; it leaves bar-hero
+# and its cell (8, 1) keeps its records as live (no setback). It stays in the other frames.
+SLEEVE_OUT = {('bar-hero', 'tex/cover-14.png')}
+
+
 def pulled_sleeves(s, log, name=''):
     build = next((p for p in s['set']['props'] if (p or {}).get('fn') == 'build'), None)
+    for p in s['set']['props']:
+        if (p or {}).get('boards'):
+            out = [b for b in p['boards'] if (name, b['image']) in SLEEVE_OUT]
+            if out:
+                p['boards'] = [b for b in p['boards'] if b not in out]
+                log.append(f'sleeve {[b["image"] for b in out]} out of {name}; its cell keeps its records')
     for p in s['set']['props']:
         for bd in (p or {}).get('boards', []) or []:
             r = bd.get('rot', [0, 0, 0])
