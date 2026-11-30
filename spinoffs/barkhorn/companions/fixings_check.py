@@ -15,7 +15,7 @@ FIX = {'crown', 'gland', 'grip', 'crown-screws', 'cap-key', 'suspension', 'hub',
        'canopy', 'strap', 'slip-washer', 'collar', 'pins', 'plunger', 'ring', 'gripper-nuts', 'bracket-studs', 'canopy-screws',
        'box-screws', 'white-paint', 'driver', 'lock', 'clamp', 'canopy-bushing', 'ground-screw', 'splices', 'tray-wall', 'tray-u',
        'tray-screws', 'canopy-studs', 'relief-bracket', 'cord-clamp', 'clamp-screws', 'splice-shelf', 'ties',
-       'lead-sleeve'}
+       'lead-sleeve', 'splice-tie'}
 
 
 THREADS = {}
@@ -49,9 +49,11 @@ for top in (None, 'A', 'B'):
 #    its head, worked from -y, tipped 5 deg handle-down at the upper screw, and a hand round its handle (Ø72 x 90);
 #  - a ceiling at the plate's top (z 50) outside a 4 in box's Ø101.6 opening;
 #  - each splice's levers opened: WAGO's sheet gives 17 overall open (K007's outline 15.3), so a box from the lever face
-#    to 17 + 2 from the splice's back, its whole width and height (the tie round them cut first);
+#    to 17 + 2 from the splice's back, its whole width and height (V13-7: only the splices' own tie left out, as it is cut
+#    first; the loop ties stay in);
 #  - room under each splice's lever noses in front of the shelf (4 below, 4.4 out), for a nail or a small blade;
-#  - each conductor's straight run, Ø2.4, the last 4 up into its entry.
+#  - each conductor's straight run, Ø2.4, the last 4 up into its entry, at the entries' real y 7.4 and again at 7.9 (V13-1);
+#  - the cord's conductors and the LED leads apart by 0.1 or more (V13-7; fabkit's clash check ignores under 1 mm3).
 # It does not prove a hand reaches, a lever's real sweep (WAGO's 3D model is not in the repo) or a blind insertion:
 # those are the hand mock-up's (prototype list).
 from geom import box as _box, cyl as _cyl
@@ -67,7 +69,7 @@ for top in (None, 'A', 'B'):
     a0 = tt_.get('cables', C.GRIP['cables'])[0]
     zc = parts['canopy'].bounding_box().min.Z
     turn = (lambda sh: C.at(a0, sh)) if a0 else (lambda sh: sh)
-    LZ, EY = 27.6, 8.9
+    LZ = 28.2
     tools = []
     for zs, tip in ((10.0, 0.0), (17.0, 5.0)):
         t_ = math.radians(tip); h0 = (8.0, -1.45, zc + zs)
@@ -77,12 +79,19 @@ for top in (None, 'A', 'B'):
         tools.append((f'PH1 screwdriver at the strap screw z {zs:g} (tipped {tip:g})', turn(sd), {'cord-clamp', 'clamp-screws'}))
         tools.append((f'hand on its handle, z {zs:g}', turn(hand), set()))
     ceil = _cyl('z', (0, 0), 800.0, zc + 50.0, zc + 60.0) - _cyl('z', (0, 0), 101.6, zc + 49, zc + 61)
-    for (k, (x0, x1), ents) in (('A', (-1.1, 12.1), (2.25, 8.75)), ('B', (12.5, 25.7), (15.85, 22.35))):
-        tools.append((f'splice {k} levers open (to 17 + 2)', turn(_box(x0, 13.2, zc + LZ, x1, 4.6 + 17.0 + 2.0, zc + LZ + 18.8)), {'splices', 'ties'}))
+    for (k, (x0, x1), ents) in (('A', (-1.1, 12.1), (2.7, 8.3)), ('B', (12.5, 25.7), (16.3, 21.9))):
+        tools.append((f'splice {k} levers open (to 17 + 2)', turn(_box(x0, 13.2, zc + LZ, x1, 4.6 + 17.0 + 2.0, zc + LZ + 18.8)), {'splices', 'splice-tie'}))
         tools.append((f'splice {k} noses (under, in front of the shelf)', turn(_box(x0 + 0.5, 10.8, zc + LZ - 4.0, x1 - 0.5, 15.2, zc + LZ)), set()))
         for xe in ents:
-            tools.append((f'splice {k} entry x {xe:g}: straight run', turn(_cyl('z', (xe, EY), 2.4, zc + LZ - 4.0, zc + LZ)), {'cord', 'driver'}))
+            for EY in (7.4, 7.9):
+                tools.append((f'splice {k} entry x {xe:g} y {EY:g}: straight run', turn(_cyl('z', (xe, EY), 2.4, zc + LZ - 4.0, zc + LZ)), {'cord', 'driver'}))
     hands = [t for t in tools if t[0].startswith('hand')]
+    # V13-7: the cord's conductors against the LED leads (the driver's solid carries them): 0.1 or more apart
+    from build123d import Box as _Bx, Pos as _Ps
+    win = turn(_box(-12.0, -20.0, zc + 20.0, 32.0, 14.0, zc + 34.0))
+    dmin = (parts['cord'] & win).distance_to(parts['driver'] & win)
+    print(f'{top or "today":6} the cord\'s conductors to the LED leads: {dmin:.2f} ' + ('clear' if dmin >= 0.1 else 'TOO CLOSE'))
+    bad += 0 if dmin >= 0.1 else 1
     for label, tool, own in tools:
         hits = []
         for n, sh in parts.items():

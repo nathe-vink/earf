@@ -37,7 +37,7 @@ ax.text(92, 100, 'input leads (black L, white N; 300 long,\n150 or more in the b
 ax.text(33, 30, 'its dimming leads are cut at the factory', fontsize=8.5, style='italic')
 # the splices
 boxp(150, 60, 22, 14, 'A  (-)', fc='#ffd0b0'); boxp(150, 30, 22, 14, 'B  (+)', fc='#ffd0b0')
-ax.text(150, 80, 'two WAGO 221-412 lever splices on the cord clamp\'s shelf (Class 2);\nthe LED leads INSERTED AT THE FACTORY (outer entries)', fontsize=9)
+ax.text(150, 80, 'two WAGO 221-412 lever splices on the cord clamp\'s shelf (Class 2);\nthe LED leads INSERTED AT THE FACTORY (their levers stay shut)', fontsize=9)
 wire([(100, 70), (150, 70)], '#111111'); ax.text(104, 72.5, 'LED lead - (black, 158)', fontsize=8.5)
 wire([(100, 50), (130, 50), (130, 36), (150, 36)], '#cc0000'); ax.text(104, 52.5, 'LED lead + (red, 170)', fontsize=8.5)
 ax.text(33, 22, 'Two black leads: the LED (-) lead leaves the driver\'s far end, beside the red, and comes\ninserted in splice A; '
@@ -54,9 +54,10 @@ steps = ['1. Thread the two cables and the cord through the canopy (cables throu
          '3. Hang and level the lamp on its cables (NOTES); keep the canopy tied 10 to 15 cm below the plate.',
          '4. The cord, in hand (NOTES 3 (5)): mark it, ring the jacket 17 above the mark, cut it about 70 above the mark, strip each',
          '    conductor 11; clamp it in its two straps, the mark at the lower strap\'s lower edge (PH1 screwdriver from the front).',
-         '    Cut the splices\' tie and draw them out. The LED leads are already in (factory): do not take them out. Open each',
-         '    splice\'s INNER lever, insert, close: the IDENTIFIED conductor into B (beside the RED lead, +), the plain conductor',
-         '    into A (beside the BLACK lead, -). Tug each wire. Push the splices back onto the shelf; fit a new tie round both.',
+         '    Cut the splices\' tie (its head in front) and draw them out, about 20. The LED leads are already in (factory): their',
+         '    levers stay shut. Open each splice\'s EMPTY lever, insert, close: the IDENTIFIED conductor into B (beside the RED',
+         '    lead, +), the plain conductor into A (beside the BLACK lead, -). Tug each wire. Push the splices back onto the shelf;',
+         '    fit the SPARE tie from the installation bag round both, through the channel\'s two web slots.',
          '5. Untie the canopy, slide it up and tighten its two set screws in turn. Restore the power.']
 for k, t in enumerate(steps):
     ax.text(230, 200 - 7.2 * k, t, fontsize=8.6, va='top', family='DejaVu Sans', wrap=False) if False else None

@@ -410,6 +410,14 @@ def build(frame, samples, scale):
                 # seen top in the cap's own metallic satin black, not a dielectric black that read as a grey ring)
                 b1.inputs['Base Color'].default_value = (0.0080, 0.0080, 0.0091, 1); b1.inputs['Metallic'].default_value = 1.0
                 b1.inputs['Roughness'].default_value = 0.38
+            if os.environ.get('CAP_BLACK', 'dielectric') == 'dielectric':
+                # V13-12: one black for every anodized part: the collar's black (both branches) the cap's dielectric one
+                b1.inputs['Base Color'].default_value = (0.025, 0.025, 0.026, 1); b1.inputs['Metallic'].default_value = 0.0
+                b1.inputs['Roughness'].default_value = 0.42
+                try:
+                    b1.inputs['IOR'].default_value = 1.55
+                except Exception:                            # noqa: BLE001
+                    pass
             nt.links.new(b1.outputs[0], mx.inputs[1]); nt.links.new(b2.outputs[0], mx.inputs[2])
             nt.links.new(mx.outputs[0], nt.nodes['Material Output'].inputs['Surface'])
             part(tdir_, 'collar', cm, c)
@@ -467,8 +475,9 @@ def build(frame, samples, scale):
                     else:
                         bpy.ops.mesh.primitive_cylinder_add(vertices=128, radius=0.075, depth=0.05, location=(x, y, zt_ + 0.025))
                         cn_ = bpy.context.object; cn_.name = 'canopy'; cn_.data.materials.append(cap); cn_.select_set(False)
-            part('out-dome-pendant', 'carrier', an, c)
-            part('out-dome-pendant', 'stem', an, c)
+            an_d_ = cap if os.environ.get('CAP_BLACK', 'dielectric') == 'dielectric' else an    # V13-12: the same black
+            part('out-dome-pendant', 'carrier', an_d_, c)
+            part('out-dome-pendant', 'stem', an_d_, c)
             part('out-dome-pendant', 'board', SC.principled('board', '#E6E4DE', 0.5), c)
             lm = float(os.environ.get('HEMI_LM', '1000')) * (0.0 if os.environ.get('LIGHTS_OFF') else 1.0)
             for k in range(24):

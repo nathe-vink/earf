@@ -90,13 +90,16 @@ def write(product, parts, recs, library, out):
     unknown = [r['what'] for r in base if not isinstance(r['usd_each'], (int, float))]
     cols = ['item', 'kind', 'qty', 'what', 'size', 'mass_g', 'usd_each', 'finish', 'supplier', 'price_date', 'source', 'option']
     with open(os.path.join(out, 'bom.csv'), 'w', newline='') as fh:
-        w = csv.DictWriter(fh, fieldnames=cols, extrasaction='ignore'); w.writeheader(); [w.writerow(r) for r in R]
+        tf = getattr(product, 'text_filter', None) or (lambda t: t)       # the house spelling, on the printed text only
+        w = csv.DictWriter(fh, fieldnames=cols, extrasaction='ignore'); w.writeheader()
+        [w.writerow({k: (tf(v) if k in ('what', 'size', 'finish') and isinstance(v, str) else v) for k, v in r.items()}) for r in R]
 
     def table(rs):
         md = ['| item | make | qty | what | size | each, USD |', '|---|---|---|---|---|---|']
         for r in rs:
             each = f"{r['usd_each']:,.2f}" if isinstance(r['usd_each'], (int, float)) else '[PRICE]'
-            md.append(f"| {r['item']} | {r['kind']} | {r['qty']} | {r['what']} | {r['size']} | {each} |")
+            tf = getattr(product, 'text_filter', None) or (lambda t: t)
+            md.append(f"| {r['item']} | {r['kind']} | {r['qty']} | {tf(str(r['what']))} | {tf(str(r['size']))} | {each} |")
         return md
     md = [f'# {product.title}: parts for {product.count} ({product.kind})', ''] + table(base)
     md += ['', '| | USD |', '|---|---|'] + [f'| {k} | {v:,.0f} |' for k, v in sorted(tot.items())] + [f'| total | {sum(tot.values()):,.0f} |', '']

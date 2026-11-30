@@ -19,12 +19,12 @@ What to make first, and the tests each must pass before a run is ordered. **The 
 - one complete pendant with a **Smoke** shade, the darkest, which absorbs the most heat;
 - one spare **Fog** shade, the palest;
 - three ring boards (option 3, the main build since 2026-11-10; the COB bench is v2's record);
-- the ERP ESS010W-0180-42-XL (the -XL's 300 mm leads; phase-cut only, its 0-10 V leads cut) and the EPtronics LD6W120-36-C0170-TL, so the alternate can be swapped in the same hour.
+- the ERP ESS010W-0180-42-XL (the -XL's 300 mm leads; phase-cut only, its 0-10 V leads cut) and the EPtronics LD6W120-36-C0170-TL, so the alternate can be swapped in the same hour (it must first pass the headroom test against the boards' cold Vf: 36 V leaves about 3 V over a 33 V string).
 
 | Test | How | Pass |
 |---|---|---|
-| **Driver headroom** | Each of the three COBs on the ERP driver at 120 V. Measure the COB voltage and current at Tc 25 °C (cold start), then at Tc 85 °C (the hub on a hot plate, or the fixture enclosed until Tc reads 85). Repeat at 108 V and 132 V mains. | Current 171 to 189 mA (±5 %) at every point, and COB voltage at least **24.5 V** at 85 °C, so the driver keeps a margin over its 24 V floor. If any COB fails, use the EPtronics (22 to 36 V) or a higher-voltage COB bin. |
-| **Closed shade at full output** | Thermocouples as in round 35's plan: the COB's Tc point, the hub, the crown and cap, the collar, the clamp ring, the acrylic at the crown at 5 and 20 mm from the clamp ring (inside and outside), and the rim. Then: hang at the standard drop in a closed room or chamber at 25 °C, then at 35 °C; log every minute until it changes less than 1 K in 30 minutes, and at least 4 h; repeat in a mock 100 mm ceiling recess. | Acrylic at most **50 °C** (our margin; UL 1598's limit for acrylic is 65 °C). Tc at most 85 °C. Crown and cap at most 60 °C (touchable). Round 41's estimate: acrylic 41 °C, Tc 50 °C. |
+| **Driver headroom** (V13-13: the ring boards) | Each of the three ring boards on the ERP ESS010W-0180-42-XL at 120 V: both strings' voltage and current, cold (board at 25 °C) and at temperature (the closed-shade test's steady state). Repeat at 108 V and 132 V mains. | Total current 171 to 189 mA (±5 %); each string's voltage inside the driver's 24-42 V window at every point (about 33 V expected); the two strings sharing current within **±5 %** at 108, 120 and 132 V (the driver row asks for it). If the shares split, matched-Vf strings or a small ballast resistor each. The alternate, EPtronics (22-36 V), leaves about 3 V over a 33 V string: bench it against the boards' cold Vf, or drop it. |
+| **Closed shade at full output** | Thermocouples as in round 35's plan: the ring board's Ts point, the hub, the crown and cap, the collar, the clamp ring, the acrylic at the crown at 5 and 20 mm from the clamp ring (inside and outside), and the rim. Then: hang at the standard drop in a closed room or chamber at 25 °C, then at 35 °C; log every minute until it changes less than 1 K in 30 minutes, and at least 4 h; repeat in a mock 100 mm ceiling recess. | Acrylic at most **50 °C** (our margin; UL 1598's limit for acrylic is 65 °C). The board's Ts within its LEDs' rating; the driver's Tc at most 70 °C. Crown and cap at most 60 °C (touchable). (Round 41's COB estimates no longer apply.) |
 | **Dimming** | On three common dimmers: Lutron Diva CL, Leviton Decora SureSlide, and a Lutron Caséta. Dim from 100 % to the lowest setting. Measure flicker percent and frequency at 100 %, 50 % and 10 %, and noise at 1 m. | No visible flicker, no dropout, no pop-on. Flicker under **30 %** below 200 Hz at 10 %, and noise under **24 dBA**: both the JA8 marks. |
 | **Light on the table** | Rim 700 mm over a table; lux meter at the centre and at the ends of a 90 cm span. | At least 450 lux at the centre (round 42 computes about 500). |
 | **The cord and the catch** | A 35 lb pull for 1 min at the cap and at the canopy (UL 1598 5.15.2). Then 200 shade swaps on the bayonet; then a knock test (tap the rim with a finger, 20 times). | The cord doesn't move at either grip. The detent holds, with no wear on the pins or slots, and no shade drops. |
@@ -69,7 +69,7 @@ What to make first, and the tests each must pass before a run is ordered. **The 
 
 **Weeks 1 to 2:**
 - Core's runtime and charge tests, on bought cells and a bench board;
-- Hemisphere's driver headroom, on bought COBs and drivers.
+- Hemisphere's driver headroom, on bought ring boards and drivers.
 
 Neither waits for formed acrylic.
 
@@ -96,7 +96,7 @@ below are typical for small shops, not quotes: the RFQs ask for the real ones.
 
 | Week of | Hemisphere | Core | Mantle |
 |---|---|---|---|
-| 2 Nov | RFQs 01, 03, 04 sent. Order 3 COBs, both drivers, the reflector's spinner quote. Ask for tinted sheet chips (stock tints) | RFQs 02, 03, 04 sent. Order 12 cells and a bench LiFePO4 board (LTC4162 evaluation kit). Start the board's per-cell switching design | RFQ 05 sent; bearing and pulley added to RFQ 04. Order the Rega motor kit, Neo PSU, RB330 and 2M Blue (all in stock) |
+| 2 Nov | RFQs 01, 03, 04 sent. Order 3 ring boards, both drivers, the reflector's spinner quote. Ask for tinted sheet chips (stock tints) | RFQs 02, 03, 04 sent. Order 12 cells and a bench LiFePO4 board (LTC4162 evaluation kit). Start the board's per-cell switching design | RFQ 05 sent; bearing and pulley added to RFQ 04. Order the Rega motor kit, Neo PSU, RB330 and 2M Blue (all in stock) |
 | 9 Nov | **Driver bench test** (headroom at Tc 85 °C), and the go or no-go on the ERP driver | **Runtime and charge bench tests** on the evaluation kit | Bench-run the Rega motor on its board. **Bearing and pulley ordered** |
 | 16 Nov | Quotes back; **moulds ordered** (shell, liner, skin: about 4 weeks) | Quotes back; **ball mould ordered** (about 4 weeks). Board layout | Quotes back; plinth, base and lid ordered from flat sheet |
 | 23 Nov | Tinted sheet ordered: a **stock tint** nearest each target, unless the mill's custom tint lands in time | Board sent to fab and assembly (about 3 weeks) | |

@@ -61,7 +61,8 @@ def main():
     lib = load_library(pdir)
     tf = getattr(P, 'text_filter', None)
     if tf:                                           # a house spelling over everything printed (Hemisphere: American)
-        lib = {k: {f: (tf(v) if isinstance(v, str) else v) for f, v in row.items()} for k, row in lib.items()}
+        keep = {'url', 'source', 'part', 'part_number', 'pn', 'sku', 'datasheet'}      # never respell a link or a part number
+        lib = {k: {f: (tf(v) if isinstance(v, str) and f not in keep else v) for f, v in row.items()} for k, row in lib.items()}
         for tab in (SHEETS, PRINTS, SOLIDS):
             for row in tab.values():
                 if isinstance(row.get('title'), str):

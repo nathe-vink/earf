@@ -527,8 +527,10 @@ def cover_parts(p=N):
                     ('aluminium, black anodised: screwed onto the collar over the crown, its spherical face on a silicone '
                      'ring, to a torque the shade maker sets (the acrylic is clamped between two silicone rings, never metal '
                      'on acrylic); no thread-locker near acrylic (review 2026-11-01: anaerobics craze it): held by the '
-                     'silicone\'s preload' + (' on a LEFT-HAND thread (V12-9), so the shade\'s "on" turn and the check twist at '
-                     'cleaning tighten it, never loosen it' if p.get('fixings') else ''))]),
+                     'silicone\'s preload' + (' on a LEFT-HAND thread (V12-9): the shade\'s "on" turn and the check twist at '
+                     'cleaning tighten it; the "off" turn\'s stop and a counter-clockwise twist without lifting loosen it, so a '
+                     'witness line across ring and collar is on the prototype list (200 swaps, 200 checks); a slip washer only if it '
+                     'moves (V13-9)' if p.get('fixings') else ''))]),
         Part('gaskets', gasket_in + gasket_out, Bought('hemi-gaskets-4' if sh_ else 'hemi-gaskets'), finish='silicone', group='cover',
              notes=(['PROPOSAL (v7): four silicone rings, Shore 40, each 1.3 free: two gaskets and two shims in the crown\'s air gaps, '
                      'drawn at 1.0 (the outer gasket at 0.75, the 0.25 PTFE slip washer drawn over it under the clamp ring\'s band, '
@@ -954,6 +956,10 @@ def north_parts(p=N):
               + box(-34, -58, tz0_ + 1.0, -8, -57, tz1_) + box(-34, 40, tz0_ + 1.0, -8, 41, tz1_)
               + box(-27, 41, tz1_ - 1.0, -15, 51, tz1_))
         tu = tu - cyl('z', (-21.0, 46.3), 3.4, tz1_ - 2, tz1_ + 1)
+        # V13-14: a 1.5 x 45 chamfer on the U's two vertical corners at x -34, the full height of the folds (their R 1.0)
+        from build123d import Pos as _P13, Rot as _R13, Box as _B13
+        for yc_, zt_ in ((-58.0, H_(24.0)), (41.0, H_(30.0))):
+            tu = tu - _P13(-34.0, yc_, (tz0_ + zt_) / 2) * _R13(0, 0, 45) * _B13(2.1213, 2.1213, zt_ - tz0_ + 0.02)
         tsc_ = None
         for sg_, yo_ in ((-1.0, -59.2), (1.0, 42.2)):
             yi_ = yo_ - sg_ * 2.2                        # the U's end wall's inner face
@@ -990,18 +996,21 @@ def north_parts(p=N):
         # 13.2, z 27.6 to 46.4 (2.0 under the plate); their entries at x 2.25 / 8.75 and 15.85 / 22.35, y 8.9. Each carries a
         # cord conductor (inner entry) and an LED lead (outer). The LED leads are inserted at the factory (UL 1598 5.2.1); only
         # the cord's two conductors are spliced on site.
-        XA0_, XB1_, LZ_ = -1.1, 25.7, 27.6
-        ENT_ = {'A': (2.25, 8.75), 'B': (15.85, 22.35)}; EY_ = 8.9
+        # V13-1: the entries where the 221-412 has them (AutomationDirect's K007 end view, scaled; WAGO's photo): low, about
+        # 2.8 above the base, so y 7.4 with the base on the web, at x 2.7 / 8.3 and 16.3 / 21.9; the shelf 1.6 grown upward
+        # (top z 28.2), so the splices stand 0.6 higher (a pocket of 20.2)
+        XA0_, XB1_, LZ_ = -1.1, 25.7, 28.2
+        ENT_ = {'A': (2.7, 8.3), 'B': (16.3, 21.9)}; EY_ = 7.4
         # the LED leads (Class 2), V12-1(e,f,h), V12-6: from the driver's -y end along x in the 6 end gap, out through a Ø6
         # hole in the U's inner wall at (y -54.25, z 32.05) inside a glass-fibre sleeve (UL 1598 5.14.1(c)) that runs from
         # inside the tray to x 2; then each along y at z 31 / 33.1, up into a slack loop (24 to 28 more than the direct
         # route) held by a tie through two slots in the channel's lip, down to z 23.2, along y through the web's window and
         # straight up through the shelf's open notch, 11 into its splice's outer entry. Black (-) to A, red (+) to B.
-        tu = tu - cyl('x', (-54.25, H_(32.05)), 6.0, -9, -6)
-        sleeve_ = cyl('x', (-54.25, H_(32.05)), 5.0, -24.0, 2.0) - cyl('x', (-54.25, H_(32.05)), 4.4, -25.0, 3.0)
+        tu = tu - cyl('x', (-54.0, H_(32.05)), 5.5, -8.1, -6.9)          # V13-3: Ø5.5 at y -54.0, the inner wall only
+        sleeve_ = cyl('x', (-54.0, H_(32.05)), 5.0, -24.0, 2.0) - cyl('x', (-54.0, H_(32.05)), 4.4, -25.0, 3.0)
         led_ = []; ties_ = None; lipsl_ = []
         for k_, (zl_, xe_) in enumerate(((31.0, ENT_['A'][1]), (33.1, ENT_['B'][1]))):
-            pts_ = [(-31.5, dy0_ + 1.0, H_(zl_)), (-31.5, -54.25, H_(zl_)), (xe_, -54.25, H_(zl_)), (xe_, -14.4, H_(zl_)),
+            pts_ = [(-31.5, dy0_ + 1.0, H_(zl_)), (-31.5, -54.0, H_(zl_)), (xe_, -54.0, H_(zl_)), (xe_, -14.4, H_(zl_)),
                     (xe_, -14.4, H_(44.0)), (xe_, -12.2, H_(44.0)), (xe_, -12.2, H_(23.2)), (xe_, EY_, H_(23.2)),
                     (xe_, EY_, H_(LZ_))]
             driver = driver + _lead(pts_, r=1.0)
@@ -1031,8 +1040,7 @@ def north_parts(p=N):
             rb_ = rb_ - box(x0_, 2.0, H_(35.1), x0_ + 1.3, 5.0, H_(38.1))
         st_tie_ = (box(-2.1, 2.0, H_(35.35), 26.7, 14.2, H_(37.85)) - box(XA0_, 3.0, H_(35), XB1_, 13.2, H_(38.2))
                    - box(-1.0, 3.0, H_(35), 25.6, 4.6, H_(38.2)))
-        st_tie_ = st_tie_ + box(10.0, -0.8, H_(35.35), 14.0, 2.0, H_(38.35))                # its head, behind the web
-        ties_ = ties_ + st_tie_
+        st_tie_ = st_tie_ + box(10.3, 14.2, H_(35.35), 14.3, 17.0, H_(38.35))              # V13-4: its head in front, seen and cut there
         # the LED leads' tie slots in the lip, 1.3 x 3.0, a pair each side of each lead (no web under 2.0)
         for xe_ in lipsl_:
             for x0_ in (xe_ - 2.3, xe_ + 1.0):
@@ -1041,11 +1049,14 @@ def north_parts(p=N):
         # 26.6 to 27.6 between the side flanges, from the web (y 4.6) to y 10.6, 2.6 short of the levers' faces (the noses
         # free over its edge); its two ends bent down (inside R 1.0) as 6 tabs on the flanges' inner faces; its back corners
         # cut 2 x 2 clear of the flanges' bends; four notches 3.6 wide open to its front edge, back to y 7.4, under the entries
-        shelf_ = (box(-4.4, 4.6, H_(LZ_ - 1.0), 29.0, 10.6, H_(LZ_)) + box(-4.4, 6.6, H_(LZ_ - 7.0), -3.4, 10.6, H_(LZ_ - 1.0))
-                  + box(28.0, 6.6, H_(LZ_ - 7.0), 29.0, 10.6, H_(LZ_ - 1.0)))
-        shelf_ = shelf_ - box(-4.5, 4.5, H_(LZ_ - 1.5), -2.4, 6.6, H_(LZ_ + 0.5)) - box(27.0, 4.5, H_(LZ_ - 1.5), 29.1, 6.6, H_(LZ_ + 0.5))
+        # V13-1, V13-2: now 1.6 sheet (out of 5.14.1's under-1.1 list), its underside kept at z 26.6, its top at 28.2; the
+        # notches 4.0 wide back to y 5.6, centered on the real entries, broken 0.3; the tabs TIG-tacked on their front and
+        # bottom edges (or laser-staked from outside), not spot-welded
+        shelf_ = (box(-4.4, 4.6, H_(LZ_ - 1.6), 29.0, 10.6, H_(LZ_)) + box(-4.4, 6.6, H_(LZ_ - 7.6), -2.8, 10.6, H_(LZ_ - 1.6))
+                  + box(27.4, 6.6, H_(LZ_ - 7.6), 29.0, 10.6, H_(LZ_ - 1.6)))
+        shelf_ = shelf_ - box(-4.5, 4.5, H_(LZ_ - 2.0), -2.4, 6.6, H_(LZ_ + 0.5)) - box(27.0, 4.5, H_(LZ_ - 2.0), 29.1, 6.6, H_(LZ_ + 0.5))
         for xe_ in ENT_['A'] + ENT_['B']:
-            shelf_ = shelf_ - box(xe_ - 1.8, 7.4, H_(LZ_ - 1.5), xe_ + 1.8, 11.0, H_(LZ_ + 0.5))
+            shelf_ = shelf_ - box(xe_ - 2.0, 5.6, H_(LZ_ - 2.0), xe_ + 2.0, 11.0, H_(LZ_ + 0.5))
         # the straps (V12-5): each a one-hole strap round the cord's -y side, its seat opened to 6.6 wide (an arc R 3.3 from
         # y 0.3), so tightened (foot and tip on the web) it is a D 6.6 wide and 5.0 deep: a 6.0 cord loses nothing, a 6.5 cord
         # about 15 % of its section. Plain low-carbon steel 1.0, zinc plated, edges deburred (no spring temper, no bake)
@@ -1072,7 +1083,7 @@ def north_parts(p=N):
             cnd_len_.append(sum(math.dist(cp_[j], cp_[j + 1]) for j in range(1, len(cp_) - 1)) + 1.0 + 11.0)
         studs_ = studs_ + dscr_
         xtra_ = dict(twall=twall, tu=tu, tsc=tsc_, studs=studs_, rb=rb_, clamp=clamp_, cscr=cscr_, spl=spl_, cond=cond_, led=led_,
-                     shelf=shelf_, ties=ties_, sleeve=sleeve_, cndlen=cnd_len_)
+                     shelf=shelf_, ties=ties_, stie=st_tie_, sleeve=sleeve_, cndlen=cnd_len_)
         encl = cover = csc_ = sto_ = esc_ = bush_ = None
     rot_ = (lambda sh: at(a0_, sh) if sh is not None else None) if a0_ else (lambda sh: sh)
     strap, bscr_, gsc_, encl, cover, csc_, sto_, esc_, driver, bush_ = (rot_(x) for x in (strap, bscr_, gsc_, encl, cover, csc_, sto_, esc_, driver, bush_))
@@ -1200,10 +1211,11 @@ def north_parts(p=N):
         Part('clamp-screws', xtra_['cscr'], Bought('hemi-clamp-screws'), finish='steel', group='canopy', inside=True),
         Part('splices', xtra_['spl'], Bought('hemi-splice'), finish='trim', group='canopy', inside=True, render=False),
         Part('splice-shelf', xtra_['shelf'], Machined('steel-sheet-formed', 'formed'), finish='steel', group='canopy', inside=True,
-             notes=['V12-1: the splices\' shelf, 1.0 cold-rolled low-carbon steel, a separate part spot-welded (two welds a side) '
+             notes=['V13: the splices\' shelf, 1.6 cold-rolled low-carbon steel, a separate part TIG-tacked (or laser-staked) '
                     'to the channel\'s side flanges before plating; the splices stand on it, entries down, the conductors up through '
                     'its four open notches']),
         Part('ties', xtra_['ties'], Bought('hemi-ties'), finish='trim', group='canopy', inside=True, render=False),
+        Part('splice-tie', xtra_['stie'], Bought('hemi-splice-tie'), finish='trim', group='canopy', inside=True, render=False),
         Part('lead-sleeve', xtra_['sleeve'], Bought('hemi-lead-sleeve'), finish='trim', group='canopy', inside=True, render=False),
         Part('canopy-bushing', cgrip_, Machined('aluminium', 'lathe'), finish='anodised', group='canopy',
              notes=['V11: the canopy\'s flush grommet, 6061 turned, satin black anodized: Ø12.0 p6 through the 3 floor (pressed into its '
@@ -1285,14 +1297,19 @@ def north_parts(p=N):
                         '60) 7 wide, its turn passage z 81.25 to 88.75 and its notch z 81.25 to 96.5 (the others: 82.5 to 87.5 and 82.5 to 95.5)'
                       + ('; M10 x 1 tapped through the wall at z 96.5, 105 deg (drill 9.0; the lock)' if lk6_ else
                          '; a Ø3.1 dimple at 90 deg, a short vertical slot z 93.0 to 93.5, 0.7 deep (the detent, for a Ø3 ball)')
-                      + ('; M96 x 1.5 outside, 6g, run out into a DIN 76 undercut' if tt_.get('top') else
-                         '; M96 x 1.5 LH outside, 6g (V12-9: LEFT-HAND, so the shade\'s "on" turn, clockwise seen from below, '
-                         'tightens the clamp ring); its top outer edge chamfered 0.9 x 45; ONE-WAY MARK: a radial groove 0.4 wide, 0.2 '
+                      + ('; M96 x 1.5 outside, 6g AFTER ANODIZING (cut 6e before a 10 to 15 µm coat; V13-10), run out into a DIN 76 '
+                         'undercut; SERIALIZED with its clamp ring (V13-8): the pair kept together through anodizing' if tt_.get('top') else
+                         '; M96 x 1.5 LH outside, 6g AFTER ANODIZING (cut 6e before a 10 to 15 µm coat; V13-10) (V12-9: LEFT-HAND, so '
+                         'the shade\'s "on" turn, clockwise seen from below, tightens the clamp ring; "LH" engraved on a hidden face); its top outer edge chamfered 0.9 x 45; ONE-WAY MARK: a radial groove 0.4 wide, 0.2 '
                          'deep across that chamfer at 60 deg (over the keyed entry), cut before anodizing; DARK: no white or light fill')
                       + '. BALANCE: the finished shade\'s center within 0.3 of its axis, checked on a two-point stand',
-            'clamp': DZ_ + 'THREAD: M96 x 1.5, 6H' + (', its start clocked to the collar\'s ±1 deg (each degree moves the mark about 0.9 '
-                                                    'sideways), so screwed down to the collar\'s shoulder it lands at one angle' if tt_.get('top') else
-                                                    ' LH (V12-9: left-hand, so the shade\'s "on" turn tightens it), tightened to the shade maker\'s torque')
+            'clamp': DZ_ + 'THREAD: M96 x 1.5, 6H AFTER ANODIZING (cut 6G before a 10 to 15 µm coat; V13-10)'
+                     + (('. SERIALIZED PAIR (V13-8): each ring made and kept with its collar; the bare ring run down to the collar\'s '
+                         'shoulder at the set torque, its mark cut offset by the shift measured on the first article after anodizing, '
+                         'and the pair anodized together: the mark at 60 deg ±3 deg (about ±2.7 sideways), checked on a fixture keyed to '
+                         'the entry') if tt_.get('top') else
+                        ' LH (V12-9: left-hand, so the shade\'s "on" turn tightens it; "LH" engraved on a hidden face), tightened to the '
+                        'shade maker\'s torque')
                      + ('. HOLES: Ø10.5 at z 96.5, 105 deg, and a Ø20 spot face for the lock\'s nut, machined before anodizing' if lk6_ else '')
                      + ('. ONE-WAY MARK: a vertical groove 0.4 wide, 0.2 deep, 5 long on its side at 60 deg (over the keyed entry), cut '
                         'before anodizing; DARK: no white or light fill' if tt_.get('top') else ''),
@@ -1325,8 +1342,9 @@ def north_parts(p=N):
                          'x -26, z 15 (the joint screws)',
             'tray-u': DC_ + SM_ + '1.0 sheet: the bottom (x -34 to -7, z 6.4 to 7.4), the inner wall (x -8 to -7) and two ends (y -58 to -57, 40 '
                       'to 41), to z 48.4; its corners folded, every gap under 0.5, its top edges flat to 0.3, so the rim meets the plate '
-                      'with no opening over 1.6 (UL 1598 6.17.2.4); its four outer vertical corners relieved for the outer wall\'s folds\' '
-                      'R 1.0. HOLES: in the inner wall at (y -54.25, z 32.05) a Ø6.0 hole, deburred (the LED leads, in their glass-fibre '
+                      'with no opening over 1.6 (UL 1598 6.17.2.4); a 1.5 x 45 chamfer on its two vertical corners at x -34, the full '
+                      'height of the folds (for their R 1.0). HOLES: in the inner wall only (x -8 to -7) at (y -54.0, z 32.05) a Ø5.5 '
+                      'hole, deburred (1.25 to the wall\'s end edge) (the LED leads, in their glass-fibre '
                       'sleeve: UL 1598 5.14.1(c)); in each end Ø4.22 +0.08 for a PEM S-M3-1 at x -26, z 15 (the joint; 8.6 from the '
                       'bottom, 8.0 from the corner); a flange 12 x 10 off the +y end at the top, Ø3.4 at (-21, 46.3)',
             'relief-bracket': DC_ + SM_ + 'V12: 1.6 cold-rolled low-carbon steel (ASTM A1008 CS type B), zinc plated after forming. A '
@@ -1334,19 +1352,22 @@ def north_parts(p=N):
                               'and 29 to 30.6), z 5 to 44.5, so they stop short of the top bend (the upper corners relieved); the top flange '
                               'bent -y under the plate to y -9.5, 2 x Ø3.4 at (-1, -3) and (21, -3), 22.0 ±0.05 apart (the plate studs, behind '
                               'the cord\'s line: nothing in front of the levers); a lip bent down at its -y edge, y -11.1 to -9.5, to z 34, '
-                              'with four tie slots 1.3 x 3.0 (x 6.45, 9.75, 20.05, 23.35 to +1.3; z 36.25 to 39.25; 2.0 of web between each '
-                              'pair, 2.25 to the lip\'s edge) for the LED leads\' two ties. The web\'s window x -2.5 to 24, z 22 to 27 (5.0 '
+                              'with four tie slots 1.3 x 3.0 (x 6.0, 9.3, 19.6, 22.9 to +1.3; z 36.25 to 39.25; 2.0 of web between each '
+                              'pair, 2.25 to the lip\'s edge) for the LED leads\' two ties, its lower edge broken 0.3. The web\'s window x -2.5 to 24, z 22 to 27 (5.0 '
                               'above the upper strap\'s nut: PEM S-M3-1 asks 4.8); two tie slots 1.3 x 3.0 in the web at x -2.3 and 25.6 to '
-                              '+1.3, z 35.1 to 38.1 (the splices\' tie; 0.5 or more clear of the bends). HOLES in the web (x, z): 2 x Ø4.22 '
+                              '+1.3, z 35.1 to 38.1 (the splices\' tie, 2.5 x 1.1: if they go to 1.5, widen them toward +x; 0.5 or more clear of the bends). The window CUT '
+                              'AFTER FORMING (it starts 0.3 from the -x flange\'s bend tangent). HOLES in the web (x, z): 2 x Ø4.22 '
                               '+0.08 for PEM S-M3-1, nuts on the +y face, at (8, 10) and (8, 17) (the straps; 5.0 from the window\'s edge, 8 '
                               'or more from the bends). The window and every slot deburred and broken 0.3. AFTER THE PULL TEST (17.21.1) look '
                               'for a set in the top flange',
-            'splice-shelf': DC_ + SM_ + 'V12-1: 1.0 cold-rolled low-carbon steel, spot-welded (two welds a side) to the channel\'s side flanges, '
-                            'then plated with it. Flat at z 26.6 to 27.6, x -4.4 to 29 between the flanges, y 4.6 (on the web) to 10.6 (2.6 '
-                            'short of the splices\' lever faces, so the noses are free over its edge); its two ends bent down (inside R 1.0) '
-                            'as tabs 6 deep, y 6.6 to 10.6, on the flanges\' inner faces; its back corners cut 2.0 x 2.0 clear of the '
-                            'flanges\' bends. Four notches 3.6 wide, open to its front edge, back to y 7.4, centered at x 2.25, 8.75, 15.85, '
-                            '22.35 (under the entries); fingers 2.9 to 3.5 wide',
+            'splice-shelf': DC_ + SM_ + 'V13: 1.6 cold-rolled low-carbon steel (out of UL 1598 5.14.1\'s under-1.1 list). Flat at z 26.6 '
+                            'to 28.2, x -4.4 to 29 between the flanges, y 4.6 (on the web) to 10.6 (2.6 short of the splices\' lever faces, '
+                            'so the noses are free over its edge); its two ends bent down (inside R 1.6) as tabs 6 deep, y 6.6 to 10.6, on '
+                            'the flanges\' inner faces, their outer faces 33.4 -0.2/-0.6 apart so it drops in; each tab clamped to its flange '
+                            'and TIG-tacked on its front edge (y 10.6) and bottom edge (z 20.6), or laser-staked through the flange from '
+                            'outside, before plating (no spot welds: the tabs are too small); its back corners cut 2.0 x 2.0 clear of the '
+                            'flanges\' bends. Four notches 4.0 wide, open to its front edge, back to y 5.6, centered on the splices\' real '
+                            'entries at x 2.7, 8.3, 16.3, 21.9 (y 7.4), every edge broken 0.3',
             'cord-clamp': DC_ + SM_ + 'V12-5: two straps, 1.0 plain low-carbon steel, zinc plated (no spring temper, no bake), edges square, '
                           'deburred and broken 0.2. Each 6 tall: a seat R 3.3 round the cord\'s -y side, from y 0.3 (6.6 wide), its leg to '
                           'a foot 8.7 long at y 1 to 2 with a Ø3.4 hole at x 8, its tip at x -4.3 to -3.3 to y 2; bend radii R 1.0. Drawn '
@@ -1375,7 +1396,8 @@ _US = [('anodised', 'anodized'), ('Anodised', 'Anodized'), ('anodising', 'anodiz
        ('Aluminium', 'Aluminum'), ('moulds', 'molds'), ('mould', 'mold'), ('colours', 'colors'), ('colour', 'color'),
        ('centres', 'centers'), ('centre', 'center'), ('equalising', 'equalizing'), ('levelling', 'leveling'), ('grey', 'gray'),
        ('COLOURS', 'COLORS'), ('COLOUR', 'COLOR'), ('Colour', 'Color'), ('Mould', 'Mold'), ('fibre', 'fiber'), ('Fibre', 'Fiber'),
-       ('neighbour', 'neighbor'), ('behaviour', 'behavior')]
+       ('neighbour', 'neighbor'), ('behaviour', 'behavior'), ('catalogue', 'catalog'), ('LEVELLING', 'LEVELING'),
+       ('Levelling', 'Leveling')]
 
 
 def _us(t):
@@ -1820,15 +1842,16 @@ def notes_dome(top=None, record=False):
         'about 70 above the mark and strip each conductor 11. Thread its end up through both straps\' loops (or take each strap '
         'off and fit it round the cord), set the mark at the lower strap\'s lower edge (level with the grippers\' lower ends) and '
         'drive the two screws with a PH1 screwdriver, its shaft 75 or longer and its handle slim, from the front (the side away '
-        'from the splices), tipped a little handle-down at the upper screw. Cut the tie round the two splices and draw them '
-        'out (the conductors\' fold gives about 20); open each splice\'s inner lever, put the identified conductor (ribbed or '
-        'printed) into B, beside the red lead (+), and the other into A, beside the black lead (-); close the levers, push the '
-        'splices back onto the shelf, their conductors folded behind the channel\'s web, and fit a new tie round both through '
-        'the web\'s two slots. The driver\'s LED leads come inserted from the factory: do not take them out. After any '
+        'from the splices), tipped a little handle-down at the upper screw. Cut the tie round the two splices (its head in front) and '
+        'draw them out: about 20, the cord\'s conductors unfolding from behind the web and the LED leads\' slack sliding '
+        'through the two loose ties on the channel\'s lip. In each splice open the EMPTY lever (the LED lead\'s lever stays '
+        'shut); put the identified conductor (ribbed or printed) into B, beside the red lead (+), and the other into A, beside '
+        'the black lead (-); close the levers, push the splices back onto the shelf, their conductors folded behind the '
+        'channel\'s web, and fit the spare tie from the installation bag round both through the web\'s two slots. The driver\'s LED leads come inserted from the factory: do not take them out. After any '
         're-leveling, set the cord again. (6) Untie the canopy, slide it up the cables and the cord (its grommet does not grip) '
         'and tighten its two set screws in turn, a little at a time. By design the cord bows sideways about 2 to 3 cm at '
         'mid-drop, more on long drops. INSPECTION AND SERVICE (UL 1598 11.5.1 relies on this; one person, with the shade off '
-        'about 1.65 to 1.73 kg hangs on the plate, under 11.5.1\'s 4.54): take the shade off first; loosen the canopy\'s set '
+        'about 1.66 to 1.74 kg hangs on the plate, under 11.5.1\'s 4.54): take the shade off first; loosen the canopy\'s set '
         'screws, lower it and tie it to the cables 10 to 15 cm below the plate, as in (3); with a stubby screwdriver (the box '
         'screws are driven straight up at r 44.45, above the tied canopy), take out one box screw and back the other out until '
         'the plate hangs on it through its slot, as in (2); undo the box splices; then take the plate off that screw. Never let '
@@ -1853,7 +1876,8 @@ def notes_dome(top=None, record=False):
         'through the plate into the outlet box and are spliced there, and the tray is the barrier between them and the Class 2 '
         'wiring (UL 1598 6.17.2). FACTORY: its LED leads cut to length, BLACK (-) 158 and RED (+) 170 from the case, stripped '
         '11, out of the tray in a glass-fiber sleeve (5.14.1(c)), each with a tied slack loop of 22 to 26, and inserted into '
-        'the outer entries of the two lever splices (black into A, red into B), which stand on the clamp\'s shelf, tied; its '
+        'the two lever splices beside the cord\'s empty entries (black into A, red into B), which stand on the clamp\'s shelf, '
+        'tied; the slack loops\' two ties are loose retainers the leads slide through; its '
         '0-10 V leads cut off. Past the driver the cord carries the LEDs\' DC, about 33 V (Class 2). The cord: a listed SVT-B '
         '18/2 pendant cord in a black textile braid, round, 6.0 to 6.5 over its braid (about 0.250 in; the grommet Ø7.5), one '
         'conductor identified (ribbed or printed, UL 1598 5.2.7); its strain relief is two screwed straps on the clamp\'s '
@@ -1871,7 +1895,7 @@ def notes_dome(top=None, record=False):
         'leads are inserted at the factory, so the cord is the only splice made on site: it is cut to length and spliced there, '
         'which relies on the lab accepting it; the fallback is a factory-connected cord in set drop lengths. (3) UL 1598 '
         '11.5.3: the plate\'s Ø8 lead opening passes neither of its rod tests (one opening passing a 44.5 rod, or two of 10 cm2 '
-        'or more passing a 16 rod); 11.5.1 may exempt a luminaire of 4.54 kg or less (this one 2.6 to 2.75 kg with its '
+        'or more passing a 16 rod); 11.5.1 may exempt a luminaire of 4.54 kg or less (this one 2.6 to 2.8 kg with its '
         'canopy): the lab\'s call. A large opening is not drawn: it would open the Class 2 side to the box; over the tray the '
         'driver blocks the rod 0.5 below the plate. (4) Whether the outlet box and the canopy count as one wiring compartment '
         '(the cord\'s splices are about 27 from the nearer box screw\'s slot, about 18 with their levers open; the slots are '

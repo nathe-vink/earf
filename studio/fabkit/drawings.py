@@ -599,11 +599,13 @@ class Page:
             self.ax.plot(ox + q[:, 0] / k, oy + q[:, 1] / k, color=color, lw=lw * PT, ls=ls, solid_capstyle='round', zorder=z)
 
     def text(self, x, y, s, size=MIN_PT, **kw):
+        s = _TF(s) if isinstance(s, str) else s                  # the product's house spelling (Product.text_filter)
         self.ax.text(x, y, s, fontsize=max(size, MIN_PT), zorder=kw.pop('zorder', 6), **kw)
 
     def label(self, x, y, s, size=None, **kw):
         """A view's name or a section's letter: bold, in the product's face and size when it sets them."""
         size = size or self.style.get('label_pt', 9)
+        s = _TF(s) if isinstance(s, str) else s
         if self.face_bold is not None:
             self.ax.text(x, y, s, fontsize=size, fontproperties=self.face_bold, zorder=6, **kw)
         else:
@@ -1100,7 +1102,12 @@ def sheet_parts_list(pg, rows, notes, rows_idx=None, notes_idx=None):
                 pg.text(20, y, ln); y -= 4.4
 
 
+_TF = lambda t: t                                   # set per product by write(): Product.text_filter, else unchanged
+
+
 def write(product, parts, recs, bom_rows, out):
+    global _TF
+    _TF = getattr(product, 'text_filter', None) or (lambda t: t)
     from matplotlib.backends.backend_pdf import PdfPages
     dd = os.path.join(out, 'drawings'); os.makedirs(dd, exist_ok=True)
     plain = {n: r for n, r in recs.items() if not (r['holes'] or r['circles'] or r['pockets'] or r['under'] or r['odd'])}

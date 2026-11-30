@@ -303,3 +303,12 @@ to 1.39 m, in frame. So either run them on past the frame's edge, or end them at
 - THE CANOPY IN FRAME: CANOPY=1 now loads the CAD canopy (lamp-site-meshes/<top>/stl/canopy-cad.stl, written by top_tiers.py:
   its floor holes, grommet and set screws), turned with HEMI_ROT; the plain 150 x 50 cylinder only where that mesh is
   missing. Use it for "Over a table" with its ceiling.
+
+## V13 (the V12 check's V13-12)
+
+- ONE BLACK: CAP_BLACK=dielectric (the default) now draws all seven anodized parts in the one dielectric black: the clamp,
+  the crown, the gland, the hub, the collar (with or without HEMI_COLLAR_CAP, its painted white faces unchanged), the carrier
+  and the stem, and the CANOPY=1 canopy. CAP_BLACK=metal brings back the old blacks.
+- PASS V2'S FLAGS: HEMI_TOP (and HEMI_LOCK=0 for A without the lock), HEMI_COLLAR_CAP=1, CAP_BLACK=dielectric (after the
+  sample, prototype item 6), CORD_TOP and, for a frame with a ceiling, CANOPY=1.
+- Frames now in progress elsewhere that read the lamps at ecb1650c keep that pin until the black is signed off on a sample.

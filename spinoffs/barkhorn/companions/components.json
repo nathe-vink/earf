@@ -884,13 +884,13 @@
  "north-driver-ring": {
   "kind": "power",
   "maker": "ERP Power",
-  "model": "ESS010W-0180-42-XL (order this code: the -XL has 300 mm leads; a plain -42's 152 would leave about 110 in the box, under UL 1598 6.15.1.6's 150): constant current 180 mA, 7.6 W, 24-42 V DC out, 120-277 V AC in; forward-phase (TRIAC) and reverse-phase (ELV) dimming at 120 V AC, 1-100 % (it also dims by 0-10 V; here phase-cut only, its 0-10 V leads cut at the factory, ERP p.9); Class 2; FCC 47 CFR Part 15 Class B at 120 V AC (consumer); power factor over 0.9 and THD under 20 % (series figures). It drives the ring board's two strings of 12 in parallel (about 90 mA each) at about 33 V, about 5.9 W: about 7 V over its 24 V floor hot, so the Gen 7 Vero 10's bin-selection caution no longer applies. Check the strings' current share on the bench (matched-Vf strings, or a small ballast resistor each). Mounted on edge in the canopy's steel tray, its two tabs on M3 x 8 button screws from outside the tray's wall, a DIN 433 washer and a plain M3 nut in each of ERP's pockets (no serrations on the plastic tabs; ERP p.11: 84 x 40 x 25.2, two Ø3.2 holes 77 x 33 apart, 3.5 in from the ends and sides, tabs 1.8). FACTORY (V12): its LED leads cut to length from the case, BLACK (-) 158 and RED (+) 170 (each its route plus a slack loop of 22 to 26), stripped 11, passed out of the tray's inner wall together in a glass-fibre sleeve (hemi-lead-sleeve, UL 1598 5.14.1(c)), each slack loop tied through two slots in the clamp channel's lip (hemi-ties), and INSERTED into the outer entries of the two lever splices (black into A, red into B; UL 1598 5.2.1); its dimming leads cut off (phase-cut only; ERP p.9); the input leads left at 300 and tied together in the tray's +y end gap (UL 1598 5.1.3, 5.14.1), clear of the joint's edges. OPEN: ERP's OK for mounting it on edge.",
+  "model": "ESS010W-0180-42-XL (order this code: the -XL has 300 mm leads; a plain -42's 152 would leave about 110 in the box, under UL 1598 6.15.1.6's 150): constant current 180 mA, 7.6 W, 24-42 V DC out, 120-277 V AC in; forward-phase (TRIAC) and reverse-phase (ELV) dimming at 120 V AC, 1-100 % (it also dims by 0-10 V; here phase-cut only, its 0-10 V leads cut at the factory, ERP p.9); Class 2; FCC 47 CFR Part 15 Class B at 120 V AC (consumer); power factor over 0.9 and THD under 20 % (series figures). It drives the ring board's two strings of 12 in parallel (about 90 mA each) at about 33 V, about 5.9 W: about 7 V over its 24 V floor hot, so the Gen 7 Vero 10's bin-selection caution no longer applies. Check the strings' current share on the bench (matched-Vf strings, or a small ballast resistor each). Mounted on edge in the canopy's steel tray, its two tabs on M3 x 8 button screws from outside the tray's wall, a DIN 433 washer and a plain M3 nut in each of ERP's pockets (no serrations on the plastic tabs; ERP p.11: 84 x 40 x 25.2, two Ø3.2 holes 77 x 33 apart, 3.5 in from the ends and sides, tabs 1.8). FACTORY (V12): its LED leads cut to length from the case, BLACK (-) 158 and RED (+) 170 (each its route plus a slack loop of 22 to 26), stripped 11, passed out of the tray's inner wall together in a glass-fibre sleeve (hemi-lead-sleeve, UL 1598 5.14.1(c)), each slack loop held by a loose tie through two slots in the clamp channel's lip (hemi-ties; the lead slides through it), and INSERTED into the two lever splices (black into A, red into B; UL 1598 5.2.1), their levers shut; its dimming leads cut off (phase-cut only; ERP p.9); the input leads left at 300 and tied together in the tray's +y end gap (UL 1598 5.1.3, 5.14.1), clear of the joint's edges. OPEN: ERP's OK for mounting it on edge.",
   "usd": 16.0,
   "estimate": true,
   "supplier": "ERP distributors (Future Electronics, Digi-Key, Mouser)",
   "price_date": "2026-11-25",
   "url": "https://www.erp-power.com/erp-series/ess-series/",
-  "alternate": "EPtronics LD6W120-36-C0170-TL: 170 mA, 22-36 V (a comfortable window for 24.5 V), 6 W, 120 V AC, TRIAC/ELV phase dimming, US Class 2, UL 8750 / UL 1310 recognized (Type HL), FCC Part 15 Class B at 120 V AC, PF 0.90 or more, THD under 20 %, 82 % efficient (EPtronics LD6W-TL datasheet). But it dims only to about 15 % ('<15% to ~100% CCR'), short of the 10 % JA8 and the brief ask; about 560 lm at 170 mA"
+  "alternate": "EPtronics LD6W120-36-C0170-TL: 170 mA, 22-36 V (a comfortable window for 24.5 V), 6 W, 120 V AC, TRIAC/ELV phase dimming, US Class 2, UL 8750 / UL 1310 recognized (Type HL), FCC Part 15 Class B at 120 V AC, PF 0.90 or more, THD under 20 %, 82 % efficient (EPtronics LD6W-TL datasheet). But it dims only to about 15 % ('<15% to ~100% CCR'), short of the 10 % JA8 and the brief ask; about 560 lm at 170 mA | V13-13: a ring-board string runs about 33 V, so its 36 V ceiling leaves about 3 V (less for a high-Vf bin cold): bench it against the boards' cold Vf, or drop it"
  },
  "hemi-cord-grip": {
   "kind": "hardware",
@@ -1006,7 +1006,7 @@
  "hemi-bracket-studs": {
   "kind": "hardware",
   "maker": "PEM (Penn Engineering)",
-  "model": "eight PEM FH-M3-8 flush-head studs pressed into the mounting plate (Ø3.0 +0.08 holes), and eight M3 serrated hex flange nuts, 5.5 AF, 4 tall, flange Ø8, Class 8, zinc plated (McMaster-Carr 90374A211 or 96194A206; to confirm; DIN 6923 starts at M5): they bond the brackets under the brackets' flanges",
+  "model": "eight PEM FH-M3-8 flush-head studs pressed into the mounting plate (Ø3.0 +0.08 holes), and eight M3 serrated hex flange nuts, 5.5 AF, 4 tall, flange Ø8, Class 8, zinc plated (McMaster-Carr 90374A211 or 96194A206, ZINC PLATED, not plain (it is in the bond path); to confirm; DIN 6923 starts at M5): they bond the brackets under the brackets' flanges",
   "usd": 3.0,
   "supplier": "a PEM distributor",
   "estimate": true,
@@ -1051,7 +1051,7 @@
  "hemi-splice": {
   "kind": "wiring",
   "maker": "WAGO",
-  "model": "V12: two WAGO 221-412 lever splices (2 openings, 24-12 AWG, UL 486C; WAGO's sheets give 13.1 x 8.3 x 18.6 (2018) and 13.2 x 8.6 x 18.8 (2023), drawn at the larger; 17 overall with a lever open), one per pole, entries down on the clamp channel's shelf, levers facing +y into free space (nothing in front of them to 19 from their backs), the noses free over the shelf's edge. HELD by one cable tie round both, through two slots in the channel's web (hemi-ties): it pulls them together and back onto the web; there is no push fit. FACTORY: the driver's LED leads inserted in their outer entries (black into A, red into B). ON SITE: cut the tie, draw them out (the cord's conductors fold about 20), put the cord's conductors into the inner entries (the identified one into B, with the red lead), push them back, fit a new tie. WAGO strips 11",
+  "model": "V12: two WAGO 221-412 lever splices (2 openings, 24-12 AWG, UL 486C; WAGO's sheets give 13.1 x 8.3 x 18.6 (2018) and 13.2 x 8.6 x 18.8 (2023), drawn at the larger; 17 overall with a lever open), one per pole, entries down on the clamp channel's shelf, levers facing +y (nothing but the splices' tie's head in front of them to 19 from their backs: the tie is cut before a lever opens), their entries low (y 7.4, x 2.7 / 8.3 and 16.3 / 21.9), standing on the 1.6 shelf, the noses free over its edge. HELD by one cable tie round both, through two slots in the channel's web (hemi-splice-tie): it pulls them together and back onto the web; there is no push fit. FACTORY: the driver's LED leads inserted (black into A, red into B), their levers shut. ON SITE: cut the tie, draw them out (about 20: the cord's conductors unfold and the LED leads slide through their loose lip ties), open each splice's EMPTY lever and put a cord conductor in (the identified one into B, with the red lead), push them back, fit the spare tie from the installation bag. WAGO strips 11",
   "usd": 1.8,
   "estimate": true,
   "supplier": "an electrical distributor",
@@ -1069,7 +1069,7 @@
  "hemi-canopy-studs": {
   "kind": "hardware",
   "maker": "PEM (Penn Engineering)",
-  "model": "V11: four PEM FH-M3-8 flush-head studs pressed into the mounting plate (Ø3.0 +0.08 holes: the tray's two flanges at (-40.5, -46) and (-21, 46.3), the cord clamp's channel at (-1, -3) and (21, -3)), each with an M3 serrated hex flange nut, 5.5 AF, 4 tall, flange Ø8, Class 8, zinc plated (McMaster-Carr 90374A211 or 96194A206; the number and flange to confirm; DIN 6923 starts at M5): it bonds; the driver's two M3 x 8 button screws (ISO 7380) from outside the tray's wall, each with a DIN 433 washer and a plain M3 nut (ISO 4032) in ERP's pocket",
+  "model": "V11: four PEM FH-M3-8 flush-head studs pressed into the mounting plate (Ø3.0 +0.08 holes: the tray's two flanges at (-40.5, -46) and (-21, 46.3), the cord clamp's channel at (-1, -3) and (21, -3)), each with an M3 serrated hex flange nut, 5.5 AF, 4 tall, flange Ø8, Class 8, zinc plated (McMaster-Carr 90374A211 or 96194A206, ZINC PLATED, not plain (it is in the bond path); the number and flange to confirm; DIN 6923 starts at M5): it bonds; the driver's two M3 x 8 button screws (ISO 7380) from outside the tray's wall, each with a DIN 433 washer and a plain M3 nut (ISO 4032) in ERP's pocket",
   "usd": 2.5,
   "estimate": true,
   "supplier": "a PEM distributor",
@@ -1096,7 +1096,7 @@
  "hemi-ties": {
   "kind": "hardware",
   "maker": "Panduit (or equal)",
-  "model": "V12: three miniature nylon 6.6 cable ties, 2.5 wide (Panduit PLT.6SM-C class; the part number to confirm), UL 62275: one round both splices through two slots in the channel's web (it holds them back on the web and together; cut it to take a splice out, a new one after), and one round each LED lead's slack loop through two slots in the channel's lip, fitted at the factory",
+  "model": "V13-4: two miniature nylon 6.6 cable ties, Panduit PLT.6SM-C class (71 long, 1.8 x 0.8; the part number to confirm), UL 62275: one round each LED lead's slack loop through two slots in the clamp channel's lip, fitted at the factory LOOSE, as retainers the lead slides through (so a splice draws out about 20)",
   "usd": 0.1,
   "estimate": true,
   "supplier": "an electrical distributor",
@@ -1105,7 +1105,7 @@
  "hemi-lead-sleeve": {
   "kind": "wiring",
   "maker": "any (UL 1441)",
-  "model": "V12-6: acrylic-coated glass-fibre sleeving, UL 1441 recognized (VW-1), about 4.5 inside, wall 0.3 or more (UL 1598 5.14.1(c): 0.25), 26 long, over both LED leads where they leave the tray through its Ø6 hole (1.0 sheet, its edge plain): fitted at the factory with the leads' cut and insertion (the maker and part number to confirm)",
+  "model": "V12-6: acrylic-coated glass-fibre sleeving, UL 1441 recognized (VW-1), about 4.5 inside, wall 0.3 or more (UL 1598 5.14.1(c): 0.25), 26 long, over both LED leads (ERP's 18 AWG, 105 C, 300 V: ESS data sheet section 13) where they leave the tray through its Ø5.5 hole (1.0 sheet, its edge plain): fitted at the factory with the leads' cut and insertion (the maker and part number to confirm)",
   "usd": 0.1,
   "estimate": true,
   "supplier": "an electrical distributor",
@@ -1147,5 +1147,50 @@
   "supplier": "any",
   "estimate": true,
   "price_date": "2026-11-24"
+ },
+ "hemi-splice-tie": {
+  "kind": "hardware",
+  "maker": "Panduit (or equal)",
+  "model": "V13-4: two nylon 6.6 cable ties, Panduit PLT1.5M-C class (142 long, 2.5 x 1.1, bundles to 32; the part number to confirm), UL 62275: one round both splices through the channel's two web slots, its head in front of the levers, fitted at the factory; ONE SPARE SHIPPED IN THE INSTALLATION BAG for the site's re-tie (UL 1598 5.2.3), marked on the bag",
+  "usd": 0.2,
+  "estimate": true,
+  "supplier": "an electrical distributor",
+  "price_date": "2026-11-30"
+ },
+ "hemi-gaskets-v9": {
+  "kind": "hardware",
+  "maker": "any",
+  "model": "v2 RECORD (frozen at v9, V13-15): Two moulded silicone rings (Shore 40, black, 1 mm, spherical): one between the collar's flange and the skin inside, one between the clamp ring and the shell outside",
+  "usd": 3.0,
+  "estimate": true,
+  "supplier": "any",
+  "price_date": "2026-10-22"
+ },
+ "hemi-vent-v9": {
+  "kind": "hardware",
+  "maker": "Gore or alike",
+  "model": "v2 RECORD (frozen at v9, V13-15): A press-in ePTFE pressure-equalising vent (about 4 across), in the rim ring: it lets the air gaps between the layers breathe and keeps out dust and liquid",
+  "usd": 1.5,
+  "estimate": true,
+  "supplier": "Digi-Key",
+  "price_date": "2026-10-22"
+ },
+ "dome-pins-v9": {
+  "kind": "hardware",
+  "maker": "any",
+  "model": "v2 RECORD (frozen at v9, V13-15): CUSTOM, turned (v9): three headless stepped pins from a screw-machine shop to the drawing, stainless 303, each with a hex socket in the shoulder's end and a pre-applied nylon patch. TWO plain pins: a Ø4 h9 shoulder 4.2 long, an M3 x 0.5 thread 15.8 long (through a Ø3.2 clearance in the PEEK ring, 6 into the hub's M3 holes at 150 and 270 deg, 7.5 deep). ONE KEY PIN: a Ø6 h9 shoulder 4.2 long, an M4 x 0.7 thread 15.8 long (through a Ø4.3 clearance, 6 into the hub's one M4 hole at 30 deg, 7.5 deep): its own thread, so it fits only its hole, and its shoulder passes only the collar's one 7 wide slot, so every shade fits one way. The shoulders 4.0 into the collar's slots. Secondary retention (v7): on top A, if the owner keeps it, a positive lock (hemi-lock)",
+  "usd": 6.0,
+  "estimate": true,
+  "supplier": "McMaster-Carr or alike",
+  "price_date": "2026-10-19"
+ },
+ "dome-plunger-v9": {
+  "kind": "hardware",
+  "maker": "Kipp or Misumi",
+  "model": "v2 RECORD (frozen at v9, V13-15): A stainless ball spring plunger M5 x 12, light force (about 10 N): the bayonet's detent on today's top and B (v7: threaded through the PEEK ring at 90 deg, z 93, its ball clicking into a dimple in the collar's bore); top A has the lock (hemi-lock) instead",
+  "usd": 4.5,
+  "estimate": true,
+  "supplier": "Misumi",
+  "price_date": "2026-10-19"
  }
 }
