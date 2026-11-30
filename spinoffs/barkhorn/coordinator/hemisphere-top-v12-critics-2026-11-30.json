@@ -1,0 +1,319 @@
+[
+ {
+  "lens": "splice-corner-and-code",
+  "crit": {
+   "findings": [
+    {
+     "id": "P1",
+     "severity": "blocking",
+     "claim": "CONFIRMED. The shelf's open notches stop on the WAGO 221-412's real entry centerline. Each conductor would be pressed onto a cut edge of 1.0 sheet, which UL 1598 5.14.1 does not allow for sheet under 1.1. The CAD, fixings_check's entry tests and the V12 section all put the entries where the real part has none.",
+     "evidence": "The CAD puts the entries at y 8.9 (EY_ = 8.9, crystal.py:994; fixings_check.py:70). That is the mid-height of the 8.6 housing (base on the web at y 4.6). It also puts them \u00b13.25 in x from each splice's center (2.25/8.75, 15.85/22.35). AutomationDirect's K007 is a vector end view exported from SolidWorks; its 13.0 and 8.2 dimensions both read 5.669 pt/mm, so the view is drawn to one scale. It shows each opening 0.72 to 4.92 above the base (the throat 0.92 to 4.64), so the center is about 2.8 above the base, and the two openings at \u00b12.80 from the housing's center. WAGO's own data sheet photo (version 07.12.2022, p.1) shows the openings low on the end face, under the levers. So the real entries are at about y 7.4 and x 2.7/8.3, 16.3/21.9. The notches' back edge is at y 7.4 (crystal.py:1048; callout :1348). Probe /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b134/splice-canopy/probes/p1_entries.py runs fixings_check's entry tests with EY moved. Every entry hits splice-shelf on all four tops (today, A with and without the lock, B): 2.262 mm3 at EY 7.4 and 1.098 at 7.9 for the \u00d82.4 test rod, 1.571 and 0.614 for a \u00d82.0 conductor. On site the wired splice is pushed back with its conductors hanging through the notches, and the tie then pulls it onto the web, which presses the insulation onto the notch's back edge. UL 1598 (2018) 5.14.1 reads: 'Conductors that pass over edges or through openings in metal shall be secured from contacting the edges or be protected from cutting and abrasion. For sheet metal less than 1.1 mm ... (a) rolling the edge ... not less than 120 degrees; (b) a bushing or grommet ... at least 1.2 mm; or (c) glass sleeving at least 0.25 mm' (https://law.resource.org/pub/us/cfr/ibr/inc/ul/ul.s1598.4.2018.pdf). canopy-v12-section.png is cut at y 8.9 and draws 'each wire straight up into its entry' there (section_v12.py:75-79). Sources: https://cdn.automationdirect.com/static/drawings/2d/221-412_K007-0000.pdf and https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Wago-221-412-K194-4045-Submittal-Sheet.pdf (WAGO's 3D model not seen: UNVERIFIED).",
+     "fix": "Draw the entries at y 7.4 and x 2.7, 8.3, 16.3, 21.9 (crystal.py:994). Cut the notches back to y 5.6, 4.0 wide, centered on those entries (:1048, callout :1348). Keep each conductor's run through the window at z 25.4 or lower, so it turns up below the shelf. Set fixings_check's EY to 7.4 with the new x (:70, :80), and test 7.9 as well. Re-cut the section at y 7.4. I tried this in a copy and fixings_check passes with the lock on and off: no clash, all 36 room tests clear (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b134/splice-canopy/fixN/fc_lock0.log). The hand mock-up (prototype list 5(b)) confirms the entry height. Optional: 1.6 sheet for the shelf, which stiffens its 1.0-wide spine and takes it out of 5.14.1's under-1.1 list; then lower the cord's conductor run to z 24.8."
+    },
+    {
+     "id": "P2",
+     "severity": "should-fix",
+     "claim": "CONFIRMED. The shelf's 'spot-welded, two welds a side' cannot be made. Of the earlier suggestions, twisted tabs on the -x side and WAGO 221-500 carriers do not fit.",
+     "evidence": "Each tab (crystal.py:1044-1045) spans y 6.6 to 10.6 and z 20.6 to 26.6. Its flat below the R 1.0 bend is 4.0 x 5.0. T.O. 1-1A-9 Table 2-24 asks 9/32 in (7.1) from a spot weld to the edge in 0.040 in sheet (https://aviationandaccessories.tpub.com/TM-43-0106/css/TM-43-0106_128.htm; the page does not name the material: UNVERIFIED for steel). A weld centered on this tab is 2.0 from its sides. Two welds also need spacing. A typical electrode face for 1.0 sheet, about 4.8 to 5 (UNVERIFIED), is wider than the tab. The inside electrode would have to press along x inside the flanges' 33.4 gap. Twisted tabs through slots cannot work on the -x side: that flange's outer face (x -6.0, crystal.py:1021) is 1.0 from the tray's inner wall (x -7.0, :953). WAGO's 221-500 is 17.5 x 25.5 x 77.6 (WAGO data sheet, https://uk.misumi-ec.com/pdf/vona/el/WAG1/WAG1_221-500_Datasheet_en_1.pdf), far beyond the 20.8 pocket. Blind rivets would need wider tabs (edge distance about 2d).",
+     "fix": "Call two TIG tacks a side, along each tab's vertical edges, made from inside through the channel's open front before plating. Otherwise widen the tabs and rivet them. Correct the shelf's callout (crystal.py:1344), its part note (:1203-1205) and V12.md (a)."
+    },
+    {
+     "id": "P3",
+     "severity": "should-fix",
+     "claim": "PARTLY CONFIRMED. The \u00d86 LED-lead hole fills the tray's 6.0 end gap. It leaves a 0.75 web to the inner wall's end edge, less than the 1.0 sheet, and runs 0.25 behind the end wall. It can still be laser cut, so 'cannot be punched and folded' is too strong. The sleeve's 4.4 bore fits ERP's real leads.",
+     "evidence": "The hole is cyl('x', (-54.25, H_(32.05)), 6.0, -9, -6) (crystal.py:1000), spanning y -57.25 to -51.25. The U's end wall's inner face is at y -57 and the inner wall runs to y -58 (:953-954). The driver's end is at y -51 (:972). Because the cylinder starts at x -9, it also bites 0.25 out of the end wall's end, and the U's callout does not call this (:1329-1330). The fold is 22 below the hole, so folding is not the issue. The issue is the 0.75 web at a free corner edge, with the end wall covering 0.25 of the hole. ERP's ESS data sheet \u00a713 gives 18 AWG power leads, 105 C, stranded, all wires 300 V (https://assets.sourcengine.com/datasheets/86a5e39b-d29f-46f4-b1c6-24c7c1a83cf7.pdf). That is about \u00d82.0 each (OD UNVERIFIED), so two fit the 4.4 bore. The sleeve meets the text of 5.14.1(c) (glass sleeving at least 0.25 for sheet under 1.1) and cannot slide off the hole: the leads' bends at x -31.5 and 8.75 let it move only 7.5 in and 6.75 out, still across the wall.",
+     "fix": "Make the hole \u00d85.5 at y -54.0, cut through the inner wall only (x -8 to -7). Its edges are then at -56.75 and -51.25: a 1.25 web, 0.25 inside the end wall's face, and the \u00d85.0 sleeve passes with 0.25 a side. Alternatively, move the driver 1.5 toward +y and keep \u00d86 at y -53.5, rechecking the input leads in the +y gap (7 becomes 5.5). Update the U's callout and the lead path's y."
+    },
+    {
+     "id": "P4",
+     "severity": "should-fix",
+     "claim": "CONFIRMED, with one addition. The named tie class cannot go round both splices. Re-tying on site is a blind thread. The new tie NOTES 3 asks for is not shipped with the lamp (UL 1598 5.2.3).",
+     "evidence": "The tie's drawn loop (crystal.py:1032-1034) is 78.0 at its mid-line, 2 x (27.8 + 11.2), plus the head. The row (components.json:1099) says '2.5 wide (Panduit PLT.6SM-C class)'. PLT.6SM-C is 71 long and 1.8 x 0.8, and bundles to \u00d815, about 47 round (https://azcus.digikey.com/en/products/detail/panduit-corp/PLT-6SM-C/280029, https://uk.rs-online.com/web/p/cable-ties/8590539), so the row also contradicts itself on width. PLT1.5M-C is 142 long, 2.5 x 1.1, bundles to 32, and passes the 1.3 x 3.0 slots (https://steinerelectric.com/Product/Panduit-PLT1-5M-C-Pan-Ty-PLT-Miniature-Cable-Tie5-6-in-L-x-0-098-in-W-x-0-043-in-THKNylon-6248). The head is drawn behind the web (x 10-14, y -0.8 to 2.0, z 35.35-38.35; :1034), in the pocket under the top flange. A new tie has to go through one slot, turn behind the web and come out through the other slot 28 away, all out of sight. NOTES 3 (5) (:1826) and the diagram (hemi_wiring.py:59) ask for 'a new tie', but the row's three ties are all fitted at the factory. UL 1598 5.2.3: 'All the parts required to complete a luminaire shall be shipped together.' A tie is an acceptable way to hold them: the US clauses ask only for edge protection (5.14.1) and separation (6.17.2.2), not a fixed splice; 6.18.2 is the Mexican deviation.",
+     "fix": "Split the row. The splices' tie becomes PLT1.5M-C class (142, 2.5 x 1.1), drawn at that section with its head in front of the levers, where it can be seen and cut. The two loop ties become PLT.6SM-C (71, 1.8 x 0.8). Either ship a spare splices' tie in the box and say so in NOTES 3 (5) and the diagram, or use a releasable tie of the same size, so the factory's tie is released and re-cinched on site with no threading (part number UNVERIFIED). Update weights.py's tie count if a spare ships."
+    },
+    {
+     "id": "N1",
+     "severity": "note",
+     "claim": "The LED leads' slack loops are tied to the lip, so a splice draws out only about 14 to 16 on its LED lead. NOTES 3 (5) says 'about 20'.",
+     "evidence": "Each loop's tie holds both legs to the lip at z 36.5 to 39 (crystal.py:1009-1011). From the tie to the entry face the lead runs 38.8: 13.3 down, 21.1 along y through the window, 4.4 up. The straight run from the tie to the window (y 3.8, z 26 or lower) takes 19.1, leaving 19.7 past the window against 5.3 in place. That allows about 14.5 forward at z 27.6, or 16 from the real entry at y 7.4. NOTES 3 (5)'s 'about 20' (crystal.py:1823-1824) is the cord's fold. The loop's 22 to 26 is reachable only by cutting the lip ties, which NOTES do not ask for.",
+     "fix": "Write 'draw them out about 15 (the LED leads' loops stay tied)' and let prototype list 5(c) confirm it is enough. Or tie each loop's two legs together without cinching them to the lip, so the slack can feed."
+    },
+    {
+     "id": "N2",
+     "severity": "note",
+     "claim": "V12-2's prying heel is too far out. The flange's flat ends at the lip bend's outer radius, about y -7.9, not y -11.1. Each stud then carries about 126 N, not 107. Nothing needs to change in the part.",
+     "evidence": "The lip spans y -11.1 to -9.5 in 1.6 sheet (crystal.py:1020) with inside R 1.6 (SM_, :1264), so the outer radius is 3.2 and the flat ends near y -7.9. The arm from the stud line (y -3) is 4.9, not 8.1. The heel force is 156 x 3 / 4.9 = 96 N, so each stud carries (156 + 96) / 2 = 126 N. The flange's moment (about 546 N mm, about 53 MPa) is unchanged. The cord's pull drives each FH-M3-8 stud's head into the plate, opposite PEM's pushout direction, so the published pushout does not govern. A1008 CS type B's yield is far above 53 MPa (the 140 to 275 MPa typical range is UNVERIFIED; the standard was not fetched).",
+     "fix": "Correct the figure in V12.md:56-57."
+    },
+    {
+     "id": "N3",
+     "severity": "note",
+     "claim": "fixings_check's lever-box tests leave out the whole 'ties' part, including the two loop ties that are never cut. A loop tie moved in front of a lever would pass. Nothing is hidden today.",
+     "evidence": "fixings_check.py:81 leaves out {'splices', 'ties'}. ties_ joins the loops' ties and the splices' tie into one part (crystal.py:1011, :1035). The loop ties sit at y -16.6 to -8.3; the lever boxes run y 13.2 to 23.6.",
+     "fix": "Make the splices' tie its own part, or leave out only that tie from the lever tests. Together with P1, the room tests then check the real entries and every tie that stays on."
+    }
+   ],
+   "v12_status": [
+    "V12-1(a) partly: the shelf is a separate, formable part (crystal.py:1040-1048; callout :1344-1349), and the channel's upper corners are relieved (side flanges stop at z 44.5, top flange bent -y; :1013-1021). Its fixing, 'spot-welded, two welds a side', cannot be made (P2).",
+    "V12-1(b) done: the pocket is 20.8 over an 18.8 splice (:993, :1063). WAGO's 2022 data sheet gives 18.8 x 13.2 x 8.4, so the drawn 8.6 is the larger figure.",
+    "V12-1(c) done in the model: the studs sit at (-1,-3) and (21,-3), behind the web (:940), and the lever boxes to 17 + 2 are clear (fixings_check.py:81). The real sweep is left to the hand mock-up, as V12.md says.",
+    "V12-1(d) done: the shelf stops at y 10.6 and the nose boxes are clear (fixings_check.py:82).",
+    "V12-1(e) done: the factory insertion is stated in NOTES 8 (:1854-1857), NOTES 3 (5) (:1823-1827), the diagram (hemi_wiring.py:40-59) and the driver and splice rows.",
+    "V12-1(f) partly: 26 and 22 of slack are drawn and tied (:1003-1011), and the run is off the screw line (2.2 above the shaft). The loops are tied to the lip, though, so a splice draws out only about 14 to 16, not 'about 20' (N1).",
+    "V12-1(g) partly: the notches are open to the front, but their back edge (y 7.4) sits on the real entries' centerline, and they are centered 0.45 outboard of the real entries (P1).",
+    "V12-1(h) done: black 158 and red 170, against the drawn route's 155.9 and 167.4 from the case, each including 11 in the entry (:1003-1008).",
+    "V12-1(i) partly: one tie round both splices, and the rows say 'tied'. The named PLT.6SM-C class (71 long) cannot close round the 78 loop, re-tying is blind behind the web, and no site tie is shipped (P4).",
+    "V12-1(j) done: 26.7 to the nearer box-screw slot, about 18 with the levers open, printed in OPEN (4) (:1877).",
+    "V12-1(k) partly: canopy-v12-section.png exists, but its entry cut and 'straight up into its entry' are drawn at y 8.9 (section_v12.py:75-79), where the real part has no entry (P1).",
+    "V12-2 done: the studs are 3 behind the cord, about 53 MPa at the stud line, A1008 CS type B is named, and the look for a set is on the prototype list. The heel's arm is about 4.9, so each stud carries about 126 N, not 107 (N2). The load bears the FH heads into the plate, not in PEM's pushout direction.",
+    "V12-3 done: the upper S-M3-1 at z 17 is 5.0 from the window's edge at z 22, against PEM's 4.8 for the M3 Type S family (https://www.pemnet.com/products/product-finder/S-M3-0ZI), and the callout checks it (:1338-1342).",
+    "V12-5 done: the seat is 6.6, tightening to a D 6.6 x 5.0. Grand Brass lists its SVT-B 18/2 cloth cord at 0.250 in with no tolerance, 300 V, 105 C, E357297 (beige SKU WI182SVTPOULBG, https://grandbrass.com/18-2-svt-b-beige-nylon-fabric-cloth-covered-pendant-and-table-lamp-wire/; the black SKU to confirm). The pull test at both ends of the range is prototype list item 1.",
+    "V12-6 partly: the sleeve meets the text of 5.14.1(c) (checked in the 2018 standard). ERP's 18 AWG, 300 V leads, about \u00d82.0, fit the 4.4 bore, and the leads' bends keep the sleeve across the hole. The \u00d86 hole leaves a 0.75 web at the U's corner and runs 0.25 behind the end wall (P3).",
+    "V12-7 done: the cord step from the mark (17, about 70, 11) fits the drawn route: 53 of conductor against 40 needed for A and 48 for B, each including 11. The tool, the cable tails, the service text and the diagram's labels are in. Open: the draw-out figure (N1) and the site tie (P4).",
+    "V12-12 done in the CAD and rows: \u00d88 x 4 nuts on all plate and bracket studs (:940-944). McMaster's listings show 90374A211 as an M3 x 0.5 serrated flange nut, 5.5 AF x 4, flange \u00d88 x 0.8, Class 8, but one lists it as zinc-plated and another as plain (UNVERIFIED; confirm before ordering). The bond runs from the green screw at (36, 0) through the plate, the PEM studs and the serrated nuts to the tray, the channel and the brackets, and 18.2 is on the prototype list.",
+    "Lab items done: NOTES 9 (2) quotes 5.2.1 word for word, (4) prints 27 and 18, and (7) quotes 5.2.7 word for word, all checked against the 2018 standard at law.resource.org. (7)'s remedy (a ribbed sleeve on the red lead, or the lab's call) is sound."
+   ],
+   "verdict": "A without the lock (the pick): ready after small fixes, all inside the splice corner and none visible. One is blocking (P1): the shelf's notches stop at about y 7.4, where the 221-412's real entries are (K007: 2.8 above the base, not the drawn 8.9). That presses each conductor onto a cut edge of 1.0 sheet (UL 1598 5.14.1), and fixings_check and the section test the wrong place. Notches cut back to y 5.6 on the real entries pass fixings_check in a copy, lock on and off. Three are should-fix: the shelf's spot welds cannot be made (call TIG tacks), the lead hole leaves a 0.75 web at the U's corner (\u00d85.5 at y -54.0), and the splices' tie is too short, re-tied blind and not shipped for the site. A with the lock, today and B: the same canopy (A with the lock turned 105 deg), so the same four fixes apply; nothing in this lens differs."
+  },
+  "verdicts": {
+   "verdicts": [
+    {
+     "id": "P1",
+     "stands": true,
+     "severity_ok": false,
+     "reason": "Confirmed independently. I downloaded K007 myself (https://cdn.automationdirect.com/static/drawings/2d/221-412_K007-0000.pdf, a one-sheet SOLIDWORKS export) and rendered its end view at 2400 dpi (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b134/skeptic-splice-corner-and-code/dl/endview-1.png). Scaled on the 8.2 dimension, the width reads 13.08. The throat runs 0.75 to 4.67 above the base (outer 0.46 to 5.01), and the two openings' centers are \u00b12.82 from the housing's center. With the base on the web at y 4.6, the entries are at y 7.3 to 7.4 and x 2.7/8.3 and 16.3/21.9. WAGO's own photo shows the openings low, under the lever noses. The probe's volumes are plain geometry (half a \u00d82.4 disc x 1.0 = 2.262 mm3). Even at the throat's upper limit, a \u00d82.0 conductor (center at y 8.27 or less) overlaps the notch's back edge at y 7.4 (crystal.py:1048; callout :1348). fixings_check.py:70 and section_v12.py:74-77 still test y 8.9. I checked the 5.14.1 text in the 2018 copy, and it has no Class 2 exemption. Severity should be should-fix, not blocking. These conductors carry the driver's Class 2 output (24-42 V DC; crystal.py:1851-1856). UL 1598's own definitions put Class 2 circuits outside the risk of fire, and this voltage is under the 60 V dc shock limit. What is left is a listing nonconformity and a check that tests the wrong place. A local, invisible redraw fixes both. The coordinator rated this same kind of problem should-fix at V11: V12-6 (5.14.1 at the lead exit) and V12-1(b) (a real splice that did not fit). The fix as written is also incomplete (see missed)."
+    },
+    {
+     "id": "P2",
+     "stands": true,
+     "severity_ok": true,
+     "reason": "Confirmed with stronger data than the reviewer's T.O. figure, which it had not checked for steel. RWMA's low-carbon-steel spot-welding schedule, as CMW prints it (catalog p. 68, https://cdn.shopify.com/s/files/1/0085/0250/9628/files/CMW_resistance_weld_supply_catalog_red.pdf), gives these figures for a 0.040 in thinnest piece: electrode face up to 0.250 in (6.35), minimum contacting overlap 1/2 in (12.7), minimum weld spacing 3/4 in (19). The tab's flat is 4.0 x 5.0 (crystal.py:1044-1045). That is under a third of the overlap one weld needs, and two welds need 19 between them. Should-fix is right: a shop cannot follow the callout, and the shelf only locates the splices. On the fix, the tab's back vertical edge (y 6.6) sits 2.0 in front of the web, under the shelf's flat, and can be reached only through the 2 x 2 corner cut. Call the tacks on the front edge (y 10.6) and the bottom edge (z 20.6), which are open to the channel's front and bottom, or a laser stake weld through each flange from outside."
+    },
+    {
+     "id": "P3",
+     "stands": true,
+     "severity_ok": true,
+     "reason": "The geometry is confirmed. The \u00d86 hole at y -54.25 (crystal.py:1000) spans y -57.25 to -51.25. The inner wall ends at y -58 and the end wall's inner face is at -57 (:953-954), which leaves a 0.75 web in 1.0 sheet. The cutting cylinder runs x -9 to -6, so it also notches the end wall's end 0.25 deep, and the callout does not call this (:1329-1330). Should-fix holds under the coordinator's own rule for this corner (V12-1(i): no web narrower than the sheet is thick). It has no safety effect: the \u00d85.0 sleeve clears every edge by 0.25 or more, and its 0.3 wall meets 5.14.1(c)'s 0.25 (components.json:1105-1107). The reviewer's fix works: a \u00d85.5 hole at y -54.0 leaves a 1.25 web, gives the sleeve 0.25 a side, and keeps it 0.5 from both the end wall and the driver's end (y -51). Two leads need a bore at least twice their outside diameter. ERP's 300 V 18 AWG leads are about \u00d82.0 (UNVERIFIED), so the 4.4 bore is enough but not generous."
+    },
+    {
+     "id": "P4",
+     "stands": true,
+     "severity_ok": true,
+     "reason": "Confirmed. The drawn loop (crystal.py:1032-1034) is 78.0 at its mid-line. PLT.6SM-C is 71 long and 1.8 wide, with a 15 maximum bundle, about 47 round (https://be.farnell.com/en-BE/panduit/plt-6sm-c/cable-tie-71mm-pa66-natural-pk100/dp/1296958; https://uk.rs-online.com/web/p/cable-ties/8590539). So the class named in components.json:1099 cannot close the loop, and the row's '2.5 wide' contradicts PLT.6SM-C's 1.8. PLT1M-C (99 long, about 69 round) could not either; PLT1.5M-C could. NOTES 3 (5) (crystal.py:1826) and hemi_wiring.py:59 ask for 'a new tie', but the row ships three ties, all fitted at the factory. I checked 5.2.3's text; it also allows parts shipped separately and marked. One overstatement: re-tying is awkward, not blind. The pocket behind the web is open from below, between the lip's lower edge (z 34, crystal.py:1020) and the web, so the tie's path at z 35 to 38 can be seen and guided with pliers. A releasable tie, or a head in front, still fixes it."
+    },
+    {
+     "id": "N1",
+     "stands": true,
+     "reason": "Holds, and if anything is slightly optimistic. A straight line from the lip's tie to the window passes through the lip: at y -11.1 the line is at z 35.8, and the lip runs down to z 34 (crystal.py:1020). So the lead wraps under the lip's lower edge, and a splice draws out about 13.6 from y 8.9, or 15.1 from 7.4. While drawn out, the lead is also pulled over that edge of the 1.6 lip, which has only the general 0.2 break (crystal.py:1264)."
+    },
+    {
+     "id": "N2",
+     "stands": true,
+     "reason": "Holds. With the inside R 1.6, the flange's flat ends at y -7.9. That gives 156 x 3 / 4.9 = 95 N of prying and about 126 N per stud. The stud heads bear into the plate, not in PEM's pushout direction."
+    },
+    {
+     "id": "N3",
+     "stands": true,
+     "reason": "Holds. fixings_check.py:81 leaves out the whole 'ties' part, which joins the loop ties and the splices' tie (crystal.py:1011, :1035)."
+    }
+   ],
+   "verdict_ok": true,
+   "missed": [
+    "P1's fix as written is incomplete. The 1.6 shelf it calls optional is needed. (a) Strength: cutting the notches back to y 5.6 leaves a spine 1.0 wide in 1.0 sheet. In my beam check (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b134/skeptic-splice-corner-and-code/probes/shelf_spine.py), 6 N (tabs pinned) to 17 N (tabs welded rigid) pushed down on the splices takes the notched section to 170 MPa. V12's own 2.8 spine takes 16 to 48 N. The yield of A1008 CS type B, typically about 140 to 275 MPa, is UNVERIFIED. (b) UL 1598 5.14.1: the conductors still pass through notches in sheet under 1.1 and run about 0.2 under the shelf's underside. K007's throat is about 4.9 wide and 3.9 tall, so at the entry face a \u00d82.0 conductor can sit \u00b11.45 across and \u00b10.95 front to back. The 4.0 notch gives \u00b11.0 across and 1.8 to its back edge. The conductor is therefore not 'secured from contacting the edges', and 5.14.1's (a) to (c) still apply. V12 as drawn has the same exposure even at its drawn entry: an R 2 turn up from the z 25.4 run clears the notch's back lower corner by under 0.1. The fix should therefore make the shelf 1.6 sheet (over 1.1), with its notch edges broken 0.3 like the window's (crystal.py:1342), and lower the cord's run to z 24.8. With the reviewer's notches, this brings the strength back to V12's (15 to 44 N). A non-metallic shelf would also work."
+   ]
+  }
+ },
+ {
+  "lens": "mechanics-texts-and-build",
+  "crit": {
+   "verdict": "A without the lock (the pick): ready after small fixes. All five packages rebuild at baa93f1e17 with \"checks: ok; 0 clash(es)\". The BOMs and CSVs are byte-identical to the commit, the PDF text differs only in the issue date, and the lane's numbers hold (1611 / 1712 / 1693 / 1590 g, canopy 1048 g; top_check 9 and 111 mm3, lock 0.00 / 14.2 / 40.5). Nothing in this lens makes the lamp unsafe. The fixes are mostly callouts and texts, plus one small redraw: the shelf's tabs are too small for spot welds; the named tie cannot reach round the splices and no spare is shipped for the site; splice A's \"inner lever\" is the one holding the factory lead; \u00b11 deg ring clocking cannot be made; the American spelling misses about 19 words per set; the render default changes live frames and draws three different blacks; first-articles.md still tests COBs.\nA with the lock: the same, plus the lock's \u00d810.5 hole through the clamp ring cannot be lined up by thread clocking (needs about \u00b10.3 deg); match-drill each ring with its collar. The held For-later items stay.\nToday's top: the same, without the ring clocking item, plus V12-9. The left-hand thread does make the \"on\" turn and the cleaning check tighten the ring, but the \"off\" turn's stop now loosens it, so the row's \"never loosen it\" is wrong. Add A's and B's slip washer or a witness-mark test, and mark the parts LH.\nB: as A without the lock.",
+   "v12_status": [
+    "Checks (2): done. Five packages rebuilt from a copy of the tree, each 'checks: ok; 0 clash(es)'. bom.csv, bom.md, cutlist.csv, build.json (seconds aside) and the engine JSONs are byte-identical to baa93f1e17; the PDF text differs only in 'issue 2026-11-30'. weights.py: today 1611, A with the lock 1712 (0.84 off the axis), A without 1693, B 1590, canopy 1048 g. top_check lock on and off: every top comes off; wrong turns 9 mm3; control 111 mm3; lock 0.00 / 14.2 / 40.5 (today-as-built 'does NOT come off' is the old control). Logs: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b134/mech/logs/",
+    "Shared code (1): done and harmless to other products. build.py:62-71 runs only 'if tf:', and Product.text_filter defaults to None (model.py:160). No studio/products JSON can carry it; only the five Hemisphere product modules set text_filter=C._us. Hemisphere South (crystal-based, no filter) built with V11's and V12's fabkit gives byte-identical bom.csv, bom.md, checks.json, cutlist.csv and PDF text. Every change the filter makes to the four main sets: 'Aluminium'->'Aluminum' x10, 'aluminium mould'->'aluminum mold' x2, 'glass-fibre'->'glass-fiber' x2. v2 also gets anodised, centre, mould(s), aluminium and equalising changed. None of them is wrong.",
+    "V12-1(a) partly: the shelf is a separate part, but 'spot-welded (two welds a side)' on 4 x 6 tabs cannot be made, and its span is line-to-line with the flanges (F1).",
+    "V12-1(b) done: the shelf top at 27.6 to the plate at 48.4 is 20.8 against WAGO's 18.8. The splices are drawn 13.2 x 8.6 x 18.8 (CAD bounding box z 27.6 to 46.4).",
+    "V12-1(c), (d), (g) done in the CAD. Studs at (-1,-3) and (21,-3); the shelf ends at y 10.6 against the lever faces at 13.2; notches 3.6 wide, open at the front, back to y 7.4 (point probes). The room tests are the lane's fixings_check, not re-run.",
+    "V12-1(e), (h) done in every text: black 158 / red 170, against CAD routes of about 157 / 170. But 'outer entries' / 'inner lever' disagree with the CAD on splice A (F2).",
+    "V12-1(i) partly: the tie through two 1.3 x 3.0 web slots is drawn. The named tie class cannot make the 78 mm loop, and no tie is left for the site (F3).",
+    "V12-1(j), (k), V12-2, V12-3 done. Hand figures check: 546 / 10.24 = 53 MPa and 593 / 13.2 = 45 MPa; A1008 CS type B named; the upper strap's nut is 5.0 from z 22.",
+    "V12-4 partly: 99.4 +0.2/0 against 99.0 assembles at worst case. The U's corner relief has no size and is not drawn (F11). The brackets' cut-back gives 1.35 clear (CAD probe: material at x -38.1, none at -37.9).",
+    "V12-6 done: \u00d86 hole and a sleeve 5.0/4.4 x 26 drawn, with its row and callouts. The leads' size is to confirm (F12).",
+    "V12-8 partly: the crown's line is at 60 deg on every top in the CAD and callouts, and the A, B and today marks at 60, so 'lined up' means seated at nominal. DARK is on all three callouts; today's chamfer and groove are cut; NOTES 2 is per top, and the lock's text appears only on A with the lock. The \u00b11 deg ring clocking cannot be made (F4).",
+    "V12-9 partly: the left-hand sense is right for the 'on' turn and the check, but the 'off' stop now loosens the ring and the row overstates. The thread is makeable; mark it LH (F5). The thread class after anodizing is not stated (F6).",
+    "V12-11 partly: the filter is right and does not touch other products, but 10 'aluminium' in sheet heads and 9 'anodised' in bom.csv remain per set (F7). v2's sheet 1 reads SUPERSEDED and its four rows are frozen at v9 (prefix 'v2 RECORD'); driver, pins and plunger still print V10 texts (F12). weights.py and dome_pendant_topA.py's HEMI_LOCK_ON=1 are done.",
+    "V12-12 done in the CAD: \u00d88 x 4 nuts on the plate studs (canopy-studs z to 50); McMaster numbers still to confirm.",
+    "V12-13 partly: chair and cup ported; CANOPY=1 loads canopy-cad.stl, present for all four tops. The default CAP_BLACK=dielectric changes live frames, and the collar, carrier and stem stay in other blacks (F8).",
+    "V12-14 partly: prototype-list.md is in each package; PARTICULARS.md:24 and first-articles.md:21-22 and :156 are phase-cut only and -XL. first-articles.md's tests and schedule still name COBs (F9); PARTICULARS.md's other rows are COB-era (F10)."
+   ],
+   "findings": [
+    {
+     "id": "F1",
+     "severity": "should-fix",
+     "claim": "The splice shelf cannot be made as called. Its tabs are too small for 'two spot welds a side', and its span is line-to-line between the side flanges with no tolerance.",
+     "evidence": "The shelf solid (crystal.py:1043-1045) has tabs 1.0 thick, y 6.6 to 10.6 (4.0 wide) by 6.0 deep, including the R 1.0 bend. The callout (crystal.py:1344-1349) says 'spot-welded (two welds a side)', 'x -4.4 to 29 between the flanges', tabs 'on the flanges' inner faces'. It gives no tolerance, so the title block's sheet \u00b10.5 applies to both the shelf and the flange span (33.4). Resistance spot welds need the weld center at least 1.25 x the tip diameter from an edge (about 5 mm tip for 1.0 sheet, so about 12.5 mm of flange) and at least 10 t (10 mm) between welds: https://www.twi-global.com/technical-knowledge/faqs/faq-how-can-i-minimise-weld-splash-for-resistance-spot-weld-quality-and-safety-reasons , https://ahssinsights.org/tag/rsw-heat-balances/ , and 9/16 in minimum overlap for 18 ga: https://metalformingmagazine.com/public/images/2018/06/digital/files/basic-html/page42.html . A 4 x 6 tab takes neither one weld nor two. At \u00b10.5 the shelf is up to 1.0 too long to drop in, or leaves up to 1.0 of gap.",
+     "fix": "Call a TIG or laser tack on each tab: one fillet about 3 long on the tab's lower edge to the flange. Or use one \u00d82.4 blind rivet per tab, the tab grown to about 10 x 10. Tolerance the tabs' outer faces 33.4 -0.2/-0.6 and clamp each tab to its flange for the weld. Update the splice-shelf callout and the part note at crystal.py:1203."
+    },
+    {
+     "id": "F2",
+     "severity": "should-fix",
+     "claim": "The texts' 'inner lever / outer entries' disagree with the CAD on splice A. Read naturally, they send the installer to the lever that holds the factory-inserted black lead.",
+     "evidence": "The LED leads go to ENT_['A'][1] = x 8.75 and ENT_['B'][1] = 22.35 (crystal.py:1003). The cord's conductors go to ENT_['A'][0] = 2.25 and ENT_['B'][0] = 15.85 (crystal.py:1068). The four entries in a row along x are therefore cord, black, cord, red. section_v12.py's cut at y 8.9 shows the same. The texts say: NOTES 3 (5) 'open each splice's inner lever' (crystal.py:1824); NOTES 8 'inserted into the outer entries' (crystal.py:1856); hemi_wiring.py:40 '(outer entries)' and :58 'Open each splice's INNER lever'; the driver row (components.json:887) and splice row (:1054) say the same. On A, the middle-of-the-row lever is the black lead's (x 8.75); the cord's entry is the row's end (x 2.25). The texts are consistent only if 'inner' means 'nearer the canopy's axis', which nothing says. Class 2, so this is an installation error, not a shock risk.",
+     "fix": "Either swap A's two wires in the CAD (black LED lead into x 2.25, the plain conductor into 8.75, A's slack loop and lip slots moved with it), so the LED leads take the two end entries and the cord the two middle ones, and re-run fixings_check. Or keep the CAD and replace 'inner/outer' in NOTES 3 (5), NOTES 8, both rows, the diagram and the section caption with 'open the splice's empty lever; the LED lead's lever stays shut', plus a four-lever sketch on the diagram."
+    },
+    {
+     "id": "F3",
+     "severity": "should-fix",
+     "claim": "The named tie cannot go round the two splices, its stated width contradicts the named part, and no tie is supplied for the re-tie that NOTES 3 (5) and the diagram ask the installer to make.",
+     "evidence": "hemi-ties (components.json:1096-1104): 'three miniature nylon 6.6 cable ties, 2.5 wide (Panduit PLT.6SM-C class...)', all fitted at the factory. PLT.6SM-C is subminiature: 1.8 wide x 0.8 thick, 71 long, bundle up to 0.6 in (15 mm), about 47 mm round (https://steinerelectric.com/Catalog/Wire-ConnectorsTermination-And-Management/Cable-TiesStraps-And-Accessories/Miniature-Cable-Ties/Panduit-PLT-6SM-C-Pan-Ty-PLT-Subminiature-Cable-Tie2-8-in-L-x-0-07-in-W-x-0-03-in-THKNylon-6403). The splices' tie drawn at crystal.py:1032-1034 runs x -2.1 to 26.7, y 2.0 to 14.2, about 78 mm round, plus its head behind the web. The LED loops (about 25 mm round) fit it. NOTES 3 (5) (crystal.py:1825-1826) and hemi_wiring.py:59 say 'fit a new tie round both', but the qty-3 row leaves none loose. The web's tie slots sit 0.5 from the side flanges' bend tangent, closer than about 2.5t + R, so they will distort in forming.",
+     "fix": "Name two ties. For the two LED loops: PLT.6SM-C or equal. For the splices: a miniature tie (2.5 wide, about 1.0 thick) about 140 long, rated for a bundle of 25 or more (Panduit's PLT1.5M class, UNVERIFIED). Ship one or two loose in the installation bag and say so in the row, NOTES 3 (5) and the diagram. Check the strap's thickness against the 1.3 slots after forming, or cut the slots 1.5 wide."
+    },
+    {
+     "id": "F4",
+     "severity": "should-fix",
+     "claim": "A's and B's 'thread start clocked \u00b11 deg' cannot be made on separately made parts. Checkable on a fixture, yes; makeable, no. On A with the lock, the lock's \u00d810.5 hole through the ring cannot be lined up this way at all.",
+     "evidence": "The clamp callout (crystal.py:1293-1295): 'its start clocked to the collar's \u00b11 deg ... so screwed down to the collar's shoulder it lands at one angle'. At 1.5 pitch, 1 deg of turn is 4.2 \u00b5m of axial travel. The ring stops where its face meets the shoulder with its bearing flank on the collar's, and each flank moves axially by 0.289 x its pitch-diameter error. The 6g / 6H pitch-diameter tolerances for M96 x 1.5 (about 0.150 and 0.200 by ISO 965-1's tables as recalled, UNVERIFIED) allow about 0.10 of flank shift, about \u00b112 deg. The anodize on the shoulder, the ring's face and both flanks adds a few degrees. A fixture keyed into the 7-wide entry with a \u00b10.9 window at r 52 could check it, but most pairs would fail. With the lock, the ring's \u00d810.5 hole (crystal.py:1296) passes the lock's M10 body with 0.25 radial clearance, so it needs about \u00b10.3 deg. NOTES 2's '(from below the clamp ring hides them)' is also only half right on A and B: from below, the shade's band hides the ring's own mark.",
+     "fix": "Make each ring and collar a serialized pair. Run the bare ring down to its shoulder at the set torque, cut its mark at 60 deg from the keyed entry, offset by the shift measured on the first article after anodizing, and keep the pair together through anodizing. Call \u00b13 deg (\u00b12.7 sideways), checked on a fixture keyed to the entry. For the lock, drill the \u00d810.5 and its spot face in the assembled pair, or open it to \u00d812. Alternatively, cut A's and B's mark on the collar's chamfer as on today's top. Reword NOTES 2's parenthesis to 'from below the shade and the clamp ring hide them'."
+    },
+    {
+     "id": "F5",
+     "severity": "should-fix",
+     "claim": "V12-9 (today's top only): the M96 x 1.5 LH thread does make the 'on' turn and the cleaning check tighten the ring. It also makes the 'off' turn's stop loosen it, so the ring row's 'never loosen it' is wrong.",
+     "evidence": "The ring tightens by moving down. With an LH thread that is counter-clockwise from above, which is clockwise from below, the 'on' direction. At each stop and through each turn, the pins, the detent and the PEEK land hold the collar while the hand turns the shade, and the outer silicone drags the ring with the shade, so the ring sees the hand's twist relative to the collar. 'On' and the check (clockwise from below) now tighten it. The 'off' turn, 'counter-clockwise, seen from below, to the stop' (NOTES 2), and the counter-clockwise twist NOTES 2 forbids now loosen it. crystal.py:530-531 says 'never loosen it'. Hand estimate, all \u03bc UNVERIFIED: the thread resists about (47.5 x 0.15/cos 30\u00b0 \u00b1 0.24) F \u2248 8F N mm (\u03bb 0.29 deg, so nearly the same both ways); the silicone grips about 0.7 x 53 F \u2248 37F; so the ring follows the shade. Today's ring has no slip washer, so most of the maker's torque goes into the band's drag on the silicone, leaving F at roughly T/45 mm. A user's twist of about the maker's torque can then slip the ring. Tightening slips limit themselves (F rises); loosening slips feed on themselves. Makeability: LH single-point threading is a routine CNC lathe cycle with an LH insert or holder, at no real premium. M96 x 1.5 LH go/no-go gauges are special order; a master collar can serve as the functional gauge. Neither part is marked LH.",
+     "fix": "Add A's and B's 0.25 PTFE slip washer (hemi-slip-washer, the outer gasket at 0.75) under today's band. It passes at most about 0.1 x F x 53 \u2248 5F, under the thread's about 8F, so the shade cannot turn the ring either way. Or keep only the LH thread: correct the row to 'the off turn's stop twists it the loosening way', and add to prototype-list.md a witness line across ring and collar, checked unmoved after 200 swaps and 200 checks. Engrave 'LH' on both parts' hidden faces."
+    },
+    {
+     "id": "F6",
+     "severity": "should-fix",
+     "claim": "The M96 x 1.5 6g/6H threads are called on parts that are both black anodized, with no allowance for the coating. Before or after anodizing is not stated, so a coated pair can bind. This applies to every top, the pick included.",
+     "evidence": "The callouts give 'M96 x 1.5 ... 6g' on the collar and '6H' on the ring (crystal.py:1288-1295); both parts are 'black anodised' (part notes at crystal.py:513 and :523). A Type II black coat of about 10 to 20 \u00b5m builds about 5 to 10 \u00b5m per surface. On a 60 deg thread that is about 4 x the buildup on pitch diameter: about +20 to 40 \u00b5m on the collar and -20 to 40 \u00b5m on the ring, against 6g/6H's 32 \u00b5m minimum allowance (ISO 965-1 fundamental deviation g, UNVERIFIED). The canopy's M4 already carries 'TAPPED AFTER ANODIZING'; the M96 has no such note.",
+     "fix": "Write '6g / 6H after anodizing; cut 6e / 6G before a 10 to 15 \u00b5m coat', or 'mask both threads'. Prove the fit on the first article."
+    },
+    {
+     "id": "F7",
+     "severity": "should-fix",
+     "claim": "American spelling does not cover everything the packages print, contrary to V12.md:108-110.",
+     "evidence": "Rebuilt PDFs: '5. collar: lathe, aluminium; 88 cm3 each', 10 times in each main set and 6 in v2. drawings.py:1039 prints the raw material key m.material, which the filter cannot touch (the filter covers library rows, material titles and notes only, build.py:62-71). bom.csv's finish column prints 'anodised' 9 times in each main set and 6 in v2 (bom.py:34 and :52, finish=p.finish). v2 also prints 'catalogue' x2, 'LEVELLING' and 'mains' (not in _US, crystal.py:1374-1378). The same PDF lists 'Aluminum 6061' in its parts list. Scan: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b134/mech/scripts/brit.py.",
+     "fix": "Apply getattr(product, 'text_filter', None) to the printed string at drawings.py:1039 and :1007 and to the finish column bom.py writes, leaving the keys alone. Add ('catalogue','catalog'), ('LEVELLING','LEVELING') and ('Levelling','Leveling') to _US. Correct V12.md:109-110."
+    },
+    {
+     "id": "F8",
+     "severity": "should-fix",
+     "claim": "A default render setting changed: re-running any live Hemisphere frame without new flags changes its black hardware. The new 'anodized black' also reaches only 4 of the 7 black-anodized parts, so pass v2 would show three different blacks, and today's mark would render on the old metallic black.",
+     "evidence": "lamp_site.py:233 defaults CAP_BLACK to 'dielectric' (#2C2C2D, metallic 0, IOR 1.55, roughness 0.42), drawn on the clamp, crown, gland and hub (:385-386) and the CANOPY=1 canopy (:466, :469). Every frame RERENDER.md lists, including the other lane's bar frames made through hemisphere(), changes look on re-render, before prototype item 6's sample check that RERENDER.md says comes first. The collar keeps its own black: base 0.012 dielectric by default (:406), or metallic 0.008 / 1.0 / 0.38 with HEMI_COLLAR_CAP=1 (:408-412), which pass v2 sets (RERENDER.md:26). The carrier and stem stay SC.anodised(), #232326, metallic 0.85 (lamp_site.py:226, :470-471; strata/scene.py:299-301). The CAD calls all seven 6061 black anodized. Today's mark is on the collar, so pass v2 would draw it on the metallic black that hid it. CANOPY=1, the live in-use picture's flag (RERENDER.md:283), now loads the CAD canopy; that change is intended. The chair and cup changes restore the live picture.",
+     "fix": "Default CAP_BLACK to 'metal' until item 6 signs off, and have pass v2 set CAP_BLACK=dielectric. Drive the collar's b1 (both branches) and the carrier and stem from the same switch, so all anodized parts share one black. List CAP_BLACK with pass v2's flags in RERENDER.md and tell the bar lane."
+    },
+    {
+     "id": "F9",
+     "severity": "should-fix",
+     "claim": "launch/first-articles.md now orders ring boards but still tests and schedules COBs.",
+     "evidence": "first-articles.md:21-22 orders three ring boards and the -XL. But :26 ('Driver headroom: Each of the three COBs ... COB voltage at least 24.5 V at 85 \u00b0C'), :27 ('the COB's Tc point'), :72 ('on bought COBs and drivers') and :99 ('Order 3 COBs') are unchanged. The ring board runs about 33 V (driver row, components.json:887), and that row asks for a bench check of the two strings' current share, which no test covers.",
+     "fix": "Rewrite the Driver headroom row for the ring boards: both strings' voltage cold and at temperature against the 24-42 V window, and the two strings sharing current within \u00b15 %, at 108, 120 and 132 V. Use the board's Ts point in the closed-shade test. Change :72 and :99 to ring boards."
+    },
+    {
+     "id": "F10",
+     "severity": "note",
+     "claim": "PARTICULARS.md:24 is now right (phase-cut only, -XL), but its neighboring Hemisphere rows still describe the COB build, so the sheet contradicts itself.",
+     "evidence": ":24 speaks of the ring board at about 33 V, while :21 (575 lm, Vero 10), :23 (the COB's cut-off), :25 (JA8 at 2700 K), :27 ('26 V DC', 'the COB's 23.0 to 26.9 V') and :28 ('quarter-turn bayonet') describe the COB build.",
+     "fix": "Mark those rows 'COB build (v2's record)', or bring them to option 3 (about 1,000 lm, CCT per tint, about 33 V, lift-turn-lower), and tell the site lane."
+    },
+    {
+     "id": "F11",
+     "severity": "should-fix",
+     "claim": "V12-4: the fold-to-U fit works at worst case, but the U's corner relief has no size and is not drawn, and an unrelieved corner holds the U off the wall by more than its locating float.",
+     "evidence": "The folds are 99.4 +0.2/0 (crystal.py:1321) against the U's 99.0 under the general \u00b10.5. Worst case is 0.1 of interference, which the 16 x 17.6 x 1.0 fold absorbs (about 215 N/mm at its tip), or 0.55 a side of gap that the joint screws close. That is fine. But tray-u says only 'its four outer vertical corners relieved for the outer wall's folds' R 1.0' (crystal.py:1328); the CAD draws square corners, and only the two corners at x -34 meet the folds. An unrelieved corner on an R 1.0 to 1.3 fold radius stands the U 0.4 to 1.3 off the wall. That exceeds the 0.2 radial float of its \u00d83.4 hole on the stud at (-21, 46.3) and of the joint screws, against general \u00b10.5 hole positions across bends. Brackets: 1.35 clear nominal and 0.35 or more at \u00b10.5 on both parts; fine.",
+     "fix": "Call 'a 1.5 x 45 chamfer on the U's two vertical corners at x -34, the full height of the folds' and draw it. Hold the tray's four locating holes \u00b10.15 to their bends, or open the U's stud hole to \u00d84."
+    },
+    {
+     "id": "F12",
+     "severity": "note",
+     "claim": "Small text and number gaps: v2's other shared rows are not frozen, two printed weights are stale, the LED leads' size behind the sleeve is uncited, and the filter could break URLs or part numbers in future.",
+     "evidence": "(a) v2's driver, pins and plunger rows print V10 texts. The plunger row, for example, says 'its ball clicking into a \u00d83.1 dimple', and v2's collar has no dimple (cut only with white_split and fixings). Compare the bom.csv at 51177db6 with baa93f1e17. (b) NOTES 9 (3) says '2.6 to 2.75 kg' (crystal.py:1874-1875), but A with the lock is now 2.761 kg; INSPECTION's '1.65 to 1.73 kg' (crystal.py:1831) predates the 1048 g canopy. (c) The LED leads are drawn \u00d82.0 through the sleeve (crystal.py:1008, r=1.0) and the input leads \u00d82.4. The sleeve's 'about 4.5 inside' takes two \u00d82.0 but not two \u00d82.4. ERP's lead size is uncited (UNVERIFIED; the datasheet could not be reached). (d) build.py:64 rewrites every string field of every library row, including url and model (part numbers). Nothing is broken today, but a 'colour', 'centre' or 'aluminium' in a future URL or part number would be silently changed.",
+     "fix": "(a) Freeze those three rows as -v9 rows too. (b) Print '2.6 to 2.8 kg' and recompute the shade-off weight (about 1.66 to 1.74 kg). (c) Cite ERP's LED lead gauge and outside diameter, and size the sleeve's inside at 2 x OD + 0.3 or more. (d) In build.py, skip the 'url' and 'source' fields, and any part-number field, when filtering."
+    }
+   ]
+  },
+  "verdicts": {
+   "verdicts": [
+    {
+     "id": "F1",
+     "stands": true,
+     "severity_ok": true,
+     "reason": "Confirmed at crystal.py:1044-1046. Each tab is 4.0 wide (y 6.6 to 10.6) and 6.0 deep below the flat. With the R 1.0 bend, only about 5.0 of flat face meets the flange (probes.py). Resistance spot welds in 1.0 sheet need about a 5 mm electrode face and 10 mm or more between welds, so even one standard weld would land on the tab's edges. 'Two welds a side' (crystal.py:1203, :1344) cannot be made as called. Embossed projection welds might work, but they are neither called nor drawn. The line-to-line span point is weaker: the 6-deep tabs flex at their bends and the welder fixtures them, so a tolerance there is optional. Should-fix is right: the callout cannot be built, but nothing is unsafe."
+    },
+    {
+     "id": "F2",
+     "stands": true,
+     "severity_ok": false,
+     "reason": "The geometry is confirmed. The entries in a row are cord 2.25, black 8.75, cord 15.85, red 22.35 (crystal.py:994, :1003, :1068), and the section caption reads 'inner: the cord; outer: the LED leads'. But the texts do not strictly disagree with the CAD. 'Inner' as nearer the canopy's axis (x 0) fits both splices, and that is how the code comment uses it (crystal.py:992). Read as 'the middle of the row', A's inner lever is the black lead's. So the ambiguity is real and the rewording is cheap ('open the lever of the empty entry'). The severity is a nit, not should-fix. The splices are wired drawn out and in hand, where the one entry already holding a wire is unmistakable, and the texts already say 'do not take them out'. A wrong lever is a Class 2 nuisance, not a hazard."
+    },
+    {
+     "id": "F3",
+     "stands": true,
+     "severity_ok": true,
+     "reason": "Verified. PLT.6SM-C is 71 long and 1.8 (0.070 in) wide, for bundles up to 15.24 mm (Digi-Key https://azcus.digikey.com/en/products/detail/panduit-corp/PLT-6SM-C/280029; Farnell 1296958). That is about 48 round at most, against the splice tie's 78 (crystal.py:1032-1034; probes.py). The row's '2.5 wide' (components.json:1099) contradicts the named part's 1.8. PLT1.5M-C (142 long, 0.098 x 0.043 in strap, bundles to 31.8 mm, about 100 round; https://steinerelectric.com/Product/Panduit-PLT1-5M-C-Pan-Ty-PLT-Miniature-Cable-Tie5-6-in-L-x-0-098-in-W-x-0-043-in-THKNylon-6248) would reach. Its 1.1 strap in the 1.3 slots leaves 0.2, so the slot distortion matters. The row orders all three ties 'fitted at the factory', yet NOTES 3 (5) (crystal.py:1826) and hemi_wiring.py:59 ask the installer for a new one, and the splices have no other hold (components.json:1054: 'there is no push fit')."
+    },
+    {
+     "id": "F4",
+     "stands": true,
+     "severity_ok": true,
+     "reason": "At P 1.5, 1 deg is 4.2 um of axial travel (0.91 sideways at r 52). The 6g + 6H pitch-diameter tolerances for M96 x 1.5 (about 0.150-0.160 plus 0.200-0.212) spread the bearing flank by 0.10 to 0.107 axially (0.289 x the pitch-diameter error), about +-12 to 13 deg (probes.py). The anodize on the shoulder, the ring's face and the flanks shifts it further. So the +-1 deg at crystal.py:1293-1294 can be checked on a fixture, but most pairs would fail it. A serialized pair, match-marked with the first article's post-anodize offset, is the practical route. The lock's \u00d810.5 hole for an M10 body (crystal.py:1296) allows only 0.25 radial, about +-0.29 deg, so match-drill it in the pair. That problem dates from v7, and V12's callout now makes it explicit. One caveat on the reviewer's alternative: a mark on A's and B's collar may not be visible, because the collar's top sits within the crown's \u00d8100.4 hole (crystal.py:526-527) (UNVERIFIED)."
+    },
+    {
+     "id": "F5",
+     "stands": true,
+     "severity_ok": true,
+     "reason": "The physics is confirmed. The ring tightens by moving down: the V12 list's V12-9 says clockwise-from-below loosened the right-hand ring. So the left-hand thread tightens on clockwise from below (the 'on' turn and the check) and loosens at the 'off' turn's stop and on the forbidden counter-clockwise twist. Thread friction is about 8.2F, the lead term 0.24F and the silicone's drag about 37F (probes.py; friction coefficients UNVERIFIED), so the ring follows the glass whenever the hand twists against a stopped collar. The note at crystal.py:530-531 is literally true for the two actions it names. What is wrong is the implied claim that the ring is now safe. The left-hand thread is still a net gain over V11, because the deliberate check now tightens. Should-fix for today's top only is right. The PTFE slip washer (it passes about 5.3F, under the thread's 8F) is the robust fix; a witness-mark test is the minimum."
+    },
+    {
+     "id": "F6",
+     "stands": true,
+     "severity_ok": true,
+     "reason": "Confirmed. The collar is called 'M96 x 1.5 ... 6g' and the ring '6H' (crystal.py:1288-1295). Both are black anodized, with no thread allowance or masking note. The canopy's M4 does say TAPPED AFTER ANODIZING (crystal.py:1310). On a 60 deg thread the pitch diameter changes by 4 x the build-up per surface. A build-up of 5-10 um gives 40-80 um in total, against 6g/6H's 32 um minimum allowance (probes.py). Parts machined near mid-tolerance will usually go together, so the problem bites at the go limits. On A and B, a bound thread stops the ring short of its shoulder at the maker's torque, so the squeeze comes out wrong. This predates V12 (V11 had it) and applies to the pick."
+    },
+    {
+     "id": "F7",
+     "stands": true,
+     "severity_ok": true,
+     "reason": "Confirmed with pdftotext on the committed PDFs. 'aluminium' prints 10 times in each main set and 6 times in v2 (e.g. '5. collar: lathe, aluminium; 96 cm3 each'). The bom.csv finish column prints 'anodised' 9 times in each main set and 6 times in v2. v2 also prints 'catalogue' twice, 'LEVELLING' and 'mains'. V12.md:108-110 claims American spelling over everything printed, so the record misdescribes the packages. To a shop it is cosmetic. I also checked the filter for damage: no artifacts such as 'centerd' in any printed output."
+    },
+    {
+     "id": "F8",
+     "stands": true,
+     "severity_ok": true,
+     "reason": "Only partly stands. The three blacks are confirmed. The 'cap' dielectric (#2C2C2D) is on the clamp, crown, gland, hub and canopy (lamp_site.py:233-241, :385-386, :466-469). The collar has its own b1: 0.012 dielectric, or metallic 0.008/1.0/0.38 under HEMI_COLLAR_CAP=1, which pass v2 sets (RERENDER.md:26 at renders/2026-11-24/barkhorn/lamp-site/pass2; lamp_site.py:406-412). The carrier and stem are SC.anodised: #232326, metallic 0.85 (lamp_site.py:470-471; strata/scene.py:299-301). The CAD calls all seven parts black anodized 6061 (crystal.py:1106-1133). Under 'a bad job at looking real is the worst case', that is a should-fix. The other half does not stand. V12-13 decided the dielectric black, and the old metallic black is the known-wrong one, so switching the default back to metal would undo a decided item. The better fix is to put every anodized part under one switch and tell the bar lane."
+    },
+    {
+     "id": "F9",
+     "stands": true,
+     "severity_ok": true,
+     "reason": "Confirmed. first-articles.md:21-22 order ring boards and the -XL. But :26 still tests 'Each of the three COBs ... COB voltage at least 24.5 V at 85 \u00b0C', :27 names 'the COB's Tc point', :72 says 'bought COBs' and :99 'Order 3 COBs'. The driver row (components.json:887) asks for a bench check of the two strings' current share, and no test carries it. The V12 list's V12-14 said 'it still plans a COB bench', yet only the bench line changed."
+    },
+    {
+     "id": "F10",
+     "stands": true,
+     "severity_ok": true,
+     "reason": "Confirmed by the diff a56c5b8bd6..baa93f1e17: only PARTICULARS.md:24 changed. Beside it, :21 (575 lm, Vero 10), :23 (the COB's cut-off), :25 (JA8 at 2700 K) and :27 (26 V DC, the COB's 23.0 to 26.9 V) still describe the COB build. A note is the right severity; the file belongs to the site lane."
+    },
+    {
+     "id": "F11",
+     "stands": true,
+     "severity_ok": false,
+     "reason": "The relief has no size and is not drawn: the tu boxes at crystal.py:952-955 are square. 'Four outer vertical corners' (crystal.py:1328) is also wrong, because only the two at x -34 meet the folds, which run x -34 to -18. But the callout already orders the relief, and a sheet-metal shop will cut it. The reviewer's '\u00b10.5 hole positions' is also wrong: SM_ holds hole positions to \u00b10.2 (crystal.py:1264-1265). With the relief cut as called, the 0.2 float is enough. This is a nit (give the relief a size and say two corners), not a should-fix."
+    },
+    {
+     "id": "F12",
+     "stands": true,
+     "severity_ok": true,
+     "reason": "Partly stands. (a) Confirmed: v2's bom.csv plunger row (line 29) says 'its ball clicking into a \u00d83.1 dimple', but the dimple is cut only with white_split and fixings (crystal.py:436). (b) Trivial: 1712 + 1048 = 2760 g against the printed '2.6 to 2.75'. (c) Resolved, no change needed. ERP's ESS series datasheet (Rev. Sept 2019, section 13) gives '18 AWG on power leads ... 105\u00b0C ... All the wires, on both input and output, have a 300 V insulation rating' (https://assets.sourcengine.com/datasheets/86a5e39b-d29f-46f4-b1c6-24c7c1a83cf7.pdf). That is about \u00d82.0-2.1, so two leads fit the 4.4 drawn and the about 4.5 named inside diameter, and the drawn \u00d82.0 is right. (d) Speculative: in components.json the only non-model string field matching a filter pattern is the Ortofon row's 'note'. No Hemisphere url or part number is touched."
+    }
+   ],
+   "verdict_ok": true,
+   "missed": [
+    "SHOULD-FIX (texts and assembly; the pick and every top): the LED leads' slack is locked above their own factory ties. Each slack loop is tied round both legs and through the lip at z 36.5 to 39 (crystal.py:1001-1012). Below that tie each lead has 38.8 to its entry, which is exactly its seated route. With the ties cinched, as a factory fits them, a splice therefore draws out only about 12, on a taut lead (probes.py). The loop's 24 to 28 of detour sits above the tie and can be used only if the tie is cut or left loose. NOTES 3 (5) (crystal.py:1823-1824), the splice row (components.json:1054) and the diagram (hemi_wiring.py:57) all credit 'the conductors' fold' with about 20. But the cord's conductors do not tether the splices before they are wired, and on a service visit the LED leads are still the short ones. As drawn, the lip ties are loose (0.2 / 0.7 clear), but no text says so. Fix: say the lip ties are loose retainers the leads slide through, or add 'cut the two lip ties too' and ship spares with F3's longer tie. Run prototype item 5(c) with the ties as fitted. This undercuts V12-1(f)'s purpose: wiring in hand and pushing the splices back.",
+    "SHOULD-FIX (texts; F9's neighbor): the alternate driver is still COB-era. first-articles.md:22 keeps the EPtronics LD6W120-36-C0170-TL 'so the alternate can be swapped in the same hour'. The driver row's 'alternate' (components.json:893) still reads '22-36 V (a comfortable window for 24.5 V) ... about 560 lm'. The ring board runs about 33 V a string (12 x about 2.75 V, components.json:878), so the alternate's 36 V ceiling leaves about 3 V, and less for a high-Vf bin cold (UNVERIFIED). Either bench-test the alternate against the board's cold Vf or drop it.",
+    "NIT (buildability): the web's window starts at x -2.5 (crystal.py:1026). That is 0.3 from the left side flange's bend tangent (inner face x -4.4 + R 1.6 = -2.8), closer than the tie slots F3 flags (0.5). It spans z 22 to 27, the height where the shelf's left tab (z 20.6 to 26.6) is welded to that flange, so expect the flange to distort there in forming. Cut the window after forming, or add a bend relief. The cord's conductor A crosses the web at about x -0.7, so the window cannot simply move right by much.",
+    "COVERAGE: the reviewer reported nothing on V12-5, V12-7 or V12-10. Checked here, they hold apart from the slack item above. The strap's D (6.6 wide, 5.0 deep) is 28.3 mm2: a 6.0 cord (28.3) loses nothing and a 6.5 cord (33.2) loses 14.7 %. In the cord step, the mark sits at z 7, which is 43 below the plate's top at z 50, and the jacket ends at z 24, 17 above it. Cutting about 70 above the mark leaves 53 of conductor, against seated routes of about 40 (A) and 48 (B) including 11 in each entry. Drawn out, the cord's conductors reach farther than the LED leads, so the LED leads are what limit it. fixings_check was not re-run, per the brief."
+   ]
+  }
+ }
+]
