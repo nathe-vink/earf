@@ -89,6 +89,11 @@ VOTIVE_OUT = {'fixed9'}
 # both lamps now aim at Mantle's body: mantle-front at its centre, track-mantle (whose 9-degree pool is wider than
 # Mantle) at its right half, which keeps all of Mantle in the pool and the throw 2 degrees outside it
 AIM = {'fixed9': {'mantle-front': [8.083, 4.252, 1.12], 'track-mantle': [8.243, 4.227, 1.12]}}
+# round 4 (1 Dec, the critic): the two spilled over the bottom band, the stack and the counter, and greyed the vinyl at
+# its grazing angle: track-mantle narrowed to Mantle's footprint at its centre, mantle-front lowered to the plinth's
+# height and aimed at its front, off the platter
+LIGHT_SET = {'fixed9': {'track-mantle': {'target': [8.083, 4.252, 1.12], 'spread_deg': 12, 'irradiance': 8.0},
+                        'mantle-front': {'position': [9.15, 2.81, 1.20], 'target': [8.163, 4.08, 1.095], 'irradiance': 10.0}}}
 
 
 def mantle(s, name, log):
@@ -124,6 +129,8 @@ def mantle(s, name, log):
                 log.append(f'light {k} re-aimed at Mantle from where it is')
             if k in AIM.get(name, {}):
                 L['target'] = list(AIM[name][k]); log.append(f'light {k} aimed at Mantle\'s body {L["target"]}')
+            if k in LIGHT_SET.get(name, {}):
+                L.update(LIGHT_SET[name][k]); log.append(f'light {k} set {LIGHT_SET[name][k]}')
     if name != 'mantle-bar':
         return
     c0 = (OLD[0] + _rot(*MANTLE_MID, MANTLE_RZ)[0], OLD[1] + _rot(*MANTLE_MID, MANTLE_RZ)[1])
@@ -285,7 +292,7 @@ def _half_height(size, rot):
 # surface (the second 1.5 mm higher); the eased cube's lowest vertex and a lathe glass's floor (0.6 mm over the
 # assumed) had left cubes up to 3.7 mm in the air. (frame, glass x, glass y, cube) -> dz in mm
 ICE_TRIM = {('fixed9', 8.12, 3.99, 0): -0.63, ('fixed9', 8.12, 3.99, 1): -1.4,
-            ('fixed9', 7.8, 3.95, 0): -0.4, ('fixed9', 7.8, 3.95, 1): -1.0}
+            ('fixed9', 8.55, 4.42, 0): -0.4, ('fixed9', 8.55, 4.42, 1): -1.0}
 # the lathe drinks (the same two glasses in the other frames): floating -0.54 / -1.2, resting -2.7 / -3.4
 for _n, _f, _r in (('bar-hero', (6.12, 4.04), (6.44, 4.15)), ('bar-backbar-portrait', (8.12, 3.99), (8.31, 4.13)),
                    ('bar-pendants', (6.9, 4.04), (7.09, 4.18))):
@@ -410,12 +417,13 @@ def builds(s, log):
             b['def'] = 'studio/products/barkhorn-cloud.json'; log.append('Tropos from the current cloud build (the scratch detail package is gone)')
 
 
-# round 2 (1 Dec): the 30 mm drink 1.41 m out along the view (it stood 1.02 m out, cut by the bottom edge through its
-# liquid), between the throw (7 cm) and Mantle (12 cm), whole in frame: right of the sleeve stack (y 4.23-4.59, its
-# boards' origin their front edge) the counter ends before 1.15 m out. The throw 18 cm left in all (its right edge 2
+# round 4 (1 Dec): the 30 mm drink 1.18 m out along the view (round 2: it stood 1.02 m out, cut by the bottom edge
+# through its liquid; round 3: at (7.80, 3.95) under the red Core's ball in the image), right of Mantle where the
+# sleeve stack stood (now out of fixed9), 22 cm from Mantle, 2.8 degrees outside both its beams, whole in frame. The throw 18 cm left in all (its right edge 2
 # degrees outside mantle-front's and track-mantle's pools) and folded shorter (legs 24/20/14 cm) to stay 4 cm clear of
 # the red Core
-FIXED9_MOVES = {'stack_x': 8.55, 'drink30': ((8.31, 4.13), (7.80, 3.95)), 'throw_dx': -0.18, 'throw_legs': [0.24, 0.2, 0.14]}
+FIXED9_MOVES = {'stack_x': 8.55, 'drink30': ((8.31, 4.13), (8.55, 4.42)), 'throw_dx': -0.18, 'throw_legs': [0.24, 0.2, 0.14],
+                'stack_out': True}
 
 
 def fixed9_props(s, log):
@@ -423,7 +431,10 @@ def fixed9_props(s, log):
     throw 4 cm left; each still on the flat top."""
     for p in s['set']['props']:
         bds = [b for b in (p or {}).get('boards', []) or [] if b.get('rot', [0])[0] == -90.0 and abs(b['y'] - 4.25) < 0.02]
-        if len(bds) == 4:
+        if len(bds) == 4 and FIXED9_MOVES.get('stack_out'):
+            p['boards'] = [b for b in p['boards'] if b not in bds]
+            log.append('sleeve stack out of fixed9 (round 4: cut by the bottom edge and lit, the brightest thing in frame)')
+        elif len(bds) == 4:
             dx = FIXED9_MOVES['stack_x'] - bds[0]['x']
             for b in bds:
                 b['x'] = round(b['x'] + dx, 4)
