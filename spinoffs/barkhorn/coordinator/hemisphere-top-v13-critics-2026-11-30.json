@@ -1,0 +1,108 @@
+{
+ "crit": {
+  "verdict": "V13 does what the list asked. Nothing in it makes the lamp unsafe or breaks another product. All five packages rebuild clean, and fixings_check and top_check pass with the lock on and off. The entries match K007 within 0.2, and cord B clears the black LED lead by 0.200, as the lane claims. A without the lock is ready after three cheap fixes. (1) Each serialized ring and collar needs an engraved number (V13-8). (2) The lead sleeve needs a maximum outside diameter to go with the new \u00d85.5 hole (V13-3). (3) The entry tests must follow the drawn conductors and test toward the web: in a copy they passed with every conductor 0.05 from a cut edge (V13-1(d)). The rest are notes.",
+  "findings": [
+   {
+    "id": "F1",
+    "severity": "should-fix",
+    "claim": "The new entry tests in fixings_check (rods at y 7.4 and 7.9) do not follow the conductors that crystal.py draws, and no test measures a conductor's distance to the shelf or the channel; they only catch overlap. A copy with every conductor drawn 0.05 from its notch's back edge passes. The 7.9 pass sits on the notch's open side and cannot fail with today's parts; the side that matters is toward the web.",
+    "evidence": "fixings_check.py:72 hard-codes LZ = 28.2, :82 types in the entries 2.7/8.3 and 16.3/21.9, and :86 the rows EY 7.4 and 7.9. crystal.py:1002-1003 sets LZ_, ENT_ and EY_ separately. In a copy I set crystal.py:1003 EY_ = 6.65. My measurement then puts all four conductors 0.050 from the notch back edges (y 5.6, a cut edge), yet fixings_check prints 16 of 16 room tests clear, cord to LED leads 0.20, 'fixings_check: ok', exit 0 (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b137/critic/logs/foolA_only_run.log and clear_fool.txt). The 7.9 rod spans y 6.7 to 9.1; the nearest solids are the notch's back edge at 5.6 and the lever faces at 13.2. K007's end view, scaled on its 8.2 dimension, shows each opening about 4.9 wide and about 0.6 to 4.66 above the base. A \u00d82.0 conductor can therefore sit anywhere from about y 6.2 to 8.3, and below y 6.6 it bears on the 5.6 edge. The 1.6 sheet and the 0.3 break make that contact acceptable under the list's reading of 5.14.1, so this is a gap in the test, not a hazard.",
+    "fix": "Export the splice corner's numbers from crystal.py (for example SPLICE = dict(LZ=28.2, EY=7.4, ENT={...})) and build the entry rods and the lever and nose boxes from them. Add a distance test like the cord-to-LED one from each cord conductor and each LED lead to 'splice-shelf' and 'relief-bracket', passing at 0.05 or more (today's minimums are 0.20 to the shelf and 0.10 to the lip). Move the second pass to y 6.9, which leaves 0.1 to the back edge, or run both 6.9 and 7.9. Add to prototype item 5(e): record where a conductor sits in its opening relative to the notch's back edge at y 5.6."
+   },
+   {
+    "id": "F2",
+    "severity": "should-fix",
+    "claim": "V13-8's serialized pair has nothing that identifies it, so nothing keeps each clamp ring with its own collar. Both threads must be coated, so the parts are racked apart in the anodizing line. With the \u00b11 deg clocking struck, thread starts are random: a ring on the wrong collar lands its mark at any angle and fails the \u00b13 deg fixture check, which means scrap or trial-matching on the pick.",
+    "evidence": "crystal.py:1300-1301 (collar: 'SERIALIZED with its clamp ring (V13-8): the pair kept together through anodizing'). crystal.py:1307-1310 (ring: 'SERIALIZED PAIR ... the pair anodized together: the mark at 60 deg \u00b13 deg ... checked on a fixture keyed to the entry'). The only engraving called anywhere is today's 'LH' (:1303, :1311). Prototype item 12 (hemi_prototype_list.md) checks the mark but not how the pairs are kept. NOTES 2 tells the owner that a shade that is on has the mark on its clamp ring under the crown's line.",
+    "fix": "Add to both callouts: 'the pair's number engraved on a hidden face of each (the ring's inner face; the collar's bore or underside), before anodizing', in the same way today's top engraves 'LH'. Add 'pairs kept and checked by number' to prototype item 12."
+   },
+   {
+    "id": "F3",
+    "severity": "should-fix",
+    "claim": "V13-3 cut the LED-lead hole to \u00d85.5 to suit a \u00d85.0 sleeve, but the sleeve's row sets no outside diameter. A real sleeve can come out at \u00d85.1 to 5.5 or more and may not pass the hole.",
+    "evidence": "crystal.py:1009-1010: hole \u00d85.5 at y -54.0; sleeve drawn \u00d85.0 outside, \u00d84.4 inside. components.json:1108 (hemi-lead-sleeve): 'about 4.5 inside, wall 0.3 or more ... the maker and part number to confirm'. At the minimum wall, 4.5 + 2 x 0.3 = \u00d85.1. Search-result excerpts, UNVERIFIED for this exact size: McMaster lists acrylic-coated fiberglass sleeving with a 1/64 in (0.4) wall at 1/4 in ID (https://www.mcmaster.com/acrylic-sleeving), and Advanced Engineering's sheet gives walls of 0.014 to 0.040 in (https://pdf.elecfans.com/p/4501966.html). A 0.4 wall gives \u00d85.3 (0.1 a side); a 0.5 wall gives \u00d85.5 (no clearance). The two \u00d82.0 leads need a bore of 4.0 or more, so the bore cannot shrink to make up for it.",
+    "fix": "Write 'outside \u00d85.2 max' into the sleeve's row and confirm a part with a bore of 4.4 or more and a wall of 0.3 to 0.4. Or open the hole to \u00d86.0 at y -53.75: its edges fall at -56.75 and -50.75, so the 1.25 web stays. Then move the leads' path to y -53.75, which leaves 1.75 to the driver's end and 2.25 to the end wall."
+   },
+   {
+    "id": "F4",
+    "severity": "note",
+    "claim": "build.py's new keep list names fields this library does not use. Its part numbers sit in 'model' (and 'alternate'), and the filter still respells those fields. Nothing is changed today, but the hardening does not protect the field that holds the codes.",
+    "evidence": "build.py:64 sets keep = {'url','source','part','part_number','pn','sku','datasheet'}. The merged library (studio/fabkit/library/components.json plus companions/components.json, 144 rows) has the fields kind, maker, model, usd, supplier, price_date, url, size, note, ts, geom, mass_g, estimate and alternate. I ran crystal's _US over every field of every row. No key changes, no URL changes (the two URLs in 'note' fields are untouched), and no token that holds a digit changes; only descriptive words in 'model' change, for example 'glass-fibre' to 'glass-fiber'. No URL prints on any Hemisphere sheet, and bom.py:93-95 leaves bom.csv's source column alone.",
+    "fix": "Make crystal._us replace whole words only and leave alone any token that holds a digit (re.sub with word boundaries plus a guard). A model code then can never change, whatever the keep list holds."
+   },
+   {
+    "id": "F5",
+    "severity": "note",
+    "claim": "In the CAD, the cord's two conductors now touch: 0.00 at x 0.27, y 2.23, z 25.4, against 0.165 in V12. This is where cord B's diagonal leaves its drop at the web's window, made shallower by the move to y 7.4. They are the same cord and the same Class 2 circuit, so there is no safety question, but no check can see it: both conductors are inside the 'cord' part.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b137/critic/scripts/clear.py and cordab.py rebuild crystal.py:1079-1083 conductor by conductor; the rebuilt conductors lie inside the 'cord' and 'driver' solids, with 0.0000 mm3 outside. Results are in logs/clear_today.txt.",
+    "fix": "Accept it and say so in fixings_check's V13-7 comment, or lap cord B's corner at the window less (its 0.9 r extension), so the drawing shows the two conductors side by side."
+   },
+   {
+    "id": "F6",
+    "severity": "note",
+    "claim": "Today's clamp-ring callout now places LH after the tolerance class and a parenthetical, where a machinist can miss it.",
+    "evidence": "crystal.py:1306 and :1311 print 'THREAD: M96 x 1.5, 6H AFTER ANODIZING (cut 6G before a 10 to 15 \u00b5m coat; V13-10) LH (V12-9: ...'; the rebuilt sheet for today's top prints it that way. The collar's callout puts LH straight after the size (:1302-1303).",
+    "fix": "Change it to 'THREAD: M96 x 1.5 LH, 6H AFTER ANODIZING (cut 6G before a 10 to 15 \u00b5m coat; V13-10)'."
+   }
+  ],
+  "v13_status": [
+   "Rebuilds, from a copy of c5bd8c63c9: all five packages report 'checks: ok; 0 clash(es)'. Their bom.csv, bom.md, cutlist.csv and checks.json are byte-identical to the commit, and the drawing text is identical, issue date included. No British spellings are left in the five sheet sets, CSVs and MDs or in the four wiring diagrams.",
+   "fixings_check (lock on and off): ok. 48 of 48 room tests are clear, and the cord to LED leads distance is 0.20 on each top (about 53 s a run). top_check (lock on and off): wrong turns 9 mm3, control 111 mm3, A's lock 0.00 / 14.2 / 40.5. Every top comes off; today-as-built is blocked, as before.",
+   "V13-1 entries, checked against K007 (https://cdn.automationdirect.com/static/drawings/2d/221-412_K007-0000.pdf) scaled on its 8.2 end view: the openings are \u00b12.82 from the housing's center, which gives x 2.68/8.32 and 16.28/21.92, so the drawn 2.7/8.3/16.3/21.9 are right. They sit about 0.6 to 4.66 above the base, centered 2.6 to 2.7, which is y 7.2 to 7.3 against the drawn 7.4: within 0.2. The openings are about 4.9 wide by 4.1 tall, so K007 does not fix where a conductor actually sits (F1).",
+   "V13-1 shelf: 1.6 sheet, z 26.6 to 28.2, tabs to z 20.6. The splices stand at z 28.2 to 47.0, which is 1.4 under the plate's underside at 48.4 (1.9 at K007's 18.3 length), so the pocket holds with ordinary sheet tolerances. The notches are 4.0 wide, back to y 5.6 and centered on the entries; the 0.3 break is called out but not drawn. The section is re-cut at y 7.4.",
+   "Clearances I measured myself, conductor by conductor: cord B to the black LED lead 0.200 at x 8.30, y 4.29, z 24.4, so the lane's 0.20 holds. All four risers are 0.80 from the notch back edges and 1.0 from the notch sides. The cord's conductors are 0.20 under the shelf's spine (its back lower edge, y 4.6, z 26.6) and 0.40 from the web behind the fold. The LED leads are 0.20 over the window's lower edge, 0.10 along the lip's face and past its lower edge (now broken 0.3), 0.15 inside the sleeve and 0.70 from the \u00d85.5 hole's edge. The two LED leads are 0.10 apart in the tray. Cord A to cord B is 0.00 (F5).",
+   "Trying to fool the new tests, in copies: the loop ties now count in the lever test (a tie drawn in front of splice A gave 'HITS ties 2.000 mm3'). The cord-to-LED test measures the drawn solids and held. The entry rods were fooled (F1).",
+   "V13-2: both tack places can be reached. The front edge is open from the channel's front, 3.2 behind the flange's front edge; the bottom edge is open from below and in front, between flanges 33.4 apart. After the R 1.6 bend, each tab's flat against its flange is about 4.4 tall by 4.0 (V12: 5.0 by 4.0), enough for one tack per edge. The 33.4 -0.2/-0.6 is called out.",
+   "V13-3: the \u00d85.5 hole is at y -54.0, through the inner wall only (the end wall is untouched), 1.25 from the wall's end edge, and the leads and sleeve moved with it. The sleeve's outside diameter is still open (F3). V13-4: the ties are two rows; the splices' tie is its own part with its head in front; the spare is called in NOTES 3 (5), the diagram and the row; the 1.3 slots take the 1.1 tie; weights.py counts the new part. V13-5: the loose retainers are in NOTES 8 and the driver and ties rows, the lip's edge is broken 0.3, and item 5(c) runs with the ties as fitted. V13-6 and V13-7: done.",
+   "V13-8: the \u00b11 deg clocking is gone from the sheets, and the pair and 60 deg \u00b13 deg are in the collar and ring callouts. NOTES 2's 'the mark on its clamp ring' is still right. There is no pair number (F2). V13-9: today's ring row now says which actions loosen the ring, 'LH' is engraved on both parts' hidden faces, and the witness line is prototype item 10. V13-10: 6g/6H after anodizing, cut 6e/6G before a 10 to 15 \u00b5m coat, on every top; the fit is item 11.",
+   "Shared code: products that do not set text_filter are unchanged. In the diff, bom.py and drawings.py fall back to an identity function and build.py skips its branch; only build.py calls drawings.write, one product per process. I built the Moon pendant (earf-moon-pendant) with V12's and with V13's fabkit: bom.csv, bom.md, cutlist.csv, checks.json, the drawing text and the DXF entities are identical (only timestamps and GUIDs differ). Against its committed output, the BOM files are byte-identical; the drawing text differs only in issue dates and one sheet-4 sentence that an earlier fabkit change made, which V12 prints too. The coin column could not be built: it needs shapely, which the venv does not have. The filter changes no key, URL or part number today (F4).",
+   "Housekeeping: nothing was written inside the V12 or V13 trees. My builds and copies are deleted; logs, scripts and the K007 render are in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b137/critic/ (312 KB)."
+  ]
+ },
+ "verdicts": {
+  "verdicts": [
+   {
+    "id": "F1",
+    "stands": true,
+    "severity_ok": false,
+    "reason": "The facts check out. fixings_check.py:72, :82 and :86 type in LZ 28.2, the entry x and EY 7.4 / 7.9 instead of reading crystal.py:1002-1003. The 7.9 rod (y 6.7 to 9.1) can never reach the notch back edge at y 5.6 (crystal.py:1059), and no margin test runs toward the web. But it is a note, not a should-fix. (a) The lane did exactly what V13-1(d) asked. (b) The 7.4 rod is \u00d82.4, so it already keeps the back edge 0.6 from the real entry's axis, 0.2 more than a \u00d82.0 conductor needs. (c) fixings_check's first loop (:24-44) tests every FIX pair at zero tolerance, 'cord', 'driver' and 'splice-shelf' included, so a drawn conductor can never overlap the shelf. The only gap is a drawn conductor 0 to 0.2 from a 1.6 edge broken 0.3, which the critic itself says 5.14.1 accepts. What actually guards V13-1 is the shelf's 1.6 thickness, which no test checks. Taking the splice numbers from crystal.py and adding a 6.9 pass is cheap hardening, not something the lamp needs."
+   },
+   {
+    "id": "F2",
+    "stands": true,
+    "severity_ok": true,
+    "reason": "Confirmed at crystal.py:1300-1301 (collar) and :1307-1310 (ring): 'SERIALIZED' and 'the pair anodized together', with no pair number, no place for it and no method. Prototype item 12 checks the mark but not the pairing. One correction to the critic: 'SERIALIZED' already obliges the shop to number the parts, so the real gap is where and how the number goes on a cosmetic black part. Without that, a shop may mark a face that shows, or rely on tags through an outside anodizer. Both threads are called AFTER ANODIZING, so the two parts are coated apart. A mismatched pair lands well outside \u00b13 deg, because the V13 list puts the pitch-diameter spread alone at about \u00b112 deg. Adding 'pair number engraved on a hidden face before anodizing' costs nothing and prevents scrap."
+   },
+   {
+    "id": "F3",
+    "stands": true,
+    "severity_ok": true,
+    "reason": "Confirmed. crystal.py:1009-1010 cut the hole \u00d85.5 and draw a \u00d85.0 / \u00d84.4 sleeve, but components.json:1108 asks for 'about 4.5 inside, wall 0.3 or more' and sets no outside limit; even the minimum wall gives \u00d85.1. Maker's data: Talmir's acrylic glass sleeving (NEMA VS-1 Type 6 Grade C1) comes as a 4 \u00b10.5 bore with a 0.45 nominal wall, or a 6 \u00b10.5 bore with 0.5 (https://www.talmir.co.il/gallery/1555338153.pdf). A lot with the 4.4 bore the two leads need is about \u00d85.3 to 5.4 outside, which leaves 0.05 to 0.1 a side in the \u00d85.5 hole, and a 0.5 wall will not pass at all. A sleeve that will not fit tempts the assembler to leave out the 5.14.1(c) protection, so should-fix is right. Two caveats on the critic's fixes. A '\u00d85.2 max' limit may rule out ordinary 0.45-wall sleeving. The \u00d86.0 hole at y -53.75 puts the sleeve inside the tray (x -24 to -8.8) 0.25 (\u00d85.0) to 0.0 (\u00d85.5) from the driver's -y end at y -51.0 (crystal.py:978). Either way the row needs an outside maximum matched to the hole."
+   },
+   {
+    "id": "F4",
+    "stands": true,
+    "severity_ok": true,
+    "reason": "Partly overstated: build.py:64's keep set protects 'url', and this library does use that field (the driver row's url, for example). The substance holds: the part numbers sit in 'model' and 'alternate', which are still respelled, and today no code changes. Rightly a note."
+   },
+   {
+    "id": "F5",
+    "stands": true,
+    "severity_ok": true,
+    "reason": "The critic's clear_today.txt shows the two cord conductors at 0.000 at (0.27, 2.23, 25.4). Both are inside the one 'cord' solid, so no check can see it. They belong to the same Class 2 cord and are both insulated, so there is no hazard. Rightly a note."
+   },
+   {
+    "id": "F6",
+    "stands": true,
+    "severity_ok": true,
+    "reason": "crystal.py:1306 and :1311 print '6H AFTER ANODIZING (cut 6G ...; V13-10) LH (V12-9 ...' on today's top only; the pick's sheets print no LH at all. It is a readability nit. One caution on the fix: ISO 965-1 puts LH last (for example M6x0.75-5h6h-S-LH; UNVERIFIED, I did not fetch the standard). So better to keep '6H' and 'LH' together and move the parenthetical after them than to put LH before the class. Rightly a note."
+   }
+  ],
+  "verdict_ok": true,
+  "missed": [
+   "A with the lock (held) still prints the thread clocking that V13-8 struck. The hemi-lock row (components.json:998; 1 hit in topA's sheets, 2 in its BOM) says: 'MACHINING: the clamp ring's thread start is clocked to the collar's, so screwed down to its shoulder it lands at one angle, and both holes are machined before anodizing'. crystal.py:1313 also keeps the \u00d810.5 lock hole 'machined before anodizing' next to the new \u00b13 deg pair text (:1307-1310). The V13 list says that hole needs about \u00b10.3 deg and must be drilled in the assembled pair or opened to \u00d812. The pick is clean (0 hits for 'clocked' in its sheets, BOM and prototype list). If the owner chooses the lock, that package cannot be built as printed. Before it goes to anyone, correct the row and the callout or mark them superseded.",
+   "The channel callout's slot note (crystal.py:1358), 'if they go to 1.5, widen them toward +x; 0.5 or more clear of the bends', is wrong for the +x slot (x 25.6 to 26.9). Its +x edge is already 0.5 from the +x flange's bend tangent (29.0 minus R 1.6 = 27.4), so widening it toward +x breaks the 0.5. Change it to 'widen each away from its own bend'. A nit, and it only matters if the slots grow.",
+   "PARTICULARS.md, a problem from before V13 (V13-13 edited the file but not these rows). Line 20 says 'Canopy with its driver about 0.3 kg' against the computed 1049 g (V13.md), and line 29 says 'Canopy: black cast acrylic, polished, over a steel crossbar and enclosure' against the anodized aluminum canopy in the CAD (crystal.py:1182). The printed weight is low by about 0.75 kg. This belongs to the coordinator's text pass, if it is not already fixed there."
+  ]
+ }
+}
