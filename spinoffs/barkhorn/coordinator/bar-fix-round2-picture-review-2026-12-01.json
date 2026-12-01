@@ -1,0 +1,153 @@
+{
+ "workflow": "wf_00bda7d6-67b",
+ "what": "Lean independent picture review (one critic, one skeptic) of the four round-2 bar frames (r33-speaker-horn 5a28a6756) against the frames on the site (4ff85a4ce0)",
+ "agents": 2,
+ "critic": {
+  "findings": [
+   {
+    "id": "F9-THROW-BLOWN",
+    "frame": "fixed9",
+    "severity": "blocking",
+    "claim": "The terracotta throw is now blown out to near-white. The moved Mantle lights land on it. At 1:1 on the eight Tropos pages it is the brightest large patch in the lower half, it loses its color (this breaks the deep-color rule), and it reads as an exposure mistake. The coordinator's crop shows it, but none of the measured boxes covers it.",
+    "evidence": "The throw (fold, #9C4A26, now x 7.46-7.82): mean RGB goes from 76/44/33 to 209/198/196, saturation (HSV) from 0.57 to 0.06, median L* 95 and p90 L* 100. 58.5 % of its pixels are at 250 or more in some channel. Clipped pixels in the frame go from 1,512 to 9,309, and 9,241 of them form one blob at x 138-351, y 754-839. For comparison, the Tropos cabinet's median L* is 14.\nCause, from fixed9.shot.json: mantle-front (irradiance 15, spread 14 deg) now sits at (9.15, 2.81, 1.85) and aims at (7.95, 3.86, 1.111). That point is the counter 12 cm in front of Mantle's front-left corner, so the beam's axis passes left of Mantle and onto the throw. The throw is 3.5 deg off that axis now; in the live shot it was 10.9 deg off, outside the 7 deg half-spread. The throw is also inside track-mantle's pool: 6.5 deg off its axis now, 17 deg before (its half-spread is 9 deg). Mantle and its lights moved 55 cm; the throw moved 4 cm.\nThe throw's box (x 120-370, y 740-850) alone adds about 2.7 of the frame mean's 4.85-level rise (34.90 to 39.75). So the frame mean that looks 'back near 21 Nov's 40.1' is mostly this cloth. The bottom band (y 600-900) goes from L* 13.7 to 18.4.\nFix: move the throw out of both beams, or take it out, or aim mantle-front at Mantle's body (its center is about (8.08, 4.25)). Then a preview and the full render.\nCrops (site above, new below): /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/f9_throw_blowout_1x.jpg, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/f9_bottom_1x.jpg, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/f9_full_sbs.jpg"
+   },
+   {
+    "id": "F9-DRINK30-CUT",
+    "frame": "fixed9",
+    "severity": "should-fix",
+    "claim": "The 30 mm drink was moved to (8.42, 4.06) to clear Mantle. It now stands too close to the camera: the bottom edge cuts it through its liquid, and it is soft. This is the same fault BF-5 fixed for Mantle, now on a prop. It also hides Mantle's front-right.",
+    "evidence": "The shot's camera is level, 24 mm lens, with lens shift to target z 1.72. With it, counter-level points nearer than 1.07 m along the view axis fall below row 900. The drink is now 1.02 m away (live: 1.15 m). Its base projects to about row 915-930 and its liquid top to about row 884. All that shows is a soft golden ring at rows 872-900, x 538-636. In the live frame it was whole and nearly sharp, with its base at about row 875.\nThe 45 mm drink and the dark tumbler also stand in front of Mantle's front edge, which by projection runs from (322, 835) to (662, 878). Together the three screen most of Mantle's front.\nFix: place the drink at least 1.15 m from the camera, clear of Mantle's new envelope and the stack (its old spot (8.31, 4.13) is now 2.4 cm inside Mantle's front edge), or out of frame.\nCrops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/f9_bottomedge_2x.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/f9_drink30_bottom_4x.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/f9_mantle_2x.png"
+   },
+   {
+    "id": "SLEEVE14-LEANS-ON-NOTHING",
+    "frame": "fixed9, bar-backbar-portrait",
+    "severity": "should-fix",
+    "claim": "The face-out triangle sleeve (cover-14) in cell (8, 3) leans back 6 deg but touches nothing. Its back is 1.7 cm in front of the 7-inch box, so it would topple back. This breaks 'everything rests on something'. The lane's log line 'leaning on its contents (front 5.760)' is false for this cell. It cannot be seen: the sleeve hides both the box and the gap.",
+    "evidence": "bar_fix.pulled_sleeves sets y = front - (h sin 6 + t cos 6) - 0.5 mm. That puts only the sleeve's top-back edge, 31.3 cm up at z 2.594, at the plane y 5.76. In this cell the contents are short: record_wall.py builds the 7-inch box to z + 0.16 and the singles beside it to z + 0.18 (fronts at y 5.77).\nThe sleeve sits at (6.46, 5.7236, 2.2805) with rot -6 in both fixed9.shot.json and region-bf7.shot.json. At the box's top its back is at y 5.7434, 1.66 cm short. At the singles' top it is 2.45 cm short. Above them there is nothing until the back at y 6.08. To rest on the box's top-front edge it would need a lean of about 11.8 deg, or its foot moved back to about y 5.740 at 6 deg.\ncover-03 in the books cell (2, 1) has the same flaw (books 21-31 cm tall, fronts from y 5.84), but it is hidden. The LP cells with setback work, because the records are 31.4 cm tall.\nFix: make the rule use the contents' height. That is a shot-file change; the phone hero needs no re-render, and fixed9 gets the fix in its next render.\nCrops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/f9_cover14_2x.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/portrait_bf7_region.png"
+   },
+   {
+    "id": "SUPPORT-DATA-STALE",
+    "frame": "all four",
+    "severity": "should-fix",
+    "claim": "support.md at 5a28a6756 is the 25 Nov table, not round 2's. The rows BF-2 and BF-4 asked for are missing. Had they been made, they would have shown that cover-14's back touches nothing.",
+    "evidence": "support.md was last changed in e8fdcce7 (25 Nov). It still says the pulled-out sleeves lean 4 deg 'the back leaning on the records', still gives cover-10 at rz -25, and still lists cover-14 in bar-hero. It has no fixed9 ice rows. It also lacks every row BF-2 asked for: each sleeve's smallest distance to every object in its cell, where its bottom edge rests, and where its back touches. It lacks the BF-4 rows too: each cube's lowest corner against the floor and its top against the surface.\nOnly mantle-bar.support.json comes from this render. Its tool casts only downward, so it cannot measure 'resting on the rail' either.\nCopy: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/support.md"
+   },
+   {
+    "id": "MB-SLEEVE-GAP",
+    "frame": "mantle-bar",
+    "severity": "note",
+    "claim": "Here is what the -0.6 mm gap is. The sleeve turns on its front-bottom edge, so its back-bottom edge sits 0.6 mm inside the walnut block along its whole 18 cm. A leaning board rests on its back-bottom edge, so the sleeve should sit 0.6 mm higher. By the shot numbers it does not quite touch the rail. It is invisible. There is also a physics point: the foot has no groove or lip to stop it sliding.",
+    "evidence": "bar_life.boards builds a 3 mm board that turns on its front-bottom edge, with a 0.5 mm edge ease. rot [-14, 0, 70] drops the back-bottom edge by (3 - 0.5) mm x sin 14 = 0.60 mm. That matches z_min 1.0919 against the block's top at 1.0925.\nIn the stand's own coordinates the foot is at -12.0 mm and the rail's front face at +2.34 mm. At the rail's top, 45 mm up, the sleeve's back is at +2.29 mm: 0.05 mm short of the face. If the rail's 3 mm 'ease' rounds that edge as it does the block's, the gap is about 0.7 mm.\nScale: about 0.42 mm per px at full size and 1.3 mm per px at 773 px. The error is on the hidden back edge.\nPhysics: the foot stands 14 mm in front of the rail, and the contact is 45 mm up a 180 mm sleeve. The foot then needs friction of about 0.5 to stay put; card on oiled walnut is about 0.3-0.5. A shallow groove or lip at the foot would make it hold.\nThe stand itself floats 0.5 mm over the zinc by design (the lift), also invisible.\nFix: z + 0.0006 and lean it onto the rail, in the shot file; no render.\nCrop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/mb_stand_base_3x.png"
+   },
+   {
+    "id": "MB-BF6-DONE",
+    "frame": "mantle-bar",
+    "severity": "note",
+    "claim": "BF-6 is done as asked: the stand is turned to rz 70, carries the gray-striped cover-07 and has a back rail. The two red circles are gone and the frame reads better. The stripes are still a busy accent at the Core's shoulder, though calmer than the red disc. Mantle and the Core are unchanged.",
+    "evidence": "The new sleeve area has L* p90 60.8. The Core ball's p90 is 57.3 and the record label's is 73.5. The sleeve sits partly behind the Core's glass and angles toward Mantle, so at 773 px it reads as a sleeve on a stand.\nMantle's region (x 1200-2300, y 700-1300) has MAD 0.06; the Core's region has MAD 0.15. The stand clears Mantle's 470 x 380 envelope by at least 1.7 cm and the Core by about 9.5 cm.\nLeft from before: the now-playing sleeve is 18 cm square (a 7-inch size) beside a 12-inch LP on the platter. It does not read as wrong at this angle.\nCrops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/mb_gallery773_sbs.jpg, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/mb_stand_crop_1x.jpg, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/mb_deck_counter.jpg"
+   },
+   {
+    "id": "MB-LIGHT-OUTSIDE",
+    "frame": "mantle-bar",
+    "severity": "note",
+    "claim": "Outside the sleeve and its reflections, the only change is that the removed niche strip's warm line under the top-right records is gone. That is honest light. Everything else matches the live frame, noise included.",
+    "evidence": "In the box x 1480-2400, y 440-520, L* mean goes from 3.52 to 0.15 and p99 from 29.3 to 0.27. Frame mean goes from 29.04 to 29.50 (RGB 43.1/26.4/16.8 to 42.4/27.6/17.7).\nThe static boxes match to MAD 0.02-0.06, with equal noise (high-frequency std 0.40/0.43 both). The counter reflection at the right edge (x 2340-2400, y 1100-1540) turns a touch yellower (B 34.3 to 31.3); you cannot see it at normal exposure.\nCrops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/mb_shelfedge_topright.jpg, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/mb_rightedge.jpg, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/diffmap_mantle-bar.png"
+   },
+   {
+    "id": "F9-OTHER",
+    "frame": "fixed9",
+    "severity": "note",
+    "claim": "Apart from F9-THROW-BLOWN and F9-DRINK30-CUT, the round-2 items are done. The coordinator's light numbers check out, and the products are steady. Smaller points: the streak box stays over the limit that was set; mantle-side now lights an empty counter; the striped stack is half out of the bottom-right corner.",
+    "evidence": "Mantle is whole on the counter, its front edge in frame by projection. BF-3's sliver at x 76-118 is gone. The ice is 12 mm higher in the shot (1.0949 to 1.1069, 1.0964 to 1.1084), and the 45 mm drink's ice reads as floating.\nMy measures match the coordinator's: pool 58.1 to 62.9, far-left 7.5 to 7.5, ceiling 22.9 to 17.0. The streak box's L* max/p99 goes from 16.30/16.13 to 8.22/7.82; the limit was 7.3/6.9, and the coordinator accepted it as invisible. The ceiling box's p99 rise comes from the lit wall in its corner (x 529-639, y 118-209), not a new spot.\nProducts: Tropos cabinet L* 14.83 to 15.69, far speaker 10.41 to 10.65, pendants 18.28 to 18.37, Cores 19.68 to 20.19.\nmantle-side still aims at Mantle's old spot (8.5, 3.98), now an empty, out-of-frame counter. That is honest, but it is a Mantle light lighting no Mantle.\nThe stack at x 8.55 is about half below the frame. Its cream stripes (L* p90 68.5) lead the eye out at the bottom right.\nCrops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/f9_new_mantle_base_3x.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/f9_ceiling_gain2.jpg, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/f9_drink45_4x.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/f9_lifelabel_sliver_6x.png"
+   },
+   {
+    "id": "HERO-SEAMLESS",
+    "frame": "bar-hero",
+    "severity": "note",
+    "claim": "Both round-2 items are done as asked, and the blends leave no seam. Leftovers: the floating life-label coaster is still in the hero, as BF-3 planned. The full yellow bullseye is a strong graphic beside Tropos; the coordinator chose it.",
+    "evidence": "Only two regions differ from the live frame: x 2689-3199, y 617-1294 and x 1315-1417, y 853-1089. Everywhere else the max difference is 0.\nRing-sleeve region, outside the sleeve's cell (x 2803-2989, y 695-874): mean 61.38 to 61.40 (signed +0.02), MAD 0.43, p99 |d| 1.7. Noise std 17.16 to 17.09 on the left and 12.65 to 12.66 on the right. Row bands range from signed -0.03 to +0.17. Nothing crosses the rings. No 7-inch sliver came back at the right edge.\nCell (8, 1): the changes stay in columns 1315-1415, where the gray strip became records. The region's edge columns have MAD 0.14-0.64.\nThe coaster at px 529-639 x 1530-1557 still floats 2.9 mm above the counter, unchanged and invisible.\nCrops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/hero_cover10_region.jpg, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/hero_cover10_signeddiff_x20.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/hero_cell81_region.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/hero_cell81_signeddiff_x10.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/hero_right_half_at1440css.jpg"
+   },
+   {
+    "id": "PORTRAIT-SEAMLESS",
+    "frame": "bar-backbar-portrait",
+    "severity": "note",
+    "claim": "BF-7 is done as asked: the triangle sleeve is whole and face-out, and the box's hard line is gone. The feathered blend leaves no seam. The only open point is F3's invisible lean.",
+    "evidence": "One region differs: x 405-838, y 722-1139. Outside it the frame is identical.\nInside the region, outside the sleeve: mean 20.08 to 20.05, signed -0.03, MAD 0.32, p99 2.0, noise std 1.10 to 1.10.\nFeather bands at 0-8, 8-16, 16-24 and 24-32 px in: signed -0.03, -0.07, -0.13 and -0.04; MAD 0.05, 0.12, 0.33 and 0.40, against a noise floor of 0.37-0.38.\nCrops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/portrait_bf7_region.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/portrait_bf7_signeddiff_x20.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/critic/portrait_full_sbs.jpg"
+   },
+   {
+    "id": "FILES",
+    "frame": "fixed9, mantle-bar",
+    "severity": "note",
+    "claim": "The two full renders are RGBA PNGs with Blender metadata. Flatten them to RGB before the C6k WebP re-cuts. The files I reviewed are the committed ones.",
+    "evidence": "In new_fixed9.png and new_mantle-bar.png, alpha is 255 on every pixel. They carry Blender text chunks with samples (512 and 256) and render time. The live files and the new hero and portrait are RGB.\nGit blob hashes of the new frames: hero f1a6cd2a5424, portrait c3ea03900d57, fixed9 c81b72816927, mantle-bar 4beeb2a94dd0. These match 5a28a6756 and the coordinator's list. The site files match 4ff85a4ce0.\nI did not re-run the mask pass; the commits record masks and reaudit at 0/0."
+   }
+  ],
+  "per_frame": [
+   {
+    "frame": "bar-hero",
+    "verdict": "REPLACE NOW. Both round-2 items are done: the ring sleeve is face-out at rz -5 with nothing crossing it, and the triangle sleeve is out, with cell (8, 1) back to its records. Both regions are seamless, and every other pixel matches the live frame. It reads better than the live hero. Known leftovers: the invisible floating coaster, and the bold bullseye the coordinator chose."
+   },
+   {
+    "frame": "bar-backbar-portrait",
+    "verdict": "REPLACE NOW. The triangle sleeve is whole and face-out, so the sleeve-through-box line is gone. The region is seamless and the light around it is unchanged. It reads better than the live frame. Fix cover-14's lean in the shot files (F3); it cannot be seen, so no re-render."
+   },
+   {
+    "frame": "fixed9",
+    "verdict": "NOT YET. The round-2 items are done: Mantle whole and resting, the triangle face-out, the coaster gone, the ice raised, the lights moved, and the products steady. But the moved Mantle lights now blow the terracotta throw out to near-white, the biggest bright patch in the lower half at 1:1 on eight Tropos pages. The moved 30 mm drink is also cut by the bottom edge and soft. One more full render (about 1 h at 512 samples) should fix both: move the throw out of both beams or aim mantle-front at Mantle's body, put the drink back in frame, and carry F3's lean fix. Without them the new frame trades the live one's flaws for a glaring new one."
+   },
+   {
+    "frame": "mantle-bar",
+    "verdict": "REPLACE NOW. BF-6 is done: the stand is turned with a back rail and the gray-striped sleeve, and the red pair is gone. Mantle and the Core are unchanged, and the rest of the frame matches except for the removed niche line, which is honest. It reads better than the live frame. The -0.6 mm gap is the sleeve's back-bottom edge sitting inside the block, which cannot be seen. Lift the sleeve 0.6 mm and lean it onto the rail in the shot file; a groove or lip at the foot would make it physically hold."
+   }
+  ]
+ },
+ "skeptic": {
+  "verdicts": [
+   {
+    "id": "F9-THROW-BLOWN",
+    "stands": true,
+    "severity_ok": true,
+    "reason": "Confirmed by my own measurements. In the box x 120-370, y 740-850, median L* goes from 15.9 (live) and 2.8 (21 Nov) to 88.7 now, with p90 at 100. Mean RGB goes from 57/29/18 to 189/173/169, and mean saturation from 0.71 to 0.21. 39 % of the box has a channel at 250 or more (3 px in the live frame). The box alone adds 2.7 of the 4.85-level rise in the frame mean, so the 'back near 21 Nov' mean comes mostly from this cloth. The cause checks out. The two shot files differ only in track-mantle and mantle-front, the throw (-4 cm), the 30 mm drink and the votive removal. Mantle-front's axis is now 3.8 deg from the throw's center (10.8 deg before, half-spread 7). Track-mantle's is 6.5 deg (17 before, half-spread 9). At 2x the throw reads as a white napkin under a spotlight. It is the brightest large patch in the lower half of a picture shown at 1:1, and one render fixes it, so holding fixed9 is right. Two corrections to the fix. (1) Mantle-front's axis meets the counter at about px (250, 835), right at the throw's front edge. The counter in front of the throw also jumped (x 140-360, y 850-900: L* 22 to 66), and so did the left corner (x 0-140, y 820-900: p90 16.8 to 56.5). Part of that may be the white cloth reflected in the glossy zinc, but moving or removing the throw alone can leave a hot pool in the bottom-left corner. (2) Re-aiming only mantle-front leaves the throw inside track-mantle's pool. Aimed at Mantle's center (8.08, 4.25), track-mantle would put the throw at about 10 deg, only just outside its 9 deg half-spread. So re-aim both lights at Mantle's body, move the throw a few cm further left, and measure that box in the preview. The critic's clipped-pixel counts (1,512 to 9,309) match none of the thresholds I tried (any channel at 250+: 4,497 to 15,290; all channels: 873 to 6,307), but the size of the change is the same. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/skeptic/f9_lowerleft_2x.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/skeptic/f9_leftcorner_2x.jpg"
+   },
+   {
+    "id": "F9-DRINK30-CUT",
+    "stands": true,
+    "severity_ok": true,
+    "reason": "The geometry holds. My camera model reproduces the critic's Mantle front edge, (322, 836) to (661, 879). The drink at (8.42, 4.06) is 1.023 m out along the view axis, so its base falls near row 915. Its liquid surface (fill 30 mm from the glass bottom) falls at rows 872-897, so the bottom edge cuts it through its liquid (in the live frame its base was at row 875). It also screens Mantle's front-right. Two corrections. (a) 'Nearly sharp' in the live frame is overstated: the depth-of-field blur is about 4.7 px now against 3.7 px live. (b) Most of the 'soft golden ring at rows 872-900, x 538-636' is not the drink. It is round 36's amber votive at (8.55, 3.97), which round 2 put back. Its rim projects to rows 876-903, x 538-622. The 21 Nov frame, which had the votive with the drink where the live frame has it, shows a warm blob at exactly rows 876-900, x 535-623. The live frame has nothing there. So moving the drink alone will not clear the bottom edge (see missed). This is a composition fault, not a house-rule break. Should-fix is right only because fixed9 has to re-render anyway."
+   },
+   {
+    "id": "SLEEVE14-LEANS-ON-NOTHING",
+    "stands": true,
+    "severity_ok": true,
+    "reason": "Confirmed from record_wall._others and the shot files. The 'seven' kind builds the 7-inch box at y 5.76-5.99 up to z + 0.16, and the singles from y 5.77 up to z + 0.18. The sleeve sits at (6.46, 5.7236, 2.2805), rot [-6, 0, 0], 3 mm thick, 0.315 m tall. Its back face is at y 5.7434 at the box's top (1.66 cm short) and at y 5.7455 at the singles' top (2.45 cm short). Its top-back edge reaches y 5.7595 at z 2.594, where the cell is empty back to 6.08. Its weight sits about 1.6 cm behind a 3 mm foot, so it would fall back about 11.8 deg onto the box. The same placement is in the fixed9, mantle-bar and region-bf7 shot files. It is hidden in both frames: the face-out sleeve covers the box and the gap. So it is a shot-file fix, with no re-render for the portrait; fixed9 picks it up in its next render. Note that the portrait's own full shot file does not have the round-2 placement at all (see missed)."
+   },
+   {
+    "id": "SUPPORT-DATA-STALE",
+    "stands": true,
+    "severity_ok": true,
+    "reason": "Confirmed. support.md at 5a28a6756 was last changed in e8fdcce7 (25 Nov 13:34). Lines 240-241 still say the sleeves have 'the back leaning on the records (the 4-degree lean ...)'. It still lists cover-14 in bar-hero, has no fixed9 ice rows, and has none of BF-2's rows (smallest distance to each object in the cell, where the back touches). Only mantle-bar.support.json comes from round 2. This is a gap in the records, not a fault in any picture, and it changes no per-frame verdict. The gap is wider than support.md: three full shot files are also stale (see missed)."
+   },
+   {
+    "id": "HERO-SEAMLESS",
+    "stands": true,
+    "reason": "My diff finds only two clusters (x 2688-3199, y 608-1295 and x 1312-1423, y 848-1103), with every other pixel identical. Across the region's left edge (columns 2660-2756) the signed difference is at most 0.08 and the MAD at most 0.55, which is the noise level. At 2.5x gain the only visible change is the ring sleeve's own cell, with no seam: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/skeptic/hero_right_gain_diff.jpg"
+   },
+   {
+    "id": "PORTRAIT-SEAMLESS",
+    "stands": true,
+    "reason": "Only one region differs (x 405-837, y 722-1138); the rest of the frame is identical. The crop reads as a whole face-out triangle in a dark cell."
+   },
+   {
+    "id": "FILES",
+    "stands": true,
+    "reason": "Both new full renders are RGBA; in mantle-bar the alpha is 255 on every pixel. The critic's copies of the shot files match the commits by blob hash (fixed9 7b5b67cf and mantle-bar dac64e35 at 5a28a6756; the live fixed9 b6b945eb at 4ff85a4ce0)."
+   }
+  ],
+  "verdict_ok": true,
+  "missed": [
+   "fixed9: round 36's amber votive is back in frame. Round 2 dropped fixed9's remove_near for the votive at (8.55, 3.97): bar_fix.mantle only removes it within 10 cm of Mantle, and the coordinator logged 'the votive kept now that it is clear of Mantle'. The live frame did not have it, and round 1's review (RL-8) recorded it as 'cleanly gone' from fixed9. The votive is 0.87 m from the camera. Its flame and body fall below row 900, but its amber rim, lit from inside by the candle, projects to rows 876-903, x 538-622. There it is cut by the bottom edge and out of focus (about 6 px of blur). This is most of the 'soft golden ring' the critic gave to the 30 mm drink. Proof: the 21 Nov frame (votive present, drink where the live frame has it) shows a warm blob at exactly rows 876-900, x 535-623; the live frame (votive removed, same drink) shows nothing there. So the new fixed9 adds a glowing, cut-off fragment at the bottom edge that the live picture does not have, and moving the drink alone will not remove it. Fix: put remove_near (8.55, 3.97) back in fixed9's shot file, as every other bar shot has it, in the same re-render. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/b140/skeptic/f9_bottom_nov21_site_new_3x.png (21 Nov, live, new).",
+   "fixed9: the fix as the critic wrote it (move the throw OR re-aim mantle-front) is not enough. Mantle-front is aimed at the counter 12 cm in front of Mantle's front-left corner, and its axis meets the counter at about px (250, 835). The counter below the throw went from L* 22 to 66 (x 140-360, y 850-900), and the frame's bottom-left corner from p90 16.8 to 56.5. Re-aiming mantle-front alone leaves the throw 6.5 deg inside track-mantle's 9 deg pool. Re-aim both lights at Mantle's body, move the throw a little further left, and measure the bottom-left counter box in the preview before the 512-sample render.",
+   "Shot files of record not updated (round-2 list item 5). At 5a28a6756, bar-hero.shot.json, bar-backbar-portrait.shot.json and bar-pendants.shot.json are unchanged since 25 Nov (last commits 4ff85a4c, 31e5704f, 78cc7e9c). They have no setback, no life-label in the remove list and no niche removal, and they keep every pulled-out sleeve in its old pass-through spot. In bar-hero, cover-10 is at rz -25 inside the LP row and cover-14 is still in cell (8, 1). In the portrait and pendants, cover-14 is at rz 58 through the 7-inch box, cover-10 at rz -64 through records, and cover-03 into the books. The new hero and portrait are 25 Nov renders with region renders blended in (region-hero10, region-hero14b, region-bf7), so re-rendering from these full shot files later would bring every old fault back. The critic's F3 and support findings assume these files carry the round-2 placement; they do not. Bring all three up to the round-2 rule (and F3's lean fix) before anything re-renders from them. This does not block the hero or portrait PNGs."
+  ]
+ }
+}
