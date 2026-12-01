@@ -292,8 +292,8 @@ def _half_height(size, rot):
 # a cube on the floor with its lowest corner 0.3 mm over the glass's real floor, a floating one 85 % under the real
 # surface (the second 1.5 mm higher); the eased cube's lowest vertex and a lathe glass's floor (0.6 mm over the
 # assumed) had left cubes up to 3.7 mm in the air. (frame, glass x, glass y, cube) -> dz in mm
-ICE_TRIM = {('fixed9', 8.12, 3.99, 0): -0.63, ('fixed9', 8.12, 3.99, 1): -1.4,
-            ('fixed9', 8.625, 4.48, 0): -0.4, ('fixed9', 8.625, 4.48, 1): -1.0}
+ICE_TRIM = {('fixed9', 7.8, 3.99, 0): -0.63, ('fixed9', 7.8, 3.99, 1): -1.4,         # round 5: the glasses moved, trims kept
+            ('fixed9', 8.59, 4.48, 0): -0.4, ('fixed9', 8.59, 4.48, 1): -1.0}
 # the lathe drinks (the same two glasses in the other frames): floating -0.54 / -1.2, resting -2.7 / -3.4
 for _n, _f, _r in (('bar-hero', (6.12, 4.04), (6.44, 4.15)), ('bar-backbar-portrait', (8.12, 3.99), (8.31, 4.13)),
                    ('bar-pendants', (6.9, 4.04), (7.09, 4.18))):
@@ -423,7 +423,7 @@ def builds(s, log):
 # sleeve stack stood (now out of fixed9), 31 cm from Mantle, 1.9 degrees outside track-mantle's beam, whole in frame. The throw 18 cm left in all (its right edge 2
 # degrees outside mantle-front's and track-mantle's pools) and folded shorter (legs 24/20/14 cm) to stay 4 cm clear of
 # the red Core
-FIXED9_MOVES = {'stack_x': 8.55, 'drink30': ((8.31, 4.13), (8.625, 4.48)), 'throw_dx': -0.18, 'throw_legs': [0.24, 0.2, 0.14],
+FIXED9_MOVES = {'stack_x': 8.55, 'drinks': [((8.31, 4.13), (8.59, 4.48)), ((8.12, 3.99), (7.80, 3.99))], 'throw_dx': -0.18, 'throw_legs': [0.24, 0.2, 0.14],
                 'stack_out': True}
 
 
@@ -443,17 +443,20 @@ def fixed9_props(s, log):
         if (p or {}).get('fn') == 'fold' and p.get('t', 0) >= 0.008:
             p['x'] = round(p['x'] + FIXED9_MOVES['throw_dx'], 4); p['legs'] = list(FIXED9_MOVES['throw_legs'])
             log.append(f'throw {FIXED9_MOVES["throw_dx"] * 100:+.0f} cm in x, legs {p["legs"]}: outside both Mantle pools')
-    (ox, oy), (nx, ny) = FIXED9_MOVES['drink30']
-    for p in s['set']['props']:
-        if (p or {}).get('fn') == 'water_glass' and _near(p['position'], (ox, oy)):
-            ddx, ddy = nx - ox, ny - oy
-            p['position'] = [nx, ny] + p['position'][2:]
-            for q in p.get('ice', []):
-                q['position'] = [round(q['position'][0] + ddx, 4), round(q['position'][1] + ddy, 4)] + q['position'][2:]
-            for q in s['set']['props']:
-                if (q or {}).get('shape') == 'tube' and math.hypot(q['points'][1][0] - ox, q['points'][1][1] - oy) < 0.06:
-                    q['points'] = [[round(v[0] + ddx, 4), round(v[1] + ddy, 4), v[2]] for v in q['points']]
-            log.append(f'30 mm drink ({ox}, {oy}) -> ({nx}, {ny}), clear of Mantle, its ice and twist with it')
+    # round 5: the 30 mm drink 3.5 cm left so Tropos's corner falls across it; the 45 mm drink 32 cm left, its rim
+    # 12 px clear of Mantle's plinth in the frame (it had read as holding up the plinth's corner)
+    for (ox, oy), (nx, ny) in FIXED9_MOVES['drinks']:
+        for p in s['set']['props']:
+            if (p or {}).get('fn') == 'water_glass' and _near(p['position'], (ox, oy)):
+                ddx, ddy = nx - ox, ny - oy
+                p['position'] = [nx, ny] + p['position'][2:]
+                for q in p.get('ice', []):
+                    q['position'] = [round(q['position'][0] + ddx, 4), round(q['position'][1] + ddy, 4)] + q['position'][2:]
+                for q in s['set']['props']:
+                    if (q or {}).get('shape') == 'tube' and math.hypot(q['points'][1][0] - ox, q['points'][1][1] - oy) < 0.06:
+                        q['points'] = [[round(v[0] + ddx, 4), round(v[1] + ddy, 4), v[2]] for v in q['points']]
+                log.append(f'drink ({ox}, {oy}) -> ({nx}, {ny}), its ice and twist with it')
+                break
 
 
 def fix(s, name):
