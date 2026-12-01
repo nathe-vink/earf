@@ -90,10 +90,11 @@ VOTIVE_OUT = {'fixed9'}
 # Mantle) at its right half, which keeps all of Mantle in the pool and the throw 2 degrees outside it
 AIM = {'fixed9': {'mantle-front': [8.083, 4.252, 1.12], 'track-mantle': [8.243, 4.227, 1.12]}}
 # round 4 (1 Dec, the critic): the two spilled over the bottom band, the stack and the counter, and greyed the vinyl at
-# its grazing angle: track-mantle narrowed to Mantle's footprint at its centre, mantle-front lowered to the plinth's
-# height and aimed at its front, off the platter
-LIGHT_SET = {'fixed9': {'track-mantle': {'target': [8.083, 4.252, 1.12], 'spread_deg': 12, 'irradiance': 8.0},
-                        'mantle-front': {'position': [9.15, 2.81, 1.20], 'target': [8.163, 4.08, 1.095], 'irradiance': 10.0}}}
+# its grazing angle and blew the label: track-mantle narrowed to Mantle's footprint (12 degrees), at 5.0 and aimed at the
+# deck behind the platter's right, so the label sits off its axis; mantle-front off (crops: even lowered to the plinth's
+# height it lit the vinyl, median L* 33, where track-mantle alone gives 24 with the plinth top at 29)
+LIGHT_SET = {'fixed9': {'track-mantle': {'target': [8.20, 4.30, 1.10], 'spread_deg': 12, 'irradiance': 5.0},
+                        'mantle-front': {'irradiance': 0.0}}}
 
 
 def mantle(s, name, log):
@@ -292,7 +293,7 @@ def _half_height(size, rot):
 # surface (the second 1.5 mm higher); the eased cube's lowest vertex and a lathe glass's floor (0.6 mm over the
 # assumed) had left cubes up to 3.7 mm in the air. (frame, glass x, glass y, cube) -> dz in mm
 ICE_TRIM = {('fixed9', 8.12, 3.99, 0): -0.63, ('fixed9', 8.12, 3.99, 1): -1.4,
-            ('fixed9', 8.55, 4.42, 0): -0.4, ('fixed9', 8.55, 4.42, 1): -1.0}
+            ('fixed9', 8.625, 4.48, 0): -0.4, ('fixed9', 8.625, 4.48, 1): -1.0}
 # the lathe drinks (the same two glasses in the other frames): floating -0.54 / -1.2, resting -2.7 / -3.4
 for _n, _f, _r in (('bar-hero', (6.12, 4.04), (6.44, 4.15)), ('bar-backbar-portrait', (8.12, 3.99), (8.31, 4.13)),
                    ('bar-pendants', (6.9, 4.04), (7.09, 4.18))):
@@ -417,12 +418,12 @@ def builds(s, log):
             b['def'] = 'studio/products/barkhorn-cloud.json'; log.append('Tropos from the current cloud build (the scratch detail package is gone)')
 
 
-# round 4 (1 Dec): the 30 mm drink 1.18 m out along the view (round 2: it stood 1.02 m out, cut by the bottom edge
+# round 4 (1 Dec): the 30 mm drink at (8.625, 4.48), 1.17 m out along the view (round 2: it stood 1.02 m out, cut by the bottom edge
 # through its liquid; round 3: at (7.80, 3.95) under the red Core's ball in the image), right of Mantle where the
-# sleeve stack stood (now out of fixed9), 22 cm from Mantle, 2.8 degrees outside both its beams, whole in frame. The throw 18 cm left in all (its right edge 2
+# sleeve stack stood (now out of fixed9), 31 cm from Mantle, 1.9 degrees outside track-mantle's beam, whole in frame. The throw 18 cm left in all (its right edge 2
 # degrees outside mantle-front's and track-mantle's pools) and folded shorter (legs 24/20/14 cm) to stay 4 cm clear of
 # the red Core
-FIXED9_MOVES = {'stack_x': 8.55, 'drink30': ((8.31, 4.13), (8.55, 4.42)), 'throw_dx': -0.18, 'throw_legs': [0.24, 0.2, 0.14],
+FIXED9_MOVES = {'stack_x': 8.55, 'drink30': ((8.31, 4.13), (8.625, 4.48)), 'throw_dx': -0.18, 'throw_legs': [0.24, 0.2, 0.14],
                 'stack_out': True}
 
 
