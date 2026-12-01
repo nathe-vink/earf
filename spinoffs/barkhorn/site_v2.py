@@ -2179,7 +2179,7 @@ def rc_home(p, web):
 # per color (fa0c3a65: satin black hardware, polished bevels); the lamps lit, per tint, and in rows (r32-lamps-final 17a9da5e;
 # Core's base in its own color fee3b161; Hemisphere direct, from under, in a group cd703d56)
 MANTLE_FINAL = 'renders/2026-11-10/barkhorn/mantle-r48/mantle-final-day-{name}.png'
-TROPOS_BAR_GIT = ('0fa2eca2de', 'renders/2026-11-25/barkhorn/bar-fix/fixed9.png')   # C6l: bar fix round 3 (r33-speaker-horn 0fa2eca2de)
+TROPOS_BAR_GIT = ('ef5c74c51c', 'renders/2026-11-25/barkhorn/bar-fix/fixed9.png')   # C6l: bar fix round 4 (r33-speaker-horn ef5c74c51c; round 3 0fa2eca2de held)
 _C6I_TROPOS_BAR_GIT = ('4ff85a4ce0', 'renders/2026-11-25/barkhorn/bar-fix/fixed9.png')   # C6i-7: the bar fix (r33-speaker-horn 4ff85a4ce0); was fixed-9 at 2802834a71
 _OLD_TROPOS_BAR_GIT = ('2802834a71', 'renders/2026-11-21/barkhorn/b1-test/fixed9.png')   # Tropos in Acid at the bar: fixed-9 (r33-speaker-horn; the coordinator 24 Nov 06:04)
 
