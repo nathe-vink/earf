@@ -91,9 +91,9 @@ VOTIVE_OUT = {'fixed9'}
 AIM = {'fixed9': {'mantle-front': [8.083, 4.252, 1.12], 'track-mantle': [8.243, 4.227, 1.12]}}
 # round 4 (1 Dec, the critic): the two spilled over the bottom band, the stack and the counter, and greyed the vinyl at
 # its grazing angle and blew the label: track-mantle narrowed to Mantle's footprint (12 degrees), at 5.0 and aimed at the
-# deck behind the platter's right, so the label sits off its axis; mantle-front off (crops: even lowered to the plinth's
+# deck just behind the platter (8.14, 4.30), so the label sits off its axis and the counter in front stays out of it; mantle-front off (crops: even lowered to the plinth's
 # height it lit the vinyl, median L* 33, where track-mantle alone gives 24 with the plinth top at 29)
-LIGHT_SET = {'fixed9': {'track-mantle': {'target': [8.20, 4.30, 1.10], 'spread_deg': 12, 'irradiance': 5.0},
+LIGHT_SET = {'fixed9': {'track-mantle': {'target': [8.14, 4.30, 1.10], 'spread_deg': 12, 'irradiance': 5.0},
                         'mantle-front': {'irradiance': 0.0}}}
 
 
