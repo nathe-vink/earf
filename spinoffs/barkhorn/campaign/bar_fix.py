@@ -93,7 +93,7 @@ AIM = {'fixed9': {'mantle-front': [8.083, 4.252, 1.12], 'track-mantle': [8.243, 
 # its grazing angle and blew the label: track-mantle narrowed to Mantle's footprint (12 degrees), at 5.0 and aimed at the
 # deck just behind the platter (8.14, 4.30), so the label sits off its axis and the counter in front stays out of it; mantle-front off (crops: even lowered to the plinth's
 # height it lit the vinyl, median L* 33, where track-mantle alone gives 24 with the plinth top at 29)
-LIGHT_SET = {'fixed9': {'track-mantle': {'target': [8.14, 4.30, 1.10], 'spread_deg': 12, 'irradiance': 5.0},
+LIGHT_SET = {'fixed9': {'track-mantle': {'target': [8.24, 4.40, 1.10], 'spread_deg': 12, 'irradiance': 4.0},  # round 5: platter nearer the beam's edge (F3)
                         'mantle-front': {'irradiance': 0.0}}}
 
 
