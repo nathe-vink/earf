@@ -95,44 +95,6 @@ AIM = {'fixed9': {'mantle-front': [8.083, 4.252, 1.12], 'track-mantle': [8.243, 
 # height it lit the vinyl, median L* 33, where track-mantle alone gives 24 with the plinth top at 29)
 LIGHT_SET = {'fixed9': {'track-mantle': {'target': [8.14, 4.30, 1.10], 'spread_deg': 12, 'irradiance': 5.0},
                         'mantle-front': {'irradiance': 0.0}}}
-# round 6 (1 Dec): one part taken out of a lamp's light and given a dimmer copy of the same lamp, so nothing else in the
-# frame changes (light linking; the engine's receivers). Round 5 had re-aimed and dimmed track-mantle for a darker
-# record and spilled onto the zinc; and with the 45 mm glass out, mantle-side (aimed along the counter's front) lit the
-# throw the glass had shaded. lamp -> (part left out, copy's irradiance); 'THROW' is the throw's object, by its index
-SPLIT = {'fixed9': {'track-mantle': ('record', 1.8), 'mantle-side': ('THROW', 0.15)}}
-# and the 45 mm glass's shadow kept without the glass: a see-through flag of its size where it stood, facing
-# mantle-side and cutting that lamp alone, so the throw and the counter's front strip stay as in round 4
-GLASS_SHADOW = {}  # tried in crop E: a flag of the glass's size barely shaded the throw (its shadow from a 20 cm lamp 1.3 m off is all penumbra)
-_GLASS_SHADOW_E = {'fixed9': {'at': [8.12, 3.99, 1.118], 'size_m': [0.088, 0.090], 'lamp': 'mantle-side', 'density': 0.8}}
-
-
-def _not(prefix, exact=False):
-    """fnmatch patterns for every name except those starting with `prefix` (or equal to it, with exact)."""
-    esc = lambda c: '[' + c + ']' if c in '[]*?' else c
-    pats = [''.join(map(esc, prefix[:i])) + '[!' + prefix[i] + ']*' for i in range(len(prefix))]
-    pats += [''.join(map(esc, prefix[:i])) for i in range(1, len(prefix))]
-    if exact:
-        pats.append(''.join(map(esc, prefix)) + '?*')
-    return '|'.join(pats)
-
-
-def split_lights(s, name, log):
-    for k, (part, irr) in SPLIT.get(name, {}).items():
-        L = s['lights'].get(k)
-        if not L:
-            continue
-        exact = part != 'THROW'
-        if part == 'THROW':
-            part = 'prop%d-kit' % next(i for i, p in enumerate(s['set']['props']) if (p or {}).get('fn') == 'fold')
-        L['receivers'] = [_not(part, exact)]
-        twin = dict(L); twin['receivers'] = [part if exact else part + '*']; twin['irradiance'] = irr
-        s['lights'][k + '-' + ('record' if exact else 'throw')] = twin
-        log.append(f'light {k}: {part} left out, lit by a copy at {irr}')
-    g = GLASS_SHADOW.get(name)
-    if g and g['lamp'] in s['lights']:
-        s['lights']['glass-shadow'] = {'type': 'flag', 'position': g['at'], 'target': s['lights'][g['lamp']]['position'],
-                                       'size_m': g['size_m'], 'density': g['density'], 'see_through': True, 'lights': [g['lamp']]}
-        log.append(f'flag glass-shadow at {g["at"]}, {g["lamp"]} only, density {g["density"]}')
 
 
 def mantle(s, name, log):
@@ -170,7 +132,6 @@ def mantle(s, name, log):
                 L['target'] = list(AIM[name][k]); log.append(f'light {k} aimed at Mantle\'s body {L["target"]}')
             if k in LIGHT_SET.get(name, {}):
                 L.update(LIGHT_SET[name][k]); log.append(f'light {k} set {LIGHT_SET[name][k]}')
-    split_lights(s, name, log)
     if name != 'mantle-bar':
         return
     c0 = (OLD[0] + _rot(*MANTLE_MID, MANTLE_RZ)[0], OLD[1] + _rot(*MANTLE_MID, MANTLE_RZ)[1])
@@ -331,7 +292,8 @@ def _half_height(size, rot):
 # a cube on the floor with its lowest corner 0.3 mm over the glass's real floor, a floating one 85 % under the real
 # surface (the second 1.5 mm higher); the eased cube's lowest vertex and a lathe glass's floor (0.6 mm over the
 # assumed) had left cubes up to 3.7 mm in the air. (frame, glass x, glass y, cube) -> dz in mm
-ICE_TRIM = {('fixed9', 8.59, 4.48, 0): -0.4, ('fixed9', 8.59, 4.48, 1): -1.0}
+ICE_TRIM = {('fixed9', 8.12, 3.99, 0): -0.63, ('fixed9', 8.12, 3.99, 1): -1.4,
+            ('fixed9', 8.625, 4.48, 0): -0.4, ('fixed9', 8.625, 4.48, 1): -1.0}
 # the lathe drinks (the same two glasses in the other frames): floating -0.54 / -1.2, resting -2.7 / -3.4
 for _n, _f, _r in (('bar-hero', (6.12, 4.04), (6.44, 4.15)), ('bar-backbar-portrait', (8.12, 3.99), (8.31, 4.13)),
                    ('bar-pendants', (6.9, 4.04), (7.09, 4.18))):
@@ -461,7 +423,7 @@ def builds(s, log):
 # sleeve stack stood (now out of fixed9), 31 cm from Mantle, 1.9 degrees outside track-mantle's beam, whole in frame. The throw 18 cm left in all (its right edge 2
 # degrees outside mantle-front's and track-mantle's pools) and folded shorter (legs 24/20/14 cm) to stay 4 cm clear of
 # the red Core
-FIXED9_MOVES = {'stack_x': 8.55, 'drinks': [((8.31, 4.13), (8.59, 4.48))], 'drop': [(8.12, 3.99)], 'throw_dx': -0.18, 'throw_legs': [0.24, 0.2, 0.14],
+FIXED9_MOVES = {'stack_x': 8.55, 'drink30': ((8.31, 4.13), (8.625, 4.48)), 'throw_dx': -0.18, 'throw_legs': [0.24, 0.2, 0.14],
                 'stack_out': True}
 
 
@@ -481,26 +443,17 @@ def fixed9_props(s, log):
         if (p or {}).get('fn') == 'fold' and p.get('t', 0) >= 0.008:
             p['x'] = round(p['x'] + FIXED9_MOVES['throw_dx'], 4); p['legs'] = list(FIXED9_MOVES['throw_legs'])
             log.append(f'throw {FIXED9_MOVES["throw_dx"] * 100:+.0f} cm in x, legs {p["legs"]}: outside both Mantle pools')
-    # round 5: the 45 mm drink out. Under Mantle's plinth corner it read as holding the plinth up; the only spots 10 px
-    # clear of the plinth (32 cm left) put it 7 px under the red Core in the frame, so there is no clean spot (F1)
-    for ox, oy in FIXED9_MOVES.get('drop', []):
-        g = [p for p in s['set']['props'] if (p or {}).get('fn') == 'water_glass' and _near(p['position'], (ox, oy))]
-        tw = [q for q in s['set']['props'] if (q or {}).get('shape') == 'tube' and math.hypot(q['points'][1][0] - ox, q['points'][1][1] - oy) < 0.06]
-        s['set']['props'] = [p for p in s['set']['props'] if p not in g + tw]
-        log.append(f'drink ({ox}, {oy}) out of fixed9, {len(g)} glass, {len(tw)} twist')
-    # the 30 mm drink 3.5 cm left so Tropos's corner falls across it (F2)
-    for (ox, oy), (nx, ny) in FIXED9_MOVES['drinks']:
-        for p in s['set']['props']:
-            if (p or {}).get('fn') == 'water_glass' and _near(p['position'], (ox, oy)):
-                ddx, ddy = nx - ox, ny - oy
-                p['position'] = [nx, ny] + p['position'][2:]
-                for q in p.get('ice', []):
-                    q['position'] = [round(q['position'][0] + ddx, 4), round(q['position'][1] + ddy, 4)] + q['position'][2:]
-                for q in s['set']['props']:
-                    if (q or {}).get('shape') == 'tube' and math.hypot(q['points'][1][0] - ox, q['points'][1][1] - oy) < 0.06:
-                        q['points'] = [[round(v[0] + ddx, 4), round(v[1] + ddy, 4), v[2]] for v in q['points']]
-                log.append(f'drink ({ox}, {oy}) -> ({nx}, {ny}), its ice and twist with it')
-                break
+    (ox, oy), (nx, ny) = FIXED9_MOVES['drink30']
+    for p in s['set']['props']:
+        if (p or {}).get('fn') == 'water_glass' and _near(p['position'], (ox, oy)):
+            ddx, ddy = nx - ox, ny - oy
+            p['position'] = [nx, ny] + p['position'][2:]
+            for q in p.get('ice', []):
+                q['position'] = [round(q['position'][0] + ddx, 4), round(q['position'][1] + ddy, 4)] + q['position'][2:]
+            for q in s['set']['props']:
+                if (q or {}).get('shape') == 'tube' and math.hypot(q['points'][1][0] - ox, q['points'][1][1] - oy) < 0.06:
+                    q['points'] = [[round(v[0] + ddx, 4), round(v[1] + ddy, 4), v[2]] for v in q['points']]
+            log.append(f'30 mm drink ({ox}, {oy}) -> ({nx}, {ny}), clear of Mantle, its ice and twist with it')
 
 
 def fix(s, name):
