@@ -99,10 +99,11 @@ LIGHT_SET = {'fixed9': {'track-mantle': {'target': [8.14, 4.30, 1.10], 'spread_d
 # frame changes (light linking; the engine's receivers). Round 5 had re-aimed and dimmed track-mantle for a darker
 # record and spilled onto the zinc; and with the 45 mm glass out, mantle-side (aimed along the counter's front) lit the
 # throw the glass had shaded. lamp -> (part left out, copy's irradiance); 'THROW' is the throw's object, by its index
-SPLIT = {'fixed9': {'track-mantle': ('record', 1.8)}}
+SPLIT = {'fixed9': {'track-mantle': ('record', 1.8), 'mantle-side': ('THROW', 0.15)}}
 # and the 45 mm glass's shadow kept without the glass: a see-through flag of its size where it stood, facing
 # mantle-side and cutting that lamp alone, so the throw and the counter's front strip stay as in round 4
-GLASS_SHADOW = {'fixed9': {'at': [8.12, 3.99, 1.118], 'size_m': [0.088, 0.090], 'lamp': 'mantle-side', 'density': 0.8}}
+GLASS_SHADOW = {}  # tried in crop E: a flag of the glass's size barely shaded the throw (its shadow from a 20 cm lamp 1.3 m off is all penumbra)
+_GLASS_SHADOW_E = {'fixed9': {'at': [8.12, 3.99, 1.118], 'size_m': [0.088, 0.090], 'lamp': 'mantle-side', 'density': 0.8}}
 
 
 def _not(prefix, exact=False):
