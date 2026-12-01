@@ -52,7 +52,9 @@ for top in (None, 'A', 'B'):
 #    to 17 + 2 from the splice's back, its whole width and height (V13-7: only the splices' own tie left out, as it is cut
 #    first; the loop ties stay in);
 #  - room under each splice's lever noses in front of the shelf (4 below, 4.4 out), for a nail or a small blade;
-#  - each conductor's straight run, Ø2.4, the last 4 up into its entry, at the entries' real y 7.4 and again at 7.9 (V13-1);
+#  - each conductor's straight run, Ø2.4, the last 4 up into its entry, at the entries' real y 7.4 and again at 7.9 and 6.9
+#    (V13-1, V14-3), all read from crystal.SPLICE;
+#  - each wire 0.05 or more from the shelf and the channel (V14-3);
 #  - the cord's conductors and the LED leads apart by 0.1 or more (V13-7; fabkit's clash check ignores under 1 mm3).
 # It does not prove a hand reaches, a lever's real sweep (WAGO's 3D model is not in the repo) or a blind insertion:
 # those are the hand mock-up's (prototype list).
@@ -69,7 +71,7 @@ for top in (None, 'A', 'B'):
     a0 = tt_.get('cables', C.GRIP['cables'])[0]
     zc = parts['canopy'].bounding_box().min.Z
     turn = (lambda sh: C.at(a0, sh)) if a0 else (lambda sh: sh)
-    LZ = 28.2
+    SP = C.SPLICE; LZ = SP['LZ']                          # V14-3: the splice corner's numbers from crystal.py
     tools = []
     for zs, tip in ((10.0, 0.0), (17.0, 5.0)):
         t_ = math.radians(tip); h0 = (8.0, -1.45, zc + zs)
@@ -79,11 +81,11 @@ for top in (None, 'A', 'B'):
         tools.append((f'PH1 screwdriver at the strap screw z {zs:g} (tipped {tip:g})', turn(sd), {'cord-clamp', 'clamp-screws'}))
         tools.append((f'hand on its handle, z {zs:g}', turn(hand), set()))
     ceil = _cyl('z', (0, 0), 800.0, zc + 50.0, zc + 60.0) - _cyl('z', (0, 0), 101.6, zc + 49, zc + 61)
-    for (k, (x0, x1), ents) in (('A', (-1.1, 12.1), (2.7, 8.3)), ('B', (12.5, 25.7), (16.3, 21.9))):
+    for (k, (x0, x1), ents) in (('A', (SP['XA0'], 12.1), SP['ENT']['A']), ('B', (12.5, SP['XB1']), SP['ENT']['B'])):
         tools.append((f'splice {k} levers open (to 17 + 2)', turn(_box(x0, 13.2, zc + LZ, x1, 4.6 + 17.0 + 2.0, zc + LZ + 18.8)), {'splices', 'splice-tie'}))
         tools.append((f'splice {k} noses (under, in front of the shelf)', turn(_box(x0 + 0.5, 10.8, zc + LZ - 4.0, x1 - 0.5, 15.2, zc + LZ)), set()))
         for xe in ents:
-            for EY in (7.4, 7.9):
+            for EY in (SP['EY'], SP['EY'] + 0.5, SP['EY'] - 0.5):          # V14-3: and toward the web
                 tools.append((f'splice {k} entry x {xe:g} y {EY:g}: straight run', turn(_cyl('z', (xe, EY), 2.4, zc + LZ - 4.0, zc + LZ)), {'cord', 'driver'}))
     hands = [t for t in tools if t[0].startswith('hand')]
     # V13-7: the cord's conductors against the LED leads (the driver's solid carries them): 0.1 or more apart
@@ -92,6 +94,16 @@ for top in (None, 'A', 'B'):
     dmin = (parts['cord'] & win).distance_to(parts['driver'] & win)
     print(f'{top or "today":6} the cord\'s conductors to the LED leads: {dmin:.2f} ' + ('clear' if dmin >= 0.1 else 'TOO CLOSE'))
     bad += 0 if dmin >= 0.1 else 1
+    # V14-3: each wire to the shelf and the channel, 0.05 or more (the cord's conductors above its jacket's end; the LED leads
+    # in the corner, not the driver's case). V14-9: the cord's two conductors touch each other in the drawing where cord B
+    # leaves its drop (x 0.27, y 2.23, z 25.4): the same Class 2 cord, both insulated; inside one part, so no check sees it.
+    cw = parts['cord'] & turn(_box(-12.0, -20.0, zc + 24.2, 32.0, 14.0, zc + 45.0))
+    lw = parts['driver'] & turn(_box(-6.5, -20.0, zc + 20.0, 32.0, 14.0, zc + 45.0))
+    for wn, w in (('cord conductors', cw), ('LED leads', lw)):
+        for pn in ('splice-shelf', 'relief-bracket'):
+            d_ = w.distance_to(parts[pn])
+            print(f'{top or "today":6} {wn} to {pn}: {d_:.2f} ' + ('clear' if d_ >= 0.05 else 'TOO CLOSE'))
+            bad += 0 if d_ >= 0.05 else 1
     for label, tool, own in tools:
         hits = []
         for n, sh in parts.items():

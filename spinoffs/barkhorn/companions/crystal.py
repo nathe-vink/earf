@@ -1001,13 +1001,14 @@ def north_parts(p=N):
         # (top z 28.2), so the splices stand 0.6 higher (a pocket of 20.2)
         XA0_, XB1_, LZ_ = -1.1, 25.7, 28.2
         ENT_ = {'A': (2.7, 8.3), 'B': (16.3, 21.9)}; EY_ = 7.4
+        SPLICE.update(LZ=LZ_, EY=EY_, ENT=ENT_, XA0=XA0_, XB1=XB1_, notch_back=5.6)   # V14-3: fixings_check reads these
         # the LED leads (Class 2), V12-1(e,f,h), V12-6: from the driver's -y end along x in the 6 end gap, out through a Ø6
         # hole in the U's inner wall at (y -54.25, z 32.05) inside a glass-fibre sleeve (UL 1598 5.14.1(c)) that runs from
         # inside the tray to x 2; then each along y at z 31 / 33.1, up into a slack loop (24 to 28 more than the direct
         # route) held by a tie through two slots in the channel's lip, down to z 23.2, along y through the web's window and
         # straight up through the shelf's open notch, 11 into its splice's outer entry. Black (-) to A, red (+) to B.
-        tu = tu - cyl('x', (-54.0, H_(32.05)), 5.5, -8.1, -6.9)          # V13-3: Ø5.5 at y -54.0, the inner wall only
-        sleeve_ = cyl('x', (-54.0, H_(32.05)), 5.0, -24.0, 2.0) - cyl('x', (-54.0, H_(32.05)), 4.4, -25.0, 3.0)
+        tu = tu - cyl('x', (-54.0, H_(32.05)), 5.8, -8.1, -6.9)          # V13-3, V14-2: Ø5.8 at y -54.0, the inner wall only
+        sleeve_ = cyl('x', (-54.0, H_(32.05)), 5.4, -24.0, 2.0) - cyl('x', (-54.0, H_(32.05)), 4.4, -25.0, 3.0)
         led_ = []; ties_ = None; lipsl_ = []
         for k_, (zl_, xe_) in enumerate(((31.0, ENT_['A'][1]), (33.1, ENT_['B'][1]))):
             pts_ = [(-31.5, dy0_ + 1.0, H_(zl_)), (-31.5, -54.0, H_(zl_)), (xe_, -54.0, H_(zl_)), (xe_, -14.4, H_(zl_)),
@@ -1298,19 +1299,18 @@ def north_parts(p=N):
                       + ('; M10 x 1 tapped through the wall at z 96.5, 105 deg (drill 9.0; the lock)' if lk6_ else
                          '; a Ø3.1 dimple at 90 deg, a short vertical slot z 93.0 to 93.5, 0.7 deep (the detent, for a Ø3 ball)')
                       + ('; M96 x 1.5 outside, 6g AFTER ANODIZING (cut 6e before a 10 to 15 µm coat; V13-10), run out into a DIN 76 '
-                         'undercut; SERIALIZED with its clamp ring (V13-8): the pair kept together through anodizing' if tt_.get('top') else
-                         '; M96 x 1.5 LH outside, 6g AFTER ANODIZING (cut 6e before a 10 to 15 µm coat; V13-10) (V12-9: LEFT-HAND, so '
+                         'undercut; SERIALIZED with its clamp ring (V13-8): the pair\'s number engraved on a hidden face of each (the ring\'s inner face; the collar\'s bore or underside), before anodizing (V14-1)' if tt_.get('top') else
+                         '; M96 x 1.5-6g-LH outside, AFTER ANODIZING (cut 6e before a 10 to 15 µm coat; V13-10) (V12-9: LEFT-HAND, so '
                          'the shade\'s "on" turn, clockwise seen from below, tightens the clamp ring; "LH" engraved on a hidden face); its top outer edge chamfered 0.9 x 45; ONE-WAY MARK: a radial groove 0.4 wide, 0.2 '
                          'deep across that chamfer at 60 deg (over the keyed entry), cut before anodizing; DARK: no white or light fill')
                       + '. BALANCE: the finished shade\'s center within 0.3 of its axis, checked on a two-point stand',
-            'clamp': DZ_ + 'THREAD: M96 x 1.5, 6H AFTER ANODIZING (cut 6G before a 10 to 15 µm coat; V13-10)'
-                     + (('. SERIALIZED PAIR (V13-8): each ring made and kept with its collar; the bare ring run down to the collar\'s '
-                         'shoulder at the set torque, its mark cut offset by the shift measured on the first article after anodizing, '
-                         'and the pair anodized together: the mark at 60 deg ±3 deg (about ±2.7 sideways), checked on a fixture keyed to '
-                         'the entry') if tt_.get('top') else
-                        ' LH (V12-9: left-hand, so the shade\'s "on" turn tightens it; "LH" engraved on a hidden face), tightened to the '
-                        'shade maker\'s torque')
-                     + ('. HOLES: Ø10.5 at z 96.5, 105 deg, and a Ø20 spot face for the lock\'s nut, machined before anodizing' if lk6_ else '')
+            'clamp': DZ_ + (('THREAD: M96 x 1.5-6H, AFTER ANODIZING (cut 6G before a 10 to 15 µm coat; V13-10). SERIALIZED PAIR (V13-8): '
+                         'each ring made and kept with its collar, the pair\'s number engraved on a hidden face of each (the ring\'s inner face; the collar\'s bore or underside), before anodizing (V14-1); the bare ring run down to the collar\'s '
+                         'shoulder at the set torque, its mark cut offset by the shift measured on the first article after anodizing: the '
+                         'mark at 60 deg ±3 deg (about ±2.7 sideways), checked on a fixture keyed to the entry') if tt_.get('top') else
+                        ('THREAD: M96 x 1.5-6H-LH, AFTER ANODIZING (cut 6G before a 10 to 15 µm coat) (V12-9, V14-5: left-hand, so the '
+                         'shade\'s "on" turn tightens it; "LH" engraved on a hidden face), tightened to the shade maker\'s torque'))
+                     + ('. HOLES (V14-4): Ø10.5 at z 96.5, 105 deg, and a Ø20 spot face for the lock\'s nut, DRILLED THROUGH THE ASSEMBLED, SERIALIZED PAIR (or opened to Ø12)' if lk6_ else '')
                      + ('. ONE-WAY MARK: a vertical groove 0.4 wide, 0.2 deep, 5 long on its side at 60 deg (over the keyed entry), cut '
                         'before anodizing; DARK: no white or light fill' if tt_.get('top') else ''),
             'crown': DZ_ + f'HOLES: 3 x Ø2.9 countersunk 90 deg (M2.5, ISO 10642) at r 9.25, 90/210/330 deg; 2 x Ø2.4 at r {crq_:g}, '
@@ -1343,8 +1343,8 @@ def north_parts(p=N):
             'tray-u': DC_ + SM_ + '1.0 sheet: the bottom (x -34 to -7, z 6.4 to 7.4), the inner wall (x -8 to -7) and two ends (y -58 to -57, 40 '
                       'to 41), to z 48.4; its corners folded, every gap under 0.5, its top edges flat to 0.3, so the rim meets the plate '
                       'with no opening over 1.6 (UL 1598 6.17.2.4); a 1.5 x 45 chamfer on its two vertical corners at x -34, the full '
-                      'height of the folds (for their R 1.0). HOLES: in the inner wall only (x -8 to -7) at (y -54.0, z 32.05) a Ø5.5 '
-                      'hole, deburred (1.25 to the wall\'s end edge) (the LED leads, in their glass-fibre '
+                      'height of the folds (for their R 1.0). HOLES: in the inner wall only (x -8 to -7) at (y -54.0, z 32.05) a Ø5.8 '
+                      'hole, deburred (1.1 to the wall\'s end edge; the Ø5.4 sleeve 0.3 from the driver\'s end) (the LED leads, in their glass-fibre '
                       'sleeve: UL 1598 5.14.1(c)); in each end Ø4.22 +0.08 for a PEM S-M3-1 at x -26, z 15 (the joint; 8.6 from the '
                       'bottom, 8.0 from the corner); a flange 12 x 10 off the +y end at the top, Ø3.4 at (-21, 46.3)',
             'relief-bracket': DC_ + SM_ + 'V12: 1.6 cold-rolled low-carbon steel (ASTM A1008 CS type B), zinc plated after forming. A '
@@ -1355,7 +1355,7 @@ def north_parts(p=N):
                               'with four tie slots 1.3 x 3.0 (x 6.0, 9.3, 19.6, 22.9 to +1.3; z 36.25 to 39.25; 2.0 of web between each '
                               'pair, 2.25 to the lip\'s edge) for the LED leads\' two ties, its lower edge broken 0.3. The web\'s window x -2.5 to 24, z 22 to 27 (5.0 '
                               'above the upper strap\'s nut: PEM S-M3-1 asks 4.8); two tie slots 1.3 x 3.0 in the web at x -2.3 and 25.6 to '
-                              '+1.3, z 35.1 to 38.1 (the splices\' tie, 2.5 x 1.1: if they go to 1.5, widen them toward +x; 0.5 or more clear of the bends). The window CUT '
+                              '+1.3, z 35.1 to 38.1 (the splices\' tie, 2.5 x 1.1: if they go to 1.5, widen each away from its own bend; 0.5 or more clear of the bends). The window CUT '
                               'AFTER FORMING (it starts 0.3 from the -x flange\'s bend tangent). HOLES in the web (x, z): 2 x Ø4.22 '
                               '+0.08 for PEM S-M3-1, nuts on the +y face, at (8, 10) and (8, 17) (the straps; 5.0 from the window\'s edge, 8 '
                               'or more from the bends). The window and every slot deburred and broken 0.3. AFTER THE PULL TEST (17.21.1) look '
@@ -1392,18 +1392,22 @@ def north_parts(p=N):
     return [q_ for q_ in parts_ if q_ is not None]
 
 
+SPLICE = {}                         # V14-3: the splice corner's numbers, filled when a top is built
+
 _US = [('anodised', 'anodized'), ('Anodised', 'Anodized'), ('anodising', 'anodizing'), ('aluminium', 'aluminum'),
        ('Aluminium', 'Aluminum'), ('moulds', 'molds'), ('mould', 'mold'), ('colours', 'colors'), ('colour', 'color'),
        ('centres', 'centers'), ('centre', 'center'), ('equalising', 'equalizing'), ('levelling', 'leveling'), ('grey', 'gray'),
        ('COLOURS', 'COLORS'), ('COLOUR', 'COLOR'), ('Colour', 'Color'), ('Mould', 'Mold'), ('fibre', 'fiber'), ('Fibre', 'Fiber'),
        ('neighbour', 'neighbor'), ('behaviour', 'behavior'), ('catalogue', 'catalog'), ('LEVELLING', 'LEVELING'),
-       ('Levelling', 'Leveling')]
+       ('Levelling', 'Leveling'),
+       ('moulded', 'molded'), ('Moulded', 'Molded'), ('colourway', 'colorway'), ('colourways', 'colorways')]
 
 
 def _us(t):
-    for a_, b_ in _US:
-        t = t.replace(a_, b_)
-    return t
+    """American spelling, whole words only (V14-8): a token that holds a digit (a model code, a part number) is left alone."""
+    import re as _re
+    m_ = dict(_US)
+    return _re.sub(r'[A-Za-z0-9]+', lambda w: w.group(0) if any(c.isdigit() for c in w.group(0)) else m_.get(w.group(0), w.group(0)), t)
 
 
 # The owner signed v3 (2026-11-01, r46-owner-notes 5b63e05b: "Hemisphere: color outside"): the main build's shade is
