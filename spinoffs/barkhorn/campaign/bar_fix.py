@@ -286,6 +286,10 @@ def _half_height(size, rot):
 # assumed) had left cubes up to 3.7 mm in the air. (frame, glass x, glass y, cube) -> dz in mm
 ICE_TRIM = {('fixed9', 8.12, 3.99, 0): -0.63, ('fixed9', 8.12, 3.99, 1): -1.4,
             ('fixed9', 7.8, 3.95, 0): -0.4, ('fixed9', 7.8, 3.95, 1): -1.0}
+# the lathe drinks (the same two glasses in the other frames): floating -0.54 / -1.2, resting -2.7 / -3.4
+for _n, _f, _r in (('bar-hero', (6.12, 4.04), (6.44, 4.15)), ('bar-backbar-portrait', (8.12, 3.99), (8.31, 4.13)),
+                   ('bar-pendants', (6.9, 4.04), (7.09, 4.18))):
+    ICE_TRIM.update({(_n, *_f, 0): -0.54, (_n, *_f, 1): -1.2, (_n, *_r, 0): -2.7, (_n, *_r, 1): -3.4})
 
 
 def ice_trim(s, name, log):
