@@ -33,7 +33,7 @@ From `render.py --support` and `support-r2/measure.py`, run in the same built sc
 | lamp lamps #6 | counter-zinc | 0.2 mm | 1.00 | 1.00 | 8 cm |
 | wool throw | counter-zinc | -0.5 mm | 1.00 | 1.00 | - |
 | glass, fill 45 mm, at (8.12, 3.99) | counter-zinc | 0.3 mm | 1.00 | 1.00 | 9 cm |
-| glass, fill 30 mm, at (8.42, 4.06) | counter-zinc | 0.3 mm | 1.00 | 1.00 | 8 cm |
+| glass, fill 30 mm, at (7.80, 3.95) | counter-zinc | 0.3 mm | 1.00 | 1.00 | 8 cm |
 | softbox (prop20 softbox) | nothing; over prop21-kit | 146.3 mm | 0.00 | 0.00 | - |
 | softbox (prop21 softbox) | prop22-kit | - | 0.00 | 0.00 | - |
 | softbox (prop22 softbox) | nothing | - | 0.00 | 0.00 | - |
