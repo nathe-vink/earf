@@ -93,8 +93,37 @@ AIM = {'fixed9': {'mantle-front': [8.083, 4.252, 1.12], 'track-mantle': [8.243, 
 # its grazing angle and blew the label: track-mantle narrowed to Mantle's footprint (12 degrees), at 5.0 and aimed at the
 # deck just behind the platter (8.14, 4.30), so the label sits off its axis and the counter in front stays out of it; mantle-front off (crops: even lowered to the plinth's
 # height it lit the vinyl, median L* 33, where track-mantle alone gives 24 with the plinth top at 29)
-LIGHT_SET = {'fixed9': {'track-mantle': {'target': [8.24, 4.40, 1.10], 'spread_deg': 12, 'irradiance': 4.0},  # round 5: platter nearer the beam's edge (F3)
+LIGHT_SET = {'fixed9': {'track-mantle': {'target': [8.14, 4.30, 1.10], 'spread_deg': 12, 'irradiance': 5.0},
                         'mantle-front': {'irradiance': 0.0}}}
+# round 6 (1 Dec): one part taken out of a lamp's light and given a dimmer copy of the same lamp, so nothing else in the
+# frame changes (light linking; the engine's receivers). Round 5 had re-aimed and dimmed track-mantle for a darker
+# record and spilled onto the zinc; and with the 45 mm glass out, mantle-side (aimed along the counter's front) lit the
+# throw the glass had shaded. lamp -> (part left out, copy's irradiance); 'THROW' is the throw's object, by its index
+SPLIT = {'fixed9': {'track-mantle': ('record', 1.8), 'mantle-side': ('THROW', 1.6)}}
+
+
+def _not(prefix, exact=False):
+    """fnmatch patterns for every name except those starting with `prefix` (or equal to it, with exact)."""
+    esc = lambda c: '[' + c + ']' if c in '[]*?' else c
+    pats = [''.join(map(esc, prefix[:i])) + '[!' + prefix[i] + ']*' for i in range(len(prefix))]
+    pats += [''.join(map(esc, prefix[:i])) for i in range(1, len(prefix))]
+    if exact:
+        pats.append(''.join(map(esc, prefix)) + '?*')
+    return '|'.join(pats)
+
+
+def split_lights(s, name, log):
+    for k, (part, irr) in SPLIT.get(name, {}).items():
+        L = s['lights'].get(k)
+        if not L:
+            continue
+        exact = part != 'THROW'
+        if part == 'THROW':
+            part = 'prop%d-kit' % next(i for i, p in enumerate(s['set']['props']) if (p or {}).get('fn') == 'fold')
+        L['receivers'] = [_not(part, exact)]
+        twin = dict(L); twin['receivers'] = [part if exact else part + '*']; twin['irradiance'] = irr
+        s['lights'][k + '-' + ('record' if exact else 'throw')] = twin
+        log.append(f'light {k}: {part} left out, lit by a copy at {irr}')
 
 
 def mantle(s, name, log):
@@ -132,6 +161,7 @@ def mantle(s, name, log):
                 L['target'] = list(AIM[name][k]); log.append(f'light {k} aimed at Mantle\'s body {L["target"]}')
             if k in LIGHT_SET.get(name, {}):
                 L.update(LIGHT_SET[name][k]); log.append(f'light {k} set {LIGHT_SET[name][k]}')
+    split_lights(s, name, log)
     if name != 'mantle-bar':
         return
     c0 = (OLD[0] + _rot(*MANTLE_MID, MANTLE_RZ)[0], OLD[1] + _rot(*MANTLE_MID, MANTLE_RZ)[1])
