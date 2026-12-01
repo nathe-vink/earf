@@ -2188,9 +2188,9 @@ _OLD_TROPOS_BAR_GIT = ('2802834a71', 'renders/2026-11-21/barkhorn/b1-test/fixed9
 LAMP_GIT = {'renders/2026-11-10/barkhorn/lamp-site/final/hemisphere-cluster.png': '48d6ffac5a',
             'renders/2026-11-10/barkhorn/lamp-site/final/hemisphere-ember-inuse.png': '48d6ffac5a',
             # C6i-7: the bar fix, five frames (r33-speaker-horn 4ff85a4ce0; the coordinator 25 Nov 15:26)
-            'renders/2026-11-25/barkhorn/bar-fix/bar-hero.png': '4ff85a4ce0',
-            'renders/2026-11-25/barkhorn/bar-fix/bar-backbar-portrait.png': '4ff85a4ce0',
-            'renders/2026-11-25/barkhorn/bar-fix/mantle-bar.png': '4ff85a4ce0',
+            'renders/2026-11-25/barkhorn/bar-fix/bar-hero.png': '5a28a6756c',      # C6k: bar fix round 2
+            'renders/2026-11-25/barkhorn/bar-fix/bar-backbar-portrait.png': '5a28a6756c',      # C6k: bar fix round 2
+            'renders/2026-11-25/barkhorn/bar-fix/mantle-bar.png': '5a28a6756c',      # C6k: bar fix round 2
             'renders/2026-11-25/barkhorn/bar-fix/bar-pendants.png': '4ff85a4ce0',
 }
 
