@@ -99,7 +99,10 @@ LIGHT_SET = {'fixed9': {'track-mantle': {'target': [8.14, 4.30, 1.10], 'spread_d
 # frame changes (light linking; the engine's receivers). Round 5 had re-aimed and dimmed track-mantle for a darker
 # record and spilled onto the zinc; and with the 45 mm glass out, mantle-side (aimed along the counter's front) lit the
 # throw the glass had shaded. lamp -> (part left out, copy's irradiance); 'THROW' is the throw's object, by its index
-SPLIT = {'fixed9': {'track-mantle': ('record', 1.8), 'mantle-side': ('THROW', 1.6)}}
+SPLIT = {'fixed9': {'track-mantle': ('record', 1.8)}}
+# and the 45 mm glass's shadow kept without the glass: a see-through flag of its size where it stood, facing
+# mantle-side and cutting that lamp alone, so the throw and the counter's front strip stay as in round 4
+GLASS_SHADOW = {'fixed9': {'at': [8.12, 3.99, 1.118], 'size_m': [0.088, 0.090], 'lamp': 'mantle-side', 'density': 0.8}}
 
 
 def _not(prefix, exact=False):
@@ -124,6 +127,11 @@ def split_lights(s, name, log):
         twin = dict(L); twin['receivers'] = [part if exact else part + '*']; twin['irradiance'] = irr
         s['lights'][k + '-' + ('record' if exact else 'throw')] = twin
         log.append(f'light {k}: {part} left out, lit by a copy at {irr}')
+    g = GLASS_SHADOW.get(name)
+    if g and g['lamp'] in s['lights']:
+        s['lights']['glass-shadow'] = {'type': 'flag', 'position': g['at'], 'target': s['lights'][g['lamp']]['position'],
+                                       'size_m': g['size_m'], 'density': g['density'], 'see_through': True, 'lights': [g['lamp']]}
+        log.append(f'flag glass-shadow at {g["at"]}, {g["lamp"]} only, density {g["density"]}')
 
 
 def mantle(s, name, log):
