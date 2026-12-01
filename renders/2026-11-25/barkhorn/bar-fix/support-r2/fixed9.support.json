@@ -1,5 +1,5 @@
 {
- "shot": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/r3/shots/fixed9.json",
+ "shot": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/r3/r4/fixed9.json",
  "groups": [
   {
    "group": "barkhorn-cloud.json #0",
@@ -172,7 +172,7 @@
    "contact_supported": 1.0,
    "footprint_supported": 1.0,
    "overhang_m": 0.0,
-   "edge_margin_m": 0.05,
+   "edge_margin_m": 0.06,
    "margin_capped": false
   },
   {
@@ -204,12 +204,12 @@
    "z_min": 1.1559,
    "footprint_xy": [
     [
-     7.825,
-     3.925
+     8.65,
+     4.455
     ],
     [
-     7.857,
-     3.947
+     8.682,
+     4.477
     ]
    ],
    "standing": false,
@@ -408,112 +408,6 @@
   },
   {
    "group": "prop11 boards prop11-kit-0",
-   "z_min": 1.0705,
-   "footprint_xy": [
-    [
-     8.371,
-     4.239
-    ],
-    [
-     8.707,
-     4.575
-    ]
-   ],
-   "standing": true,
-   "gap_below_m": 0.0005,
-   "below": "counter-zinc",
-   "sunk_m": 0.0,
-   "on": [
-    "counter-zinc"
-   ],
-   "contact_supported": 1.0,
-   "footprint_supported": 0.999,
-   "overhang_m": 0.01,
-   "edge_margin_m": null,
-   "margin_capped": false
-  },
-  {
-   "group": "prop11 boards prop11-kit-1",
-   "z_min": 1.0735,
-   "footprint_xy": [
-    [
-     8.399,
-     4.238
-    ],
-    [
-     8.746,
-     4.584
-    ]
-   ],
-   "standing": true,
-   "gap_below_m": 0.0,
-   "below": "prop11-kit-0",
-   "sunk_m": 0.0,
-   "on": [
-    "prop11-kit-0",
-    "counter-zinc"
-   ],
-   "contact_supported": 0.75,
-   "footprint_supported": 0.295,
-   "overhang_m": 0.061,
-   "edge_margin_m": null,
-   "margin_capped": false
-  },
-  {
-   "group": "prop11 boards prop11-kit-2",
-   "z_min": 1.0765,
-   "footprint_xy": [
-    [
-     8.357,
-     4.233
-    ],
-    [
-     8.717,
-     4.594
-    ]
-   ],
-   "standing": true,
-   "gap_below_m": 0.0001,
-   "below": "prop11-kit-1",
-   "sunk_m": 0.0,
-   "on": [
-    "prop11-kit-1"
-   ],
-   "contact_supported": 0.15,
-   "footprint_supported": 0.85,
-   "overhang_m": 0.07,
-   "edge_margin_m": null,
-   "margin_capped": false
-  },
-  {
-   "group": "prop11 boards prop11-kit-3",
-   "z_min": 1.0795,
-   "footprint_xy": [
-    [
-     8.411,
-     4.254
-    ],
-    [
-     8.742,
-     4.585
-    ]
-   ],
-   "standing": true,
-   "gap_below_m": 0.0,
-   "below": "prop11-kit-2",
-   "sunk_m": 0.0,
-   "on": [
-    "prop11-kit-2",
-    "prop11-kit-1"
-   ],
-   "contact_supported": 0.25,
-   "footprint_supported": 0.475,
-   "overhang_m": 0.063,
-   "edge_margin_m": null,
-   "margin_capped": false
-  },
-  {
-   "group": "prop11 boards prop11-kit-4",
    "z_min": 1.5602,
    "footprint_xy": [
     [
@@ -539,7 +433,7 @@
    "margin_capped": false
   },
   {
-   "group": "prop11 boards prop11-kit-5",
+   "group": "prop11 boards prop11-kit-1",
    "z_min": 1.9202,
    "footprint_xy": [
     [
@@ -565,7 +459,7 @@
    "margin_capped": false
   },
   {
-   "group": "prop11 boards prop11-kit-6",
+   "group": "prop11 boards prop11-kit-2",
    "z_min": 2.2802,
    "footprint_xy": [
     [
@@ -591,7 +485,7 @@
    "margin_capped": false
   },
   {
-   "group": "prop11 boards prop11-kit-7",
+   "group": "prop11 boards prop11-kit-3",
    "z_min": 1.0705,
    "footprint_xy": [
     [
@@ -617,7 +511,7 @@
    "margin_capped": true
   },
   {
-   "group": "prop11 boards prop11-kit-8",
+   "group": "prop11 boards prop11-kit-4",
    "z_min": 1.0705,
    "footprint_xy": [
     [
@@ -923,12 +817,12 @@
    "z_min": 1.0703,
    "footprint_xy": [
     [
-     7.756,
-     3.906
+     8.581,
+     4.436
     ],
     [
-     7.844,
-     3.994
+     8.669,
+     4.524
     ]
    ],
    "standing": true,
@@ -941,7 +835,7 @@
    "contact_supported": 1.0,
    "footprint_supported": 1.0,
    "overhang_m": 0.0,
-   "edge_margin_m": 0.08,
+   "edge_margin_m": 0.05,
    "margin_capped": false
   },
   {

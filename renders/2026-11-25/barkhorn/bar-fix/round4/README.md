@@ -35,3 +35,31 @@ Crop tests (128 spp) chose the aim and the power:
 | frame mean L* | 14.9 | 16.9 | 16.2 | 13.5 | 14.1 | 13.4 |  |
 
 The throw, the pool, the ceiling, the streak and the amber ball sit below round 3 because mantle-front's spill lit them. With the Mantle lamps tight, the throw reads 4.1 and the pool 55.8.
+
+## Full render (512 spp)
+
+`../fixed9.png`, made from bar_fix at 81bcb752b, with LAMPS_ROOT at ecb1650c24. Masks: 0 px equipment and 0 px hidden; reaudit gives hidden 0 and equipment 0.
+
+| box | site | round3 | r4-p4 | r4 full | target |
+|---|---|---|---|---|---|
+| stack box median L* | 1.7 | 79.3 | 7.3 | 7.2 | <= 50 (or out) |
+| Tropos mid yellow median L* | 42.4 | 48.8 | 42.2 | 46.0 | as now |
+| bottom band share above the yellow | 9.39 % | 15.71 % | 4.49 % | 3.28 % | small glints only |
+| bottom band mean L* | 14.1 | 20.4 | 10.6 | 11.4 | <= 17 |
+| counter before Mantle median L* | 14.8 | 54.7 | 18.6 | 19.5 | <= 30 |
+| vinyl less label, median / p90 | 1.5 / 12.9 | 46.0 / 76.5 | 27.5 / 56.9 | 27.8 / 56.7 | median <= 30 |
+| label px at 255 | 0 | 294 | 0 | 0 | 0 |
+| plinth top median L* | 0.5 | 41.8 | 26.5 | 28.2 | >= 20 |
+| throw median L* / % >=250 | 15.9 / 0.0 % | 10.2 / 0.6 % | 4.1 / 0.0 % | 7.5 / 0.2 % | ~10 / 0 |
+| throw lit part (100,750,215,812) L* / C* / hue | | 24.8 / 20.8 / 43° | 6.6 / 14.5 / 37° | 21.1 / 20.5 / 43° | terracotta, C* >= ~10 |
+| corner p90 L* | 16.8 | 16.6 | 16.3 | 16.6 | ~16.8 |
+| pool level | 58.1 | 63.0 | 55.8 | 56.4 | as now |
+| far-left level | 7.5 | 7.5 | 7.4 | 7.5 | as now |
+| ceiling level | 22.9 | 11.3 | 8.2 | 9.2 | ~11 |
+| streak L* max/p99 | 16.3 / 16.1 | 6.4 / 6.0 | 5.0 / 4.6 | 5.5 / 5.1 | as now |
+| amber ball p95 RGB | 182/166/97 | 182/166/97 | 177/163/83 | 183/167/98 | as now |
+| frame mean L* | 14.9 | 16.9 | 13.4 | 13.9 | |
+
+At 512 spp the throw's lit part keeps round 3's color: C* 20.5 and hue 43°. The 64 spp preview read low on this part. The brightest spot in the 168 × 94 thumbnail is L* 100 at (57,75), about (543,714) in the frame. That is Mantle's label and platter, the same spot as in round 3.
+
+Support: the 30 mm drink at (8.625, 4.48) stands on counter-zinc, with a 0.3 mm gap and a 5 cm margin. Its ice sits 0.32 / 0.30 mm above the glass floor. Mantle reads 1.00 / 1.00, with a 1 mm gap and a 6 cm margin.
