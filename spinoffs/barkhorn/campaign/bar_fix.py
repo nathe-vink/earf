@@ -280,6 +280,23 @@ def _half_height(size, rot):
     return 0.5 * (abs(r20) * size[0] + abs(r21) * size[1] + abs(r22) * size[2])
 
 
+# round 2 (1 Dec): each cube trimmed against the built scene (measure.py, the ray-cast floor and the water's flat top):
+# a cube on the floor with its lowest corner 0.3 mm over the glass's real floor, a floating one 85 % under the real
+# surface (the second 1.5 mm higher); the eased cube's lowest vertex and a lathe glass's floor (0.6 mm over the
+# assumed) had left cubes up to 3.7 mm in the air. (frame, glass x, glass y, cube) -> dz in mm
+ICE_TRIM = {('fixed9', 8.12, 3.99, 0): -0.63, ('fixed9', 8.12, 3.99, 1): -1.4,
+            ('fixed9', 7.8, 3.95, 0): -0.4, ('fixed9', 7.8, 3.95, 1): -1.0}
+
+
+def ice_trim(s, name, log):
+    for g in _drink_groups(s):
+        for j, q in enumerate(g['ice']):
+            dz = ICE_TRIM.get((name, round(g['c'][0], 3), round(g['c'][1], 3), j))
+            if dz:
+                q['position'] = q['position'][:2] + [round(q['position'][2] + dz / 1000, 5)]
+                log.append(f'ice {j} in ({g["c"][0]:.3f}, {g["c"][1]:.3f}) {dz:+.2f} mm (measured)')
+
+
 def drinks(s, name, log):
     gs = _drink_groups(s)
     for g in gs:
@@ -389,10 +406,12 @@ def builds(s, log):
             b['def'] = 'studio/products/barkhorn-cloud.json'; log.append('Tropos from the current cloud build (the scratch detail package is gone)')
 
 
-# round 2 (1 Dec): the 30 mm drink 1.15 m out along the view (it stood 1.02 m out, cut by the bottom edge through its
-# liquid), right of the sleeve stack, whole in frame; the throw 18 cm left in all (its right edge 2 degrees outside
-# mantle-front's and track-mantle's pools) and folded shorter (legs 24/20/14 cm) to stay 4 cm clear of the red Core
-FIXED9_MOVES = {'stack_x': 8.55, 'drink30': ((8.31, 4.13), (8.676, 4.512)), 'throw_dx': -0.18, 'throw_legs': [0.24, 0.2, 0.14]}
+# round 2 (1 Dec): the 30 mm drink 1.41 m out along the view (it stood 1.02 m out, cut by the bottom edge through its
+# liquid), between the throw (7 cm) and Mantle (12 cm), whole in frame: right of the sleeve stack (y 4.23-4.59, its
+# boards' origin their front edge) the counter ends before 1.15 m out. The throw 18 cm left in all (its right edge 2
+# degrees outside mantle-front's and track-mantle's pools) and folded shorter (legs 24/20/14 cm) to stay 4 cm clear of
+# the red Core
+FIXED9_MOVES = {'stack_x': 8.55, 'drink30': ((8.31, 4.13), (7.80, 3.95)), 'throw_dx': -0.18, 'throw_legs': [0.24, 0.2, 0.14]}
 
 
 def fixed9_props(s, log):
@@ -438,6 +457,7 @@ def fix(s, name):
     if name == 'mantle-bar':
         mantle_bar_stand(s, log)
     drinks(s, name, log)
+    ice_trim(s, name, log)
     fruit(s, log)
     leftovers(s, log, name)
     if name == 'bar-pendants':
