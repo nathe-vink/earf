@@ -1,0 +1,264 @@
+{
+ "sleeves": [
+  {
+   "image": "tex/cover-03.png",
+   "obj": "prop19-kit-4",
+   "cell": [
+    2,
+    1
+   ],
+   "foot_y": 5.817,
+   "lean": 6.0,
+   "rz": 0.0,
+   "bottom_lowest_z": 1.56024,
+   "shelf_top_z": 1.56,
+   "bottom_gap_mm": 0.24,
+   "bottom_edge_y": [
+    5.8171,
+    5.82
+   ],
+   "back_touch": {
+    "mesh": "prop1-kit-other",
+    "min_mm": 0.49,
+    "overlap": false,
+    "at": [
+     4.4186,
+     5.8512,
+     1.8526
+    ]
+   },
+   "meshes": [
+    {
+     "mesh": "records-shelving",
+     "min_mm": 0.24,
+     "overlap": false,
+     "at": [
+      4.143,
+      5.8195,
+      1.5602
+     ]
+    },
+    {
+     "mesh": "prop1-kit-other",
+     "min_mm": 0.49,
+     "overlap": false,
+     "at": [
+      4.4186,
+      5.8512,
+      1.8526
+     ]
+    },
+    {
+     "mesh": "prop1-kit",
+     "min_mm": 34.5,
+     "overlap": false,
+     "at": [
+      4.4575,
+      5.8195,
+      1.5607
+     ]
+    }
+   ]
+  },
+  {
+   "image": "tex/cover-10.png",
+   "obj": "prop19-kit-5",
+   "cell": [
+    17,
+    2
+   ],
+   "foot_y": 5.7736,
+   "lean": 6.0,
+   "rz": 0.0,
+   "bottom_lowest_z": 1.92024,
+   "shelf_top_z": 1.92,
+   "bottom_gap_mm": 0.24,
+   "bottom_edge_y": [
+    5.7737,
+    5.7766
+   ],
+   "back_touch": {
+    "mesh": "prop1-kit",
+    "min_mm": 0.54,
+    "overlap": false,
+    "at": [
+     9.7759,
+     5.81,
+     2.233
+    ]
+   },
+   "meshes": [
+    {
+     "mesh": "records-shelving",
+     "min_mm": 0.24,
+     "overlap": false,
+     "at": [
+      9.543,
+      5.7761,
+      1.9202
+     ]
+    },
+    {
+     "mesh": "prop1-kit",
+     "min_mm": 0.54,
+     "overlap": false,
+     "at": [
+      9.7759,
+      5.81,
+      2.233
+     ]
+    }
+   ]
+  },
+  {
+   "image": "tex/cover-14.png",
+   "obj": "prop19-kit-6",
+   "cell": [
+    8,
+    3
+   ],
+   "foot_y": 5.7397,
+   "lean": 6.0,
+   "rz": 0.0,
+   "bottom_lowest_z": 2.28024,
+   "shelf_top_z": 2.28,
+   "bottom_gap_mm": 0.24,
+   "bottom_edge_y": [
+    5.7398,
+    5.7427
+   ],
+   "back_touch": {
+    "mesh": "prop1-kit-other",
+    "min_mm": 0.5,
+    "overlap": false,
+    "at": [
+     6.4345,
+     5.76,
+     2.4402
+    ]
+   },
+   "meshes": [
+    {
+     "mesh": "records-shelving",
+     "min_mm": 0.24,
+     "overlap": false,
+     "at": [
+      6.303,
+      5.7422,
+      2.2802
+     ]
+    },
+    {
+     "mesh": "prop1-kit-other",
+     "min_mm": 0.5,
+     "overlap": false,
+     "at": [
+      6.4345,
+      5.76,
+      2.4402
+     ]
+    },
+    {
+     "mesh": "prop1-kit",
+     "min_mm": 34.5,
+     "overlap": false,
+     "at": [
+      6.3025,
+      5.7422,
+      2.2807
+     ]
+    }
+   ]
+  }
+ ],
+ "ice": [
+  {
+   "real_floor_z": 1.0866,
+   "real_floor_mesh": "prop3-kit",
+   "lowest_minus_real_floor_mm": 6.52,
+   "glass": [
+    6.9,
+    4.04
+   ],
+   "cube": "prop4-kit",
+   "lowest_z": 1.0931,
+   "top_z": 1.1189,
+   "floor_z": 1.086,
+   "surface_z": 1.115,
+   "lowest_minus_floor_mm": 7.12,
+   "top_minus_surface_mm": 3.87,
+   "under_share": 0.85,
+   "real_surface_z": 1.115,
+   "rule": "floats, 85 % under",
+   "dz_mm": -0.03,
+   "j": 0,
+   "top_minus_real_surface_mm": 3.9
+  },
+  {
+   "real_floor_z": 1.0866,
+   "real_floor_mesh": "prop3-kit",
+   "lowest_minus_real_floor_mm": 6.11,
+   "glass": [
+    6.9,
+    4.04
+   ],
+   "cube": "prop5-kit",
+   "lowest_z": 1.0927,
+   "top_z": 1.1207,
+   "floor_z": 1.086,
+   "surface_z": 1.115,
+   "lowest_minus_floor_mm": 6.71,
+   "top_minus_surface_mm": 5.72,
+   "under_share": 0.796,
+   "real_surface_z": 1.115,
+   "rule": "floats, 85 % under",
+   "dz_mm": 0.0,
+   "j": 1,
+   "top_minus_real_surface_mm": 5.7
+  },
+  {
+   "real_floor_z": 1.0866,
+   "real_floor_mesh": "prop8-kit",
+   "lowest_minus_real_floor_mm": 0.26,
+   "glass": [
+    7.09,
+    4.18
+   ],
+   "cube": "prop9-kit",
+   "lowest_z": 1.0869,
+   "top_z": 1.1126,
+   "floor_z": 1.086,
+   "surface_z": 1.1,
+   "lowest_minus_floor_mm": 0.86,
+   "top_minus_surface_mm": 12.61,
+   "under_share": 0.51,
+   "real_surface_z": 1.1,
+   "rule": "rests on the floor, 0.3 mm",
+   "dz_mm": 0.0,
+   "j": 0,
+   "top_minus_real_surface_mm": 12.6
+  },
+  {
+   "real_floor_z": 1.0866,
+   "real_floor_mesh": "prop8-kit",
+   "lowest_minus_real_floor_mm": 0.31,
+   "glass": [
+    7.09,
+    4.18
+   ],
+   "cube": "prop10-kit",
+   "lowest_z": 1.0869,
+   "top_z": 1.1149,
+   "floor_z": 1.086,
+   "surface_z": 1.1,
+   "lowest_minus_floor_mm": 0.91,
+   "top_minus_surface_mm": 14.92,
+   "under_share": 0.467,
+   "real_surface_z": 1.1,
+   "rule": "rests on the floor, 0.3 mm",
+   "dz_mm": 0.0,
+   "j": 1,
+   "top_minus_real_surface_mm": 14.9
+  }
+ ]
+}

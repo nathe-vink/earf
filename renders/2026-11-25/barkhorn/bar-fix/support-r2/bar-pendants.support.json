@@ -1,0 +1,1052 @@
+{
+ "shot": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/r3/shots/bar-pendants.json",
+ "groups": [
+  {
+   "group": "barkhorn-cloud.json #0",
+   "z_min": 1.09,
+   "footprint_xy": [
+    [
+     5.27,
+     5.502
+    ],
+    [
+     5.83,
+     5.93
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0,
+   "below": "spk-niche-oak",
+   "sunk_m": 0.0,
+   "on": [
+    "spk-niche-oak"
+   ],
+   "contact_supported": 0.82,
+   "footprint_supported": 0.995,
+   "overhang_m": 0.01,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "barkhorn-cloud.json #1",
+   "z_min": 1.09,
+   "footprint_xy": [
+    [
+     7.97,
+     5.502
+    ],
+    [
+     8.53,
+     5.93
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0,
+   "below": "spk-niche-oak",
+   "sunk_m": 0.0,
+   "on": [
+    "spk-niche-oak"
+   ],
+   "contact_supported": 0.893,
+   "footprint_supported": 0.995,
+   "overhang_m": 0.01,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "barkhorn-variants.json #0",
+   "z_min": 1.33,
+   "footprint_xy": [
+    [
+     5.3,
+     5.489
+    ],
+    [
+     5.8,
+     5.526
+    ]
+   ],
+   "standing": false,
+   "gap_below_m": 0.208,
+   "below": "bottom#0",
+   "sunk_m": 0.0,
+   "on": [],
+   "contact_supported": 0.0,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "barkhorn-variants.json #1",
+   "z_min": 1.969,
+   "footprint_xy": [
+    [
+     5.353,
+     5.524
+    ],
+    [
+     5.747,
+     5.886
+    ]
+   ],
+   "standing": false,
+   "gap_below_m": 0.007,
+   "below": "front-panel#0",
+   "sunk_m": 0.0,
+   "on": [],
+   "contact_supported": 0.0,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "barkhorn-variants.json #2",
+   "z_min": 1.33,
+   "footprint_xy": [
+    [
+     8.0,
+     5.489
+    ],
+    [
+     8.5,
+     5.526
+    ]
+   ],
+   "standing": false,
+   "gap_below_m": 0.208,
+   "below": "bottom#1",
+   "sunk_m": 0.0,
+   "on": [],
+   "contact_supported": 0.0,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "barkhorn-variants.json #3",
+   "z_min": 1.969,
+   "footprint_xy": [
+    [
+     8.053,
+     5.524
+    ],
+    [
+     8.447,
+     5.886
+    ]
+   ],
+   "standing": false,
+   "gap_below_m": 0.007,
+   "below": "front-panel#1",
+   "sunk_m": 0.0,
+   "on": [],
+   "contact_supported": 0.0,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "Mantle Strata Ember",
+   "z_min": 1.071,
+   "footprint_xy": [
+    [
+     8.355,
+     3.995
+    ],
+    [
+     8.911,
+     4.508
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.001,
+   "below": "counter-zinc",
+   "sunk_m": 0.0,
+   "on": [
+    "counter-zinc"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 1.0,
+   "overhang_m": 0.0,
+   "edge_margin_m": 0.06,
+   "margin_capped": false
+  },
+  {
+   "group": "prop2 lathe",
+   "z_min": 1.07,
+   "footprint_xy": [
+    [
+     6.856,
+     3.996
+    ],
+    [
+     6.944,
+     4.084
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0,
+   "below": "counter-zinc",
+   "sunk_m": 0.0,
+   "on": [
+    "counter-zinc"
+   ],
+   "contact_supported": 0.569,
+   "footprint_supported": 0.714,
+   "overhang_m": 0.01,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop3 lathe",
+   "z_min": 1.0866,
+   "footprint_xy": [
+    [
+     6.861,
+     4.001
+    ],
+    [
+     6.939,
+     4.079
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0006,
+   "below": "prop2-kit",
+   "sunk_m": 0.0,
+   "on": [
+    "prop2-kit"
+   ],
+   "contact_supported": 0.015,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop4 box",
+   "z_min": 1.0931,
+   "footprint_xy": [
+    [
+     6.871,
+     4.031
+    ],
+    [
+     6.902,
+     4.06
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.004,
+   "below": "prop2-kit",
+   "sunk_m": 0.0,
+   "on": [
+    "prop2-kit"
+   ],
+   "contact_supported": 0.25,
+   "footprint_supported": 0.111,
+   "overhang_m": 0.028,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop5 box",
+   "z_min": 1.0927,
+   "footprint_xy": [
+    [
+     6.892,
+     4.015
+    ],
+    [
+     6.924,
+     4.047
+    ]
+   ],
+   "standing": false,
+   "gap_below_m": -0.004,
+   "below": "prop2-kit",
+   "sunk_m": 0.004,
+   "on": [],
+   "contact_supported": 0.0,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop6 tube",
+   "z_min": 1.1556,
+   "footprint_xy": [
+    [
+     6.925,
+     4.015
+    ],
+    [
+     6.957,
+     4.037
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0004,
+   "below": "prop2-kit",
+   "sunk_m": 0.0,
+   "on": [
+    "prop2-kit"
+   ],
+   "contact_supported": 0.15,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop7 lathe",
+   "z_min": 1.07,
+   "footprint_xy": [
+    [
+     7.046,
+     4.136
+    ],
+    [
+     7.134,
+     4.224
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0,
+   "below": "counter-zinc",
+   "sunk_m": 0.0,
+   "on": [
+    "counter-zinc"
+   ],
+   "contact_supported": 0.523,
+   "footprint_supported": 0.619,
+   "overhang_m": 0.014,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop8 lathe",
+   "z_min": 1.0866,
+   "footprint_xy": [
+    [
+     7.051,
+     4.141
+    ],
+    [
+     7.129,
+     4.219
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0006,
+   "below": "prop7-kit",
+   "sunk_m": 0.0,
+   "on": [
+    "prop7-kit"
+   ],
+   "contact_supported": 0.015,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop9 box",
+   "z_min": 1.0869,
+   "footprint_xy": [
+    [
+     7.061,
+     4.171
+    ],
+    [
+     7.092,
+     4.2
+    ]
+   ],
+   "standing": false,
+   "gap_below_m": -0.0023,
+   "below": "prop7-kit",
+   "sunk_m": 0.0023,
+   "on": [],
+   "contact_supported": 0.0,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop10 box",
+   "z_min": 1.0869,
+   "footprint_xy": [
+    [
+     7.082,
+     4.155
+    ],
+    [
+     7.114,
+     4.187
+    ]
+   ],
+   "standing": false,
+   "gap_below_m": 0.0169,
+   "below": "counter-zinc",
+   "sunk_m": 0.0,
+   "on": [],
+   "contact_supported": 0.0,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop11 tube",
+   "z_min": 1.1556,
+   "footprint_xy": [
+    [
+     7.115,
+     4.155
+    ],
+    [
+     7.147,
+     4.177
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0004,
+   "below": "prop7-kit",
+   "sunk_m": 0.0,
+   "on": [
+    "prop7-kit"
+   ],
+   "contact_supported": 0.15,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop12 box",
+   "z_min": 1.07,
+   "footprint_xy": [
+    [
+     6.29,
+     4.385
+    ],
+    [
+     6.51,
+     4.515
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0,
+   "below": "counter-zinc",
+   "sunk_m": 0.0,
+   "on": [
+    "counter-zinc"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 0.483,
+   "overhang_m": 0.02,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop13 asset",
+   "z_min": 1.074,
+   "footprint_xy": [
+    [
+     6.261,
+     4.07
+    ],
+    [
+     6.574,
+     4.374
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0005,
+   "below": "prop24-kit-1",
+   "sunk_m": 0.0,
+   "on": [
+    "prop24-kit-1"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 1.0,
+   "overhang_m": 0.0,
+   "edge_margin_m": 0.01,
+   "margin_capped": false
+  },
+  {
+   "group": "prop14 asset",
+   "z_min": 1.0925,
+   "footprint_xy": [
+    [
+     6.37,
+     4.179
+    ],
+    [
+     6.433,
+     4.241
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0005,
+   "below": "wooden_bowl_01",
+   "sunk_m": 0.0,
+   "on": [
+    "wooden_bowl_01"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 0.839,
+   "overhang_m": 0.01,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop15 asset",
+   "z_min": 1.1044,
+   "footprint_xy": [
+    [
+     6.434,
+     4.217
+    ],
+    [
+     6.499,
+     4.277
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0005,
+   "below": "wooden_bowl_01",
+   "sunk_m": 0.0,
+   "on": [
+    "wooden_bowl_01"
+   ],
+   "contact_supported": 0.51,
+   "footprint_supported": 0.2,
+   "overhang_m": 0.04,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop16 asset",
+   "z_min": 1.1115,
+   "footprint_xy": [
+    [
+     6.316,
+     4.23
+    ],
+    [
+     6.397,
+     4.304
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0005,
+   "below": "wooden_bowl_01",
+   "sunk_m": 0.0,
+   "on": [
+    "wooden_bowl_01"
+   ],
+   "contact_supported": 0.258,
+   "footprint_supported": 0.106,
+   "overhang_m": 0.05,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop17 box",
+   "z_min": 0.001,
+   "footprint_xy": [
+    [
+     4.8,
+     1.95
+    ],
+    [
+     9.0,
+     3.55
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.001,
+   "below": "floor",
+   "sunk_m": 0.0,
+   "on": [
+    "floor",
+    "chairs-steel"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 0.15,
+   "overhang_m": 0.085,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop18 asset",
+   "z_min": 0.0001,
+   "footprint_xy": [
+    [
+     8.446,
+     2.022
+    ],
+    [
+     9.198,
+     2.609
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0001,
+   "below": "floor",
+   "sunk_m": 0.0,
+   "on": [
+    "floor"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 1.0,
+   "overhang_m": 0.0,
+   "edge_margin_m": 0.1,
+   "margin_capped": true
+  },
+  {
+   "group": "prop19 boards prop19-kit-0",
+   "z_min": 1.0705,
+   "footprint_xy": [
+    [
+     7.821,
+     4.239
+    ],
+    [
+     8.157,
+     4.575
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0005,
+   "below": "counter-zinc",
+   "sunk_m": 0.0,
+   "on": [
+    "counter-zinc"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 0.999,
+   "overhang_m": 0.01,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop19 boards prop19-kit-1",
+   "z_min": 1.0735,
+   "footprint_xy": [
+    [
+     7.849,
+     4.238
+    ],
+    [
+     8.196,
+     4.584
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0,
+   "below": "prop19-kit-0",
+   "sunk_m": 0.0,
+   "on": [
+    "prop19-kit-0",
+    "counter-zinc"
+   ],
+   "contact_supported": 0.75,
+   "footprint_supported": 0.455,
+   "overhang_m": 0.06,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop19 boards prop19-kit-2",
+   "z_min": 1.0765,
+   "footprint_xy": [
+    [
+     7.807,
+     4.233
+    ],
+    [
+     8.167,
+     4.594
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0001,
+   "below": "prop19-kit-1",
+   "sunk_m": 0.0,
+   "on": [
+    "prop19-kit-1"
+   ],
+   "contact_supported": 0.15,
+   "footprint_supported": 0.85,
+   "overhang_m": 0.07,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop19 boards prop19-kit-3",
+   "z_min": 1.0795,
+   "footprint_xy": [
+    [
+     7.861,
+     4.254
+    ],
+    [
+     8.192,
+     4.585
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0,
+   "below": "prop19-kit-2",
+   "sunk_m": 0.0,
+   "on": [
+    "prop19-kit-2",
+    "prop19-kit-1"
+   ],
+   "contact_supported": 0.25,
+   "footprint_supported": 0.246,
+   "overhang_m": 0.086,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop19 boards prop19-kit-4",
+   "z_min": 1.5602,
+   "footprint_xy": [
+    [
+     4.143,
+     5.817
+    ],
+    [
+     4.457,
+     5.853
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0002,
+   "below": "records-shelving",
+   "sunk_m": 0.0,
+   "on": [
+    "records-shelving"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 1.0,
+   "overhang_m": 0.0,
+   "edge_margin_m": 0.08,
+   "margin_capped": false
+  },
+  {
+   "group": "prop19 boards prop19-kit-5",
+   "z_min": 1.9202,
+   "footprint_xy": [
+    [
+     9.543,
+     5.774
+    ],
+    [
+     9.857,
+     5.809
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0002,
+   "below": "records-shelving",
+   "sunk_m": 0.0,
+   "on": [
+    "records-shelving"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 1.0,
+   "overhang_m": 0.0,
+   "edge_margin_m": 0.0,
+   "margin_capped": false
+  },
+  {
+   "group": "prop19 boards prop19-kit-6",
+   "z_min": 2.2802,
+   "footprint_xy": [
+    [
+     6.303,
+     5.74
+    ],
+    [
+     6.617,
+     5.776
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0002,
+   "below": "records-shelving",
+   "sunk_m": 0.0,
+   "on": [
+    "records-shelving"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 1.0,
+   "overhang_m": 0.0,
+   "edge_margin_m": 0.01,
+   "margin_capped": false
+  },
+  {
+   "group": "prop21 asset",
+   "z_min": -0.0004,
+   "footprint_xy": [
+    [
+     4.853,
+     1.568
+    ],
+    [
+     5.825,
+     2.575
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": -0.0004,
+   "below": "floor",
+   "sunk_m": 0.0,
+   "on": [
+    "floor"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 1.0,
+   "overhang_m": 0.0,
+   "edge_margin_m": 0.1,
+   "margin_capped": true
+  },
+  {
+   "group": "prop23 lamps #0",
+   "z_min": 1.59,
+   "footprint_xy": [
+    [
+     6.45,
+     4.16
+    ],
+    [
+     6.65,
+     4.36
+    ]
+   ],
+   "standing": false,
+   "gap_below_m": 0.4175,
+   "below": "food_lime_01.001",
+   "sunk_m": 0.0,
+   "on": [],
+   "contact_supported": 0.0,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop23 lamps #1",
+   "z_min": 1.0702,
+   "footprint_xy": [
+    [
+     6.58,
+     4.0
+    ],
+    [
+     6.74,
+     4.16
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0002,
+   "below": "counter-zinc",
+   "sunk_m": 0.0,
+   "on": [
+    "counter-zinc"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 1.0,
+   "overhang_m": 0.0,
+   "edge_margin_m": 0.01,
+   "margin_capped": false
+  },
+  {
+   "group": "prop23 lamps #2",
+   "z_min": 1.44,
+   "footprint_xy": [
+    [
+     6.65,
+     4.0
+    ],
+    [
+     6.85,
+     4.2
+    ]
+   ],
+   "standing": false,
+   "gap_below_m": 0.1831,
+   "below": "ball-red",
+   "sunk_m": 0.0,
+   "on": [],
+   "contact_supported": 0.0,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop23 lamps #3",
+   "z_min": 1.7,
+   "footprint_xy": [
+    [
+     6.83,
+     4.24
+    ],
+    [
+     7.03,
+     4.44
+    ]
+   ],
+   "standing": false,
+   "gap_below_m": null,
+   "below": null,
+   "sunk_m": 0.0,
+   "on": [],
+   "contact_supported": 0.0,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop23 lamps #4",
+   "z_min": 1.5,
+   "footprint_xy": [
+    [
+     7.01,
+     4.06
+    ],
+    [
+     7.39,
+     4.4
+    ]
+   ],
+   "standing": false,
+   "gap_below_m": 0.2617,
+   "below": "ball-orange",
+   "sunk_m": 0.0,
+   "on": [],
+   "contact_supported": 0.0,
+   "footprint_supported": 0.0,
+   "overhang_m": null,
+   "edge_margin_m": null,
+   "margin_capped": false
+  },
+  {
+   "group": "prop23 lamps #5",
+   "z_min": 1.0702,
+   "footprint_xy": [
+    [
+     7.18,
+     4.06
+    ],
+    [
+     7.34,
+     4.22
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0002,
+   "below": "counter-zinc",
+   "sunk_m": 0.0,
+   "on": [
+    "counter-zinc"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 1.0,
+   "overhang_m": 0.0,
+   "edge_margin_m": 0.01,
+   "margin_capped": false
+  },
+  {
+   "group": "prop24 boards prop24-kit-0",
+   "z_min": 1.0705,
+   "footprint_xy": [
+    [
+     6.574,
+     4.216
+    ],
+    [
+     7.01,
+     4.559
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0005,
+   "below": "counter-zinc",
+   "sunk_m": 0.0,
+   "on": [
+    "counter-zinc"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 1.0,
+   "overhang_m": 0.0,
+   "edge_margin_m": 0.0,
+   "margin_capped": false
+  },
+  {
+   "group": "prop24 boards prop24-kit-1",
+   "z_min": 1.0705,
+   "footprint_xy": [
+    [
+     6.253,
+     4.06
+    ],
+    [
+     6.567,
+     4.375
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.0005,
+   "below": "counter-zinc",
+   "sunk_m": 0.0,
+   "on": [
+    "counter-zinc"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 1.0,
+   "overhang_m": 0.0,
+   "edge_margin_m": 0.01,
+   "margin_capped": false
+  },
+  {
+   "group": "prop25 fold",
+   "z_min": 1.071,
+   "footprint_xy": [
+    [
+     7.153,
+     3.902
+    ],
+    [
+     7.359,
+     4.072
+    ]
+   ],
+   "standing": true,
+   "gap_below_m": 0.001,
+   "below": "counter-zinc",
+   "sunk_m": 0.0,
+   "on": [
+    "counter-zinc"
+   ],
+   "contact_supported": 1.0,
+   "footprint_supported": 1.0,
+   "overhang_m": 0.0,
+   "edge_margin_m": 0.02,
+   "margin_capped": false
+  }
+ ]
+}
