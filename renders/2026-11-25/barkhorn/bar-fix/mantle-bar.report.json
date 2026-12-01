@@ -1,9 +1,9 @@
 {
- "shot": "renders/2026-11-25/barkhorn/bar-fix/shots/mantle-bar.json",
- "image": "renders/2026-11-25/barkhorn/bar-fix/mantle-bar.png",
+ "shot": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/r2/shots/mantle-bar.json",
+ "image": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/r2/full/mantle-bar.png",
  "seconds": {
-  "build": 113.7,
-  "render": 3916.9
+  "build": 96.9,
+  "render": 5522.6
  },
  "samples": 256,
  "size": [
@@ -17,7 +17,7 @@
  "sun_aim": null,
  "flags_crossing_set": [],
  "model_hash": {
-  "spinoffs/barkhorn/out-cloud/render/barkhorn-cloud.glb": "cadad583ba02d2d0",
+  "spinoffs/barkhorn/out-cloud/render/barkhorn-cloud.glb": "f80fab61440e5c87",
   "spinoffs/barkhorn/variants/out/render/barkhorn-variants.glb": "c9409ba32d184d39",
   "studio/assets/cache/mantle/fa0c3a65/mantle-strata.blend": "b6be569d65b13bc1"
  },
@@ -4086,9 +4086,9 @@
   }
  },
  "masks": {
-  "image": "renders/2026-11-25/barkhorn/bar-fix/mantle-bar.mask.png",
+  "image": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/r2/full/mantle-bar.mask.png",
   "parts": 179,
-  "swatch": "renders/2026-11-25/barkhorn/bar-fix/mantle-bar.swatch.png",
+  "swatch": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/r2/full/mantle-bar.swatch.png",
   "paints": 2
  }
 }
