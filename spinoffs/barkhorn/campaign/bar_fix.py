@@ -44,7 +44,16 @@ STAND_COVER = 'tex/cover-07.png'  # BF-6: the gray stripes, no red or orange fie
 # BF-6 (30 Nov): the stand's base was coplanar with the zinc top (z 1.07): the support check's rays restarted under the
 # top and read a third of its footprint as unsupported, and coplanar faces render black in Cycles; 0.5 mm up, as the boards
 LIFT_STAND = 0.0005
-STAND_RZ = 70.0                  # BF-6: turned so less of the sleeve's red disc faces mantle-bar's camera
+STAND_RZ = 70.0
+SLEEVE_UP = 0.0006
+
+
+def _rail_lean(t, foot=-0.012, rail_front=0.0073 - 0.005, rail_top=0.045):
+    """The lean (deg) at which a sleeve `t` thick, its foot at `foot` (the stand's local y) SLEEVE_UP over the block,
+    meets the rail's top-front edge with its back face."""
+    Y, Z = rail_front - foot, rail_top - SLEEVE_UP
+    d, phi = math.hypot(Y, Z), math.atan2(Z, Y)
+    return round(math.degrees(math.acos(t / d) - phi), 2)                  # BF-6: turned so less of the sleeve's red disc faces mantle-bar's camera
 STAND_AT = (8.36, 4.45)          # mantle-bar: the walnut stand behind Mantle's back-left (BF-6: 4 cm left, 2 cm back, clear of the plinth turned)
 GLASS_MOVE = {'bar-hero': {(6.31, 4.18): (6.44, 4.15)}}              # the second drink, out of the Ember Core
 # (the phone hero's 'pale glass' on Mantle's corner was the room's votive, now out; its drinks stay where they were)
@@ -74,6 +83,12 @@ LIGHTS_FOLLOW = {'fixed9': ('track-mantle', 'mantle-front')}
 # live frame; it keeps its live aim (its target at NEW, as in round 1)
 LIVE_AIM = {'fixed9': ('mantle-side',)}
 VOTIVE = (8.55, 3.97)
+# round 2 (1 Dec): fixed9's bottom edge cut the votive's lit rim (rows 876-903); the site frame has none: out there too
+VOTIVE_OUT = {'fixed9'}
+# round 2 (1 Dec): fixed9's mantle-front, aimed at the counter 12 cm in front of Mantle, blew the throw to near-white;
+# both lamps now aim at Mantle's body: mantle-front at its centre, track-mantle (whose 9-degree pool is wider than
+# Mantle) at its right half, which keeps all of Mantle in the pool and the throw 2 degrees outside it
+AIM = {'fixed9': {'mantle-front': [8.083, 4.252, 1.12], 'track-mantle': [8.243, 4.227, 1.12]}}
 
 
 def mantle(s, name, log):
@@ -88,7 +103,7 @@ def mantle(s, name, log):
     if not hit:
         return
     log.append(f'Mantle {OLD} -> {new}')
-    if math.hypot(VOTIVE[0] - new[0], VOTIVE[1] - new[1]) < 0.1:
+    if math.hypot(VOTIVE[0] - new[0], VOTIVE[1] - new[1]) < 0.1 or name in VOTIVE_OUT:
         # the room's votive at (8.55, 3.97) stands 6 mm off Mantle's front-left corner at (8.5, 3.98) and reads, from
         # the phone hero, as a pale candle on the plinth: that one votive out (the room merges its votives into one mesh)
         s['set']['props'].append({'kind': 'kit', 'shape': 'ext', 'path': 'spinoffs/barkhorn/campaign/bar_life/bar_life.py',
@@ -107,6 +122,8 @@ def mantle(s, name, log):
                 log.append(f'light {k} moves with Mantle (position and target)')
             else:
                 log.append(f'light {k} re-aimed at Mantle from where it is')
+            if k in AIM.get(name, {}):
+                L['target'] = list(AIM[name][k]); log.append(f'light {k} aimed at Mantle\'s body {L["target"]}')
     if name != 'mantle-bar':
         return
     c0 = (OLD[0] + _rot(*MANTLE_MID, MANTLE_RZ)[0], OLD[1] + _rot(*MANTLE_MID, MANTLE_RZ)[1])
@@ -129,6 +146,23 @@ def mantle(s, name, log):
 CELL_FRONT = {(8, 3): 5.76, (2, 1): 5.84}
 SETBACK_FRONT = WALL['y'] + 0.09
 LEAN = 6.0
+# round 2 (1 Dec): the sleeve's back rests on the contents' top-front edge, not their front plane at its own top: the
+# 7-inch box (8, 3) is 16 cm tall and the books in (2, 1) 28 to 30 cm, so a sleeve set by its top stood 1.2 to 2.5 cm
+# clear of them. Each cell's top-front edges, (front y, height over the shelf): the box and singles from
+# record_wall.py, the books read off the built scene (render.py --inbox in 1 cm slabs, 1 Dec); a record cell's
+# records (set back) stand as tall as the sleeve
+CELL_EDGES = {(8, 3): [(5.76, 0.16), (5.77, 0.18)],
+              (2, 1): [(5.8512, 0.2924), (5.8645, 0.2826), (5.8830, 0.2771), (5.9012, 0.2999)]}
+
+
+def _rest_y(edges, h, t, lean, a, hw):
+    """Where a sleeve's foot (its front-bottom edge) stands so that its back, leaning `lean` (rad), rests on the
+    nearest of `edges` and passes through none: an edge under its top is met by its back face, one at or over its top
+    by its top-back corner."""
+    top = h * math.cos(lean) - t * math.sin(lean)
+    ys = [(f - (hc * math.tan(lean) + t / math.cos(lean)) if hc < top else f - (h * math.sin(lean) + t * math.cos(lean)))
+          for f, hc in edges]
+    return min(ys) - hw * abs(math.sin(a))
 SLEEVE_TURN = {('bar-hero', 'tex/cover-10.png'): -5.0}   # the ring sleeve's turn (BF-2's crops choose it)
 
 
@@ -160,8 +194,7 @@ def pulled_sleeves(s, log, name=''):
             rz = SLEEVE_TURN.get((name, bd['image']), 0.0)
             a, lean = math.radians(rz), math.radians(LEAN)
             h, t, hw = bd['h'], bd.get('t', 0.003), bd['w'] / 2
-            back = h * math.sin(lean) + t * math.cos(lean) + hw * abs(math.sin(a))   # how far its top-back reaches past its foot's centre
-            y = front - back - 0.0005
+            y = _rest_y(CELL_EDGES.get((i, k), [(front, h)]), h, t, lean, a, hw) - 0.0005
             x = WALL['x0'] + (i + 0.5) * WALL['cell']
             z = WALL['z0'] + k * WALL['cell'] + 0.0005
             foot = y - hw * abs(math.sin(a))
@@ -200,7 +233,10 @@ def mantle_bar_stand(s, log):
             for q in props:
                 for bd in (q or {}).get('boards', []) or []:
                     if bd['image'] == 'tex/cover-00.png' and math.hypot(bd['x'] - ox, bd['y'] - oy) < 0.05:
-                        bd['x'], bd['y'] = at(-0.012); bd['z'] = round(TOP + LIFT_STAND + 0.022, 4); bd['rot'] = [-14.0, 0, STAND_RZ]
+                        # round 2 (1 Dec): leaning 14 degrees its back-bottom corner sank 0.6 mm into the block and its
+                        # back stood short of the rail: 0.6 mm up, and leaned until its back meets the rail's top-front edge
+                        bd['x'], bd['y'] = at(-0.012); bd['z'] = round(TOP + LIFT_STAND + 0.022 + SLEEVE_UP, 4)
+                        bd['rot'] = [-_rail_lean(bd.get('t', 0.003)), 0, STAND_RZ]
                         bd['image'] = STAND_COVER     # BF-6 (30 Nov): no red disc beside the Ember Core's ball
             log.append(f'now-playing stand and sleeve ({ox:.3f}, {oy:.3f}) -> {STAND_AT}, rz {STAND_RZ}; a back rail '
                        f'(0.2 x 0.01 x 0.045) the sleeve leans on, its foot on the block\'s front half')
@@ -353,7 +389,10 @@ def builds(s, log):
             b['def'] = 'studio/products/barkhorn-cloud.json'; log.append('Tropos from the current cloud build (the scratch detail package is gone)')
 
 
-FIXED9_MOVES = {'stack_x': 8.55, 'drink30': ((8.31, 4.13), (8.42, 4.06)), 'throw_dx': -0.04}
+# round 2 (1 Dec): the 30 mm drink 1.15 m out along the view (it stood 1.02 m out, cut by the bottom edge through its
+# liquid), right of the sleeve stack, whole in frame; the throw 18 cm left in all (its right edge 2 degrees outside
+# mantle-front's and track-mantle's pools) and folded shorter (legs 24/20/14 cm) to stay 4 cm clear of the red Core
+FIXED9_MOVES = {'stack_x': 8.55, 'drink30': ((8.31, 4.13), (8.676, 4.512)), 'throw_dx': -0.18, 'throw_legs': [0.24, 0.2, 0.14]}
 
 
 def fixed9_props(s, log):
@@ -367,7 +406,8 @@ def fixed9_props(s, log):
                 b['x'] = round(b['x'] + dx, 4)
             log.append(f'sleeve stack {dx * 100:+.0f} cm in x, clear of Mantle')
         if (p or {}).get('fn') == 'fold' and p.get('t', 0) >= 0.008:
-            p['x'] = round(p['x'] + FIXED9_MOVES['throw_dx'], 4); log.append(f'throw {FIXED9_MOVES["throw_dx"] * 100:+.0f} cm in x, clear of Mantle')
+            p['x'] = round(p['x'] + FIXED9_MOVES['throw_dx'], 4); p['legs'] = list(FIXED9_MOVES['throw_legs'])
+            log.append(f'throw {FIXED9_MOVES["throw_dx"] * 100:+.0f} cm in x, legs {p["legs"]}: outside both Mantle pools')
     (ox, oy), (nx, ny) = FIXED9_MOVES['drink30']
     for p in s['set']['props']:
         if (p or {}).get('fn') == 'water_glass' and _near(p['position'], (ox, oy)):
