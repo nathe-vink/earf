@@ -1,0 +1,68 @@
+diff --git a/studio/engine/finish.py b/studio/engine/finish.py
+index d85dafacd..35371c9e3 100644
+--- a/studio/engine/finish.py
++++ b/studio/engine/finish.py
+@@ -48,7 +48,7 @@ from scipy.ndimage import gaussian_filter, maximum_filter, minimum_filter
+ 
+ DEFAULTS = {'enabled': False, 'white_in': 215.0, 'white_out': 236.0, 'peak': 251.0, 'contrast': 0.12,
+             'clarity': 0.08, 'clarity_px': 25.0, 'sharpen': 0.35, 'sharpen_px': 0.7, 'sharpen_core': 2.0,
+-            'max_gain': 1.12, 'dodge': [], 'grain': 0.0, 'grain_px': 1.0}
++            'max_gain': 1.12, 'dodge': [], 'grain': 0.0, 'grain_px': 1.0, 'soft_cap': None}
+ W = np.array([0.2126, 0.7152, 0.0722])
+ 
+ 
+@@ -79,7 +79,9 @@ def curve(x, wi, wo, hi):
+ 
+ 
+ def _scale_lin(lin, k, cap):
+-    """Each pixel's linear RGB times k, with k lowered where it would take a channel past cap."""
++    """Each pixel's linear RGB times k, with k lowered where it would take a channel past cap (None: no cap)."""
++    if cap is None:
++        return lin * k[..., None]
+     mx = lin.max(axis=2)
+     k = np.minimum(k, cap / np.maximum(mx, 1e-9))
+     return lin * k[..., None]
+@@ -87,17 +89,40 @@ def _scale_lin(lin, k, cap):
+ 
+ def tone(rgb8, spec, mask=None):
+     """The white point, contrast, dodge and clarity on an sRGB uint8 frame; returns a float sRGB frame (0 to 255).
+-    `mask` is (ids, legend): the part mask a dodge reads."""
++    `mask` is (ids, legend): the part mask a dodge reads.
++
++    `soft_cap` (off by default; light C, 2026-12-01, the horn's finish only): {"knee", "peak", "sat_lo", "sat_hi"}.
++    The hard per-channel cap at `peak` flattens a lit saturated surface (the horn's felt lining seen through the
++    tinted front) where contrast and clarity lift its strong channel. With it on, a saturated pixel's tone runs
++    uncapped and its largest channel rolls off from `knee` towards `soft_cap.peak` along a rational shoulder (slope 1
++    at the knee), hue kept; a neutral pixel keeps today's capped tone, blended between by saturation (max-min)/max
++    with a smoothstep from `sat_lo` to `sat_hi`."""
+     f = {**DEFAULTS, **(spec or {})}
++    sc = f.get('soft_cap')
++    if sc:
++        h = tone(rgb8, {**f, 'soft_cap': None}, mask)
++        u = _tone(rgb8, f, mask, uncapped=True)
++        mx = u.max(axis=2)
++        s = (mx - u.min(axis=2)) / np.maximum(mx, 1e-6)
++        w = np.clip((s - sc['sat_lo']) / (sc['sat_hi'] - sc['sat_lo']), 0, 1)
++        w = (w * w * (3 - 2 * w))[..., None]
++        k_, r_ = sc['knee'], sc['peak'] - sc['knee']
++        x = np.maximum(mx - k_, 0)
++        m2 = np.where(mx > k_, k_ + r_ * x / (x + r_), mx)
++        return w * (u * (m2 / np.maximum(mx, 1e-6))[..., None]) + (1 - w) * h
++    return _tone(rgb8, f, mask)
++
++
++def _tone(rgb8, f, mask=None, uncapped=False):
+     srgb = rgb8.astype(np.float64) / 255
+     lin = s2l(srgb)
+     hi = f['peak'] / 255
+-    cap = float(s2l(np.array(hi)))
++    cap = None if uncapped else float(s2l(np.array(hi)))
+     # contrast first, so the shoulder below has the last word on the highlights
+     if f['contrast']:
+         ye = l2s(lin @ W)
+         y2 = (1 - f['contrast']) * ye + f['contrast'] * (3 * ye ** 2 - 2 * ye ** 3)
+-        lin = _scale_lin(lin, s2l(y2) / np.maximum(s2l(ye), 1e-9), 1.0)
++        lin = _scale_lin(lin, s2l(y2) / np.maximum(s2l(ye), 1e-9), None if uncapped else 1.0)
+     # the white point, on luminance, each pixel's gain lowered where it would take a channel past the peak
+     ye = l2s(lin @ W)
+     y2 = curve(ye, f['white_in'] / 255, f['white_out'] / 255, hi)
