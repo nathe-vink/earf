@@ -2322,7 +2322,7 @@ def rc_products(p, web):
                                       + LAMP_LIGHT_TINTS)
     D['lamps']['dome']['lm'] = HEMI_LM
     D['lamps']['orb']['lm'] = CORE_LM
-    fact(D['lamps']['dome'], 'Fitting', 'Satin black anodized aluminum, with a quarter-turn catch')
+    fact(D['lamps']['dome'], 'Fitting', 'Satin black anodized aluminum, with a bayonet catch that fits one way')      # C6m
     fact(D['lamps']['dome'], 'Hanging', 'A cloth-braided cord, a 600 mm drop as standard, cut to length; a canopy of satin black anodized '
                                         'aluminum, 150 mm across')
     fact(D['lamps']['orb'], 'Light', 'A glow, not a reading light: the ball lights in its own color. About {lm} lm out of the ball in this color. '

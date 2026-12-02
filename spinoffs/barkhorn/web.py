@@ -159,7 +159,7 @@ LAMPS = [  # key, name, kind, its line, the hero's alt, particulars
       ('Hanging', 'A 600 mm drop as standard, cut to length; a black acrylic canopy 150 mm across'),
       ('Mains', '120 V, dimmable; safety listing to follow'),   # UL 153 plugged in, UL 1598 wired in: the owner's choice
       ('Shades', 'In all eight colors, sold singly'),
-      ('Care', 'A quarter turn takes the shade off to wash: water and a drop of mild soap, then dry. No glass cleaner, alcohol or solvents: they craze acrylic.'),
+      ('Care', 'To wash the shade, lift it, turn it until it stops and lower it off. Use water and a drop of mild soap, then dry. To put it back, lift it on and turn it back until it drops and clicks. No glass cleaner, alcohol or solvents: they craze acrylic.'),
       ('Figures', 'Design figures; they may change before production')]),
     ('orb', 'Core', 'Table lamp', 'A ball of tinted acrylic sitting low in a black acrylic base. No cord: it goes where the conversation is.',
      'Core lit in Ember, sitting low in its black acrylic base',

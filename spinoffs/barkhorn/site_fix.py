@@ -205,7 +205,7 @@ def fix_1a(p, web):
     p.sub("kind: 'Horn loudspeaker', name: c => c.name,\n    num: c => `Tropos ${c.num}`, copy: c => c.line,",
           "kind: 'Horn loudspeaker', name: () => 'Tropos',\n    num: () => 'Horn speaker', copy: c => `A powered horn loudspeaker in ${tintWord(c)} cast acrylic. Sold in pairs.`,")
     p.sub("num: () => `Lighting &middot; ${L.kind}`, copy: () => L.line,",
-          "num: () => L.kind, copy: c => (id === 'dome' ? `A pendant in ${tintWord(c)} cast acrylic. The shade comes off with a quarter turn.`\n"
+          "num: () => L.kind, copy: c => (id === 'dome' ? `A pendant in ${tintWord(c)} cast acrylic. The shade comes off by hand.`\n"
           "      : `A table lamp in ${tintWord(c)} cast acrylic. Cordless. About five hours a charge.`),")
     p.sub("num: () => 'Mantle', copy: () => D.tt.line,", "num: () => 'Turntable', copy: c => `A turntable in ${tintWord(c)} cast acrylic.`,")
     p.sub("document.getElementById('p-crumb').textContent = P.id === 'speaker' || P.id === 'turntable' ? c.name : P.title(c);",
@@ -559,7 +559,7 @@ SPEC = {      # inches first, millimeters in brackets; pounds first; feet first 
     ],
     'dome': [
         ('Materials', [('Shade', 'Cast acrylic in three layers: its color on the outside, over a clear shell and an opal diffuser within'),
-                       ('Cap', 'Satin black anodized aluminum, with a quarter-turn catch')]),
+                       ('Cap', 'Satin black anodized aluminum, with a bayonet catch that fits one way')]),
         ('Light', [('Output', 'About {lm} lm out of the shade in this color'), ('On the table', 'About 340 lux at 20 in (0.5 m) below, in every color'),
                    ('CRI', '90'), ('Color temperature', '{K} K')]),
         ('Electrical', [('Power', 'About 7 W at 120 V'), ('Dimming', 'Phase-cut (leading or trailing edge)')]),
@@ -569,7 +569,7 @@ SPEC = {      # inches first, millimeters in brackets; pounds first; feet first 
                               ('Drop', '23.6 in (600 mm) as standard: 30.6 in (776 mm) from the ceiling to the rim'),
                               ('Canopy', 'Satin black anodized aluminum, 5.9 in across, 2.0 in deep (150 x 50 mm)')]),
         ('Shades and care', [('Shades', 'In all eight colors, sold separately'),
-                             ('Care', 'A quarter turn takes the shade off to wash: water and a drop of mild soap, then dry. No glass cleaner, alcohol or solvents: they craze acrylic.')]),
+                             ('Care', 'To wash the shade, lift it, turn it until it stops and lower it off. Use water and a drop of mild soap, then dry. To put it back, lift it on and turn it back until it drops and clicks. No glass cleaner, alcohol or solvents: they craze acrylic.')]),
     ],
     'orb': [
         ('Materials', [('Ball', '{Tinted|Clear} cast acrylic, with an opal diffuser centered inside it'), ('Base', 'Its own color, satin')]),
@@ -1159,7 +1159,7 @@ def fix_5(p, web):
             assert abs(im.width / im.height - 0.8) < 1e-3, ('fix_5: lamp tile not 4:5', f, n, im.size)
             _grain_save(im.resize((800, 1000), Image.LANCZOS), os.path.join(web.IMG, 'rc', f'tile-{f}-{n}.webp'))
     # the dead lines out of the page data: the lamps' old lines become their pages' sentences
-    D['lamps']['dome']['line'] = 'A pendant in cast acrylic. The shade comes off with a quarter turn.'
+    D['lamps']['dome']['line'] = 'A pendant in cast acrylic. The shade comes off by hand.'      # C6m: a keyed bayonet (lift, about 30 deg, lower), not a quarter turn
     D['lamps']['orb']['line'] = 'A table lamp in cast acrylic. Cordless. About five hours a charge.'
     # the Core's height, weight and touch surface (r32-lamps-final 7fa9e68a FACTS.md; the coordinator 15:42): the old figures out of the page data too
     fx = {'Size': '160 mm ball, 187 mm tall, base 150 mm across', 'Weight': 'About 1.4 kg with its cells', 'Control': 'Touch the top of the base: tap to switch, hold to dim'}
