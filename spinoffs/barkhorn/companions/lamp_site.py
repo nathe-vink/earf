@@ -418,6 +418,10 @@ def build(frame, samples, scale):
                     b1.inputs['IOR'].default_value = 1.55
                 except Exception:                            # noqa: BLE001
                     pass
+            if os.environ.get('COLLAR_PAINT', '1') == '0':
+                # (2026-12-02, the owner's question on pass v2's brighter glow) the collar's painted faces as black as the
+                # rest of the collar, as every frame drew them before the v6 fix: a design option, not an exposure change
+                b2 = b1
             nt.links.new(b1.outputs[0], mx.inputs[1]); nt.links.new(b2.outputs[0], mx.inputs[2])
             nt.links.new(mx.outputs[0], nt.nodes['Material Output'].inputs['Surface'])
             part(tdir_, 'collar', cm, c)
