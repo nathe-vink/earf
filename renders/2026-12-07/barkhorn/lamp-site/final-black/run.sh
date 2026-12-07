@@ -8,7 +8,7 @@
 # The live settings, by source: Ember and Acid/Ice/Haze, Smoke's hero: 2026-11-16 final-mix/mix.sh; Smoke's direct and
 # under: 2026-11-10 final/smoke.sh (HV = mix's LIT + DENOISE=1); Dust/Poison/Fog hero and direct, the row, the cluster:
 # 2026-11-17 step2.sh (LIT2), the cluster's CORD_TOP and Ember in use's CORD_TOP/CANOPY: 2026-11-25 support/fix.sh;
-# Dust/Poison/Fog under: 2026-11-10 final/views.sh (bare).
+# Dust/Poison/Fog under: mix.sh's (the coordinator, 22:46; their live ones views.sh's, bare).
 [ -n "$ONLY" ] || { echo "ONLY=<master> required"; exit 2; }
 D=$(cd "$(dirname "$0")" && pwd); cd /home/user/earf/spinoffs/barkhorn/companions
 J=/home/user/earf/renders/2026-12-06/barkhorn/lamp-site/pass2/join.py
@@ -59,11 +59,11 @@ for kv in amber:acid blue:ice violet:haze black:smoke; do k=${kv%%:*}; t=${kv##*
   one hemisphere-$t-direct dome-$k 128 "${LIT[@]}" "${NH[@]}" DENOISE=1 DOMECAM="$DIR"
   one hemisphere-$t-under dome-$k 128 "${LIT[@]}" DENOISE=1 DOMECAM="$UND"
 done
-# Dust, Poison, Fog (step2.sh's hero and direct; their under views.sh's, bare)
+# Dust, Poison, Fog (step2.sh's hero and direct; their under mix.sh's, not views.sh's bare: README)
 for kv in orange:dust green:poison ice:fog; do k=${kv%%:*}; t=${kv##*:}
   one hemisphere-$t dome-$k 192 "${LIT2[@]}" "${NH[@]}" DOMECAM="$DCAM"
   one hemisphere-$t-direct dome-$k 128 "${LIT2[@]}" "${NH[@]}" DOMECAM="$DIR"
-  one hemisphere-$t-under dome-$k 128 DOMECAM="$UND"
+  one hemisphere-$t-under dome-$k 128 "${LIT[@]}" DENOISE=1 DOMECAM="$UND"   # mix.sh's under (the coordinator, 22:46: all eight match)
 done
 # the row and the cluster (step2.sh; the cluster's CORD_TOP fix.sh's)
 one hemisphere-row lamps-domes 768 "${LIT2[@]}" "${NH[@]}"
