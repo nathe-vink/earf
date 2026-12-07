@@ -1363,6 +1363,8 @@ def build(frame, samples, scale):
                 if o_.name.startswith(p_) and o_.type == 'MESH':
                     o_.data.materials.clear(); o_.data.materials.append(blk_)
     if os.environ.get('AUDIT'):
+        # (2026-12-07) the frame's size, for the strip join
+        print('FRAMESIZE', round(sc.render.resolution_x * sc.render.resolution_percentage / 100), round(sc.render.resolution_y * sc.render.resolution_percentage / 100))
         hidden = [o for o in sc.objects if o.type == 'MESH' and not o.visible_camera]
         print('AUDIT', frame, 'hidden', [o.name for o in hidden],
               'no-shadow', [o.name for o in sc.objects if o.type == 'MESH' and not o.visible_shadow],
