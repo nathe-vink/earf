@@ -32,22 +32,9 @@ one() { V=$1; n=$2; f=$3; s=$4; shift 4; O=$D/inside-$V; X=$([ $V = black ] && e
     echo "$V $n strip $k $(( $(date +%s) - t0 )) s $(date -u +%T)" | tee -a $D/strips/times.txt
   done
   for k in 0 1 2 3 4 5 6 7 8 9; do [ -s $SD/s$k.png ] || return 0; done   # STRIPS split a frame: join once all are in
-  python3 - $SD $O/$n.png <<'PY'
-import sys
-from PIL import Image
-S, out = sys.argv[1], sys.argv[2]
-ims = [Image.open(f'{S}/s{k}.png') for k in range(10)]
-W = ims[0].size[0]; H = round(ims[4].size[1] / 0.124); ov = round(0.012 * H)
-mode = 'RGBA' if any(i.mode == 'RGBA' for i in ims) else 'RGB'
-c = Image.new(mode, (W, H))
-tops = [round(H * (1 - min(1.0, (k + 1) / 10 + 0.012))) for k in range(10)]
-for k in range(10):                                   # full strips first (no gaps from rounding)
-    c.paste(ims[k].convert(mode), (0, tops[k]))
-for k in range(10):                                   # then each trimmed to its nominal lines
-    t = ov if k < 9 else 0; b = ov if k > 0 else 0
-    c.paste(ims[k].convert(mode).crop((0, t, W, ims[k].size[1] - b)), (0, tops[k] + t))
-c.save(out, optimize=True); print(out, c.size)
-PY
+  M=$(ls $D/masks/$V/$n*.png 2>/dev/null | head -1); [ -n "$M" ] || { echo "JOIN FAIL $V $n: no full-frame mask for H"; return 1; }
+  H=$(python3 -c "from PIL import Image; print(Image.open('$M').size[1])")   # the frame's real height (2026-12-07)
+  python3 $D/join.py $SD $O/$n.png $H | tee $D/strips/join-$V-$n.txt
 }
 # same(name, frame, env...): a quick pair (32 spp, quarter size, no denoiser, Cycles' fixed seed) white and black; prints
 # the largest difference in 8-bit levels. 1 or under: the frame is rendered once and copied (the owner's rule)
