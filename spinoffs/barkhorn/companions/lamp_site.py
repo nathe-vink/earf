@@ -376,6 +376,7 @@ def build(frame, samples, scale):
                 # bonded and polished with them"). In place of CLEAR_CLOSE's foot face (and the 0.6-0.9 air gap under it):
                 # the shell's two walls run straight down to the rim's top (clear acrylic), and the rim's top face under
                 # the foot passes light unbent (Transparent), so the shell and the rim are one acrylic volume
+                bpy.context.view_layer.update()            # the parts' matrix_world after their location is set
                 mw_ = rim_ob_.matrix_world; zt_w_ = max((mw_ @ v.co).z for v in rim_ob_.data.vertices)
                 tp_m_ = bpy.data.materials.new(f'bond-pass-{tint}'); tp_m_.use_nodes = True; tn_ = tp_m_.node_tree; tn_.nodes.clear()
                 tn_.links.new(tn_.nodes.new('ShaderNodeBsdfTransparent').outputs[0], tn_.nodes.new('ShaderNodeOutputMaterial').inputs['Surface'])

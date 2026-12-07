@@ -13,3 +13,14 @@ Cheap tests on today's lamp (pass2's flags, inside white) for the coordinator's 
   shade 0.7x the base dye, against 1.8x in the mix) are the whole difference.
 - **Rim's circles.** `rim-now` against `rim-studio0` (STUDIO=0), high-passed: they vanish with the studio off. The
   key's and fill's elliptical softboxes reflected in the inner shells.
+
+## Round 4, the coordinator's calls (test4.sh)
+
+- **A, bonded.** `cut-bond` (CLEAR_BOND=1, half size, 96 spp, white): the clear shell's foot in optical contact with the
+  rim, as the CAD bonds it (crystal.py, `Part('rim', ...)`, its note: the rim "closes the three layers at the mouth, bonded
+  and polished with them"). The model: the shell's two walls run down from 4.71 / 4.42 to the rim's top at 3.8; the rim's
+  top face under the foot passes light unbent. The grey blobs are gone; the slot reads dark, the rim's red at its edges.
+  The ribs do not return (they were the open foot).
+- **2, the sweep at 5 m** (SWEEP_TOP=5, SEED=1, quarter size). -under: the top-left wedge is gone (corner 0 to 26 levels,
+  now 26, the paper). -direct, 3 m against 5 m: blurred difference mean 0.255 levels, against 0.239 between two seeds of
+  the same 3 m frame (`direct-sweep3-seed2`); its mean 0.10 level lower: within noise, no visible change.
