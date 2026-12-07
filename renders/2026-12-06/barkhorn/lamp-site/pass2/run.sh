@@ -23,13 +23,15 @@ spp() { [ "$1" = red ] && echo $(( $2 * ${RED_X:-3} )) || echo $2; }
 one() { V=$1; n=$2; f=$3; s=$4; shift 4; O=$D/inside-$V; X=$([ $V = black ] && echo COLLAR_PAINT=0 || echo COLLAR_PAINT=1)
   mkdir -p $O/audit $D/masks/$V
   [ -s $O/$n.png ] && return 0
+  [ -n "$ONLY" ] && [ "$ONLY" != "$V:$n" ] && return 0   # ONLY=white:frame runs that one frame (one bounded job each)
   [ -s $O/audit/$n.txt ] || { env "$@" "${PASS2[@]}" $X AUDIT=1 MASK=$D/masks/$V/$n.png python3.11 lamp_site.py $f > $O/audit/$n.tmp 2>&1; mv $O/audit/$n.tmp $O/audit/$n.txt; }
   SD=$D/strips/$V-$n; mkdir -p $SD
-  for k in 0 1 2 3 4 5 6 7 8 9; do o=$SD/s$k.png; [ -s $o ] && continue
+  for k in ${STRIPS:-0 1 2 3 4 5 6 7 8 9}; do o=$SD/s$k.png; [ -s $o ] && continue
     b=$(python3 -c "k=$k; print(f'0,1,{max(0.0, k/10-0.012):.4f},{min(1.0, (k+1)/10+0.012):.4f}')"); t0=$(date +%s)
     env "$@" "${PASS2[@]}" $X BORDER=$b LAMP_OUT=$SD/t$k.png python3.11 lamp_site.py $f --samples $s --scale 1.0 > $SD/s$k.log 2>&1 && mv $SD/t$k.png $o
     echo "$V $n strip $k $(( $(date +%s) - t0 )) s $(date -u +%T)" | tee -a $D/strips/times.txt
   done
+  for k in 0 1 2 3 4 5 6 7 8 9; do [ -s $SD/s$k.png ] || return 0; done   # STRIPS split a frame: join once all are in
   python3 - $SD $O/$n.png <<'PY'
 import sys
 from PIL import Image
@@ -71,7 +73,7 @@ TRY_SAME=1 pair hemisphere-ember-cap dome-red 128 "${B2[@]}" "${CAP[@]}"
 pair hemisphere-ember-rim dome-red 192 "${B2[@]}" "${RIM[@]}" FSTOP=4 'FOCUS=(0.0,-0.095,0.50)'
 pair hemisphere-ember-below dome-red 192 "${LIT[@]}" DOMECAM="$BELOW" STUDIO_OFF=key DENOISE=1
 pair cutaway-raw cutaway 192 "${LIT[@]}" DENOISE=1
-for V in white black; do O=$D/inside-$V
+for V in white black; do O=$D/inside-$V; [ -s $O/cutaway-raw.png ] || continue
   [ -s $O/hemisphere-ember-cutaway.png ] || python3 $L/label.py $O/cutaway-raw.png $O/audit/cutaway-raw.txt $O/hemisphere-ember-cutaway.png
   [ -s $O/hemisphere-ember-cutaway-phone.png ] || python3 $L/label.py $O/cutaway-raw.png $O/audit/cutaway-raw.txt $O/hemisphere-ember-cutaway-phone.png phone
 done
