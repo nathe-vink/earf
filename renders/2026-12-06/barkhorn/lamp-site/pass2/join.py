@@ -12,7 +12,7 @@ def span(k):
     lo = f32(float(f'{max(0.0, k / 10 - 0.012):.4f}')); hi = f32(float(f'{min(1.0, (k + 1) / 10 + 0.012):.4f}'))
     return int(np.floor(lo * f32(H))), int(np.floor(hi * f32(H)))
 ims = [Image.open(f'{S}/s{k}.png') for k in range(10)]
-mode = 'RGBA' if any(i.mode == 'RGBA' for i in ims) else 'RGB'
+mode = 'RGBA' if any(i.mode == 'RGBA' for i in ims) else 'RGB'   # Blender's strips are RGBA: kept
 ims = [i.convert(mode) for i in ims]; W = ims[0].size[0]
 top = {}
 for k, im in enumerate(ims):
@@ -30,4 +30,13 @@ for k, im in enumerate(ims):
     n0, n1 = round(H * (1 - (k + 1) / 10)), round(H * (1 - k / 10))   # nominal image rows of strip k
     c.paste(im.crop((0, n0 - top[k], W, n1 - top[k])), (0, n0))
 assert c.size == (W, H)
-c.save(out, optimize=True); print(out, c.size)
+from PIL import PngImagePlugin                          # (2026-12-07, the critic) the strips' own chunks, as a single
+i0 = Image.open(f'{S}/s0.png'); pi = PngImagePlugin.PngInfo()   # render saves them: Blender's text, dpi and exif
+for k_, v_ in i0.info.items():
+    if isinstance(v_, str):
+        pi.add_text(k_, v_)
+pi.add_text('Strips', f'10 BORDER strips joined by join.py at H {H}')
+kw = {'pnginfo': pi}
+if 'dpi' in i0.info: kw['dpi'] = i0.info['dpi']
+if 'exif' in i0.info: kw['exif'] = i0.info['exif']
+c.save(out, optimize=True, **kw); print(out, c.size, c.mode)

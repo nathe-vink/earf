@@ -314,7 +314,7 @@ def build(frame, samples, scale):
             sphere(f'tint-in-{tint}', 97.0, c, acrylic(f'tint-in-{tint}', 0.0, tname, lt_), inward=True, cut=0.0, hole=H)
             sphere(f'clear-{tint}', 96.0, c, acrylic(f'clear-{tint}', 0.0, 'Clear'), cut=4.0, hole=H)
             sphere(f'clear-in-{tint}', 90.0, c, acrylic(f'clear-in-{tint}', 0.0, 'Clear'), inward=True, cut=4.0, hole=H)
-            if os.environ.get('CLEAR_CLOSE', '1') == '1':
+            if os.environ.get('CLEAR_CLOSE', '1') == '1' and os.environ.get('CLEAR_BOND', '0') != '1':
                 # (2026-11-21, the coordinator's audit) the clear shell closed at its foot: its two spheres were open there
                 # (cut at z 4 mm, no face), so a ray through the rim reached the shell's inside with no refraction. The
                 # CAD closes the shell and bonds it to the rim. A band from the outer sphere's lowest ring to the inner's,
@@ -369,7 +369,35 @@ def build(frame, samples, scale):
                         f_.normal_flip()
                 me = bpy.data.meshes.new(f'tint-edge-{tint}'); bm.to_mesh(me); bm.free(); me.materials.append(acrylic(f'tint-edge-{tint}', 0.0, tname, lt_))
                 te = bpy.data.objects.new(f'tint-edge-{tint}', me); bpy.context.scene.collection.objects.link(te); te.location = c
-            part('out-dome-pendant', 'rim', acrylic(f'rim-{tint}', 0.0, tname, 0.5), c)   # (polished, chamfered: the bar)
+            rim_ob_ = part('out-dome-pendant', 'rim', acrylic(f'rim-{tint}', 0.0, tname, 0.5), c)   # (polished, chamfered: the bar)
+            if os.environ.get('CLEAR_BOND', '0') == '1':
+                # CLEAR_BOND=1 (2026-12-07, the coordinator, the critic's cutaway slot): the clear shell's foot in optical
+                # contact with the rim, as the CAD bonds it (crystal.py, the rim: "closes the three layers at the mouth,
+                # bonded and polished with them"). In place of CLEAR_CLOSE's foot face (and the 0.6-0.9 air gap under it):
+                # the shell's two walls run straight down to the rim's top (clear acrylic), and the rim's top face under
+                # the foot passes light unbent (Transparent), so the shell and the rim are one acrylic volume
+                mw_ = rim_ob_.matrix_world; zt_w_ = max((mw_ @ v.co).z for v in rim_ob_.data.vertices)
+                tp_m_ = bpy.data.materials.new(f'bond-pass-{tint}'); tp_m_.use_nodes = True; tn_ = tp_m_.node_tree; tn_.nodes.clear()
+                tn_.links.new(tn_.nodes.new('ShaderNodeBsdfTransparent').outputs[0], tn_.nodes.new('ShaderNodeOutputMaterial').inputs['Surface'])
+                rim_ob_.data.materials.append(tp_m_); ki_ = len(rim_ob_.data.materials) - 1; nb_ = 0
+                for f_ in rim_ob_.data.polygons:
+                    pc_ = mw_ @ f_.center; nz_ = (mw_.to_3x3() @ f_.normal).normalized().z
+                    if nz_ > 0.9 and abs(pc_.z - zt_w_) < 2e-5 and 0.0895 < math.hypot(pc_.x - x, pc_.y - y) < 0.0965:
+                        f_.material_index = ki_; nb_ += 1
+                for nm_, sg_ in ((f'clear-{tint}', 1.0), (f'clear-in-{tint}', -1.0)):
+                    o_ = bpy.data.objects[nm_]; vs_ = o_.data.vertices; zm_ = min(v.co.z for v in vs_)
+                    rg_ = sorted([v.co.copy() for v in vs_ if v.co.z < zm_ + 1e-7], key=lambda q: math.atan2(q.y, q.x))
+                    zl_ = zt_w_ - o_.matrix_world.translation.z
+                    bm = bmesh.new(); a_ = [bm.verts.new(q) for q in rg_]; b_ = [bm.verts.new((q.x, q.y, zl_)) for q in rg_]; n_ = len(a_)
+                    for k in range(n_):
+                        f_ = bm.faces.new((a_[k], a_[(k + 1) % n_], b_[(k + 1) % n_], b_[k])); f_.normal_update()
+                        cx_ = (a_[k].co + a_[(k + 1) % n_].co) / 2
+                        if (f_.normal.x * cx_.x + f_.normal.y * cx_.y) * sg_ < 0:
+                            f_.normal_flip()
+                    me = bpy.data.meshes.new(f'clear-skirt-{nm_}'); bm.to_mesh(me); bm.free(); me.materials.append(o_.data.materials[0])
+                    sk_ = bpy.data.objects.new(f'clear-skirt-{nm_}', me); bpy.context.scene.collection.objects.link(sk_); sk_.location = o_.location
+                    print('CLEARBOND', nm_, 'skirt', round(zm_ * 1000, 2), 'to', round(zl_ * 1000, 2), 'mm,', n_, 'segments')
+                print('CLEARBOND rim faces passed', nb_, 'at z', round((zt_w_ - rim_z) * 1000, 2))
             # HEMI_TOP A or B (2026-11-24, PROPOSALS redrawn after the critics, crystal.py TOP_TIERS): the even-tier top's
             # clamp, crown, gland, collar and the split white (top_tiers.py's meshes); the audit names the top
             tp_ = os.environ.get('HEMI_TOP')
@@ -810,9 +838,9 @@ def build(frame, samples, scale):
         layer gets a flat half-annulus cap between its two radii, from its cut to the crown's opening. The cord is left
         whole. The LEDs in the removed half are removed with it (13 of 24 stay, the two on the plane included)."""
         cy = c[1]
-        layers = [('tint-red', 'tint-in-red', 100.0, 97.0, 0.0), ('clear-red', 'clear-in-red', 96.0, 90.0, 4.0),
+        layers = [('tint-red', 'tint-in-red', 100.0, 97.0, 0.0), ('clear-red', 'clear-in-red', 96.0, 90.0, 3.8 if os.environ.get('CLEAR_BOND', '0') == '1' else 4.0),
                   ('opal-red', 'opal-in-red', 89.0, 86.0, 0.0)]
-        shells = {n for l in layers for n in l[:2]} | {'opal-edge-red'}
+        shells = {n for l in layers for n in l[:2]} | {'opal-edge-red', 'clear-skirt-clear-red', 'clear-skirt-clear-in-red'}
         for o in list(bpy.data.objects):
             if o.type == 'LIGHT' and o.name.startswith('led-') and o.location.y < cy - 1e-6:
                 bpy.data.objects.remove(o, do_unlink=True)
@@ -968,7 +996,8 @@ def build(frame, samples, scale):
     paper = SC.principled('paper', os.environ.get('PAPER', '#EDE8E1'), 0.9)   # PAPER: a test backdrop (2026-11-11)
     bm = bmesh.new(); Wd = 6.0; R = 0.6; yb = 1.0          # the floor to y = yb - R, a cove of radius R, the back at y = yb
     verts = []
-    prof = [(-3.0, 0.0), (yb - R, 0.0)] + [(yb - R + R * math.sin(a), R - R * math.cos(a)) for a in [i * math.pi / 2 / 16 for i in range(1, 17)]] + [(yb, 3.0)]
+    # SWEEP_TOP (m, 2026-12-07, the critic: -under looks past the back's top edge at 3.0 into the dark): the back's height
+    prof = [(-3.0, 0.0), (yb - R, 0.0)] + [(yb - R + R * math.sin(a), R - R * math.cos(a)) for a in [i * math.pi / 2 / 16 for i in range(1, 17)]] + [(yb, float(os.environ.get('SWEEP_TOP', '3.0')))]
     for (py, pz) in prof:
         verts.append((bm.verts.new((-Wd / 2, py, pz)), bm.verts.new((Wd / 2, py, pz))))
     for i in range(len(verts) - 1):
