@@ -1,0 +1,120 @@
+{
+ "findings": [
+  {
+   "frame": "hemisphere-ember-cutaway",
+   "version": "both",
+   "severity": "major",
+   "x": 1448,
+   "y": 1235,
+   "what": "Soft grey mottled blobs (they look like smudges) sit at the bottom of the clear-shell slot on both cut edges. The whole slot has also changed: live shows clean tan ribs there, the new frames show a black channel with grey streaks. This is not part of the top, and the right-hand blob sits beside the end of the 'clear shell, tinted outside' leader.",
+   "evidence": "Right blob is at about x1432-1465, y1217-1252. Left blob is at about x543-558, y1064-1126. White and black are identical here, and cutaway-raw.png has the same blobs, so they come from the render, not the labels. Live has tan ribs at both spots. Crops in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e2/critic/: cutraw_squiggle_4x.png (new) vs cut_squiggle_live_4x.png (live), cut_leftblob_6x.png, cutraw_shellband.png, cut_band_mid_3x.png."
+  },
+  {
+   "frame": "hemisphere-ember-cutaway-phone",
+   "version": "both",
+   "severity": "major",
+   "x": 869,
+   "y": 743,
+   "what": "The same grey smudge blobs as on the desktop cutaway show in the clear-shell slot on both cut edges. Live shows tan ribs there.",
+   "evidence": "Right blob is at about x860-878, y732-755. Left blob is at about x326-334, y639-674 (1200x1200 frame). Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e2/critic/phone_rightblob_6x.png and phone_leftblob_6x.png (live | white | black)."
+  },
+  {
+   "frame": "hemisphere-ember-off",
+   "version": "both",
+   "severity": "major",
+   "x": 830,
+   "y": 1120,
+   "what": "With the lamp off, the Ember shade body is about 3x brighter and redder than live. Only the shade changed: the backdrop is identical. White and black differ by only 8%, so the inside paint does not explain it. Either the LEDs are not fully off in the new -off render, or the shell or diffuser material differs from live.",
+   "evidence": "Shade body (x480-1180, y1040-1200) mean sRGB R: live 21.1, white 45.4, black 43.4. In linear light that is x3.45 for white and x3.20 for black. Grid samples show the same jump everywhere, e.g. at y1080: 22\u219246 and 21\u219245. The background is unchanged: R 90.2 in all three at x1300-1500, y1700-1900, and the linear background ratio is 1.000. White/black ratio on the shade is 1.08. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e2/critic/off_body.png and off_body_lift.png."
+  },
+  {
+   "frame": "hemisphere-ember-cap",
+   "version": "both",
+   "severity": "major",
+   "x": 800,
+   "y": 1900,
+   "what": "Same issue in the close-up: the red shade below the collar is about 2.4x brighter than live, while the backdrop is identical. This is an unexpected change to the Ember tint's appearance.",
+   "evidence": "Lower shade samples go from R 15.5/28.3/38.3 in live to 35.8/59.3/76.6 in white (black is within 1). Over x150-1450, y1800-1990 the linear R ratio is 2.44 for white and 2.40 for black, and white/black is 1.015. The background is the same in all three (about 64.3 at x100-300, y100-300). Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e2/critic/cap_full_lift.png."
+  },
+  {
+   "frame": "hemisphere-ember-under",
+   "version": "both",
+   "severity": "minor",
+   "x": 830,
+   "y": 250,
+   "what": "The power cord bows and leans instead of hanging straight. It drifts about 38 px off the line midway between the two cables, toward the right cable. Live's cord was dead straight. The cutaway and in-use frames show the same lean. Front views (hero, direct, off, cap) still show a straight cord. It may be meant as a slack cord, but it reads as untidy next to two straight cables.",
+   "evidence": "Cord centre in -under goes from x811 at y520 to x837 at y0; live is x800 at every row. The cables' midline is about x798. cutaway-raw: x947 at y270 to x970 at y0. -inuse: x1201 at y175 to x1212 at y0, where live is 1200 throughout. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e2/critic/under_cords_1x.png and cutraw_top_2x.png."
+  },
+  {
+   "frame": "hemisphere-ember-direct",
+   "version": "both",
+   "severity": "minor",
+   "x": 782,
+   "y": 850,
+   "what": "Two thin lines show inside the shade just below the collar, converging downward. Live has none. The brightened cutaway shows why: each steel cable runs down through all three tiers and ends in a ferrule hanging below the cap's underside, so the cable ends are visible through the acrylic. When zoomed in this reads as the cables piercing into the shade. At normal exposure it is barely visible (values under 15/255).",
+   "evidence": "In -direct the lines run x752\u2192760 and x813\u2192806 over y840\u2192862 (dark, about 4 against 12-14 around them). In -off they run x762-773 and x823-834 over y843-879 (grey, up to 11 against 1). In cutaway-raw the ferrules are at about x855-875 and x1010-1030, y720-780. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e2/critic/direct_struts_4x.png, off_collar_2x.png and cutraw_cap_1x_lift.png."
+  },
+  {
+   "frame": "hemisphere-ember-below",
+   "version": "black",
+   "severity": "minor",
+   "x": 800,
+   "y": 760,
+   "what": "The 'black' inside faces of the top look tan or bronze, not black. This also shows in -under (tan ring around the dome) and in -cutaway (ledge left of the stem). The black option is very close to how live looked and may not show the owner a black interior. This is plausibly physical, because the LEDs face up straight onto these faces, but check the material before the owner judges it.",
+   "evidence": "-below radial means for r160-320: black about (196-222, 149-184, 101-149); white (255, 245, 232); diffuser (249, 225, 205) in both. Cutaway ledge at x712-760, y745-775: black (169, 119, 65), white (250, 230, 213), live (143, 98, 48). Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e2/critic/below_ring.png, cut_ledges.png and under_body.png."
+  },
+  {
+   "frame": "hemisphere-ember",
+   "version": "black",
+   "severity": "minor",
+   "x": 800,
+   "y": 1420,
+   "what": "A soft dark smudge sits at the centre of the light pool on the wall, so the pool reads as a ring with a stain in the middle. White and live have a smooth peak there. It is probably the soft shadow of the black centre once the white bounce is gone, but it looks like a mark on the wall.",
+   "evidence": "Smoothed luminance along row 1420 goes 47.4 \u2192 45.8 at x\u2248800 \u2192 48.3. The dip is about 2 levels and about 300 px across. Mid-scale residual minimum: -0.76 for black at (800, 1418), against -0.09 for white and -0.26 for live, neither centred. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e2/critic/hero_midscale.png and hero_pool.png."
+  },
+  {
+   "frame": "hemisphere-ember-under",
+   "version": "both",
+   "severity": "minor",
+   "x": 15,
+   "y": 8,
+   "what": "A dark, out-of-focus wedge from some stray object sits in the top-left corner. It is in live too, so it is not new, but it is a visible stray object.",
+   "evidence": "About 710 px of the corner are darker than the background: 50 px along the top edge, 27 px down the left edge, luminance 0-7 against 29. Same size in live, white and black. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e2/critic/under_corner_6x.png."
+  },
+  {
+   "frame": "hemisphere-ember-rim",
+   "version": "both",
+   "severity": "minor",
+   "x": 640,
+   "y": 980,
+   "what": "Two large, faint circular outlines show in the glowing shade. They are in live too and are fainter in the new frames, but they read as blotches rather than anything in the lamp.",
+   "evidence": "In the mid-scale residual map, a large circle spans about x290-990, y720-1250 and a smaller one about x1150-1540, y1000-1270. They are present in live, white and black. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e2/critic/rim_midscale.png."
+  },
+  {
+   "frame": "hemisphere-ember",
+   "version": "white",
+   "severity": "minor",
+   "x": 0,
+   "y": 0,
+   "what": "File-format nit. The white hero is saved as RGB while the live and black heroes are RGBA. All new PNGs also drop the live files' pHYs (72 dpi), eXIf, oFFs and Blender text chunks. No visual effect, because live's alpha is fully opaque.",
+   "evidence": "PNG headers: live hemisphere-ember.png is colour type 6 with pHYs, eXIf and tEXt; white is colour type 2 with only IHDR, IDAT and IEND; black is colour type 6 with only IHDR, IDAT and IEND."
+  }
+ ],
+ "frames_checked": [
+  "hemisphere-ember (hero), white+black: 1:1 crops of cap, cables, shade, wall pool, edges and bottom band. Seams, fireflies and framing are clean (registers to live within 0.2 px). Findings: smudge in the black pool (minor); white saved as RGB (nit).",
+  "hemisphere-ember-direct, white+black: cap, collar-to-shade joints, cables (continuous), shade and background are clean. Only the minor cable-end lines under the collar.",
+  "hemisphere-ember-under, white+black: interior, cables and edges checked. Findings: cord bows (minor); stray corner wedge (minor, also in live); black faces look tan (minor).",
+  "hemisphere-ember-off, white+black: background pixel-identical to live. Findings: shade about 3x brighter (major); cable-end lines under the collar (minor).",
+  "hemisphere-ember-cap, white+black: cable and cord entry holes, the shadows they cast, and collar-to-shade joints are clean. Finding: shade about 2.4x brighter (major).",
+  "hemisphere-ember-rim, white+black: no new render fault. Faint circles are pre-existing (minor). The live centre post is gone, likely because of the new top.",
+  "hemisphere-ember-below, white+black: no render fault; rings are smooth in polar unwrap, centre-hole edge is clean. Only the tan 'black' faces (minor).",
+  "hemisphere-ember-cutaway, white+black: label overlay is pixel-identical to live and every leader points at the right part. Finding: shell-slot smudge blobs (major).",
+  "hemisphere-ember-cutaway-phone, white+black: labels identical to live. Finding: the same smudge blobs (major).",
+  "hemisphere-ember-inuse, white+black (current files, modified 04:25:01 UTC): 2400x1600, fully opaque, registers to live within 0.4 px, no seams; room, props and shadows unchanged apart from the lamp's light. No fault in the current files.",
+  "cutaway-raw.png, white+black (no live): 2000x2000, no seams; same shell-slot blobs as the cutaway; cables run through the cap to ferrules, visible only when brightened."
+ ],
+ "unexpected_changes_vs_live": "Camera, framing and sizes match live. Band registration shows dx=0 and |dy| at most 0.4 px in every frame (lens-blurred rim bands are noisier), backgrounds are pixel-identical in -off and -cap, the room and props in -inuse are unchanged, and no other light changed.\n\nEvery size now matches live: 1600x2000 x7, cutaway 2000x2000, phone 1200x1200, inuse 2400x1600.\n\nNote on -inuse: the white and black files I first read, before 04:25:01 UTC, were 2400x1605. Scene rows 320, 640, 960 and 1280 appeared twice (new rows 321, 642, 963 and 1284), pushing everything below them down by 1-4 px. Row 1604 was fully transparent (alpha 0). Both files were replaced at 04:25:01 UTC by correct versions, so make sure the 1605-row copies are not the ones staged.\n\nChanges that are not part of the expected top or light change:\n(1) The shade body is brighter and redder with the lamp off: x3.2-3.5 linear in -off, x2.4 in -cap.\n(2) The cutaway's clear-shell slot went from tan ribs to a black channel with grey streaks and blobs. Together with (1), this suggests the shell or diffuser setup differs from live.\n(3) The power cord now bows and leans in -under, -cutaway and -inuse.\n(4) The rim frame's darker post above the centre opening (live: luminance about 104 against 165, x\u2248880-1040, y\u22481320-1395) is gone. This is likely part of the new top, but confirm the stem and plate did not move.\n(5) Metadata was stripped, and the white hero is RGB.\n\nExpected differences, confirmed: the new three-tier cap and collar, the two splayed steel cables entering through countersunk holes, and changes in light. White makes the wall and table brighter (hero wall centre 64 against 57 live and 47 black; in-use table R 111 against 99 live and 78 black). White and black geometry is identical (cap frame white-vs-black max difference 13, mean 0.26).",
+ "cutaway_labels": "The five labels match live exactly: 'white diffuser', 'clear shell, tinted outside', 'black center', 'LEDs on a ring, facing up', and 'warm white light, down' with its arrow. The overlay pixel masks line up with live, with no overlay pixels away from live's label positions. The phone version's labels also match live. No label names a lock or any removed part, and each named part exists in the new lamp. Where each leader ends (2000px cutaway):\n- White diffuser: about (644, 807), on the cream diffuser surface.\n- Clear shell: about (1408, 893), on the inner edge of the red shell. The slot beside it now shows grey streaks, and a smudge blob sits about 330 px below it.\n- Black center: about (834, 1191), at the left end of the black bottom plate.\n- LEDs: about (1045, 1205), on the LED ring.\nThis holds in white and black. The new top (cap, collar, cables) is not labelled, which live did not have either.",
+ "seams_and_noise": "No horizontal seams. At every strip boundary (multiples of 200 rows in the 2000-row frames, 160 and 320 in -inuse, 120 in the phone cutaway) the brightness step is no more than 0.15 levels, or else the same step is in live because it is a scene edge. Noise-level ratios across boundaries are 0.95-1.05. A column scan found no vertical seams either. Background noise is \u03c3\u22480.40 levels in every version, which is 8-bit dither level, so the frames are fully denoised.\n\nThe bottom strip (rows 1800-1999) of the 2000-row frames was sampled differently from the rows above. In -below it is pixel-identical to live (100%, against 27% above row 1800). In -off it is 81% identical against 32% above. It shows no visible step.\n\nNo fireflies: the isolated bright specks are geometry highlights (cable glints, LED dots, ring edges), also present in live. Blotches: the cutaway shell-slot blobs (major); faint circles in the rim frame (also in live); the smudge in the black hero's light pool. Thin cables render as continuous lines with no breaks or jaggies.",
+ "overall": "Not ready to ship as-is, but nothing in the current files is a blocker. The -inuse size and alpha blocker (2400x1605, 4 duplicated seam rows, a transparent last row) was fixed by a replacement at 04:25:01 UTC while I was reviewing; confirm that version is the one staged.\n\nTwo majors to fix:\n(a) The cutaway and phone cutaway, in both white and black, have grey smudge blobs in the clear-shell slot at both cut edges, which look like render artifacts. The slot no longer matches live's tan ribs.\n(b) With the lamp off, the Ember shade renders 2.4-3.5x brighter and redder than live (-off, -cap) on identical backgrounds. Inside paint does not explain it (white/black 1.02-1.08), so either the LEDs are not fully off or the shell or diffuser material differs from live.\n\nMinors: the power cord bows in -under, -cutaway and -inuse; cable ends show through the shade under the collar (only when zoomed); 'black' inside faces read tan in -below, -under and -cutaway, so the black option may not look black to the owner; a dark smudge in the black hero's light pool; a stray corner wedge in -under (also in live); faint circles in -rim (also in live); the white hero is saved as RGB.\n\nPassing everywhere: framing and sizes, the single key light and consistent shadows (cables and cord cast shadows on the cap), the cables' entry into the cap through holes, the collar seated on the shade, no seams, no fireflies, and all cutaway labels and leaders. All crops and diff maps are in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e2/critic/ (diffs3_*.png are white-vs-black, live-vs-white and live-vs-black diff maps)."
+}
