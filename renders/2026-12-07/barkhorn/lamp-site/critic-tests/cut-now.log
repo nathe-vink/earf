@@ -1,0 +1,34 @@
+CLEARCLOSE 256 outer z 4.71 inner z 4.42
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:345: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clr = bpy.data.materials.new(f'opal-face-{tint}'); clr.use_nodes = True; ntc_ = clr.node_tree; ntc_.nodes.clear()
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:279: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+Timer 'STL Import' took 14.75 ms
+LIGHTSET HOUSE_DOME - | HOUSE_ROOM 1 | HOUSE_WB house | STUDIO_OFF -
+HEMI_TOP A meshes out-dome-pendant-topA-nolock: clamp crown gland hub collar white-disc ring suspension | HEMI_COLLAR_CAP 1 | BORDER none
+Timer 'STL Import' took 2.04 ms
+Timer 'STL Import' took 5.36 ms
+Timer 'STL Import' took 4.59 ms
+Timer 'STL Import' took 1.65 ms
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:389: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  cm = bpy.data.materials.new(f'collar-{tint}'); cm.use_nodes = True; nt = cm.node_tree
+Timer 'STL Import' took 1.41 ms
+Timer 'STL Import' took 0.42 ms
+Timer 'STL Import' took 0.77 ms
+Timer 'STL Import' took 0.70 ms
+HEMI_LOCK none | HEMI_ROT 0
+Timer 'STL Import' took 0.81 ms
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:250: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; b_ = nt.nodes['Principled BSDF']
+Timer 'STL Import' took 1.74 ms
+Timer 'STL Import' took 3.90 ms
+Timer 'STL Import' took 0.32 ms
+Timer 'STL Import' took 0.36 ms
+00:09.799  cycles           | WARNING CUEW initialization failed: Error opening the library
+ANCHOR leds 1044 1204
+ANCHOR diffuser 644 808
+ANCHOR shade 1408 894
+ANCHOR clear 1242 685
+ANCHOR carrier 834 1192
+ANCHOR down 1108 1487
+02:11.892  render           | Saved: '/home/user/earf/renders/2026-12-07/barkhorn/lamp-site/critic-tests/cut-now.png'

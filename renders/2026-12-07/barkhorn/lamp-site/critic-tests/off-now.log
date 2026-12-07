@@ -1,0 +1,28 @@
+CLEARCLOSE 256 outer z 4.71 inner z 4.42
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:345: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clr = bpy.data.materials.new(f'opal-face-{tint}'); clr.use_nodes = True; ntc_ = clr.node_tree; ntc_.nodes.clear()
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:279: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+Timer 'STL Import' took 92.65 ms
+LIGHTSET HOUSE_DOME - | HOUSE_ROOM 1 | HOUSE_WB house | STUDIO_OFF fill
+HEMI_TOP A meshes out-dome-pendant-topA-nolock: clamp crown gland hub collar white-disc ring suspension | HEMI_COLLAR_CAP 1 | BORDER none
+Timer 'STL Import' took 129.33 ms
+Timer 'STL Import' took 318.06 ms
+Timer 'STL Import' took 143.46 ms
+Timer 'STL Import' took 387.43 ms
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:389: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  cm = bpy.data.materials.new(f'collar-{tint}'); cm.use_nodes = True; nt = cm.node_tree
+Timer 'STL Import' took 119.95 ms
+Timer 'STL Import' took 0.47 ms
+Timer 'STL Import' took 149.97 ms
+Timer 'STL Import' took 1.33 ms
+HEMI_LOCK none | HEMI_ROT 0
+Timer 'STL Import' took 1.58 ms
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:250: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; b_ = nt.nodes['Principled BSDF']
+Timer 'STL Import' took 49.42 ms
+Timer 'STL Import' took 247.07 ms
+Timer 'STL Import' took 0.89 ms
+Timer 'STL Import' took 53.34 ms
+00:10.971  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:43.678  render           | Saved: '/home/user/earf/renders/2026-12-07/barkhorn/lamp-site/critic-tests/off-now.png'
