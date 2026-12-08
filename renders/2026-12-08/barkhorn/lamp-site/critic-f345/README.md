@@ -19,3 +19,12 @@ The coordinator's asks of 13:50 UTC. Nothing in final/ or final-black/ was re-re
 - **F2, Haze (record).** **H0-black.png** (inside black) vs **H1-before.png** (the inside as before), same pours, half size:
   the glow's brightest 1 % is 209/160/210 vs 212/164/213, and the final-black master's is 209/160/211 (live's 156/108/208).
   The black inside does not move Haze's colour; the pour does. It darkens the pool on the paper.
+
+## F5 re-rendered (2026-12-08 14:52 UTC, the coordinator's go)
+
+cutaway-raw re-rendered into final-black/ with the fix (section() now skips exactly 'sweep', 'cord', 'cord-v6' and
+'cord-run'; the cutaway has one such object, 'cord-v6', of 45), then label.py for the full and phone frames.
+**F5-cord-old-new.png**: x 900-1020, y 0-300 of hemisphere-ember-cutaway.png, brightened, 2x; old left, new right. Old: the left
+edge curves in toward the cap (the bisected wedge). New: parallel edges to the cap and the orange ring back where it meets
+it. The silhouette at y 100 is unchanged (x 937-982 in both); 1,335 pixels differ by more than 20 levels in the frame, along
+the cord's edge and inside the cut hub, where the cord now runs whole, as live's did.
