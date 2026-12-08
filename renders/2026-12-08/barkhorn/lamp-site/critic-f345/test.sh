@@ -13,4 +13,6 @@ r A-cutaway.png "${LIT[@]}" DENOISE=1 python3.11 lamp_site.py cutaway --samples 
 r B1-caps.png "${CL[@]}" RUN_CAPS=1 BORDER=0.15,0.55,0.88,1.0 python3.11 lamp_site.py cluster --samples 128 --scale 1.0
 r B0-open.png "${CL[@]}" RUN_CAPS=0 BORDER=0.15,0.55,0.88,1.0 python3.11 lamp_site.py cluster --samples 128 --scale 1.0
 r C-rot.png "${CL[@]}" RUN_CAPS=0 CLUSTER_ROT=green:270 python3.11 lamp_site.py cluster --samples 128 --scale 0.5
+# B2 (the coordinator, 14:26): RUN_CAPS=0 and CABLE_STRAIGHT=1 (each cable one straight line from its hub exit to CORD_TOP)
+r B2-straight.png "${CL[@]}" RUN_CAPS=0 CABLE_STRAIGHT=1 BORDER=0.15,0.55,0.88,1.0 python3.11 lamp_site.py cluster --samples 128 --scale 1.0
 echo "TEST-END $(date -u +%T)"

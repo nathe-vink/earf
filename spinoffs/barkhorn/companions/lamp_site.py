@@ -472,7 +472,7 @@ def build(frame, samples, scale):
                 print('HEMI_LOCK none | HEMI_ROT', os.environ.get('HEMI_ROT', '0'))
             if 'suspension' in loaded_:
                 # v6 (the v5 check's (5)): the two cables bare 1/16 in stainless, their sleeves copper (hidden in the hub)
-                part(tdir_, 'suspension', SC.principled('cable', '#8E9093', 0.32, 1.0), c)
+                susp_ob_ = part(tdir_, 'suspension', SC.principled('cable', '#8E9093', 0.32, 1.0), c)
             cv6_ = os.path.join(HERE, 'lamp-site-meshes', tdir_, 'stl', 'cord-v6.stl')
             # v6 (the v5 check's (3)): with the v6 hanging, the cord 2 mm longer than the cables, bowed to one side
             cord_ob_ = part(tdir_ if os.path.exists(cv6_) else 'out-dome-pendant', 'cord-v6' if os.path.exists(cv6_) else 'cord',
@@ -486,8 +486,36 @@ def build(frame, samples, scale):
                 runs_ = [((0.0, 0.0), rim_z + 0.750, 0.003, cord_ob_.data.materials[0])]
                 if 'suspension' in loaded_:
                     a0w_ = 105.0 if (tp_ == 'A' and os.environ.get('HEMI_LOCK', '1') == '1') else 0.0
+                    straight_ = os.environ.get('CABLE_STRAIGHT', '0') == '1'
+                    if straight_:
+                        # 2026-12-08 (F3, the coordinator): a loaded cable is one straight line. The mesh's cable splays from its hub
+                        # exit (r 16, rim + 126.25) to r 48 at rim + 732.49, then turns 3.02 deg to a 32.6 vertical piece (the v8
+                        # canopy's grip). With CORD_TOP the ceiling is higher: everything above the hub exit is removed from the mesh
+                        # and each cable rebuilt as one open cylinder on the same splay axis, from the hub exit to CORD_TOP. Below
+                        # rim + 732.49 it is the mesh's own line; above it the cable goes on straight instead of turning vertical.
+                        import bmesh as bm_m_
+                        bpy.context.view_layer.update()
+                        mw_ = susp_ob_.matrix_world; bm_ = bm_m_.new(); bm_.from_mesh(susp_ob_.data)
+                        cut_ = [v_ for v_ in bm_.verts if (mw_ @ v_.co).z > rim_z + 0.1266]
+                        bm_m_.ops.delete(bm_, geom=cut_, context='VERTS'); bm_.to_mesh(susp_ob_.data); bm_.free(); susp_ob_.data.update()
+                        print('CABLESTRAIGHT removed', len(cut_), 'verts above rim + 126.6')
                     for da_ in (0.0, 180.0):
                         aw_ = math.radians(a0w_ + da_)
+                        if straight_:
+                            ar_ = aw_ + rot_
+                            p0_ = Vector((x + 0.016 * math.cos(ar_), y + 0.016 * math.sin(ar_), rim_z + 0.12625))
+                            p1_ = Vector((x + 0.048 * math.cos(ar_), y + 0.048 * math.sin(ar_), rim_z + 0.73249))
+                            d_ = (p1_ - p0_).normalized(); p0_ = p0_ - d_ * 0.001
+                            ln_ = (zt_ - p0_.z) / d_.z; mid_ = p0_ + d_ * (ln_ / 2)
+                            bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.000795, depth=ln_, location=tuple(mid_), end_fill_type='NOTHING')
+                            ex_ = bpy.context.object; ex_.name = 'cord-run'; ex_.rotation_euler = Vector((0, 0, 1)).rotation_difference(d_).to_euler()
+                            ex_.data.materials.append(SC.principled('cable-run', '#8E9093', 0.32, 1.0))
+                            for f_ in ex_.data.polygons:
+                                f_.use_smooth = True
+                            ex_.select_set(False)
+                            print('CABLESTRAIGHT', round(math.degrees(aw_)), 'deg: splay', round(math.degrees(math.acos(d_.z)), 2), 'deg, top r',
+                                  round(math.hypot(p0_.x - x + d_.x * ln_, p0_.y - y + d_.y * ln_) * 1000, 1), 'mm at', zt_)
+                            continue
                         runs_.append(((0.048 * math.cos(aw_), 0.048 * math.sin(aw_)), rim_z + 0.7651, 0.000795,
                                       SC.principled('cable-run', '#8E9093', 0.32, 1.0)))
                 for (px_, py_), z0_, r_, m_ in runs_:
