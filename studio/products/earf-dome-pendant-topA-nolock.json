@@ -1,5 +1,5 @@
 {
- "_note": "Hemisphere, top A without the lock (PROPOSAL) for the engine, written by studio/fabkit/render.py from the fabrication CAD; part names are the parts' names, materials the parts' finishes.",
+ "_note": "Hemisphere, top A without the lock, hung from its cord (PROPOSAL) for the engine, written by studio/fabkit/render.py from the fabrication CAD; part names are the parts' names, materials the parts' finishes.",
  "model": "spinoffs/barkhorn/companions/out-dome-pendant-topA-nolock/render/earf-dome-pendant-topA-nolock.glb",
  "origin_mm": [
   0.0,
@@ -43,11 +43,6 @@
    "preset": "rubber",
    "color": "#1A1A1A"
   },
-  "stainless": {
-   "preset": "metal",
-   "color": "#8E9093",
-   "roughness": 0.32
-  },
   "steel": {
    "preset": "gunmetal",
    "color": "#232120"
@@ -90,11 +85,7 @@
    "material": "silicone"
   },
   {
-   "match": "suspension",
-   "material": "stainless"
-  },
-  {
-   "match": "crown-screws|cap-key|grippers|gripper-nuts|gripper-brackets|bracket-studs|box-screws|strap|tray-wall|tray-u|tray-screws|canopy-studs|relief-bracket|cord-clamp|clamp-screws|splice-shelf|ground-screw|plunger",
+   "match": "crown-screws|cap-key|box-screws|strap|tray-wall|tray-u|tray-screws|canopy-studs|relief-bracket|cord-clamp|clamp-screws|splice-shelf|ground-screw|plunger",
    "material": "steel"
   },
   {

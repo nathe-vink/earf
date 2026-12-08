@@ -59,14 +59,22 @@ steps = ['1. Thread the two cables and the cord through the canopy (cables throu
          '    lead, +), the plain conductor into A (beside the BLACK lead, -). Tug each wire. Push the splices back onto the shelf;',
          '    fit the SPARE tie from the installation bag round both, through the channel\'s two web slots.',
          '5. Untie the canopy, slide it up and tighten its two set screws in turn. Restore the power.']
-for k, t in enumerate(steps):
-    ax.text(230, 200 - 7.2 * k, t, fontsize=8.6, va='top', family='DejaVu Sans', wrap=False) if False else None
-y = 205
-for t in steps:
-    ax.text(118, y, t, fontsize=9.0, va='top'); y -= 7.0
+# 2026-12-08 (the owner: "Yes cord alone"): top A without the lock hangs from its cord alone; its sheet gets its own
+# steps 1, 3 and 4 (no cables, no leveling; the cord's straps carry the lamp). The other packages keep the steps above.
+steps_cord = list(steps)
+steps_cord[0] = '1. Thread the cord up through the canopy\'s grommet. The lamp hangs from its cord alone (UL 1598 11.2.12): no cables.'
+steps_cord[4] = '3. Keep the canopy tied to the cord 10 to 15 cm below the plate. Nothing adjusts the level: the lamp hangs level by its balance.'
+steps_cord[5] = '4. The cord, in hand (NOTES 3 (3)): mark the drop, ring the jacket 17 above the mark, cut it about 70 above the mark, strip each'
+steps_cord[6] = '    conductor 11; clamp it in its two straps, the mark at the lower strap\'s lower edge, both screws home (they carry the lamp).'
+steps_cord[-1] = '5. Let the lamp down on its cord. Untie the canopy, slide it up and tighten its two set screws in turn. Restore the power.'
 for d in ('out-dome-pendant', 'out-dome-pendant-topA', 'out-dome-pendant-topA-nolock', 'out-dome-pendant-topB'):
     o = os.path.join(HERE, d)
     if os.path.isdir(o):
+        y = 205; txt_ = []
+        for t in (steps_cord if d == 'out-dome-pendant-topA-nolock' else steps):
+            txt_.append(ax.text(118, y, t, fontsize=9.0, va='top')); y -= 7.0
         fig.savefig(os.path.join(o, 'wiring-diagram.pdf')); fig.savefig(os.path.join(o, 'wiring-diagram.png'), dpi=90)
+        for t_ in txt_:
+            t_.remove()
         import shutil; shutil.copyfile(os.path.join(HERE, 'hemi_prototype_list.md'), os.path.join(o, 'prototype-list.md'))   # V12-14
         print(o)

@@ -8,7 +8,7 @@ FRAME:
     dome-<colour>   Hemisphere lit, 1600 x 2000 (4:5)          lamps-domes   the eight in a row, 2400 x 800 (3:1)
     orb-<colour>    Core B lit (the concentric Ø140 opal core, 2026-11-10), 4:5     lamps-orbs    the eight in a row, 2400 x 800
 <colour> is the site's key: red amber? see COLOURS. Output: renders/2026-11-09/barkhorn/lamp-site/FRAME.png.
-Env: LAMP_OUT (output path), STUDIO (scale of every studio light, default 1), AUDIT=1 (the card audit, no render).
+Env: LAMP_OUT (output path), CORD_STRAIGHT=1 (2026-12-08: top A, no lock, hung from its cord alone), STUDIO (scale of every studio light, default 1), AUDIT=1 (the card audit, no render).
 
 The lamps as drawn: Hemisphere v3 (a 3 mm stock tint R 100-97, a 6 mm clear shell R 96-90, the opal liner R 89-86, its
 edge 4 inside the rim, the CAD's rim, collar and hub; the liner the CAD's neutral opal), its Bridgelux Vero SE 10 at
@@ -210,6 +210,10 @@ def build(frame, samples, scale):
     def part(folder, name, mat, at):
         # the meshes ship with the branch (lamp-site-meshes/, a copy of the fabkit builds), so a helper needs no CAD venv
         path = os.path.join(HERE, 'lamp-site-meshes', folder, 'stl', name + '.stl')
+        if not os.path.exists(path) and folder.endswith('-topA-cord'):
+            # 2026-12-08: the cord-only top keeps only the meshes the cord changed (hub, crown, gland, canopy-cad); the rest are
+            # top A without the lock's, the same parts
+            path = os.path.join(HERE, 'lamp-site-meshes', 'out-dome-pendant-topA-nolock', 'stl', name + '.stl')
         ob = SC.stl(path if os.path.exists(path) else os.path.join(HERE, folder, 'stl', name + '.stl'), mat, name)
         ob.location = (ob.location[0] + at[0], ob.location[1] + at[1], ob.location[2] + at[2])
         if os.environ.get('HEMI_ROT'):
@@ -405,6 +409,12 @@ def build(frame, samples, scale):
             tdir_ = f'out-dome-pendant-top{tp_}' if tp_ else 'out-dome-pendant'
             if tp_ == 'A' and os.environ.get('HEMI_LOCK', '1') == '0' and os.path.isdir(os.path.join(HERE, 'lamp-site-meshes', tdir_ + '-nolock')):
                 tdir_ += '-nolock'                    # v9: A without the lock: its own meshes (cables 0/180, the detent)
+            # 2026-12-08 (the owner: "Yes cord alone"; the coordinator's plan): CORD_STRAIGHT=1 hangs top A (no lock) from its cord
+            # alone: its meshes without the cables or their holes (top_tiers.py with HEMI_CORD_ONLY=1), no suspension part, and
+            # the cord one straight braided cylinder on the axis (below). Off (the default), every frame is as final-black drew it
+            cord_straight_ = os.environ.get('CORD_STRAIGHT', '0') == '1'
+            if cord_straight_ and tdir_ == 'out-dome-pendant-topA-nolock' and os.path.isdir(os.path.join(HERE, 'lamp-site-meshes', 'out-dome-pendant-topA-cord')):
+                tdir_ = 'out-dome-pendant-topA-cord'
             loaded_ = ['clamp', 'crown', 'gland', 'hub', 'collar', 'white-disc', 'ring'] + (['gasket-out'] if os.environ.get('GASKETS', '0') == '1' else []) + \
                 (['suspension'] if os.path.exists(os.path.join(HERE, 'lamp-site-meshes', tdir_, 'stl', 'suspension.stl')) else [])
             print('LIGHTSET', 'HOUSE_DOME', os.environ.get('HOUSE_DOME', '-'), '| HOUSE_ROOM', os.environ.get('HOUSE_ROOM', '1'),
@@ -461,7 +471,7 @@ def build(frame, samples, scale):
                 # (2026-11-20) off by default: two 1 mm silicone rings sandwiched under the clamp ring and the collar's
                 # flange, unseen in the lamp; their faceted STL pierced the smooth shell and drew two rows of dots
                 # (check 3) the outer ring only (the inner one, 0.0 off the opal, drew the two rows of dots)
-                gp_ = os.path.join(HERE, 'lamp-site-meshes', tdir_, 'stl', 'gasket-out.stl')
+                gp_ = os.path.join(HERE, 'lamp-site-meshes', tdir_.replace('-topA-cord', '-topA-nolock'), 'stl', 'gasket-out.stl')
                 part(tdir_, 'gasket-out' if os.path.exists(gp_) else 'gaskets', SC.principled('silicone', '#111111', 0.7), c)
             lk_ = os.path.join(HERE, 'lamp-site-meshes', tdir_, 'stl', 'lock.stl')
             if os.path.exists(lk_) and os.environ.get('HEMI_LOCK', '1') == '1':
@@ -475,15 +485,28 @@ def build(frame, samples, scale):
                 susp_ob_ = part(tdir_, 'suspension', SC.principled('cable', '#8E9093', 0.32, 1.0), c)
             cv6_ = os.path.join(HERE, 'lamp-site-meshes', tdir_, 'stl', 'cord-v6.stl')
             # v6 (the v5 check's (3)): with the v6 hanging, the cord 2 mm longer than the cables, bowed to one side
-            cord_ob_ = part(tdir_ if os.path.exists(cv6_) else 'out-dome-pendant', 'cord-v6' if os.path.exists(cv6_) else 'cord',
-                 braid_mat(f'cord-braid-{tint}') if os.environ.get('BRAID', '1') == '1' else SC.principled('braid', '#121212', 0.75, bump=(1200.0, 0.5)), c)
+            cmat_ = braid_mat(f'cord-braid-{tint}') if os.environ.get('BRAID', '1') == '1' else SC.principled('braid', '#121212', 0.75, bump=(1200.0, 0.5))
+            if cord_straight_:
+                # CORD_STRAIGHT: the loaded cord is one straight line on the lamp's axis, from the grip in the cap (rim + 125.6, where
+                # cord-v6 began) up to rim + 765 (above every frame's top, as the cables' tops were), or to CORD_TOP where set. Its
+                # ends capped, the caps flat-shaded (only the sides smooth: F3's dark tip came from smooth normals across a cap)
+                zc0_ = rim_z + 0.1256
+                zc1_ = float(os.environ['CORD_TOP']) if os.environ.get('CORD_TOP') else rim_z + 0.765
+                bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=0.003, depth=zc1_ - zc0_, location=(x, y, (zc0_ + zc1_) / 2), end_fill_type='NGON')
+                cord_ob_ = bpy.context.object; cord_ob_.name = 'cord-straight'; cord_ob_.data.materials.append(cmat_)
+                for f_ in cord_ob_.data.polygons:
+                    f_.use_smooth = len(f_.vertices) == 4
+                cord_ob_.select_set(False)
+                print('CORDSTRAIGHT', tdir_, 'cord on the axis from rim +', round((zc0_ - rim_z) * 1000, 1), 'to', round((zc1_ - rim_z) * 1000, 1), 'mm')
+            else:
+                cord_ob_ = part(tdir_ if os.path.exists(cv6_) else 'out-dome-pendant', 'cord-v6' if os.path.exists(cv6_) else 'cord', cmat_, c)
             if os.environ.get('CORD_TOP'):
                 # V11-18 (the V10 check; the support sweep's 5e86d76e patch ported): the cord's and the cables' tops never show
                 # in frame. CORD_TOP (m, world): the cord run on straight from its jacket's end (750 above the rim) and each
                 # cable from its top at r 48 (765.1), up to CORD_TOP; CANOPY=1 puts the 150 x 50 canopy there, at a ceiling
                 zt_ = float(os.environ['CORD_TOP'])
                 rot_ = math.radians(float(os.environ.get('HEMI_ROT', '0')))
-                runs_ = [((0.0, 0.0), rim_z + 0.750, 0.003, cord_ob_.data.materials[0])]
+                runs_ = [] if cord_straight_ else [((0.0, 0.0), rim_z + 0.750, 0.003, cord_ob_.data.materials[0])]   # CORD_STRAIGHT: the cord already reaches CORD_TOP
                 if 'suspension' in loaded_:
                     a0w_ = 105.0 if (tp_ == 'A' and os.environ.get('HEMI_LOCK', '1') == '1') else 0.0
                     straight_ = os.environ.get('CABLE_STRAIGHT', '0') == '1'
@@ -876,7 +899,7 @@ def build(frame, samples, scale):
             if o.type == 'LIGHT' and o.name.startswith('led-') and o.location.y < cy - 1e-6:
                 bpy.data.objects.remove(o, do_unlink=True)
         for o in list(bpy.data.objects):
-            if o.type != 'MESH' or o.name in ('sweep', 'cord', 'cord-v6', 'cord-run'):   # 2026-12-08 (F5): 'cord-v6' too, whole
+            if o.type != 'MESH' or o.name in ('sweep', 'cord', 'cord-v6', 'cord-run', 'cord-straight'):   # 2026-12-08 (F5): 'cord-v6' too, whole
                 continue
             mi = o.matrix_world.inverted(); co = mi @ Vector((c[0], cy, 0.0)); no = (mi.to_3x3() @ Vector((0, 1, 0))).normalized()
             bm = bmesh.new(); bm.from_mesh(o.data)

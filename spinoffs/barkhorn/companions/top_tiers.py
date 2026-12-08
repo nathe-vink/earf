@@ -3,6 +3,7 @@ review 2's shade release): builds each with crystal.py (V3) and writes the parts
 lamp-site-meshes/out-dome-pendant (today) and out-dome-pendant-top{A,B} (stl), with their sizes; the outer silicone ring
 also on its own (gasket-out), since the render shows only that one. Run with the CAD venv:
     .venv-fab/bin/python spinoffs/barkhorn/companions/top_tiers.py
+(2026-12-08) HEMI_LOCK_ON=0 HEMI_CORD_ONLY=1 for the cord-only top A (lamp-site-meshes/out-dome-pendant-topA-cord).
 lamp_site.py takes A or B with HEMI_TOP; the heat check is hemisphere_thermal.py's last table."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,10 +18,13 @@ for top in (None, 'A', 'B'):
     # v9: with HEMI_LOCK_ON=0, top A's meshes go to their own folder (out-dome-pendant-topA-nolock); the others are the same
     if not C.LOCK_ON and top != 'A':
         continue
-    d = os.path.join(HERE, 'lamp-site-meshes', (f'out-dome-pendant-top{top}' if top else 'out-dome-pendant') + ('-nolock' if (top == 'A' and not C.LOCK_ON) else ''), 'stl')
+    # 2026-12-08 (the owner: cord alone): with HEMI_CORD_ONLY=1 too, top A's meshes go to out-dome-pendant-topA-cord (no cables,
+    # no cable holes; the render draws the straight cord itself, CORD_STRAIGHT=1), so the -nolock meshes stay as final-black's record
+    sfx_ = ('-cord' if C.CORD_ONLY else '-nolock') if (top == 'A' and not C.LOCK_ON) else ''
+    d = os.path.join(HERE, 'lamp-site-meshes', (f'out-dome-pendant-top{top}' if top else 'out-dome-pendant') + sfx_, 'stl')
     os.makedirs(d, exist_ok=True)
     for q in parts:
-        if q.name in NAMES and q.solid is not None:
+        if q.name in NAMES and q.solid is not None and not (C.CORD_ONLY and q.name == 'cord'):
             bb = q.solid.bounding_box()
             print(top or 'today', q.name, 'z', round(bb.min.Z, 2), 'to', round(bb.max.Z, 2), 'Ø', round(bb.max.X - bb.min.X, 2),
                   'volume', round(q.solid.volume / 1000, 1), 'cm3')
@@ -31,8 +35,10 @@ for top in (None, 'A', 'B'):
                 # are left out, so a cord run on past the frame shows no stubs
                 zc_ = next(r.solid for r in parts if r.name == 'canopy').bounding_box().min.Z
                 sh_ = sh_ & (Pos(0, 0, (zc_ + 24.0 - 500.0) / 2) * Box(400, 400, zc_ + 24.0 + 500.0))
+            if C.CORD_ONLY and q.name not in ('hub', 'crown', 'gland'):
+                continue                  # the cord-only top: only the parts the cord changed (lamp_site.py falls back to -nolock)
             export_stl(sh_, os.path.join(d, ('cord-v6' if q.name == 'cord' else q.name) + '.stl'), tolerance=0.02, angular_tolerance=0.1)
-            if q.name == 'gaskets':
+            if q.name == 'gaskets' and not C.CORD_ONLY:
                 R = p['R']
                 export_stl(q.solid & (Sphere(R + 3.0) - Sphere(R - 0.5)), os.path.join(d, 'gasket-out.stl'), tolerance=0.02, angular_tolerance=0.1)
     # V12-13: the CAD canopy (its floor holes, grommet and set screws) for CANOPY=1, its underside at z 0, on the lamp's axis

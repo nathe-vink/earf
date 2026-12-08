@@ -222,6 +222,11 @@ N = dict(R=100.0, shell=9.0, liner=3.0, skin=3.0, gap=1.0,
 # B, its cables at 0/180 and the cap's key and magnet at 90/270; nothing else is redrawn. The env HEMI_LOCK_ON overrides.
 import os as _os
 LOCK_ON = _os.environ.get('HEMI_LOCK_ON', '1') == '1'
+# 2026-12-08 (the owner, about 23:16 UTC: "Yes cord alone"; the coordinator's plan from the lamps lane's scope): with
+# HEMI_CORD_ONLY=1 the lamp hangs from its cord alone (UL 1598 11.2.12: a jacketed SVT-B cord, 2.3 kg at most, strain
+# reliefs at both ends tested to 156 N): no cables, stop sleeves, grippers, gripper brackets or their studs; no cable holes
+# in the hub, the crown, the cap or the canopy's floor; the cord straight on the axis. dome_pendant_topA_nolock.py sets it.
+CORD_ONLY = _os.environ.get('HEMI_CORD_ONLY', '0') == '1'
 MIRROR = True        # V11-12: the bayonet's slots mirrored (the entries at 60/180/300); TURN_SIGN the collar's turn from its seat to its entries
 TURN_SIGN = -1.0 if MIRROR else 1.0
 TOP_TIERS = {
@@ -677,7 +682,7 @@ def north_parts(p=N):
         # Ø5.6 x 8 counterbore in the hub's bottom face (the white disc closes it), up a Ø2.4 hole through the hub and the
         # crown, its exit rounded, and through the cap's lid (today, A) or beside the cap (B)
         cang_ = tt_.get('cables', GRIP['cables']); a0_ = cang_[0]
-        cxy_ = [(cr_ * math.cos(math.radians(a_)), cr_ * math.sin(math.radians(a_))) for a_ in cang_]
+        cxy_ = [(cr_ * math.cos(math.radians(a_)), cr_ * math.sin(math.radians(a_))) for a_ in cang_] if not CORD_ONLY else []   # cord only: no cables
         cbd_, cbh_ = GRIP['cbore']; svd_, svl_ = GRIP['sleeve']; cbl_ = GRIP['cable']
         thru_ = gd_ / 2 > cr_ + 2.0           # the cables pass through the cap (today, A), else beside it (B)
         sleeves = None
@@ -732,7 +737,7 @@ def north_parts(p=N):
     cord_ = None
     zc = z_cord + p['drop']
     cnd, cnh = p['canopy']
-    if tt_:
+    if tt_ and not CORD_ONLY:          # cord only (2026-12-08): the cord carries the lamp, straight on the axis (below)
         # v6 (the v5 check's (3)): the cord 2 mm longer than the straight run, bowed to one side (+y) in a circular arc of
         # sagitta about 21 mm, from the cap's grip to the canopy's floor
         L_ = zc - z_cord; s_ = math.sqrt(3.0 * L_ * 2.0 / 8.0); Rb_ = (L_ ** 2 / 4 + s_ ** 2) / (2 * s_)
@@ -814,7 +819,7 @@ def north_parts(p=N):
     # standoffs below it (fitted after the plate is screwed up: the box screws' heads in the gap)
     canopy = cyl('z', (0, 0), cnd, zc, zc + cnh) - cyl('z', (0, 0), cnd - 6, zc + 3.0, zc + cnh + 1)
     a0_ = cang_[0] if tt_ else 0.0                # the canopy's parts turned with the cables' line
-    if tt_:
+    if tt_ and not CORD_ONLY:
         for a_ in cang_:
             canopy = canopy - cyl('z', (gr_ * math.cos(math.radians(a_)), gr_ * math.sin(math.radians(a_))), 3.0, zc - 1, zc + 4)
     ztop = zc + cnh
@@ -1092,7 +1097,7 @@ def north_parts(p=N):
     for a_ in (90.0, 270.0):
         canopy = canopy - rot_(at(a_, cyl('x', (0, ztop - 6.0), 4.0, rr0_ - 0.1, cnd / 2 + 1)))
     if tt_:
-        strap = strap - rivets
+        strap = strap - rivets if rivets is not None else strap
     cnuts_ = None
     if tt_:
         # V10: the cord up the axis through the floor's grommet and the clamp, its jacket ending at z 24, its conductors on
@@ -1138,7 +1143,7 @@ def north_parts(p=N):
         Part('crown', crown, Machined('aluminium', 'lathe'), finish='anodised', group='fixture',
              notes=[('PROPOSAL (' + (('even tiers, ' + p['top']) if p.get('top') else 'today\'s top, check 3\'s fixings') + '): ' + ', '.join(f'{d:.0f} across from {a:.2f} to {b:.2f}' for d, a, b in tt_['crown'])
                      + '; on the hub\'s neck metal to metal (a film of thermal compound, no pad), its 2.5 floor held by three M2.5 countersunk into the neck, a Ø24 pocket for '
-                     'the cord grip and its socket, two Ø2.4 bores for the suspension cables (1/16 in, 1.59)' if tt_ else
+                     'the cord grip and its socket' + ('' if CORD_ONLY else ', two Ø2.4 bores for the suspension cables (1/16 in, 1.59)') if tt_ else
                      'the heat sink (round 41; the fins until then), round 32f\'s low top: 80 across, 11.5 tall over the '
                     'collar') + ', turned from 6061 bar, black anodised (emissivity about 0.85: half its loss is radiation), on '
                     'the core\'s neck ' + ('metal to metal' if tt_ else 'on a thermal pad') + ', 0.5 clear of the PEEK ring and the collar']),
@@ -1148,7 +1153,7 @@ def north_parts(p=N):
                      'its Ø20 pocket over the cord grip\'s dome nut' if tt_ else
                      'the cap, 40 x 14, over the listed cord grip (the strain relief, tested with the fixture\'s weight), on two M3 into the crown') +
                     ': 6061, turned, edges eased 1.0, SATIN black anodised; part of the heat sink']),
-    ] + ([Part('grip', grip, Bought('hemi-cord-grip'), finish='cord', group='fixture', inside=True,
+    ] + ([Part('grip', grip, Bought('hemi-cord-grip-sole' if CORD_ONLY else 'hemi-cord-grip'), finish='cord', group='fixture', inside=True,
                notes=['PROPOSAL (check 3): Lapp 53112005, M12 x 1.5 nickel-plated brass cable gland, cord 3.5 to 7, 16 across the '
                       'flats, 32.5 overall, 12 of thread (DB53112005EN as the reviewer read it; to confirm): through the crown\'s '
                       'floor into the hub, tapped 13 deep; tightened with a thin-wall 16 socket down the crown\'s Ø24 pocket']),
@@ -1160,7 +1165,7 @@ def north_parts(p=N):
                         'Ø2 x 0.5 steel disc bonded in the cap (its hold-down), at r 15.5, 2.5 from the crown\'s pocket') if tt_.get('key', 1)
                        else ('PROPOSAL (v6): B\'s Ø32 cap held by a Ø1.5 x 2 N42 magnet in the crown\'s top over a Ø1.5 x 0.5 steel '
                              'disc in the cap, at r 14 (1.25 from the pocket and the fillet); no dowel: B\'s handle in a swap is its Ø56 tier')]),
-           Part('grippers', grippers + safety, Bought('hemi-gripper'), finish='steel', group='canopy', inside=True,
+           ] + ([Part('grippers', grippers + safety, Bought('hemi-gripper'), finish='steel', group='canopy', inside=True,
                 notes=['PROPOSAL (v7): two Cable Grippers MGR-M10-MM, plunger down, each with its knurled safety nut (loosen to '
                        'adjust, tighten when level), threaded up through its bracket\'s foot']),
            Part('gripper-nuts', gnuts, Bought('hemi-gripper-nut'), finish='steel', group='canopy', inside=True,
@@ -1170,19 +1175,21 @@ def north_parts(p=N):
                        'cables\' line and two flanges turned outward under the plate, held by four PEM FH-M3-8 studs pressed into the plate '
                        'and ' + ('M3 serrated flange nuts (they bond)' if tt_ else 'M3 nylon-insert nuts')]),
            Part('bracket-studs', rivets, Bought('hemi-bracket-studs'), finish='steel', group='canopy', inside=True),
+           ] if not CORD_ONLY else []) + [
            Part('canopy-screws', setsc_, Bought('hemi-canopy-setscrews'), finish='anodised', group='canopy', inside=True,
                 notes=['V10: two M4 x 3 cup-point set screws (ISO 4029), black oxide, nylon patch, through the canopy\'s 3.0 wall at 90/270 '
                        'deg (tapped after anodizing), their cups on the plate\'s bare rim, 0.2 under the wall\'s face']),
            Part('box-screws', bscr_, Bought('hemi-box-screws'), finish='steel', group='canopy', inside=True,
                 notes=['the outlet box\'s two 8-32 screws (supplied with the box), through the plate\'s two slots'])]
          if tt_ else []) + [
-        Part('cord', cord, Bought('hemi-cord' if tt_ else 'hemi-cord-v9'), finish='cord', group='fixture'),
+        Part('cord', cord, Bought(('hemi-cord-sole' if CORD_ONLY else 'hemi-cord') if tt_ else 'hemi-cord-v9'), finish='cord', group='fixture'),
         # review 2 (2026-11-24, (8)): the fixture (about 3.5 lb) hangs from the steel cable by default; the SPT-2 cord's
         # 2.5 lb (UL 153) carries current only
-        Part('suspension', susp, Bought('hemi-suspension' if tt_ else 'hemi-suspension-v9'), finish=('stainless' if tt_ else 'anodised'), group='fixture'),
+        ] + ([Part('suspension', susp, Bought('hemi-suspension' if tt_ else 'hemi-suspension-v9'), finish=('stainless' if tt_ else 'anodised'), group='fixture'),
+        ] if not (tt_ and CORD_ONLY) else []) + [
         Part('canopy', canopy, Machined('aluminium', 'lathe'), finish='anodised', group='canopy',
              notes=[('150 x 50, 6061 turned, SATIN black anodized: open at the top against the ceiling, its 3 floor closed below '
-                     'with a flush grommet in its center (the cord) and two Ø3 holes at r 48 (the cables); a cover only, held to the '
+                     'with a flush grommet in its center (the cord)' + ('' if CORD_ONLY else ' and two Ø3 holes at r 48 (the cables)') + '; a cover only, held to the '
                      'mounting plate\'s rim by two flush M4 x 3 cup-point set screws in its wall; the plate carries the load') if tt_ else
                     ('150 x 50, 6061 turned, SATIN black anodised (2026-11-11, the bar: one hardware finish; was polished '
                      'black acrylic): a cover only (review 2026-11-01), screwed to the steel '
@@ -1271,8 +1278,8 @@ def north_parts(p=N):
         kk_ = tt_['key'] if 'key' in tt_ else GRIP['key']
         mm_ = tt_.get('magnet', GRIP['magnet'])
         DZ_ = (f'DATUM: z is the height above the shade\'s rim plane (the lamp\'s z 0); angles counter-clockwise seen from above from the hub\'s 0 deg '
-               f'(the key pin at 30, the cables at {cang_[0]:g}/{cang_[1]:g}). ')
-        DC_ = ('DATUM: the canopy\'s axis; z is the height above the canopy\'s underside; x along the cables\' line, y across. '
+               + (f'(the key pin at 30, the cables at {cang_[0]:g}/{cang_[1]:g}). ' if not CORD_ONLY else '(the key pin at 30). '))
+        DC_ = ('DATUM: the canopy\'s axis; z is the height above the canopy\'s underside; ' + ('x and y as drawn. ' if CORD_ONLY else 'x along the cables\' line, y across. ')
                + ('Drawn square: in the lamp it sits turned ' + f'{a0_:g}' + ' deg with the cables. ' if a0_ else ''))
         SM_ = ('SHEET METAL: deburr and break every edge 0.2; inside bend radii R 1.0 on 1.0 sheet and R 1.6 on 1.6 sheet; zinc '
                'plated after forming; hole positions to each other ±0.1 where paired, else ±0.2. ')
@@ -1280,8 +1287,8 @@ def north_parts(p=N):
             'hub': DZ_ + f'FACES: its bottom face at z 60 (the hub\'s own datum: z 93 is 33 above it). THREADS AND HOLES: M12 x 1.5 '
                    f'tapped 13 deep from the neck\'s top (drill 10.5); 3 x M2.5 tapped 6 deep at r 9.25, 90/210/330 deg (drill 2.05 x 7.5); '
                    f'radial at z 93 for the pins: 2 x M3 at 150/270 deg (drill 2.5 x 7.5) and 1 x M4 at 30 deg for the key pin (drill 3.3 '
-                   f'x 7.5), each tapped 6; 2 x Ø5.6 x 8 counterbores in the bottom face at r {crq_:g}, {cang_[0]:g}/{cang_[1]:g} deg, then '
-                   f'Ø2.4 through to the neck\'s top'
+                   f'x 7.5), each tapped 6' + ('' if CORD_ONLY else f'; 2 x Ø5.6 x 8 counterbores in the bottom face at r {crq_:g}, {cang_[0]:g}/{cang_[1]:g} deg, then '
+                   f'Ø2.4 through to the neck\'s top')
                    + ('' if lk6_ else '; a groove 5.4 wide at 90 deg, r 28.3 to 31, from z 90.3 open to the hub\'s top (the detent plunger\'s end)'),
             'ring': DZ_ + 'FACES: z 86 to 100, its bottom face at z 86 (the pins\' holes 7 above it); its OD Ø81.6 the land in the '
                     'collar\'s Ø82 bore (0.4 diametral). '
@@ -1313,17 +1320,17 @@ def north_parts(p=N):
                      + ('. HOLES (V14-4): Ø10.5 at z 96.5, 105 deg, and a Ø20 spot face for the lock\'s nut, DRILLED THROUGH THE ASSEMBLED, SERIALIZED PAIR (or opened to Ø12)' if lk6_ else '')
                      + ('. ONE-WAY MARK: a vertical groove 0.4 wide, 0.2 deep, 5 long on its side at 60 deg (over the keyed entry), cut '
                         'before anodizing; DARK: no white or light fill' if tt_.get('top') else ''),
-            'crown': DZ_ + f'HOLES: 3 x Ø2.9 countersunk 90 deg (M2.5, ISO 10642) at r 9.25, 90/210/330 deg; 2 x Ø2.4 at r {crq_:g}, '
-                     f'{cang_[0]:g}/{cang_[1]:g} deg, their top exits rounded; '
+            'crown': DZ_ + f'HOLES: 3 x Ø2.9 countersunk 90 deg (M2.5, ISO 10642) at r 9.25, 90/210/330 deg; ' + ('' if CORD_ONLY else f'2 x Ø2.4 at r {crq_:g}, '
+                     f'{cang_[0]:g}/{cang_[1]:g} deg, their top exits rounded; ')
                      + (f'a Ø2 H7 x 3 hole for the dowel at r {kk_[0]:g}, {kk_[1]:g} deg and a Ø2 x 2 pocket for the magnet at r {mm_[0]:g}, {mm_[1]:g} deg'
                         if kk_ else f'a Ø{mm_[2]:g} x 2 pocket for the magnet at r {mm_[0]:g}, {mm_[1]:g} deg (no dowel)')
                      + '; ONE-WAY MARK: a vertical groove 0.4 wide, 0.2 deep, 5 long on its lowest tier\'s side at 60 deg (over a seated '
                        'shade\'s mark), cut before anodizing; DARK: no white or light fill',
             'gland': DZ_ + f'HOLES: Ø{GRIP["cap_pocket"]:g} pocket from below to the {GRIP["lid"]:g} lid, Ø8 through the lid (the cord); '
-                     + (f'2 x Ø2.4 through at r {crq_:g}, {cang_[0]:g}/{cang_[1]:g} deg, their top exits rounded; ' if (tt_['gland'][0] / 2 > crq_ + 2.0) else '')
+                     + (f'2 x Ø2.4 through at r {crq_:g}, {cang_[0]:g}/{cang_[1]:g} deg, their top exits rounded; ' if (tt_['gland'][0] / 2 > crq_ + 2.0 and not CORD_ONLY) else '')
                      + (f'a Ø2.05 x 2 hole for the dowel at r {kk_[0]:g}, {kk_[1]:g} deg; ' if kk_ else '')
                      + f'a Ø{mm_[2]:g} x 0.5 pocket for the steel disc at r {mm_[0]:g}, {mm_[1]:g} deg',
-            'canopy': DC_ + 'HOLES: Ø12.0 H7 in the floor\'s center (the grommet, pressed and bonded); 2 x Ø3 at r 48, 0/180 deg (the cables); '
+            'canopy': DC_ + 'HOLES: Ø12.0 H7 in the floor\'s center (the grommet, pressed and bonded); ' + ('' if CORD_ONLY else '2 x Ø3 at r 48, 0/180 deg (the cables); ') + \
                       '2 x M4 tapped through the wall at z 44, 90/270 deg, TAPPED AFTER ANODIZING (their threads and cups bond it to the '
                       'plate). FITS: the bore Ø144.0 +0.1/0 (wall 3.0, floor 3.0, 50 overall), a 1.0 x 30 deg lead-in at its top edge; the '
                       'plate\'s Ø143.6 0/-0.2 in it (0.4 to 0.7 diametral)',
@@ -1332,8 +1339,8 @@ def north_parts(p=N):
                      'slots 4.3 wide on the y axis, centers from y -+42 to -+46.5 (a 4 in box\'s 8-32 screws, 3-1/2 in apart); Ø8 at (-21, '
                      '36.5), its edge rolled up 1.6, deburred (the driver\'s input leads into the box); 10-32 in an extruded hole at (36, 0), '
                      'Ø6.4 x 1.2 down, TAPPED AFTER PLATING (the green screw); 4 x Ø3.0 +0.08 for PEM FH-M3-8 at (-40.5, -46), (-21, 46.3) '
-                     '(the tray; 5.8 from the Ø8), (-1, -3), (21, -3) (the cord clamp\'s channel; 22.0 ±0.05 apart); 8 x Ø3.0 +0.08 for PEM '
-                     'FH-M3-8 at (-+43.5, -+29.3) and (-+52.5, -+29.3) (the gripper brackets; each bracket\'s four to each other ±0.05)',
+                     '(the tray; 5.8 from the Ø8), (-1, -3), (21, -3) (the cord clamp\'s channel; 22.0 ±0.05 apart)' + ('' if CORD_ONLY else '; 8 x Ø3.0 +0.08 for PEM '
+                     'FH-M3-8 at (-+43.5, -+29.3) and (-+52.5, -+29.3) (the gripper brackets; each bracket\'s four to each other ±0.05)'),
             'tray-wall': DC_ + SM_ + '1.0 sheet at x -35 to -34, y -59.2 to 42.2, z 6.4 to 48.4; its ends folded round the U\'s end walls (to x '
                          '-18; the -y fold to z 24, the +y to z 30), the folds\' inside span 99.4 +0.2/0 against the U\'s 99.0 (the joint '
                          'screws pull them together); a flange 10 x 12 bent out (-x) at its top, x -45 to -35, y -52 to -40, Ø3.4 at (-40.5, '
@@ -1816,6 +1823,39 @@ def notes_dome(top=None, record=False):
                  'entries, and it falls.')
     cap_top_ = ('the height of the cap\'s top (not where the cables leave the crown, 8.5 lower)' if top == 'B'
                 else 'the height of the cap\'s top, where the cables leave it')
+    # 2026-12-08 (the owner: "Yes cord alone"): with CORD_ONLY, top A hangs from its cord alone (UL 1598 11.2.12); the
+    # hanging note and the cord's sentence below say so (no cables, no grippers, no leveling on site)
+    co_ = CORD_ONLY and top is not None and not record
+    hang_cord_ = (
+        'Hanging, in a 4 in round or octagon outlet box designed for luminaire support (NEC 314.27(A)(2)), at least 1-1/2 in '
+        'deep, its ears 3-1/2 in apart. The lamp hangs from its cord alone (UL 1598 11.2.12): nothing adjusts its level on '
+        'site; it hangs level by its own balance, each shade checked level to 1 degree on its cord at the factory. (1) The '
+        'canopy first: thread the cord up through its grommet. (2) Hang the plate on one box screw through its slot, splice the '
+        'driver\'s two input leads to the supply in the box with listed connectors (UL 486C), 150 or more of each lead in the '
+        'box, and land the equipment grounding conductor under the green screw on the plate\'s top face (its cupped washer); '
+        'then screw the plate to the box. Tie or tape the canopy to the cord 10 to 15 cm below the plate. (3) The drop, the '
+        'cord in hand before it is clamped: choose the height of the cap\'s top below the ceiling (the rim hangs 126 below '
+        'it), take off 43 (the lower strap\'s lower edge is 43.0 below the ceiling) and mark the cord that length from the '
+        'cap\'s top, the cord held straight; ring the jacket 17 above the mark, cut the cord about 70 above the mark and strip '
+        'each conductor 11. Thread its end up through both straps\' loops (or take each strap off and fit it round the cord), '
+        'set the mark at the lower strap\'s lower edge and drive the two screws home, each strap stopping on its channel (the '
+        'straps carry the lamp), with a PH1 screwdriver, its shaft 75 or longer and its handle slim, from the front (the side '
+        'away from the splices), tipped a little handle-down at the upper screw. Cut the tie round the two splices (its head '
+        'in front) and draw them out: about 20, the cord\'s conductors unfolding from behind the web and the LED leads\' slack '
+        'sliding through the two loose ties on the channel\'s lip. In each splice open the EMPTY lever (the LED lead\'s lever '
+        'stays shut); put the identified conductor (ribbed or printed) into B, beside the red lead (+), and the other into A, '
+        'beside the black lead (-); close the levers, push the splices back onto the shelf, their conductors folded behind the '
+        'channel\'s web, and fit the spare tie from the installation bag round both through the web\'s two slots. The '
+        'driver\'s LED leads come inserted from the factory: do not take them out. (4) Let the lamp down onto its cord by '
+        'hand, slowly, and check the cap\'s top at the chosen height; to change the drop, take the cord out of its straps and '
+        'set it again as in (3). (5) Untie the canopy, slide it up the cord (its grommet does not grip) and tighten its two set '
+        'screws in turn, a little at a time. The cord hangs straight on the lamp\'s axis. INSPECTION AND SERVICE (UL 1598 '
+        '11.5.1 relies on this; one person, with the shade off about 1.6 to 1.7 kg hangs on the plate, under 11.5.1\'s 4.54): '
+        'take the shade off first; loosen the canopy\'s set screws, lower it and tie it to the cord 10 to 15 cm below the '
+        'plate; with a stubby screwdriver (the box screws are driven straight up at r 44.45), take out one box screw and back '
+        'the other out until the plate hangs on it through its slot, as in (2); undo the box splices; then take the plate off '
+        'that screw. Never let the plate hang on its leads. To replace the driver the plate comes down, as its input leads are '
+        'spliced in the box.')
     n_ = [
         'Option 3 (the owner, 2026-11-10: "it should work like Core cut in half"; the main build): the light sits at the '
         'mouth\'s center and faces up into the shade, so the shade glows in its tint and the light cast down is the bulb\'s. '
@@ -1826,6 +1866,7 @@ def notes_dome(top=None, record=False):
         'ring optic with an IES file is named. Heat test needed: the hub about 6 K warmer than the COB build (estimate).',
         'Hemisphere: the shade hangs mouth down. Its shades swap by hand, with two hands, no tools, and the shade is never '
         'live. ' + swap_,
+        (hang_cord_ if co_ else (
         'Hanging and leveling, in a 4 in round or octagon outlet box designed for luminaire support (NEC 314.27(A)(2)), at '
         'least 1-1/2 in deep, its ears 3-1/2 in apart. (1) The canopy first: thread the two cables up through its two floor '
         'holes and the cord through its grommet (the cables end in the hub\'s stop sleeves, so the canopy goes on from their '
@@ -1859,7 +1900,7 @@ def notes_dome(top=None, record=False):
         'screws, lower it and tie it to the cables 10 to 15 cm below the plate, as in (3); with a stubby screwdriver (the box '
         'screws are driven straight up at r 44.45, above the tied canopy), take out one box screw and back the other out until '
         'the plate hangs on it through its slot, as in (2); undo the box splices; then take the plate off that screw. Never let '
-        'the plate hang on its leads. To replace the driver the plate comes down, as its input leads are spliced in the box.',
+        'the plate hang on its leads. To replace the driver the plate comes down, as its input leads are spliced in the box.')),
         'The shade is clamped, not hung on a glue joint: the collar\'s flange sits under the crown inside, a ring screws down '
         'over it outside, the acrylic between two silicone rings. A failed bond cannot drop it.',
         'The wall, from the outside, is tint, clear, opal: a 3 mm tinted shell, a 6 mm clear structural shell and a 3 mm '
@@ -1886,10 +1927,16 @@ def notes_dome(top=None, record=False):
         '18/2 pendant cord in a black textile braid, round, 6.0 to 6.5 over its braid (about 0.250 in; the grommet Ø7.5), one '
         'conductor identified (ribbed or printed, UL 1598 5.2.7); its strain relief is two screwed straps on the clamp\'s '
         'channel, each stopping on the channel so the cord is squeezed 1.0 to 1.5 in depth and no more (UL 1598 5.15.1.2; 156 '
-        'N for a minute, moving under 1.6, 17.21.1, at both ends of the range); 2 mm longer than the cables, so it carries no '
+        'N for a minute, moving under 1.6, 17.21.1, at both ends of the range); ' + (
+        'the lamp hangs from the cord alone (UL 1598 11.2.12: a jacketed SVT-B cord may be a luminaire\'s sole support up to '
+        '2.3 kg; Hemisphere is about 1.7 kg), so its two strain reliefs are its supports, each tested to 156 N for a minute: '
+        'the two straps here and the listed cord grip under the cap, with no slip of the braid over the jacket; a polymer part '
+        'in the grip that carries the lamp passes 4 x its load at temperature (5.7.1.6(c)). The plate carries the tray and the '
+        'clamp; the canopy is a cover only.' if co_ else
+        '2 mm longer than the cables, so it carries no '
         'load: the lamp hangs from two 1/16 in stainless cables, each on a stop sleeve in the hub and a rated cable gripper on a '
         'bracket under the plate (their pull test with the fixture is part of the listing). The plate carries the grippers, the '
-        'tray and the clamp; the canopy is a cover only. Box fill: the driver\'s two leads do not count (NEC 314.16(B)(1) '
+        'tray and the clamp; the canopy is a cover only.') + ' Box fill: the driver\'s two leads do not count (NEC 314.16(B)(1) '
         'Exception). The wiring diagram and its assembly steps: wiring-diagram.pdf in each package, shipped with each lamp (UL '
         '1598 6.15.1.3). The first-article and prototype tests: prototype-list.md in each package. To be listed to UL 1598 '
         '(hardwired) with its own shades, each tint in the listing; rated and marked 120 V.',

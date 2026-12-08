@@ -570,6 +570,15 @@
   "supplier": "a lighting supplier",
   "price_date": "2026-11-25"
  },
+ "hemi-cord-sole": {
+  "kind": "wiring",
+  "maker": "any (UL listed)",
+  "model": "2026-12-08 (the owner: \"Yes cord alone\"): THE LAMP HANGS FROM THIS CORD ALONE (UL 1598 11.2.12: a jacketed SVT or SVT-B cord may be a luminaire's sole support up to 2.3 kg (5 lb); Hemisphere about 1.7 kg). a listed SVT-B 18/2 cloth-covered pendant cord in a black textile braid, round, 6.0 to 6.5 over the braid: about 0.250 in, as Grand Brass sells it (UL E357297; the part number and its sheet to confirm before ordering), one conductor identified, ribbed or printed (UL 1598 5.2.7: + to the driver's red lead), 3 m cut to the drop. Past the driver it carries the LEDs' DC, about 33 V (Class 2). Gripped at the lamp by the listed cord grip under the cap (hemi-cord-grip) and in the canopy by two screwed steel straps on the clamp's channel (the strain relief: each strap stops on the channel, its seat 6.6 wide, squeezing the cord 1.0 to 1.5 in depth only (a 6.5 cord loses about 15 % of its section, a 6.0 none); 156 N for 1 min, under 1.6 of movement, UL 1598 17.21.1, on the prototype list at both ends of the range, 6.0 and 6.5); both strain reliefs are now its supports, each 156 N for 1 min with no slip of the braid over the jacket (the prototype list); it hangs straight on the lamp's axis, cut to the drop at the canopy's lower strap (no cables, no leveling on site). The cord step: NOTES 3 (3). The cord's SVT-B listing under its braid to confirm on Grand Brass's sheet [UNCONFIRMED]",
+  "usd": 16.0,
+  "estimate": true,
+  "supplier": "a lighting supplier",
+  "price_date": "2026-11-25"
+ },
  "hemi-cob": {
   "kind": "led",
   "maker": "Bridgelux",
@@ -896,6 +905,15 @@
   "kind": "hardware",
   "maker": "Lapp (SKINTOP family)",
   "model": "PROPOSAL 2026-11-24 (Hemisphere's top, check 3): Lapp 53112005, a nickel-plated brass M12 x 1.5 cable gland: cord 3.5 to 7 mm, 16 mm across the flats, 17.6 across the corners, 32.5 mm overall, 12 mm of thread (Lapp's datasheet DB53112005EN as the reviewer read it; not opened here: to confirm). Threaded 12 into the hub; the cord-support test with the lab",
+  "usd": 6.0,
+  "estimate": true,
+  "supplier": "DigiKey",
+  "price_date": "2026-11-24"
+ },
+ "hemi-cord-grip-sole": {
+  "kind": "hardware",
+  "maker": "Lapp (SKINTOP family)",
+  "model": "2026-12-08 (cord alone): LOAD-BEARING, the lamp end's support. PROPOSAL 2026-11-24 (Hemisphere's top, check 3): Lapp 53112005, a nickel-plated brass M12 x 1.5 cable gland: cord 3.5 to 7 mm, 16 mm across the flats, 17.6 across the corners, 32.5 mm overall, 12 mm of thread (Lapp's datasheet DB53112005EN as the reviewer read it; not opened here: to confirm). Threaded 12 into the hub; the cord-support test with the lab. Its pull-out retention on a braided 6.0 to 6.5 cord and the material of its clamping cage (polyamide on SKINTOP glands, as far as known here; a plastic part carrying the lamp takes UL 1598 5.7.1.6(c)'s 4 x test at temperature) to confirm on Lapp's sheet, which could not be opened from here [UNCONFIRMED]. Tests: the prototype list's 156 N pull at the lamp end and 4 x at temperature. Fallback if it fails: a metal clamp inside the hub (two screwed straps like the canopy's), the gland kept as a bushing (PROPOSAL, not drawn)",
   "usd": 6.0,
   "estimate": true,
   "supplier": "DigiKey",

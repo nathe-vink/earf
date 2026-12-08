@@ -19,3 +19,16 @@ prototype-list.md by hemi_wiring.py. Each line: the test, how, what passes, and 
 | 12 | The serialized pair's mark (V13-8) | each ring run down its own collar at the set torque, on the fixture keyed to the entry | the ring's mark at 60 deg ±3; pairs kept and checked by their engraved number (V14-1) | the one-way mark |
 
 The lab's questions stay in NOTES 9, OPEN (1) to (7).
+
+## Cord alone (2026-12-08, the owner: "Yes cord alone"; top A without the lock)
+
+The lamp hangs from its cord alone under UL 1598 11.2.12 (a jacketed SVT-B cord, 2.3 kg at most; Hemisphere about 1.7 kg). Both strain reliefs are now its supports. These tests come from the lamps lane's scope of 2026-12-08. The packages with cables (top A with the lock, top B) are unchanged and do not need them.
+
+| # | Test | How | Pass | Answers |
+|---|---|---|---|---|
+| 13 | UL 1598 17.21.1, the lamp end's grip | 156 N on the cord above the cap for 1 min, the cord in the Lapp 53112005 (hemi-cord-grip-sole) torqued as its sheet says; once with a 6.0 cord and once with a 6.5 | the cord moves 1.6 or less at the grip; the braid does not slide over the SVT-B jacket; the braid not cut (5.15.1.2) | whether a sealing gland holds the lamp [UNCONFIRMED: its retention and cage material not read on Lapp's sheet] |
+| 14 | UL 1598 5.7.1.6(c), the grip's polymer at 4 x | if a plastic part of the grip carries the lamp (the SKINTOP's clamping cage, polyamide as far as known here): about 66 N (4 x 1.69 kg) on the cord at the grip, held at the grip's temperature measured in test 8 | no break, no slip past 1.6 | the plastic in the load path |
+| 15 | The hang | each of the eight shades fitted in turn, the lamp hung on its cord alone at the standard drop | the rim level to 1 deg (its two sides within 3.5 mm below the ceiling); nothing on site adjusts it | the balance: 1 deg is about 1.2 mm of the centre of mass off the axis (estimate: the pivot at the cap's top, rim + 126; the centre of mass about rim + 55, not computed). If it fails: a factory balance trim, not a site step |
+| 16 | Twist | 200 shade swaps (with test 10's), the hand on the shade only, the lamp on its cord | the grip not turned or loosened; the cord's conductors whole at both ends (continuity, no broken strands at the grip's or the straps' exit) | the cord now takes the swap's torque |
+
+FALLBACK (PROPOSAL, not drawn), if 13 or 14 fails: a metal cord clamp inside the hub, two screwed steel straps on a bracket like the canopy's (each stopping so the cord is squeezed 1.0 to 1.5 in depth), the lamp's load into the hub's metal; the gland kept as a bushing and seal only. It redraws the hub's top; the outside does not change.
