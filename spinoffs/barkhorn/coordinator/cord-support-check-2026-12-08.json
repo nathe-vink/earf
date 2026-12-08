@@ -1,0 +1,806 @@
+{
+ "research": {
+  "answer": "Plug-in (UL 153): not on SPT-2 or SVT-B. UL 153 caps a cord-hung lamp at 2.5 lb on SPT-2/SVT-type cords and 10 lb on SJ-type cords. It needs a listed SJ-type cord, such as black 18/3 SJT-B, plus cord-protecting hooks and strain reliefs that pass a 35 lb pull. Hardwired (UL 1598): yes, if the cord is jacketed. A listed SVT(-B) may be the sole support up to 5 lb (2.3 kg); unjacketed SPT-2 likely does not qualify. Strain reliefs at both ends must pass a 35 lb pull, and the cord must not kink. NEC 410.62(C)(1)(b) allows cord-hung LED pendants with strain relief and canopy. No listed 18/2 black steel-core textile cord was found.",
+  "claims": [
+   {
+    "id": "a1",
+    "claim": "UL 153 (2002 12th-edition text, read): a 'hanging type unit' is a portable luminaire suspended by its power-supply cord with no chain, and a 'swag type unit' is a chain-suspended one (clause 71.3). The current 13th edition puts this group in Sections 74-79.",
+    "source_urls": [
+     "https://u.dianyuan.com/bbs/u/28/1113633956.pdf",
+     "https://ulnormdoc.com/wp-content/preview/UL%20153%202025.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "a2",
+    "claim": "UL 153 clause 71.4 (2002 text): a portable luminaire suspended from a wire, cable or equivalent means must meet the chain-suspended (swag) requirements. So the current two-cable Hemisphere falls under the swag rules, not the cord-hung rules.",
+    "source_urls": [
+     "https://u.dianyuan.com/bbs/u/28/1113633956.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "a3",
+    "claim": "UL 153 clause 72.3.3 (2002 text): the weight of a hanging (cord-suspended) unit, including shade, glassware and any expected added load, must not exceed the limit for its cord type in Table 72.1. The clause has no exception.",
+    "source_urls": [
+     "https://u.dianyuan.com/bbs/u/28/1113633956.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "a4",
+    "claim": "UL 153 Table 72.1 'Cord loading' (2002 text): types SP-2, SPE-2, SPT-2, SV, SVE, SVEO, SVO, SVOO, SVT, SVTO and SVTOO may carry at most 2-1/2 lb (1.1 kg). Types SJ, SJE, SJO, SJEO, SJOO, SJT, SJTO, SJTOO, S, SE, SOO, SO, SEO, ST, STOO and STO may carry at most 10 lb (4.5 kg). No other cord types are listed.",
+    "source_urls": [
+     "https://u.dianyuan.com/bbs/u/28/1113633956.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "a5",
+    "claim": "In the 13th edition (dated March 3, 2014) the same rule is clause 75.3.3 with Table 75.1. The Dec 15, 2015 revision (effective Nov 30, 2016) added NISP-2, NISPE-2 and NISPT-2 to the 2-1/2 lb (1.1 kg) row; the SJ- and S-family cords stayed at 10 lb (4.5 kg). Intertek's notice reproduces the clause and table.",
+    "source_urls": [
+     "https://www.intertek.com.cn/Uploadfile/File/2UL153.PDF"
+    ],
+    "source_kind": "lab or certifier summary",
+    "confidence": "high"
+   },
+   {
+    "id": "a6",
+    "claim": "UL 153 as revised through Feb 24, 2025 keeps 'Cord and chain suspended units' in Sections 74-79 (75.3 Maximum weight; 179.4 hanging-unit test). Its summary of topics lists Table 75.1 among items changed for 'LED portable luminaires with smaller than 18 AWG power supply cord'. That revision takes effect April 3, 2027. The revised table itself was not read.",
+    "source_urls": [
+     "https://ulnormdoc.com/wp-content/preview/UL%20153%202025.pdf",
+     "https://w3inte.intertek.com.mx/siteassets/resources/sun/2025/ul-153-sun-rev-2-24-2025-ed-4-3-2027.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "a7",
+    "claim": "At 1.69 kg (3.73 lb), the Hemisphere is over UL 153's 1.1 kg (2.5 lb) cord limit for SPT-2 and also for SVT, so an SVT-B cord gains nothing. It is under the 4.5 kg (10 lb) limit for SJ-family cords such as SJT. The desk note's 2.5 lb figure for SPT-2 matches the standard.",
+    "source_urls": [
+     "https://u.dianyuan.com/bbs/u/28/1113633956.pdf",
+     "https://www.intertek.com.cn/Uploadfile/File/2UL153.PDF"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "a8",
+    "claim": "UL 153 clause 73.2.2 (2002 text): a hanging unit's cord must be at least 15 ft (4.6 m) long from where it leaves the unit to the face of the plug or connector, have 105 C insulation, and be a type in Table 72.1.",
+    "source_urls": [
+     "https://u.dianyuan.com/bbs/u/28/1113633956.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "a9",
+    "claim": "UL 153 clauses 72.2.1-72.2.2 (2002 text): support hardware is two metal hooks with No. 10-24 threaded holes, two wing bolts and two studs, unless other hardware passes the mounting means test. A hanging unit may use plastic hooks, and metal hooks must come with insulators to protect the cord.",
+    "source_urls": [
+     "https://u.dianyuan.com/bbs/u/28/1113633956.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "a10",
+    "claim": "UL 153 clauses 72.3.1 and 157.3.1 (2002 text): a swag unit, counting shade, glassware, 4 ft of chain and expected added load, may weigh up to 30 lb (13.6 kg). It may weigh more if it passes the mounting means test, which hangs 3 times the unit's weight from the mounting means for 1 hour.",
+    "source_urls": [
+     "https://u.dianyuan.com/bbs/u/28/1113633956.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "a11",
+    "claim": "UL 153 clause 157.4.1 (2002 text): in the hanging-unit mounting test, an added load equal to the Table 72.1 cord maximum minus the lamp's weight hangs from the unit for 1 hour.",
+    "source_urls": [
+     "https://u.dianyuan.com/bbs/u/28/1113633956.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "a12",
+    "claim": "UL 153 clauses 17.3-17.4 (current text, revised Feb 24, 2025): a clamp of any material must not be used on SPE-2, SPT-2, SVT or SVTO cords unless the cord is protected under the clamp or an investigated insulating strain-relief bushing is used. A clamp may be used on heavier thermoplastic cords if the strain relief test shows no damage.",
+    "source_urls": [
+     "https://ulnormdoc.com/wp-content/preview/UL%20153%202025.pdf",
+     "https://w3inte.intertek.com.mx/siteassets/resources/sun/2025/ul-153-sun-rev-2-24-2025-ed-4-3-2027.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "a13",
+    "claim": "UL 153 Strain Relief Test (Section 133 in the 2002 text; Section 154 in the current edition, whose test text was not read): a 35 lb (16 kg) weight hangs from the cord for 1 minute. The cord must not move more than 1/16 in (1.6 mm) at the connections, and its covering must not be cut or torn.",
+    "source_urls": [
+     "https://u.dianyuan.com/bbs/u/28/1113633956.pdf",
+     "https://ulnormdoc.com/wp-content/preview/UL%20153%202025.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "b1",
+    "claim": "UL 1598 4th edition (Aug 28, 2018; the same document as CSA C22.2 No. 250.0-18 and NMX-J-307/1), clause 11.2.12, text read: a flexible cord that is the sole support of a luminaire must not be kinked or sharply bent. It must be at least (a) a not-for-hard-usage jacketed type for 2.3 kg (5 lb) or less, or (b) a hard-usage jacketed type for 4.5 kg (10 lb) or less.",
+    "source_urls": [
+     "https://law.resource.org/pub/us/cfr/ibr/inc/ul/ul.s1598.4.2018.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "b2",
+    "claim": "UL 1598 2018 clause 11.6.2: a cord pendant luminaire must have a flexible cord of a type allowed by clause 11.2.12.",
+    "source_urls": [
+     "https://law.resource.org/pub/us/cfr/ibr/inc/ul/ul.s1598.4.2018.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "b3",
+    "claim": "UL 1598 clauses 5.15.2.2 and 5.15.2.4: a strain relief is required at both ends of a cord that supports a luminaire. The canopy-end one may be left to the installer if the instructions show the field method, such as a knot. The 5th edition (revised Jan 31, 2024) has the same wording.",
+    "source_urls": [
+     "https://law.resource.org/pub/us/cfr/ibr/inc/ul/ul.s1598.4.2018.pdf",
+     "https://ulnormdoc.com/wp-content/preview/UL%201598%202024.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "b4",
+    "claim": "UL 1598 clauses 5.15.2.1 and 17.21.1: each cord strain relief must hold a 156 N (35 lb) pull for 1 minute, perpendicular to the cord entry. It passes with no more than 1.6 mm (0.063 in) of cord movement and no broken conductor or loosened connection.",
+    "source_urls": [
+     "https://law.resource.org/pub/us/cfr/ibr/inc/ul/ul.s1598.4.2018.pdf",
+     "https://ulnormdoc.com/wp-content/preview/UL%201598%202024.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "b5",
+    "claim": "UL 1598 2018 clause 11.2.11: a luminaire supported by chain or cable must use stranded wire, and the chain or cable, not the conductors, must carry its weight. Clause 11.6.6: the cord on a chain- or cable-suspended luminaire needs no strain relief.",
+    "source_urls": [
+     "https://law.resource.org/pub/us/cfr/ibr/inc/ul/ul.s1598.4.2018.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "b6",
+    "claim": "UL 1598 2018 clauses 5.7.1.6(c) and 17.10: a plastic part that suspends another part weighing more than 0.9 kg (2 lb) must hold 4 times that weight for 1 minute, in an oven 10 C above its measured operating temperature. This matters if a plastic cord grip holds the 1.69 kg lamp.",
+    "source_urls": [
+     "https://law.resource.org/pub/us/cfr/ibr/inc/ul/ul.s1598.4.2018.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "b7",
+    "claim": "The current UL 1598 is the 5th edition (dated March 26, 2021, revised through Jan 31, 2024). Its cross-reference table still lists clause 11.2.12 'Flexible cord as sole support' and 11.2.11 'Luminaire supported by a chain or cable'. The 5th-edition wording of 11.2.12 was not read.",
+    "source_urls": [
+     "https://ulnormdoc.com/wp-content/preview/UL%201598%202024.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "high"
+   },
+   {
+    "id": "b8",
+    "claim": "NEC Table 400.4 (2017 text) shows SPT-type parallel cords with no braid and no outer covering, while SV/SVT cords have an outer covering. On that basis SPT-2 is not a 'jacketed type' under UL 1598 11.2.12 and cannot be the sole support, while SVT or SVT-B can carry up to 2.3 kg. This is a reading of the texts, not a certifier ruling.",
+    "source_urls": [
+     "https://archive.org/details/gov.law.nfpa.nec.2017",
+     "https://law.resource.org/pub/us/cfr/ibr/inc/ul/ul.s1598.4.2018.pdf"
+    ],
+    "source_kind": "code text",
+    "confidence": "medium"
+   },
+   {
+    "id": "b9",
+    "claim": "The Hemisphere's 1.69 kg is under UL 1598's 2.3 kg (5 lb) limit for a not-for-hard-usage jacketed cord. So the hardwired version may hang from a listed SVT or SVT-B cord, with tested strain reliefs at both ends.",
+    "source_urls": [
+     "https://law.resource.org/pub/us/cfr/ibr/inc/ul/ul.s1598.4.2018.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "medium"
+   },
+   {
+    "id": "c1",
+    "claim": "NEC 400.10(A) permits flexible cord for (1) pendants and (2) wiring of luminaires. This is the 2017 text; a 2024 EC&M article cites the same numbers (400.10, 400.12, 400.14) for the current code.",
+    "source_urls": [
+     "https://archive.org/details/gov.law.nfpa.nec.2017",
+     "https://www.ecmweb.com/national-electrical-code/code-basics/article/55238269/nec-requirements-for-flexible-cords-and-fixture-wires"
+    ],
+    "source_kind": "code text",
+    "confidence": "high"
+   },
+   {
+    "id": "c2",
+    "claim": "NEC 400.14: flexible cords must be connected to devices and fittings so that tension is not passed to joints or terminals. The Informational Note names knotting the cord, winding it with tape, and support or strain-relief fittings.",
+    "source_urls": [
+     "https://archive.org/details/gov.law.nfpa.nec.2017"
+    ],
+    "source_kind": "code text",
+    "confidence": "high"
+   },
+   {
+    "id": "c3",
+    "claim": "NEC 400.12 (2017 text): unless 400.10 permits it, flexible cord must not be used as a substitute for fixed wiring, run through holes in walls or ceilings, attached to building surfaces, concealed in walls or ceilings, or used where subject to physical damage.",
+    "source_urls": [
+     "https://archive.org/details/gov.law.nfpa.nec.2017"
+    ],
+    "source_kind": "code text",
+    "confidence": "high"
+   },
+   {
+    "id": "c4",
+    "claim": "NEC 410.62(C)(1) (2023 text, as quoted in NFPA's 2026-cycle first-draft report): an LED or electric-discharge luminaire may be cord connected if it is directly below the outlet, the cord is not subject to strain or physical damage, and the cord is visible over its whole length. Under (b), a luminaire assembly with a strain relief and canopy may use a cord between the luminaire and the canopy.",
+    "source_urls": [
+     "https://docinfofiles.nfpa.org/files/AboutTheCodes/70/70_A2025_NEC_P18_FD_PIResponses.pdf",
+     "https://archive.org/details/gov.law.nfpa.nec.2017"
+    ],
+    "source_kind": "code text",
+    "confidence": "high"
+   },
+   {
+    "id": "c5",
+    "claim": "NFPA Code-Making Panel 18, answering two proposals for the 2026 NEC, stated that 410.62(C)(1)(b) 'is an allowance for cylinder style luminaires that are suspended from the cord'. It added that (b) is not meant to let cord replace Chapter 3 wiring methods. Both proposals were resolved without a change.",
+    "source_urls": [
+     "https://docinfofiles.nfpa.org/files/AboutTheCodes/70/70_A2025_NEC_P18_FD_PIResponses.pdf"
+    ],
+    "source_kind": "code text",
+    "confidence": "high"
+   },
+   {
+    "id": "c6",
+    "claim": "NEC Articles 400 and 410 (2017 text) give no weight limit for a cord-hung luminaire. The NEC requires luminaires to be listed (410.6), installed per the listing's instructions (110.3(B)) and securely supported (410.30(A)). Ceiling outlet boxes must carry at least 50 lb (23 kg) (314.27(A)(2)). The cord-weight limit therefore comes from the product standard.",
+    "source_urls": [
+     "https://archive.org/details/gov.law.nfpa.nec.2017"
+    ],
+    "source_kind": "code text",
+    "confidence": "medium"
+   },
+   {
+    "id": "c7",
+    "claim": "NEC 410.24(A) (2017 text): LED luminaires supported independently of the outlet box connect through a Chapter 3 wiring method or by flexible cord as permitted in 410.62(B) or (C).",
+    "source_urls": [
+     "https://archive.org/details/gov.law.nfpa.nec.2017"
+    ],
+    "source_kind": "code text",
+    "confidence": "high"
+   },
+   {
+    "id": "c8",
+    "claim": "NEC Table 400.4 'Use' column (2017 text, read from an OCR copy): SPT-2 and SVT are for pendant or portable use, not hard usage; SJ-family cords are for pendant or portable use, hard usage.",
+    "source_urls": [
+     "https://archive.org/details/gov.law.nfpa.nec.2017"
+    ],
+    "source_kind": "code text",
+    "confidence": "medium"
+   },
+   {
+    "id": "c9",
+    "claim": "NEC 411.4 (2017 text): a lighting system at no more than 30 V ac or 60 V dc must be either a listed system or an assembly of listed parts: luminaires, power supply, fittings, and suitably rated cord or cable. This governs any low-voltage coax suspension.",
+    "source_urls": [
+     "https://archive.org/details/gov.law.nfpa.nec.2017"
+    ],
+    "source_kind": "code text",
+    "confidence": "high"
+   },
+   {
+    "id": "d1",
+    "claim": "Grand Brass sells 'Black Nylon Covered 18/3 Black SVT Style Pendant Wire with Stainless Steel Support Cable' (SKU WI183SVTMSPOBL): 18 AWG, 3 conductors, 1.5 mm (1/16 in) stainless support cable, 0.265 in OD, 300 V, 105 C, made in USA, $1.50/ft. The page says 'The safe working load rating for 1.5mm cable is 40 lbs' and lists RoHS as its only certification.",
+    "source_urls": [
+     "https://grandbrass.com/black-nylon-covered-18-3-black-svt-style-pendant-wire-with-stainless-steel-support-cable/",
+     "https://grandbrass2.answerbase.com/5276569/How-do-I-utilize-the-strain-relief"
+    ],
+    "source_kind": "retailer or forum",
+    "confidence": "high"
+   },
+   {
+    "id": "d2",
+    "claim": "Grand Brass's steel-support pendant wire was found only as 18/3 (black, grey, red, gold, brown, mineral, cream, white), with no 18/2 version. The page does not say whether the steel runs inside the braid; a customer Q&A calls it an 'internal strain relief'.",
+    "source_urls": [
+     "https://grandbrass.com/grey-nylon-covered-18-3-black-svt-style-pendant-wire-with-stainless-steel-support-cable/",
+     "https://grandbrass2.answerbase.com/5276569/How-do-I-utilize-the-strain-relief"
+    ],
+    "source_kind": "retailer or forum",
+    "confidence": "medium"
+   },
+   {
+    "id": "d3",
+    "claim": "Grand Brass sells '18/3 SJT-B Black Nylon Fabric Cloth Covered Lamp and Lighting Wire' (SKU WI183SJTPOULBL): UL Listed service cord, cULus, UL file E357297, 300 V, 105 C, FT2, 0.312 in OD, approved for outdoor use. It has no steel member.",
+    "source_urls": [
+     "https://grandbrass.com/18-3-sjt-b-black-nylon-fabric-cloth-covered-lamp-and-lighting-wire/"
+    ],
+    "source_kind": "retailer or forum",
+    "confidence": "high"
+   },
+   {
+    "id": "d4",
+    "claim": "Grand Brass sells '18/2 SVT-B Black Nylon Fabric Cloth Covered Pendant and Table Lamp Wire' (SKU WI182SVTPOULBL): cULus, UL file E357297, citing UL 62 and UL 758, 300 V, 105 C, FT2, 0.25 in OD, $0.99/ft. A variant named 'Steel' uses that word as a color, not a steel member.",
+    "source_urls": [
+     "https://grandbrass.com/18-2-svt-b-black-nylon-fabric-cloth-covered-pendant-and-table-lamp-wire/",
+     "https://grandbrass.com/18-2-svt-b-steel-nylon-fabric-cloth-covered-pendant-and-table-lamp-wire/"
+    ],
+    "source_kind": "retailer or forum",
+    "confidence": "high"
+   },
+   {
+    "id": "d5",
+    "claim": "A UL Solutions letter (Jan 10, 2024) confirms UL file E357297 belongs to Grand Brass Lamp Parts LLC, West Haven, CT, under category Flexible Cord (ZJCZ).",
+    "source_urls": [
+     "https://grandbrass.com/content/catalog/documents/E357297_approval.pdf"
+    ],
+    "source_kind": "lab or certifier summary",
+    "confidence": "high"
+   },
+   {
+    "id": "d6",
+    "claim": "Color Cord Company says its fabric-covered wire is UL Listed, braid included, as SVT-B and SJT-B. Its flat SPT cloth wire is not listed with the covering, and its twisted-pair wire is not UL recognized. It rates its plug-in pendant cords at 2.5 kg (5.5 lb) using its own pull test (30 N, 25 pulls, at most 2 mm movement). That is a maker claim, not a UL 153 rating.",
+    "source_urls": [
+     "https://www.colorcord.com/pages/frequently-asked-questions"
+    ],
+    "source_kind": "manufacturer datasheet",
+    "confidence": "medium"
+   },
+   {
+    "id": "d7",
+    "claim": "UL 62 (16th edition, 1997, revised to 2001) Section 26: a central supporting member of nonmetallic, fibrous or steel material may be built into a flexible cord 'when required'. Steel must be flexible, stranded and insulated, and the cord must be marked 'STEEL CORE' (69.6). In the tables read, central steel support members appear for elevator cables (E, EO, ETT, ETP).",
+    "source_urls": [
+     "https://cdn.shopify.com/s/files/1/0213/7895/7412/files/ul.62.1997.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "medium"
+   },
+   {
+    "id": "d8",
+    "claim": "Klaus Faber AG (Germany) makes a 'Heat resistant pendant cord with steel cord', type H05V2V2D3-F (NYPLYw), to DIN EN 50525-2-11, for 'drawbars' and fixed installation in lights. It has a steel self-supporting element with a 250 N breaking load and a PVC sheath; part 032871 is 4 x 0.75 mm2, white, about 9 mm OD. No UL, ETL or CSA listing was found.",
+    "source_urls": [
+     "https://icsgroup.ru/faber/files/dbl_5v2v2d2.pdf"
+    ],
+    "source_kind": "manufacturer datasheet",
+    "confidence": "high"
+   },
+   {
+    "id": "d9",
+    "claim": "McMaster-Carr sells UL and C-UL listed 'Stranded Wire with Strain Relief' with galvanized steel strain cables along its sides. It comes only as 16 AWG with 8 to 24 conductors in a yellow PVC jacket, with no load rating stated, so it is an industrial cable, not a lighting cord.",
+    "source_urls": [
+     "https://www.mcmaster.com/products/bus-drop-cable"
+    ],
+    "source_kind": "retailer or forum",
+    "confidence": "medium"
+   },
+   {
+    "id": "e1",
+    "claim": "If a steel support cable is hidden inside the textile sleeve and carries the weight, the lamp becomes cable-supported rather than cord-supported. Under UL 1598 the cable must carry the weight and the cord then needs no strain relief (11.2.11, 11.6.6). Under UL 153 the unit follows the swag rules (71.4; 30 lb limit in 72.3.1).",
+    "source_urls": [
+     "https://law.resource.org/pub/us/cfr/ibr/inc/ul/ul.s1598.4.2018.pdf",
+     "https://u.dianyuan.com/bbs/u/28/1113633956.pdf"
+    ],
+    "source_kind": "standard text",
+    "confidence": "medium"
+   },
+   {
+    "id": "e2",
+    "claim": "Bocci's 28.1 pendant (about 1.3 kg / 3 lb) hangs from an 18 gauge braided-metal coaxial cable that also carries 12 V power from the supply's terminal block. The cable is 10 ft standard and up to 100 ft. No listing is stated in the spec and FAQ text read.",
+    "source_urls": [
+     "https://cdn.shopify.com/s/files/1/0435/8032/6038/files/28.1_SpecInstructions.pdf",
+     "https://cdn.shopify.com/s/files/1/0435/8032/6038/files/28_FAQ.pdf"
+    ],
+    "source_kind": "manufacturer datasheet",
+    "confidence": "high"
+   },
+   {
+    "id": "e3",
+    "claim": "Tech Lighting (Visual Comfort & Co.) FreeJack low-voltage pendants hang from a field-cuttable coaxial cable (6 ft supplied) plugged into a FreeJack canopy. The spec sheets say 'ETL Listed' (Blok Large: 2 lb net weight), and the instruction guide says ETL listed, indoor dry.",
+    "source_urls": [
+     "https://www.visualcomfort.com/media/docs/spec_sheet/b/l/ss_blok_lg_pendant.pdf",
+     "https://cdn.shopify.com/s/files/1/0503/4239/6071/files/tech-lighting-mini-nyra-led-low-voltage-pendant-light-freejack-pendant-instruction-guide.pdf"
+    ],
+    "source_kind": "manufacturer datasheet",
+    "confidence": "high"
+   },
+   {
+    "id": "e4",
+    "claim": "PureEdge Lighting's FJ Heavy Duty Coaxial Pendant Connector (FJ-MCH-SN) is for low-voltage coaxial pendants on 3/32 in coax 'for use with fixtures over 5 lbs' on Fast Jack canopies. The retailer page shows an ETL mark but no maximum load.",
+    "source_urls": [
+     "https://www.lightology.com/index.php?module=prod_detail&prod_id=52921"
+    ],
+    "source_kind": "retailer or forum",
+    "confidence": "medium"
+   },
+   {
+    "id": "e5",
+    "claim": "PureEdge's Fast Jack spec guide describes its remote power supplies as 'UL recognized/listed Class 2 power supply, meet UL 2108 requirements', so coax suspension is built as a UL 2108 low-voltage lighting system.",
+    "source_urls": [
+     "https://cdn.shopify.com/s/files/1/0503/4239/6071/files/pureedge-lighting-fast-jack-canopy-specification-guide.pdf"
+    ],
+    "source_kind": "manufacturer datasheet",
+    "confidence": "medium"
+   },
+   {
+    "id": "e6",
+    "claim": "Creative-Cables, a European textile-cable maker, caps its fibre-wrapped rope cable at 1.7 kg and says heavier loads need suspension cable or chain.",
+    "source_urls": [
+     "https://www.creative-cables.com.au/blog/112_help-rope-cable.html"
+    ],
+    "source_kind": "manufacturer datasheet",
+    "confidence": "medium"
+   }
+  ],
+  "one_cord_products": [
+   {
+    "name": "Black Nylon Covered 18/3 Black SVT Style Pendant Wire with Stainless Steel Support Cable (SKU WI183SVTMSPOBL)",
+    "maker": "Grand Brass Lamp Parts, West Haven CT (page says made in USA)",
+    "construction": "18 AWG, 3 conductors, 'SVT style' cord plus a 1.5 mm (1/16 in) stainless steel support cable under a nylon fabric cover; 0.265 in OD; 300 V; 105 C. The page does not say how the steel sits relative to the conductors. Only 18/3 versions found.",
+    "rated_load": "Seller: 'safe working load rating for 1.5mm cable is 40 lbs' (steel cable only; nothing for terminations or the assembly)",
+    "listing": "None shown (RoHS only; product is called 'SVT style', not SVT)",
+    "finish": "Black nylon braid over black conductors; also grey, red, gold, brown, mineral, cream, white",
+    "url": "https://grandbrass.com/black-nylon-covered-18-3-black-svt-style-pendant-wire-with-stainless-steel-support-cable/"
+   },
+   {
+    "name": "18/3 SJT-B Black Nylon Fabric Cloth Covered Lamp and Lighting Wire (SKU WI183SJTPOULBL)",
+    "maker": "Grand Brass Lamp Parts",
+    "construction": "18 AWG, 3 conductors, SJT junior hard-service cord with nylon braid; no steel member; 0.312 in OD; 300 V; 105 C; FT2; marked for outdoor use",
+    "rated_load": "No maker load rating. As an SJ-family hard-usage cord it falls in UL 153 Table 75.1's 10 lb (4.5 kg) row and under UL 1598 11.2.12(b)'s 4.5 kg (10 lb) limit",
+    "listing": "cULus, UL file E357297 (Flexible Cord, ZJCZ; Grand Brass Lamp Parts LLC)",
+    "finish": "Black nylon braid",
+    "url": "https://grandbrass.com/18-3-sjt-b-black-nylon-fabric-cloth-covered-lamp-and-lighting-wire/"
+   },
+   {
+    "name": "18/2 SVT-B Black Nylon Fabric Cloth Covered Pendant and Table Lamp Wire (SKU WI182SVTPOULBL)",
+    "maker": "Grand Brass Lamp Parts",
+    "construction": "18 AWG, 2 conductors, SVT (jacketed, not hard usage) with nylon braid; no steel member; 0.250 in OD; 300 V; 105 C; FT2",
+    "rated_load": "No maker load rating. UL 153 Table 75.1 caps a cord-hung lamp on SVT at 2.5 lb (1.1 kg); UL 1598 11.2.12(a) allows up to 2.3 kg (5 lb) as sole support",
+    "listing": "cULus, UL file E357297; page cites UL 62 and UL 758",
+    "finish": "Black nylon braid",
+    "url": "https://grandbrass.com/18-2-svt-b-black-nylon-fabric-cloth-covered-pendant-and-table-lamp-wire/"
+   },
+   {
+    "name": "Heat resistant pendant cord with steel cord, H05V2V2D3-F (NYPLYw), part 032871 04G0.75 WH",
+    "maker": "Klaus Faber AG, Saarbruecken, Germany",
+    "construction": "4 x 0.75 mm2 (about 18 AWG) flexible copper, PVC insulation and PVC sheath, steel self-supporting element; about 9 mm OD; 300/500 V; 90 C; to DIN EN 50525-2-11",
+    "rated_load": "Breaking load of the steel strength member 250 N (about 25 kgf); no working load stated",
+    "listing": "European harmonized type (DIN EN 50525-2-11 / VDE 0285-525-2-11); no UL, ETL or CSA listing found",
+    "finish": "White PVC sheath; no textile braid",
+    "url": "https://icsgroup.ru/faber/files/dbl_5v2v2d2.pdf"
+   },
+   {
+    "name": "Stranded Wire with Strain Relief (McMaster-Carr 7741K11, 7741K13, 7741K15, 7741K17)",
+    "maker": "Sold by McMaster-Carr; manufacturer not named",
+    "construction": "16 AWG, 8 to 24 conductors, PVC insulation, yellow PVC jacket, galvanized steel strain cables along the sides; 0.52-0.76 in OD; 600 V",
+    "rated_load": "No load rating stated",
+    "listing": "UL Listed, C-UL Listed (per McMaster page)",
+    "finish": "Yellow PVC; industrial, not a lighting cord",
+    "url": "https://www.mcmaster.com/products/bus-drop-cable"
+   },
+   {
+    "name": "28.1 pendant (complete luminaire, not sold as cord)",
+    "maker": "Bocci Design and Manufacturing, Vancouver, Canada",
+    "construction": "Blown-glass pendant hung from an 18 gauge braided-metal coaxial cable that carries 12 V power from the supplies; 10 ft standard, up to 100 ft",
+    "rated_load": "No cable load rating published; the pendant weighs about 1.3 kg (3 lb)",
+    "listing": "Not stated in the spec and FAQ text read",
+    "finish": "Bare braided metal coax; no textile",
+    "url": "https://cdn.shopify.com/s/files/1/0435/8032/6038/files/28.1_SpecInstructions.pdf"
+   },
+   {
+    "name": "FreeJack low-voltage pendants (e.g., Blok Large) on field-cuttable coaxial cable",
+    "maker": "Tech Lighting (Visual Comfort & Co.)",
+    "construction": "Low-voltage pendant hung from a coaxial cable that plugs into a FreeJack canopy; ships with 6 ft of field-cuttable cable",
+    "rated_load": "No cable load rating found; Blok Large net weight 2 lb",
+    "listing": "ETL Listed (spec sheet); instruction guide says ETL listed, indoor dry",
+    "finish": "Satin or bronze cable depending on fixture finish; no textile",
+    "url": "https://www.visualcomfort.com/media/docs/spec_sheet/b/l/ss_blok_lg_pendant.pdf"
+   },
+   {
+    "name": "FJ Heavy Duty Coaxial Pendant Connector (FJ-MCH-SN)",
+    "maker": "PureEdge Lighting, Chicago",
+    "construction": "Connector that lets a low-voltage pendant on 3/32 in coaxial cable hang from PureEdge Fast Jack canopies",
+    "rated_load": "Retailer page: 'For use with fixtures over 5 lbs'; no maximum stated",
+    "listing": "ETL mark shown on the retailer page",
+    "finish": "Satin nickel",
+    "url": "https://www.lightology.com/index.php?module=prod_detail&prod_id=52921"
+   }
+  ],
+  "unknowns": [
+   "The wording and values of UL 153 Table 75.1 after the Feb 24, 2025 revision, which is listed as changed for 20/22 AWG LED cords and takes effect April 3, 2027. The 2.5 lb and 10 lb values were read in the 2002 text and in Intertek's 2016 copy of the table. The full 13th-edition text of clauses 74-79 was not read.",
+   "The 5th-edition (2021, revised 2024) wording of UL 1598 clause 11.2.12. Only the 2018 4th-edition text was read, plus the 5th edition up to clause 6.9.",
+   "Whether a certifier reads 'jacketed' in UL 1598 11.2.12 as excluding SPT-2, and whether it accepts a braided SVT-B as SVT. Ask UL or Intertek before relying on this.",
+   "Which cord the Hemisphere actually uses (SVT-B or a braided SPT-2) and whether it carries a listing mark. The printed legend on the cord will say.",
+   "No UL, ETL or CSA listed 18 AWG 2-conductor black textile cord with a built-in steel support member was found. Grand Brass's steel-support wire is 18/3, shows no listing, and does not say how the steel sits in the braid.",
+   "Whether the current UL 62 allows a steel support member in SVT or SJT cords. The 1997 Section 26 is general, but its tables show steel members only for elevator cables.",
+   "How the NEC treats a Class 2 output cord run from a plug-in supply across a ceiling to a hook (Article 725/722 versus 400.12(4), 'attached to building surfaces'). This was not researched.",
+   "Load limits and UL 2108 requirements for coax-suspended low-voltage pendants. Makers publish fixture weights, not cable ratings; PureEdge says only 'for fixtures over 5 lbs'. Bocci's listing mark was not confirmed.",
+   "Whether a plastic cord grip, or the way the acrylic dome hangs from the aluminum top, would trigger UL 1598's 4x polymeric support test. That depends on the final design.",
+   "The Intertek web summary of UL 153 that the desk note was built from could not be opened because the site blocked the request. A German textile cable with a carrying element rated 15 kg (THPG/VOKA) appeared only in a search snippet behind a blocked page, so it was left out.",
+   "Whether the 2026 NEC changed 410.62. The first-draft report shows both proposals resolved with no change; later drafts were not checked."
+  ]
+ },
+ "verify": {
+  "verdicts": [
+   {
+    "id": "a1",
+    "verdict": "confirmed",
+    "reason": "I re-downloaded the UL 153 12th edition (Mar 25, 2002). Clause 71.3(a)/(b) reads as stated: swag = chain-suspended; hanging = power-supply-cord-suspended with no chain. The table of contents in the 2025 preview of the 13th edition (revised Feb 24, 2025) lists 'Cord and chain suspended units' as Sections 74-79.",
+    "better_source": "https://u.dianyuan.com/bbs/u/28/1113633956.pdf ; TOC in https://ulnormdoc.com/wp-content/preview/UL%20153%202025.pdf"
+   },
+   {
+    "id": "a2",
+    "verdict": "confirmed",
+    "reason": "The 2002 text of 71.4 says a unit 'suspended from a wire, cable, or equivalent means shall comply with the chain-suspended requirements except as noted in 72.1.1', which is the chain-length rule. So the two-cable plug-in Hemisphere is treated as a swag unit. I did not see the 13th-edition wording of this clause.",
+    "better_source": "No independent copy of the 13th-edition clause found; the 2002 standard text is the best available."
+   },
+   {
+    "id": "a3",
+    "verdict": "confirmed",
+    "reason": "72.3.3 reads as stated. Only the swag clauses 72.3.1 and 72.3.2 have exceptions. Intertek's SUN of Jan 28, 2016 reproduces the same sentence as 75.3.3 in the 13th edition.",
+    "better_source": "https://www.intertek.com.cn/Uploadfile/File/2UL153.PDF"
+   },
+   {
+    "id": "a4",
+    "verdict": "confirmed",
+    "reason": "Table 72.1 in the 2002 text matches the claim exactly. SPT-2 and the whole SV/SVT family share the 2-1/2 lb (1.1 kg) row; the SJ and S families get 10 lb (4.5 kg).",
+    "better_source": "Intertek SUN reproduction of Table 75.1: https://www.intertek.com.cn/Uploadfile/File/2UL153.PDF"
+   },
+   {
+    "id": "a5",
+    "verdict": "confirmed",
+    "reason": "The SUN gives the 13th edition as dated Mar 3, 2014, revised Dec 15, 2015, effective Nov 30, 2016. On the rendered page, NISP-2, NISPE-2 and NISPT-2 are underlined as additions to the 2-1/2 lb row. The SJ and S rows stay at 10 lb.",
+    "better_source": "Same Intertek SUN, which is itself a certifier copy"
+   },
+   {
+    "id": "a6",
+    "verdict": "confirmed",
+    "reason": "The preview's summary of topics lists Table 75.1 under 'LED Portable Luminaires with Smaller than 18 AWG Power Supply Cord'. Its TOC shows 75.3 'Maximum weight' and 179.4 'Test method - hanging unit'. Intertek's Mexico SUN (Aug 8, 2025) gives an effective date of April 3, 2027 and says 69A covers 20 or 22 AWG cords. UL's store shows Edition 13, last revised Feb 24, 2025, with nothing later. The revised table is still unread. Because it targets 20/22 AWG cords, the 18 AWG limits are probably unchanged, but that is not verified.",
+    "better_source": "https://www.shopulstandards.com/standards/en/standard_153 ; https://w3inte.intertek.com.mx/siteassets/resources/sun/2025/ul-153-sun-rev-2-24-2025-ed-4-3-2027.pdf"
+   },
+   {
+    "id": "a7",
+    "verdict": "confirmed",
+    "reason": "1.69 kg is 3.73 lb. That is over the 2.5 lb row, which covers both SPT-2 and SVT, and under the 10 lb SJ row. The desk note's 2.5 lb figure is correct for UL 153. However, it does not govern the hardwired UL 1598 version, whose cord limit is set separately (see b1).",
+    "better_source": "UL 153 Table 72.1 (2002) and Table 75.1 per the Intertek 2016 SUN"
+   },
+   {
+    "id": "a8",
+    "verdict": "confirmed",
+    "reason": "73.2.2(a)-(c) in the 2002 text reads as stated: at least 15 ft from the unit to the plug or connector face, 105 C insulation, and a cord type from Table 72.1. I did not see its 13th-edition clause number.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "a9",
+    "verdict": "confirmed",
+    "reason": "72.2.1(a)-(c), its Exception 2 (plastic hooks allowed for hanging units) and 72.2.2 (insulators with metal hooks) read as stated.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "a10",
+    "verdict": "confirmed",
+    "reason": "72.3.1 sets 30 lb (13.6 kg), counting 4 ft of chain, and its exception allows more after the Section 157 test. 157.3.1 hangs three times the unit weight, in addition to the unit, from the mounting means for 1 hour.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "a11",
+    "verdict": "confirmed",
+    "reason": "157.4.1 reads as stated. The test applies only when non-standard hardware is used (Exception 1 to 72.2.1). For the 3.73 lb lamp on a 10 lb SJ cord, the added load would be about 6.3 lb.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "a12",
+    "verdict": "confirmed",
+    "reason": "17.3 in the current text reads as stated, and it now also covers the 20/22 AWG LED cords of Sections 69A-69C. Strictly, 17.4 says a clamp on heavier thermoplastic cord needs no auxiliary insulation if the Section 154 strain relief test shows no damage. The claim's paraphrase is close to that.",
+    "better_source": "https://ulnormdoc.com/wp-content/preview/UL%20153%202025.pdf"
+   },
+   {
+    "id": "a13",
+    "verdict": "confirmed",
+    "reason": "133.2.2 and 133.3.1 in the 2002 text: a 35 lb (16 kg) weight for 1 minute; failure if the cord moves more than 1/16 in at the connections or its covering is cut or torn. The 2025 TOC places the test at Section 154. I did not read the current test text.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "b1",
+    "verdict": "confirmed",
+    "reason": "I read 11.2.12 verbatim in a re-downloaded copy of the 2018 4th edition. Two sources back it for the 5th edition. Intertek's 5th-edition SUN lists no change to 11.2.12. Intertek listing report 220800950SHA-001 (Sept 2022, under UL 1598:2021 Ed.5) accepted 'SVT, 18AWG/2C... Jacketed-type supply cord, braided sleeving' on a cord-pendant luminaire with its shade capped at 2.1 kg, which is consistent with the 2.3 kg limit.",
+    "better_source": "https://cdn.shopify.com/s/files/1/0075/3962/1924/files/220800950SHA-001_R1_atm.pdf ; https://cdn.intertek.com/www-intertek-com/dms-legacy/UL-1598-CSA-C22-2-No-250-0-CC-SUN-Rev-3-26-2021-ED-10-30-2021-Amendment-1.pdf"
+   },
+   {
+    "id": "b2",
+    "verdict": "confirmed",
+    "reason": "The full text of 11.6.2 adds 'for connection to the branch circuit'. Intertek's 2018 SUN marks it as new in the 4th edition. On the hardwired Hemisphere the cord carries Class 2 output from the canopy driver, so the limit reaches it through 11.2.12 (any cord used as sole support), not through 11.6.2.",
+    "better_source": "https://cdn.intertek.com/www-intertek-com/dms-legacy/UL-1598-CSA-C22-2-No-250-0-ANCE-NMX-J-307-1-Rev-8-28-2018-ED-10-30-2021.pdf"
+   },
+   {
+    "id": "b3",
+    "verdict": "confirmed",
+    "reason": "5.15.2.2 and 5.15.2.4 have the same wording in the 2018 text and in the 5th-edition preview revised Jan 31, 2024. Field strain relief at the canopy end, such as a knot, is allowed when the instructions show it (Table 20.1.1, Item 1.33).",
+    "better_source": "https://ulnormdoc.com/wp-content/preview/UL%201598%202024.pdf"
+   },
+   {
+    "id": "b4",
+    "verdict": "confirmed",
+    "reason": "17.21.1.1 and 17.21.1.2 read as stated: 156 N (35 lb) for 1 minute, perpendicular to the plane of the entrance; pass if movement is 1.6 mm or less and no conductor breaks or connection loosens. The 5th-edition 5.15.2.1 still cites the 15.9 kg (35 lb) test.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "b5",
+    "verdict": "confirmed",
+    "reason": "11.2.11 and 11.6.6 in the 2018 text read as stated.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "b6",
+    "verdict": "confirmed",
+    "reason": "5.7.1.6(c) and 17.10.1-17.10.3 read as stated: 4 times the weight for 1 minute without distortion, in an oven 10 C above the measured temperature. The MENU listing report shows the 17.10 test run on a cord pendant hung from a PA6 plastic cord grip.",
+    "better_source": "https://cdn.shopify.com/s/files/1/0075/3962/1924/files/220800950SHA-001_R1_atm.pdf"
+   },
+   {
+    "id": "b7",
+    "verdict": "confirmed",
+    "reason": "UL's store shows Edition 5, published Mar 26, 2021 and last revised Jan 31, 2024. Proposals dated Sept 2025 and July 2026 are pending; their topics are not shown. The preview's cross-reference table lists 11.2.11 and 11.2.12. I could not read the 5th-edition wording of 11.2.12 directly.",
+    "better_source": "https://www.shopulstandards.com/standards/en/standard_1598"
+   },
+   {
+    "id": "b8",
+    "verdict": "partly",
+    "reason": "The table facts are right. The 2017 NEC OCR shows parallel SPT cords with no braid and no outer covering, while SV and SVT have an outer covering. UL 62 Table 6.9 calls SPT-2 an 'integral thermoplastic parallel cord' with no separate jacket, and an Ed.5 Intertek report treats braided SVT as 'jacketed-type'. I found no certifier ruling that SPT-2, or the braided SPT-2B Grand Brass sells, fails 11.2.12. That exclusion remains an interpretation.",
+    "better_source": "UL 62 Tables 6.9 and 6.11: https://cdn.shopify.com/s/files/1/0213/7895/7412/files/ul.62.1997.pdf ; the Intertek report above"
+   },
+   {
+    "id": "b9",
+    "verdict": "confirmed",
+    "reason": "1.69 kg is under 2.3 kg. This matches the 2018 text and Intertek's Ed.5 practice of accepting a braided 18/2 SVT cord pendant. The certifier still has to check that the cord has no kinks, that both strain reliefs pass the 35 lb test, and that any plastic grip holding the lamp passes the 4x polymeric support test.",
+    "better_source": "https://cdn.shopify.com/s/files/1/0075/3962/1924/files/220800950SHA-001_R1_atm.pdf"
+   },
+   {
+    "id": "c1",
+    "verdict": "confirmed",
+    "reason": "I read 400.10(A)(1)-(2) in the 2017 text. An EC&M article by Mike Holt (Nov 21, 2024) uses the same section numbers, including pendants and the wiring of luminaires.",
+    "better_source": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55238269/nec-requirements-for-flexible-cords-and-fixture-wires"
+   },
+   {
+    "id": "c2",
+    "verdict": "confirmed",
+    "reason": "400.14 and its Informational Note in the 2017 text read as stated.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "c3",
+    "verdict": "confirmed",
+    "reason": "400.12(1), (2), (4), (5) and (7) in the 2017 text read as stated. Items (3), doorways, and (6), raceways, were omitted from the claim, which does not change its meaning.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "c4",
+    "verdict": "confirmed",
+    "reason": "Public Input 481 and the Minnesota DLI public input in the CMP-18 first-draft report both reproduce 410.62(C)(1) with the same three conditions and item (b). The 2017 wording is the same. A Minnesota DLI bulletin (checked 2026) restates the rule.",
+    "better_source": "https://www.dli.mn.gov/sites/default/files/pdf/eli_bulletin_cordconnectedlighting.pdf"
+   },
+   {
+    "id": "c5",
+    "verdict": "confirmed",
+    "reason": "I read the committee statement verbatim under both public inputs: '410.62(C)(1)(b) is an allowance for cylinder style luminaires that are suspended from the cord... the intent of (b) is to not allow cord to be used as a substitute for Chapter 3 wiring methods.' I did not check later drafts or the published 2026 NEC.",
+    "better_source": "https://docinfofiles.nfpa.org/files/AboutTheCodes/70/70_A2025_NEC_P18_FD_PIResponses.pdf"
+   },
+   {
+    "id": "c6",
+    "verdict": "confirmed",
+    "reason": "The only weight figure in Articles 400-411 of the 2017 NEC is 410.30(A)'s 3 kg (6 lb) cap on luminaires hung from a lampholder's screw shell, which is not a cord limit. 314.27(A)(2)'s 23 kg (50 lb), 410.6 and 110.3(B) read as stated. The 2024 EC&M article and the Minnesota bulletin also give no cord weight limit.",
+    "better_source": "https://archive.org/details/gov.law.nfpa.nec.2017"
+   },
+   {
+    "id": "c7",
+    "verdict": "confirmed",
+    "reason": "410.24(A) in the 2017 text names specific raceways and cables rather than saying 'Chapter 3', but the meaning is the same.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "c8",
+    "verdict": "confirmed",
+    "reason": "The OCR shows SPT and SV/SVT cords as pendant or portable, not hard usage, and SJ cords as hard usage. UL 1598 Table 6.9.2 (USA) classifies the same cords the same way.",
+    "better_source": "UL 1598 2018 Table 6.9.2 (USA): https://law.resource.org/pub/us/cfr/ibr/inc/ul/ul.s1598.4.2018.pdf"
+   },
+   {
+    "id": "c9",
+    "verdict": "partly",
+    "reason": "The 411.1 and 411.4 text is right, but the 'listed system' path in 411.4(A) applies specifically to exposed bare-conductor systems. The claim that this governs any low-voltage coax suspension is an inference; such systems are normally listed whole, for example under UL 2108.",
+    "better_source": "NEC 2017 Article 411"
+   },
+   {
+    "id": "d1",
+    "verdict": "confirmed",
+    "reason": "The page shows SKU WI183SVTMSPOBL, 18 ga, 3 conductors, 0.265 in, 300 V, 105 C, made in USA, $1.50/ft, 'Certification: ROHS', and 'The safe working load rating for 1.5mm cable is 40 lbs.' Its spec table says 'Wire Type: SVT' although the title says 'SVT Style'. The page carries no UL file, cULus or 'UL Listed' text at all, whereas the SJT-B and SVT-B pages carry all three.",
+    "better_source": "Product page re-fetched"
+   },
+   {
+    "id": "d2",
+    "verdict": "confirmed",
+    "reason": "A site search returns only an '18/3 SVT Wire with Steel Support' category. Related items are 18/3 in black, grey, gold, brown, red and beige. In the Q&A (Oct 1, 2024) the customer calls it 'internal strain relief'; the answer only says to anchor the steel cable to the ceiling and does not say where the steel sits.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "d3",
+    "verdict": "confirmed",
+    "reason": "The page shows 'UL Listed Service Cord', cULus, UL file E357297, 300 V, 105 C, FT2, 0.312 in, 'Approved For Outdoor Use', $1.38/ft, and no steel member.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "d4",
+    "verdict": "confirmed",
+    "reason": "The page shows cULus, E357297, UL 758, UL 62, 0.250 in and $0.99/ft. On the 'Steel' variant (WI182SVTPOULST), 'Steel' is the Color/Finish. Grand Brass also sells an 18/2 SPT2-B black cord (WI18SPT2POULBL): cULus, E357297, flat 0.187 x 0.312 in.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "d5",
+    "verdict": "confirmed",
+    "reason": "The letter text reads as stated. The letter is hosted on Grand Brass's site, and it warns that only products bearing the UL Mark are covered, so the legend printed on the cord should be checked.",
+    "better_source": "UL Product iQ (requires login)"
+   },
+   {
+    "id": "d6",
+    "verdict": "confirmed",
+    "reason": "The FAQ quotes match: SVT-B and SJT-B listed with the braid; SPT cloth wire not listed with its covering; twisted pair not recognized; 2.5 kg (5.5 lb) rating from a 30 N x 25 pull test. That rating is the maker's own, not a UL rating.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "d7",
+    "verdict": "confirmed",
+    "reason": "UL 62 16th edition (Oct 15, 1997, revised Mar 13, 2001): Sections 26.1-26.3 and 69.6 read as stated. A central steel support member appears in the elevator-cable tables (Table 6.19 and following).",
+    "better_source": "None better found"
+   },
+   {
+    "id": "d8",
+    "verdict": "confirmed",
+    "reason": "The datasheet confirms: steel self-supporting element, breaking load 250 N, DIN EN 50525-2-11, 4G0.75 white, about 9 mm, 300/500 V, 90 C. Note that 90 C is below UL 153's 105 C cord requirement. No North American listing appears.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "d9",
+    "verdict": "confirmed",
+    "reason": "Confirmed: 16 AWG, 8/12/16/24 conductors, yellow PVC, galvanized steel strain cables, UL and C-UL Listed, 600 V AC in the table header, OD 0.52-0.76 in, and no load rating.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "e1",
+    "verdict": "partly",
+    "reason": "The cited clauses are right (UL 1598 11.2.11 and 11.6.6; UL 153 71.4 and 72.3.1). But a steel member inside a cord could equally be read as a 'STEEL CORE' cord under UL 62 Section 26, which stays cord-suspended and limited by cord type. Which reading applies is the certifier's call. The only such product found is unlisted.",
+    "better_source": "UL 62 Sec. 26 / 69.6"
+   },
+   {
+    "id": "e2",
+    "verdict": "partly",
+    "reason": "Weight (about 1.3 kg / 3 lb), 18 gauge braided-metal coax carrying 12 V, and lengths of 10 ft standard up to 100 ft are confirmed. 'No listing stated' is wrong: page 1 of the 28.1 spec sheet carries a cULus LISTED mark as an image, with the text 'LOW VOLTAGE LUMINAIRE E476186'. No cable load rating is published.",
+    "better_source": "https://cdn.shopify.com/s/files/1/0435/8032/6038/files/28.1_SpecInstructions.pdf (rendered page 1)"
+   },
+   {
+    "id": "e3",
+    "verdict": "confirmed",
+    "reason": "The Blok Large spec says 'ETL Listed', net weight 2 lbs, six feet of field-cuttable cable. The FreeJack guide says ETL listed, indoor dry.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "e4",
+    "verdict": "confirmed",
+    "reason": "Lightology lists FJ-MCH-SN for 3/32 in coax, 'For use with fixtures over 5 lbs', ETL, satin nickel, with no maximum load.",
+    "better_source": "None better found"
+   },
+   {
+    "id": "e5",
+    "verdict": "partly",
+    "reason": "The guide's quote is right, but it describes only the remote power supply. It does not show that the coax suspension itself is listed as a UL 2108 system.",
+    "better_source": "None found"
+   },
+   {
+    "id": "e6",
+    "verdict": "confirmed",
+    "reason": "The page says: 'Rope cable cannot support more weight than the recommended 1.7 kg limit; loads above this require additional support like suspension cable or chain.' The company is Creative-Cables S.p.A., Turin, Italy.",
+    "better_source": "None better found"
+   }
+  ],
+  "product_checks": "Hold up as listed cords that can carry the Hemisphere alone:\n(1) Grand Brass 18/3 SJT-B black (WI183SJTPOULBL). The page shows cULus, UL file E357297, 'UL Listed Service Cord', 300 V, 105 C, FT2, 0.312 in, outdoor use, $1.38/ft. A UL Solutions letter ties E357297 to Grand Brass under Flexible Cord (ZJCZ). There is no maker load rating: its 10 lb (UL 153) and 4.5 kg (UL 1598) limits come from the standards. It works for both versions. It has 3 conductors and is thicker; I found no braided 18/2 SJ-type cord.\n(2) Grand Brass 18/2 SVT-B black (WI182SVTPOULBL). The page shows cULus, E357297, 0.25 in, $0.99/ft; the 'Steel' variant is only a color. It works for the hardwired version (UL 1598, jacketed, 5 lb) but not the plug-in version (UL 153, 2.5 lb). An Intertek listing report under UL 1598 Ed.5 (MENU Dancing pendant, 220800950SHA-001, 2022) accepted a braided 18/2 SVT 'jacketed-type' cord on a cord pendant, which corroborates this.\n(3) Grand Brass also sells an 18/2 SPT2-B black cord (WI18SPT2POULBL; cULus, E357297). If that is the Hemisphere's cord, it is capped at 2.5 lb under UL 153, and as a parallel cord it probably does not count as 'jacketed' under UL 1598.\n\nDo not hold up as a listed one-cord answer:\n(4) Grand Brass 18/3 'SVT Style' with a 1.5 mm stainless support cable (WI183SVTMSPOBL). It exists as described: $1.50/ft, 0.265 in, 300 V, 105 C, made in USA. But its Certification field shows only RoHS, and the page has no UL file, mark or 'UL Listed' text, unlike the SJT-B and SVT-B pages. The '40 lbs' figure is the seller's working load for the bare 1.5 mm cable, not for the assembly or its ends. It comes in 18/3 only (black, grey, gold, brown, red, beige), and the page does not say where the steel sits.\n(5) Faber H05V2V2D3-F, 4G0.75 white (032871). The datasheet confirms a steel self-supporting element with a 250 N breaking load, about 9 mm, 300/500 V, to DIN EN 50525-2-11. But it is 4-core white PVC with no braid, rated 90 C (UL 153 needs 105 C), and has no UL, ETL or CSA mark.\n(6) McMaster 7741K11-17. Confirmed: 16 AWG, 8-24 conductors, yellow PVC, galvanized steel side cables, UL and C-UL, 600 V AC, no load rating. It is industrial bus-drop cable.\n(7)-(9) Bocci 28.1, Tech Lighting FreeJack (Blok Large: ETL, 2 lb, 6 ft cable) and PureEdge FJ-MCH-SN ('for use with fixtures over 5 lbs', ETL): all exist as described. They are complete low-voltage systems on bare metal coax, not cords that could be used on the Hemisphere, and none publishes a cable load rating. One correction: Bocci's 28.1 spec sheet does carry a cULus LISTED mark ('LOW VOLTAGE LUMINAIRE E476186'), so a roughly 3 lb pendant on a power-carrying coax has been UL listed.\nColor Cord's 2.5 kg (5.5 lb) is its own pull-test rating, not a UL rating.",
+  "corrected_answer": "It can, if the cord is the right type. Plug-in version: UL 153 caps a cord-hung lamp at 2.5 lb (1.1 kg) on SPT-2 or SVT/SVT-B cord, and the Hemisphere weighs 3.73 lb. So it needs a listed SJ-type cord (10 lb cap), such as black 18/3 SJT-B. That cord must be at least 15 ft long, with hooks that protect it and strain reliefs that pass a 35 lb pull. Hardwired version: yes on a jacketed SVT or SVT-B cord, which UL 1598 allows up to 5 lb (2.3 kg), with tested strain reliefs at both ends. Plain SPT-2 probably doesn't qualify. The NEC sets no weight limit. We found no listed 18/2 steel-core textile cord. Have your certifier confirm."
+ }
+}
