@@ -67,5 +67,5 @@ for kv in orange:dust green:poison ice:fog; do k=${kv%%:*}; t=${kv##*:}
 done
 # the row and the cluster (step2.sh; the cluster's CORD_TOP fix.sh's)
 one hemisphere-row lamps-domes 768 "${LIT2[@]}" "${NH[@]}"
-one hemisphere-cluster cluster 512 "${LIT2[@]}" STUDIO_OFF=key,fill WORLD='#FFD4A5' WORLD_STR=1.0 CORD_TOP=1.75
+one hemisphere-cluster cluster 512 "${LIT2[@]}" STUDIO_OFF=key,fill WORLD='#FFD4A5' WORLD_STR=1.0 CORD_TOP=1.75 RUN_CAPS=0 CABLE_STRAIGHT=1   # F3, the coordinator 14:58
 echo "JOB-END $ONLY $(date -u +%T)"
