@@ -1,0 +1,144 @@
+{
+ "critic": {
+  "findings": [
+   {
+    "id": "F1",
+    "frame": "all hero + under views (set-wide); clearest in hemisphere-*-under.png",
+    "severity": "major",
+    "x": 800,
+    "y": 1100,
+    "what": "The set uses two different light colors, split 4 and 4. Ember, Poison, Haze and Fog have warm light. Dust, Acid, Ice and Smoke have neutral white light. Seen side by side, the diffuser and the black inner faces of the top read cream/tan in four colors and grey-white in the other four. The re-lit under views match the shared rig (backgrounds identical, 29.6-29.9/30.3/30.5 in every under view). But Dust re-lit lands in the neutral group and Poison and Fog in the warm group, so the eight under views still do not match each other. The cutaway label says 'warm white light, down', which the neutral four contradict. This was already in live, so it is not new, but it is the most visible cross-color inconsistency in the set. It ties to the pending owner decision on lit-lamp white balance.",
+    "evidence": "Diffuser mean RGB, pixels with L>180 in the under views (new): ember 240/209/185, poison 230/215/198, haze 226/215/203, fog 229/213/197 (warm) vs dust 219/213/210, acid 216/215/209, ice 216/216/216, smoke 216/216/216 (neutral). Live split is the same: dust 226/225/223 vs poison 236/222/207. Wall light pool, bottom-left corner of the hero frames (new): ember 49/38/31, poison 46/40/34, haze 44/40/36, fog 46/40/34 vs dust, acid, ice, smoke all 41/41/41. Grid: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e4/critic/grid-under_0.png and grid-under_4.png"
+   },
+   {
+    "id": "F2",
+    "frame": "hemisphere-haze.png, hemisphere-haze-direct.png, hemisphere-haze-under.png, hemisphere-row.png, hemisphere-cluster.png",
+    "severity": "major",
+    "x": 800,
+    "y": 1050,
+    "what": "Haze changed hue, not just lightness. The glow went from violet to pink/orchid and no longer reads as 'Haze violet'. The other tints kept their hue within about 6 degrees when they got lighter.",
+    "evidence": "Glow mean in the direct view, region x700-900 y1000-1100: live 146/97/201 (hue 268, sat 0.52) vs new 202/149/204 (hue 298, sat 0.27). Hue changes for the others: ember 5->6, dust 16->20, acid 51->52, ice 211->205, poison 145->146. The live-vs-new contact sheet haze.jpg shows blue-violet in live and pink-lilac in new."
+   },
+   {
+    "id": "F3",
+    "frame": "hemisphere-cluster.png",
+    "severity": "minor",
+    "x": 427,
+    "y": 98,
+    "what": "Several steel cables near the top of the frame change abruptly from a dark, warm-tinted segment to a light grey line in mid-air. At x427 the dark segment ends in a small warm glint, so it reads like a cable that stops short or has a joint. Live had no cables. The other frames do not show this: the cables in the row, under and hero frames are a uniform tone.",
+    "evidence": "Pixel rows at x420-436: a dark core of 12-18 (background is 37) runs from y0 to y97, there is a warm tip of 59/44/28 at (427,98), then a grey line of about 24-30 continues at x429-430. Same break at (570,~80), (941,~128) and about (790,~140). Zooms: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e4/critic/z1.png, z3.png, clT1.png"
+   },
+   {
+    "id": "F4",
+    "frame": "hemisphere-cluster.png",
+    "severity": "minor",
+    "x": 480,
+    "y": 800,
+    "what": "Poison's power cord already crossed in front of the Ember lamp in live. Now Poison's two steel cables also cross it (x about 430 and 515), so three lines run down the front of the Ember bowl, diffuser and centre hole. Smoke's cord likewise crosses the right part of the Ice lamp (x about 860, y 780-1000). It is not a physics error, but it clutters the brightest lamp in the group shot.",
+    "evidence": "1:1 crop /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e4/critic/cl_a.png (region x0-1000, y450-1000) compared with live crop cl_live_a.png, where only the cord crosses."
+   },
+   {
+    "id": "F5",
+    "frame": "hemisphere-ember-cutaway.png (also hemisphere-ember-cutaway-phone.png)",
+    "severity": "minor",
+    "x": 955,
+    "y": 150,
+    "what": "Above the cap, the sectioned power cord reads as a slanted, tapering flat wedge rather than a round cord. It is about 44 px wide at the top and narrows toward the cap, leaning about 14 px over 250 px. In live it was a straight vertical cylinder. The phone version shows the same wedge at about x559-594, y0-170.",
+    "evidence": "Cord span in the cutaway: x940-984 at y100 and x928-968 at y250. Zooms brightened 3.5x: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e4/critic/cord_taway.png and cord_phone.png (live left, new right)."
+   },
+   {
+    "id": "F6",
+    "frame": "hemisphere-ember-cutaway.png",
+    "severity": "minor",
+    "x": 864,
+    "y": 500,
+    "what": "In the section view the two steel cables are not cut with the cap. They keep running down over the cut black faces of the tiers to about y740 (x about 864 and 1024). They look like they pass through solid material, while the cap view shows them ending in holes in the top tier. They can only be seen when the image is brightened.",
+    "evidence": "Over the cap the cable pixels are 3-4 against tier faces of 1-2. Visible in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e4/critic/cutT_new.png (x3 brightness)."
+   },
+   {
+    "id": "F7",
+    "frame": "hemisphere-poison*.png, hemisphere-smoke*.png, hemisphere-fog*.png",
+    "severity": "minor",
+    "x": 800,
+    "y": 1050,
+    "what": "The 'lighter pour' applies to only five of the eight tints. Poison is slightly more saturated, Smoke slightly darker, and Fog unchanged. If the new pour is meant to be lighter across the range, these three do not follow it.",
+    "evidence": "Direct-view glow, region x700-900 y1000-1100, live -> new: poison sat 0.90->0.93; smoke 135/140/143 -> 130/135/138; fog 242/228/215 -> 240/226/213. Ember sat 0.46->0.37, dust 0.34->0.28, ice 0.65->0.38, haze 0.52->0.27."
+   }
+  ],
+  "frames_checked": [
+   "hemisphere-ember.png",
+   "hemisphere-ember-direct.png",
+   "hemisphere-ember-under.png",
+   "hemisphere-ember-off.png",
+   "hemisphere-ember-cap.png",
+   "hemisphere-ember-rim.png",
+   "hemisphere-ember-below.png",
+   "hemisphere-ember-cutaway.png",
+   "hemisphere-ember-cutaway-phone.png",
+   "hemisphere-ember-inuse.png",
+   "hemisphere-dust.png",
+   "hemisphere-dust-direct.png",
+   "hemisphere-dust-under.png",
+   "hemisphere-acid.png",
+   "hemisphere-acid-direct.png",
+   "hemisphere-acid-under.png",
+   "hemisphere-poison.png",
+   "hemisphere-poison-direct.png",
+   "hemisphere-poison-under.png",
+   "hemisphere-ice.png",
+   "hemisphere-ice-direct.png",
+   "hemisphere-ice-under.png",
+   "hemisphere-haze.png",
+   "hemisphere-haze-direct.png",
+   "hemisphere-haze-under.png",
+   "hemisphere-fog.png",
+   "hemisphere-fog-direct.png",
+   "hemisphere-fog-under.png",
+   "hemisphere-smoke.png",
+   "hemisphere-smoke-direct.png",
+   "hemisphere-smoke-under.png",
+   "hemisphere-row.png",
+   "hemisphere-cluster.png"
+  ],
+  "consistency": "Lamp: each view matches across the eight colors. The hero, direct and under lamp bounding boxes agree with live within 1-6 px, so the camera and framing did not move. Top: the same three-tier cap and collar in every color and every view, with no locking knob. The small bayonet-style slots on the third tier, at about (420,1350) and (935,1445) in the cap view, were already in live. Cables: two steel cables reach the top tier in every hero, direct, under, off, cap and row frame. In the under views the slack cord curves the same way in all eight. Inside black: reads dark tan under warm light and grey under neutral light, which is the F1 split. Framing: unchanged in all 33 frames. One improvement: the dark wedge in the top-left corner of the live under views (mean 14 against a 26 background) is gone in all eight. Light: the background rig of the re-lit Dust, Poison and Fog under views matches the other five exactly. What remains inconsistent is the light color (F1), the Haze hue (F2) and how much lighter each tint got (F7).",
+  "seams_and_noise": "Row strip joins: the background step at the join rows is 0.42 mean absolute difference against 0.40 elsewhere, which is not visible. Inside the eight bowls there is no step at y=320; the edge energy is smooth from y316 to y324. At y=400 the joins fall exactly on the rim edge, and the 2x zooms show no visible seam or offset in any bowl. Noise: background grain (std of high-pass in the four corners and bottom centre) is 0.44-0.55 in every new frame, matching live. Grain in the glow is at or below live in most frames; it is higher in Ember below (1.5 against 0.83) but invisible even at 6x contrast. Fireflies: the detector only picked up thin cable, edge and rim highlights; no isolated hot pixels. Bottom bands and edges: no local differences beyond what the expected lighting explains. The cluster's floor glow is dimmer than live (bottom 64 against 75), but the gradient is smooth with no blotches or banding at 8x contrast. Ember rim: smoother than live, with no gap at the bonded mouth.",
+  "overall": "There are no blockers. Seams, noise, framing and the new top are clean across all 33 frames, and the row joins and the re-lit under rig hold up. Two major issues should be settled before the owner sees the set: (1) the set-wide 4/4 split between warm and neutral light color, which was already in live and belongs to the pending white-balance decision, and (2) Haze has shifted about 30 degrees from violet to pink/orchid, beyond the intended lightening. Minor items: the cluster cable tone breaks near the top, the extra cables crossing in front of the Ember lamp in the cluster, the wedge-shaped sectioned cord and the uncut cables in the cutaways, and the uneven amount of lightening across the tints. Crops and maps are in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e4/critic/."
+ },
+ "verdicts": [
+  {
+   "id": "F1",
+   "verdict": "confirmed",
+   "reason": "Re-measured pixels with L>180 in the under views (new). Ember 240/209/185, Poison 230/215/198, Haze 225/215/203 and Fog 229/213/197 are warm. Dust 218/213/209, Acid 216/215/209, Ice 216/216/216 and Smoke 216/216/216 are neutral. The bottom-left wall pool in the heroes splits the same way: Ember 49/39/31, Poison 46/40/34, Haze 45/40/36, Fog 46/40/34 against 41-42 grey for Dust, Acid, Ice and Smoke. Under-view backgrounds match (26-27). Live has the same 4/4 split, so this is pre-existing, but the re-lit Dust under view still lands in the neutral group and the eight under views do not match."
+  },
+  {
+   "id": "F2",
+   "verdict": "confirmed",
+   "reason": "Direct view, region x700-900 y1000-1100: live 146/97/201 (hue 268, sat 0.52) against new 202/149/204 (hue 298, sat 0.27). That is a 30-degree shift from violet to orchid/pink. The other tints shift by 1-6 degrees (Ember 5->6, Dust 16->20, Acid 51->52, Ice 211->205, Poison 145->146). The Haze hero bright pixels are also 206/155/208."
+  },
+  {
+   "id": "F3",
+   "verdict": "partly",
+   "reason": "There is a visible break. At 1:1, a dark core (12-21) at x426-427 runs from the top of the frame to y97 and ends in a warm glint of 59/44/28 at (427,98). Below that only a grey line remains. The 2.5x-brightened top strip shows the same dark-to-grey change, with warm tips, on about four cables. But the grey cable line at x429-430 sits beside the dark segment and is faintly present above y98 as well (about 30-34 against a background of 37). So the steel cable itself does not stop short. A separate dark, warm-tipped element (a sleeve or another object) runs beside it and ends in mid-air. That is still an odd, unexplained discontinuity, but it is low contrast and not a broken cable."
+  },
+  {
+   "id": "F4",
+   "verdict": "confirmed",
+   "reason": "1:1 crop x300-1000 y450-1000, new against live: in new, two thin steel cables plus the thick cord run down across the front of the Ember bowl, diffuser and centre hole (about x428 and x515). In live only the cord crosses. Cables also cross the Ice lamp in new. It is physically plausible but clutters the shot, as stated."
+  },
+  {
+   "id": "F5",
+   "verdict": "confirmed",
+   "reason": "3.5x-brightened 3x zoom of the cutaway at x850-1100 y0-350: the new cord above the cap is a flat black wedge. It is visibly wider at the top, narrows toward the cap and leans to the left. Live shows a straight, uniform-width vertical cylinder with an orange cut ring where it meets the cap."
+  },
+  {
+   "id": "F6",
+   "verdict": "refuted",
+   "reason": "With 30x gain, the cables in the section run down narrow dark-outlined channels inside the cut cap and end in small gripper or anchor blocks at about y740. They do not pass through solid material: this is a cable running through a bore to an internal anchor, drawn uncut in the usual section-view way for fasteners. It matches the cap view, where the cables enter holes in the top tier. It is also invisible at normal brightness (pixel values 3-4)."
+  },
+  {
+   "id": "F7",
+   "verdict": "confirmed",
+   "reason": "Direct-view glow, region x700-900 y1000-1100, live -> new: Poison 19/190/90 -> 13/186/87 (sat 0.90->0.93), Smoke 135/140/143 -> 130/135/138, Fog 242/228/215 -> 240/226/213 (unchanged hue and saturation). By contrast Ember, Dust, Acid, Ice and Haze all lightened and lost saturation. Fog being clear makes 'no change' less meaningful, but Poison and Smoke do go the opposite way slightly."
+  }
+ ]
+}
