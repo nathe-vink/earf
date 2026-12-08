@@ -494,7 +494,9 @@ def build(frame, samples, scale):
                     if zt_ <= z0_:
                         continue
                     qx_ = px_ * math.cos(rot_) - py_ * math.sin(rot_); qy_ = px_ * math.sin(rot_) + py_ * math.cos(rot_)
-                    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=r_, depth=zt_ - z0_ + 0.001, location=(x + qx_, y + qy_, (z0_ - 0.001 + zt_) / 2))
+                    # 2026-12-08 (F3): RUN_CAPS=0 builds the run open (no end caps), so its smooth normals stay radial
+                    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=r_, depth=zt_ - z0_ + 0.001, location=(x + qx_, y + qy_, (z0_ - 0.001 + zt_) / 2),
+                                                        end_fill_type='NGON' if os.environ.get('RUN_CAPS', '1') == '1' else 'NOTHING')
                     ex_ = bpy.context.object; ex_.name = 'cord-run'; ex_.data.materials.append(m_)
                     for f_ in ex_.data.polygons:
                         f_.use_smooth = True
@@ -846,7 +848,7 @@ def build(frame, samples, scale):
             if o.type == 'LIGHT' and o.name.startswith('led-') and o.location.y < cy - 1e-6:
                 bpy.data.objects.remove(o, do_unlink=True)
         for o in list(bpy.data.objects):
-            if o.type != 'MESH' or o.name in ('sweep', 'cord'):
+            if o.type != 'MESH' or o.name == 'sweep' or o.name.startswith('cord'):   # 2026-12-08 (F5): 'cord-v6' too, whole
                 continue
             mi = o.matrix_world.inverted(); co = mi @ Vector((c[0], cy, 0.0)); no = (mi.to_3x3() @ Vector((0, 1, 0))).normalized()
             bm = bmesh.new(); bm.from_mesh(o.data)
@@ -1147,7 +1149,15 @@ def build(frame, samples, scale):
         for t, (x_, y_, z_) in zip(('red', 'blue', 'amber', 'violet', 'green', 'black', 'orange', 'ice'),
                                    ((-0.42, 0.12, 0.84), (-0.18, 0.12, 0.72), (0.06, 0.12, 0.80), (0.30, 0.12, 0.88),
                                     (-0.30, -0.12, 0.48), (-0.06, -0.12, 0.42), (0.18, -0.12, 0.54), (0.42, -0.12, 0.62))):
+            # 2026-12-08 (F4): CLUSTER_ROT='<tint>:<deg>,...' turns that lamp about its own axis (HEMI_ROT for it alone)
+            cr_ = dict(kv_.split(':') for kv_ in os.environ.get('CLUSTER_ROT', '').split(',') if kv_)
+            h0_ = os.environ.get('HEMI_ROT')
+            if t in cr_:
+                os.environ['HEMI_ROT'] = cr_[t]
             hemisphere(t, x_, z_, y=y_)
+            if t in cr_:
+                if h0_ is None: os.environ.pop('HEMI_ROT', None)
+                else: os.environ['HEMI_ROT'] = h0_
         cam = tuple(eval(os.environ['DOMECAM'])) if os.environ.get('DOMECAM') else ((0.30, -1.50, 0.36), (0.0, 0.0, 0.67), 46.0)
     elif frame == 'cutaway':
         # hemisphere-ember-cutaway (the owner, 2026-11-12: "I'm having trouble understanding how the hemisphere lighting
