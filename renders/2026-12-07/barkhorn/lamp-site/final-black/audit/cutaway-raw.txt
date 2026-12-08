@@ -2,7 +2,7 @@
   clr = bpy.data.materials.new(f'opal-face-{tint}'); clr.use_nodes = True; ntc_ = clr.node_tree; ntc_.nodes.clear()
 /home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:279: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
-Timer 'STL Import' took 18.28 ms
+Timer 'STL Import' took 17.95 ms
 /home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:381: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   tp_m_ = bpy.data.materials.new(f'bond-pass-{tint}'); tp_m_.use_nodes = True; tn_ = tp_m_.node_tree; tn_.nodes.clear()
 CLEARBOND clear-red skirt 4.71 to 3.8 mm, 256 segments
@@ -10,25 +10,25 @@ CLEARBOND clear-in-red skirt 4.42 to 3.8 mm, 256 segments
 CLEARBOND rim faces passed 6284 at z 3.8
 LIGHTSET HOUSE_DOME - | HOUSE_ROOM 1 | HOUSE_WB house | STUDIO_OFF -
 HEMI_TOP A meshes out-dome-pendant-topA-nolock: clamp crown gland hub collar white-disc ring suspension | HEMI_COLLAR_CAP 1 | BORDER none
-Timer 'STL Import' took 2.41 ms
-Timer 'STL Import' took 6.47 ms
-Timer 'STL Import' took 5.19 ms
-Timer 'STL Import' took 1.92 ms
+Timer 'STL Import' took 3.11 ms
+Timer 'STL Import' took 7.08 ms
+Timer 'STL Import' took 5.95 ms
+Timer 'STL Import' took 2.35 ms
 /home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:418: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   cm = bpy.data.materials.new(f'collar-{tint}'); cm.use_nodes = True; nt = cm.node_tree
-Timer 'STL Import' took 1.55 ms
-Timer 'STL Import' took 0.47 ms
-Timer 'STL Import' took 0.90 ms
-Timer 'STL Import' took 0.75 ms
+Timer 'STL Import' took 1.87 ms
+Timer 'STL Import' took 0.54 ms
+Timer 'STL Import' took 1.15 ms
+Timer 'STL Import' took 0.94 ms
 HEMI_LOCK none | HEMI_ROT 0
-Timer 'STL Import' took 0.89 ms
+Timer 'STL Import' took 1.12 ms
 /home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:250: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; b_ = nt.nodes['Principled BSDF']
-Timer 'STL Import' took 2.00 ms
-Timer 'STL Import' took 4.26 ms
-Timer 'STL Import' took 0.39 ms
+Timer 'STL Import' took 2.33 ms
+Timer 'STL Import' took 5.09 ms
 Timer 'STL Import' took 0.42 ms
-00:10.795  cycles           | WARNING CUEW initialization failed: Error opening the library
+Timer 'STL Import' took 0.55 ms
+00:11.507  cycles           | WARNING CUEW initialization failed: Error opening the library
 ANCHOR leds 1044 1204
 ANCHOR diffuser 644 808
 ANCHOR shade 1408 894
@@ -85,7 +85,7 @@ RAYVIS LIGHT led-red-12 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatte
 RAYVIS MESH tint-red-cap camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
 RAYVIS MESH clear-red-cap camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
 RAYVIS MESH opal-red-cap camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
-00:11.638  render           | Saved: '/home/user/earf/renders/2026-12-07/barkhorn/lamp-site/final-black/masks/cutaway-raw-key.png'
-00:13.362  render           | Saved: '/home/user/earf/renders/2026-12-07/barkhorn/lamp-site/final-black/masks/cutaway-raw-fill.png'
-00:15.181  render           | Saved: '/home/user/earf/renders/2026-12-07/barkhorn/lamp-site/final-black/masks/cutaway-raw-kicker.png'
+00:12.749  render           | Saved: '/home/user/earf/renders/2026-12-07/barkhorn/lamp-site/final-black/masks/cutaway-raw-key.png'
+00:15.159  render           | Saved: '/home/user/earf/renders/2026-12-07/barkhorn/lamp-site/final-black/masks/cutaway-raw-fill.png'
+00:17.932  render           | Saved: '/home/user/earf/renders/2026-12-07/barkhorn/lamp-site/final-black/masks/cutaway-raw-kicker.png'
 CASTCHECK cutaway {'key': 0.0, 'fill': 0.0, 'kicker': 0.0}
