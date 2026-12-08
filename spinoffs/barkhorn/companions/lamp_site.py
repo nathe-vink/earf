@@ -848,7 +848,7 @@ def build(frame, samples, scale):
             if o.type == 'LIGHT' and o.name.startswith('led-') and o.location.y < cy - 1e-6:
                 bpy.data.objects.remove(o, do_unlink=True)
         for o in list(bpy.data.objects):
-            if o.type != 'MESH' or o.name == 'sweep' or o.name.startswith('cord'):   # 2026-12-08 (F5): 'cord-v6' too, whole
+            if o.type != 'MESH' or o.name in ('sweep', 'cord', 'cord-v6', 'cord-run'):   # 2026-12-08 (F5): 'cord-v6' too, whole
                 continue
             mi = o.matrix_world.inverted(); co = mi @ Vector((c[0], cy, 0.0)); no = (mi.to_3x3() @ Vector((0, 1, 0))).normalized()
             bm = bmesh.new(); bm.from_mesh(o.data)
