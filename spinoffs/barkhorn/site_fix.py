@@ -564,7 +564,7 @@ SPEC = {      # inches first, millimeters in brackets; pounds first; feet first 
                    ('CRI', '90'), ('Color temperature', '{K} K')]),
         ('Electrical', [('Power', 'About 7 W at 120 V'), ('Dimming', 'Phase-cut (leading or trailing edge)')]),
         ('Size and hanging', [('Size', '7.9 in (200 mm) across; 5.0 in (126 mm) from the rim to the top of the cap; the shade 3.9 in (100 mm) deep'),
-                              ('Weight', 'About 3.7 lb (1.7 kg) hanging; the canopy about 2.3 lb (1.0 kg)'),
+                              ('Weight', 'About 3.7 lb (1.7 kg) hanging; the canopy about 2.0 lb (0.9 kg)'),
                               ('Cord', 'SVT-B 18/2 in a black textile braid, 10 ft (3 m) supplied, cut to the drop at install; the lamp hangs from it alone'),
                               ('Drop', '23.6 in (600 mm) as standard: 30.6 in (776 mm) from the ceiling to the rim'),
                               ('Canopy', 'Satin black anodized aluminum, 5.9 in across, 2.0 in deep (150 x 50 mm)')]),
