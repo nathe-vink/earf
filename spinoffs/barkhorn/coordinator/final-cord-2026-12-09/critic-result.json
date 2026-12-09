@@ -1,0 +1,118 @@
+{
+ "critic": {
+  "findings": [
+   {
+    "id": "F1",
+    "frame": "hemisphere-ember-cutaway.png",
+    "severity": "minor",
+    "x": 926,
+    "y": 120,
+    "what": "The new cord's left side is lit orange-maroon along its whole visible length, so the cord is no longer neutral black. Every other frame shows it neutral black, as do final-black and live. The tint also fades partway up the cord (strongest at the frame top, weak at the cap), so the cord's tone is not constant. Likely cause, not confirmed: the straight cord now sits on the axis in front of the glowing cut-open interior and picks up its warm light. Final-black's bowed cord sat 25-45 px further right and glowed orange only at its tip, where it met the cap.",
+    "evidence": "Cord spans x 919-964, y 0-290. Left third measures RGB (8.3, 2.4, 0.4), brightest 5% of its pixels (15.4, 5.6, 1.6), right third (1.1, 0.9, 0.7). Left-edge columns x 920-935 read R/G/B 8.9/2.2/0.1 at y 0-75, 7.3/1.9/0.2 at y 125-150, 3.1/1.1/0.4 at y 275. Same columns in live: (1.6, 1.3, 1.2); final-black's cord core: (0.5-0.7) neutral. Red channel across the width (x 915-968) falls 11.1, 8.5, 7.4, 5.6, 4.4 ... 1.2, a smooth falloff consistent with light from the left, not a cut face. \u0394E between the left and right thirds is 1.9 averaged; the tint is visible as a maroon edge at 2x zoom with no brightening, and the braid shows at x8 gain. Cord core in every other new frame is neutral (0.3-0.7 in each channel)."
+   },
+   {
+    "id": "F2",
+    "frame": "hemisphere-ember-cutaway-phone.png",
+    "severity": "minor",
+    "x": 556,
+    "y": 80,
+    "what": "Same orange-maroon tint on the cord's left side as F1, in the phone cutaway file, so the phone file carries the same cross-frame inconsistency.",
+    "evidence": "Cord spans x 552-578. Left third (6.9, 1.4, 0.0), brightest 5% of pixels (12.3, 2.7, 0.1), right third (0.8, 0.5, 0.5), \u0394E 1.6. Left-edge columns x 552-560 read R 9.0-9.3 at y 0-45, 7.0-7.8 at y 75-120, 1.8 at y 165, with B 0.0 throughout. Final-black (0.3, 0.3, 0.3) and live (1.6, 1.4, 1.2) are neutral at the same place."
+   },
+   {
+    "id": "F3",
+    "frame": "hemisphere-cluster.png",
+    "severity": "minor",
+    "x": 465,
+    "y": 620,
+    "what": "Two cords run into the red lamp's cap: its own cord, and the green lamp's cord passing in front of the red cap, shade and diffuser about 20 px to the right. With the cables gone and the cords straightened, the red lamp reads as hanging from two cords, or as having a cord pass through it. The grey lamp's cord does the same across the blue lamp's shade and diffuser ring. The layout matches live exactly; final-black's bowed green cord sat further from the red one.",
+    "evidence": "At y 600 the red cord spans x 451-459 and the green cord x 471-480, a 12 px gap. At y 620 they span 450-458 and 470-480, with the red cap's top tier at about x 403-493 from y\u2248638. Final-black at y 600 had 454-462 and 485-494, a 23 px gap. Live is identical to the new set at every sampled row. The green cord is one straight line through the red lamp: 455.9 predicted at y 1060 against 456.0 measured above the green cap. The grey cord crosses the blue shade at x\u2248853-857, y\u2248790-1060. Both crossing lamps are nearer the camera (larger), so the cords plausibly pass in front, not through."
+   },
+   {
+    "id": "F4",
+    "frame": "hemisphere-cluster.png",
+    "severity": "minor",
+    "x": 1269,
+    "y": 820,
+    "what": "Tangent: the salmon lamp's cord grazes the yellow lamp's right rim, so the cord appears to touch the yellow shade. It was already tangent in final-black and the layout matches live; straightening moved the cord 1-2 px further onto the rim.",
+    "evidence": "New cord left edge is x 1268-1270 over y 790-850, and the yellow rim's visible right extent is x 1268-1269 over y 790-840. Final-black's cord edge was x 1270-1271. The salmon cord is otherwise straight: top x 1255.8, slope +1.258\u00b0, residual 0.20 px rms, ending at the salmon cap (cord at x 1275.5-1276.5 for y 895-931)."
+   },
+   {
+    "id": "F5",
+    "frame": "hemisphere-ember-off.png",
+    "severity": "minor",
+    "x": 814,
+    "y": 400,
+    "what": "The black braided cord reads as a flat black cut-out rather than a round textile cord: no sheen, no lit edge, and the braid is invisible at 1:1. Live's plain cord had a soft lit rim on its right edge in this frame. The cap right beside it shows strong satin highlights, so the cord looks unlit by comparison. The cord material is unchanged from final-black.",
+    "evidence": "Profile across the cord, x 778-823, averaged over y 250-450: the new cord's right edge steps 0, 1, 5, 42, 57 with the peak only +0.6 over the 57.2 backdrop. Live's right edge rises 4, 23, 41, 52, 63, 65, 58, peaking +7.4 at x 814. The cap's right edge on row 650 reaches 168. In hemisphere-ember-cap.png, the cord body (x 776-822, y 200-1000) has mean 0.94, p99 5, max 8 against a backdrop of 69.6; the braid only appears at x5 gain. Final-black's profiles match the new set's."
+   }
+  ],
+  "frames_checked": [
+   "hemisphere-acid.png",
+   "hemisphere-acid-direct.png",
+   "hemisphere-acid-under.png",
+   "hemisphere-dust.png",
+   "hemisphere-dust-direct.png",
+   "hemisphere-dust-under.png",
+   "hemisphere-ember.png",
+   "hemisphere-ember-direct.png",
+   "hemisphere-ember-under.png",
+   "hemisphere-ember-below.png",
+   "hemisphere-ember-cap.png",
+   "hemisphere-ember-cutaway.png",
+   "hemisphere-ember-cutaway-phone.png",
+   "hemisphere-ember-inuse.png",
+   "hemisphere-ember-off.png",
+   "hemisphere-ember-rim.png",
+   "hemisphere-fog.png",
+   "hemisphere-fog-direct.png",
+   "hemisphere-fog-under.png",
+   "hemisphere-haze.png",
+   "hemisphere-haze-direct.png",
+   "hemisphere-haze-under.png",
+   "hemisphere-ice.png",
+   "hemisphere-ice-direct.png",
+   "hemisphere-ice-under.png",
+   "hemisphere-poison.png",
+   "hemisphere-poison-direct.png",
+   "hemisphere-poison-under.png",
+   "hemisphere-smoke.png",
+   "hemisphere-smoke-direct.png",
+   "hemisphere-smoke-under.png",
+   "hemisphere-row.png",
+   "hemisphere-cluster.png"
+  ],
+  "cord_check": "Each cord was tracked row by row (sub-pixel edges, line and quadratic fits) and every junction was profiled along the cord's axis. Results by view:\n\n- Front views, all 8 colours (hemisphere-{c}.png): centre runs x 811.6 to 811.0 over y 0-139, slope -0.25\u00b0, which fits the camera's downward tilt (final-black was -0.73\u00b0 because of the bow). Residual about 0.1 px rms (max 0.66). Width 22.7 to 21.9, core 0.4-0.5. The cap silhouette centre is 810.5-811.0, so the cord is on the axis, and it reaches row 0.\n- Side views, all 8 colours (-direct): x 799.5 constant over y 0-619, residual 0.03 px rms (max 0.11), width 29.0 constant (final-black tapered 28.5 to 29.0), core 0.4. On the axis (top disc centre 799.5). No gap at the top disc (y\u2248626): the axial profile runs 0-1 on the cord, then 2 on the cap.\n- Under views, all 8 colours (-under): x 799.5 over y 0-544, residual 0.03 px rms (max 0.13), versus final-black's 840.5 to 812.3 with a 6.1 px bow. Width 23.0 to 25.6, a smooth perspective taper. On the axis (cap centre 799.5-800). The cord's dark reflection notch in the dome below the cap moved with it, and final-black's two diagonal cable reflections are gone.\n- ember-off: x 799.4, residual 0.02 px rms, width 28.55, on the axis. The bright blip where the cord meets the top is the top disc's front edge highlight, identical to final-black.\n- ember-cap: x 799.3 over y 0-1139, residual 0.03 px rms, versus final-black's 825.7 to 801.2 bow. Width 54.6 to 53.6, core 0.7, cap centre 799.5. The cord drops into a clearance hole whose dark edge shows at most about 5 px past the cord, with a small lip highlight; no light shows through, and it matches final-black.\n- ember-inuse: x 1199.5-1199.8 with a +0.08\u00b0 slope (final-black slanted -3.6\u00b0). Width 9.6 on the cap axis (1199.5). The 0.33 px residual is noise in a dark scene (contrast 10.8).\n- ember-rim: the blurred cord sits at x\u2248956 over the blurred cap's centre. Final-black's two blurred bright cables (x\u2248782 and 1118 near the top) are gone.\n- Cutaways (both files): the cord is straight, on the axis (x 919-964 and 552-578), and continues into the cap's central channel in the section. Its left side is tinted orange; see F1 and F2.\n- ember-below: final-black's frame reused unchanged. From directly below the cord is hidden, and a high-pass of the rings shows no cable reflections, so the frame is valid for the cord-only lamp.\n- Row: 8 cords, residual 0.03 px rms, slopes \u00b10.10\u00b0 (final-black fanned to \u00b11.4\u00b0). Each ends at y 254 within 0.5 px of its cap centre (193.5, 480.5, 768.3, 1056.0, 1343.2, 1630.7, 1918.0, 2205.7) and reaches row 0. Junctions show no gap.\n- Cluster: 8 cords, 8 caps, every lamp on its own cord. Residuals are 0.03-0.2 px rms over the free runs, versus final-black's bows of up to 8.5 px. Each path matches live's (top x within 0.1 px, slope within 0.015\u00b0). The green and grey cords stay collinear through the lamps they pass in front of.\n\nRemoved cables, checked by diff against final-black and by high-pass compared across the sets (which would catch cables hidden from the camera but still casting shadows or reflections):\n- No line, stub, shadow or reflection remains in any frame. The cable reflections on the domes (off, under and cap views), the reflection streaks on the satin top in the cap close-up, the hole glints in all 8 front views (glint height 4-6 \u2192 0), the cable channels in the cutaway section, and the cables in the row, cluster and rim frames are all gone.\n- The top surface where the holes were is continuous, with no ring, dimple or tone change in a x25 high-pass.",
+  "consistency": "Against final-black, nothing outside the cord, cable and hole areas changed, apart from render noise:\n- Changed regions are the cord columns, the cable paths, the hole glints and reflections, plus scattered noise on refractive rims (mean shift about 0).\n- Inside the under-view lamps, 41 px block means differ by at most 1.75 levels, which is sample noise in bright areas, so the black inside is unchanged.\n- ember-below is byte-identical to final-black.\n\nAcross colours and views:\n- The cord, cap and junction treatment is identical across all 8 colours in all three views (checked as brightened per-colour montages).\n- Cord widths scale consistently with distance and perspective.\n- The new cord is 0.7-2.2% wider than live's in the views that can be compared.\n- The cord's core is neutral 0.3-0.7 everywhere except the two cutaway files (F1, F2).\n\nThe top: it reads as satin black anodised aluminium. Wall tones are 13-26, with soft broad highlights and bevel glints up to about 140-170 on lit edges. The two small flange slots are part of the design and unchanged.\n\nAgainst live, everything a buyer might notice is explained by the expected changes and is identical in final-black:\n- Front-view backdrops and light pools are 10-12% darker (ember centre column R 76 \u2192 59).\n- In the room scene the table pool is about 22% (R) to 30% (G) dimmer and slightly redder (R/G/B 77.9/36.3/0.2 \u2192 60.4/25.5/0.1).\n- The cluster's backdrop is about 4% darker and the row's about 3%.\n- These fit less light leaving a lamp with a black inside.\n- The live diff maps show no other changes: framing, cameras and scene objects match.\n\nTeam evidence file: vs-final-black.txt lists \"cutaway-raw.png\" instead of the two shipped files (hemisphere-ember-cutaway.png and hemisphere-ember-cutaway-phone.png). Their whole-frame diffs are 0.222 and 0.220 by my count. No whole-frame mean could show the cutaway cord tint.\n\nComposition notes F3 and F4 match live and are not new to this set.",
+  "seams_and_noise": "The renders are 10 horizontal strips joined at H/10, and I measured every seam row in all 33 frames for both sets:\n- Measured: the row-to-row step at each seam against nearby rows, the level step across it, and the largest local step in 100 px column blocks.\n- No new seams. All 20 flagged seam rows are identical between final-black and the new set (within 0.2 levels) and sit on object edges, such as the under-view cap or disc edges at y 600 and y 1000 and the cutaway labels.\n- The cords cross the seam rows without a jog (straight-line residuals \u22640.26 px).\n\nNoise:\n- Margin noise per strip (std of the image minus a 7x7 median, outer 12% of columns) matches final-black in every frame and strip, 0.38-0.46 on plain backdrop.\n- The higher values in some strips are content in the margin columns (labels, lamps, final-black's cables), not noise.\n\nFireflies (pixels more than 40 levels above their 5x5 median):\n- No more than in final-black in any frame. Final-black's high counts in cap (768) and off (2211) were its bright cable glints; the new set has 3 and 66.\n- The few \"new\" hits sit on dome-rim highlight lines at levels like their neighbours'; for example acid-direct and fog-direct around (1209-1219, 1251-1252) are rim highlight pixels, not fireflies.\n\nFYI, not reported as a finding because it is invisible:\n- In hemisphere-ember-below.png (final-black's frame, unchanged) the left ~250 px is a full-height band with a different background tint, soft edge at x\u2248240-256.\n- It measures mean (0.53, 0.59, 0.67) against (0.43, 0.65, 0.89) elsewhere, under 0.4 of an 8-bit level, so it only shows at about x8 gain.\n- It is absent in live and may be a scene surface in frame."
+ },
+ "verdicts": {
+  "verdicts": [
+   {
+    "id": "F1",
+    "verdict": "confirmed",
+    "reason": "Right frame, right place, not noise. The new cord is straight at x 919-964 on every row from y 0 to 270. Left third (x 919-933, y 0-270) is RGB (8.4, 2.4, 0.4) and right third (1.2, 0.9, 0.7), \u0394E76 1.89 (0.7-2.7 per row). Without the edge column the left third is (7.5, 1.9, 0.2), brightest 5% (14.7, 3.7, 0.2). Columns x 920-935 read 8.8/2.2/0.1 at y 0-75, 6.9/1.8/0.2 at y 125-150 and 3.5-3.9/1.2/0.3 at y 250-276, so it fades toward the cap. Red falls smoothly across the width: 11.5 (x920), 9.1, 7.3, 6.4, 5.1, 3.9, 2.2 (x940), 1.1 (x955), 0.5 (x958-963). The braid shows at x8 gain. A faint maroon edge is visible at 2x, barely at 1x. Not present before: final-black's cord, followed along its own path, is neutral (0.48 each third), and live, at exactly the same columns on every row, reads (1.2, 1.0, 0.9). I followed the cord in all 33 new frames: only the two cutaways show cord chroma above 0.5; elsewhere it is 0.5 or less, with channels 0.3-1.0. Two corrections. (1) Final-black's cord was 28 px right at y 0, narrowing to 1 px at y 270 (left edge 947 to 920), not 25-45 px. In this frame it is a straight tilted line (5 px per 50 rows), not visibly bowed. (2) The suggested cause, the cord's position, does not hold. Live's cord sits in the identical place and stays neutral. At y 260-270, where final-black's cord covers the same columns (x 920-929), it reads neutral (1.7, 1.7, 1.7) against the new (4.2, 1.4, 0.3). So the change brought the tint in some other way (cord angle, cables gone, or material), not by position alone. Minor, as rated."
+   },
+   {
+    "id": "F2",
+    "verdict": "confirmed",
+    "reason": "The numbers hold, but this is the same defect as F1, not a separate one. Phone cord spans x 552-578 over y 0-163. Left third (7.0, 1.5, 0.0), brightest 5% (14.0, 3.2, 0.0), right third (0.8, 0.5, 0.5), \u0394E76 1.65. Columns x 552-560 read R 8.7 at y 0-45, 6.9 at y 75-120 and 3.1-3.4 at y 150-166, with B 0.0 throughout. Live at those columns is neutral (0.8, 0.6, 0.4). Final-black's cord is not in the same place: it sat at x 568-595 at the top and only meets x 552-578 at the cap. Followed along its own path it is neutral (0.0, 0.0, 0.0). The phone file is the same render as the desktop cutaway scaled to 0.6: its cord region matches a 0.6x Lanczos downscale of the desktop file within a mean abs diff of 0.51 (max 3) in all three sets, and only the labels differ. One fix to the render fixes both files."
+   },
+   {
+    "id": "F3",
+    "verdict": "refuted",
+    "reason": "Present unchanged in live. The measurements themselves are right. New: red cord 451-459 and green 471-480 at y 600; 450-458 and 470-479 at y 620. Final-black at y 600: 454-462 and 485-494, a 22 px gap against 11 now. The green cord is straight: fit x = -0.0429y + 501.39, rms 0.05 px. It predicts 455.9 at y 1060, and I measure 451-461 there. Live has the same fit (-0.0429y + 501.37, rms 0.04 px) and spans within 1 px at every row I sampled from y 0 to 1080. The grey cord crosses the blue lamp at 851-862 in the new set and 852-861 in live (y 790-1060). The crossing was also in final-black: the green cord ran across the red cap's right shoulder (483-493 at y 640, cap 404-492) and over the red shade and diffuser at x 475-486 (y 750-800), about 12 px right of today's 463-473. The grey cord crossed the blue shade at 857-867. Straightening only put the cluster back to live's layout; against final-black the one change is the narrower gap at the red cap."
+   },
+   {
+    "id": "F4",
+    "verdict": "refuted",
+    "reason": "Present unchanged in live, and already touching in final-black. Salmon cord fit: new x = 0.0220y + 1255.77 (1.259\u00b0, rms 0.08 px); live 0.0218y + 1255.81 (1.249\u00b0, rms 0.06 px), the same line. Final-black was bowed: top 1258.1, 2.95 px of bow. Over y 790-850 the cord's left edge is at x 1268 in both the new set and live (1270 by y 850). In final-black it was at 1270. In all three, the yellow shell's edge (values 10-23) runs straight into the cord with no backdrop gap. Example at y 800: final-black shell 14-20 at x 1267-1269, then cord from 1270; new shell to 1267, then cord from 1268. The only change from final-black is a 2 px shift onto the rim, which brings it to live's position and cannot be seen at 1:1."
+   },
+   {
+    "id": "F5",
+    "verdict": "refuted",
+    "reason": "Present unchanged in final-black. The flat look came with the braided cord in that earlier round, not with this change. In ember-off I lined each row's profile up on the cord's edge (y 250-450). New: the right edge steps 0, 1, 1, 5, 42, 57 against a 57-58 backdrop, so there is no highlight; body mean 0.41, p99 1. Final-black: 1, 2, 6, 15, 48, 57, also no highlight; body 0.54, p99 3. Live: 4, 23, 41, 52, 63, 65, 58, a rim peaking about +7 at x 814. On row 650 the cap's right edge reaches 169 in the new set and final-black, 158 in live. In ember-cap, the fixed window x 776-822, y 200-1000 gives mean 0.94, p99 5, max 8 in the new set, as the critic says. Following each cord on its own path: new mean 1.12, p99 8; final-black 1.02, p99 6; live 6.15, p99 31, brightening to 47 at its right edge. The new set matches final-black within about 2 levels. The difference from live is the braid that final-black introduced."
+   }
+  ]
+ }
+}
