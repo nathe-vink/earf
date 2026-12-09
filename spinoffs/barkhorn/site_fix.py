@@ -1155,7 +1155,7 @@ def fix_5(p, web):
     for f, src in (('hemisphere', 'hemisphere-{n}-direct'), ('core', 'core-{n}')):
         for k in KEYS:
             n = NAMES[k]
-            im = Image.open(os.path.join(web.ROOT, site_v2.LAMP_FINAL.format(f=src.format(n=n)))).convert('RGB')
+            im = Image.open(site_v2._lamp_src(web, site_v2.LAMP_FINAL.format(f=src.format(n=n)))).convert('RGB')      # C6n
             assert abs(im.width / im.height - 0.8) < 1e-3, ('fix_5: lamp tile not 4:5', f, n, im.size)
             _grain_save(im.resize((800, 1000), Image.LANCZOS), os.path.join(web.IMG, 'rc', f'tile-{f}-{n}.webp'))
     # the dead lines out of the page data: the lamps' old lines become their pages' sentences
