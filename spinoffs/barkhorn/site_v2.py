@@ -2317,14 +2317,14 @@ def rc_products(p, web):
                 row[1] = text; return
         at = next(ix for ix, row in enumerate(rows_) if row[0] == after) + 1
         rows_.insert(at, [name, text])
-    fact(D['lamps']['dome'], 'Light', 'About {lm} lm out of the shade in this color, and about 340 lux on a table half a meter below, in every '
+    fact(D['lamps']['dome'], 'Light', 'About {lm} lm out of the shade in this color, and about 200 lux at 20 in (0.5 m) below, in every '
                                       'color; CRI 90. The dome glows in its own color, and the light straight down is the lamp&rsquo;s own white: '
                                       + LAMP_LIGHT_TINTS)
     D['lamps']['dome']['lm'] = HEMI_LM
     D['lamps']['orb']['lm'] = CORE_LM
     fact(D['lamps']['dome'], 'Fitting', 'Satin black anodized aluminum, with a bayonet catch that fits one way')      # C6m
-    fact(D['lamps']['dome'], 'Hanging', 'A cloth-braided cord, a 600 mm drop as standard, cut to length; a canopy of satin black anodized '
-                                        'aluminum, 150 mm across')
+    fact(D['lamps']['dome'], 'Hanging', 'From its cord alone: SVT-B 18/2 in a black textile braid, 10 ft (3 m) supplied, cut to the drop; '
+                                        'a canopy of satin black anodized aluminum, 5.9 in (150 mm) across')      # C6n: cord only (the owner, 8 Dec)
     fact(D['lamps']['orb'], 'Light', 'A glow, not a reading light: the ball lights in its own color. About {lm} lm out of the ball in this color. '
                                      'The LED inside: ' + LAMP_LIGHT_TINTS)
     fact(D['lamps']['orb'], 'Base', 'Its own color, satin', after='Ball')
