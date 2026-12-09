@@ -1,0 +1,88 @@
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:349: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clr = bpy.data.materials.new(f'opal-face-{tint}'); clr.use_nodes = True; ntc_ = clr.node_tree; ntc_.nodes.clear()
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:283: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+Timer 'STL Import' took 27.47 ms
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:385: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  tp_m_ = bpy.data.materials.new(f'bond-pass-{tint}'); tp_m_.use_nodes = True; tn_ = tp_m_.node_tree; tn_.nodes.clear()
+CLEARBOND clear-blue skirt 4.71 to 3.8 mm, 256 segments
+CLEARBOND clear-in-blue skirt 4.42 to 3.8 mm, 256 segments
+CLEARBOND rim faces passed 6284 at z 3.8
+LIGHTSET HOUSE_DOME - | HOUSE_ROOM 1 | HOUSE_WB house | STUDIO_OFF key
+HEMI_TOP A meshes out-dome-pendant-topA-cord: clamp crown gland hub collar white-disc ring | HEMI_COLLAR_CAP 1 | BORDER none
+Timer 'STL Import' took 3.55 ms
+Timer 'STL Import' took 8.23 ms
+Timer 'STL Import' took 6.46 ms
+Timer 'STL Import' took 1.91 ms
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:428: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  cm = bpy.data.materials.new(f'collar-{tint}'); cm.use_nodes = True; nt = cm.node_tree
+Timer 'STL Import' took 2.19 ms
+Timer 'STL Import' took 0.68 ms
+Timer 'STL Import' took 1.09 ms
+Timer 'STL Import' took 1.17 ms
+HEMI_LOCK none | HEMI_ROT 0
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:254: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; b_ = nt.nodes['Principled BSDF']
+CORDSTRAIGHT out-dome-pendant-topA-cord cord on the axis from rim + 125.6 to 765.0 mm
+Timer 'STL Import' took 6.89 ms
+Timer 'STL Import' took 0.55 ms
+Timer 'STL Import' took 0.66 ms
+00:09.909  cycles           | WARNING CUEW initialization failed: Error opening the library
+FRAMESIZE 1600 2000
+AUDIT dome-blue hidden [] no-shadow [] lights [('fill', 'AREA', 2.1), ('kicker', 'AREA', 6.0), ('led-blue-0', 'AREA', 0.383), ('led-blue-1', 'AREA', 0.383), ('led-blue-2', 'AREA', 0.383), ('led-blue-3', 'AREA', 0.383), ('led-blue-4', 'AREA', 0.383), ('led-blue-5', 'AREA', 0.383), ('led-blue-6', 'AREA', 0.383), ('led-blue-7', 'AREA', 0.383), ('led-blue-8', 'AREA', 0.383), ('led-blue-9', 'AREA', 0.383), ('led-blue-10', 'AREA', 0.383), ('led-blue-11', 'AREA', 0.383), ('led-blue-12', 'AREA', 0.383), ('led-blue-13', 'AREA', 0.383), ('led-blue-14', 'AREA', 0.383), ('led-blue-15', 'AREA', 0.383), ('led-blue-16', 'AREA', 0.383), ('led-blue-17', 'AREA', 0.383), ('led-blue-18', 'AREA', 0.383), ('led-blue-19', 'AREA', 0.383), ('led-blue-20', 'AREA', 0.383), ('led-blue-21', 'AREA', 0.383), ('led-blue-22', 'AREA', 0.383), ('led-blue-23', 'AREA', 0.383)]
+HIDDENCAST dome-blue: 2 hidden, 0 in frame
+   out         0.0 %  area lamp (ellipse) fill
+   out         0.0 %  area lamp (rectangle) kicker
+RAYVIS MESH sweep camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT fill camera=0 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT kicker camera=0 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-in-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-in-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-in-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-edge-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-edge-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH rim camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-in-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clamp camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH crown camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH gland camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH hub camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH collar camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH white-disc camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH ring camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH pins camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH cord-straight camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH carrier camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH stem camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH board camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-0 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-1 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-2 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-3 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-4 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-5 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-6 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-7 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-8 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-9 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-10 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-11 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-12 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-13 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-14 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-15 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-16 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-17 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-18 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-19 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-20 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-21 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-22 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-23 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+00:10.786  render           | Saved: '/home/user/earf/renders/2026-12-08/barkhorn/lamp-site/final-cord/masks/hemisphere-ice-fill.png'
+00:12.413  render           | Saved: '/home/user/earf/renders/2026-12-08/barkhorn/lamp-site/final-cord/masks/hemisphere-ice-kicker.png'
+CASTCHECK dome-blue {'fill': 0.0, 'kicker': 0.0}
