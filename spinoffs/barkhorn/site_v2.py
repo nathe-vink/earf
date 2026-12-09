@@ -2231,7 +2231,8 @@ _OLD_MANTLE_BAR = 'renders/2026-11-11/barkhorn/product/planet-bar/mantle-bar.png
 LAMP_FINAL = 'renders/2026-11-10/barkhorn/lamp-site/final/{f}.png'
 NAMES = dict(zip(RC_KEYS, ['ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke']))
 CORE_LM = {'red': 45, 'orange': 51, 'amber': 63, 'green': 38, 'blue': 39, 'violet': 33, 'ice': 95, 'black': 35}      # lm out of the ball (photometry.txt 3205c545)
-HEMI_LM = {'red': 307, 'orange': 353, 'amber': 380, 'green': 282, 'blue': 270, 'violet': 258, 'ice': 521, 'black': 260}   # lm out, the corrected method (r32-lamps-final 3205c545, photometry.txt)
+HEMI_LM = {'red': 257, 'orange': 282, 'amber': 322, 'green': 197, 'blue': 220, 'violet': 196, 'ice': 415, 'black': 178}   # lm out with the black inside (r32-lamps-final 6bc9bf7402, final-black/photometry/README.txt); was 3205c545's
+_HEMI_LM_3205 = {'red': 307, 'orange': 353, 'amber': 380, 'green': 282, 'blue': 270, 'violet': 258, 'ice': 521, 'black': 260}
 # the bar (r33-speaker-horn ac342ff0, approved as a direction 2026-11-12; with the new record wall 9e8ddccf): five Hemispheres over the counter, two Cores on it;
 # on /lighting as the room, and an "At the bar" view for the tints in it. More frames join ROOM as they pass.
 ROOM = [('renders/2026-11-25/barkhorn/bar-fix/bar-pendants.png', 'bar-pendants',      # C6i-7: the bar fix (4ff85a4ce0, read from git)
