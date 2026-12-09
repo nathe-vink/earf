@@ -1,0 +1,14 @@
+# Ember hero, cord alone: the patch (new s8-s9 on final-black s0-s7) against the full render, per strip, 8-bit levels
+strip 9 rows 0-200: mean 0.00 p99 0 max 0
+strip 8 rows 200-400: mean 0.00 p99 0 max 0
+strip 7 rows 400-600: mean 0.21 p99 2 max 22
+strip 6 rows 600-800: mean 0.27 p99 3 max 45
+strip 5 rows 800-1000: mean 0.15 p99 1 max 7
+strip 4 rows 1000-1200: mean 0.15 p99 1 max 7
+strip 3 rows 1200-1400: mean 0.15 p99 1 max 8
+strip 2 rows 1400-1600: mean 0.15 p99 1 max 11
+strip 1 rows 1600-1800: mean 0.16 p99 1 max 8
+strip 0 rows 1800-2000: mean 0.16 p99 1 max 11
+over 15 levels below row 400: 207 px, rows 559-743, cols 527-1087 (the shade rim)
+row step at the patch line (row 400): patch 0.77, full 0.75; full at rows 396-404: 0.65, 0.69, 0.71, 0.78
+patch-line-1to1.png: rows 300-500, cols 400-1200 at 1:1; top the patch, bottom the full render. The patch line is row 400.
