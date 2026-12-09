@@ -560,12 +560,12 @@ SPEC = {      # inches first, millimeters in brackets; pounds first; feet first 
     'dome': [
         ('Materials', [('Shade', 'Cast acrylic in three layers: its color on the outside, over a clear shell and an opal diffuser within'),
                        ('Cap', 'Satin black anodized aluminum, with a bayonet catch that fits one way')]),
-        ('Light', [('Output', 'About {lm} lm out of the shade in this color'), ('On the table', 'About 340 lux at 20 in (0.5 m) below, in every color'),
+        ('Light', [('Output', 'About {lm} lm out of the shade in this color'), ('On the table', 'About 200 lux at 20 in (0.5 m) below, in every color'),
                    ('CRI', '90'), ('Color temperature', '{K} K')]),
         ('Electrical', [('Power', 'About 7 W at 120 V'), ('Dimming', 'Phase-cut (leading or trailing edge)')]),
         ('Size and hanging', [('Size', '7.9 in (200 mm) across; 5.0 in (126 mm) from the rim to the top of the cap; the shade 3.9 in (100 mm) deep'),
-                              ('Weight', 'About 3.5 lb (1.6 kg) hanging; the canopy about 2.3 lb (1.0 kg)'),
-                              ('Cord', '10 ft (3 m), black, cloth-braided, cut to the drop at install'),
+                              ('Weight', 'About 3.7 lb (1.7 kg) hanging; the canopy about 2.3 lb (1.0 kg)'),
+                              ('Cord', 'SVT-B 18/2 in a black textile braid, 10 ft (3 m) supplied, cut to the drop at install; the lamp hangs from it alone'),
                               ('Drop', '23.6 in (600 mm) as standard: 30.6 in (776 mm) from the ceiling to the rim'),
                               ('Canopy', 'Satin black anodized aluminum, 5.9 in across, 2.0 in deep (150 x 50 mm)')]),
         ('Shades and care', [('Shades', 'In all eight colors, sold separately'),
@@ -743,7 +743,7 @@ def fix_2(p, web):
     # the same words everywhere the page still holds them (the old /mantle view, the data behind the facts)
     for a, b in (('it floats 40 mm over the base', 'raised 40 mm on four posts over the base'),
                  ('Its tinted plinth floats 40&nbsp;mm over a smoked base on four black posts', 'Its tinted plinth is raised 40&nbsp;mm on four black posts over a smoked base'),
-                 ('"Mains"', '"Power"'), ('"Fitting"', '"Cap"'), ('sold singly', 'sold separately'), ('a 600 mm drop as standard', 'a standard 600 mm drop')):
+                 ('"Mains"', '"Power"'), ('"Fitting"', '"Cap"'), ('sold singly', 'sold separately')):
         assert a in p.rest, ('fix_2: words', a)
         p.rest = p.rest.replace(a, b)
     m = re.search(r"const MORE = \{.*?\n\};\n", p.rest, re.S)
