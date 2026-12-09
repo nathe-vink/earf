@@ -2186,8 +2186,7 @@ _OLD_TROPOS_BAR_GIT = ('2802834a71', 'renders/2026-11-21/barkhorn/b1-test/fixed9
 
 # C6h-7: two Hemisphere pictures fixed and approved (the coordinator 25 Nov 09:12), read from r32-lamps-final 48d6ffac5a:
 # the cluster's cords all run out of the top; over a table, the chair faces it, the cord runs to a ceiling canopy, the cup's handle on its wall
-LAMP_GIT = {'renders/2026-11-10/barkhorn/lamp-site/final/hemisphere-cluster.png': '48d6ffac5a',
-            'renders/2026-11-10/barkhorn/lamp-site/final/hemisphere-ember-inuse.png': '48d6ffac5a',
+LAMP_GIT = {
             # C6i-7: the bar fix, five frames (r33-speaker-horn 4ff85a4ce0; the coordinator 25 Nov 15:26)
             'renders/2026-11-25/barkhorn/bar-fix/bar-hero.png': '5a28a6756c',      # C6k: bar fix round 2
             'renders/2026-11-25/barkhorn/bar-fix/bar-backbar-portrait.png': '5a28a6756c',      # C6k: bar fix round 2
@@ -2196,9 +2195,17 @@ LAMP_GIT = {'renders/2026-11-10/barkhorn/lamp-site/final/hemisphere-cluster.png'
 }
 
 
+# C6n: every Hemisphere master (the cord-only lamp with the black inside; the critic passed, the coordinator 9 Dec 14:01) is read
+# from r32-lamps-final 654afbd7a3, renders/2026-12-08/barkhorn/lamp-site/final-cord/, never from final/ (Core's masters stay there)
+HEMI_GIT = ('654afbd7a3', 'renders/2026-12-08/barkhorn/lamp-site/final-cord/')
+
+
 def _lamp_src(web, src):
     import os
     rel = os.path.relpath(src, web.ROOT) if os.path.isabs(src) else src
+    d, b = os.path.split(rel)
+    if d == os.path.dirname(LAMP_FINAL) and b.startswith('hemisphere-'):
+        return _git_src(HEMI_GIT[0], HEMI_GIT[1] + b)
     return _git_src(LAMP_GIT[rel], rel) if rel in LAMP_GIT else os.path.join(web.ROOT, src)
 
 
@@ -2365,7 +2372,7 @@ def rc_products(p, web):
     p.sub("         ['row', 'All eight', () => 'Eight Hemispheres hung in a row, lit, one in each color.'],",
           "         ['bar', 'At the bar', () => 'Five Hemispheres over a bar in Acid, Ember and Dust, two Cores on the counter below.'],\n"
           "         ['below', 'From below', c => `Hemisphere from below, lit: the opal diffuser inside its ${c.name} shade.`],\n"
-          "         ['table', 'Over a table', () => 'Hemisphere in Ember, lit, half a meter over an oak table.'],\n"
+          "         ['table', 'Over a table', () => 'Hemisphere in Ember, lit, its rim 20 in (0.5 m) over an oak table.'],\n"
           "         ['off', 'Off', () => 'Hemisphere in Ember, switched off.'],\n"
           "         ['cap', 'The cap', () => 'Its cap, satin black anodized aluminum.'],\n"
           "         ['rim', 'The rim', () => 'The rim of the Ember shade, lit, with the opal diffuser within.'],\n"
@@ -2456,7 +2463,7 @@ def lamp_crops(web):
     from PIL import Image
     grounds = {}
     for f in ('hemisphere', 'core'):
-        ims = {n: Image.open(os.path.join(web.ROOT, LAMP_FINAL.format(f=f'{f}-{n}-direct' if f == 'hemisphere' else f'{f}-{n}'))).convert('RGB')
+        ims = {n: Image.open(_lamp_src(web, LAMP_FINAL.format(f=f'{f}-{n}-direct' if f == 'hemisphere' else f'{f}-{n}'))).convert('RGB')      # C6n
                for n in NAMES.values()}
         W, H = next(iter(ims.values())).size
         x0, y0, x1, y1 = W, H, 0, 0
