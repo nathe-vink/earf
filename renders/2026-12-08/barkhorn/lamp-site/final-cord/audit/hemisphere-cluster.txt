@@ -1,0 +1,544 @@
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:349: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clr = bpy.data.materials.new(f'opal-face-{tint}'); clr.use_nodes = True; ntc_ = clr.node_tree; ntc_.nodes.clear()
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:283: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+Timer 'STL Import' took 24.37 ms
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:385: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  tp_m_ = bpy.data.materials.new(f'bond-pass-{tint}'); tp_m_.use_nodes = True; tn_ = tp_m_.node_tree; tn_.nodes.clear()
+CLEARBOND clear-red skirt 4.71 to 3.8 mm, 256 segments
+CLEARBOND clear-in-red skirt 4.42 to 3.8 mm, 256 segments
+CLEARBOND rim faces passed 6284 at z 3.8
+LIGHTSET HOUSE_DOME - | HOUSE_ROOM 1 | HOUSE_WB house | STUDIO_OFF key,fill
+HEMI_TOP A meshes out-dome-pendant-topA-cord: clamp crown gland hub collar white-disc ring | HEMI_COLLAR_CAP 1 | BORDER none
+Timer 'STL Import' took 5.86 ms
+Timer 'STL Import' took 7.58 ms
+Timer 'STL Import' took 6.09 ms
+Timer 'STL Import' took 1.77 ms
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:428: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  cm = bpy.data.materials.new(f'collar-{tint}'); cm.use_nodes = True; nt = cm.node_tree
+Timer 'STL Import' took 1.88 ms
+Timer 'STL Import' took 0.55 ms
+Timer 'STL Import' took 1.07 ms
+Timer 'STL Import' took 0.97 ms
+HEMI_LOCK none | HEMI_ROT 0
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:254: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; b_ = nt.nodes['Principled BSDF']
+CORDSTRAIGHT out-dome-pendant-topA-cord cord on the axis from rim + 125.6 to 910.0 mm
+Timer 'STL Import' took 6.26 ms
+Timer 'STL Import' took 0.42 ms
+Timer 'STL Import' took 0.59 ms
+Timer 'STL Import' took 14.89 ms
+CLEARBOND clear-blue skirt 4.71 to 3.8 mm, 256 segments
+CLEARBOND clear-in-blue skirt 4.42 to 3.8 mm, 256 segments
+CLEARBOND rim faces passed 6284 at z 3.8
+LIGHTSET HOUSE_DOME - | HOUSE_ROOM 1 | HOUSE_WB house | STUDIO_OFF key,fill
+HEMI_TOP A meshes out-dome-pendant-topA-cord: clamp crown gland hub collar white-disc ring | HEMI_COLLAR_CAP 1 | BORDER none
+Timer 'STL Import' took 2.83 ms
+Timer 'STL Import' took 5.86 ms
+Timer 'STL Import' took 4.94 ms
+Timer 'STL Import' took 1.40 ms
+Timer 'STL Import' took 1.62 ms
+Timer 'STL Import' took 0.51 ms
+Timer 'STL Import' took 0.80 ms
+Timer 'STL Import' took 0.86 ms
+HEMI_LOCK none | HEMI_ROT 0
+CORDSTRAIGHT out-dome-pendant-topA-cord cord on the axis from rim + 125.6 to 1030.0 mm
+Timer 'STL Import' took 4.01 ms
+Timer 'STL Import' took 0.51 ms
+Timer 'STL Import' took 0.46 ms
+Timer 'STL Import' took 21.26 ms
+CLEARBOND clear-amber skirt 4.71 to 3.8 mm, 256 segments
+CLEARBOND clear-in-amber skirt 4.42 to 3.8 mm, 256 segments
+CLEARBOND rim faces passed 6284 at z 3.8
+LIGHTSET HOUSE_DOME - | HOUSE_ROOM 1 | HOUSE_WB house | STUDIO_OFF key,fill
+HEMI_TOP A meshes out-dome-pendant-topA-cord: clamp crown gland hub collar white-disc ring | HEMI_COLLAR_CAP 1 | BORDER none
+Timer 'STL Import' took 3.43 ms
+Timer 'STL Import' took 7.28 ms
+Timer 'STL Import' took 6.91 ms
+Timer 'STL Import' took 1.87 ms
+Timer 'STL Import' took 1.88 ms
+Timer 'STL Import' took 0.73 ms
+Timer 'STL Import' took 1.22 ms
+Timer 'STL Import' took 1.24 ms
+HEMI_LOCK none | HEMI_ROT 0
+CORDSTRAIGHT out-dome-pendant-topA-cord cord on the axis from rim + 125.6 to 950.0 mm
+Timer 'STL Import' took 6.45 ms
+Timer 'STL Import' took 0.61 ms
+Timer 'STL Import' took 0.54 ms
+Timer 'STL Import' took 15.74 ms
+CLEARBOND clear-violet skirt 4.71 to 3.8 mm, 256 segments
+CLEARBOND clear-in-violet skirt 4.42 to 3.8 mm, 256 segments
+CLEARBOND rim faces passed 6284 at z 3.8
+LIGHTSET HOUSE_DOME - | HOUSE_ROOM 1 | HOUSE_WB house | STUDIO_OFF key,fill
+HEMI_TOP A meshes out-dome-pendant-topA-cord: clamp crown gland hub collar white-disc ring | HEMI_COLLAR_CAP 1 | BORDER none
+Timer 'STL Import' took 2.63 ms
+Timer 'STL Import' took 5.98 ms
+Timer 'STL Import' took 4.53 ms
+Timer 'STL Import' took 1.56 ms
+Timer 'STL Import' took 1.61 ms
+Timer 'STL Import' took 0.63 ms
+Timer 'STL Import' took 0.93 ms
+Timer 'STL Import' took 0.94 ms
+HEMI_LOCK none | HEMI_ROT 0
+CORDSTRAIGHT out-dome-pendant-topA-cord cord on the axis from rim + 125.6 to 870.0 mm
+Timer 'STL Import' took 4.03 ms
+Timer 'STL Import' took 0.52 ms
+Timer 'STL Import' took 0.53 ms
+Timer 'STL Import' took 13.57 ms
+CLEARBOND clear-green skirt 4.71 to 3.8 mm, 256 segments
+CLEARBOND clear-in-green skirt 4.42 to 3.8 mm, 256 segments
+CLEARBOND rim faces passed 6284 at z 3.8
+LIGHTSET HOUSE_DOME - | HOUSE_ROOM 1 | HOUSE_WB house | STUDIO_OFF key,fill
+HEMI_TOP A meshes out-dome-pendant-topA-cord: clamp crown gland hub collar white-disc ring | HEMI_COLLAR_CAP 1 | BORDER none
+Timer 'STL Import' took 2.44 ms
+Timer 'STL Import' took 5.55 ms
+Timer 'STL Import' took 4.44 ms
+Timer 'STL Import' took 1.66 ms
+Timer 'STL Import' took 1.66 ms
+Timer 'STL Import' took 0.84 ms
+Timer 'STL Import' took 0.93 ms
+Timer 'STL Import' took 1.10 ms
+HEMI_LOCK none | HEMI_ROT 0
+CORDSTRAIGHT out-dome-pendant-topA-cord cord on the axis from rim + 125.6 to 1270.0 mm
+Timer 'STL Import' took 3.99 ms
+Timer 'STL Import' took 0.56 ms
+Timer 'STL Import' took 0.45 ms
+Timer 'STL Import' took 26.95 ms
+CLEARBOND clear-black skirt 4.71 to 3.8 mm, 256 segments
+CLEARBOND clear-in-black skirt 4.42 to 3.8 mm, 256 segments
+CLEARBOND rim faces passed 6284 at z 3.8
+LIGHTSET HOUSE_DOME - | HOUSE_ROOM 1 | HOUSE_WB house | STUDIO_OFF key,fill
+HEMI_TOP A meshes out-dome-pendant-topA-cord: clamp crown gland hub collar white-disc ring | HEMI_COLLAR_CAP 1 | BORDER none
+Timer 'STL Import' took 4.52 ms
+Timer 'STL Import' took 10.29 ms
+Timer 'STL Import' took 8.27 ms
+Timer 'STL Import' took 2.54 ms
+Timer 'STL Import' took 2.44 ms
+Timer 'STL Import' took 1.10 ms
+Timer 'STL Import' took 1.54 ms
+Timer 'STL Import' took 1.58 ms
+HEMI_LOCK none | HEMI_ROT 0
+CORDSTRAIGHT out-dome-pendant-topA-cord cord on the axis from rim + 125.6 to 1330.0 mm
+Timer 'STL Import' took 6.56 ms
+Timer 'STL Import' took 0.85 ms
+Timer 'STL Import' took 0.75 ms
+Timer 'STL Import' took 16.06 ms
+CLEARBOND clear-orange skirt 4.71 to 3.8 mm, 256 segments
+CLEARBOND clear-in-orange skirt 4.42 to 3.8 mm, 256 segments
+CLEARBOND rim faces passed 6284 at z 3.8
+LIGHTSET HOUSE_DOME - | HOUSE_ROOM 1 | HOUSE_WB house | STUDIO_OFF key,fill
+HEMI_TOP A meshes out-dome-pendant-topA-cord: clamp crown gland hub collar white-disc ring | HEMI_COLLAR_CAP 1 | BORDER none
+Timer 'STL Import' took 2.86 ms
+Timer 'STL Import' took 6.73 ms
+Timer 'STL Import' took 5.30 ms
+Timer 'STL Import' took 2.40 ms
+Timer 'STL Import' took 2.31 ms
+Timer 'STL Import' took 1.02 ms
+Timer 'STL Import' took 1.08 ms
+Timer 'STL Import' took 1.28 ms
+HEMI_LOCK none | HEMI_ROT 0
+CORDSTRAIGHT out-dome-pendant-topA-cord cord on the axis from rim + 125.6 to 1210.0 mm
+Timer 'STL Import' took 4.76 ms
+Timer 'STL Import' took 0.78 ms
+Timer 'STL Import' took 0.65 ms
+Timer 'STL Import' took 26.18 ms
+CLEARBOND clear-ice skirt 4.71 to 3.8 mm, 256 segments
+CLEARBOND clear-in-ice skirt 4.42 to 3.8 mm, 256 segments
+CLEARBOND rim faces passed 6284 at z 3.8
+LIGHTSET HOUSE_DOME - | HOUSE_ROOM 1 | HOUSE_WB house | STUDIO_OFF key,fill
+HEMI_TOP A meshes out-dome-pendant-topA-cord: clamp crown gland hub collar white-disc ring | HEMI_COLLAR_CAP 1 | BORDER none
+Timer 'STL Import' took 3.55 ms
+Timer 'STL Import' took 9.07 ms
+Timer 'STL Import' took 7.14 ms
+Timer 'STL Import' took 2.70 ms
+Timer 'STL Import' took 2.34 ms
+Timer 'STL Import' took 1.23 ms
+Timer 'STL Import' took 1.33 ms
+Timer 'STL Import' took 1.83 ms
+HEMI_LOCK none | HEMI_ROT 0
+CORDSTRAIGHT out-dome-pendant-topA-cord cord on the axis from rim + 125.6 to 1130.0 mm
+Timer 'STL Import' took 5.90 ms
+Timer 'STL Import' took 1.06 ms
+Timer 'STL Import' took 0.84 ms
+01:33.569  cycles           | WARNING CUEW initialization failed: Error opening the library
+FRAMESIZE 2000 2000
+AUDIT cluster hidden [] no-shadow [] lights [('led-red-0', 'AREA', 0.621), ('led-red-1', 'AREA', 0.621), ('led-red-2', 'AREA', 0.621), ('led-red-3', 'AREA', 0.621), ('led-red-4', 'AREA', 0.621), ('led-red-5', 'AREA', 0.621), ('led-red-6', 'AREA', 0.621), ('led-red-7', 'AREA', 0.621), ('led-red-8', 'AREA', 0.621), ('led-red-9', 'AREA', 0.621), ('led-red-10', 'AREA', 0.621), ('led-red-11', 'AREA', 0.621), ('led-red-12', 'AREA', 0.621), ('led-red-13', 'AREA', 0.621), ('led-red-14', 'AREA', 0.621), ('led-red-15', 'AREA', 0.621), ('led-red-16', 'AREA', 0.621), ('led-red-17', 'AREA', 0.621), ('led-red-18', 'AREA', 0.621), ('led-red-19', 'AREA', 0.621), ('led-red-20', 'AREA', 0.621), ('led-red-21', 'AREA', 0.621), ('led-red-22', 'AREA', 0.621), ('led-red-23', 'AREA', 0.621), ('led-blue-0', 'AREA', 0.383), ('led-blue-1', 'AREA', 0.383), ('led-blue-2', 'AREA', 0.383), ('led-blue-3', 'AREA', 0.383), ('led-blue-4', 'AREA', 0.383), ('led-blue-5', 'AREA', 0.383), ('led-blue-6', 'AREA', 0.383), ('led-blue-7', 'AREA', 0.383), ('led-blue-8', 'AREA', 0.383), ('led-blue-9', 'AREA', 0.383), ('led-blue-10', 'AREA', 0.383), ('led-blue-11', 'AREA', 0.383), ('led-blue-12', 'AREA', 0.383), ('led-blue-13', 'AREA', 0.383), ('led-blue-14', 'AREA', 0.383), ('led-blue-15', 'AREA', 0.383), ('led-blue-16', 'AREA', 0.383), ('led-blue-17', 'AREA', 0.383), ('led-blue-18', 'AREA', 0.383), ('led-blue-19', 'AREA', 0.383), ('led-blue-20', 'AREA', 0.383), ('led-blue-21', 'AREA', 0.383), ('led-blue-22', 'AREA', 0.383), ('led-blue-23', 'AREA', 0.383), ('led-amber-0', 'AREA', 0.383), ('led-amber-1', 'AREA', 0.383), ('led-amber-2', 'AREA', 0.383), ('led-amber-3', 'AREA', 0.383), ('led-amber-4', 'AREA', 0.383), ('led-amber-5', 'AREA', 0.383), ('led-amber-6', 'AREA', 0.383), ('led-amber-7', 'AREA', 0.383), ('led-amber-8', 'AREA', 0.383), ('led-amber-9', 'AREA', 0.383), ('led-amber-10', 'AREA', 0.383), ('led-amber-11', 'AREA', 0.383), ('led-amber-12', 'AREA', 0.383), ('led-amber-13', 'AREA', 0.383), ('led-amber-14', 'AREA', 0.383), ('led-amber-15', 'AREA', 0.383), ('led-amber-16', 'AREA', 0.383), ('led-amber-17', 'AREA', 0.383), ('led-amber-18', 'AREA', 0.383), ('led-amber-19', 'AREA', 0.383), ('led-amber-20', 'AREA', 0.383), ('led-amber-21', 'AREA', 0.383), ('led-amber-22', 'AREA', 0.383), ('led-amber-23', 'AREA', 0.383), ('led-violet-0', 'AREA', 0.477), ('led-violet-1', 'AREA', 0.477), ('led-violet-2', 'AREA', 0.477), ('led-violet-3', 'AREA', 0.477), ('led-violet-4', 'AREA', 0.477), ('led-violet-5', 'AREA', 0.477), ('led-violet-6', 'AREA', 0.477), ('led-violet-7', 'AREA', 0.477), ('led-violet-8', 'AREA', 0.477), ('led-violet-9', 'AREA', 0.477), ('led-violet-10', 'AREA', 0.477), ('led-violet-11', 'AREA', 0.477), ('led-violet-12', 'AREA', 0.477), ('led-violet-13', 'AREA', 0.477), ('led-violet-14', 'AREA', 0.477), ('led-violet-15', 'AREA', 0.477), ('led-violet-16', 'AREA', 0.477), ('led-violet-17', 'AREA', 0.477), ('led-violet-18', 'AREA', 0.477), ('led-violet-19', 'AREA', 0.477), ('led-violet-20', 'AREA', 0.477), ('led-violet-21', 'AREA', 0.477), ('led-violet-22', 'AREA', 0.477), ('led-violet-23', 'AREA', 0.477), ('led-green-0', 'AREA', 0.521), ('led-green-1', 'AREA', 0.521), ('led-green-2', 'AREA', 0.521), ('led-green-3', 'AREA', 0.521), ('led-green-4', 'AREA', 0.521), ('led-green-5', 'AREA', 0.521), ('led-green-6', 'AREA', 0.521), ('led-green-7', 'AREA', 0.521), ('led-green-8', 'AREA', 0.521), ('led-green-9', 'AREA', 0.521), ('led-green-10', 'AREA', 0.521), ('led-green-11', 'AREA', 0.521), ('led-green-12', 'AREA', 0.521), ('led-green-13', 'AREA', 0.521), ('led-green-14', 'AREA', 0.521), ('led-green-15', 'AREA', 0.521), ('led-green-16', 'AREA', 0.521), ('led-green-17', 'AREA', 0.521), ('led-green-18', 'AREA', 0.521), ('led-green-19', 'AREA', 0.521), ('led-green-20', 'AREA', 0.521), ('led-green-21', 'AREA', 0.521), ('led-green-22', 'AREA', 0.521), ('led-green-23', 'AREA', 0.521), ('led-black-0', 'AREA', 0.383), ('led-black-1', 'AREA', 0.383), ('led-black-2', 'AREA', 0.383), ('led-black-3', 'AREA', 0.383), ('led-black-4', 'AREA', 0.383), ('led-black-5', 'AREA', 0.383), ('led-black-6', 'AREA', 0.383), ('led-black-7', 'AREA', 0.383), ('led-black-8', 'AREA', 0.383), ('led-black-9', 'AREA', 0.383), ('led-black-10', 'AREA', 0.383), ('led-black-11', 'AREA', 0.383), ('led-black-12', 'AREA', 0.383), ('led-black-13', 'AREA', 0.383), ('led-black-14', 'AREA', 0.383), ('led-black-15', 'AREA', 0.383), ('led-black-16', 'AREA', 0.383), ('led-black-17', 'AREA', 0.383), ('led-black-18', 'AREA', 0.383), ('led-black-19', 'AREA', 0.383), ('led-black-20', 'AREA', 0.383), ('led-black-21', 'AREA', 0.383), ('led-black-22', 'AREA', 0.383), ('led-black-23', 'AREA', 0.383), ('led-orange-0', 'AREA', 0.383), ('led-orange-1', 'AREA', 0.383), ('led-orange-2', 'AREA', 0.383), ('led-orange-3', 'AREA', 0.383), ('led-orange-4', 'AREA', 0.383), ('led-orange-5', 'AREA', 0.383), ('led-orange-6', 'AREA', 0.383), ('led-orange-7', 'AREA', 0.383), ('led-orange-8', 'AREA', 0.383), ('led-orange-9', 'AREA', 0.383), ('led-orange-10', 'AREA', 0.383), ('led-orange-11', 'AREA', 0.383), ('led-orange-12', 'AREA', 0.383), ('led-orange-13', 'AREA', 0.383), ('led-orange-14', 'AREA', 0.383), ('led-orange-15', 'AREA', 0.383), ('led-orange-16', 'AREA', 0.383), ('led-orange-17', 'AREA', 0.383), ('led-orange-18', 'AREA', 0.383), ('led-orange-19', 'AREA', 0.383), ('led-orange-20', 'AREA', 0.383), ('led-orange-21', 'AREA', 0.383), ('led-orange-22', 'AREA', 0.383), ('led-orange-23', 'AREA', 0.383), ('led-ice-0', 'AREA', 0.521), ('led-ice-1', 'AREA', 0.521), ('led-ice-2', 'AREA', 0.521), ('led-ice-3', 'AREA', 0.521), ('led-ice-4', 'AREA', 0.521), ('led-ice-5', 'AREA', 0.521), ('led-ice-6', 'AREA', 0.521), ('led-ice-7', 'AREA', 0.521), ('led-ice-8', 'AREA', 0.521), ('led-ice-9', 'AREA', 0.521), ('led-ice-10', 'AREA', 0.521), ('led-ice-11', 'AREA', 0.521), ('led-ice-12', 'AREA', 0.521), ('led-ice-13', 'AREA', 0.521), ('led-ice-14', 'AREA', 0.521), ('led-ice-15', 'AREA', 0.521), ('led-ice-16', 'AREA', 0.521), ('led-ice-17', 'AREA', 0.521), ('led-ice-18', 'AREA', 0.521), ('led-ice-19', 'AREA', 0.521), ('led-ice-20', 'AREA', 0.521), ('led-ice-21', 'AREA', 0.521), ('led-ice-22', 'AREA', 0.521), ('led-ice-23', 'AREA', 0.521)]
+HIDDENCAST cluster: 0 hidden, 0 in frame
+RAYVIS MESH sweep camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-red camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-in-red camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-red camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-in-red camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-red camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-in-red camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-edge-red camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-edge-red camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH rim camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-red camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-in-red camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clamp camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH crown camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH gland camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH hub camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH collar camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH white-disc camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH ring camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH pins camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH cord-straight camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH carrier camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH stem camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH board camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-0 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-1 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-2 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-3 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-4 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-5 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-6 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-7 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-8 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-9 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-10 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-11 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-12 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-13 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-14 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-15 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-16 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-17 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-18 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-19 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-20 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-21 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-22 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-red-23 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-in-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-in-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-in-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-edge-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-edge-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH rim.001 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-in-blue camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clamp.001 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH crown.001 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH gland.001 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH hub.001 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH collar.001 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH white-disc.001 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH ring.001 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH pins.001 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH cord-straight.001 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH carrier.001 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH stem.001 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH board.001 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-0 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-1 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-2 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-3 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-4 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-5 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-6 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-7 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-8 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-9 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-10 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-11 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-12 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-13 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-14 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-15 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-16 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-17 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-18 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-19 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-20 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-21 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-22 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-blue-23 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-amber camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-in-amber camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-amber camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-in-amber camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-amber camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-in-amber camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-edge-amber camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-edge-amber camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH rim.002 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-amber camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-in-amber camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clamp.002 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH crown.002 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH gland.002 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH hub.002 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH collar.002 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH white-disc.002 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH ring.002 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH pins.002 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH cord-straight.002 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH carrier.002 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH stem.002 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH board.002 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-0 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-1 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-2 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-3 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-4 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-5 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-6 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-7 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-8 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-9 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-10 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-11 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-12 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-13 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-14 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-15 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-16 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-17 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-18 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-19 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-20 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-21 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-22 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-amber-23 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-violet camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-in-violet camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-violet camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-in-violet camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-violet camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-in-violet camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-edge-violet camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-edge-violet camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH rim.003 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-violet camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-in-violet camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clamp.003 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH crown.003 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH gland.003 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH hub.003 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH collar.003 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH white-disc.003 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH ring.003 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH pins.003 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH cord-straight.003 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH carrier.003 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH stem.003 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH board.003 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-0 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-1 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-2 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-3 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-4 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-5 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-6 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-7 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-8 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-9 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-10 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-11 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-12 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-13 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-14 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-15 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-16 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-17 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-18 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-19 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-20 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-21 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-22 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-violet-23 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-in-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-in-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-in-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-edge-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-edge-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH rim.004 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-in-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clamp.004 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH crown.004 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH gland.004 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH hub.004 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH collar.004 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH white-disc.004 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH ring.004 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH pins.004 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH cord-straight.004 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH carrier.004 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH stem.004 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH board.004 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-0 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-1 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-2 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-3 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-4 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-5 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-6 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-7 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-8 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-9 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-10 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-11 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-12 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-13 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-14 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-15 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-16 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-17 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-18 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-19 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-20 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-21 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-22 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green-23 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-black camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-in-black camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-black camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-in-black camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-black camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-in-black camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-edge-black camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-edge-black camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH rim.005 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-black camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-in-black camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clamp.005 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH crown.005 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH gland.005 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH hub.005 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH collar.005 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH white-disc.005 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH ring.005 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH pins.005 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH cord-straight.005 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH carrier.005 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH stem.005 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH board.005 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-0 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-1 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-2 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-3 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-4 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-5 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-6 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-7 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-8 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-9 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-10 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-11 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-12 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-13 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-14 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-15 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-16 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-17 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-18 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-19 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-20 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-21 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-22 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-black-23 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-orange camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-in-orange camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-orange camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-in-orange camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-orange camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-in-orange camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-edge-orange camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-edge-orange camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH rim.006 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-orange camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-in-orange camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clamp.006 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH crown.006 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH gland.006 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH hub.006 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH collar.006 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH white-disc.006 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH ring.006 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH pins.006 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH cord-straight.006 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH carrier.006 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH stem.006 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH board.006 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-0 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-1 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-2 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-3 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-4 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-5 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-6 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-7 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-8 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-9 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-10 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-11 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-12 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-13 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-14 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-15 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-16 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-17 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-18 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-19 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-20 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-21 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-22 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-orange-23 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-ice camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-in-ice camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-ice camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-in-ice camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-ice camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-in-ice camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH opal-edge-ice camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH tint-edge-ice camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH rim.007 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-ice camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clear-skirt-clear-in-ice camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH clamp.007 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH crown.007 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH gland.007 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH hub.007 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH collar.007 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH white-disc.007 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH ring.007 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH pins.007 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH cord-straight.007 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH carrier.007 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH stem.007 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH board.007 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-0 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-1 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-2 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-3 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-4 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-5 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-6 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-7 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-8 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-9 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-10 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-11 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-12 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-13 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-14 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-15 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-16 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-17 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-18 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-19 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-20 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-21 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-22 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-ice-23 camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+CASTCHECK cluster {}
