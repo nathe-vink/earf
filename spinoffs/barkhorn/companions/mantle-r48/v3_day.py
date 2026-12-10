@@ -1083,6 +1083,19 @@ def prepare():
     if '--spot' in mine and '--house' not in mine:   # the spot view (the day set's own studio) with the product's fixes and,
         product()                                   # with --physical, the one light model (2026-12-10)
         if '--physical' in mine: physical()
+        # the day set's lamps under the cast check (the coordinator's rule, 2026-12-10): a hidden lamp that a ray of the
+        # frame (padded 3 %) still meets slides back along its line to the deck until none does, its size and power grown
+        # to hold the light at the deck (hiddencast_bpy.slide_out, the lamps lane's own)
+        sys.path.insert(0, os.path.join(HERE, 'render')); from hiddencast_bpy import coverage, slide_out
+        from mathutils import Vector as _V
+        sc_ = bpy.context.scene; bpy.context.view_layer.update()
+        pts_ = [o.matrix_world @ _V(c) for o in bpy.data.objects if o.name.startswith('plinth-L1') for c in o.bound_box]
+        tg_ = sum(pts_, _V()) / len(pts_)
+        for o_ in [o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'AREA' and not o.visible_camera and not o.hide_render]:
+            cv_ = coverage(sc_, o_)
+            if cv_ > 0:
+                k_ = slide_out(sc_, o_, tg_, kmax=4.0)
+                print(f'v3_day: SPOT lamp {o_.name} met {cv_ * 100:.2f} % of the frame; ' + (f'slid out x{k_:.1f} (size x{k_:.1f}, power x{k_ * k_:.2f})' if k_ else 'COULD NOT LEAVE THE FRAME'), flush=True)
     if '--base-finish' in mine:
         # A TEST TO SHOW THE OWNER, not a design change (the coordinator, 2026-11-20): the base's material only, same
         # geometry and 12.7 mm. 'satin': every face bead-blasted (its tint comes from --base-tint); 'opal': an opal white
