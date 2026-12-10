@@ -1,0 +1,98 @@
+22:55:56 | INFO: Data are loaded, start creating Blender stuff
+22:55:56 | INFO: Blender create Mesh node plinth-L1-stack
+22:55:56 | INFO: Blender create Mesh node base-L1-stack
+22:55:56 | INFO: Blender create Mesh node post-1
+22:55:56 | INFO: Blender create Mesh node post-2
+22:55:56 | INFO: Blender create Mesh node post-3
+22:55:56 | INFO: Blender create Mesh node post-4
+22:55:56 | INFO: Blender create Mesh node platter-disc
+22:55:56 | INFO: Blender create Mesh node platter-hub
+22:55:56 | INFO: Blender create Mesh node platter-screws
+22:55:56 | INFO: Blender create Mesh node platter-inserts
+22:55:56 | INFO: Blender create Mesh node spindle
+22:55:56 | INFO: Blender create Mesh node bearing-housing
+22:55:56 | INFO: Blender create Mesh node bearing-nut
+22:55:56 | INFO: Blender create Mesh node bearing-spring
+22:55:56 | INFO: Blender create Mesh node bearing-washer
+22:55:56 | INFO: Blender create Mesh node bushes
+22:55:56 | INFO: Blender create Mesh node ball
+22:55:56 | INFO: Blender create Mesh node thrust-plate
+22:55:56 | INFO: Blender create Mesh node motor-plate
+22:55:56 | INFO: Blender create Mesh node motor
+22:55:56 | INFO: Blender create Mesh node motor-screws
+22:55:56 | INFO: Blender create Mesh node pulley
+22:55:56 | INFO: Blender create Mesh node belt
+22:55:56 | INFO: Blender create Mesh node arm-puck
+22:55:56 | INFO: Blender create Mesh node arm
+22:55:56 | INFO: Blender create Mesh node cartridge
+22:55:56 | INFO: Blender create Mesh node feet
+22:55:56 | INFO: Blender create Mesh node foot-pads
+22:55:56 | INFO: Blender create Mesh node foot-studs
+22:55:56 | INFO: Blender create Mesh node phono-stage
+22:55:56 | INFO: Blender create Mesh node phono-pads
+22:55:56 | INFO: Blender create Mesh node rear-plate
+22:55:56 | INFO: Blender create Mesh node rear-hardware
+22:55:56 | INFO: Blender create Mesh node cover-top-shell
+22:55:56 | INFO: Blender create Mesh node cover-feet
+22:55:56 | INFO: Blender create Mesh node mark
+22:55:56 | INFO: glTF import finished in 0.24s
+/home/user/earf/spinoffs/barkhorn/companions/mantle-r48/scene.py:79: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/home/user/earf/spinoffs/barkhorn/companions/mantle-r48/scene.py:1372: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
+00:01.146  cycles           | WARNING CUEW initialization failed: Error opening the library
+v3_day: the plinth underside satin (1634 faces)
+/home/user/earf/spinoffs/barkhorn/companions/mantle-r48/v3_day.py:64: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('post-satin-black'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+v3_day: satin black post-1
+v3_day: satin black post-2
+v3_day: satin black post-3
+v3_day: satin black post-4
+v3_day: post-satin-black platter-hub
+v3_day: post-satin-black platter-inserts
+v3_day: post-satin-black bushes
+v3_day: satin black hardware: arm-puck, puck-screw-0, puck-screw-1, puck-screw-2, feet, foot-studs, pulley, platter-screws, motor-screws, bearing-spring, rear-hardware, arm-axle, arm-axle.001, arm-bias, arm-cw, hs-screw, hs-screw.001, hs-washer, hs-washer.001, cart-screw, cart-screw.001
+v3_day: edge C: plinth-L1-stack: 144 chamfer faces polished
+v3_day: edge C: base-L1-stack: 144 chamfer faces polished
+v3_day: the plinth (0.01, 0.01, 0.069) to (0.46, 0.37, 0.094)
+/home/user/earf/spinoffs/barkhorn/companions/mantle-r48/v3_day.py:41: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+v3_day: the top scrim lamp off
+v3_day: normals outward on arm-axle
+v3_day: normals outward on arm-axle.001
+v3_day: normals outward on arm-base
+v3_day: normals outward on arm-bias
+v3_day: normals outward on arm-collar
+v3_day: normals outward on arm-cw
+v3_day: normals outward on arm-cw-ring
+v3_day: normals outward on arm-head
+v3_day: normals outward on arm-lift-tab
+v3_day: normals outward on arm-puck
+v3_day: normals outward on arm-stub
+v3_day: normals outward on arm-tube
+v3_day: normals outward on arm-yoke
+v3_day: normals outward on cue-bar
+v3_day: normals outward on cue-knob
+v3_day: normals outward on cue-lever
+v3_day: normals outward on cue-post
+v3_day: the arm turned +11.5 deg onto its rest: nearest part 171.0 from the record centre, stylus at 197.0
+v3_day: the finger lift on the outer side, joined to the headshell (local y 15.5 mm)
+v3_day: the deck to the signed finish: top polished (514 faces), underside polished (1634), outer edge satin (64)
+/home/user/earf/spinoffs/barkhorn/companions/mantle-r48/v3_day.py:919: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('rear-plate-black-nickel'); m.use_nodes = True; nt = m.node_tree; b_ = nt.nodes['Principled BSDF']
+v3_day: rear plate black nickel with its legends
+v3_day: PHYSICAL: caustics on, MNEE lamps, clamp 0, filter glossy 0, bounces 32+, the record +0.05 mm
+v3_day: SPOT lamp side met 0.14 % of the frame; slid out x1.1 (size x1.1, power x1.21)
+v3_day: satin black post-1
+v3_day: satin black post-2
+v3_day: satin black post-3
+v3_day: satin black post-4
+v3_day: side strip off (it lit the posts)
+v3_day: satin black bearing-housing
+v3_day: satin black bearing-nut
+v3_day: satin black bearing-washer
+v3_day: card flag-r camera-visible
+v3_day: card flag-top camera-visible
+Info: Saved copy as "mantle-spot-ember.blend"
+00:42.086  render           | Saved: '/tmp/claude-0/s/420073278230/scratchpad/spot/mantle-spot-ember.png'
+wrote /tmp/claude-0/s/420073278230/scratchpad/spot/mantle-spot-ember.png
