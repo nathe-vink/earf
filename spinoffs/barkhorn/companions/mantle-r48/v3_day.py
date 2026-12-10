@@ -845,32 +845,11 @@ def lighttable(watts, cct):
 turn_done = [False]
 
 
-def house(gain=1.0, cam=None, lights=None, sweep_k=0.5, extra=None, wb=5600.0, aim=None, fstop=11.0, turn=0.0):
-    """THE HOUSE GROUND (the coordinator, 2026-11-20): the set the eight Tropos fronts stand in (r33-speaker-horn,
-    renders/2026-11-04/barkhorn/rollout/A-polished-tallr7/site-front-off-tall-<tint>.shot.json), scaled to a tabletop
-    around the deck: the warm white sweep #F7F0E8 (scene.py --paper), a dark sky at 0.15, the key from camera left at 40
-    deg up, the fill near the camera, the kick from the right, the big front light; Khronos PBR Neutral, exposure -0.1,
-    5600 K. Every lamp is real and out of frame; scene.py's own lamps, flags and cards go. The lamps' irradiance at the
-    deck follows the shot file (P = E pi d^2 for an area lamp on its axis), times `gain`."""
+def product(turn=0.0):
+    """The product's own fixes, the same in every set (moved out of house() 2026-12-10, unchanged): the arm parts' normals,
+    the arm on its rest, the deck's finishes, the rear plate's black nickel."""
     import math
     from mathutils import Vector
-    sc = bpy.context.scene; s_ = 0.5                  # the set at half the speaker's: the deck is about half its size
-    for o in [o for o in bpy.data.objects if o.type == 'LIGHT' or o.name.startswith(('flag-', 'card-'))]:
-        bpy.data.objects.remove(o, do_unlink=True)
-    srgb = lambda h: tuple(((int(h[i:i + 2], 16) / 255 + 0.055) / 1.055) ** 2.4 if int(h[i:i + 2], 16) / 255 > 0.04045 else int(h[i:i + 2], 16) / 255 / 12.92 for i in (1, 3, 5))
-    bg = sc.world.node_tree.nodes['Background']
-    for l in list(bg.inputs['Color'].links): sc.world.node_tree.links.remove(l)
-    bg.inputs['Color'].default_value = (*srgb('#2B2A28'), 1); bg.inputs['Strength'].default_value = 0.15
-    pl = [o for o in bpy.data.objects if o.name.startswith('plinth-L1')]
-    pts = [o.matrix_world @ Vector(c) for o in pl for c in o.bound_box]
-    C = Vector((sum(p.x for p in pts) / len(pts), sum(p.y for p in pts) / len(pts), 0.0))
-    T = C + Vector((0, 0, 0.08))
-    if turn:   # the product turned on the set about its centre (for the view from behind): the set and its lamps stay
-        from mathutils import Matrix
-        R = Matrix.Translation(C) @ Matrix.Rotation(math.radians(turn), 4, 'Z') @ Matrix.Translation(-C)
-        for o in [o for o in bpy.data.objects if o.parent is None and o.type not in ('LIGHT', 'CAMERA') and o.name not in ('sweep', 'focus')]:
-            o.matrix_world = R @ o.matrix_world
-        print(f'v3_day: the product turned {turn} deg on the set', flush=True)
     import bmesh as _bm   # the scene's turned arm parts came out of lathe() with most faces inward (the RB330's base rendered
     for o in [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith(('arm-', 'cue-'))]:   # as a white disc from above)
         bm_ = _bm.new(); bm_.from_mesh(o.data); _bm.ops.recalc_face_normals(bm_, faces=bm_.faces); bm_.to_mesh(o.data); bm_.free()
@@ -955,6 +934,55 @@ def house(gain=1.0, cam=None, lights=None, sweep_k=0.5, extra=None, wb=5600.0, a
         nt.links.new(tx.outputs['Color'], mt.inputs['Factor']); nt.links.new(mt.outputs['Result'], b_.inputs['Metallic'])
         rp.data.materials.clear(); rp.data.materials.append(m)
         print('v3_day: rear plate black nickel with its legends', flush=True)
+
+
+def physical():
+    """The one physical light model (see house()); called by house() and, outside the house set, by prepare() with
+    --spot (2026-12-10)."""
+    sc = bpy.context.scene
+    # ONE PHYSICAL LIGHT MODEL (the coordinator, 2026-11-21, after the acrylic-light audit): refractive and reflective
+    # caustics on, every lamp a caustic light (MNEE through the flat acrylic), no clamp, no glossy filter, deep bounces;
+    # the shadow-ray shortcut stays off (no --glass-shadows); the record a hair off the platter
+    c_ = sc.cycles; c_.caustics_refractive = True; c_.caustics_reflective = True; c_.blur_glossy = 0.0
+    c_.sample_clamp_indirect = 0.0; c_.sample_clamp_direct = 0.0
+    c_.glossy_bounces = max(c_.glossy_bounces, 32); c_.transmission_bounces = max(c_.transmission_bounces, 32)
+    c_.max_bounces = max(c_.max_bounces, 32); c_.volume_bounces = max(c_.volume_bounces, 4)
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT': o.data.cycles.is_caustics_light = True
+    for o in bpy.data.objects:   # every non-acrylic surface receives the shadow caustics
+        if o.type == 'MESH' and not o.cycles.is_caustics_caster: o.cycles.is_caustics_receiver = True
+    rec_ = bpy.data.objects.get('record')
+    if rec_ is not None: rec_.location.z += 0.00005
+    print('v3_day: PHYSICAL: caustics on, MNEE lamps, clamp 0, filter glossy 0, bounces 32+, the record +0.05 mm', flush=True)
+
+
+def house(gain=1.0, cam=None, lights=None, sweep_k=0.5, extra=None, wb=5600.0, aim=None, fstop=11.0, turn=0.0):
+    """THE HOUSE GROUND (the coordinator, 2026-11-20): the set the eight Tropos fronts stand in (r33-speaker-horn,
+    renders/2026-11-04/barkhorn/rollout/A-polished-tallr7/site-front-off-tall-<tint>.shot.json), scaled to a tabletop
+    around the deck: the warm white sweep #F7F0E8 (scene.py --paper), a dark sky at 0.15, the key from camera left at 40
+    deg up, the fill near the camera, the kick from the right, the big front light; Khronos PBR Neutral, exposure -0.1,
+    5600 K. Every lamp is real and out of frame; scene.py's own lamps, flags and cards go. The lamps' irradiance at the
+    deck follows the shot file (P = E pi d^2 for an area lamp on its axis), times `gain`."""
+    import math
+    from mathutils import Vector
+    sc = bpy.context.scene; s_ = 0.5                  # the set at half the speaker's: the deck is about half its size
+    for o in [o for o in bpy.data.objects if o.type == 'LIGHT' or o.name.startswith(('flag-', 'card-'))]:
+        bpy.data.objects.remove(o, do_unlink=True)
+    srgb = lambda h: tuple(((int(h[i:i + 2], 16) / 255 + 0.055) / 1.055) ** 2.4 if int(h[i:i + 2], 16) / 255 > 0.04045 else int(h[i:i + 2], 16) / 255 / 12.92 for i in (1, 3, 5))
+    bg = sc.world.node_tree.nodes['Background']
+    for l in list(bg.inputs['Color'].links): sc.world.node_tree.links.remove(l)
+    bg.inputs['Color'].default_value = (*srgb('#2B2A28'), 1); bg.inputs['Strength'].default_value = 0.15
+    pl = [o for o in bpy.data.objects if o.name.startswith('plinth-L1')]
+    pts = [o.matrix_world @ Vector(c) for o in pl for c in o.bound_box]
+    C = Vector((sum(p.x for p in pts) / len(pts), sum(p.y for p in pts) / len(pts), 0.0))
+    T = C + Vector((0, 0, 0.08))
+    if turn:   # the product turned on the set about its centre (for the view from behind): the set and its lamps stay
+        from mathutils import Matrix
+        R = Matrix.Translation(C) @ Matrix.Rotation(math.radians(turn), 4, 'Z') @ Matrix.Translation(-C)
+        for o in [o for o in bpy.data.objects if o.parent is None and o.type not in ('LIGHT', 'CAMERA') and o.name not in ('sweep', 'focus')]:
+            o.matrix_world = R @ o.matrix_world
+        print(f'v3_day: the product turned {turn} deg on the set', flush=True)
+    product(turn)
     sw = bpy.data.objects.get('sweep')
     if sw is not None:   # the sweep at the set's scale too: its curve comes in to half the distance, so the wall stands in frame
         sw.data.transform(__import__('mathutils').Matrix.Translation(-C)); sw.data.transform(__import__('mathutils').Matrix.Scale(sweep_k, 4))
@@ -998,21 +1026,7 @@ def house(gain=1.0, cam=None, lights=None, sweep_k=0.5, extra=None, wb=5600.0, a
     co.data.lens = lens; co.data.sensor_fit = 'AUTO'; co.data.dof.aperture_fstop = fstop
     f_ = bpy.data.objects.get('focus')
     if f_ is not None: f_.location = T
-    if '--physical' in mine:
-        # ONE PHYSICAL LIGHT MODEL (the coordinator, 2026-11-21, after the acrylic-light audit): refractive and reflective
-        # caustics on, every lamp a caustic light (MNEE through the flat acrylic), no clamp, no glossy filter, deep bounces;
-        # the shadow-ray shortcut stays off (no --glass-shadows); the record a hair off the platter
-        c_ = sc.cycles; c_.caustics_refractive = True; c_.caustics_reflective = True; c_.blur_glossy = 0.0
-        c_.sample_clamp_indirect = 0.0; c_.sample_clamp_direct = 0.0
-        c_.glossy_bounces = max(c_.glossy_bounces, 32); c_.transmission_bounces = max(c_.transmission_bounces, 32)
-        c_.max_bounces = max(c_.max_bounces, 32); c_.volume_bounces = max(c_.volume_bounces, 4)
-        for o in bpy.data.objects:
-            if o.type == 'LIGHT': o.data.cycles.is_caustics_light = True
-        for o in bpy.data.objects:   # every non-acrylic surface receives the shadow caustics
-            if o.type == 'MESH' and not o.cycles.is_caustics_caster: o.cycles.is_caustics_receiver = True
-        rec_ = bpy.data.objects.get('record')
-        if rec_ is not None: rec_.location.z += 0.00005
-        print('v3_day: PHYSICAL: caustics on, MNEE lamps, clamp 0, filter glossy 0, bounces 32+, the record +0.05 mm', flush=True)
+    if '--physical' in mine: physical()
     vs = sc.view_settings; vs.view_transform = 'Khronos PBR Neutral'; vs.look = 'None'; vs.exposure = -0.1
     vs.use_white_balance = True; vs.white_balance_temperature = wb; vs.white_balance_tint = 3.0
     print(f'v3_day: THE HOUSE GROUND, gain {gain}, camera az {az} el {el} at {d} m, {lens} mm', flush=True)
@@ -1066,6 +1080,9 @@ def prepare():
         lamps_off(mine[mine.index('--lamps-off') + 1])
     if '--cards' in mine:
         cards()
+    if '--spot' in mine and '--house' not in mine:   # the spot view (the day set's own studio) with the product's fixes and,
+        product()                                   # with --physical, the one light model (2026-12-10)
+        if '--physical' in mine: physical()
     if '--base-finish' in mine:
         # A TEST TO SHOW THE OWNER, not a design change (the coordinator, 2026-11-20): the base's material only, same
         # geometry and 12.7 mm. 'satin': every face bead-blasted (its tint comes from --base-tint); 'opal': an opal white
