@@ -398,7 +398,10 @@ def corner():
     s['set']['props'] = P
     s['sky'] = dict(SKY_NIGHT)
     s['lights'] = {}                                    # the Core is the only lamp
-    s['render'].update(exposure=6.6, samples=256)
+    # round 3: at clamp 0 the Core's caustic paths speckled the walls and rug, and the denoiser kept the speckle as a crumpled
+    # pattern; the engine's default indirect clamp (10) and no reflective caustics; refractive caustics stay (the Core's light
+    # leaves through its clear shell)
+    s['render'].update(exposure=6.6, samples=128, clamp=10.0, caustics_reflective=False)
     return s
 
 
