@@ -98,6 +98,8 @@ TOE = 16.0                                              # round 3: toed in towar
 CON = {'x0': -0.70, 'x1': 0.70, 'd': 0.42, 'h': 0.50}   # the low console, standing in front of the cube wall
 CON_Y = SHELF_Y - 0.015 - CON['d'] / 2
 ML = (0.84, SHELF_Y - 0.21, 0.31 + 0.018 + 0.0005)   # the small lamp beside Mantle: its foot on the right crate's board
+ML_BH = 0.22   # its base: the bare bulb at z ~0.62, just above the deck, 1 cm inside an opaque drum's open bottom, so it sees
+               # the deck's end and top edge directly and the camera sees only the drum
 SOFA = (0.55, -1.05)
 TABLE = (0.35, 0.05)
 LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
@@ -238,8 +240,8 @@ def speakers_room():
     # round 4: a board over the right crate and a small linen lamp on it, low and beside Mantle, so its light goes into
     # the deck's end and edges (they glow red, as on the live bar)
     P += [box([0.40, 0.38, 0.018], [0.92, SHELF_Y - 0.21, 0.31 + 0.009], -4.0, **OAKB),
-          ext('woven_lamp', position=[ML[0], ML[1], ML[2]], base_h=0.14, shade_r=[0.095, 0.065], shade_h=0.13, shade='linen',
-              shade_color='#CDBB9C', shade_tr=0.35)]
+          ext('woven_lamp', position=[ML[0], ML[1], ML[2]], base_h=ML_BH, shade_r=[0.095, 0.07], shade_h=0.12, shade='opaque',
+              shade_color='#3A3430', bulb_in=0.08, no_globe=True)]
     P += [ext('magazines', position=[-0.62, 1.62, 0.0080], count=14, size=[0.315, 0.315, 0.003], seed=14, rotate=12,
               images=[f'cover-{k:02d}.png' for k in range(16)]),
           ext('books', mode='stack', start=[1.62, -0.45, 0.0005], count=9, seed=21),
@@ -256,7 +258,7 @@ def speakers_room():
         'woven2-bulb': {'type': 'point', 'position': [-0.10, cy + 0.02, top + 0.0005 + 0.31], 'power_w': round(500 * W_, 4), 'color': 2500,
                         'radius_m': 0.02},
         'floor-bulb': {'type': 'point', 'position': [fx, fy, 1.42], 'power_w': round(800 * W_, 4), 'color': 2700, 'radius_m': 0.03},
-        'mantle-lamp': {'type': 'point', 'position': [ML[0], ML[1], ML[2] + 0.21], 'power_w': round(300 * W_, 4), 'color': 2700,
+        'mantle-lamp': {'type': 'point', 'position': [ML[0], ML[1], ML[2] + ML_BH + 0.07], 'power_w': round(300 * W_, 4), 'color': 2700,
                         'radius_m': 0.015},
         'mushroom-bulb': {'type': 'point', 'position': [MUSH[0], MUSH[1], SHELF_TOP + 0.0005 + 0.17], 'power_w': round(250 * W_, 4),
                           'color': 2700, 'radius_m': 0.02},

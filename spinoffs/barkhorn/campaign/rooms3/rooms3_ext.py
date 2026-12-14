@@ -368,7 +368,7 @@ def woven_lamp(bpy, name, p, kit):
     `bulb_z` above the foot (the shot's lamp sits there), an open rattan shade (rooms3/tex/woven.png, alpha) from
     r `shade_r` [bottom, top] over `shade_h`. Returns the bulb's world centre in its name."""
     bh = p.get('base_h', 0.26); sr0, sr1 = p.get('shade_r', [0.19, 0.12]); sh = p.get('shade_h', 0.26)
-    bulb_z = bh + 0.07; sz0 = bulb_z - sh * 0.45
+    bulb_z = bh + 0.07; sz0 = bulb_z - sh * p.get('bulb_in', 0.45)   # bulb_in: the bulb's height in the shade, as a share of it
     objs = []
     bm = bmesh.new()
     _lathe(bm, [(0.075, 0), (0.085, 0.01), (0.105, bh * 0.35), (0.095, bh * 0.75), (0.045, bh * 0.95), (0.02, bh)], cap_top=True)
@@ -377,10 +377,13 @@ def woven_lamp(bpy, name, p, kit):
     objs.append(obj(bpy, name + '-neck', bm, mat(bpy, name + '-brass', '#8C6A3A', 0.35, metal=1.0)))
     bm = bmesh.new(); r = bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=0.03)
     bmesh.ops.translate(bm, vec=Vector((0, 0, bulb_z)), verts=r['verts'])
-    objs.append(obj(bpy, name + '-bulb', bm, mat(bpy, name + '-frost', '#F4EEE4', 0.35, transmission=1.0, ior=1.45)))
+    if not p.get('no_globe'):                       # no_globe: a bare bulb hidden in the shade, so it lights by direct rays
+        objs.append(obj(bpy, name + '-bulb', bm, mat(bpy, name + '-frost', '#F4EEE4', 0.35, transmission=1.0, ior=1.45)))
     bm = bmesh.new()
     _lathe(bm, [(sr0, sz0), (sr1, sz0 + sh)], seg=64, uv=(0.6, 0.45))    # about 30 open diamonds round: the bulb throws them on the walls
-    if p.get('shade') == 'linen':                                       # a plain linen drum: light through, no pattern
+    if p.get('shade') == 'opaque':                                      # a plain card drum: no light through it
+        m = mat(bpy, name + '-card', p.get('shade_color', '#3A3430'), 0.6)
+    elif p.get('shade') == 'linen':                                       # a plain linen drum: light through, no pattern
         m = mat(bpy, name + '-linen', p.get('shade_color', '#EFE3CC'), 0.85, transmission=p.get('shade_tr', 0.55), ior=1.3, noise_bump=0.15)
     else:
         m = mat(bpy, name + '-weave', image=os.path.join(TEX, 'woven.png'), alpha=True, rough=0.8, uv_scale=(1, 1))
