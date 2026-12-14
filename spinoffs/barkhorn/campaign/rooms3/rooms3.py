@@ -274,7 +274,11 @@ def speakers_room():
     s['lights']['street-lamp'] = {'type': 'point', 'position': [X0 - 3.2, 1.2, 3.66], 'power_w': round(2500 * W_, 4), 'color': 3000, 'radius_m': 0.08}
     P.append(ext('floor_finish', floor_lin=0.09, coat=0.35, coat_rough=0.3))
     s['sky'] = dict(SKY_DUSK)
-    s['render'].update(exposure=4.4, samples=128)
+    # the house's light model for the finals (clamp 0, both caustics, filter_glossy 0, 32 bounces), path guiding, adaptive
+    # off (round 4: an inherited setting had left these frames at clamp 8)
+    P.append(ext('path_guiding', training=128))
+    s['render'].update(exposure=4.4, samples=1024, adaptive=0, clamp=0, caustics_reflective=True, caustics_refractive=True, filter_glossy=0.0,
+                       bounces=32, diffuse_bounces=32, glossy_bounces=32, transmission_bounces=32, transparent_bounces=32)
     return s
 
 
