@@ -273,7 +273,7 @@ def w2():
 
 # ---- the Core's corner ------------------------------------------------------------------------------------------
 CWIN = {'wall': 'right', 'along': -0.15, 'sill': 0.70, 'size': [1.15, 1.85], 'mullions': [1, 1], 'frame_w': 0.05, 'frame_d': 0.07}
-CHAIR = (1.12, 1.62)
+CHAIR = (0.78, 1.55)
 STAND = (1.93, 1.98)                                    # the side table at the chair's arm, the Core on it
 BOOKCASE = {'x0': -0.10, 'x1': 1.50, 'd': 0.30, 'h': 0.78}
 
@@ -301,14 +301,14 @@ def corner():
               position=[0.30, yb - 0.035, top + 0.22], tilt=6.0),
           {'kind': 'kit', 'shape': 'ext', 'path': LIV, 'fn': 'water_glass', 'profile': [[0, 0], [0.045, 0], [0.05, 0.02], [0.05, 0.16], [0.04, 0.2]],
            'wall': 0.004, 'base': 0.012, 'fill': 0.07, 'meniscus': 0.0015, 'segments': 96, 'position': [0.95, by, top]},
-          ext('asset_part', model='dry_branches_medium_01', keep=[0], position=[0.95, by, top + 0.013], scale=1.6, rotate=20),
+          ext('twigs', position=[0.95, by, top + 0.013], stems=5, height=0.62, depth=4, seed=12),
           ext('candle', position=[-0.0, by, top], r=0.03, h=0.11, lm=0) if False else None,
           ext('books', mode='stack', start=[1.25, by, top], count=3, seed=331)]
     P = [q for q in P if q]
     # the rug, the hoop chair with its cushion and a kilim cushion, the side table with the Core, books and a mug
     cx, cy = CHAIR
     P += [ext('rug', image='rug-b', size=[1.6, 2.4], position=[1.05, 1.05], rotate=12, t=0.007, ripple=0.004, seed=8, fringe=0.05),
-          ext('hoop_chair', position=[cx, cy], rotate=-28, R=0.48, tilt=38, seat=0.40, cushion='#B3A285', seed=5)]
+          ext('hoop_chair', position=[cx, cy], rotate=-62, R=0.48, tilt=38, seat=0.40, cushion='#C2B192', seed=5)]
     sx, sy = STAND
     P += [asset('side_table_01', sx, sy, 8.0, 0.0),
           ext('books', mode='stack', start=[sx + 0.10, sy + 0.08, SIDE_TOP + 0.0005], count=3, seed=341),
@@ -343,7 +343,7 @@ def k1():
 def k2():
     s = corner()
     s['title'] = 'The Core\'s corner by night: close on the Core and the leaf and lace shadows (K2; C1/C2)'
-    s['camera'] = {'position': [0.55, 0.75, 1.05], 'target': [1.95, 2.55, 1.30], 'lens_mm': 50.0, 'level': True, 'fstop': 4.0}
+    s['camera'] = {'position': [0.62, 0.62, 1.02], 'target': [1.86, 2.06, 0.95], 'lens_mm': 50.0, 'level': True, 'fstop': 4.0}
     return s
 
 

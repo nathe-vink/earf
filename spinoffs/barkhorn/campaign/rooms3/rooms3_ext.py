@@ -793,3 +793,39 @@ def plaster_relief(bpy, name, p, kit):
             nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
             print('PLASTER_RELIEF on', m.name)
     return []
+
+
+def twigs(bpy, name, p, kit):
+    """Bare twigs in a jar, for C1's lace shadow: `stems` from `position` [x, y, z] (the jar's floor), each growing
+    `height` up and splitting `depth` times, thinning from `r0` to a hair; small buds at the tips; `seed`."""
+    rnd = random.Random(p.get('seed', 3))
+    bm = bmesh.new()
+    def seg(a, b, r1, r2):
+        d = b - a; L = d.length
+        if L < 1e-4:
+            return
+        r = bmesh.ops.create_cone(bm, cap_ends=False, segments=6, radius1=r1, radius2=r2, depth=L)
+        M = Matrix.Translation((a + b) / 2) @ d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+        bmesh.ops.transform(bm, matrix=M, verts=r['verts'])
+    def grow(a, dirn, L, r, lvl):
+        n = rnd.randint(3, 5); pts = [a]
+        for k in range(n):                                     # a bent, wandering length
+            dirn = (dirn + Vector((rnd.gauss(0, 0.12), rnd.gauss(0, 0.12), rnd.gauss(0, 0.05)))).normalized()
+            pts.append(pts[-1] + dirn * (L / n))
+        for k in range(n):
+            seg(pts[k], pts[k + 1], r * (1 - 0.5 * k / n), r * (1 - 0.5 * (k + 1) / n))
+        if lvl <= 0:
+            bud = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r * 1.6)
+            bmesh.ops.translate(bm, vec=pts[-1], verts=bud['verts'])
+            return
+        for k in range(1, n + 1):
+            if rnd.random() < 0.55 or k == n:
+                side = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(0.2, 0.9))).normalized()
+                nd = (dirn * 0.55 + side * 0.65).normalized()
+                grow(pts[k], nd, L * rnd.uniform(0.45, 0.7), max(0.0006, r * 0.62), lvl - 1)
+    base = Vector(p['position'])
+    for s in range(p.get('stems', 4)):
+        d0 = Vector((rnd.uniform(-0.25, 0.25), rnd.uniform(-0.25, 0.25), 1.0)).normalized()
+        start = base + Vector((rnd.uniform(-0.012, 0.012), rnd.uniform(-0.012, 0.012), 0.0))
+        grow(start, d0, p.get('height', 0.55) * rnd.uniform(0.6, 0.85), p.get('r0', 0.0035), p.get('depth', 4))
+    return [obj(bpy, name, bm, mat(bpy, name + '-bark', '#3B2E24', 0.75), smooth=True)]
