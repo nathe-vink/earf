@@ -97,7 +97,7 @@ PAIR_X = 1.40                                           # the pair's centres: th
 TOE = 16.0                                              # round 3: toed in toward the sofa, so the fronts catch the room's lamps
 CON = {'x0': -0.70, 'x1': 0.70, 'd': 0.42, 'h': 0.50}   # the low console, standing in front of the cube wall
 CON_Y = SHELF_Y - 0.015 - CON['d'] / 2
-ML = (0.90, SHELF_Y - 0.21, 0.31 + 0.018 + 0.0005)   # the small lamp beside Mantle: its foot on the right crate's board
+ML = (0.84, SHELF_Y - 0.21, 0.31 + 0.018 + 0.0005)   # the small lamp beside Mantle: its foot on the right crate's board
 SOFA = (0.55, -1.05)
 TABLE = (0.35, 0.05)
 LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
@@ -171,7 +171,7 @@ def speakers_room():
         # the amp beside Mantle: a plain brushed front, two knobs, no marks
         ext('amp', position=[-0.52, cy + 0.02, top + 0.0005]),             # the critic: a real amp, not a blank box
         # the second woven lamp on the console's left end; sleeves leaning on the console's front
-        ext('woven_lamp', position=[-0.15, cy + 0.02, top + 0.0005], base_h=0.24, shade_r=[0.17, 0.11], shade_h=0.24, shade='linen'),
+        ext('woven_lamp', position=[-0.10, cy + 0.02, top + 0.0005], base_h=0.24, shade_r=[0.155, 0.10], shade_h=0.24, shade='linen'),
         ext('sleeves', count=7, start=[-0.30, cy - CON['d'] / 2 - 0.079, 0.0005], rotate=90, lean=14, seed=33),
     ]
     # on the cube wall's top: the mushroom lamp, ceramics, plants
@@ -239,7 +239,7 @@ def speakers_room():
     # the deck's end and edges (they glow red, as on the live bar)
     P += [box([0.40, 0.38, 0.018], [0.92, SHELF_Y - 0.21, 0.31 + 0.009], -4.0, **OAKB),
           ext('woven_lamp', position=[ML[0], ML[1], ML[2]], base_h=0.14, shade_r=[0.095, 0.065], shade_h=0.13, shade='linen',
-              shade_color='#D8C9AE')]
+              shade_color='#CDBB9C', shade_tr=0.35)]
     P += [ext('magazines', position=[-0.62, 1.62, 0.0080], count=14, size=[0.315, 0.315, 0.003], seed=14, rotate=12,
               images=[f'cover-{k:02d}.png' for k in range(16)]),
           ext('books', mode='stack', start=[1.62, -0.45, 0.0005], count=9, seed=21),
@@ -253,10 +253,10 @@ def speakers_room():
     s['lights'] = {
         'woven-bulb': {'type': 'point', 'position': [lx + 0.02, ly + 0.02, SIDE_TOP + 0.0005 + 0.33], 'power_w': round(600 * W_, 4), 'color': 2400,
                        'radius_m': 0.006},
-        'woven2-bulb': {'type': 'point', 'position': [-0.15, cy + 0.02, top + 0.0005 + 0.31], 'power_w': round(500 * W_, 4), 'color': 2500,
+        'woven2-bulb': {'type': 'point', 'position': [-0.10, cy + 0.02, top + 0.0005 + 0.31], 'power_w': round(500 * W_, 4), 'color': 2500,
                         'radius_m': 0.02},
         'floor-bulb': {'type': 'point', 'position': [fx, fy, 1.42], 'power_w': round(800 * W_, 4), 'color': 2700, 'radius_m': 0.03},
-        'mantle-lamp': {'type': 'point', 'position': [ML[0], ML[1], ML[2] + 0.21], 'power_w': round(250 * W_, 4), 'color': 2700,
+        'mantle-lamp': {'type': 'point', 'position': [ML[0], ML[1], ML[2] + 0.21], 'power_w': round(300 * W_, 4), 'color': 2700,
                         'radius_m': 0.015},
         'mushroom-bulb': {'type': 'point', 'position': [MUSH[0], MUSH[1], SHELF_TOP + 0.0005 + 0.17], 'power_w': round(250 * W_, 4),
                           'color': 2700, 'radius_m': 0.02},
@@ -340,8 +340,8 @@ def w2():
     s = speakers_room()
     s['title'] = 'Speakers\' room by evening: the sofa and the window (W2; S2 evening)'
     # round 3: wider, from beside the right speaker: the left Tropos at the right edge catching the window, the sofa's front
-    # round 4: turned so the left Tropos stands whole at the right edge; 1.5 deg more so the console lamp's shade is out
-    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.832, -0.302, 1.0], 'lens_mm': 19.0, 'level': True, 'fstop': 5.6}
+    # round 4: turned so the left Tropos stands whole at the right edge; lens 19 -> 19.6 so the console lamp's shade is out (turning cut the Tropos)
+    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.865, -0.203, 1.0], 'lens_mm': 19.6, 'level': True, 'fstop': 5.6}
     s['render'].update(exposure=4.8)
     return s
 

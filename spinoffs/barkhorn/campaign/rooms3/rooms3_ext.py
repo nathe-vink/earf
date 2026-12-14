@@ -381,7 +381,7 @@ def woven_lamp(bpy, name, p, kit):
     bm = bmesh.new()
     _lathe(bm, [(sr0, sz0), (sr1, sz0 + sh)], seg=64, uv=(0.6, 0.45))    # about 30 open diamonds round: the bulb throws them on the walls
     if p.get('shade') == 'linen':                                       # a plain linen drum: light through, no pattern
-        m = mat(bpy, name + '-linen', p.get('shade_color', '#EFE3CC'), 0.85, transmission=0.55, ior=1.3, noise_bump=0.15)
+        m = mat(bpy, name + '-linen', p.get('shade_color', '#EFE3CC'), 0.85, transmission=p.get('shade_tr', 0.55), ior=1.3, noise_bump=0.15)
     else:
         m = mat(bpy, name + '-weave', image=os.path.join(TEX, 'woven.png'), alpha=True, rough=0.8, uv_scale=(1, 1))
         m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value = 0.0
