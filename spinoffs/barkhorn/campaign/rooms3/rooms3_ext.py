@@ -829,3 +829,151 @@ def twigs(bpy, name, p, kit):
         start = base + Vector((rnd.uniform(-0.012, 0.012), rnd.uniform(-0.012, 0.012), 0.0))
         grow(start, d0, p.get('height', 0.55) * rnd.uniform(0.6, 0.85), p.get('r0', 0.0035), p.get('depth', 4))
     return [obj(bpy, name, bm, mat(bpy, name + '-bark', '#3B2E24', 0.75), smooth=True)]
+
+
+# ---- round 2 (the coordinator, 14 Dec 02:26: "still bare and too dark") ---------------------------------------
+def _tube_path(bm, pts, r, sides=10):
+    """A round tube along a polyline (open ends capped by the next piece or left open where hidden)."""
+    pts = [Vector(q) for q in pts]
+    for a, b in zip(pts, pts[1:]):
+        d = b - a; L = d.length
+        if L < 1e-5:
+            continue
+        g = bmesh.ops.create_cone(bm, cap_ends=True, segments=sides, radius1=r, radius2=r, depth=L)
+        M = Matrix.Translation((a + b) / 2) @ d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+        bmesh.ops.transform(bm, matrix=M, verts=g['verts'])
+    for q in pts[1:-1]:                                           # round the joints
+        g = bmesh.ops.create_uvsphere(bm, u_segments=sides, v_segments=6, radius=r)
+        bmesh.ops.translate(bm, vec=q, verts=g['verts'])
+
+
+def pleated_floor_lamp(bpy, name, p, kit):
+    """A floor lamp with a pleated linen shade (S1): a weighted disc, a brass pole, the shade `shade_r` [bottom, top]
+    over `shade_h`, its centre at `height`; the bulb (the shot's lamp) at the shade's centre. `position` [x, y, z]."""
+    x, y, z0 = p['position']; H = p.get('height', 1.42); r0, r1 = p.get('shade_r', [0.24, 0.16]); sh = p.get('shade_h', 0.30)
+    objs = []
+    bm = bmesh.new(); _lathe(bm, [(0.16, 0), (0.165, 0.008), (0.15, 0.022), (0.02, 0.026)], cap_top=True)
+    objs.append(obj(bpy, name + '-base', bm, mat(bpy, name + '-iron', '#2A2724', 0.45, metal=0.8)))
+    bm = bmesh.new(); _lathe(bm, [(0.009, 0.025), (0.009, H - 0.04), (0.012, H - 0.03)], cap_top=True, seg=16)
+    objs.append(obj(bpy, name + '-pole', bm, mat(bpy, name + '-brass', '#8C6A3A', 0.35, metal=1.0)))
+    bm = bmesh.new(); seg = 192; n = 36; rings = []
+    for j in range(9):
+        t = j / 8; zz = H - sh / 2 + sh * t; rr = r0 + (r1 - r0) * t
+        rings.append([bm.verts.new(((rr * (1 + 0.035 * abs(math.sin(math.pi * n * k / seg)))) * math.cos(2 * math.pi * k / seg),
+                                    (rr * (1 + 0.035 * abs(math.sin(math.pi * n * k / seg)))) * math.sin(2 * math.pi * k / seg), zz)) for k in range(seg)])
+    for a_, b_ in zip(rings, rings[1:]):
+        for k in range(seg):
+            bm.faces.new([a_[k], a_[(k + 1) % seg], b_[(k + 1) % seg], b_[k]])
+    sm = mat(bpy, name + '-linen', p.get('color', '#EFE3CC'), 0.85, transmission=0.55, ior=1.3, noise_bump=0.15)
+    objs.append(obj(bpy, name + '-shade', bm, sm))
+    bm = bmesh.new(); g = bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=0.03)
+    bmesh.ops.translate(bm, vec=Vector((0, 0, H)), verts=g['verts'])
+    objs.append(obj(bpy, name + '-bulb', bm, mat(bpy, name + '-frost', '#F4EEE4', 0.35, transmission=1.0)))
+    for o in objs:
+        o.location += Vector((x, y, z0))
+    return objs
+
+
+def mushroom_lamp(bpy, name, p, kit):
+    """A small mushroom table lamp (S1, on the record wall's top): an opal dome `r` on a short stem; the bulb (the
+    shot's lamp) under the dome at `bulb_z` (default 0.17) above `position`."""
+    r = p.get('r', 0.13); objs = []
+    bm = bmesh.new(); _lathe(bm, [(0.065, 0), (0.07, 0.012), (0.05, 0.022), (0.022, 0.03), (0.02, 0.15), (0.03, 0.16)], cap_top=True)
+    col = p.get('color', '#5E8A6A')
+    objs.append(obj(bpy, name + '-stem', bm, mat(bpy, name + '-glaze', col, 0.25, coat=0.5)))
+    bm = bmesh.new()
+    prof = [(r * math.cos(a), 0.15 + r * 0.75 * math.sin(a)) for a in [math.pi / 2 * (1 - k / 16) for k in range(17)]][::-1]
+    prof = [(max(q[0], 0.0), q[1]) for q in prof]
+    _lathe(bm, [(r, 0.15)] + [q for q in prof[1:]])
+    objs.append(obj(bpy, name + '-dome', bm, mat(bpy, name + '-opal', '#F2E9DA', 0.35, transmission=0.6, sss=0.4, sss_radius=0.02)))
+    for o in objs:
+        o.location += Vector(p['position'])
+    return objs
+
+
+def hanging_plant(bpy, name, p, kit):
+    """A plant in a hanging pot: three cords from a ceiling hook at `hook` [x, y, z] to the pot's rim, its foot at
+    `pot_z`; a clump from a Poly Haven pack (`model`, `keep`, `scale`) on its soil."""
+    hx, hy, hz = p['hook']; pz = p['pot_z']; r = 0.11; h = 0.12
+    objs = []
+    bm = bmesh.new(); _lathe(bm, [(r * 0.62, 0), (r * 0.66, 0.006), (r, h), (r - 0.006, h)], cap_top=False)
+    objs.append(obj(bpy, name + '-pot', bm, mat(bpy, name + '-ceramic', p.get('color', '#E8E2D6'), 0.4, coat=0.3)))
+    bm = bmesh.new(); g = bmesh.ops.create_circle(bm, cap_ends=True, radius=r - 0.008, segments=32)
+    bmesh.ops.translate(bm, vec=Vector((0, 0, h - 0.015)), verts=g['verts'])
+    objs.append(obj(bpy, name + '-soil', bm, mat(bpy, name + '-soil', '#2A2018', 0.95)))
+    for o in objs:
+        o.location = Vector((hx, hy, pz))
+    cb = bmesh.new()
+    for k in range(3):
+        a = 2 * math.pi * k / 3
+        _tube_path(cb, [(hx, hy, hz - 0.01), (hx + r * 0.98 * math.cos(a), hy + r * 0.98 * math.sin(a), pz + h - 0.005)], 0.0018, 6)
+    g = bmesh.ops.create_uvsphere(cb, u_segments=8, v_segments=6, radius=0.008)
+    bmesh.ops.translate(cb, vec=Vector((hx, hy, hz - 0.008)), verts=g['verts'])
+    objs.append(obj(bpy, name + '-cords', cb, mat(bpy, name + '-jute', '#B59C74', 0.9)))
+    objs += asset_part(bpy, name + '-plant', {'model': p['model'], 'keep': p.get('keep', [0]), 'scale': p.get('scale', 1.0),
+                                             'position': [hx, hy, pz + h - 0.015], 'rotate': p.get('rotate', 0.0)}, kit)
+    return objs
+
+
+def wood_armchair(bpy, name, p, kit):
+    """A plain bent-wood armchair (S1): turned legs, a seat with a fabric cushion, arms and a curved back rail, all in
+    honey wood; `position` [x, y] its foot's centre, `rotate` (0 faces -y), `cushion` colour."""
+    wood = mat(bpy, name + '-wood', p.get('wood', '#9A6A3E'), 0.45, coat=0.25)
+    W, D, SH = 0.56, 0.54, 0.40; r = 0.016
+    bm = bmesh.new()
+    for sx in (-1, 1):
+        _tube_path(bm, [(sx * W / 2 * 0.92, -D / 2 * 0.9, 0.0), (sx * W / 2 * 0.95, -D / 2 * 0.92, SH - 0.02), (sx * W / 2 * 0.98, -D / 2 * 0.85, 0.60),
+                        (sx * W / 2 * 0.98, 0.0, 0.62), (sx * W / 2 * 0.96, D / 2 * 0.8, 0.64)], r)                     # front leg up to the arm
+        _tube_path(bm, [(sx * W / 2 * 0.90, D / 2 * 0.95, 0.0), (sx * W / 2 * 0.92, D / 2 * 0.85, SH - 0.02), (sx * W / 2 * 0.94, D / 2 * 0.98, 0.80)], r)  # back post
+    arc = [(W / 2 * 0.94 * math.cos(a), D / 2 * 0.98 + 0.06 * math.sin(a), 0.76 + 0.03 * math.sin(a)) for a in [math.pi * k / 12 for k in range(13)]]
+    _tube_path(bm, arc, 0.022)                                                                         # the back rail
+    _tube_path(bm, [(-W / 2 * 0.95, -D / 2 * 0.9, 0.14), (W / 2 * 0.95, -D / 2 * 0.9, 0.14)], 0.01)
+    _tube_path(bm, [(-W / 2 * 0.9, D / 2 * 0.88, 0.14), (W / 2 * 0.9, D / 2 * 0.88, 0.14)], 0.01)
+    _rbox(bm, (W * 0.95, D * 0.92, 0.03), (0, 0, SH - 0.015), 0.01, 2)                                 # the seat
+    objs = [obj(bpy, name + '-frame', bm, wood)]
+    cb = bmesh.new(); _rbox(cb, (W * 0.86, D * 0.82, 0.07), (0, -0.01, SH + 0.035), 0.03, 3)
+    for v in cb.verts:
+        if v.co.z > SH + 0.05:
+            v.co.z -= 0.012 * math.exp(-(v.co.x ** 2 + v.co.y ** 2) / 0.03)
+    objs.append(obj(bpy, name + '-cushion', cb, mat(bpy, name + '-cover', p.get('cushion', '#2E4A7A'), 0.85, sheen=0.4, noise_bump=0.3)))
+    return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
+
+
+def open_book(bpy, name, p, kit):
+    """A book left open, face up: two page blocks bowed a little, the cover under them; `position` [x, y, z], `rotate`."""
+    w, h, t = p.get('size', [0.15, 0.22, 0.012])
+    _, sp, pg = _book_mats(bpy)
+    objs = []
+    cb = bmesh.new(); _rbox(cb, (2 * w + 0.01, h + 0.006, 0.002), (0, 0, 0.001), 0.0, 1)
+    objs.append(obj(bpy, name + '-cover', cb, mat(bpy, name + '-cloth', p.get('color', '#5B2C24'), 0.6), smooth=False))
+    for s in (-1, 1):
+        bm = bmesh.new(); g = bmesh.ops.create_grid(bm, x_segments=12, y_segments=2, size=0.5)
+        for v in g['verts']:
+            u = v.co.x + 0.5
+            v.co = Vector((s * (0.004 + u * w), v.co.y * h, 0.002 + t * 0.5 + t * 0.6 * math.sin(math.pi * min(1.0, u * 1.4)) * (1 - u * 0.4)))
+        uv = bm.loops.layers.uv.verify()
+        for f in bm.faces:
+            for l in f.loops:
+                l[uv].uv = (abs(l.vert.co.x) * 6, l.vert.co.y * 6)
+        objs.append(obj(bpy, f'{name}-pages{s}', bm, mat(bpy, f'{name}-paper{s}', '#ECE4D2', 0.85)))
+        sb = bmesh.new(); _rbox(sb, (w, h, t * 0.5), (s * (0.004 + w / 2), 0, 0.002 + t * 0.25), 0.0, 1)
+        objs.append(obj(bpy, f'{name}-block{s}', sb, pg, smooth=False))
+    for o in objs:
+        o.rotation_euler.z = math.radians(p.get('rotate', 0.0)); o.location = Vector(p['position'])
+    return objs
+
+
+def discs(bpy, name, p, kit):
+    """LPs out of their sleeves, lying flat: `count` black discs with paper labels at `position` [x, y, z], fanned."""
+    rnd = random.Random(p.get('seed', 5)); objs = []
+    vinyl = mat(bpy, name + '-vinyl', '#0C0C0C', 0.22, coat=0.6)
+    for k in range(p.get('count', 2)):
+        bm = bmesh.new(); _lathe(bm, [(0.1505, 0), (0.1505, 0.0018), (0.0035, 0.0018)], seg=96)
+        lb = bmesh.new(); _lathe(lb, [(0.05, 0.00185), (0.0035, 0.00185)], seg=48)
+        lab = mat(bpy, f'{name}-label{k}', rnd.choice(['#D9C9A8', '#B33A2C', '#E9E2D2', '#2F5D7C']), 0.6)
+        o1 = obj(bpy, f'{name}-{k}', bm, vinyl); o2 = obj(bpy, f'{name}-{k}-label', lb, lab)
+        off = Vector((rnd.uniform(-0.06, 0.06), rnd.uniform(-0.06, 0.06), k * 0.0020))
+        for o in (o1, o2):
+            o.location = Vector(p['position']) + off
+        objs += [o1, o2]
+    return objs
