@@ -98,7 +98,7 @@ CON_Y = SHELF_Y - 0.015 - CON['d'] / 2
 SOFA = (0.55, -1.05)
 TABLE = (0.35, 0.05)
 LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
-FLOOR_LAMP = (-0.82, -1.32)                             # the pleated floor lamp at the sofa's end
+FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp at the sofa's right end (out of W1's frame)
 CHAIR_W = (-1.42, 1.05)                                 # the wood armchair by the window
 HOOK = (-1.72, 1.62)                                    # the hanging plant's ceiling hook
 SIDE_TOP = 0.5507                                       # side_table_01's top
@@ -138,7 +138,13 @@ def gallery():
             f('print-ink.jpg', [0.50, 0.62], 'R', -1.38, 1.60, '#E9E4DA', 0.05, 0.022),
             f('cover-05.png', [0.30, 0.30], 'R', -1.38, 1.04),
             f('poster-1.jpg', [0.50, 0.70], 'L', -1.45, 1.55),
-            f('cover-02.png', [0.30, 0.30], 'L', -0.78, 1.78), f('cover-09.png', [0.30, 0.30], 'L', -0.78, 1.38)]
+            f('cover-02.png', [0.30, 0.30], 'L', -0.78, 1.78), f('cover-09.png', [0.30, 0.30], 'L', -0.78, 1.38),
+            # the front wall, seen from W2: a cluster above where the sofa looks back
+            ext('framed', image='poster-0.jpg', size=[0.60, 0.80], moulding=0.025, color='#2A2420', position=[0.10, Y0, 1.62], rotate=180),
+            ext('framed', image='cover-06.png', size=[0.34, 0.34], moulding=0.016, color=blk, position=[0.62, Y0, 1.85], rotate=180),
+            ext('framed', image='cover-12.png', size=[0.34, 0.34], moulding=0.016, color=blk, position=[0.62, Y0, 1.42], rotate=180),
+            ext('framed', image='mag-05.jpg', size=[0.30, 0.40], moulding=0.02, color='#6B4A2C', mount=0.03, position=[-0.42, Y0, 1.78], rotate=180),
+            ext('framed', image='print-ink.jpg', size=[0.40, 0.50], moulding=0.02, color='#E9E4DA', mount=0.04, position=[-0.42, Y0, 1.25], rotate=180)]
 
 
 def speakers_room():
@@ -185,9 +191,9 @@ def speakers_room():
     # the sofa, its cushions and throw
     sx, sy = SOFA
     P += [ext('sofa', position=[sx, sy], rotate=180, w=2.05, d=0.92, seat=0.44, back=0.80, fabric='poly_wool_herringbone', tint='#5E5A50', seed=3, z=0.009),
-          ext('cushion', image='kilim', size=[0.46, 0.46, 0.15], position=[sx + 0.72, sy - 0.20, 0.62], rotate=[72, 0, 180 + 8]),
-          ext('cushion', image='kilim', size=[0.42, 0.42, 0.14], position=[sx - 0.70, sy - 0.22, 0.61], rotate=[70, 0, 180 - 14], uv_scale=(0.7, 0.4)),
-          ext('cushion', image='rug-b', size=[0.40, 0.40, 0.13], position=[sx - 0.25, sy - 0.24, 0.60], rotate=[74, 0, 180 + 4], uv_scale=(0.35, 0.35)),
+          ext('cushion', image='kilim', size=[0.46, 0.46, 0.15], position=[sx + 0.70, sy + 0.04, 0.62], rotate=[72, 0, 180 + 8]),
+          ext('cushion', image='kilim', size=[0.42, 0.42, 0.14], position=[sx - 0.68, sy + 0.03, 0.61], rotate=[70, 0, 180 - 14], uv_scale=(0.7, 0.4)),
+          ext('cushion', image='rug-b', size=[0.40, 0.40, 0.13], position=[sx - 0.22, sy + 0.02, 0.60], rotate=[74, 0, 180 + 4], uv_scale=(0.35, 0.35)),
           ext('throw', x0=sx - 0.62, w=0.78, edge=sy - 0.46, top=0.80 + 0.009 + 0.001, on=0.17, drop=0.34, r=0.05, image='kilim',
               uv_scale=(1.5, 1.5), seed=7)]
     # the low table, cluttered: records out of their sleeves, sleeves, magazines, a mug, a glass, the candle, the salt lamp
@@ -281,7 +287,7 @@ def cables(cy, top):
             dict(k, points=[[0.66, yb, 0.0035], [0.95, yb - 0.02, 0.0035], [1.10, CON_Y - 0.08, 0.0035], [1.16, Y1 - 0.30, 0.03]]),
             dict(wht, points=[[-0.60, cy - CON['d'] / 2 + 0.01, 0.0035], [-0.78, cy - 0.32, 0.003], [-1.05, 0.9, 0.003], [-1.6, 0.4, 0.003],
                               [X0 + 0.03, 0.15, 0.003]]),
-            dict(wht, points=[[FLOOR_LAMP[0], FLOOR_LAMP[1], 0.003], [FLOOR_LAMP[0] - 0.4, FLOOR_LAMP[1] - 0.5, 0.003], [X0 + 0.03, -2.1, 0.003]]),
+            dict(wht, points=[[FLOOR_LAMP[0], FLOOR_LAMP[1], 0.003], [FLOOR_LAMP[0] + 0.2, FLOOR_LAMP[1] - 0.45, 0.003], [X1 - 0.03, -2.2, 0.003]]),
             dict(wht, points=[[LAMP_TABLE[0] + 0.02, LAMP_TABLE[1] + 0.1, 0.55], [LAMP_TABLE[0] - 0.05, LAMP_TABLE[1] + 0.2, 0.003],
                               [X0 + 0.03, LAMP_TABLE[1] + 0.45, 0.003]])]
 
@@ -338,8 +344,8 @@ def corner():
     # the rug, the hoop chair with its cushion and a kilim cushion, the side table with the Core, books and a mug
     cx, cy = CHAIR
     P += [ext('rug', image='rug-b', size=[1.6, 2.4], position=[1.05, 1.05], rotate=12, t=0.007, ripple=0.004, seed=8, fringe=0.05),
-          ext('hoop_chair', position=[cx, cy], rotate=-100, R=0.48, tilt=38, seat=0.40, cushion='#DDD2BC', seed=5),
-          ext('cushion', image='kilim', size=[0.40, 0.40, 0.13], position=[cx - 0.10, cy + 0.10, 0.62], rotate=[60, 0, -100 - 180 + 20], uv_scale=(0.6, 0.6))]
+          ext('hoop_chair', position=[cx - 0.20, cy - 0.05], rotate=60, R=0.48, tilt=38, seat=0.40, cushion='#DDD2BC', seed=5),
+          ext('cushion', image='kilim', size=[0.40, 0.40, 0.13], position=[cx - 0.36, cy - 0.12, 0.58], rotate=[55, 0, 60 + 180], uv_scale=(0.6, 0.6))]
     # life low down (C4): books on the floor, a basket of magazines, a second plant by the bookcase
     P += [ext('books', mode='stack', start=[0.25, 0.95, 0.0080], count=5, seed=361),
           asset('wicker_basket_01', -0.05, 1.95, 15.0, 0.0, 0.7),
@@ -349,13 +355,13 @@ def corner():
     P += [asset('side_table_01', sx, sy, 8.0, 0.0),
           ext('books', mode='stack', start=[sx + 0.02, sy - 0.48, 0.0005], count=4, seed=341),
           ext('mug', position=[sx + 0.15, sy - 0.12, SIDE_TOP + 0.0005], fill=0.06, rotate=120, color='#C9B79A'),
-          ext('open_book', position=[sx + 0.10, sy + 0.12, SIDE_TOP + 0.0005], rotate=0, color='#3A4A5C'),
+          ext('open_book', position=[sx + 0.13, sy + 0.12, SIDE_TOP + 0.0005], rotate=0, color='#3A4A5C', size=[0.13, 0.20, 0.012]),
           asset('round_spectacles', sx + 0.02, sy - 0.18, 10.0, SIDE_TOP + 0.0005, 1.0),
           shots._family(cores=[('fog', sx - 0.13, sy - 0.08, SIDE_TOP, 0.0)])]
     # the big-leaved plant behind the Core, in the corner, so the bare ball throws its leaves up the walls
     P += potted('pachira_aquatica_01', [6, 7], 1.42, Y1 - 0.33, 0.0, 1.9, 1.15)
     # a low leafy plant right by the Core, its leaves at the ball's height, so the shadows are big on the wall behind
-    P += [asset('potted_plant_02', X1 - 0.24, Y1 - 0.27, 200.0, 0.0, 1.0)]
+    P += [asset('potted_plant_02', X1 - 0.22, 1.60, 200.0, 0.0, 1.0)]
     # the window's curtains, half drawn; the radiator under it; the low cabinet with a small hi-fi and records, in shadow
     P += [{'kind': 'curtain', 'position': [X1 - 0.09, CWIN['along'] - 0.72], 'rotate_z': 90, 'size': [0.62, 2.78], 'folds': 7,
            'depth': 0.04, 'color': '#5B4A3C', 'translucent': 0.25},
