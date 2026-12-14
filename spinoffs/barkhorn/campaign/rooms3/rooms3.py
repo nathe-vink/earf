@@ -31,7 +31,7 @@ PROOF = dict(samples=48, adaptive=0.02)
 SIZE = (960, 640)
 TINT = 'ember'
 WINDOW = {'wall': 'left', 'along': 0.55, 'sill': 0.62, 'size': [1.10, 2.05], 'mullions': [1, 2], 'frame_w': 0.05, 'frame_d': 0.07}
-SKY_DUSK = {'kind': 'gradient', 'zenith': '#24345E', 'horizon': '#B27E5C', 'ground': '#1B1D24', 'strength': 0.06}
+SKY_DUSK = {'kind': 'gradient', 'zenith': '#24345E', 'horizon': '#B27E5C', 'ground': '#1B1D24', 'strength': 0.015}
 SKY_NIGHT = {'kind': 'gradient', 'zenith': '#0B1430', 'horizon': '#1D2E5C', 'ground': '#0A0C12', 'strength': 0.12}
 
 
@@ -70,7 +70,7 @@ def shell(window=WINDOW, wall='#D9CFBF'):
     s['materials'] = {k: v for k, v in s.get('materials', {}).items() if k != 'sweep'}
     s['size'] = list(SIZE)
     s['render'] = {**s['render'], 'caustics_refractive': True, 'caustics_reflective': True, 'samples': 48, 'adaptive': 0.02,
-                   'denoise': True, 'clamp': 0, 'view': 'AgX', 'look': 'AgX - Base Contrast', 'exposure': 5.6,
+                   'denoise': True, 'clamp': 0, 'view': 'AgX', 'look': 'AgX - Base Contrast', 'exposure': 6.0,
                    'white_balance_k': 3400, 'white_balance_tint': 0.0, 'filter_glossy': 0.0}
     s['lights'] = {}
     return s
