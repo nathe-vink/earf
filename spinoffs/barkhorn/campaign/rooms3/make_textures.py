@@ -321,8 +321,8 @@ def woven(seed=51):
     nr = np.random.default_rng(seed); W, H = 2048, 768
     yy, xx = np.mgrid[0:H, 0:W].astype(float)
     p = 40.0
-    s1 = (np.abs(((xx + yy) % p) - p / 2) < p * 0.22)
-    s2 = (np.abs(((xx - yy) % p) - p / 2) < p * 0.22)
+    s1 = (np.abs(((xx + yy) % p) - p / 2) < p * 0.12)          # flat strips with open diamonds between
+    s2 = (np.abs(((xx - yy) % p) - p / 2) < p * 0.12)
     over = (((xx + yy) // p + (xx - yy) // p) % 2 == 0)
     strip = s1 | s2
     shade = np.where(s1 & s2, np.where(over, 1.0, 0.82), np.where(s1, 0.92, 0.88))

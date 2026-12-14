@@ -379,7 +379,7 @@ def woven_lamp(bpy, name, p, kit):
     bmesh.ops.translate(bm, vec=Vector((0, 0, bulb_z)), verts=r['verts'])
     objs.append(obj(bpy, name + '-bulb', bm, mat(bpy, name + '-frost', '#F4EEE4', 0.35, transmission=1.0, ior=1.45)))
     bm = bmesh.new()
-    _lathe(bm, [(sr0, sz0), (sr1, sz0 + sh)], seg=64, uv=(1.2, 0.9))     # about 60 diamonds round: the weave reads
+    _lathe(bm, [(sr0, sz0), (sr1, sz0 + sh)], seg=64, uv=(0.6, 0.45))    # about 30 open diamonds round: the bulb throws them on the walls
     m = mat(bpy, name + '-weave', image=os.path.join(TEX, 'woven.png'), alpha=True, rough=0.8, uv_scale=(1, 1))
     m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value = 0.0
     sh_o = obj(bpy, name + '-shade', bm, m)

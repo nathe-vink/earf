@@ -31,7 +31,7 @@ PROOF = dict(samples=48, adaptive=0.02)
 SIZE = (960, 640)
 TINT = 'ember'
 WINDOW = {'wall': 'left', 'along': 0.55, 'sill': 0.62, 'size': [1.10, 2.05], 'mullions': [1, 2], 'frame_w': 0.05, 'frame_d': 0.07}
-SKY_DUSK = {'kind': 'gradient', 'zenith': '#24345E', 'horizon': '#B27E5C', 'ground': '#1B1D24', 'strength': 0.22}
+SKY_DUSK = {'kind': 'gradient', 'zenith': '#24345E', 'horizon': '#B27E5C', 'ground': '#1B1D24', 'strength': 0.06}
 SKY_NIGHT = {'kind': 'gradient', 'zenith': '#0B1430', 'horizon': '#1D2E5C', 'ground': '#0A0C12', 'strength': 0.12}
 
 
@@ -203,7 +203,7 @@ def speakers_room():
         P += crate(cx_, SHELF_Y - 0.22, rz, 40 + k)
     P += [ext('books', mode='stack', start=[1.62, -0.45, 0.0005], count=9, seed=21),
           ext('books', mode='stack', start=[-1.05, 0.25, 0.0145], count=5, seed=22),
-          ext('books', mode='stack', start=[0.62, SHELF_Y + 0.12, SHELF_TOP + 0.0005], count=4, seed=23),
+          ext('books', mode='stack', start=[-0.48, SHELF_Y + 0.14, SHELF_TOP + 0.0005], count=4, seed=23),
           asset('boombox', 1.62, -1.35, -20.0, 0.0, 1.0),
           asset('Ottoman_01', -1.15, -0.95, 15.0, 0.0115, 1.0)]
     P += cables(cy, top)
@@ -211,7 +211,7 @@ def speakers_room():
     sxl, syl = SALT
     s['lights'] = {
         'woven-bulb': {'type': 'point', 'position': [lx + 0.02, ly + 0.02, SIDE_TOP + 0.0005 + 0.33], 'power_w': round(350 * LM_W, 4), 'color': 2400,
-                       'radius_m': 0.022},
+                       'radius_m': 0.006},
         'salt-bulb': {'type': 'point', 'position': [sxl, syl, top + 0.0005 + 0.04 + 0.08], 'power_w': round(20 * LM_W, 4), 'color': 2200, 'radius_m': 0.012}}
     s['sky'] = dict(SKY_DUSK)
     return s
