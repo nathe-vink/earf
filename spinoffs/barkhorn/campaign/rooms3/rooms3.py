@@ -180,8 +180,8 @@ def speakers_room():
           asset('ceramic_vase_01', -0.28, MUSH[1], 20.0, SHELF_TOP + 0.0005, 0.55),
           asset('potted_plant_01', 0.10, MUSH[1], 0.0, SHELF_TOP + 0.0005, 0.62),
           asset('ceramic_vase_03', 0.86, MUSH[1], 0.0, SHELF_TOP + 0.0005, 0.45)]
-    P += potted('fern_02', [0], -0.95, MUSH[1], SHELF_TOP + 0.0005, 0.9, 0.7)
-    P += potted('anthurium_botany_01', [4], 0.52, MUSH[1], SHELF_TOP + 0.0005, 0.8, 0.9)
+    P += potted('fern_02', [0], -0.95, 2.46, SHELF_TOP + 0.0005, 0.9, 0.6, rot=0)
+    P += potted('anthurium_botany_01', [4], 0.52, 2.43, SHELF_TOP + 0.0005, 0.8, 0.9, rot=0)
     P += gallery()
     # the window's leaded upper lights and the radiator under it
     P += [ext('leaded', x=X0, along=WINDOW['along'], sill=WINDOW['sill'], size=WINDOW['size'], cols=4, rows=3, upper=0.32,
@@ -226,12 +226,12 @@ def speakers_room():
     # the wood armchair by the window, a cushion on it
     P += [ext('wood_armchair', position=list(CHAIR_W), rotate=70, cushion='#2E4A7A', z=0.007)]
     # plants at three heights: the floor, the cube wall's top (above), hanging from the ceiling
-    P += potted('pachira_aquatica_01', [6, 7], -1.85, -0.40, 0.0, 1.8, 1.0)
-    P += [asset('potted_plant_02', 2.02, 0.15, 30.0, 0.0, 1.3), asset('potted_plant_01', 2.02, -0.85, 70.0, 0.0, 1.05),
-          asset('potted_plant_02', -2.00, 1.72, 120.0, 0.0, 0.85)]                    # round 4: a floor plant at W1's left edge, clear of the toed-in cabinet
+    P += potted('pachira_aquatica_01', [6, 7], -1.70, -0.40, 0.0, 1.8, 1.0, rot=0)
+    P += [asset('potted_plant_02', 1.77, 0.15, 0.0, 0.0, 1.3), asset('potted_plant_01', 1.92, -0.85, 0.0, 0.0, 1.05),
+          asset('potted_plant_02', -1.93, 1.65, 0.0, 0.0, 0.85)]                    # round 4: a floor plant at W1's left edge, clear of the toed-in cabinet
     P += potted('calathea_orbifolia_01', [0], -0.62, -1.75, 0.0, 1.3, 1.0)
-    P += potted('anthurium_botany_01', [2], 2.0, -2.35, 0.0, 1.3, 1.0)
-    P += potted('fern_02', [2], -2.0, -2.2, 0.0, 1.1, 1.0)
+    P += potted('anthurium_botany_01', [4], 1.93, -2.35, 0.0, 1.3, 1.0, rot=0)
+    P += potted('fern_02', [2], -1.79, -2.2, 0.0, 1.1, 1.0, rot=0)
     P += [ext('hanging_plant', hook=[HOOK[0], HOOK[1], H], pot_z=1.86, model='fern_02', keep=[1], scale=1.1)]
     # density: crates at the cube wall's foot beside the console, LP and book stacks on the floor, a boombox, cables
     for k, (cx_, rz) in enumerate(((-0.92, 3.0), (0.92, -4.0))):
@@ -272,13 +272,14 @@ def speakers_room():
     return s
 
 
-def potted(model, keep, x, y, z, pot_s, plant_s):
-    """A clump from a pack, in a clay pot on its soil: planter_pot_clay is 0.22 tall, 0.27 across."""
+def potted(model, keep, x, y, z, pot_s, plant_s, rot=None):
+    """A clump from a pack, in a clay pot on its soil: planter_pot_clay is 0.22 tall, 0.27 across. `rot` 0 for a plant
+    placed by a wall by its measured extents (round 4: some clumps had passed through the walls)."""
     soil = z + 0.20 * pot_s
     return [asset('planter_pot_clay', x, y, 0.0, z, pot_s),
             {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.117 * pot_s, 'height': 0.004, 'position': [x, y, soil - 0.004],
              'material': 'plain', 'color': '#2A2018', 'roughness': 0.95},
-            ext('asset_part', model=model, keep=keep, position=[x, y, soil], scale=plant_s, rotate=(x * 97) % 360)]
+            ext('asset_part', model=model, keep=keep, position=[x, y, soil], scale=plant_s, rotate=(x * 97) % 360 if rot is None else rot)]
 
 
 def crate(x, y, rz, seed):
@@ -331,7 +332,7 @@ def w2():
 CWIN = {'wall': 'right', 'along': -0.15, 'sill': 0.70, 'size': [1.15, 1.85], 'mullions': [1, 1], 'frame_w': 0.05, 'frame_d': 0.07}
 CHAIR = (0.78, 1.55)
 ARM, ARM_RZ = (0.95, 1.62), -35.0                       # round 4: the soft armchair, its right arm by the side table
-STAND = (1.92, 1.95)                                    # the side table at the chair's right arm, the Core on it
+STAND = (1.92, 1.78)                                    # the side table at the chair's right arm, the Core on it
 BOOKCASE = {'x0': -0.40, 'x1': 1.06, 'd': 0.30, 'h': 0.78}
 
 
@@ -360,8 +361,8 @@ def corner():
     P += [ext('framed', image='poster-0.jpg', size=[0.34, 0.44], moulding=0.02, color='#2A2420', mount=0.04,
               position=[0.05, yb - 0.035, top + 0.22], tilt=6.0),
           {'kind': 'kit', 'shape': 'ext', 'path': LIV, 'fn': 'water_glass', 'profile': [[0, 0], [0.045, 0], [0.05, 0.02], [0.05, 0.16], [0.04, 0.2]],
-           'wall': 0.004, 'base': 0.012, 'fill': 0.07, 'meniscus': 0.0015, 'segments': 96, 'position': [0.82, by, top]},
-          ext('twigs', position=[0.82, by, top + 0.013], stems=6, height=0.70, depth=4, seed=12),
+           'wall': 0.004, 'base': 0.012, 'fill': 0.07, 'meniscus': 0.0015, 'segments': 96, 'position': [0.82, yb - 0.012 - 0.062, top]},
+          ext('twigs', position=[0.82, yb - 0.012 - 0.062, top + 0.013], stems=6, height=0.70, depth=4, seed=12),
           ext('candle', position=[-0.0, by, top], r=0.03, h=0.11, lm=0) if False else None,
           ext('books', mode='stack', start=[0.45, by, top], count=3, seed=331)]
     P = [q for q in P if q]
@@ -371,9 +372,8 @@ def corner():
           # round 3: a soft armchair (C4's role, not mid-century), a kilim throw folded over its arm
           ext('sofa', position=list(ARM), rotate=ARM_RZ, w=0.98, d=0.90, seat=0.43, back=0.84, seats=1, fabric='rough_linen',
               tint='#D9CDB5', tint_mix=0.9, seed=6, z=0.007),
-          ext('cushion', image='kilim', size=[0.30, 0.72, 0.035],
-              position=[ARM[0] + 0.405 * math.cos(math.radians(ARM_RZ)), ARM[1] + 0.405 * math.sin(math.radians(ARM_RZ)), 0.60 + 0.007 + 0.016],
-              rotate=[0, 0, ARM_RZ], uv_scale=(0.7, 0.7))]
+          ext('arm_throw', position=[ARM[0], ARM[1], 0.007], rotate=ARM_RZ, x_in=0.33, x_out=0.49, top=0.60, r=0.06, drop=0.34, length=0.68,
+              y0=0.04, image='kilim', seed=9)]
     # life low down (C4): books on the floor, a basket of magazines, a second plant by the bookcase
     P += [ext('books', mode='stack', start=[0.25, 0.95, 0.0080], count=5, seed=361),
           asset('wicker_basket_01', -0.05, 1.95, 15.0, 0.0, 0.7),
@@ -387,9 +387,9 @@ def corner():
           asset('round_spectacles', sx + 0.02, sy - 0.18, 10.0, SIDE_TOP + 0.0005, 1.0),
           shots._family(cores=[('fog', sx - 0.13, sy - 0.10, SIDE_TOP, 0.0)])]
     # the big-leaved plant behind the Core, in the corner, so the bare ball throws its leaves up the walls
-    P += potted('pachira_aquatica_01', [6, 7], 1.78, Y1 - 0.30, 0.0, 1.9, 1.15)
+    P += potted('pachira_aquatica_01', [6, 7], X1 - 0.545, Y1 - 0.52, 0.0, 1.5, 1.0, rot=0)
     # a low leafy plant right by the Core, its leaves at the ball's height, so the shadows are big on the wall behind
-    P += [asset('potted_plant_02', X1 - 0.17, 1.22, 200.0, 0.0, 1.0)]   # hard by the right wall, the ball about 0.5 m back from its leaves
+    P += [asset('potted_plant_02', X1 - 0.36, 1.05, 0.0, 0.0, 1.0)]    # its leaves a centimetre off the right wall, the ball 0.6 m back
     # the window's curtains, half drawn; the radiator under it; the low cabinet with a small hi-fi and records, in shadow
     P += [{'kind': 'curtain', 'position': [X1 - 0.09, CWIN['along'] - 0.72], 'rotate_z': 90, 'size': [0.62, 2.78], 'folds': 7,
            'depth': 0.04, 'color': '#5B4A3C', 'translucent': 0.25},
@@ -406,7 +406,7 @@ def corner():
     # round 4: the house's light model (both caustics, clamp 0, filter_glossy 0, 32 bounces) with path guiding against the
     # Core's caustic speckle
     P.append(ext('path_guiding', training=128))
-    s['render'].update(exposure=5.7, samples=1024, clamp=0, caustics_reflective=True, caustics_refractive=True, filter_glossy=0.0,
+    s['render'].update(exposure=7.2, samples=1024, clamp=0, caustics_reflective=True, caustics_refractive=True, filter_glossy=0.0,
                        bounces=32, diffuse_bounces=32, glossy_bounces=32, transmission_bounces=32, transparent_bounces=32)
     return s
 

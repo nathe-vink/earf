@@ -1057,3 +1057,48 @@ def path_guiding(bpy, name, p, kit):
     cy.guiding_training_samples = int(p.get('training', 128))
     print('PATH_GUIDING on, training', cy.guiding_training_samples)
     return []
+
+
+def arm_throw(bpy, name, p, kit):
+    """A throw draped over a sofa or armchair's arm (the coordinator, 14 Dec: not a slab): the cloth lies across the
+    arm's top from `x_in` to the outer edge, rounds it (radius `r`), and hangs `drop` down the outer side, with soft
+    folds that deepen toward the hem, a sag where it leaves the arm, and a hem that is not straight. In the chair's own
+    frame (the arm's outer face at x = `x_out`, its top at z = `top`), `length` along y about `y0`; then placed by the
+    chair's `position` [x, y, z] and `rotate`. `image` the weave (kilim)."""
+    rnd = random.Random(p.get('seed', 9))
+    x_in, x_out, top, r = p.get('x_in', 0.33), p.get('x_out', 0.49), p.get('top', 0.60), p.get('r', 0.06)
+    drop, L, y0, t = p.get('drop', 0.32), p.get('length', 0.70), p.get('y0', 0.0), p.get('t', 0.006)
+    ca = x_out - r                                                      # the round's centre x
+    s_top = ca - x_in; s_rnd = math.pi / 2 * (r + t); s_all = s_top + s_rnd + drop
+    folds = [(rnd.uniform(2.0, 3.5), rnd.uniform(0, 6.28), rnd.uniform(0.012, 0.022)) for _ in range(3)]
+    def pt(s, v):
+        """The cloth's mid-surface at arc length s across, v along (-0.5..0.5)."""
+        y = y0 + v * L
+        if s <= s_top:
+            x, z = x_in + s, top + t / 2
+            z += 0.004 * math.sin(math.pi * s / s_top) * math.cos(v * 9)        # a little slack on top
+            return Vector((x, y, z))
+        if s <= s_top + s_rnd:
+            a = (s - s_top) / (r + t)
+            return Vector((ca + (r + t / 2) * math.sin(a), y, top - r + (r + t / 2) * math.cos(a)))
+        h = s - s_top - s_rnd; u = h / drop
+        x = x_out + t / 2
+        amp = sum(A * math.sin(f * 2 * math.pi * v + ph) for f, ph, A in folds) * u ** 1.3
+        x += abs(amp) + 0.012 * u ** 2                                         # folds stand off the arm, the hem swings out
+        sag = 0.035 * u * (1 - (2 * v) ** 2)                                   # the middle sags lower than the corners
+        hem = 0.02 * math.sin(v * 11 + 1.3) * u
+        return Vector((x, y, top - r - h - sag - hem))
+    nu, nv = 60, 48
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.new()
+    grid = [[bm.verts.new(pt(s_all * i / nu, j / nv - 0.5)) for j in range(nv + 1)] for i in range(nu + 1)]
+    for i in range(nu):
+        for j in range(nv):
+            f = bm.faces.new([grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]])
+            for lp, (a_, b_) in zip(f.loops, [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]):
+                lp[uvl].uv = (a_ / nu * s_all * 1.6, b_ / nv * L * 1.6)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    o = obj(bpy, name, bm, mat(bpy, name + '-weave', image=os.path.join(TEX, p.get('image', 'kilim') + '.jpg'), rough=0.85, sheen=0.4,
+                                 noise_bump=0.2))
+    sol = o.modifiers.new('cloth', 'SOLIDIFY'); sol.thickness = t; sol.offset = 0.0
+    o.matrix_world = Matrix.Translation(Vector(p['position'])) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z')
+    return [o]
