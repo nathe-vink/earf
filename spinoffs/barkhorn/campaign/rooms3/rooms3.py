@@ -447,7 +447,7 @@ def k2():
         elif q.get('model') == 'side_table_01':
             q['position'] = [tx, ty] + q['position'][2:]
         elif q.get('fn') == 'open_book':
-            q['position'] = [tx - 0.16, ty - 0.15, q['position'][2]]
+            q['off'] = True                                            # (06:11: a fragment at the frame's edge read as clutter)
         elif q.get('fn') == 'mug':
             q['position'] = [tx + 0.18, ty - 0.15, q['position'][2]]
         elif q.get('shape') == 'cylinder' and abs(q.get('radius', 0) - 0.05) < 1e-6 and q['position'][2] > 0.5:   # the coaster
