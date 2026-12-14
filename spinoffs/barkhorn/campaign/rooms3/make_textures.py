@@ -96,14 +96,17 @@ def rug(name, W, H, pal, seed):
             d.ellipse([x0 - o * 0.18, yy - o * 0.18, x0 + o * 0.18, yy + o * 0.18], fill=3)
             d.line([x0 + o * 0.8, yy - o * 0.8, x0 + o * 1.25, yy - o * 1.25], fill=6, width=2)
             d.line([x0 - o * 0.8, yy + o * 0.8, x0 - o * 1.25, yy + o * 1.25], fill=6, width=2)
-    # florets and tendrils strewn over the field, the way a hand-knotted field never sits empty
-    for _ in range(int(qw * qh / 900)):
-        x, y = rnd.uniform(b1 + 4, qw), rnd.uniform(b1 + 4, qh); r = rnd.uniform(2.5, 7)
-        c = rnd.choice([3, 4, 5, 6, 7])
-        if rnd.random() < 0.6:
-            d.ellipse([x - r, y - r, x + r, y + r], fill=c)
-        else:
-            a = rnd.uniform(0, 6.28); d.line([x, y, x + math.cos(a) * r * 3, y + math.sin(a) * r * 3], fill=c, width=2)
+    # a repeating floret between the lattice's diamonds (the critic, round 4: a random scatter read as a print); the
+    # colour shifts by row, as a weaver changes yarn, and the knot grain and abrash below give the pile its variation
+    for yy in range(b1 + cell, qh + cell, cell):
+        row = (yy - b1) // cell
+        for xx in range(b1 + cell, qw + cell, cell):
+            x0 = xx + ((cell // 2) if row % 2 else 0) - cell // 2; o = cell * 0.13
+            c = (3, 7, 4)[row % 3]
+            for a in range(4):
+                ax, ay = math.cos(a * math.pi / 2 + math.pi / 4) * o, math.sin(a * math.pi / 2 + math.pi / 4) * o
+                d.ellipse([x0 + ax - o * 0.45, yy + ay - o * 0.45, x0 + ax + o * 0.45, yy + ay + o * 0.45], fill=c)
+            d.ellipse([x0 - o * 0.35, yy - o * 0.35, x0 + o * 0.35, yy + o * 0.35], fill=6)
     # spandrel in the corner
     sp = int(W * 0.24)
     d.pieslice([b1 - sp, b1 - sp, b1 + sp, b1 + sp], 0, 90, fill=7)
@@ -123,8 +126,15 @@ def rug(name, W, H, pal, seed):
             r = mr * ring * (1 + 0.08 * math.cos(a * lob))
             pts.append((qw + math.cos(a) * r * 1.0, qh + math.sin(a) * r * 1.35))
         d.polygon([(qw, qh)] + pts, fill=fill)
-    # pendants on the long axis
-    d.polygon([(qw, qh - mr * 1.55), (qw - mr * 0.18, qh - mr * 1.30), (qw, qh - mr * 1.15)], fill=4)
+    # pendants on the long axis, drawn whole beyond the medallion's outline (its top at about mr * 1.46): a lobed drop with
+    # a dark outline, a gold body and an ivory heart, and a finial (the critic, round 4: a flat rhombus pasted across it)
+    top = mr * 1.47
+    for grow, fill in ((1.0, 6), (0.82, 4), (0.42, 3)):
+        h0, h1, wd = top + mr * 0.04 * (1 - grow), top + mr * 0.40 * grow + mr * 0.04 * (1 - grow), mr * 0.16 * grow
+        mid = (h0 + h1) / 2
+        d.polygon([(qw, qh - h1), (qw - wd * 0.55, qh - mid - (h1 - h0) * 0.22), (qw - wd, qh - mid),
+                   (qw - wd * 0.55, qh - mid + (h1 - h0) * 0.22), (qw, qh - h0)], fill=fill)
+    d.ellipse([qw - mr * 0.05, qh - top - mr * 0.52, qw + mr * 0.05, qh - top - mr * 0.42], fill=6)
     qa = np.asarray(q)
     full = np.zeros((H, W), np.uint8)
     full[:qh, :qw] = qa; full[:qh, W - qw:] = qa[:, ::-1]

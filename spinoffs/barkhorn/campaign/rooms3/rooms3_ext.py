@@ -163,6 +163,11 @@ def asset_part(bpy, name, p, kit):
     bpy.context.view_layer.update()
     lo2, hi2 = _bbox_many(keep)
     print('ASSET_PART kept', [o.name for o in keep], 'world', [round(v, 3) for v in lo2], [round(v, 3) for v in hi2])
+    if p.get('subsurf'):                    # (the critic, round 4: a big leaf near the lens showed a faceted outline)
+        for o in [c for k in keep for c in [k] + list(k.children_recursive)]:
+            if o.type == 'MESH' and p.get('subsurf_match', 'leaves') in o.name.lower():
+                m = o.modifiers.new('smooth', 'SUBSURF'); m.levels = m.render_levels = p['subsurf']
+                print('ASSET_PART subsurf', o.name, len(o.data.polygons))
     return [root] + [c for o in keep for c in [o] + list(o.children_recursive)]
 
 
@@ -277,8 +282,14 @@ def sofa(bpy, name, p, kit):
     for k in range(ns):                                                                # seat cushions, sat on
         bm = bmesh.new(); cx = -W / 2 + arm + sw * (k + 0.5)
         _rbox(bm, (sw - 0.012, D - 0.24, SH - 0.09 - base_h + 0.02), (cx, -0.10, 0.09 + base_h + (SH - 0.09 - base_h + 0.02) / 2 - 0.01), 0.045, 4)
-        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=2, use_grid_fill=True)
-        _sag(bm.verts, cx + rnd.uniform(-0.08, 0.08), -0.1, SH + 0.01, rnd.uniform(0.02, 0.035), rnd)
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=p.get('cuts', 2), use_grid_fill=True)
+        _sag(bm.verts, cx + rnd.uniform(-0.08, 0.08), -0.1, SH + 0.01, p.get('sag', rnd.uniform(0.02, 0.035)), rnd)
+        if p.get('seam'):                  # (the critic, round 4) the cushion tucked down where it meets the back: a crease
+            yb_ = -0.10 + (D - 0.24) / 2
+            for v in bm.verts:
+                if v.co.z > SH - 0.04:
+                    v.co.z -= p['seam'] * math.exp(-((v.co.y - yb_) ** 2) / 0.0012)
+                    v.co.y -= p['seam'] * 0.5 * math.exp(-((v.co.y - yb_) ** 2) / 0.0012)
         objs.append(obj(bpy, f'{name}-seat{k}', bm, fab))
     for k in range(ns):                                                                # back cushions, slumped
         bm = bmesh.new(); cx = -W / 2 + arm + sw * (k + 0.5)
@@ -373,7 +384,8 @@ def woven_lamp(bpy, name, p, kit):
     bm = bmesh.new()
     _lathe(bm, [(0.075, 0), (0.085, 0.01), (0.105, bh * 0.35), (0.095, bh * 0.75), (0.045, bh * 0.95), (0.02, bh)], cap_top=True)
     objs.append(obj(bpy, name + '-base', bm, mat(bpy, name + '-stone', '#7C5A3E', 0.55, noise_bump=0.4, coat=0.3)))
-    bm = bmesh.new(); _lathe(bm, [(0.008, bh - 0.002), (0.008, bulb_z - 0.025), (0.014, bulb_z - 0.02)], cap_top=True)
+    sock = 0.045 if p.get('no_globe') else 0.02     # a bare bulb: the socket sits under the glass, not against the filament
+    bm = bmesh.new(); _lathe(bm, [(0.008, bh - 0.002), (0.008, bulb_z - sock - 0.005), (0.014, bulb_z - sock)], cap_top=True)
     objs.append(obj(bpy, name + '-neck', bm, mat(bpy, name + '-brass', '#8C6A3A', 0.35, metal=1.0)))
     bm = bmesh.new(); r = bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=0.03)
     bmesh.ops.translate(bm, vec=Vector((0, 0, bulb_z)), verts=r['verts'])
@@ -982,8 +994,10 @@ def discs(bpy, name, p, kit):
     rnd = random.Random(p.get('seed', 5)); objs = []
     vinyl = mat(bpy, name + '-vinyl', '#0C0C0C', 0.22, coat=0.6)
     for k in range(p.get('count', 2)):
-        bm = bmesh.new(); _lathe(bm, [(0.1505, 0), (0.1505, 0.0018), (0.0035, 0.0018)], seg=96)
-        lb = bmesh.new(); _lathe(lb, [(0.05, 0.00185), (0.0035, 0.00185)], seg=48)
+        # 1.5 mm vinyl; the paper label a 0.2 mm solid standing 0.3 mm proud (the critic, round 4: a label 0.05 mm over
+        # the vinyl rendered as exact black, a coplanar face)
+        bm = bmesh.new(); _lathe(bm, [(0.1505, 0), (0.1505, 0.0015), (0.0035, 0.0015)], seg=96)
+        lb = bmesh.new(); _lathe(lb, [(0.05, 0.0013), (0.05, 0.0018), (0.0035, 0.0018)], seg=48)
         lab = mat(bpy, f'{name}-label{k}', rnd.choice(['#D9C9A8', '#B33A2C', '#E9E2D2', '#2F5D7C']), 0.6)
         o1 = obj(bpy, f'{name}-{k}', bm, vinyl); o2 = obj(bpy, f'{name}-{k}-label', lb, lab)
         off = Vector((rnd.uniform(-0.06, 0.06), rnd.uniform(-0.06, 0.06), k * 0.0020))
@@ -1082,16 +1096,21 @@ def arm_throw(bpy, name, p, kit):
     ca = x_out - r                                                      # the round's centre x
     s_top = ca - x_in; s_rnd = math.pi / 2 * (r + t); s_all = s_top + s_rnd + drop
     folds = [(rnd.uniform(2.0, 3.5), rnd.uniform(0, 6.28), rnd.uniform(0.012, 0.022)) for _ in range(3)]
+    G = p.get('gather', 0.0)               # (the critic, round 4: the throw lay smooth) soft ridges where it lies on the arm
+    gph = [rnd.uniform(0, 6.28) for _ in range(2)]
+    def gat(v):
+        return G * (0.5 + 0.3 * math.sin(2 * math.pi * 3.2 * v + gph[0]) + 0.2 * math.sin(2 * math.pi * 5.7 * v + gph[1])) ** 2
     def pt(s, v):
         """The cloth's mid-surface at arc length s across, v along (-0.5..0.5)."""
         y = y0 + v * L
         if s <= s_top:
             x, z = x_in + s, top + t / 2
             z += 0.004 * math.sin(math.pi * s / s_top) * math.cos(v * 9)        # a little slack on top
+            z += gat(v) * math.sin(math.pi * s / s_top) ** 0.5                   # gathers, standing up off the arm only
             return Vector((x, y, z))
         if s <= s_top + s_rnd:
-            a = (s - s_top) / (r + t)
-            return Vector((ca + (r + t / 2) * math.sin(a), y, top - r + (r + t / 2) * math.cos(a)))
+            a = (s - s_top) / (r + t); rr = r + t / 2 + gat(v)
+            return Vector((ca + rr * math.sin(a), y, top - r + rr * math.cos(a)))
         h = s - s_top - s_rnd; u = h / drop
         x = x_out + t / 2
         amp = sum(A * math.sin(f * 2 * math.pi * v + ph) for f, ph, A in folds) * u ** 1.3

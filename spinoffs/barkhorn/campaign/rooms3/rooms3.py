@@ -105,8 +105,16 @@ TABLE = (0.35, 0.05)
 LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
 FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp at the sofa's right end (out of W1's frame)
 FRONT_LAMP = (-1.98, 1.55)                              # the critic: a floor lamp left of the left speaker, low light on the fronts
-CHAIR_W = (-1.42, 1.05)                                 # the wood armchair by the window
+CHAIR_W = (-1.60, 1.02)                                 # the wood armchair by the window (round 4: 18 cm left, off the woofer)
 HOOK = (-1.72, 1.62)                                    # the hanging plant's ceiling hook
+MID_SHELF, LOW_SHELF = 0.346, 0.044                     # side_table_01's two lower shelves (measured from the mesh)
+
+
+def _rot_off(x, y, rz, dx, dy):
+    """(x, y) moved by (dx, dy) in a frame turned rz degrees."""
+    a = math.radians(rz); return (x + dx * math.cos(a) - dy * math.sin(a), y + dx * math.sin(a) + dy * math.cos(a))
+
+
 SIDE_TOP = 0.5507                                       # side_table_01's top
 MUSH = (-0.62, SHELF_Y + SHELF_D / 2)
 
@@ -122,7 +130,11 @@ def _cube_wall():
     for k in range(NCZ + 1):
         out.append(box([w + t, SHELF_D, t], [x0 + w / 2, yf + SHELF_D / 2, z0 + k * CELL], **SHELF))
     out.append({'kind': 'kit', 'shape': 'ext', 'path': RECWALL, 'fn': 'build', 'x0': x0, 'x1': x0 + w, 'z0': z0, 'z1': z0 + (NCZ - 1) * CELL,
-                'cell': CELL, 'y': yf, 'back': yb, 'eye_z': 1.25, 'seed': 2026})
+                'cell': CELL, 'y': yf, 'back': yb, 'eye_z': 1.25, 'seed': 2026,
+                'plain': [[0, 2], [1, 3]]})     # round 4 (the critic): two cells of blank storage boxes made records
+    # the near-empty cell (0, 4): a framed photograph standing on its shelf against the back
+    out.append(ext('framed', image='photo.jpg', size=[0.28, 0.22], moulding=0.014, color='#2A2420', mount=0.02,
+                   position=[x0 + 0.5 * CELL, yb - 0.001, z0 + 4 * CELL + t / 2 + 0.0005 + 0.11], rotate=0))
     for i in range(NCX):                                    # the top row: books
         out.append(ext('books', mode='row', start=[x0 + i * CELL + 0.012, yf + 0.03, z0 + (NCZ - 1) * CELL + t / 2 + 0.0005],
                        length=CELL - 0.026, max_h=CELL - 0.03, depth=0.26, seed=100 + i))
@@ -225,9 +237,9 @@ def speakers_room():
           ext('books', mode='stack', start=[lx - 0.12, ly - 0.10, SIDE_TOP + 0.0005], count=2, seed=12),
           ext('pleated_floor_lamp', position=[fx, fy, 0.0], height=1.42)]
     # the wood armchair by the window, a cushion on it
-    P += [ext('wood_armchair', position=list(CHAIR_W), rotate=70, cushion='#2E4A7A', z=0.007)]
+    P += [ext('wood_armchair', position=list(CHAIR_W), rotate=80, cushion='#2E4A7A', z=0.007)]
     # plants at three heights: the floor, the cube wall's top (above), hanging from the ceiling
-    P += potted('pachira_aquatica_01', [6, 7], -1.70, -0.40, 0.0, 1.8, 1.0, rot=0)
+    P += potted('pachira_aquatica_01', [6, 7], -1.70, -0.40, 0.0, 1.8, 1.0, rot=0, subsurf=2)
     P += [asset('potted_plant_02', 1.77, 0.15, 0.0, 0.0, 1.3), asset('potted_plant_01', 1.92, -0.85, 0.0, 0.0, 1.05),
           ext('pleated_floor_lamp', position=[FRONT_LAMP[0], FRONT_LAMP[1], 0.0], height=1.42, shade_r=[0.22, 0.15], color='#F2EADA')]
     P += potted('calathea_orbifolia_01', [0], -0.62, -1.75, 0.0, 1.3, 1.0)
@@ -259,7 +271,7 @@ def speakers_room():
                         'radius_m': 0.02},
         'floor-bulb': {'type': 'point', 'position': [fx, fy, 1.42], 'power_w': round(800 * W_, 4), 'color': 2700, 'radius_m': 0.03},
         'mantle-lamp': {'type': 'point', 'position': [ML[0], ML[1], ML[2] + ML_BH + 0.07], 'power_w': round(300 * W_, 4), 'color': 2700,
-                        'radius_m': 0.015},
+                        'radius_m': 0.025},
         'mushroom-bulb': {'type': 'point', 'position': [MUSH[0], MUSH[1], SHELF_TOP + 0.0005 + 0.17], 'power_w': round(250 * W_, 4),
                           'color': 2700, 'radius_m': 0.02},
         'salt-bulb': {'type': 'point', 'position': [tx + 0.18, ty - 0.17, T + 0.0005 + 0.04 + 0.075], 'power_w': round(20 * W_, 4), 'color': 2200,
@@ -292,14 +304,14 @@ def speakers_room():
     return s
 
 
-def potted(model, keep, x, y, z, pot_s, plant_s, rot=None):
+def potted(model, keep, x, y, z, pot_s, plant_s, rot=None, **kw):
     """A clump from a pack, in a clay pot on its soil: planter_pot_clay is 0.22 tall, 0.27 across. `rot` 0 for a plant
     placed by a wall by its measured extents (round 4: some clumps had passed through the walls)."""
     soil = z + 0.20 * pot_s
     return [asset('planter_pot_clay', x, y, 0.0, z, pot_s),
             {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.117 * pot_s, 'height': 0.004, 'position': [x, y, soil - 0.004],
              'material': 'plain', 'color': '#2A2018', 'roughness': 0.95},
-            ext('asset_part', model=model, keep=keep, position=[x, y, soil], scale=plant_s, rotate=(x * 97) % 360 if rot is None else rot)]
+            ext('asset_part', model=model, keep=keep, position=[x, y, soil], scale=plant_s, rotate=(x * 97) % 360 if rot is None else rot, **kw)]
 
 
 def crate(x, y, rz, seed):
@@ -391,9 +403,9 @@ def corner():
     P += [ext('rug', image='rug-b', size=[1.6, 2.4], position=[1.05, 1.05], rotate=12, t=0.007, ripple=0.004, seed=8, fringe=0.05),
           # round 3: a soft armchair (C4's role, not mid-century), a kilim throw folded over its arm
           ext('sofa', position=list(ARM), rotate=ARM_RZ, w=0.98, d=0.90, seat=0.43, back=0.84, seats=1, fabric='rough_linen',
-              tint='#D9CDB5', tint_mix=0.9, seed=6, z=0.007),
+              tint='#D9CDB5', tint_mix=0.9, seed=6, z=0.007, cuts=6, sag=0.045, seam=0.016),    # round 4: sat in, a seam crease
           ext('arm_throw', position=[ARM[0], ARM[1], 0.007], rotate=ARM_RZ, x_in=0.33, x_out=0.49, top=0.60, r=0.06, drop=0.34, length=0.68,
-              y0=0.04, image='kilim', seed=9)]
+              y0=0.04, image='kilim', seed=9, gather=0.009)]
     # life low down (C4): books on the floor, a basket of magazines, a second plant by the bookcase
     P += [ext('books', mode='stack', start=[0.25, 0.95, 0.0080], count=5, seed=361),
           asset('wicker_basket_01', -0.05, 1.95, 15.0, 0.0, 0.7),
@@ -402,6 +414,11 @@ def corner():
     sx, sy = STAND
     P += [asset('side_table_01', sx, sy, 8.0, 0.0),
           ext('books', mode='stack', start=[1.70, 1.30, 0.0005], count=4, seed=341),
+          # round 4 (the critic: bare shelves): magazines and books on the middle shelf, a basket on the bottom one
+          ext('magazines', position=list(_rot_off(sx, sy, 8.0, -0.09, 0.0)) + [MID_SHELF + 0.0005], count=3, size=[0.21, 0.28, 0.003],
+              seed=371, rotate=8.0 + 6, images=[f'cover-{k:02d}.png' for k in range(16)]),
+          ext('books', mode='stack', start=list(_rot_off(sx, sy, 8.0, 0.12, 0.01)) + [MID_SHELF + 0.0005], count=2, seed=372),
+          asset('wicker_basket_01', *_rot_off(sx, sy, 8.0, 0.0, 0.0), 8.0, LOW_SHELF + 0.0005, 0.9),
           ext('mug', position=[sx + 0.15, sy - 0.12, SIDE_TOP + 0.0045], fill=0.06, rotate=120, color='#C9B79A'),
           ext('open_book', position=[sx + 0.13, sy + 0.12, SIDE_TOP + 0.0005], rotate=0, color='#3A4A5C', size=[0.13, 0.20, 0.012]),
           {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.05, 'height': 0.004, 'position': [sx + 0.15, sy - 0.12, SIDE_TOP + 0.0005],
@@ -467,6 +484,10 @@ def k2():
             q['position'] = [tx + 0.18, ty - 0.15, q['position'][2]]
         elif q.get('shape') == 'cylinder' and abs(q.get('radius', 0) - 0.05) < 1e-6 and q['position'][2] > 0.5:   # the coaster
             q['position'] = [tx + 0.18, ty - 0.15, q['position'][2]]
+        elif q.get('seed') in (371, 372) or (q.get('model') == 'wicker_basket_01' and q['position'][2] > 0.01):
+            dx_, dy_ = tx - STAND[0], ty - STAND[1]                     # round 4's shelf things go with the table
+            pos = q['start'] if 'start' in q else q['position']
+            pos[0] += dx_; pos[1] += dy_
         elif q.get('fn') in ('sofa', 'arm_throw'):
             q['position'] = [q['position'][0] - 0.45] + q['position'][1:]
         elif abs(q.get('position', [0, 0])[0] - (X1 - 0.545)) < 1e-6 and abs(q['position'][1] - (Y1 - 0.52)) < 1e-6:
