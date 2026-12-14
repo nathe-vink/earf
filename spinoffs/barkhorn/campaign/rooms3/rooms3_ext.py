@@ -1084,6 +1084,30 @@ def path_guiding(bpy, name, p, kit):
     return []
 
 
+def split_passes(bpy, name, p, kit):
+    """For a final in two passes of samples (the 2-hour task limit): store the denoising data (albedo, normal) with the
+    raw beauty, write a multilayer EXR, and seed the sampler with `seed`, so Cycles' merge_images can join the passes and
+    denoise_animation denoise the joined frame once. No geometry. The engine sets the file format after the build, so
+    the format is set again when the render starts."""
+    sc = bpy.context.scene
+    sc.cycles.seed = int(p.get('seed', 0)); sc.cycles.use_animated_seed = False
+    for vl in sc.view_layers:
+        vl.cycles.denoising_store_passes = True; vl.use_pass_vector = True   # denoise_animation asks for vectors
+        vl.cycles.pass_debug_sample_count = True if hasattr(vl.cycles, 'pass_debug_sample_count') else False
+
+    out = p['ml_out']
+
+    def _save(scene, *a):                  # after the render: every pass, as a multilayer EXR, beside the engine's file
+        ims = scene.render.image_settings; keep = (ims.media_type, ims.file_format, ims.color_depth)
+        ims.media_type = 'MULTI_LAYER_IMAGE'; ims.file_format = 'OPEN_EXR_MULTILAYER'; ims.color_depth = '32'   # Blender 5: multilayer
+        bpy.data.images['Render Result'].save_render(out, scene=scene)
+        ims.media_type, ims.file_format, ims.color_depth = keep
+        print('SPLIT_PASSES saved', out)
+    bpy.app.handlers.render_post.append(_save)
+    print('SPLIT_PASSES seed', sc.cycles.seed)
+    return []
+
+
 def arm_throw(bpy, name, p, kit):
     """A throw draped over a sofa or armchair's arm (the coordinator, 14 Dec: not a slab): the cloth lies across the
     arm's top from `x_in` to the outer edge, rounds it (radius `r`), and hangs `drop` down the outer side, with soft
