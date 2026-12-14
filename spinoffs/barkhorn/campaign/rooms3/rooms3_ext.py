@@ -273,14 +273,14 @@ def sofa(bpy, name, p, kit):
     for s in (-1, 1):                                                                # the arms, rounded over
         _rbox(bm, (arm, D, 0.60 - 0.09), (s * (W / 2 - arm / 2), 0, 0.09 + (0.60 - 0.09) / 2), 0.06)
     objs.append(obj(bpy, name + '-frame', bm, fab))
-    sw = (W - 2 * arm) / 3
-    for k in range(3):                                                                 # seat cushions, sat on
+    ns = p.get('seats', 3); sw = (W - 2 * arm) / ns
+    for k in range(ns):                                                                # seat cushions, sat on
         bm = bmesh.new(); cx = -W / 2 + arm + sw * (k + 0.5)
         _rbox(bm, (sw - 0.012, D - 0.24, SH - 0.09 - base_h + 0.02), (cx, -0.10, 0.09 + base_h + (SH - 0.09 - base_h + 0.02) / 2 - 0.01), 0.045, 4)
         bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=2, use_grid_fill=True)
         _sag(bm.verts, cx + rnd.uniform(-0.08, 0.08), -0.1, SH + 0.01, rnd.uniform(0.02, 0.035), rnd)
         objs.append(obj(bpy, f'{name}-seat{k}', bm, fab))
-    for k in range(3):                                                                 # back cushions, slumped
+    for k in range(ns):                                                                # back cushions, slumped
         bm = bmesh.new(); cx = -W / 2 + arm + sw * (k + 0.5)
         h = BH - SH + 0.06
         _rbox(bm, (sw - 0.02, 0.17, h), (0, 0, h / 2), 0.06, 4)
@@ -380,8 +380,11 @@ def woven_lamp(bpy, name, p, kit):
     objs.append(obj(bpy, name + '-bulb', bm, mat(bpy, name + '-frost', '#F4EEE4', 0.35, transmission=1.0, ior=1.45)))
     bm = bmesh.new()
     _lathe(bm, [(sr0, sz0), (sr1, sz0 + sh)], seg=64, uv=(0.6, 0.45))    # about 30 open diamonds round: the bulb throws them on the walls
-    m = mat(bpy, name + '-weave', image=os.path.join(TEX, 'woven.png'), alpha=True, rough=0.8, uv_scale=(1, 1))
-    m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value = 0.0
+    if p.get('shade') == 'linen':                                       # a plain linen drum: light through, no pattern
+        m = mat(bpy, name + '-linen', p.get('shade_color', '#EFE3CC'), 0.85, transmission=0.55, ior=1.3, noise_bump=0.15)
+    else:
+        m = mat(bpy, name + '-weave', image=os.path.join(TEX, 'woven.png'), alpha=True, rough=0.8, uv_scale=(1, 1))
+        m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value = 0.0
     sh_o = obj(bpy, name + '-shade', bm, m)
     for ring_z, rr in ((sz0, sr0), (sz0 + sh, sr1)):                     # the shade's two wire rims
         bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=False, radius=rr, segments=64)
@@ -976,4 +979,43 @@ def discs(bpy, name, p, kit):
         for o in (o1, o2):
             o.location = Vector(p['position']) + off
         objs += [o1, o2]
+    return objs
+
+
+
+def uplight(bpy, name, p, kit):
+    """A small floor uplight can (a real practical people stand behind plants and speakers): a black spun can `r`
+    across, `h` tall, open at the top; its bulb (the shot's lamp) sits just inside the rim. `position` [x, y, z]."""
+    r, h = p.get('r', 0.055), p.get('h', 0.11)
+    bm = bmesh.new()
+    _lathe(bm, [(r * 0.9, 0), (r, 0.006), (r, h), (r - 0.003, h), (r - 0.003, 0.01), (0.0, 0.01)], seg=40)
+    o = obj(bpy, name, bm, mat(bpy, name + '-can', '#1B1A19', 0.45, metal=0.5))
+    o.location = Vector(p['position'])
+    return [o]
+
+
+def facade(bpy, name, p, kit):
+    """The house across the street, seen through the window: a plastered facade standing in the plane x = `x` (facing
+    +x), `w` wide from y `y0`, `h` tall, with `cols` x `rows` windows; the ones in `lit` glow warm (a few lamps on
+    over there, each a real emitter at `lit_w` W/m2), the rest dark glass. A cornice line at the top."""
+    rnd = random.Random(p.get('seed', 11))
+    x, y0, w, h = p['x'], p['y0'], p['w'], p['h']; c, r = p.get('cols', 6), p.get('rows', 4)
+    objs = []
+    wall = mat(bpy, name + '-render', p.get('color', '#8E8578'), 0.9, noise_bump=0.3)
+    bm = bmesh.new(); _rbox(bm, (0.3, w, h), (x - 0.15, y0 + w / 2, h / 2), 0.0, 1)
+    objs.append(obj(bpy, name + '-wall', bm, wall, smooth=False))
+    bm = bmesh.new(); _rbox(bm, (0.12, w + 0.2, 0.25), (x + 0.06, y0 + w / 2, h - 0.4), 0.02, 2)
+    objs.append(obj(bpy, name + '-cornice', bm, wall))
+    dark = mat(bpy, name + '-dark', '#1A1E26', 0.08, metal=0.3)
+    lit = set(tuple(q) for q in p.get('lit', []))
+    for i in range(c):
+        for j in range(r):
+            cy = y0 + w * (i + 0.5) / c; cz = 1.0 + (h - 2.0) * (j + 0.5) / r
+            bm = bmesh.new(); _rbox(bm, (0.02, w / c * 0.42, (h - 2.0) / r * 0.55), (x + 0.005, cy, cz), 0.0, 1)
+            if (i, j) in lit:
+                m = mat(bpy, f'{name}-lit{i}{j}', '#000000', 1.0, emission=rnd.choice(['#FFB867', '#FFC98A', '#FFAE5C']),
+                        strength=p.get('lit_w', 3.0))
+            else:
+                m = dark
+            objs.append(obj(bpy, f'{name}-win{i}-{j}', bm, m, smooth=False))
     return objs

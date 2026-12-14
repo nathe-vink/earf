@@ -294,9 +294,9 @@ def posters(seed=41):
         else:
             for j in range(14):
                 d.rectangle([80 + j * 60, 200, 110 + j * 60, 1000 - j * 30], fill=a if j % 3 else b)
-        d.text((80, 1060), word(rnd, 3).upper(), font=font(110, k + 2), fill=b if k == 0 else a)
-        d.text((80, 1200), (word(rnd) + ' · ' + word(rnd) + ' · ' + str(rnd.randint(1, 28)) + '.' + str(rnd.randint(1, 12))).upper(),
-               font=font(40, 1), fill=b if k == 0 else b)
+        # (round 3, the coordinator: made-up words on prints read as gibberish: the posters carry no words)
+        d.rectangle([80, 1080, 920, 1096], fill=b if k == 0 else a)
+        d.rectangle([80, 1130, 560, 1142], fill=b if k == 0 else a)
         im.save(os.path.join(OUT, f'poster-{k}.jpg'), quality=90)
 
 
