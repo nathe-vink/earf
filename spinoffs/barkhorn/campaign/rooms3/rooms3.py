@@ -164,7 +164,7 @@ def gallery():
             f('poster-1.jpg', [0.50, 0.70], 'L', -1.45, 1.55),
             f('cover-02.png', [0.30, 0.30], 'L', -0.78, 1.78), f('cover-09.png', [0.30, 0.30], 'L', -0.78, 1.38),
             # round 4 (S1): one big print hung low on the right wall by the pair
-            f('print-ink.jpg', [0.80, 1.00], 'R', 1.62, 1.22, '#E9E4DA', 0.07, 0.03),
+            f('print-ink.jpg', [0.70, 0.88], 'R', 1.52, 1.22, '#E9E4DA', 0.06, 0.03),   # round 5: fully out of W1's turned frame
             # the front wall, seen from W2: a cluster above where the sofa looks back
             ext('framed', image='poster-0.jpg', size=[0.60, 0.80], moulding=0.025, color='#2A2420', position=[0.10, Y0, 1.62], rotate=180),
             ext('framed', image='cover-06.png', size=[0.34, 0.34], moulding=0.016, color=blk, position=[0.62, Y0, 1.85], rotate=180),
@@ -241,7 +241,7 @@ def speakers_room():
     # the window wall and the hero wall, left of the left Tropos, facing into the room, on the floor
     P += [ext('wood_armchair', position=list(CHAIR_W), rotate=CHAIR_RZ, cushion='#2E4A7A', z=0.0)]
     # plants at three heights: the floor, the cube wall's top (above), hanging from the ceiling
-    P += potted('pachira_aquatica_01', [6, 7], -1.70, -0.75, 0.0, 1.8, 1.0, rot=0, subsurf=2)   # round 5: 35 cm forward, its leaf off the Hemisphere
+    P += potted('pachira_aquatica_01', [6, 7], -1.72, -1.00, 0.0, 1.8, 1.0, rot=0, subsurf=2)   # round 5: 60 cm forward, its leaves out of W1 and off the Hemisphere
     P += [asset('potted_plant_02', 1.77, 0.15, 0.0, 0.0, 1.3), asset('potted_plant_01', 1.92, -0.85, 0.0, 0.0, 1.05)]
     P += potted('calathea_orbifolia_01', [0], -0.62, -1.75, 0.0, 1.3, 1.0)
     P += potted('anthurium_botany_01', [4], 1.93, -2.35, 0.0, 1.3, 1.0, rot=0)
