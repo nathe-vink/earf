@@ -12,7 +12,7 @@ C2="C2 Bare glow and leaf shadows  roomclip.jp/photo/CPS4"
 C3="C3 Warm lamp, blue night window  roomclip.jp/photo/aWiX"
 C4="C4 Rattan armchair nook  roomclip.jp/photo/MeZe"
 C5="C5 Listening corner in amber  roomclip.jp/photo/YRmE"
-LIGHT_W="Light (real practicals): a woven lamp on the console 350 lm 2400 K, a woven lamp by the window 350 lm 2400 K, a pleated floor lamp 600 lm 2700 K, a mushroom lamp 150 lm 2700 K on the record wall, a salt lamp 20 lm 2200 K and a candle on the table, the dusk at the window. No lamp beside a speaker. Tropos in Ember; Mantle as live (fa0c3a65)."
+LIGHT_W="Light (real practicals): a woven lamp by the window 600 lm 2400 K, a linen-shaded lamp on the console 500 lm 2500 K, a pleated floor lamp 800 lm 2700 K, a mushroom lamp 250 lm 2700 K on the record wall, an uplight can 300 lm 2700 K on the floor behind each speaker, a salt lamp 20 lm 2200 K and a candle on the table, the dusk at the window. Tropos in Ember, toed in 16 degrees; Mantle as live (fa0c3a65)."
 LIGHT_K="Light: the Core is the only lamp (200 lm, Fog's LED at 2700 K); exposure set for it. The window's deep-blue night only for shape. No floor lamp, no candles."
 mk() {  # name title body
   convert -size 620x640 -background '#1B1A19' -fill '#EDE7DC' -font DejaVu-Sans -pointsize 12 caption:"$2
