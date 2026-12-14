@@ -69,7 +69,7 @@ def shell(window=WINDOW, wall='#D9CFBF'):
     s['materials'] = {k: v for k, v in s.get('materials', {}).items() if k != 'sweep'}
     s['size'] = list(SIZE)
     s['render'] = {**s['render'], 'caustics_refractive': True, 'caustics_reflective': True, 'samples': 48, 'adaptive': 0.02,
-                   'denoise': True, 'clamp': 0, 'view': 'AgX', 'look': 'AgX - Base Contrast', 'exposure': 4.0,
+                   'denoise': True, 'clamp': 0, 'view': 'AgX', 'look': 'AgX - Base Contrast', 'exposure': 5.0,
                    'white_balance_k': 3400, 'white_balance_tint': 0.0, 'filter_glossy': 0.0}
     s['lights'] = {}
     return s
@@ -165,8 +165,10 @@ def speakers_room():
     P += [ext('sofa', position=[sx, sy], rotate=180, w=2.05, d=0.92, seat=0.44, back=0.80, fabric='poly_wool_herringbone', tint='#5E5A50', seed=3, z=0.009),
           ext('cushion', image='kilim', size=[0.46, 0.46, 0.15], position=[sx + 0.72, sy - 0.20, 0.62], rotate=[72, 0, 180 + 8]),
           ext('cushion', image='kilim', size=[0.42, 0.42, 0.14], position=[sx - 0.70, sy - 0.22, 0.61], rotate=[70, 0, 180 - 14], uv_scale=(0.7, 0.4)),
-          ext('throw', x0=-0.45, w=0.7, edge=0.0, top=0.80, on=0.20, drop=0.30, r=0.05, image='kilim', uv_scale=(1.5, 1.5),
-              pivot=[0, 0, 0], rotate=0.0, seed=7)]
+          # the throw over the sofa's back, hanging down its back toward the room (the sofa faces +y: its back's rear edge at
+          # sy - 0.46, its top at 0.80 on the 9 mm the rug lifts it)
+          ext('throw', x0=sx - 0.62, w=0.78, edge=sy - 0.46, top=0.80 + 0.009 + 0.001, on=0.17, drop=0.34, r=0.05, image='kilim',
+              uv_scale=(1.5, 1.5), seed=7)]
     tx, ty = TABLE; tz = 0.010; th = 0.40
     P += [box([1.10, 0.55, 0.045], [tx, ty, tz + th - 0.0225], 2.0, **OAKB)]          # the low plank table
     for lx in (-0.49, 0.49):
@@ -261,6 +263,13 @@ def w1():
     return s
 
 
+def w2():
+    s = speakers_room()
+    s['title'] = 'Speakers\' room by evening: from the far corner toward the window (W2; S2 evening)'
+    s['camera'] = {'position': [X1 - 0.35, Y0 + 0.35, 1.0], 'target': [X0 + 0.4, 1.3, 1.15], 'lens_mm': 24.0, 'level': True, 'fstop': 5.6}
+    return s
+
+
 def test():
     """The builders on a bare floor, for a first look."""
     s = shell()
@@ -292,7 +301,7 @@ def test():
     return s
 
 
-SHOTS = {'test': test, 'w1': w1}
+SHOTS = {'test': test, 'w1': w1, 'w2': w2}
 
 if __name__ == '__main__':
     od = sys.argv[1]; os.makedirs(od, exist_ok=True)
