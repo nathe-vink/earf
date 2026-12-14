@@ -1002,22 +1002,48 @@ def facade(bpy, name, p, kit):
     x, y0, w, h = p['x'], p['y0'], p['w'], p['h']; c, r = p.get('cols', 6), p.get('rows', 4)
     objs = []
     wall = mat(bpy, name + '-render', p.get('color', '#8E8578'), 0.9, noise_bump=0.3)
-    bm = bmesh.new(); _rbox(bm, (0.3, w, h), (x - 0.15, y0 + w / 2, h / 2), 0.0, 1)
+    bm = bmesh.new()
+    ww_, wh_ = w / c * 0.42, (h - 2.0) / r * 0.55
+    zs = [1.0 + (h - 2.0) * (j + 0.5) / r for j in range(r)]; ys = [y0 + w * (i + 0.5) / c for i in range(c)]
+    # piers between the window columns, and spandrels between the rows within each column: the wall with holes
+    edges_y = [y0] + [v for yc in ys for v in (yc - ww_ / 2, yc + ww_ / 2)] + [y0 + w]
+    for a_, b_ in zip(edges_y[0::2], edges_y[1::2]):
+        _rbox(bm, (0.3, b_ - a_, h), (x - 0.15, (a_ + b_) / 2, h / 2), 0.0, 1)
+    edges_z = [0.0] + [v for zc in zs for v in (zc - wh_ / 2, zc + wh_ / 2)] + [h]
+    for yc in ys:
+        for a_, b_ in zip(edges_z[0::2], edges_z[1::2]):
+            _rbox(bm, (0.3, ww_, b_ - a_), (x - 0.15, yc, (a_ + b_) / 2), 0.0, 1)
     objs.append(obj(bpy, name + '-wall', bm, wall, smooth=False))
     bm = bmesh.new(); _rbox(bm, (0.12, w + 0.2, 0.25), (x + 0.06, y0 + w / 2, h - 0.4), 0.02, 2)
     objs.append(obj(bpy, name + '-cornice', bm, wall))
-    dark = mat(bpy, name + '-dark', '#1A1E26', 0.08, metal=0.3)
+    dark = mat(bpy, name + '-dark', '#14161A', 0.9)
+    frame_m = mat(bpy, name + '-frames', '#D9D4C8', 0.5)
+    glass = mat(bpy, name + '-glass', '#E8ECEE', 0.05, transmission=1.0, ior=1.5)
+    curtain_m = mat(bpy, name + '-curtain', '#E9DCC4', 0.9, transmission=0.6, ior=1.2)
     lit = set(tuple(q) for q in p.get('lit', []))
     for i in range(c):
         for j in range(r):
             cy = y0 + w * (i + 0.5) / c; cz = 1.0 + (h - 2.0) * (j + 0.5) / r
-            bm = bmesh.new(); _rbox(bm, (0.02, w / c * 0.42, (h - 2.0) / r * 0.55), (x + 0.005, cy, cz), 0.0, 1)
+            ww, wh = w / c * 0.42, (h - 2.0) / r * 0.55
+            # (W2's round 4: frames, sills, and the lit rooms glowing through drawn curtains behind the glass)
+            fb = bmesh.new()
+            for dy, dz, sy_, sz_ in ((0, wh / 2, ww + 0.1, 0.06), (0, -wh / 2, ww + 0.1, 0.06), (ww / 2, 0, 0.06, wh), (-ww / 2, 0, 0.06, wh), (0, 0, 0.04, wh)):
+                _rbox(fb, (0.08, sy_, sz_), (x + 0.04, cy + dy, cz + dz), 0.0, 1)
+            _rbox(fb, (0.16, ww + 0.16, 0.05), (x + 0.08, cy, cz - wh / 2 - 0.05), 0.0, 1)               # the sill
+            objs.append(obj(bpy, f'{name}-frame{i}-{j}', fb, frame_m, smooth=False))
+            bm = bmesh.new(); _rbox(bm, (0.01, ww, wh), (x + 0.005, cy, cz), 0.0, 1)
+            objs.append(obj(bpy, f'{name}-glass{i}-{j}', bm, glass, smooth=False))
+            back = bmesh.new(); _rbox(back, (0.02, ww * 1.1, wh * 1.1), (x - 0.35, cy, cz), 0.0, 1)
             if (i, j) in lit:
                 m = mat(bpy, f'{name}-lit{i}{j}', '#000000', 1.0, emission=rnd.choice(['#FFB867', '#FFC98A', '#FFAE5C']),
                         strength=p.get('lit_w', 3.0))
+                cu = bmesh.new(); frac = rnd.uniform(0.25, 0.45)
+                for s_ in (-1, 1):
+                    _rbox(cu, (0.01, ww * frac, wh * 0.98), (x - 0.12, cy + s_ * (ww / 2 - ww * frac / 2), cz), 0.0, 1)
+                objs.append(obj(bpy, f'{name}-curtain{i}-{j}', cu, curtain_m, smooth=False))
             else:
                 m = dark
-            objs.append(obj(bpy, f'{name}-win{i}-{j}', bm, m, smooth=False))
+            objs.append(obj(bpy, f'{name}-room{i}-{j}', back, m, smooth=False))
     return objs
 
 

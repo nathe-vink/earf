@@ -48,7 +48,7 @@ def asset(model, x, y, rz=0.0, z=0.0, scale=1.0):
     return {'kind': 'kit', 'shape': 'asset', 'model': model, 'res': '2k', 'position': [x, y, z], 'rotate': [0, 0, rz], 'scale': scale}
 
 
-OAK = {'material': 'pbr', 'texture': 'old_wooden_floor_02', 'tex_res': '2k', 'tint': '#5A4430', 'tint_mix': 0.35}
+OAK = {'material': 'pbr', 'texture': 'old_wooden_floor_02', 'tex_res': '2k', 'tint': '#A88560', 'tint_mix': 0.25, 'gain': 1.15}   # round 4: lighter worn boards
 OAKB = {'material': 'pbr', 'texture': 'rectangular_parquet', 'tex_res': '2k', 'tint': '#6B4E33', 'tint_mix': 0.55, 'gain': 0.8}
 SHELF = {'material': 'plain', 'color': '#E7E1D6', 'roughness': 0.55}
 
@@ -140,6 +140,8 @@ def gallery():
             f('cover-05.png', [0.30, 0.30], 'R', -1.38, 1.04),
             f('poster-1.jpg', [0.50, 0.70], 'L', -1.45, 1.55),
             f('cover-02.png', [0.30, 0.30], 'L', -0.78, 1.78), f('cover-09.png', [0.30, 0.30], 'L', -0.78, 1.38),
+            # round 4 (S1): one big print hung low on the right wall by the pair
+            f('print-ink.jpg', [0.80, 1.00], 'R', 1.62, 1.22, '#E9E4DA', 0.07, 0.03),
             # the front wall, seen from W2: a cluster above where the sofa looks back
             ext('framed', image='poster-0.jpg', size=[0.60, 0.80], moulding=0.025, color='#2A2420', position=[0.10, Y0, 1.62], rotate=180),
             ext('framed', image='cover-06.png', size=[0.34, 0.34], moulding=0.016, color=blk, position=[0.62, Y0, 1.85], rotate=180),
@@ -152,7 +154,7 @@ def speakers_room():
     s = shell()
     pair(s, xs=(-PAIR_X, PAIR_X), toe=TOE)
     cy = CON_Y; top = CON['h']
-    s['products'].append(shots._mantle(0.36, cy - 0.01, top + 0.001, 4.0, tint=TINT))
+    s['products'].append(shots._mantle(-0.05, cy - 0.01, top + 0.001, 4.0, tint=TINT))
     P = s['set']['props']
     P += _cube_wall()
     cx0, cx1 = CON['x0'], CON['x1']; cw = cx1 - cx0
@@ -164,14 +166,14 @@ def speakers_room():
         box([cw - 0.08, CON['d'] - 0.04, 0.06], [(cx0 + cx1) / 2, cy, 0.03], material='plain', color='#211B16', roughness=0.7),
         ext('sleeves', count=78, start=[cx0 + 0.05, cy - 0.16, 0.085 + 0.0005], rotate=-90, lean=2, seed=31),
         # the amp beside Mantle: a plain brushed front, two knobs, no marks
-        box([0.32, 0.30, 0.09], [-0.16, cy + 0.02, top + 0.045], material='plain', color='#B9B6AE', roughness=0.35, metal=0.9),
-        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.018, 'height': 0.02, 'position': [-0.24, cy - 0.13, top + 0.045], 'rotate': [90, 0, 0],
+        box([0.32, 0.30, 0.09], [-0.52, cy + 0.02, top + 0.045], material='plain', color='#B9B6AE', roughness=0.35, metal=0.9),
+        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.018, 'height': 0.02, 'position': [-0.60, cy - 0.13, top + 0.045], 'rotate': [90, 0, 0],
          'material': 'plain', 'color': '#2A2827', 'roughness': 0.4},
-        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.012, 'height': 0.018, 'position': [-0.08, cy - 0.13, top + 0.045], 'rotate': [90, 0, 0],
+        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.012, 'height': 0.018, 'position': [-0.44, cy - 0.13, top + 0.045], 'rotate': [90, 0, 0],
          'material': 'plain', 'color': '#2A2827', 'roughness': 0.4},
         # the second woven lamp on the console's left end; sleeves leaning on the console's front
-        ext('woven_lamp', position=[-0.53, cy + 0.02, top + 0.0005], base_h=0.24, shade_r=[0.17, 0.11], shade_h=0.24, shade='linen'),
-        ext('sleeves', count=7, start=[0.66, cy - CON['d'] / 2 - 0.079, 0.0005], rotate=90, lean=14, seed=33),
+        ext('woven_lamp', position=[0.53, cy + 0.02, top + 0.0005], base_h=0.24, shade_r=[0.17, 0.11], shade_h=0.24, shade='linen'),
+        ext('sleeves', count=7, start=[-0.30, cy - CON['d'] / 2 - 0.079, 0.0005], rotate=90, lean=14, seed=33),
     ]
     # on the cube wall's top: the mushroom lamp, ceramics, plants
     P += [ext('mushroom_lamp', position=[MUSH[0], MUSH[1], SHELF_TOP + 0.0005], r=0.12, color='#5E8A6A'),
@@ -225,7 +227,8 @@ def speakers_room():
     P += [ext('wood_armchair', position=list(CHAIR_W), rotate=70, cushion='#2E4A7A', z=0.007)]
     # plants at three heights: the floor, the cube wall's top (above), hanging from the ceiling
     P += potted('pachira_aquatica_01', [6, 7], -1.85, -0.40, 0.0, 1.8, 1.0)
-    P += [asset('potted_plant_02', 2.02, 0.15, 30.0, 0.0, 1.3), asset('potted_plant_01', 2.02, -0.85, 70.0, 0.0, 1.05)]
+    P += [asset('potted_plant_02', 2.02, 0.15, 30.0, 0.0, 1.3), asset('potted_plant_01', 2.02, -0.85, 70.0, 0.0, 1.05),
+          asset('potted_plant_02', -2.00, 1.72, 120.0, 0.0, 0.85)]                    # round 4: a floor plant at W1's left edge, clear of the toed-in cabinet
     P += potted('calathea_orbifolia_01', [0], -0.62, -1.75, 0.0, 1.3, 1.0)
     P += potted('anthurium_botany_01', [2], 2.0, -2.35, 0.0, 1.3, 1.0)
     P += potted('fern_02', [2], -2.0, -2.2, 0.0, 1.1, 1.0)
@@ -246,7 +249,7 @@ def speakers_room():
     s['lights'] = {
         'woven-bulb': {'type': 'point', 'position': [lx + 0.02, ly + 0.02, SIDE_TOP + 0.0005 + 0.33], 'power_w': round(600 * W_, 4), 'color': 2400,
                        'radius_m': 0.006},
-        'woven2-bulb': {'type': 'point', 'position': [-0.53, cy + 0.02, top + 0.0005 + 0.31], 'power_w': round(500 * W_, 4), 'color': 2500,
+        'woven2-bulb': {'type': 'point', 'position': [0.53, cy + 0.02, top + 0.0005 + 0.31], 'power_w': round(500 * W_, 4), 'color': 2500,
                         'radius_m': 0.02},
         'floor-bulb': {'type': 'point', 'position': [fx, fy, 1.42], 'power_w': round(800 * W_, 4), 'color': 2700, 'radius_m': 0.03},
         'mushroom-bulb': {'type': 'point', 'position': [MUSH[0], MUSH[1], SHELF_TOP + 0.0005 + 0.17], 'power_w': round(250 * W_, 4),
@@ -318,7 +321,8 @@ def w2():
     s = speakers_room()
     s['title'] = 'Speakers\' room by evening: the sofa and the window (W2; S2 evening)'
     # round 3: wider, from beside the right speaker: the left Tropos at the right edge catching the window, the sofa's front
-    s['camera'] = {'position': [1.95, 1.60, 1.10], 'target': [-2.0, -0.5, 1.0], 'lens_mm': 20.0, 'level': True, 'fstop': 5.6}
+    # round 4: turned so the left Tropos stands whole at the right edge, the console lamp now at the console's far end
+    s['camera'] = {'position': [1.95, 1.60, 1.10], 'target': [-1.70, -0.03, 1.0], 'lens_mm': 20.0, 'level': True, 'fstop': 5.6}
     s['render'].update(exposure=4.8)
     return s
 
