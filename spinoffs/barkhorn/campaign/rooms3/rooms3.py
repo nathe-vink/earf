@@ -89,8 +89,9 @@ def pair(s, tint=TINT, xs=(-1.72, 1.72), y=None):
 # ---- the speakers' room ----------------------------------------------------------------------------------------
 SHELF_X0, CELL, NCX, NCZ = -1.44, 0.36, 5, 6           # the cube wall: 5 x 6 cells from x -1.44, on a 0.06 plinth
 SHELF_D, SHELF_Z0 = 0.38, 0.08
-CON = {'x0': 0.47, 'x1': 1.43, 'd': 0.44, 'h': 0.52}    # the low console
+CON = {'x0': 0.40, 'x1': 1.50, 'd': 0.44, 'h': 0.52}    # the low console
 CON_Y = Y1 - 0.03 - CON['d'] / 2
+SALT = (0.47, CON_Y - 0.02)
 SOFA = (0.55, -1.05)
 TABLE = (0.35, 0.05)
 LAMP_TABLE = (-1.62, -1.55)                             # the woven lamp's side table, far from the pair
@@ -122,7 +123,7 @@ def speakers_room():
     s = shell()
     pair(s)
     cy = CON_Y; top = CON['h']
-    s['products'].append(shots._mantle(1.08, cy - 0.01, top + 0.001, 4.0, tint=TINT))
+    s['products'].append(shots._mantle(1.20, cy - 0.01, top + 0.001, 4.0, tint=TINT))
     P = s['set']['props']
     P += _cube_wall()
     cx0, cx1 = CON['x0'], CON['x1']; cw = cx1 - cx0
@@ -134,16 +135,14 @@ def speakers_room():
         box([cw - 0.08, CON['d'] - 0.04, 0.06], [(cx0 + cx1) / 2, cy, 0.03], material='plain', color='#211B16', roughness=0.7),
         ext('sleeves', count=58, start=[cx0 + 0.05, cy - 0.17, 0.085 + 0.0005], rotate=-90, lean=2, seed=31),
         # the amp beside Mantle: a plain brushed front, two knobs, no marks
-        box([0.32, 0.30, 0.09], [0.66, cy + 0.02, top + 0.045], material='plain', color='#B9B6AE', roughness=0.35, metal=0.9),
-        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.018, 'height': 0.02, 'position': [0.58, cy - 0.13, top + 0.045], 'rotate': [90, 0, 0],
+        box([0.32, 0.30, 0.09], [0.71, cy + 0.02, top + 0.045], material='plain', color='#B9B6AE', roughness=0.35, metal=0.9),
+        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.018, 'height': 0.02, 'position': [0.63, cy - 0.13, top + 0.045], 'rotate': [90, 0, 0],
          'material': 'plain', 'color': '#2A2827', 'roughness': 0.4},
-        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.012, 'height': 0.018, 'position': [0.74, cy - 0.13, top + 0.045], 'rotate': [90, 0, 0],
+        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.012, 'height': 0.018, 'position': [0.79, cy - 0.13, top + 0.045], 'rotate': [90, 0, 0],
          'material': 'plain', 'color': '#2A2827', 'roughness': 0.4},
-        ext('salt_lamp', position=[0.56, cy - 0.02, top + 0.09 + 0.0005], size=[0.12, 0.10, 0.16]),
+        ext('salt_lamp', position=[SALT[0], SALT[1], top + 0.0005], size=[0.11, 0.09, 0.16]),
         # art hung low above the console, a framed sleeve leaning on the wall behind Mantle
-        ext('framed', image='print-ink.jpg', size=[0.62, 0.78], moulding=0.025, color='#E9E4DA', mount=0.06, position=[0.98, Y1, 1.42]),
-        ext('framed', image='cover-07.png', size=[0.36, 0.36], moulding=0.015, color='#141210', mount=0.0, position=[1.30, Y1 - 0.06, top + 0.18],
-            tilt=10.0),
+        ext('framed', image='print-ink.jpg', size=[0.62, 0.78], moulding=0.025, color='#E9E4DA', mount=0.06, position=[0.95, Y1, 1.40]),
     ]
     # the side walls: posters and a big photograph, framed sleeves
     P += [
@@ -163,16 +162,96 @@ def speakers_room():
               seed=4, fringe=0.06, over=[[1.05, 0.55, 1.6, 2.4, 78, 0.0075]])]
     # the sofa, its cushions and throw; the low table and what is on it
     sx, sy = SOFA
-    P += [ext('sofa', position=[sx, sy], rotate=180, w=2.05, d=0.92, seat=0.44, back=0.80, fabric='poly_wool_herringbone', tint='#5E5A50', seed=3, z=0.016),
+    P += [ext('sofa', position=[sx, sy], rotate=180, w=2.05, d=0.92, seat=0.44, back=0.80, fabric='poly_wool_herringbone', tint='#5E5A50', seed=3, z=0.009),
           ext('cushion', image='kilim', size=[0.46, 0.46, 0.15], position=[sx + 0.72, sy - 0.20, 0.62], rotate=[72, 0, 180 + 8]),
           ext('cushion', image='kilim', size=[0.42, 0.42, 0.14], position=[sx - 0.70, sy - 0.22, 0.61], rotate=[70, 0, 180 - 14], uv_scale=(0.7, 0.4)),
           ext('throw', x0=-0.45, w=0.7, edge=0.0, top=0.80, on=0.20, drop=0.30, r=0.05, image='kilim', uv_scale=(1.5, 1.5),
               pivot=[0, 0, 0], rotate=0.0, seed=7)]
-    tx, ty = TABLE
-    P += [asset('WoodenTable_01', tx, ty, 2.0, 0.016, 0.62)]
+    tx, ty = TABLE; tz = 0.010; th = 0.40
+    P += [box([1.10, 0.55, 0.045], [tx, ty, tz + th - 0.0225], 2.0, **OAKB)]          # the low plank table
+    for lx in (-0.49, 0.49):
+        for ly in (-0.22, 0.22):
+            P.append(box([0.055, 0.055, th - 0.045], [tx + lx, ty + ly, tz + (th - 0.045) / 2], 2.0, **OAKB))
+    T = tz + th
+    P += [ext('magazines', position=[tx - 0.28, ty + 0.05, T + 0.0005], count=5, size=[0.315, 0.315, 0.003], seed=4, rotate=8,
+              images=[f'cover-{k:02d}.png' for k in range(16)]),
+          ext('magazines', position=[tx + 0.14, ty - 0.06, T + 0.0005], count=3, seed=6, rotate=-14),
+          ext('mug', position=[tx + 0.38, ty + 0.12, T + 0.0005], fill=0.07, rotate=40, color='#3E4A52'),
+          ext('candle', position=[tx + 0.40, ty - 0.14, T + 0.0005], r=0.034, h=0.085, lm=12),
+          ext('books', mode='stack', start=[tx + 0.12, ty + 0.17, T + 0.0005], count=3, seed=8)]
+    # the woven lamp on its side table, by the window, far from the pair
+    lx, ly = LAMP_TABLE
+    P += [asset('side_table_01', lx, ly, 10.0),
+          ext('woven_lamp', position=[lx + 0.02, ly + 0.02, SIDE_TOP + 0.0005], base_h=0.26, shade_r=[0.19, 0.12], shade_h=0.26),
+          ext('books', mode='stack', start=[lx - 0.12, ly - 0.10, SIDE_TOP + 0.0005], count=2, seed=12)]
+    # plants: pots on soil, the clumps from their packs
+    P += potted('pachira_aquatica_01', [6, 7], -1.85, -0.40, 0.0, 1.8, 1.0)
+    P += [asset('potted_plant_02', 2.02, 1.98, 30.0, 0.0, 1.3), asset('potted_plant_02', -1.95, 1.55, 160.0, 0.0, 0.9),
+          asset('potted_plant_01', -0.18, SHELF_Y + SHELF_D / 2, 0.0, SHELF_TOP + 0.0005, 0.62),
+          asset('potted_plant_01', 2.02, -0.25, 70.0, 0.0, 1.05)]
+    P += potted('calathea_orbifolia_01', [0], -0.70, -1.62, 0.0, 1.3, 1.0)
+    P += potted('fern_02', [0], -1.25, SHELF_Y + SHELF_D / 2, SHELF_TOP + 0.0005, 0.9, 0.7)
+    P += potted('anthurium_botany_01', [2], 2.0, -2.35, 0.0, 1.3, 1.0)
+    P += potted('calathea_orbifolia_01', [2], -0.78, SHELF_Y + SHELF_D / 2, SHELF_TOP + 0.0005, 0.8, 1.0)
+    P += potted('anthurium_botany_01', [4], 0.27, SHELF_Y + SHELF_D / 2 - 0.02, SHELF_TOP + 0.0005, 0.8, 0.9)
+    P += potted('fern_02', [2], -2.0, -2.2, 0.0, 1.1, 1.0)
+    # density: crates of records at the shelf's foot, book stacks on the floor, a boombox, cables
+    for k, (cx_, rz) in enumerate(((-1.20, 3.0), (-0.78, -4.0))):
+        P += crate(cx_, SHELF_Y - 0.22, rz, 40 + k)
+    P += [ext('books', mode='stack', start=[1.62, -0.45, 0.0005], count=9, seed=21),
+          ext('books', mode='stack', start=[-1.05, 0.25, 0.0145], count=5, seed=22),
+          ext('books', mode='stack', start=[0.62, SHELF_Y + 0.12, SHELF_TOP + 0.0005], count=4, seed=23),
+          asset('boombox', 1.62, -0.85, -20.0, 0.0, 1.0),
+          asset('Ottoman_01', -1.15, -0.95, 15.0, 0.0115, 1.0)]
+    P += cables(cy, top)
     s['set']['props'] = P
-    s['lights'] = {}
+    sxl, syl = SALT
+    s['lights'] = {
+        'woven-bulb': {'type': 'point', 'position': [lx + 0.02, ly + 0.02, SIDE_TOP + 0.0005 + 0.33], 'power_w': round(350 * LM_W, 4), 'color': 2400,
+                       'radius_m': 0.022},
+        'salt-bulb': {'type': 'point', 'position': [sxl, syl, top + 0.0005 + 0.04 + 0.08], 'power_w': round(20 * LM_W, 4), 'color': 2200, 'radius_m': 0.012}}
+    s['sky'] = dict(SKY_DUSK)
     return s
+
+
+SHELF_Y = Y1 - 0.012 - SHELF_D                          # the cube wall's front face
+SHELF_TOP = SHELF_Z0 + NCZ * CELL + 0.009
+SIDE_TOP = 0.5507                                       # side_table_01's top
+
+
+def potted(model, keep, x, y, z, pot_s, plant_s):
+    """A clump from a pack, in a clay pot on its soil: planter_pot_clay is 0.22 tall, 0.27 across."""
+    soil = z + 0.20 * pot_s
+    return [asset('planter_pot_clay', x, y, 0.0, z, pot_s),
+            {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.117 * pot_s, 'height': 0.004, 'position': [x, y, soil - 0.004],
+             'material': 'plain', 'color': '#2A2018', 'roughness': 0.95},
+            ext('asset_part', model=model, keep=keep, position=[x, y, soil], scale=plant_s, rotate=(x * 97) % 360)]
+
+
+def crate(x, y, rz, seed):
+    """A slatted wooden crate (0.38 x 0.36, 0.30 tall) of LPs standing in it."""
+    out = []; wood = dict(material='plain', color='#8A6A48', roughness=0.8)
+    for sx in (-1, 1):
+        for zz in (0.02, 0.13, 0.24):
+            out.append(box([0.012, 0.36, 0.07], [x + sx * 0.184, y, zz + 0.035], rz, **wood))
+            out.append(box([0.38, 0.012, 0.07], [x, y + sx * 0.174, zz + 0.035], rz, **wood))
+    out.append(box([0.36, 0.34, 0.012], [x, y, 0.006], rz, **wood))
+    out.append(ext('sleeves', count=34, start=[x - 0.16, y - 0.16, 0.0125], rotate=rz, lean=6, seed=seed))
+    return out
+
+
+def cables(cy, top):
+    """Speaker leads from the amp's back down the console's back and along the skirting to each speaker; a power
+    lead to the socket; the lamp's lead along the floor."""
+    k = {'kind': 'kit', 'shape': 'tube', 'radius': 0.0035, 'sides': 10, 'material': 'plain', 'color': '#151413', 'roughness': 0.5}
+    yb = Y1 - 0.012
+    return [dict(k, points=[[0.71, cy + 0.17, top + 0.03], [0.70, yb - 0.004, top - 0.05], [0.66, yb - 0.004, 0.0035], [-0.3, yb - 0.25, 0.0035],
+                            [-1.40, SHELF_Y - 0.05, 0.0035], [-1.62, Y1 - 0.25, 0.0035], [-1.70, Y1 - 0.40, 0.04]]),
+            dict(k, points=[[0.75, cy + 0.17, top + 0.03], [0.80, yb - 0.004, top - 0.05], [0.95, yb - 0.004, 0.0035], [1.55, yb - 0.02, 0.0035],
+                            [1.70, Y1 - 0.40, 0.04]]),
+            dict(k, radius=0.003, color='#E7E2D8', points=[[1.40, yb - 0.004, top - 0.02], [1.44, yb - 0.004, 0.0035], [1.48, yb - 0.004, 0.0035]]),
+            dict(k, radius=0.003, color='#E7E2D8', points=[[LAMP_TABLE[0] + 0.02, LAMP_TABLE[1] + 0.1, 0.55], [LAMP_TABLE[0] - 0.05, LAMP_TABLE[1] + 0.2, 0.003],
+                                                           [X0 + 0.03, LAMP_TABLE[1] + 0.45, 0.003]])]
 
 
 def w1():

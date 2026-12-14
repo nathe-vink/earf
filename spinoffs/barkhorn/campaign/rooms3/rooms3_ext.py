@@ -533,19 +533,22 @@ def magazines(bpy, name, p, kit):
     """A loose pile of `count` magazines (A4-ish, 4 mm) at `position` [x, y, z], each turned a little."""
     rnd = random.Random(p.get('seed', 2))
     objs = []; z = 0.0
+    sw, sl, st = p.get('size', [0.21, 0.28, 0.004])
+    imgs = p.get('images') or [os.path.join(TEX, f'mag-{k:02d}.jpg') for k in range(8)]
+    imgs = [i if os.path.isabs(i) else (os.path.join(TEX, i) if os.path.exists(os.path.join(TEX, i)) else os.path.join(LIFE_TEX, i)) for i in imgs]
     for k in range(p.get('count', 4)):
         bm = bmesh.new(); r = bmesh.ops.create_cube(bm, size=1.0)
         for v in r['verts']:
-            v.co = Vector((v.co.x * 0.21, v.co.y * 0.28, (v.co.z + 0.5) * 0.004))
+            v.co = Vector((v.co.x * sw, v.co.y * sl, (v.co.z + 0.5) * st))
         uv = bm.loops.layers.uv.verify()
         for f in bm.faces:
             for l in f.loops:
-                l[uv].uv = (l.vert.co.x / 0.21 + 0.5, l.vert.co.y / 0.28 + 0.5) if f.normal.z > 0.9 else (0.02, 0.02)
-        img = os.path.join(TEX, f'mag-{rnd.randrange(8):02d}.jpg')
+                l[uv].uv = (l.vert.co.x / sw + 0.5, l.vert.co.y / sl + 0.5) if f.normal.z > 0.9 else (0.02, 0.02)
+        img = rnd.choice(imgs)
         o = obj(bpy, f'{name}-{k}', bm, mat(bpy, f'{name}-{k}', image=img, rough=0.45), smooth=False)
         o.rotation_euler.z = math.radians(p.get('rotate', 0) + rnd.uniform(-20, 20))
         o.location = Vector(p['position']) + Vector((rnd.uniform(-0.04, 0.04), rnd.uniform(-0.04, 0.04), z + 0.0002))
-        z += 0.0042; objs.append(o)
+        z += st + 0.0002; objs.append(o)
     return objs
 
 
@@ -682,7 +685,7 @@ def hoop_chair(bpy, name, p, kit):
     cane = mat(bpy, name + '-cane', image=os.path.join(TEX, 'cane.png'), alpha=True, rough=0.7, uv_scale=(1, 1))
     depth0 = R * 0.55
     cz = seat + depth0 * math.cos(tilt) * 0.85
-    Mtilt = Matrix.Translation(Vector((0, 0.04, cz))) @ Matrix.Rotation(-tilt, 4, 'X')
+    Mtilt = Matrix.Translation(Vector((0, -0.04, cz))) @ Matrix.Rotation(tilt, 4, 'X')    # the bowl opens up and toward -y
     bm = bmesh.new()                                                      # the hoop: a torus
     seg, sseg, rr = 64, 12, 0.013
     rings = [[bm.verts.new(Vector(((R + rr * math.cos(b)) * math.cos(a), (R + rr * math.cos(b)) * math.sin(a), rr * math.sin(b))))
