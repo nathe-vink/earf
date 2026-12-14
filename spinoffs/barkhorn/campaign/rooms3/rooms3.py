@@ -402,7 +402,7 @@ def corner():
     # round 4: the house's light model (both caustics, clamp 0, filter_glossy 0, 32 bounces) with path guiding against the
     # Core's caustic speckle
     P.append(ext('path_guiding', training=128))
-    s['render'].update(exposure=7.2, samples=1024, clamp=0, caustics_reflective=True, caustics_refractive=True, filter_glossy=0.0,
+    s['render'].update(exposure=5.7, samples=1024, clamp=0, caustics_reflective=True, caustics_refractive=True, filter_glossy=0.0,
                        bounces=32, diffuse_bounces=32, glossy_bounces=32, transmission_bounces=32, transparent_bounces=32)
     return s
 
