@@ -364,11 +364,11 @@ def corner():
     cx, cy = CHAIR
     P += [ext('rug', image='rug-b', size=[1.6, 2.4], position=[1.05, 1.05], rotate=12, t=0.007, ripple=0.004, seed=8, fringe=0.05),
           # round 3: a soft armchair (C4's role, not mid-century), a kilim throw folded over its arm
-          ext('sofa', position=[0.72, 1.78], rotate=-8, w=0.98, d=0.90, seat=0.43, back=0.84, seats=1, fabric='rough_linen',
+          ext('sofa', position=[0.72, 1.78], rotate=22, w=0.98, d=0.90, seat=0.43, back=0.84, seats=1, fabric='rough_linen',
               tint='#D8CCB4', tint_mix=0.75, seed=6, z=0.007),
           ext('cushion', image='kilim', size=[0.30, 0.72, 0.035],
-              position=[0.72 + 0.405 * math.cos(math.radians(-8)), 1.78 + 0.405 * math.sin(math.radians(-8)), 0.60 + 0.007 + 0.016],
-              rotate=[0, 0, -8], uv_scale=(0.7, 0.7))]
+              position=[0.72 + 0.405 * math.cos(math.radians(22)), 1.78 + 0.405 * math.sin(math.radians(22)), 0.60 + 0.007 + 0.016],
+              rotate=[0, 0, 22], uv_scale=(0.7, 0.7))]
     # life low down (C4): books on the floor, a basket of magazines, a second plant by the bookcase
     P += [ext('books', mode='stack', start=[0.25, 0.95, 0.0080], count=5, seed=361),
           asset('wicker_basket_01', -0.05, 1.95, 15.0, 0.0, 0.7),
@@ -396,12 +396,12 @@ def corner():
           box([0.30, 0.22, 0.06], [cab[0] - 0.02, cab[1] - 0.2, 0.59 + 0.03], material='plain', color='#2A2928', roughness=0.4),
           ext('sleeves', count=40, start=[cab[0] - 0.10, cab[1] + 0.03, 0.52 + 0.0005], rotate=90, lean=6, seed=351)]
     s['set']['props'] = P
-    s['sky'] = dict(SKY_NIGHT)
+    s['sky'] = dict(SKY_NIGHT, strength=0.05)           # round 3: a dimmer night, so its blue does not fill the chair
     s['lights'] = {}                                    # the Core is the only lamp
     # round 3: at clamp 0 the Core's caustic paths speckled the walls and rug, and the denoiser kept the speckle as a crumpled
     # pattern; the engine's default indirect clamp (10) and no reflective caustics; refractive caustics stay (the Core's light
     # leaves through its clear shell)
-    s['render'].update(exposure=6.6, samples=128, clamp=10.0, caustics_reflective=False)
+    s['render'].update(exposure=7.2, samples=128, clamp=10.0, caustics_reflective=False)
     return s
 
 
