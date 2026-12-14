@@ -1,0 +1,791 @@
+"""rooms3's builders (the coordinator's 14 Dec brief: the speakers' room and the Core's corner rebuilt from real
+references). Kit extensions: {"kind": "kit", "shape": "ext", "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+"fn": NAME, ...}. Each returns its objects. Every piece is solid geometry that casts shadows; the practicals' light comes
+from real lamps in the shot's `lights` (a bulb in the woven shade, one in the salt lamp) or from a flame's own emission.
+
+  asset_part   one plant (or piece) out of a Poly Haven pack that lays several side by side
+  rug          a worn Persian-style rug: rippled, a corner lifted, fringed at its ends, the pile in the bump
+  sofa         a slouched tweed sofa: rounded frame and arms, seat and back cushions that sag and crease
+  cushion      a stuffed cushion in the kilim (or any image)
+  throw        a throw laid over an edge (bar_life's drape, turned), in the kilim or wool
+  woven_lamp   a table lamp: a turned stoneware base, an open rattan weave shade (alpha), a frosted bulb
+  salt_lamp    a lump of rock salt on a wood block, translucent orange
+  candle       a pillar or taper with its flame, the flame a small real emitter
+  books        a row of books from the spine atlas (leaning at the end), or a stack lying flat
+  magazines    a loose pile of magazines
+  mug          a turned mug with a handle
+  framed       a framed print: moulding, a mount, the print
+  leaded       leaded panes in a window opening: lead cames and a few tinted panes
+  cornice      a run cornice round the room's top
+  radiator     a cast column radiator on its feet
+  hoop_chair   a rattan hoop chair: a cane bowl in a ring on splayed legs, a deep cushion
+  sleeves      LP jackets standing in a row (in a crate, or leaning against something)
+  plaster_relief  an uneven, patched plaster for the walls (a bump of low hills and old repairs)
+"""
+import math, os, random, sys
+import bmesh
+from mathutils import Matrix, Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TEX = os.path.join(HERE, 'tex')
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
+LIFE_TEX = os.path.join(ROOT, 'spinoffs', 'barkhorn', 'campaign', 'bar_life', 'tex')
+sys.path.insert(0, os.path.join(ROOT, 'studio', 'engine'))
+
+
+def _lin(h):
+    h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
+
+
+def _img(bpy, path, colour=True):
+    im = bpy.data.images.load(path, check_existing=True)
+    if not colour:
+        im.colorspace_settings.name = 'Non-Color'
+    return im
+
+
+def mat(bpy, name, color='#808080', rough=0.6, image=None, alpha=False, bump_img=None, bump=0.3, noise_bump=0.0,
+        sss=0.0, sss_radius=0.01, transmission=0.0, metal=0.0, emission=None, strength=0.0, sheen=0.0, uv_scale=(1, 1),
+        ior=1.45, coat=0.0):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*_lin(color), 1); b.inputs['Roughness'].default_value = rough
+    b.inputs['Metallic'].default_value = metal; b.inputs['IOR'].default_value = ior
+    if coat:
+        b.inputs['Coat Weight'].default_value = coat
+    if sheen:
+        b.inputs['Sheen Weight'].default_value = sheen; b.inputs['Sheen Roughness'].default_value = 0.5
+    if sss:
+        b.inputs['Subsurface Weight'].default_value = sss
+        b.inputs['Subsurface Radius'].default_value = (sss_radius, sss_radius * 0.6, sss_radius * 0.35)
+        b.inputs['Subsurface Scale'].default_value = 1.0
+    if transmission:
+        b.inputs['Transmission Weight'].default_value = transmission
+    if emission:
+        b.inputs['Emission Color'].default_value = (*_lin(emission), 1); b.inputs['Emission Strength'].default_value = strength
+    tc = None
+    if image or bump_img:
+        tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping')
+        mp.inputs['Scale'].default_value = (uv_scale[0], uv_scale[1], 1)
+        nt.links.new(tc.outputs['UV'], mp.inputs['Vector']); tc = mp
+    if image:
+        t = nt.nodes.new('ShaderNodeTexImage'); t.image = _img(bpy, image); nt.links.new(tc.outputs['Vector'], t.inputs['Vector'])
+        nt.links.new(t.outputs['Color'], b.inputs['Base Color'])
+        if alpha:
+            nt.links.new(t.outputs['Alpha'], b.inputs['Alpha'])
+    nrm = None
+    if bump_img:
+        t2 = nt.nodes.new('ShaderNodeTexImage'); t2.image = _img(bpy, bump_img, False); nt.links.new(tc.outputs['Vector'], t2.inputs['Vector'])
+        bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.004
+        nt.links.new(t2.outputs['Color'], bp.inputs['Height']); nrm = bp
+    if noise_bump:
+        geo = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise')
+        nz.inputs['Scale'].default_value = 60.0; nz.inputs['Detail'].default_value = 6.0
+        nt.links.new(geo.outputs['Object'], nz.inputs['Vector'])
+        bp2 = nt.nodes.new('ShaderNodeBump'); bp2.inputs['Strength'].default_value = noise_bump; bp2.inputs['Distance'].default_value = 0.002
+        nt.links.new(nz.outputs['Fac'], bp2.inputs['Height'])
+        if nrm:
+            nt.links.new(nrm.outputs['Normal'], bp2.inputs['Normal'])
+        nrm = bp2
+    if nrm:
+        nt.links.new(nrm.outputs['Normal'], b.inputs['Normal'])
+    return m
+
+
+def obj(bpy, name, bm, materials, smooth=True, loc=(0, 0, 0), rz=0.0):
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for m in (materials if isinstance(materials, (list, tuple)) else [materials]):
+        me.materials.append(m)
+    if smooth:
+        for f in me.polygons:
+            f.use_smooth = True
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    o.location = loc; o.rotation_euler.z = math.radians(rz)
+    return o
+
+
+def _box_uv(bm, scale=1.0):
+    uv = bm.loops.layers.uv.verify()
+    for f in bm.faces:
+        n = f.normal; ax = max(range(3), key=lambda i: abs(n[i]))
+        for l in f.loops:
+            c = l.vert.co
+            u, v = [(c.y, c.z), (c.x, c.z), (c.x, c.y)][ax]
+            l[uv].uv = (u * scale, v * scale)
+
+
+def _rbox(bm, size, center, bevel=0.02, segs=3):
+    """A rounded box into bm; returns its verts."""
+    r = bmesh.ops.create_cube(bm, size=1.0)
+    vs = r['verts']
+    for v in vs:
+        v.co = Vector((v.co.x * size[0], v.co.y * size[1], v.co.z * size[2])) + Vector(center)
+    if bevel > 0:
+        edges = list({e for v in vs for e in v.link_edges})
+        bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=segs, profile=0.5, affect='EDGES', clamp_overlap=True)
+    return [v for v in bm.verts]
+
+
+def _place(objs, pos, rz):
+    R = Matrix.Rotation(math.radians(rz), 4, 'Z'); T = Matrix.Translation(Vector(pos))
+    for o in objs:
+        o.matrix_world = T @ R @ o.matrix_world
+    return objs
+
+
+# ---- asset_part ------------------------------------------------------------------------------------------------
+def asset_part(bpy, name, p, kit):
+    """One piece of a Poly Haven pack: `model`, `keep` (index among its top-level objects sorted by x, or a name
+    substring), `position` (where its footprint's centre and its foot go), `rotate` z, `scale` (number or [x, y, z]).
+    `list_only`: print the pack's top-level objects with their sizes and keep nothing."""
+    import assets
+    root = assets.place(bpy, p['model'], p.get('res', '2k'), (0, 0, 0), (0, 0, 0), 1.0, name)
+    bpy.context.view_layer.update()
+    tops = sorted(list(root.children), key=lambda o: _bbox(o)[0][0])
+    def desc(o):
+        lo, hi = _bbox(o); return f'{o.name} x {lo[0]:.2f}..{hi[0]:.2f} size {hi[0]-lo[0]:.2f} {hi[1]-lo[1]:.2f} {hi[2]-lo[2]:.2f}'
+    print('ASSET_PART', p['model'], len(tops), 'parts:', '; '.join(f'[{i}] ' + desc(o) for i, o in enumerate(tops)))
+    k = p.get('keep', 0)
+    keep = [tops[k]] if isinstance(k, int) else [o for o in tops if k in o.name]
+    for o in tops:
+        if o not in keep:
+            for c in [o] + list(o.children_recursive):
+                bpy.data.objects.remove(c, do_unlink=True)
+    lo, hi = _bbox_many(keep)
+    sc = p.get('scale', 1.0); sc = (sc,) * 3 if isinstance(sc, (int, float)) else tuple(sc)
+    off = Vector(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]))
+    for o in keep:
+        o.location -= off
+    root.scale = sc
+    root.rotation_euler.z = math.radians(p.get('rotate', 0.0))
+    root.location = Vector(p['position'])
+    bpy.context.view_layer.update()
+    lo2, hi2 = _bbox_many(keep)
+    print('ASSET_PART kept', [o.name for o in keep], 'world', [round(v, 3) for v in lo2], [round(v, 3) for v in hi2])
+    return [root] + [c for o in keep for c in [o] + list(o.children_recursive)]
+
+
+def _bbox(o):
+    pts = []
+    for c in [o] + list(o.children_recursive):
+        if c.type == 'MESH':
+            pts += [c.matrix_world @ Vector(v) for v in c.bound_box]
+    if not pts:
+        pts = [o.matrix_world.translation]
+    return [min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]
+
+
+def _bbox_many(objs):
+    bs = [_bbox(o) for o in objs]
+    return [min(b[0][i] for b in bs) for i in range(3)], [max(b[1][i] for b in bs) for i in range(3)]
+
+
+# ---- rug -------------------------------------------------------------------------------------------------------
+def rug(bpy, name, p, kit):
+    """`image` (rooms3/tex name), `size` [w, l] m, `position` [x, y] its centre, `z` the floor under it, `rotate`,
+    `t` thickness, `ripple` m, `curl` [corner 0-3, lift m, reach m], `fringe` m, `seed`."""
+    rnd = random.Random(p.get('seed', 1))
+    w, l = p['size']; t = p.get('t', 0.008); amp = p.get('ripple', 0.006)
+    nx, ny = 48, int(48 * l / w)
+    waves = [(rnd.uniform(1.5, 4.0), rnd.uniform(0, 6.28), rnd.uniform(0, 6.28)) for _ in range(3)]
+    curl = p.get('curl'); over = p.get('over', [])
+    px0, py0 = p['position']; rz0 = math.radians(p.get('rotate', 0.0))
+    def hgt(u, v):
+        x, y = (u - 0.5) * w, (v - 0.5) * l
+        z = sum(amp / 3 * (0.5 + 0.5 * math.sin(f * x * 2 + a) * math.sin(f * y * 1.3 + b)) for f, a, b in waves)
+        if over:                                                       # lying over another rug: lifted by its thickness
+            ca, sa = math.cos(rz0), math.sin(rz0)
+            wx, wy = px0 + x * ca - y * sa, py0 + x * sa + y * ca
+            for ox, oy, ow, ol, orz, ot in over:
+                cb, sb = math.cos(math.radians(orz)), math.sin(math.radians(orz))
+                lx, ly = (wx - ox) * cb + (wy - oy) * sb, -(wx - ox) * sb + (wy - oy) * cb
+                m = min(ow / 2 - abs(lx), ol / 2 - abs(ly))
+                if m > -0.02:
+                    z += ot * min(1.0, (m + 0.02) / 0.03)
+        if curl:
+            cu, cv = [(0, 0), (1, 0), (1, 1), (0, 1)][curl[0]]
+            d = math.hypot((u - cu) * w, (v - cv) * l)
+            if d < curl[2]:
+                z += curl[1] * (1 - d / curl[2]) ** 2
+        return z
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.new()
+    top = [[bm.verts.new(((i / nx - 0.5) * w, (j / ny - 0.5) * l, t + hgt(i / nx, j / ny))) for i in range(nx + 1)] for j in range(ny + 1)]
+    bot = [[bm.verts.new(((i / nx - 0.5) * w, (j / ny - 0.5) * l, 0.0005 + hgt(i / nx, j / ny) * 1.0)) for i in range(nx + 1)] for j in range(ny + 1)]
+    for j in range(ny):
+        for i in range(nx):
+            f = bm.faces.new([top[j][i], top[j][i + 1], top[j + 1][i + 1], top[j + 1][i]])
+            for lp, (a, b_) in zip(f.loops, [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]):
+                lp[uvl].uv = (a / nx, b_ / ny)
+            bm.faces.new([bot[j][i], bot[j + 1][i], bot[j + 1][i + 1], bot[j][i + 1]])
+    edge = [(top[0][i], bot[0][i]) for i in range(nx + 1)] + [(top[j][nx], bot[j][nx]) for j in range(1, ny + 1)] + \
+           [(top[ny][i], bot[ny][i]) for i in range(nx - 1, -1, -1)] + [(top[j][0], bot[j][0]) for j in range(ny - 1, 0, -1)]
+    for (a1, b1), (a2, b2) in zip(edge, edge[1:] + edge[:1]):
+        bm.faces.new([a1, a2, b2, b1])
+    img = os.path.join(TEX, p['image'] + '.jpg'); hi = os.path.join(TEX, p['image'] + '_h.png')
+    m = mat(bpy, name + '-pile', image=img, bump_img=hi if os.path.exists(hi) else None, bump=0.5, rough=0.92, sheen=0.35)
+    o = obj(bpy, name, bm, m, smooth=True)
+    objs = [o]
+    fr = p.get('fringe', 0.06)
+    if fr:
+        fb = bmesh.new(); n = int(w / 0.012)
+        for end in (-1, 1):
+            for k in range(n):
+                x = (k + 0.5) / n * w - w / 2; y0 = end * l / 2
+                ln = fr * rnd.uniform(0.75, 1.1); a = math.radians(rnd.gauss(0, 9))
+                x1 = x + math.sin(a) * ln; y1 = y0 + end * math.cos(a) * ln
+                r = bmesh.ops.create_cube(fb, size=1.0)
+                for v in r['verts']:
+                    v.co = Vector((v.co.x * 0.0035, v.co.y * ln, v.co.z * 0.0018))
+                M = Matrix.Translation(Vector(((x + x1) / 2, (y0 + y1) / 2, 0.0011 + hgt((x + w / 2) / w, 0.0 if end < 0 else 1.0) * 0.3))) @ \
+                    Matrix.Rotation(-a * end, 4, 'Z')
+                bmesh.ops.transform(fb, matrix=M, verts=r['verts'])
+        objs.append(obj(bpy, name + '-fringe', fb, mat(bpy, name + '-fringe', '#D9CDB4', 0.9), smooth=False))
+    return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
+
+
+# ---- sofa ------------------------------------------------------------------------------------------------------
+def _sag(verts, cx, cy, top, depth, rnd, creases=4):
+    """Push a cushion's top down where it is sat on, with a few creases."""
+    cr = [(rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(0.002, 0.006), rnd.uniform(0, 3.14)) for _ in range(creases)]
+    for v in verts:
+        if v.co.z > top - 0.03:
+            dx, dy = (v.co.x - cx), (v.co.y - cy)
+            fall = math.exp(-(dx * dx) / 0.05 - (dy * dy) / 0.04)
+            c = sum(a * math.cos((dx * math.cos(ang) + dy * math.sin(ang)) * 40) * math.exp(-((dx - ox * 0.1) ** 2 + (dy - oy * 0.1) ** 2) / 0.02)
+                    for ox, oy, a, ang in cr)
+            v.co.z -= depth * fall + c
+
+
+def sofa(bpy, name, p, kit):
+    """A slouched three-seat sofa: `position` [x, y] (its foot's centre), `rotate`, `w`, `d`, `seat` height, `back`
+    height, `fabric` (a Poly Haven fabric id, 'caban' tweed by default), `tint`, `seed`. Faces -y before turning."""
+    import assets
+    rnd = random.Random(p.get('seed', 3))
+    W, D = p.get('w', 2.05), p.get('d', 0.92); SH, BH = p.get('seat', 0.44), p.get('back', 0.80)
+    arm = 0.17; base_h = 0.24
+    fab = assets.pbr(bpy, p.get('fabric', 'caban'), '2k', p.get('tex_scale', 0.5), tint=p.get('tint', '#6E665A'),
+                     tint_mix=p.get('tint_mix', 0.55), coords='object', name=name + '-tweed')
+    objs = []
+    bm = bmesh.new()
+    _rbox(bm, (W, D, base_h), (0, 0, 0.09 + base_h / 2), 0.03)                       # the frame's base
+    _rbox(bm, (W, 0.22, BH - 0.09), (0, D / 2 - 0.11, 0.09 + (BH - 0.09) / 2), 0.05)  # the back
+    for s in (-1, 1):                                                                # the arms, rounded over
+        _rbox(bm, (arm, D, 0.60 - 0.09), (s * (W / 2 - arm / 2), 0, 0.09 + (0.60 - 0.09) / 2), 0.06)
+    objs.append(obj(bpy, name + '-frame', bm, fab))
+    sw = (W - 2 * arm) / 3
+    for k in range(3):                                                                 # seat cushions, sat on
+        bm = bmesh.new(); cx = -W / 2 + arm + sw * (k + 0.5)
+        _rbox(bm, (sw - 0.012, D - 0.24, SH - 0.09 - base_h + 0.02), (cx, -0.10, 0.09 + base_h + (SH - 0.09 - base_h + 0.02) / 2 - 0.01), 0.045, 4)
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=2, use_grid_fill=True)
+        _sag(bm.verts, cx + rnd.uniform(-0.08, 0.08), -0.1, SH + 0.01, rnd.uniform(0.02, 0.035), rnd)
+        objs.append(obj(bpy, f'{name}-seat{k}', bm, fab))
+    for k in range(3):                                                                 # back cushions, slumped
+        bm = bmesh.new(); cx = -W / 2 + arm + sw * (k + 0.5)
+        h = BH - SH + 0.06
+        _rbox(bm, (sw - 0.02, 0.17, h), (0, 0, h / 2), 0.06, 4)
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=2, use_grid_fill=True)
+        for v in bm.verts:                                                             # belly and a slump to one side
+            v.co.y -= 0.03 * math.exp(-((v.co.z - h * 0.45) ** 2) / 0.02) * math.exp(-(v.co.x ** 2) / 0.05)
+        lean = math.radians(rnd.uniform(12, 20)); sl = math.radians(rnd.uniform(-5, 5))
+        M = Matrix.Translation(Vector((cx, D / 2 - 0.22 - 0.09, SH - 0.03))) @ Matrix.Rotation(sl, 4, 'Y') @ Matrix.Rotation(-lean, 4, 'X')
+        bmesh.ops.transform(bm, matrix=M, verts=bm.verts[:])
+        objs.append(obj(bpy, f'{name}-back{k}', bm, fab))
+    legs = bmesh.new()                                                                 # short dark legs
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            r = bmesh.ops.create_cone(legs, cap_ends=True, segments=12, radius1=0.022, radius2=0.018, depth=0.09)
+            bmesh.ops.translate(legs, vec=Vector((sx * (W / 2 - 0.06), sy * (D / 2 - 0.06), 0.045)), verts=r['verts'])
+    objs.append(obj(bpy, name + '-legs', legs, mat(bpy, name + '-legs', '#2A1E16', 0.5)))
+    return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
+
+
+# ---- cushion, throw --------------------------------------------------------------------------------------------
+def cushion(bpy, name, p, kit):
+    """`size` [w, h, t], `position` [x, y, z] (the cushion's centre), `rotate` [rx, ry, rz] deg, `image`."""
+    w, h, t = p.get('size', [0.45, 0.45, 0.14])
+    bm = bmesh.new(); r = bmesh.ops.create_cube(bm, size=1.0)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=8, use_grid_fill=True)
+    for v in bm.verts:
+        x, y, z = v.co.x * 2, v.co.y * 2, v.co.z * 2                     # -1..1
+        puff = (1 - x * x) * (1 - y * y)
+        v.co = Vector((x * w / 2 * (1 - 0.08 * (1 - y * y)), y * h / 2 * (1 - 0.08 * (1 - x * x)), z * t / 2 * (0.25 + 0.75 * puff)))
+    uv = bm.loops.layers.uv.verify()
+    for f in bm.faces:
+        for l in f.loops:
+            l[uv].uv = (l.vert.co.x / w + 0.5, l.vert.co.y / h + 0.5)
+    m = mat(bpy, name + '-cover', image=os.path.join(TEX, p.get('image', 'kilim') + '.jpg'), rough=0.85, sheen=0.3, noise_bump=0.15,
+            uv_scale=p.get('uv_scale', (0.5, 0.5)))
+    o = obj(bpy, name, bm, m)
+    rx, ry, rz = p.get('rotate', [0, 0, 0])
+    o.rotation_euler = (math.radians(rx), math.radians(ry), math.radians(rz)); o.location = Vector(p['position'])
+    return [o]
+
+
+def throw(bpy, name, p, kit):
+    """bar_life's drape (a cloth on a top, round an edge, hanging), built along x and then turned by `rotate` about
+    `pivot`; re-dressed in `image` (the kilim) or left wool."""
+    sys.path.insert(0, os.path.join(ROOT, 'spinoffs', 'barkhorn', 'campaign', 'bar_life'))
+    import bar_life
+    objs = bar_life.drape(bpy, name, p, kit)
+    if p.get('image'):
+        m = mat(bpy, name + '-weave', image=os.path.join(TEX, p['image'] + '.jpg'), rough=0.85, sheen=0.4, noise_bump=0.2,
+                uv_scale=p.get('uv_scale', (1, 1)))
+        for o in objs:
+            if o.type == 'MESH':
+                o.data.materials.clear(); o.data.materials.append(m)
+                if not o.data.uv_layers:
+                    bm = bmesh.new(); bm.from_mesh(o.data); _box_uv(bm, 1.2); bm.to_mesh(o.data); bm.free()
+    piv = Vector(p.get('pivot', [0, 0, 0]))
+    R = Matrix.Translation(piv) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z') @ Matrix.Translation(-piv)
+    for o in objs:
+        o.matrix_world = R @ o.matrix_world
+    return objs
+
+
+# ---- lathe helper ----------------------------------------------------------------------------------------------
+def _lathe(bm, prof, seg=48, cap_top=False, uv=None):
+    rings = []
+    for r, z in prof:
+        rings.append([bm.verts.new((r * math.cos(2 * math.pi * k / seg), r * math.sin(2 * math.pi * k / seg), z)) for k in range(seg)])
+    uvl = bm.loops.layers.uv.verify() if uv else None
+    for j, (a, b) in enumerate(zip(rings, rings[1:])):
+        for k in range(seg):
+            f = bm.faces.new([a[k], a[(k + 1) % seg], b[(k + 1) % seg], b[k]])
+            if uvl:
+                for lp, (kk, jj) in zip(f.loops, [(k, j), (k + 1, j), (k + 1, j + 1), (k, j + 1)]):
+                    lp[uvl].uv = (kk / seg * uv[0], jj / (len(prof) - 1) * uv[1])
+    if prof[0][0] > 0:
+        bm.faces.new(rings[0][::-1])
+    if cap_top and prof[-1][0] > 0:
+        bm.faces.new(rings[-1])
+    return rings
+
+
+# ---- lamps -----------------------------------------------------------------------------------------------------
+def woven_lamp(bpy, name, p, kit):
+    """A table lamp: `position` [x, y, z] its foot; a stoneware base `base_h` tall, a brass neck, a frosted bulb at
+    `bulb_z` above the foot (the shot's lamp sits there), an open rattan shade (rooms3/tex/woven.png, alpha) from
+    r `shade_r` [bottom, top] over `shade_h`. Returns the bulb's world centre in its name."""
+    bh = p.get('base_h', 0.26); sr0, sr1 = p.get('shade_r', [0.19, 0.12]); sh = p.get('shade_h', 0.26)
+    bulb_z = bh + 0.07; sz0 = bulb_z - sh * 0.45
+    objs = []
+    bm = bmesh.new()
+    _lathe(bm, [(0.075, 0), (0.085, 0.01), (0.105, bh * 0.35), (0.095, bh * 0.75), (0.045, bh * 0.95), (0.02, bh)], cap_top=True)
+    objs.append(obj(bpy, name + '-base', bm, mat(bpy, name + '-stone', '#7C5A3E', 0.55, noise_bump=0.4, coat=0.3)))
+    bm = bmesh.new(); _lathe(bm, [(0.008, bh - 0.002), (0.008, bulb_z - 0.025), (0.014, bulb_z - 0.02)], cap_top=True)
+    objs.append(obj(bpy, name + '-neck', bm, mat(bpy, name + '-brass', '#8C6A3A', 0.35, metal=1.0)))
+    bm = bmesh.new(); r = bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=0.03)
+    bmesh.ops.translate(bm, vec=Vector((0, 0, bulb_z)), verts=r['verts'])
+    objs.append(obj(bpy, name + '-bulb', bm, mat(bpy, name + '-frost', '#F4EEE4', 0.35, transmission=1.0, ior=1.45)))
+    bm = bmesh.new()
+    _lathe(bm, [(sr0, sz0), (sr1, sz0 + sh)], seg=64, uv=(6, 1))
+    m = mat(bpy, name + '-weave', image=os.path.join(TEX, 'woven.png'), alpha=True, rough=0.8, uv_scale=(1, 1))
+    m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value = 0.0
+    sh_o = obj(bpy, name + '-shade', bm, m)
+    for ring_z, rr in ((sz0, sr0), (sz0 + sh, sr1)):                     # the shade's two wire rims
+        bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=False, radius=rr, segments=64)
+        o = obj(bpy, f'{name}-rim{int(ring_z * 1000)}', bm, mat(bpy, name + '-wire', '#5A4630', 0.5), smooth=False)
+        o.location.z = ring_z
+        mod = o.modifiers.new('w', 'SKIN') if False else None
+        objs.append(o)
+    objs.append(sh_o)
+    for o in objs:
+        o.location += Vector(p['position'])
+    print('WOVEN_LAMP bulb at', [round(v, 4) for v in (Vector(p['position']) + Vector((0, 0, bulb_z)))])
+    return objs
+
+
+def salt_lamp(bpy, name, p, kit):
+    """A lump of rock salt (`size` [w, d, h]) on a wood block; its bulb (the shot's lamp) at the lump's centre."""
+    rnd = random.Random(p.get('seed', 7))
+    w, d, h = p.get('size', [0.13, 0.11, 0.17])
+    objs = []
+    bm = bmesh.new(); _rbox(bm, (w * 0.9, d * 0.9, 0.04), (0, 0, 0.02), 0.006)
+    objs.append(obj(bpy, name + '-block', bm, mat(bpy, name + '-wood', '#4A3424', 0.6, noise_bump=0.3)))
+    bm = bmesh.new(); r = bmesh.ops.create_icosphere(bm, subdivisions=4, radius=0.5)
+    facets = [(Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-0.4, 1))).normalized(), rnd.uniform(0.38, 0.47)) for _ in range(14)]
+    for v in bm.verts:
+        n = v.co.normalized(); rr = 0.5
+        for fn, dist in facets:                                            # cleaved faces
+            c = n.dot(fn)
+            if c > 0.2:
+                rr = min(rr, dist / c)
+        v.co = n * rr
+        v.co = Vector((v.co.x * w, v.co.y * d, v.co.z * h)) + Vector((0, 0, 0.04 + h / 2 - 0.004))
+    objs.append(obj(bpy, name + '-salt', bm, mat(bpy, name + '-salt', p.get('color', '#E08A4A'), 0.55, sss=0.8, sss_radius=0.03,
+                                                       transmission=0.35, ior=1.54, noise_bump=0.5), smooth=False))
+    for o in objs:
+        o.location += Vector(p['position'])
+    print('SALT_LAMP centre at', [round(v, 4) for v in (Vector(p['position']) + Vector((0, 0, 0.04 + h / 2)))])
+    return objs
+
+
+def candle(bpy, name, p, kit):
+    """A pillar (`r`, `h`) of worn wax with its flame, the flame a small emitter at `lm` lumens (the lamp lane's
+    0.0065 W a lumen, spread over the flame's area)."""
+    r, h = p.get('r', 0.035), p.get('h', 0.09)
+    objs = []
+    bm = bmesh.new()
+    _lathe(bm, [(r, 0), (r, h - 0.006), (r - 0.004, h), (r * 0.55, h - 0.008), (0.0, h - 0.009)])
+    objs.append(obj(bpy, name + '-wax', bm, mat(bpy, name + '-wax', '#EDE3CC', 0.5, sss=0.6, sss_radius=0.01)))
+    bm = bmesh.new(); _lathe(bm, [(0.0012, h - 0.009), (0.0012, h + 0.004)], seg=8)
+    objs.append(obj(bpy, name + '-wick', bm, mat(bpy, name + '-wick', '#1A1612', 0.8)))
+    bm = bmesh.new()
+    prof = [(0.0001, h + 0.003)] + [(0.0045 * math.sin(math.pi * t) ** 0.8 * (1 - 0.55 * t), h + 0.003 + 0.022 * t) for t in [k / 10 for k in range(1, 10)]] + [(0.0001, h + 0.025)]
+    _lathe(bm, prof, seg=16)
+    area = 2 * math.pi * 0.003 * 0.022
+    watts = p.get('lm', 12) * 0.0065
+    objs.append(obj(bpy, name + '-flame', bm, mat(bpy, name + '-flame', '#000000', 1.0, emission='#FFB04A', strength=watts / area)))
+    for o in objs:
+        o.location += Vector(p['position'])
+    return objs
+
+
+# ---- books, magazines, mug -------------------------------------------------------------------------------------
+_BOOKS = None
+
+
+def _book_mats(bpy):
+    global _BOOKS
+    import json
+    if _BOOKS is None:
+        meta = json.load(open(os.path.join(TEX, 'books.json')))
+        sp = mat(bpy, 'books-spines', image=os.path.join(TEX, 'books.jpg'), rough=0.7)
+        pg = mat(bpy, 'books-pages', image=os.path.join(TEX, 'pages.jpg'), rough=0.85)
+        _BOOKS = (meta['spines'], sp, pg)
+    return _BOOKS
+
+
+def _book(bm, spine, w, h, d, M):
+    """One book, spine facing -y, foot at z 0, its left face at x 0; spine UVs from the atlas, pages elsewhere."""
+    r = bmesh.ops.create_cube(bm, size=1.0)
+    vs = r['verts']
+    for v in vs:
+        v.co = Vector(((v.co.x + 0.5) * w, (v.co.y + 0.5) * d, (v.co.z + 0.5) * h))
+    uv = bm.loops.layers.uv.verify()
+    faces = {f for v in vs for f in v.link_faces}
+    for f in faces:
+        n = f.normal
+        if n.y < -0.9:
+            f.material_index = 0
+            for l in f.loops:
+                c = l.vert.co
+                l[uv].uv = (spine['u0'] + (spine['u1'] - spine['u0']) * (c.x / w), 1 - (1 - spine['v_top']) * (c.z / h) - 0.0)
+        else:
+            f.material_index = 1 if abs(n.z) > 0.9 or n.y > 0.9 else 0
+            for l in f.loops:
+                c = l.vert.co
+                l[uv].uv = (spine['u0'] + 0.002, 0.5) if f.material_index == 0 else (c.x * 4, c.z * 4 + c.y * 4)
+    bmesh.ops.transform(bm, matrix=M, verts=vs)
+
+
+def books(bpy, name, p, kit):
+    """`mode` 'row': books from `start` [x, y, z] along +x (turned by `rotate` about start) for `length` m, the spines
+    on the -y face at y; the last few lean on their neighbour. 'stack': `count` lying flat at `start`, each a little
+    turned. `max_h` limits heights (a shelf's clear height), `seed`."""
+    rnd = random.Random(p.get('seed', 1))
+    spines, sp, pg = _book_mats(bpy)
+    bm = bmesh.new()
+    mode = p.get('mode', 'row'); maxh = p.get('max_h', 0.30)
+    sx, sy, sz = p['start']
+    if mode == 'row':
+        x = 0.0; L = p['length']; n = 0
+        while True:
+            s = rnd.choice(spines)
+            w, h = s['w_mm'] / 1000, s['h_mm'] / 1000
+            if h > maxh:
+                continue
+            d = min(p.get('depth', 0.24), h * rnd.uniform(0.62, 0.74))
+            if x + w > L:
+                break
+            back = rnd.uniform(0.0, 0.025)
+            _book(bm, s, w, h, d, Matrix.Translation(Vector((x, back, 0))))
+            x += w + rnd.uniform(0, 0.002); n += 1
+        lean_room = L - x
+        if lean_room > 0.03 and p.get('lean', True):                     # the last ones lean into the gap
+            ang = min(math.radians(25), math.atan2(lean_room, 0.2))
+            for k in range(rnd.randint(1, 3)):
+                s = rnd.choice([q for q in spines if q['h_mm'] / 1000 < maxh * 0.95])
+                w, h = s['w_mm'] / 1000, s['h_mm'] / 1000; d = h * 0.68
+                M = Matrix.Translation(Vector((x, 0.01, 0))) @ Matrix.Rotation(-ang, 4, 'Y')
+                _book(bm, s, w, h, d, M)
+                x += w / math.cos(ang) + 0.001
+                if x > L - 0.005:
+                    break
+    else:
+        z = 0.0
+        for k in range(p.get('count', 6)):
+            s = rnd.choice(spines); w, h = s['w_mm'] / 1000, s['h_mm'] / 1000; d = h * 0.7
+            a = math.radians(rnd.uniform(-8, 8))
+            M = Matrix.Translation(Vector((0, 0, z))) @ Matrix.Rotation(a, 4, 'Z') @ Matrix.Translation(Vector((-h / 2, -d / 2, 0))) @ \
+                Matrix.Rotation(math.radians(90), 4, 'Y') @ Matrix.Translation(Vector((-w, 0, 0)))
+            # (lying flat: the book's thickness up, its spine facing -y)
+            _book(bm, s, w, h, d, Matrix.Translation(Vector((0, 0, z))) @ Matrix.Rotation(a, 4, 'Z') @
+                  Matrix.Translation(Vector((-h / 2, -d / 2, w))) @ Matrix.Rotation(math.radians(90), 4, 'Y'))
+            z += w
+    o = obj(bpy, name, bm, [sp, pg], smooth=False)
+    o.matrix_world = Matrix.Translation(Vector((sx, sy, sz))) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z')
+    return [o]
+
+
+def magazines(bpy, name, p, kit):
+    """A loose pile of `count` magazines (A4-ish, 4 mm) at `position` [x, y, z], each turned a little."""
+    rnd = random.Random(p.get('seed', 2))
+    objs = []; z = 0.0
+    for k in range(p.get('count', 4)):
+        bm = bmesh.new(); r = bmesh.ops.create_cube(bm, size=1.0)
+        for v in r['verts']:
+            v.co = Vector((v.co.x * 0.21, v.co.y * 0.28, (v.co.z + 0.5) * 0.004))
+        uv = bm.loops.layers.uv.verify()
+        for f in bm.faces:
+            for l in f.loops:
+                l[uv].uv = (l.vert.co.x / 0.21 + 0.5, l.vert.co.y / 0.28 + 0.5) if f.normal.z > 0.9 else (0.02, 0.02)
+        img = os.path.join(TEX, f'mag-{rnd.randrange(8):02d}.jpg')
+        o = obj(bpy, f'{name}-{k}', bm, mat(bpy, f'{name}-{k}', image=img, rough=0.45), smooth=False)
+        o.rotation_euler.z = math.radians(p.get('rotate', 0) + rnd.uniform(-20, 20))
+        o.location = Vector(p['position']) + Vector((rnd.uniform(-0.04, 0.04), rnd.uniform(-0.04, 0.04), z + 0.0002))
+        z += 0.0042; objs.append(o)
+    return objs
+
+
+def mug(bpy, name, p, kit):
+    """A stoneware mug (`r`, `h`) at `position` [x, y, z], its handle toward `rotate`; `fill` coffee level (0 none)."""
+    r, h = p.get('r', 0.042), p.get('h', 0.095); t = 0.005
+    bm = bmesh.new()
+    _lathe(bm, [(r - 0.004, 0), (r, 0.004), (r, h), (r - t, h), (r - t, 0.008), (0.0, 0.008)])
+    tr = bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.006, radius2=0.006, depth=0.001)
+    bmesh.ops.delete(bm, geom=tr['verts'], context='VERTS')
+    tor = bmesh.new()
+    seg, sseg, R, rr = 24, 10, 0.026, 0.006
+    ring = []
+    for i in range(seg + 1):
+        a = -math.pi / 2 + math.pi * i / seg
+        c = Vector((r + R * math.cos(a) * 0.9, 0, h * 0.5 + R * math.sin(a) * 1.2))
+        ring.append([tor.verts.new(c + Vector((rr * math.cos(b) * math.cos(a), rr * math.sin(b), rr * math.cos(b) * math.sin(a)))) for b in
+                     [2 * math.pi * k / sseg for k in range(sseg)]])
+    for a_, b_ in zip(ring, ring[1:]):
+        for k in range(sseg):
+            tor.faces.new([a_[k], a_[(k + 1) % sseg], b_[(k + 1) % sseg], b_[k]])
+    m = mat(bpy, name + '-glaze', p.get('color', '#3E4A52'), 0.25, coat=0.4, noise_bump=0.1)
+    objs = [obj(bpy, name, bm, m), obj(bpy, name + '-handle', tor, m)]
+    if p.get('fill'):
+        bm = bmesh.new(); r2 = bmesh.ops.create_circle(bm, cap_ends=True, radius=r - t - 0.0005, segments=32)
+        bmesh.ops.translate(bm, vec=Vector((0, 0, p['fill'])), verts=r2['verts'])
+        objs.append(obj(bpy, name + '-coffee', bm, mat(bpy, name + '-coffee', '#1E120B', 0.05)))
+    for o in objs:
+        o.rotation_euler.z = math.radians(p.get('rotate', 0.0)); o.location = Vector(p['position'])
+    return objs
+
+
+# ---- framed prints ---------------------------------------------------------------------------------------------
+def framed(bpy, name, p, kit):
+    """A framed print hung on a wall: `image` (a rooms3/tex or bar_life/tex file name), outer `size` [w, h], `moulding`
+    width, `depth`, `color`, `mount` margin (0 none); `position` [x, y, z] the back's centre on the wall's face,
+    `rotate` z (0 faces -y, i.e. hung on a wall whose face looks to -y), `tilt` deg forward at the top."""
+    W, H = p['size']; mw = p.get('moulding', 0.03); dp = p.get('depth', 0.025); mt = p.get('mount', 0.05)
+    objs = []
+    fm = mat(bpy, name + '-moulding', p.get('color', '#1C1916'), p.get('rough', 0.45), noise_bump=0.1)
+    bm = bmesh.new()
+    for (cx, cz, sx, sz) in ((0, H / 2 - mw / 2, W, mw), (0, -H / 2 + mw / 2, W, mw), (W / 2 - mw / 2, 0, mw, H - 2 * mw),
+                             (-W / 2 + mw / 2, 0, mw, H - 2 * mw)):
+        _rbox(bm, (sx, dp, sz), (cx, -dp / 2, cz), 0.002, 1)
+    objs.append(obj(bpy, name + '-frame', bm, fm, smooth=False))
+    iw, ih = W - 2 * mw, H - 2 * mw
+    bm = bmesh.new(); r = bmesh.ops.create_cube(bm, size=1.0)
+    for v in r['verts']:
+        v.co = Vector((v.co.x * iw, (v.co.y + 0.5) * 0.004 - 0.008, v.co.z * ih))
+    objs.append(obj(bpy, name + '-mount', bm, mat(bpy, name + '-mount', '#ECE6DA', 0.9), smooth=False))
+    pw, ph = iw - 2 * mt, ih - 2 * mt
+    src = p['image']
+    path = src if os.path.isabs(src) else (os.path.join(TEX, src) if os.path.exists(os.path.join(TEX, src)) else os.path.join(LIFE_TEX, src))
+    bm = bmesh.new(); uv = bm.loops.layers.uv.verify()
+    vs = [bm.verts.new((x * pw / 2, -0.0085, z * ph / 2)) for x, z in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    f = bm.faces.new(vs)
+    for l, (u, v) in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        l[uv].uv = (u, v)
+    objs.append(obj(bpy, name + '-print', bm, mat(bpy, name + '-print', image=path, rough=0.7), smooth=False))
+    M = Matrix.Translation(Vector(p['position'])) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z') @ \
+        Matrix.Rotation(math.radians(-p.get('tilt', 0.0)), 4, 'X')
+    for o in objs:
+        o.matrix_world = M @ o.matrix_world
+    return objs
+
+
+# ---- the shell's details ---------------------------------------------------------------------------------------
+def leaded(bpy, name, p, kit):
+    """Leaded panes for a window opening in a wall whose face is the plane x = `x` (facing +x), the opening centred at
+    y `along`, its sill at `sill`, `size` [w, h]; `cols`, `rows` of panes; `tints` {"i,j": hex} tinted panes, the rest
+    clear; `upper` the share of the height that is the leaded transom (the rest left as the room's plain glazing bars)."""
+    w, h = p['size']; c, r = p.get('cols', 3), p.get('rows', 4)
+    x = p['x']; y0 = p['along'] - w / 2; z0 = p['sill'] + h * (1 - p.get('upper', 1.0))
+    hh = h * p.get('upper', 1.0)
+    objs = []
+    lead = mat(bpy, name + '-lead', '#2B2A28', 0.5, metal=0.6)
+    bm = bmesh.new()
+    for i in range(c + 1):
+        _rbox(bm, (0.012, 0.007, hh), (x + 0.03, y0 + w * i / c, z0 + hh / 2), 0.0, 1)
+    for j in range(r + 1):
+        _rbox(bm, (0.012, w, 0.007), (x + 0.03, y0 + w / 2, z0 + hh * j / r), 0.0, 1)
+    objs.append(obj(bpy, name + '-cames', bm, lead, smooth=False))
+    tints = p.get('tints', {})
+    for i in range(c):
+        for j in range(r):
+            col = tints.get(f'{i},{j}')
+            bm = bmesh.new(); rr = bmesh.ops.create_cube(bm, size=1.0)
+            for v in rr['verts']:
+                v.co = Vector((x + 0.03 + v.co.x * 0.004, y0 + w * (i + 0.5) / c + v.co.y * (w / c - 0.008), z0 + hh * (j + 0.5) / r + v.co.z * (hh / r - 0.008)))
+            g = mat(bpy, f'{name}-pane{i}{j}', col or '#F2F1EA', 0.04 if not col else 0.12, transmission=1.0, ior=1.5, noise_bump=0.4 if not col else 0.2)
+            objs.append(obj(bpy, f'{name}-pane{i}-{j}', bm, g, smooth=False))
+    return objs
+
+
+def cornice(bpy, name, p, kit):
+    """A run cornice round a room: `box` [x0, y0, x1, y1] the walls' faces, `top` the ceiling height, `profile`
+    [[out, down], ...] metres from the wall and down from the ceiling (a cove with steps by default)."""
+    x0, y0, x1, y1 = p['box']; zt = p['top']
+    prof = p.get('profile', [[0.0, 0.11], [0.012, 0.105], [0.016, 0.092], [0.03, 0.085], [0.05, 0.07], [0.07, 0.05], [0.085, 0.03],
+                             [0.092, 0.016], [0.105, 0.012], [0.11, 0.0]])
+    bm = bmesh.new(); loops = []
+    for o, dn in prof:
+        z = zt - dn
+        loops.append([bm.verts.new(v) for v in ((x0 + o, y0 + o, z), (x1 - o, y0 + o, z), (x1 - o, y1 - o, z), (x0 + o, y1 - o, z))])
+    for a, b in zip(loops, loops[1:]):
+        for k in range(4):
+            bm.faces.new([a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]])
+    o = obj(bpy, name, bm, mat(bpy, name + '-plaster', p.get('color', '#EAE4D8'), 0.9, noise_bump=0.2), smooth=False)
+    return [o]
+
+
+def radiator(bpy, name, p, kit):
+    """A cast column radiator against a wall facing +x at `x`, centred at y `along`: `cols` sections, `h` tall."""
+    n, h = p.get('cols', 14), p.get('h', 0.62); pitch = 0.06
+    bm = bmesh.new()
+    for k in range(n):
+        y = p['along'] + (k - (n - 1) / 2) * pitch
+        for dx in (0.03, 0.09):
+            _rbox(bm, (0.035, 0.045, h - 0.1), (p['x'] + dx, y, 0.12 + (h - 0.1) / 2), 0.012, 2)
+        _rbox(bm, (0.12, 0.05, 0.03), (p['x'] + 0.06, y, h - 0.005), 0.01, 2)
+        _rbox(bm, (0.12, 0.05, 0.03), (p['x'] + 0.06, y, 0.115), 0.01, 2)
+    for s in (-1, 1):
+        _rbox(bm, (0.12, 0.04, 0.10), (p['x'] + 0.06, p['along'] + s * (n - 1) / 2 * pitch, 0.05), 0.008, 1)
+    return [obj(bpy, name, bm, mat(bpy, name + '-paint', p.get('color', '#D9D2C4'), 0.45, noise_bump=0.25))]
+
+
+# ---- the hoop chair --------------------------------------------------------------------------------------------
+def hoop_chair(bpy, name, p, kit):
+    """A rattan hoop chair: a ring `R` across tilted back `tilt` deg, a cane bowl inside it, four splayed legs, a deep
+    round cushion; `position` [x, y] its foot's centre, `rotate` (0 faces -y), `seat` height of the bowl's low point."""
+    R = p.get('R', 0.48); tilt = math.radians(p.get('tilt', 22)); seat = p.get('seat', 0.40)
+    objs = []
+    rat = mat(bpy, name + '-rattan', '#9C6B3A', 0.55, noise_bump=0.4)
+    cane = mat(bpy, name + '-cane', image=os.path.join(TEX, 'cane.png'), alpha=True, rough=0.7, uv_scale=(1, 1))
+    cz = seat + R * 0.62
+    Mtilt = Matrix.Translation(Vector((0, 0.02, cz))) @ Matrix.Rotation(-(math.pi / 2 - tilt), 4, 'X')
+    bm = bmesh.new()                                                      # the hoop: a torus
+    seg, sseg, rr = 64, 12, 0.013
+    rings = [[bm.verts.new(Vector(((R + rr * math.cos(b)) * math.cos(a), (R + rr * math.cos(b)) * math.sin(a), rr * math.sin(b))))
+              for b in [2 * math.pi * k / sseg for k in range(sseg)]] for a in [2 * math.pi * i / seg for i in range(seg)]]
+    for i in range(seg):
+        for k in range(sseg):
+            a_, b_ = rings[i], rings[(i + 1) % seg]
+            bm.faces.new([a_[k], a_[(k + 1) % sseg], b_[(k + 1) % sseg], b_[k]])
+    bmesh.ops.transform(bm, matrix=Mtilt, verts=bm.verts[:])
+    objs.append(obj(bpy, name + '-hoop', bm, rat))
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.verify()                   # the bowl: a cap of a sphere behind the hoop
+    depth = R * 0.55; seg2, rng = 48, 12
+    grid = []
+    for j in range(rng + 1):
+        t = j / rng; rad = R * math.sqrt(max(0.0, 1 - t * t * 0.0)) * (1 - t ** 2 * 0.98)
+        z = -depth * (1 - (1 - t) ** 2) if False else -depth * math.sin(t * math.pi / 2)
+        rad = R * math.cos(t * math.pi / 2) + 0.002
+        grid.append([bm.verts.new(Vector((rad * math.cos(2 * math.pi * k / seg2), rad * math.sin(2 * math.pi * k / seg2), z))) for k in range(seg2)])
+    for j in range(rng):
+        for k in range(seg2):
+            f = bm.faces.new([grid[j][k], grid[j][(k + 1) % seg2], grid[j + 1][(k + 1) % seg2], grid[j + 1][k]])
+            for lp, (u, v) in zip(f.loops, [(k, j), (k + 1, j), (k + 1, j + 1), (k, j + 1)]):
+                lp[uvl].uv = (u / seg2 * 8, v / rng * 2)
+    bmesh.ops.transform(bm, matrix=Mtilt, verts=bm.verts[:])
+    objs.append(obj(bpy, name + '-bowl', bm, cane))
+    low = min((Mtilt @ Vector((0, 0, -depth))).z, cz - R * 0.5)
+    legs = bmesh.new()                                                    # splayed legs from the bowl to the floor
+    for ax, ay in ((0.32, -0.30), (-0.32, -0.30), (0.30, 0.34), (-0.30, 0.34)):
+        top = Mtilt @ Vector((ax * 0.55, ay * 0.55, -depth * 0.8)); bot = Vector((ax * 1.15, ay * 1.15 + 0.02, 0.0))
+        d = top - bot; L = d.length
+        r = bmesh.ops.create_cone(legs, cap_ends=True, segments=10, radius1=0.012, radius2=0.011, depth=L)
+        M = Matrix.Translation((top + bot) / 2) @ d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+        bmesh.ops.transform(legs, matrix=M, verts=r['verts'])
+    objs.append(obj(bpy, name + '-legs', legs, rat))
+    bm = bmesh.new(); r = bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=1.0)   # the cushion
+    cr = R * 0.88; ct = 0.14
+    rnd = random.Random(p.get('seed', 4))
+    for v in bm.verts:
+        x, y, z = v.co
+        bulge = 1 + 0.04 * math.sin(math.atan2(y, x) * 5 + 1.0)
+        v.co = Vector((x * cr * bulge, y * cr * bulge, z * ct / 2 * (0.6 + 0.4 * (1 - x * x - y * y) ** 0.5 if (1 - x * x - y * y) > 0 else 0.6)))
+        if v.co.z > 0:                                                  # sat-in hollow
+            v.co.z -= 0.03 * math.exp(-((v.co.x) ** 2 + (v.co.y + 0.06) ** 2) / 0.05)
+    Mc = Matrix.Translation(Vector((0, 0, -depth * 0.62))) @ Matrix.Rotation(0.0, 4, 'X')
+    bm2 = bm
+    for v in bm2.verts:                                                  # follow the bowl's curve
+        rr2 = math.hypot(v.co.x, v.co.y) / cr
+        v.co.z += depth * 0.55 * rr2 ** 2
+    bmesh.ops.transform(bm2, matrix=Mtilt @ Mc, verts=bm2.verts[:])
+    objs.append(obj(bpy, name + '-cushion', bm2, mat(bpy, name + '-linen', p.get('cushion', '#B8A88E'), 0.9, sheen=0.4, noise_bump=0.3)))
+    return _place(objs, (p['position'][0], p['position'][1], 0.0), p.get('rotate', 0.0))
+
+
+# ---- LP jackets ------------------------------------------------------------------------------------------------
+def sleeves(bpy, name, p, kit):
+    """`count` LP jackets (315 mm, 3 mm) standing in a row from `start` [x, y, z] along +y (turned by `rotate`), their
+    faces toward -x, leaning `lean` deg back (toward +x) with a little scatter; covers from bar_life/tex/cover-NN."""
+    rnd = random.Random(p.get('seed', 9))
+    objs = []
+    covers = [mat(bpy, f'{name}-cover{k:02d}', image=os.path.join(LIFE_TEX, f'cover-{k:02d}.png'), rough=0.55) for k in range(16)]
+    edge = mat(bpy, name + '-card', '#D8CFBE', 0.8)
+    bm = bmesh.new(); y = 0.0
+    for k in range(p['count']):
+        t = rnd.choice([0.003, 0.003, 0.0035, 0.006])
+        r = bmesh.ops.create_cube(bm, size=1.0)
+        vs = r['verts']
+        for v in vs:
+            v.co = Vector(((v.co.x + 0.5) * t, (v.co.y + 0.5) * 0.315, (v.co.z + 0.5) * 0.315))
+        uv = bm.loops.layers.uv.verify(); ci = rnd.randrange(16)
+        for f in {f for v in vs for f in v.link_faces}:
+            f.material_index = ci if abs(f.normal.x) > 0.9 else 16
+            for l in f.loops:
+                l[uv].uv = (l.vert.co.y / 0.315, l.vert.co.z / 0.315)
+        lean = math.radians(p.get('lean', 8) + rnd.uniform(-1.5, 1.5))
+        M = Matrix.Translation(Vector((0, y, 0))) @ Matrix.Rotation(math.radians(rnd.uniform(-1.5, 1.5)), 4, 'Z') @ Matrix.Rotation(lean, 4, 'Y')
+        bmesh.ops.transform(bm, matrix=M, verts=vs)
+        y += 0.315 * 0 + t / math.cos(lean) * 1.0 + rnd.uniform(0, 0.0015)
+    o = obj(bpy, name, bm, covers + [edge], smooth=False)
+    o.matrix_world = Matrix.Translation(Vector(p['start'])) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z')
+    return [o]
+
+
+def plaster_relief(bpy, name, p, kit):
+    """The room's walls re-plastered as an old flat's are: the wall material's normal gets low hills (`hills`, a bump
+    over a metre or so) and old patches (a second noise at a step); its colour drifts a little more."""
+    for m in bpy.data.materials:
+        if m.name.split('.')[0] in p.get('materials', ['wall']) and m.use_nodes:
+            nt = m.node_tree; b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+            if not b:
+                continue
+            geo = nt.nodes.new('ShaderNodeNewGeometry')
+            n1 = nt.nodes.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 1.6; n1.inputs['Detail'].default_value = 3.0
+            nt.links.new(geo.outputs['Position'], n1.inputs['Vector'])
+            n2 = nt.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 5.0; n2.inputs['Detail'].default_value = 1.0
+            nt.links.new(geo.outputs['Position'], n2.inputs['Vector'])
+            st = nt.nodes.new('ShaderNodeMath'); st.operation = 'GREATER_THAN'; st.inputs[1].default_value = 0.62
+            nt.links.new(n2.outputs['Fac'], st.inputs[0])
+            add = nt.nodes.new('ShaderNodeMath'); add.operation = 'MULTIPLY_ADD'; add.inputs[1].default_value = 0.25
+            nt.links.new(st.outputs[0], add.inputs[0]); nt.links.new(n1.outputs['Fac'], add.inputs[2])
+            bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = p.get('hills', 0.35); bp.inputs['Distance'].default_value = 0.01
+            nt.links.new(add.outputs[0], bp.inputs['Height'])
+            old = b.inputs['Normal'].links
+            if old:
+                nt.links.new(old[0].from_socket, bp.inputs['Normal'])
+            nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+            print('PLASTER_RELIEF on', m.name)
+    return []
