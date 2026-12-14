@@ -31,7 +31,7 @@ PROOF = dict(samples=48, adaptive=0.02)
 SIZE = (960, 640)
 TINT = 'ember'
 WINDOW = {'wall': 'left', 'along': 0.55, 'sill': 0.62, 'size': [1.10, 2.05], 'mullions': [1, 2], 'frame_w': 0.05, 'frame_d': 0.07}
-SKY_DUSK = {'kind': 'gradient', 'zenith': '#24345E', 'horizon': '#B27E5C', 'ground': '#1B1D24', 'strength': 0.6}
+SKY_DUSK = {'kind': 'gradient', 'zenith': '#24345E', 'horizon': '#B27E5C', 'ground': '#1B1D24', 'strength': 0.22}
 SKY_NIGHT = {'kind': 'gradient', 'zenith': '#0B1430', 'horizon': '#1D2E5C', 'ground': '#0A0C12', 'strength': 0.12}
 
 
@@ -70,7 +70,7 @@ def shell(window=WINDOW, wall='#D9CFBF'):
     s['materials'] = {k: v for k, v in s.get('materials', {}).items() if k != 'sweep'}
     s['size'] = list(SIZE)
     s['render'] = {**s['render'], 'caustics_refractive': True, 'caustics_reflective': True, 'samples': 48, 'adaptive': 0.02,
-                   'denoise': True, 'clamp': 0, 'view': 'AgX', 'look': 'AgX - Base Contrast', 'exposure': 5.0,
+                   'denoise': True, 'clamp': 0, 'view': 'AgX', 'look': 'AgX - Base Contrast', 'exposure': 5.6,
                    'white_balance_k': 3400, 'white_balance_tint': 0.0, 'filter_glossy': 0.0}
     s['lights'] = {}
     return s
@@ -147,11 +147,11 @@ def speakers_room():
     ]
     # the side walls: posters and a big photograph, framed sleeves
     P += [
-        ext('framed', image='photo.jpg', size=[1.05, 0.78], moulding=0.03, color='#1A1715', mount=0.08, position=[X1, 0.6, 1.55], rotate=90),
-        ext('framed', image='poster-0.jpg', size=[0.52, 0.70], moulding=0.02, color='#2A2420', mount=0.0, position=[X1, -0.55, 1.5], rotate=90),
-        ext('framed', image='cover-03.png', size=[0.34, 0.34], moulding=0.015, color='#141210', mount=0.0, position=[X1, -1.25, 1.62], rotate=90),
-        ext('framed', image='cover-11.png', size=[0.34, 0.34], moulding=0.015, color='#141210', mount=0.0, position=[X1, -1.25, 1.22], rotate=90),
-        ext('framed', image='poster-1.jpg', size=[0.50, 0.70], moulding=0.02, color='#141210', mount=0.0, position=[X0, -1.45, 1.55], rotate=-90),
+        ext('framed', image='photo.jpg', size=[1.05, 0.78], moulding=0.03, color='#1A1715', mount=0.08, position=[X1, 0.6, 1.55], rotate=-90),
+        ext('framed', image='poster-0.jpg', size=[0.52, 0.70], moulding=0.02, color='#2A2420', mount=0.0, position=[X1, -0.55, 1.5], rotate=-90),
+        ext('framed', image='cover-03.png', size=[0.34, 0.34], moulding=0.015, color='#141210', mount=0.0, position=[X1, -1.25, 1.62], rotate=-90),
+        ext('framed', image='cover-11.png', size=[0.34, 0.34], moulding=0.015, color='#141210', mount=0.0, position=[X1, -1.25, 1.22], rotate=-90),
+        ext('framed', image='poster-1.jpg', size=[0.50, 0.70], moulding=0.02, color='#141210', mount=0.0, position=[X0, -1.45, 1.55], rotate=90),
     ]
     # the window's leaded upper lights and the radiator under it
     P += [ext('leaded', x=X0, along=WINDOW['along'], sill=WINDOW['sill'], size=WINDOW['size'], cols=4, rows=3, upper=0.32,
@@ -189,14 +189,14 @@ def speakers_room():
           ext('books', mode='stack', start=[lx - 0.12, ly - 0.10, SIDE_TOP + 0.0005], count=2, seed=12)]
     # plants: pots on soil, the clumps from their packs
     P += potted('pachira_aquatica_01', [6, 7], -1.85, -0.40, 0.0, 1.8, 1.0)
-    P += [asset('potted_plant_02', 2.02, 1.98, 30.0, 0.0, 1.3), asset('potted_plant_02', -1.95, 1.55, 160.0, 0.0, 0.9),
+    P += [asset('potted_plant_02', 2.02, 0.15, 30.0, 0.0, 1.3),
           asset('potted_plant_01', -0.18, SHELF_Y + SHELF_D / 2, 0.0, SHELF_TOP + 0.0005, 0.62),
-          asset('potted_plant_01', 2.02, -0.25, 70.0, 0.0, 1.05)]
+          asset('potted_plant_01', 2.02, -0.85, 70.0, 0.0, 1.05)]
     P += potted('calathea_orbifolia_01', [0], -0.70, -1.62, 0.0, 1.3, 1.0)
     P += potted('fern_02', [0], -1.25, SHELF_Y + SHELF_D / 2, SHELF_TOP + 0.0005, 0.9, 0.7)
     P += potted('anthurium_botany_01', [2], 2.0, -2.35, 0.0, 1.3, 1.0)
     P += potted('calathea_orbifolia_01', [2], -0.78, SHELF_Y + SHELF_D / 2, SHELF_TOP + 0.0005, 0.8, 1.0)
-    P += potted('anthurium_botany_01', [4], 0.27, SHELF_Y + SHELF_D / 2 - 0.02, SHELF_TOP + 0.0005, 0.8, 0.9)
+    P += potted('anthurium_botany_01', [4], 0.08, SHELF_Y + SHELF_D / 2 - 0.02, SHELF_TOP + 0.0005, 0.8, 0.9)
     P += potted('fern_02', [2], -2.0, -2.2, 0.0, 1.1, 1.0)
     # density: crates of records at the shelf's foot, book stacks on the floor, a boombox, cables
     for k, (cx_, rz) in enumerate(((-1.20, 3.0), (-0.78, -4.0))):
@@ -204,7 +204,7 @@ def speakers_room():
     P += [ext('books', mode='stack', start=[1.62, -0.45, 0.0005], count=9, seed=21),
           ext('books', mode='stack', start=[-1.05, 0.25, 0.0145], count=5, seed=22),
           ext('books', mode='stack', start=[0.62, SHELF_Y + 0.12, SHELF_TOP + 0.0005], count=4, seed=23),
-          asset('boombox', 1.62, -0.85, -20.0, 0.0, 1.0),
+          asset('boombox', 1.62, -1.35, -20.0, 0.0, 1.0),
           asset('Ottoman_01', -1.15, -0.95, 15.0, 0.0115, 1.0)]
     P += cables(cy, top)
     s['set']['props'] = P
