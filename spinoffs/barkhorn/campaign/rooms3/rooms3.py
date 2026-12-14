@@ -100,6 +100,7 @@ SOFA = (0.55, -1.05)
 TABLE = (0.35, 0.05)
 LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
 FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp at the sofa's right end (out of W1's frame)
+FRONT_LAMP = (-1.98, 1.55)                              # the critic: a floor lamp left of the left speaker, low light on the fronts
 CHAIR_W = (-1.42, 1.05)                                 # the wood armchair by the window
 HOOK = (-1.72, 1.62)                                    # the hanging plant's ceiling hook
 SIDE_TOP = 0.5507                                       # side_table_01's top
@@ -154,7 +155,7 @@ def speakers_room():
     s = shell()
     pair(s, xs=(-PAIR_X, PAIR_X), toe=TOE)
     cy = CON_Y; top = CON['h']
-    s['products'].append(shots._mantle(-0.05, cy - 0.01, top + 0.001, 4.0, tint=TINT))
+    s['products'].append(shots._mantle(0.36, cy - 0.01, top + 0.001, 4.0, tint=TINT))
     P = s['set']['props']
     P += _cube_wall()
     cx0, cx1 = CON['x0'], CON['x1']; cw = cx1 - cx0
@@ -166,13 +167,9 @@ def speakers_room():
         box([cw - 0.08, CON['d'] - 0.04, 0.06], [(cx0 + cx1) / 2, cy, 0.03], material='plain', color='#211B16', roughness=0.7),
         ext('sleeves', count=78, start=[cx0 + 0.05, cy - 0.16, 0.085 + 0.0005], rotate=-90, lean=2, seed=31),
         # the amp beside Mantle: a plain brushed front, two knobs, no marks
-        box([0.32, 0.30, 0.09], [-0.52, cy + 0.02, top + 0.045], material='plain', color='#B9B6AE', roughness=0.35, metal=0.9),
-        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.018, 'height': 0.02, 'position': [-0.60, cy - 0.13, top + 0.045], 'rotate': [90, 0, 0],
-         'material': 'plain', 'color': '#2A2827', 'roughness': 0.4},
-        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.012, 'height': 0.018, 'position': [-0.44, cy - 0.13, top + 0.045], 'rotate': [90, 0, 0],
-         'material': 'plain', 'color': '#2A2827', 'roughness': 0.4},
+        ext('amp', position=[-0.52, cy + 0.02, top + 0.0005]),             # the critic: a real amp, not a blank box
         # the second woven lamp on the console's left end; sleeves leaning on the console's front
-        ext('woven_lamp', position=[0.53, cy + 0.02, top + 0.0005], base_h=0.24, shade_r=[0.17, 0.11], shade_h=0.24, shade='linen'),
+        ext('woven_lamp', position=[-0.15, cy + 0.02, top + 0.0005], base_h=0.24, shade_r=[0.17, 0.11], shade_h=0.24, shade='linen'),
         ext('sleeves', count=7, start=[-0.30, cy - CON['d'] / 2 - 0.079, 0.0005], rotate=90, lean=14, seed=33),
     ]
     # on the cube wall's top: the mushroom lamp, ceramics, plants
@@ -228,7 +225,7 @@ def speakers_room():
     # plants at three heights: the floor, the cube wall's top (above), hanging from the ceiling
     P += potted('pachira_aquatica_01', [6, 7], -1.70, -0.40, 0.0, 1.8, 1.0, rot=0)
     P += [asset('potted_plant_02', 1.77, 0.15, 0.0, 0.0, 1.3), asset('potted_plant_01', 1.92, -0.85, 0.0, 0.0, 1.05),
-          asset('potted_plant_02', -1.93, 1.65, 0.0, 0.0, 0.85)]                    # round 4: a floor plant at W1's left edge, clear of the toed-in cabinet
+          ext('pleated_floor_lamp', position=[FRONT_LAMP[0], FRONT_LAMP[1], 0.0], height=1.42, shade_r=[0.22, 0.15], color='#F2EADA')]
     P += potted('calathea_orbifolia_01', [0], -0.62, -1.75, 0.0, 1.3, 1.0)
     P += potted('anthurium_botany_01', [4], 1.93, -2.35, 0.0, 1.3, 1.0, rot=0)
     P += potted('fern_02', [2], -1.79, -2.2, 0.0, 1.1, 1.0, rot=0)
@@ -249,7 +246,7 @@ def speakers_room():
     s['lights'] = {
         'woven-bulb': {'type': 'point', 'position': [lx + 0.02, ly + 0.02, SIDE_TOP + 0.0005 + 0.33], 'power_w': round(600 * W_, 4), 'color': 2400,
                        'radius_m': 0.006},
-        'woven2-bulb': {'type': 'point', 'position': [0.53, cy + 0.02, top + 0.0005 + 0.31], 'power_w': round(500 * W_, 4), 'color': 2500,
+        'woven2-bulb': {'type': 'point', 'position': [-0.15, cy + 0.02, top + 0.0005 + 0.31], 'power_w': round(500 * W_, 4), 'color': 2500,
                         'radius_m': 0.02},
         'floor-bulb': {'type': 'point', 'position': [fx, fy, 1.42], 'power_w': round(800 * W_, 4), 'color': 2700, 'radius_m': 0.03},
         'mushroom-bulb': {'type': 'point', 'position': [MUSH[0], MUSH[1], SHELF_TOP + 0.0005 + 0.17], 'power_w': round(250 * W_, 4),
@@ -262,11 +259,19 @@ def speakers_room():
         s['lights'][f'uplight-{"l" if sx_ < 0 else "r"}'] = {'type': 'point', 'position': [sx_ * PAIR_X, Y1 - 0.09, 0.10],
                                                              'power_w': round(300 * W_, 4), 'color': 2700, 'radius_m': 0.03}
     # W2's view: the house across the street, a few windows lit; sheer curtains drawn back at the window's sides
-    P += [ext('facade', x=X0 - 7.0, y0=-6.0, w=14.0, h=12.0, cols=7, rows=4, lit=[[2, 1], [4, 2], [5, 0], [1, 3]], lit_w=2.0, seed=11),
+    wz0, wz1 = WINDOW['sill'], WINDOW['sill'] + WINDOW['size'][1] * 0.68
+    P += [ext('pane', x=X0 + 0.03, y0=WINDOW['along'] - WINDOW['size'][0] / 2 + 0.004, y1=WINDOW['along'] + WINDOW['size'][0] / 2 - 0.004,
+              z0=wz0 + 0.004, z1=wz1 - 0.004),
+          ext('street_lamp', position=[X0 - 3.2, 1.2], height=3.8),
+          ext('facade', x=X0 - 7.0, y0=-6.0, w=14.0, h=12.0, cols=7, rows=4, lit=[], seed=11),
           {'kind': 'curtain', 'position': [X0 + 0.09, WINDOW['along'] - 0.78], 'rotate_z': 90, 'size': [0.55, 2.86], 'folds': 7,
            'depth': 0.035, 'color': '#F2EEE4', 'translucent': 0.75},
           {'kind': 'curtain', 'position': [X0 + 0.09, WINDOW['along'] + 0.78], 'rotate_z': 90, 'size': [0.55, 2.86], 'folds': 7,
            'depth': 0.035, 'color': '#F2EEE4', 'translucent': 0.75}]
+    s['lights']['front-lamp-bulb'] = {'type': 'point', 'position': [FRONT_LAMP[0], FRONT_LAMP[1], 1.42], 'power_w': round(700 * W_, 4),
+                                      'color': 3000, 'radius_m': 0.03}
+    s['lights']['street-lamp'] = {'type': 'point', 'position': [X0 - 3.2, 1.2, 3.66], 'power_w': round(2500 * W_, 4), 'color': 3000, 'radius_m': 0.08}
+    P.append(ext('floor_finish', floor_lin=0.09, coat=0.35, coat_rough=0.3))
     s['sky'] = dict(SKY_DUSK)
     s['render'].update(exposure=4.4, samples=128)
     return s
@@ -323,7 +328,7 @@ def w2():
     s['title'] = 'Speakers\' room by evening: the sofa and the window (W2; S2 evening)'
     # round 3: wider, from beside the right speaker: the left Tropos at the right edge catching the window, the sofa's front
     # round 4: turned so the left Tropos stands whole at the right edge, the console lamp now at the console's far end
-    s['camera'] = {'position': [1.95, 1.60, 1.10], 'target': [-1.70, -0.03, 1.0], 'lens_mm': 20.0, 'level': True, 'fstop': 5.6}
+    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.92, 0.0, 1.0], 'lens_mm': 20.0, 'level': True, 'fstop': 5.6}
     s['render'].update(exposure=4.8)
     return s
 
@@ -382,9 +387,10 @@ def corner():
     sx, sy = STAND
     P += [asset('side_table_01', sx, sy, 8.0, 0.0),
           ext('books', mode='stack', start=[1.70, 1.30, 0.0005], count=4, seed=341),
-          ext('mug', position=[sx + 0.15, sy - 0.12, SIDE_TOP + 0.0005], fill=0.06, rotate=120, color='#C9B79A'),
+          ext('mug', position=[sx + 0.15, sy - 0.12, SIDE_TOP + 0.0045], fill=0.06, rotate=120, color='#C9B79A'),
           ext('open_book', position=[sx + 0.13, sy + 0.12, SIDE_TOP + 0.0005], rotate=0, color='#3A4A5C', size=[0.13, 0.20, 0.012]),
-          asset('round_spectacles', sx + 0.02, sy - 0.18, 10.0, SIDE_TOP + 0.0005, 1.0),
+          {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.05, 'height': 0.004, 'position': [sx + 0.15, sy - 0.12, SIDE_TOP + 0.0005],
+           'material': 'plain', 'color': '#8A6A48', 'roughness': 0.8},
           shots._family(cores=[('fog', sx - 0.13, sy - 0.10, SIDE_TOP, 0.0)])]
     # the big-leaved plant behind the Core, in the corner, so the bare ball throws its leaves up the walls
     P += potted('pachira_aquatica_01', [6, 7], X1 - 0.545, Y1 - 0.52, 0.0, 1.5, 1.0, rot=0)
@@ -424,7 +430,18 @@ def k1():
 def k2():
     s = corner()
     s['title'] = 'The Core\'s corner by night: close on the Core and the leaf and lace shadows (K2; C1/C2)'
-    s['camera'] = {'position': [0.62, 0.62, 1.02], 'target': [1.86, 2.06, 0.95], 'lens_mm': 50.0, 'level': True, 'fstop': 4.0}
+    s['camera'] = {'position': [0.40, 0.30, 1.00], 'target': [1.82, 1.78, 0.72], 'lens_mm': 45.0, 'level': True, 'fstop': 4.0}
+    return s
+
+
+def k2_off():
+    """The critic's emitter test for K2: the Core's LEDs removed and its emitters dark; the frame should go nearly black."""
+    s = k2()
+    for q in s['set']['props']:
+        if (q or {}).get('fn') == 'place' and q.get('cores'):
+            q['path'] = LIV; q['fn'] = 'cores_off'
+    s['title'] += ' (emitter test: the Core off)'
+    s['render'].update(samples=64)
     return s
 
 
@@ -459,7 +476,7 @@ def test():
     return s
 
 
-SHOTS = {'test': test, 'w1': w1, 'w2': w2, 'k1': k1, 'k2': k2}
+SHOTS = {'test': test, 'w1': w1, 'w2': w2, 'k1': k1, 'k2': k2, 'k2_off': k2_off}
 
 if __name__ == '__main__':
     od = sys.argv[1]; os.makedirs(od, exist_ok=True)

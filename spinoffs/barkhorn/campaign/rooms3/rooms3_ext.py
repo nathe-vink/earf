@@ -924,14 +924,22 @@ def wood_armchair(bpy, name, p, kit):
     wood = mat(bpy, name + '-wood', p.get('wood', '#9A6A3E'), 0.45, coat=0.25)
     W, D, SH = 0.56, 0.54, 0.40; r = 0.016
     bm = bmesh.new()
+    def bend(pts, n=6):                                      # a bent-wood curve through the points (Catmull-Rom)
+        P = [Vector(q) for q in pts]; out = []
+        for k in range(len(P) - 1):
+            p0, p1, p2, p3 = P[max(k - 1, 0)], P[k], P[k + 1], P[min(k + 2, len(P) - 1)]
+            for i in range(n):
+                s = i / n
+                out.append(0.5 * ((2 * p1) + (-p0 + p2) * s + (2 * p0 - 5 * p1 + 4 * p2 - p3) * s * s + (-p0 + 3 * p1 - 3 * p2 + p3) * s ** 3))
+        out.append(P[-1]); return out
     for sx in (-1, 1):
-        _tube_path(bm, [(sx * W / 2 * 0.92, -D / 2 * 0.9, 0.0), (sx * W / 2 * 0.95, -D / 2 * 0.92, SH - 0.02), (sx * W / 2 * 0.98, -D / 2 * 0.85, 0.60),
-                        (sx * W / 2 * 0.98, 0.0, 0.62), (sx * W / 2 * 0.96, D / 2 * 0.8, 0.64)], r)                     # front leg up to the arm
-        _tube_path(bm, [(sx * W / 2 * 0.90, D / 2 * 0.95, 0.0), (sx * W / 2 * 0.92, D / 2 * 0.85, SH - 0.02), (sx * W / 2 * 0.94, D / 2 * 0.98, 0.80)], r)  # back post
-    arc = [(W / 2 * 0.94 * math.cos(a), D / 2 * 0.98 + 0.06 * math.sin(a), 0.76 + 0.03 * math.sin(a)) for a in [math.pi * k / 12 for k in range(13)]]
-    _tube_path(bm, arc, 0.022)                                                                         # the back rail
-    _tube_path(bm, [(-W / 2 * 0.95, -D / 2 * 0.9, 0.14), (W / 2 * 0.95, -D / 2 * 0.9, 0.14)], 0.01)
-    _tube_path(bm, [(-W / 2 * 0.9, D / 2 * 0.88, 0.14), (W / 2 * 0.9, D / 2 * 0.88, 0.14)], 0.01)
+        _sweep(bm, bend([(sx * W / 2 * 0.92, -D / 2 * 0.9, 0.0), (sx * W / 2 * 0.95, -D / 2 * 0.92, SH - 0.02), (sx * W / 2 * 0.98, -D / 2 * 0.85, 0.60),
+                         (sx * W / 2 * 0.98, 0.0, 0.62), (sx * W / 2 * 0.96, D / 2 * 0.8, 0.64)]), r)                   # front leg up into the arm
+        _sweep(bm, bend([(sx * W / 2 * 0.90, D / 2 * 0.95, 0.0), (sx * W / 2 * 0.92, D / 2 * 0.85, SH - 0.02), (sx * W / 2 * 0.94, D / 2 * 0.98, 0.80)]), r)
+    arc = [(W / 2 * 0.94 * math.cos(a), D / 2 * 0.98 + 0.06 * math.sin(a), 0.76 + 0.03 * math.sin(a)) for a in [math.pi * k / 24 for k in range(25)]]
+    _sweep(bm, arc, 0.022)                                                                             # the back rail
+    _sweep(bm, [(-W / 2 * 0.95, -D / 2 * 0.9, 0.14), (W / 2 * 0.95, -D / 2 * 0.9, 0.14)], 0.01)
+    _sweep(bm, [(-W / 2 * 0.9, D / 2 * 0.88, 0.14), (W / 2 * 0.9, D / 2 * 0.88, 0.14)], 0.01)
     _rbox(bm, (W * 0.95, D * 0.92, 0.03), (0, 0, SH - 0.015), 0.01, 2)                                 # the seat
     objs = [obj(bpy, name + '-frame', bm, wood)]
     cb = bmesh.new(); _rbox(cb, (W * 0.86, D * 0.82, 0.07), (0, -0.01, SH + 0.035), 0.03, 3)
@@ -1102,3 +1110,103 @@ def arm_throw(bpy, name, p, kit):
     sol = o.modifiers.new('cloth', 'SOLIDIFY'); sol.thickness = t; sol.offset = 0.0
     o.matrix_world = Matrix.Translation(Vector(p['position'])) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z')
     return [o]
+
+
+# ---- the critic's verified list (14 Dec 04:51) ---------------------------------------------------------------
+def _sweep(bm, pts, r, sides=12):
+    """One continuous tube along a polyline (rings at each point, turned to the averaged direction), so the surface
+    and its shading run through the joints (the critic: the chair's arms changed tone at hard lines)."""
+    P = [Vector(q) for q in pts]
+    rings = []
+    for k, q in enumerate(P):
+        d = (P[min(k + 1, len(P) - 1)] - P[max(k - 1, 0)]).normalized()
+        up = Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))
+        a = d.cross(up).normalized(); b = d.cross(a).normalized()
+        rings.append([bm.verts.new(q + r * (math.cos(2 * math.pi * i / sides) * a + math.sin(2 * math.pi * i / sides) * b)) for i in range(sides)])
+    for ra, rb in zip(rings, rings[1:]):
+        for i in range(sides):
+            bm.faces.new([ra[i], ra[(i + 1) % sides], rb[(i + 1) % sides], rb[i]])
+    bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1])
+
+
+def amp(bpy, name, p, kit):
+    """An integrated amp with no marks: a dark brushed faceplate on a pale case, two raised knobs with pointer lines,
+    a small power LED (a real emitter, a few lumens' worth), four feet with a gap under the case, a lead out the back.
+    `position` [x, y, z] the case's foot centre (the front faces -y), `rotate`."""
+    W, D, H = p.get('size', [0.32, 0.30, 0.085])
+    objs = []
+    case = mat(bpy, name + '-case', p.get('color', '#B9B6AE'), 0.35, metal=0.85)
+    plate = mat(bpy, name + '-plate', '#2A2928', 0.3, metal=0.8, noise_bump=0.05)
+    knob_m = mat(bpy, name + '-knob', '#C9C6BE', 0.25, metal=1.0)
+    feet_z = 0.012
+    bm = bmesh.new(); _rbox(bm, (W, D, H), (0, 0, feet_z + H / 2), 0.004, 2)
+    objs.append(obj(bpy, name + '-case', bm, case))
+    bm = bmesh.new(); _rbox(bm, (W + 0.006, 0.006, H + 0.004), (0, -D / 2 - 0.003, feet_z + H / 2), 0.002, 1)
+    objs.append(obj(bpy, name + '-plate', bm, plate))
+    for kx, kr in ((-0.09, 0.022), (0.07, 0.015)):                       # knobs, standing proud, with pointer lines
+        bm = bmesh.new(); _lathe(bm, [(kr, 0), (kr, 0.016), (kr * 0.92, 0.02), (0.0, 0.0205)], seg=32)
+        bmesh.ops.rotate(bm, verts=bm.verts[:], cent=Vector((0, 0, 0)), matrix=Matrix.Rotation(math.radians(90), 3, 'X'))
+        bmesh.ops.translate(bm, vec=Vector((kx, -D / 2 - 0.006, feet_z + H / 2)), verts=bm.verts[:])
+        objs.append(obj(bpy, f'{name}-knob{kx:+.2f}', bm, knob_m))
+        bm = bmesh.new(); _rbox(bm, (0.002, 0.002, kr * 0.7), (kx, -D / 2 - 0.0265, feet_z + H / 2 + kr * 0.35), 0.0, 1)
+        objs.append(obj(bpy, f'{name}-pointer{kx:+.2f}', bm, mat(bpy, f'{name}-pointer{kx:+.2f}', '#1A1918', 0.5), smooth=False))
+    bm = bmesh.new(); g = bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=0.0025)
+    bmesh.ops.translate(bm, vec=Vector((0.125, -D / 2 - 0.006, feet_z + H * 0.72)), verts=g['verts'])
+    objs.append(obj(bpy, name + '-led', bm, mat(bpy, name + '-led', '#000000', 0.3, emission='#FFB25A', strength=3.0)))
+    fb = bmesh.new()
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            g = bmesh.ops.create_cone(fb, cap_ends=True, segments=16, radius1=0.014, radius2=0.012, depth=feet_z)
+            bmesh.ops.translate(fb, vec=Vector((sx * (W / 2 - 0.03), sy * (D / 2 - 0.03), feet_z / 2)), verts=g['verts'])
+    objs.append(obj(bpy, name + '-feet', fb, mat(bpy, name + '-rubber', '#141414', 0.8)))
+    cb = bmesh.new()
+    _sweep(cb, [(0.08, D / 2 - 0.002, feet_z + 0.03), (0.08, D / 2 + 0.03, feet_z + 0.028), (0.09, D / 2 + 0.06, feet_z + 0.01),
+                (0.10, D / 2 + 0.07, -feet_z + 0.004)], 0.003, 8)
+    objs.append(obj(bpy, name + '-lead', cb, mat(bpy, name + '-cable', '#151413', 0.5)))
+    return _place(objs, tuple(p['position']), p.get('rotate', 0.0))
+
+
+def pane(bpy, name, p, kit):
+    """A real window pane (the critic: the glass reflected nothing): clear float glass, IOR 1.5, `t` thick, in the
+    plane x = `x`, from y `y0` to `y1`, z `z0` to `z1`."""
+    t = p.get('t', 0.006)
+    bm = bmesh.new(); _rbox(bm, (t, p['y1'] - p['y0'], p['z1'] - p['z0']), (p['x'], (p['y0'] + p['y1']) / 2, (p['z0'] + p['z1']) / 2), 0.0, 1)
+    return [obj(bpy, name, bm, mat(bpy, name + '-glass', '#FFFFFF', 0.0, transmission=1.0, ior=1.5), smooth=False)]
+
+
+def floor_finish(bpy, name, p, kit):
+    """The worn boards' material, given a real albedo floor and a satin coat (the critic: the floor read 0.000 beside
+    lit walls): the base colour is lifted to at least `floor_lin` linear and a thin coat gives the lamps' sheen."""
+    for m in bpy.data.materials:
+        if p.get('match', 'old_wooden_floor') in m.name and m.use_nodes:
+            nt = m.node_tree; b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+            if not b:
+                continue
+            src = b.inputs['Base Color'].links[0].from_socket if b.inputs['Base Color'].links else None
+            if src:
+                mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'LIGHTEN'
+                mx.inputs['Factor'].default_value = 1.0
+                nt.links.new(src, mx.inputs['A']); mx.inputs['B'].default_value = (*([p.get('floor_lin', 0.09)] * 3), 1)
+                mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
+                nt.links.new(mx.outputs['Result'], mul.inputs['A']); mul.inputs['B'].default_value = (1.0, 0.86, 0.68, 1)
+                nt.links.new(mul.outputs['Result'], b.inputs['Base Color'])
+            b.inputs['Coat Weight'].default_value = p.get('coat', 0.35); b.inputs['Coat Roughness'].default_value = p.get('coat_rough', 0.3)
+            print('FLOOR_FINISH on', m.name)
+    return []
+
+
+def street_lamp(bpy, name, p, kit):
+    """A street lamp outside: a painted post and a lantern head; its lamp (the shot's light) sits in the head.
+    `position` [x, y] its foot, `z0` the street's level, `height` the head's."""
+    x, y = p['position']; z0 = p.get('z0', 0.0); H = p.get('height', 4.5)
+    objs = []
+    bm = bmesh.new(); _lathe(bm, [(0.08, 0), (0.07, 0.3), (0.05, 0.35), (0.045, H - 0.3), (0.06, H - 0.25)], seg=16, cap_top=True)
+    objs.append(obj(bpy, name + '-post', bm, mat(bpy, name + '-paint', '#1F2420', 0.5, metal=0.6)))
+    bm = bmesh.new(); _lathe(bm, [(0.06, H - 0.25), (0.22, H - 0.05), (0.22, H), (0.05, H + 0.12)], seg=24, cap_top=True)
+    objs.append(obj(bpy, name + '-hood', bm, mat(bpy, name + '-hood', '#1F2420', 0.5, metal=0.6)))
+    bm = bmesh.new(); g = bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=0.10)
+    bmesh.ops.translate(bm, vec=Vector((0, 0, H - 0.14)), verts=g['verts'])
+    objs.append(obj(bpy, name + '-globe', bm, mat(bpy, name + '-opal', '#F4EEE4', 0.4, transmission=0.7, sss=0.3)))
+    for o in objs:
+        o.location += Vector((x, y, z0))
+    return objs

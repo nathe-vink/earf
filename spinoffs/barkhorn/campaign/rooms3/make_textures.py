@@ -260,27 +260,25 @@ def magazines(n=8, seed=21):
 
 
 def ink_print(seed=31):
+    """An enso: one round brush stroke, thick where the brush lands and dry where it lifts, its ends not meeting (the
+    critic, 14 Dec: the earlier gestures read as malformed letters; a circle is clearly not one)."""
     rnd = random.Random(seed); nr = np.random.default_rng(seed)
     W, H = 1200, 1500
     a = np.full((H, W), 236.0) - 10 * noise((H, W), 30, nr, 2)
     im = Image.fromarray(a.astype(np.uint8)).convert('RGB'); d = ImageDraw.Draw(im)
-    for s in range(4):                                  # broad gestures: a loaded brush, drying as it goes
-        x, y = rnd.uniform(300, 900), rnd.uniform(350, 1150); ang = rnd.uniform(0, 6.28); w = rnd.uniform(70, 120)
-        turn = rnd.uniform(-0.06, 0.06)
-        for i in range(rnd.randint(50, 110)):
-            ang += turn + rnd.gauss(0, 0.06); nx, ny = x + math.cos(ang) * 10, y + math.sin(ang) * 10
-            w *= rnd.uniform(0.975, 0.995)
-            if w < 6 or not (60 < nx < W - 60 and 60 < ny < H - 60):
-                break
-            for k in range(4):                         # a round brush: discs along the step
-                px, py = x + (nx - x) * k / 4, y + (ny - y) * k / 4; r = w / 2 * rnd.uniform(0.93, 1.0)
-                d.ellipse([px - r, py - r, px + r, py + r], fill=(18, 18, 20))
-            x, y = nx, ny
-        for _ in range(rnd.randint(4, 12)):            # spatter
-            r = rnd.uniform(2, 9); sx, sy = x + rnd.gauss(0, 60), y + rnd.gauss(0, 60)
-            d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(18, 18, 20))
+    cx, cy, R = W / 2, H / 2 - 40, 380
+    start = math.radians(rnd.uniform(200, 230)); sweep = math.radians(rnd.uniform(318, 334))
+    n = 900
+    for i in range(n):
+        u = i / n; ang = start + sweep * u
+        w = 78 * (1 - 0.55 * u) * (1 + 0.15 * math.sin(u * 9))
+        rr = R * (1 + 0.03 * math.sin(u * 5 + 1))
+        x, y = cx + rr * math.cos(ang), cy + rr * math.sin(ang)
+        if u > 0.7 and rnd.random() < (u - 0.7) * 2.2:          # the brush running dry near the end
+            continue
+        d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=(18, 18, 20))
     im = im.filter(ImageFilter.GaussianBlur(1.2))
-    a = np.asarray(im, float); a += nr.normal(0, 5, a.shape)       # dry brush grain
+    a = np.asarray(im, float); a += nr.normal(0, 5, a.shape)
     Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'print-ink.jpg'), quality=90)
 
 
