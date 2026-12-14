@@ -334,7 +334,7 @@ def corner():
     s = shell(window=CWIN, wall='#D6C9B4')
     for q in s['set']['props']:
         if q.get('fn') == 'plaster_relief':
-            q['hills'] = 0.05                           # round 3: the Core grazes the walls; a strong relief read as crumpled foil
+            q['hills'] = 0.0                            # round 3: under the Core's grazing light any relief read as crumpled foil
     s['products'] = []                                  # no speakers in the Core's corner
     P = s['set']['props']
     yb = Y1
@@ -364,11 +364,11 @@ def corner():
     cx, cy = CHAIR
     P += [ext('rug', image='rug-b', size=[1.6, 2.4], position=[1.05, 1.05], rotate=12, t=0.007, ripple=0.004, seed=8, fringe=0.05),
           # round 3: a soft armchair (C4's role, not mid-century), a kilim throw folded over its arm
-          ext('sofa', position=[0.42, 1.28], rotate=78, w=0.98, d=0.90, seat=0.43, back=0.84, seats=1, fabric='rough_linen',
+          ext('sofa', position=[0.72, 1.78], rotate=-8, w=0.98, d=0.90, seat=0.43, back=0.84, seats=1, fabric='rough_linen',
               tint='#D8CCB4', tint_mix=0.75, seed=6, z=0.007),
           ext('cushion', image='kilim', size=[0.30, 0.72, 0.035],
-              position=[0.42 + 0.405 * math.cos(math.radians(78)), 1.28 + 0.405 * math.sin(math.radians(78)), 0.60 + 0.007 + 0.016],
-              rotate=[0, 0, 78], uv_scale=(0.7, 0.7))]
+              position=[0.72 + 0.405 * math.cos(math.radians(-8)), 1.78 + 0.405 * math.sin(math.radians(-8)), 0.60 + 0.007 + 0.016],
+              rotate=[0, 0, -8], uv_scale=(0.7, 0.7))]
     # life low down (C4): books on the floor, a basket of magazines, a second plant by the bookcase
     P += [ext('books', mode='stack', start=[0.25, 0.95, 0.0080], count=5, seed=361),
           asset('wicker_basket_01', -0.05, 1.95, 15.0, 0.0, 0.7),
@@ -398,7 +398,7 @@ def corner():
     s['set']['props'] = P
     s['sky'] = dict(SKY_NIGHT)
     s['lights'] = {}                                    # the Core is the only lamp
-    s['render'].update(exposure=6.6, samples=128)
+    s['render'].update(exposure=6.6, samples=256)
     return s
 
 
