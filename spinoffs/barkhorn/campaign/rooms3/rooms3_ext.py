@@ -1084,6 +1084,15 @@ def path_guiding(bpy, name, p, kit):
     return []
 
 
+def lamp_env(bpy, name, p, kit):
+    """Set the lamps lane's switches (`env`, name -> value) in the environment before the family's prop builds, so its
+    code builds the live lamp (round 5: the Hemisphere's top A without the lock, cord alone, canopy). No geometry."""
+    for k, v in p.get('env', {}).items():
+        os.environ[k] = str(v)
+    print('LAMP_ENV', ' '.join(f'{k}={v}' for k, v in p.get('env', {}).items()))
+    return []
+
+
 def split_passes(bpy, name, p, kit):
     """For a final in two passes of samples (the 2-hour task limit): store the denoising data (albedo, normal) with the
     raw beauty, write a multilayer EXR, and seed the sampler with `seed`, so Cycles' merge_images can join the passes and

@@ -105,8 +105,14 @@ TABLE = (0.35, 0.05)
 LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
 FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp at the sofa's right end (out of W1's frame)
 FRONT_LAMP = (-2.02, 1.25)                              # the critic: a floor lamp left of the left speaker, low light on the fronts
-CHAIR_W = (-1.72, 0.62)                                 # the wood armchair by the window (round 4: forward and left, out of the left woofer's line)
-HOOK = (-1.72, 1.62)                                    # the hanging plant's ceiling hook
+CHAIR_W, CHAIR_RZ = (-1.82, 1.74), 45.0                 # round 5: the armchair in the window/hero-wall corner, facing the room
+# the Hemisphere over the chair's back shoulder (10 cm behind its centre), its rim at 1.55 m (reading height, clear of a
+# seated head); its cord straight up to the canopy on the ceiling (CORD_TOP: the canopy's underside, 50 mm tall)
+HEMI = (CHAIR_W[0] - 0.071, CHAIR_W[1] + 0.071); HEMI_RIM = 1.55
+HEMI_ENV = {'HEMI_TOP': 'A', 'HEMI_LOCK': '0', 'HEMI_COLLAR_CAP': '1', 'CAP_BLACK': 'dielectric', 'COLLAR_PAINT': '0',
+            'CLEAR_BOND': '1', 'CORD_STRAIGHT': '1', 'CORD_TOP': '2.9495', 'CANOPY': '1', 'HEMI_LM': '415'}
+CORE_CON = (-0.12, CON_Y + 0.02)                         # the console's Core, where its linen lamp stood, beside Mantle
+HOOK = (-1.35, 0.95)                                    # the hanging plant's ceiling hook (round 5: out of the Hemisphere's corner)
 MID_SHELF, LOW_SHELF = 0.346, 0.044                     # side_table_01's two lower shelves (measured from the mesh)
 
 
@@ -185,12 +191,10 @@ def speakers_room():
         # the amp beside Mantle: a plain brushed front, two knobs, no marks
         ext('amp', position=[-0.52, cy + 0.02, top + 0.0005]),             # the critic: a real amp, not a blank box
         # the second woven lamp on the console's left end; sleeves leaning on the console's front
-        ext('woven_lamp', position=[-0.10, cy + 0.02, top + 0.0005], base_h=0.24, shade_r=[0.155, 0.10], shade_h=0.24, shade='linen'),
         ext('sleeves', count=7, start=[-0.30, cy - CON['d'] / 2 - 0.079, 0.0005], rotate=90, lean=14, seed=33),
     ]
     # on the cube wall's top: the mushroom lamp, ceramics, plants
-    P += [ext('mushroom_lamp', position=[MUSH[0], MUSH[1], SHELF_TOP + 0.0005], r=0.12, color='#5E8A6A'),
-          asset('ceramic_vase_01', -0.28, MUSH[1], 20.0, SHELF_TOP + 0.0005, 0.55),
+    P += [asset('ceramic_vase_01', -0.28, MUSH[1], 20.0, SHELF_TOP + 0.0005, 0.55),
           asset('potted_plant_01', 0.10, MUSH[1], 0.0, SHELF_TOP + 0.0005, 0.62),
           asset('ceramic_vase_03', 0.86, MUSH[1], 0.0, SHELF_TOP + 0.0005, 0.45)]
     P += potted('fern_02', [0], -0.95, 2.46, SHELF_TOP + 0.0005, 0.9, 0.6, rot=0)
@@ -201,9 +205,9 @@ def speakers_room():
               tints={'0,1': '#7C9A6A', '3,1': '#7C9A6A', '1,2': '#C9A24A', '2,2': '#C9A24A', '0,0': '#5E7FA0', '3,0': '#5E7FA0'}),
           ext('radiator', x=X0, along=WINDOW['along'], cols=14, h=0.58)]
     # the rugs: the big one first, the smaller worn one over its corner
-    P += [ext('rug', image='rug-b', size=[1.6, 2.4], position=[-0.45, 1.05], rotate=85, t=0.007, ripple=0.004, seed=3, fringe=0.05),
+    P += [ext('rug', image='rug-b', size=[1.6, 2.4], position=[-0.15, 1.05], rotate=85, t=0.007, ripple=0.004, seed=3, fringe=0.05),
           ext('rug', image='rug-a', size=[2.0, 3.0], position=[0.15, -0.45], rotate=92, t=0.008, ripple=0.006, curl=[2, 0.03, 0.22],
-              seed=4, fringe=0.06, over=[[-0.45, 1.05, 1.6, 2.4, 85, 0.0075]])]
+              seed=4, fringe=0.06, over=[[-0.15, 1.05, 1.6, 2.4, 85, 0.0075]])]
     # the sofa, its cushions and throw
     sx, sy = SOFA
     P += [ext('sofa', position=[sx, sy], rotate=180, w=2.05, d=0.92, seat=0.44, back=0.80, fabric='poly_wool_herringbone', tint='#5E5A50', seed=3, z=0.009),
@@ -228,20 +232,17 @@ def speakers_room():
            'wall': 0.0032, 'base': 0.014, 'fill': 0.035, 'meniscus': 0.0012, 'segments': 96, 'position': [tx + 0.26, ty + 0.18, T + 0.0005],
            'ior': 1.36, 'color': '#A65812'},
           ext('candle', position=[tx + 0.42, ty - 0.12, T + 0.0005], r=0.034, h=0.085, lm=12),
-          ext('salt_lamp', position=[tx + 0.18, ty - 0.17, T + 0.0005], size=[0.10, 0.085, 0.15]),
           ext('books', mode='stack', start=[tx - 0.02, ty + 0.18, T + 0.0005], count=2, seed=8)]
-    # the first woven lamp on its side table by the window; the pleated floor lamp at the sofa's end
-    lx, ly = LAMP_TABLE; fx, fy = FLOOR_LAMP
+    # the side table by the window (its Core below; round 5, the owner: every lamp a Core)
+    lx, ly = LAMP_TABLE
     P += [asset('side_table_01', lx, ly, 10.0),
-          ext('woven_lamp', position=[lx + 0.02, ly + 0.02, SIDE_TOP + 0.0005], base_h=0.26, shade_r=[0.19, 0.12], shade_h=0.26),
-          ext('books', mode='stack', start=[lx - 0.12, ly - 0.10, SIDE_TOP + 0.0005], count=2, seed=12),
-          ext('pleated_floor_lamp', position=[fx, fy, 0.0], height=1.42)]
-    # the wood armchair by the window, a cushion on it
-    P += [ext('wood_armchair', position=list(CHAIR_W), rotate=75, cushion='#2E4A7A', z=0.007)]
+          ext('books', mode='stack', start=[lx - 0.12, ly - 0.10, SIDE_TOP + 0.0005], count=2, seed=12)]
+    # round 5 (the owner: a Hemisphere hanging in a corner above the chair): the bentwood armchair in the corner between
+    # the window wall and the hero wall, left of the left Tropos, facing into the room, on the floor
+    P += [ext('wood_armchair', position=list(CHAIR_W), rotate=CHAIR_RZ, cushion='#2E4A7A', z=0.0)]
     # plants at three heights: the floor, the cube wall's top (above), hanging from the ceiling
     P += potted('pachira_aquatica_01', [6, 7], -1.70, -0.40, 0.0, 1.8, 1.0, rot=0, subsurf=2)
-    P += [asset('potted_plant_02', 1.77, 0.15, 0.0, 0.0, 1.3), asset('potted_plant_01', 1.92, -0.85, 0.0, 0.0, 1.05),
-          ext('pleated_floor_lamp', position=[FRONT_LAMP[0], FRONT_LAMP[1], 0.0], height=1.42, shade_r=[0.22, 0.15], color='#F2EADA')]
+    P += [asset('potted_plant_02', 1.77, 0.15, 0.0, 0.0, 1.3), asset('potted_plant_01', 1.92, -0.85, 0.0, 0.0, 1.05)]
     P += potted('calathea_orbifolia_01', [0], -0.62, -1.75, 0.0, 1.3, 1.0)
     P += potted('anthurium_botany_01', [4], 1.93, -2.35, 0.0, 1.3, 1.0, rot=0)
     P += potted('fern_02', [2], -1.79, -2.2, 0.0, 1.1, 1.0, rot=0)
@@ -249,11 +250,16 @@ def speakers_room():
     # density: crates at the cube wall's foot beside the console, LP and book stacks on the floor, a boombox, cables
     for k, (cx_, rz) in enumerate(((-0.92, 3.0), (0.92, -4.0))):
         P += crate(cx_, SHELF_Y - 0.21, rz, 40 + k)
-    # round 4: a board over the right crate and a small linen lamp on it, low and beside Mantle, so its light goes into
-    # the deck's end and edges (they glow red, as on the live bar)
-    P += [box([0.40, 0.38, 0.018], [0.92, SHELF_Y - 0.21, 0.31 + 0.009], -4.0, **OAKB),
-          ext('woven_lamp', position=[ML[0], ML[1], ML[2]], base_h=ML_BH, shade_r=[0.095, 0.07], shade_h=0.12, shade='opaque',
-              shade_color='#3A3430', bulb_in=0.08, no_globe=True)]
+    # round 5, the owner: the lamps as the family's own. The Hemisphere (Fog, the live build: top A without the lock, the
+    # inside black, hung by its cord alone, straight, from its canopy and driver on the ceiling) over the chair's shoulder;
+    # a Core (Fog, 200 lm, 2700 K) wherever a lamp stood: on the console beside Mantle (it lights the deck's end), on the
+    # record wall's top, on the side table, on the low table. The lane's code at LAMPS_ROOT (654afbd7a3).
+    P += [ext('lamp_env', env=HEMI_ENV),
+          shots._family(hemis=[('fog', HEMI[0], HEMI[1], HEMI_RIM)],
+                        cores=[('fog', CORE_CON[0], CORE_CON[1], top + 0.0005, 0.0),
+                               ('fog', MUSH[0], MUSH[1], SHELF_TOP + 0.0005, 0.0),
+                               ('fog', lx + 0.02, ly + 0.02, SIDE_TOP, 0.0),
+                               ('fog', tx + 0.31, ty - 0.16, T + 0.0005, 0.0)])]
     P += [ext('magazines', position=[-0.62, 1.62, 0.0080], count=14, size=[0.315, 0.315, 0.003], seed=14, rotate=12,
               images=[f'cover-{k:02d}.png' for k in range(16)]),
           ext('books', mode='stack', start=[1.62, -0.45, 0.0005], count=9, seed=21),
@@ -264,18 +270,7 @@ def speakers_room():
     P += cables(cy, top)
     s['set']['props'] = P
     W_ = LM_W
-    s['lights'] = {
-        'woven-bulb': {'type': 'point', 'position': [lx + 0.02, ly + 0.02, SIDE_TOP + 0.0005 + 0.33], 'power_w': round(600 * W_, 4), 'color': 2400,
-                       'radius_m': 0.006},
-        'woven2-bulb': {'type': 'point', 'position': [-0.10, cy + 0.02, top + 0.0005 + 0.31], 'power_w': round(500 * W_, 4), 'color': 2500,
-                        'radius_m': 0.02},
-        'floor-bulb': {'type': 'point', 'position': [fx, fy, 1.42], 'power_w': round(800 * W_, 4), 'color': 2700, 'radius_m': 0.03},
-        'mantle-lamp': {'type': 'point', 'position': [ML[0], ML[1], ML[2] + ML_BH + 0.07], 'power_w': round(300 * W_, 4), 'color': 2700,
-                        'radius_m': 0.025},
-        'mushroom-bulb': {'type': 'point', 'position': [MUSH[0], MUSH[1], SHELF_TOP + 0.0005 + 0.17], 'power_w': round(250 * W_, 4),
-                          'color': 2700, 'radius_m': 0.02},
-        'salt-bulb': {'type': 'point', 'position': [tx + 0.18, ty - 0.17, T + 0.0005 + 0.04 + 0.075], 'power_w': round(20 * W_, 4), 'color': 2200,
-                      'radius_m': 0.012}}
+    s['lights'] = {}                                      # round 5: the lamps are the family's (their own LEDs)
     # round 3: an uplight can on the floor behind each cabinet, so the wall glows behind the red glass (a real lamp)
     for sx_ in (-1, 1):
         P.append(ext('uplight', position=[sx_ * PAIR_X, Y1 - 0.09, 0.0]))
@@ -291,8 +286,6 @@ def speakers_room():
            'depth': 0.035, 'color': '#F2EEE4', 'translucent': 0.75},
           {'kind': 'curtain', 'position': [X0 + 0.09, WINDOW['along'] + 0.78], 'rotate_z': 90, 'size': [0.55, 2.86], 'folds': 7,
            'depth': 0.035, 'color': '#F2EEE4', 'translucent': 0.75}]
-    s['lights']['front-lamp-bulb'] = {'type': 'point', 'position': [FRONT_LAMP[0], FRONT_LAMP[1], 1.42], 'power_w': round(700 * W_, 4),
-                                      'color': 3000, 'radius_m': 0.03}
     s['lights']['street-lamp'] = {'type': 'point', 'position': [X0 - 3.2, 1.2, 3.66], 'power_w': round(2500 * W_, 4), 'color': 3000, 'radius_m': 0.08}
     P.append(ext('floor_finish', floor_lin=0.09, coat=0.35, coat_rough=0.3))
     s['sky'] = dict(SKY_DUSK)
@@ -335,9 +328,7 @@ def cables(cy, top):
             dict(k, points=[[0.66, yb, 0.0035], [0.95, yb - 0.02, 0.0035], [1.10, CON_Y - 0.08, 0.0035], [1.16, Y1 - 0.30, 0.03]]),
             dict(wht, points=[[-0.60, cy - CON['d'] / 2 + 0.01, 0.0035], [-0.78, cy - 0.32, 0.003], [-1.05, 0.9, 0.003], [-1.6, 0.4, 0.003],
                               [X0 + 0.03, 0.15, 0.003]]),
-            dict(wht, points=[[FLOOR_LAMP[0], FLOOR_LAMP[1], 0.003], [FLOOR_LAMP[0] + 0.2, FLOOR_LAMP[1] - 0.45, 0.003], [X1 - 0.03, -2.2, 0.003]]),
-            dict(wht, points=[[LAMP_TABLE[0] + 0.02, LAMP_TABLE[1] + 0.1, 0.55], [LAMP_TABLE[0] - 0.05, LAMP_TABLE[1] + 0.2, 0.003],
-                              [X0 + 0.03, LAMP_TABLE[1] + 0.45, 0.003]])]
+            ]                                      # round 5: the lamps' leads gone with them (the Core is cordless)
 
 
 def w1():
