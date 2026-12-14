@@ -75,7 +75,7 @@ def shell(window=WINDOW, wall='#D9CFBF'):
     return s
 
 
-def pair(s, tint=TINT, xs=(-1.72, 1.72), y=None):
+def pair(s, tint=TINT, xs=(-1.88, 1.88), y=None):   # Tropos is 0.56 wide: its inner edges at x -1.60 and 1.60
     k = shots.HERO_ORDER.index(tint)
     y = y if y is not None else Y1 - 0.22 - 0.214
     out = []
@@ -87,9 +87,9 @@ def pair(s, tint=TINT, xs=(-1.72, 1.72), y=None):
 
 
 # ---- the speakers' room ----------------------------------------------------------------------------------------
-SHELF_X0, CELL, NCX, NCZ = -1.44, 0.36, 5, 6           # the cube wall: 5 x 6 cells from x -1.44, on a 0.06 plinth
+SHELF_X0, CELL, NCX, NCZ = -1.53, 0.36, 5, 6           # the cube wall: 5 x 6 cells from x -1.44, on a 0.06 plinth
 SHELF_D, SHELF_Z0 = 0.38, 0.08
-CON = {'x0': 0.40, 'x1': 1.50, 'd': 0.44, 'h': 0.52}    # the low console
+CON = {'x0': 0.38, 'x1': 1.50, 'd': 0.44, 'h': 0.52}    # the low console
 CON_Y = Y1 - 0.03 - CON['d'] / 2
 SALT = (0.47, CON_Y - 0.02)
 SOFA = (0.55, -1.05)
