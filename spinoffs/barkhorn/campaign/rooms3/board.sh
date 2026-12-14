@@ -20,7 +20,7 @@ mk() {  # name title body
 $3" $R/$1-panel.png
   convert $R/$1.png $R/$1-panel.png +append -quality 92 $O/$1-board.jpg
 }
-mk w1 "W1  Speakers' room by evening: the hero wall  (rough, 48 spp, 960 x 640)" "Mix: layout $S1
+mk w1 "W1  Speakers' room by evening: the hero wall  (rough, 960 x 640)" "Mix: layout $S1
 
 shell $S2
 
@@ -30,14 +30,14 @@ $S4
 density $S5
 
 $LIGHT_W"
-mk w2 "W2  Speakers' room by evening: the sofa and the window  (rough, 48 spp, 960 x 640)" "Mix: shell and evening $S2
+mk w2 "W2  Speakers' room by evening: the sofa and the window  (rough, 960 x 640)" "Mix: shell and evening $S2
 
 layout $S1
 
 life $S3
 
 $LIGHT_W"
-mk k1 "K1  The Core's corner by night  (rough, 48 spp, 960 x 640)   Core in Fog" "Mix: layout $C4
+mk k1 "K1  The Core's corner by night  (rough, 960 x 640)   Core in Fog" "Mix: layout $C4
 
 wall $C1
 
@@ -46,7 +46,7 @@ window $C3
 cabinet $C5
 
 $LIGHT_K"
-mk k2 "K2  The Core and its shadows  (rough, 48 spp, 960 x 640)   Core in Fog" "Mix: $C2
+mk k2 "K2  The Core and its shadows  (rough, 960 x 640)   Core in Fog" "Mix: $C2
 
 $C1
 
