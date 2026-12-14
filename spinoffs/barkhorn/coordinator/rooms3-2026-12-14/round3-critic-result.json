@@ -1,0 +1,400 @@
+{
+  "summary": "One critic and one skeptic check the round 3 room roughs (W1, W2, K2) for fake-looking or impossible details",
+  "agentCount": 2,
+  "logs": [],
+  "result": {
+    "critic": {
+      "findings": [
+        {
+          "id": "K2-eyeglasses-malformed",
+          "frame": "K2",
+          "box": [
+            432,
+            594,
+            690,
+            638
+          ],
+          "severity": "blocker",
+          "what": "The eyeglasses beside the Core are malformed. The globe measures 108 px clipped, about 121 px with its clear rim, which gives about 1.24 mm/px at its depth if the globe is 15 cm. On that scale: the long temple runs from the frame at x≈635 to its tip at x≈437, about 198 px or at least 245 mm. The other temple is only about 74 px (x 606-680), roughly 92 mm. The front is two thin wire arches about 46 px wide (about 57 mm) with no visible lenses. The long temple passes so tightly behind the base that it reads as running into it. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e20/crops/k2_glasses.png",
+          "why_it_reads_fake": "Everyone knows what glasses look like. Here a temple is about 1.7x too long against a 15 cm globe and about 4x the width of the frame, the two arms are unequal, and the rims are bare wire loops. That reads at once as a broken CG asset, and it sits right next to the product in the close-up.",
+          "honest_fix": "Replace them with a correctly proportioned pair: front about 135-140 mm, two equal temples about 140-145 mm (roughly the globe's diameter), and real lenses with a glass shader so they catch the globe. Lay them folded or open, a few cm clear of the base so nothing goes behind or into it. Or remove them and use a simpler object, such as a pencil or a folded note."
+        },
+        {
+          "id": "W2-night-glass-no-reflection",
+          "frame": "W2",
+          "box": [
+            553,
+            196,
+            680,
+            362
+          ],
+          "severity": "major",
+          "what": "The window's clear glass shows no reflection at all, above or below the horizontal bar. It is one dead-flat value: linear 0.0096, std 0.0008 over x 562-598, y 246-355. Yet the room behind the camera holds a clipped lamp shade, a candle and walls at about 0.1. Gained crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e20/crops/w2_lowerglass_gain.png",
+          "why_it_reads_fake": "At night a window is half a mirror. About 8% of a lit room (lamps at 1.0 or more, walls about 0.1) is as bright as or brighter than the dark street (0.01), so the lamps and walls must show as ghosts in the glass. A night window that reflects nothing reads as a hole with a backdrop behind it, in the middle of the frame. This is separate from the flat facade that was already sent.",
+          "honest_fix": "Put a real pane in the sash (glass BSDF, IOR about 1.5) with normal ray visibility, and let the room reflect in it. If a reflection lands somewhere ugly, move a lamp or turn the camera slightly rather than hiding it. If glossy visibility was switched off on the glass, that breaks the house rule against ray-visibility tricks."
+        },
+        {
+          "id": "W1-tropos-black-hole-fronts",
+          "frame": "W1",
+          "box": [
+            114,
+            288,
+            264,
+            550
+          ],
+          "severity": "major",
+          "what": "Both Tropos read as a red frame around a black hole. The right one is at x 670-795, y 290-537. The woofer is linear about 0.009-0.011 (sRGB about 0.11/0.02/0.02), with no grey cone, no silver surround and no dust cap. The braces and the two bottom ports read as random red glints (right cabinet, y 480-535). The acrylic makes almost no specular highlight: only 26 near-white pixels on the whole left horn. The horn reads as a flat red paddle with a black disc, and the two posts under the driver read as drips.",
+          "why_it_reads_fake": "The live product pictures show an exposed grey cone with a bright surround ring, braces and ports you can make out, and glossy acrylic that catches light. Here the product is the darkest and least readable thing in its own hero frame. That looks like a modelling or shading fault, not a speaker in a room.",
+          "honest_fix": "Check that the woofer is mounted through the baffle as on the real product: cone and surround in front of the red pane, with satin grey materials. Then get a real lamp to light the fronts at a low angle, for example a floor or table lamp to the left of the left speaker, or move the console lamp toward it. The surround, the cabinet edges and the horn's flare will then pick up highlights. Keep the agreed finish."
+        },
+        {
+          "id": "W2-transom-glow-no-source",
+          "frame": "W2",
+          "box": [
+            574,
+            106,
+            662,
+            184
+          ],
+          "severity": "major",
+          "what": "A clipped, soft-edged rounded rectangle of white light (44% of its pixels at 1.0) covers the middle panes of the stained-glass transom, at x≈577-657, y≈110-180. The coloured panes beside it are dark (0.015). The street seen through the clear glass just below is unlit and flat (0.01). Nothing in the room shows this light: no coloured patches on the ceiling, window reveal, curtains or sill, and the ceiling above the window is 0.077, like everywhere else. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e20/crops/w2_transom.png",
+          "why_it_reads_fake": "Light bright enough to clip through tinted glass has to come from something, such as a street lamp or a lit window, and it has to land somewhere. A glow with no source and no effect on the room reads as an emissive card, and its rounded-rectangle shape looks like a softbox, not a lamp.",
+          "honest_fix": "Decide what is behind the glass. If it is a street lamp: model a real lamp head outside at its height, let it light the facade (a pool you can see through the clear glass), and let it throw coloured patches through the stained glass onto the ceiling or reveal. The glow then becomes round. If it is a lit window opposite: bring it down to about the brightness of our own walls (warm, not clipped) and build that window into the facade. Never an emitter plane behind the glass."
+        },
+        {
+          "id": "W2-floor-band-void",
+          "frame": "W2",
+          "box": [
+            530,
+            438,
+            860,
+            482
+          ],
+          "severity": "major",
+          "what": "The wood floor between the rug's far edge and the skirting is a black band: linear 0.0018 under the radiator and 0.0009 behind the ottoman, while the rug in front (about 0.08) and the skirting above (about 0.09) are lit. W1 has the same void in more places than the sent item ('floor right of the rug') says: also under the chair (x 0-200, y 556-640, 0.015) and in the strip between the console and the rug (x 255-700, y 574-592, 0.003). Across both frames this points to the floor material itself, not one missing light. Gained crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e20/crops/w2_backfloor.png",
+          "why_it_reads_fake": "A floor lit by the same lamps as the rug and skirting cannot be 30 to 50 times darker than both. Even dark-stained oak would show its grain and a glossy sheen of the lit wall and curtain hem. The black band makes the rug, radiator, chair and curtains look as if they are floating.",
+          "honest_fix": "Check the floor shader. Give it a real dark-wood albedo (about 0.08-0.15 linear) with a coat or low roughness so it reflects the lamps and skirting. Fix it once for both W1 and W2 rather than adding light to W1's right side."
+        },
+        {
+          "id": "W1-turntable-black-lump",
+          "frame": "W1",
+          "box": [
+            543,
+            410,
+            646,
+            454
+          ],
+          "severity": "major",
+          "what": "The black turntable at the right end of the console has no visible detail at all: linear 0.0015 over x 550-640, y 420-450. The platter, label and tonearm only appear at 8x gain. The console top next to it is 0.009, ten times darker than beside the lamp, because the amp shades it from the only lamp that could reach it. Gained crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e20/crops/w1_turntable_gain.png",
+          "why_it_reads_fake": "A black hole where a turntable should be reads as a placeholder in the hero frame. If this is the MANTLE, the product is invisible in its own room.",
+          "honest_fix": "Get real light onto it. Move the console lamp toward the middle so it spills onto both the amp and the turntable, or add a second real lamp at the right end (a small table or clamp lamp), or swap the amp and turntable. Give the plinth and dust cover enough gloss to pick up the lamp. A pale record cover leaned behind it would also separate its outline."
+        },
+        {
+          "id": "K2-globe-flat-clipped-disc",
+          "frame": "K2",
+          "box": [
+            462,
+            488,
+            588,
+            606
+          ],
+          "severity": "major",
+          "what": "The Core's globe is a hard-clipped, flat white disc. 92% of its centre region is exactly 1.0, with no gradient from centre to edge. At its edge the clear rim goes from 0.54 to 1.0 within about three pixels, and there is no glare at all: the wall right next to it equals the wall further away (0.39 on the left, 0.57 on the right).",
+          "why_it_reads_fake": "A real lit opal globe keeps some shape: a hotter core where the bulb is and a softer edge. A real lens also adds a slight veil around a light that bright. A perfectly uniform disc with a razor edge reads like a white sticker, so the product does not read as glass.",
+          "honest_fix": "Use a view transform that rolls off highlights (AgX or Filmic) so the globe fades instead of clipping, or expose about half to one stop down and let the Core's own light carry the room. If the globe is a uniform emission shader on the sphere surface, replace it with a small bulb inside an opal shell (translucent or volume) so the centre is hotter than the edge, the way the real lamp is built. A faint compositor glare at low strength is an honest lens effect, not a light. Also check the clear outer rim against the product photos."
+        },
+        {
+          "id": "W2-mesh-shade-no-pattern",
+          "frame": "W2",
+          "box": [
+            300,
+            295,
+            445,
+            378
+          ],
+          "severity": "major",
+          "what": "The table lamp by the window has an open woven mesh shade with the bulb plainly visible through it. Yet the two corner walls around it show only a smooth glow and a soft cutoff curve like an opaque shade makes (x≈362-440, y≈327-365). There is no lattice of light spots anywhere. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e20/crops/w2_rattan_wall.png",
+          "why_it_reads_fake": "If the camera can see the bulb through the holes, so can the walls. A mesh shade 10-30 cm from two walls throws a crisp dappled lattice, exactly what reference C1 shows. An open mesh that lights the room like an opaque shade reads as a texture, not a real object.",
+          "honest_fix": "Make the mesh real, either as geometry or as alpha holes in a thin shell around a small emitter at the bulb, so it throws its lattice onto both walls, the table top and the ceiling. If the pattern isn't wanted, change to a solid linen or opal shade so the look and the light agree."
+        },
+        {
+          "id": "K2-bland-flat-wall-weak-pool",
+          "frame": "K2",
+          "box": [
+            560,
+            0,
+            960,
+            460
+          ],
+          "severity": "major",
+          "what": "The upper-right half of the frame is an empty, evenly lit beige wall. The wall peaks at only about 0.54 just above the table (x≈700-720), and is still about 0.45 at x≈880 and about 0.20 at the top of the frame. The money tree's shadows are faint smudges on the left wall. Judging by the falloff, the globe sits roughly 40-50 cm from the wall, so its pool is wide and flat.",
+          "why_it_reads_fake": "This hits two of the owner's standing complaints: 'bland' and 'the Core must be the primary light'. The Core lights this wall like general room light rather than a lamp's pool, and nothing happens in half the frame. Reference C2 uses the same set (one lamp, a plant, a corner) and gets a hot pool and leaf shadows you can read.",
+          "honest_fix": "Move the Core back toward the wall, about 15-20 cm from it, and closer to the money tree. It will then throw a tighter, hotter pool with a visible falloff, and the leaves will cast readable shadows across the empty wall. Then bring exposure down slightly so the top of the wall falls away. No added lights."
+        },
+        {
+          "id": "W1-amp-placeholder-box",
+          "frame": "W1",
+          "box": [
+            419,
+            432,
+            501,
+            469
+          ],
+          "severity": "major",
+          "what": "The amp is a blank cream box with two flush dark dots for knobs. It has no knob skirts or pointers, no legend, no display or LED, no panel seams, and no feet: it sits flush on the console.",
+          "why_it_reads_fake": "Two dots on a box read as a cartoon face and as a placeholder, right in the centre of the hero frame. Real amps, like the hi-fi in references S1-S4, have faceplates, knobs that stand proud, feet and cables.",
+          "honest_fix": "Model or source a real amp: a brushed or painted faceplate, two raised knobs with indicator lines, small engraved legends in a real font, a power LED or VU meters, four feet with a gap and contact shadow under it, and a cable out the back. If this box is the MANTLE, use the real product model."
+        },
+        {
+          "id": "W1-cabinet-sides-cream-planks",
+          "frame": "W1",
+          "box": [
+            113,
+            376,
+            129,
+            547
+          ],
+          "severity": "minor",
+          "what": "This corrects the sent item 'bright vertical strip left of the left cabinet'. The strip is the cabinet's own left side panel (x≈116-126, y≈378-545). It reads as a pale cream plank, linear about 0.51, brighter than the wall beside it (about 0.40), with no red in it. The right speaker's side panel shows the same (x≈672-686, y≈365-500).",
+          "why_it_reads_fake": "Red acrylic seen at a grazing angle should still carry red. A colourless cream edge reads like a white board standing behind the speaker, so darkening the wall alone will not remove it.",
+          "honest_fix": "Give the side and top panels the same red tint and absorption as the front so the grazing reflection comes out red-tinted, or turn the speakers a few degrees toward the seat so the sides are not seen at a grazing angle. If there is a separate pale panel or stand there, remove it."
+        },
+        {
+          "id": "W1-chair-arm-seams",
+          "frame": "W1",
+          "box": [
+            40,
+            476,
+            190,
+            552
+          ],
+          "severity": "minor",
+          "what": "Both armrests of the foreground chair change tone along a hard straight line square across the arm: the front arm at x≈61, y≈536-546, the back arm at x≈170, y≈484-494. One side of the line is lighter, the other darker.",
+          "why_it_reads_fake": "A hard tonal split straight across a round wooden arm reads as a texture or UV seam. A real joint would be an angled scarf joint with a glue line and grain running through it.",
+          "honest_fix": "Fix the UVs or material assignment so the grain and tone run continuously along each arm, or model a real angled joint."
+        },
+        {
+          "id": "W2-sofa-pristine",
+          "frame": "W2",
+          "box": [
+            0,
+            350,
+            345,
+            600
+          ],
+          "severity": "minor",
+          "what": "The sofa upholstery is uniform, smooth and has no creases. The seat and back cushions are perfectly regular blocks with no weave, no sag and no wrinkles where cushions meet, and nothing is on the sofa except two new-looking cushions.",
+          "why_it_reads_fake": "It reads as a fresh CG asset rather than a sofa people sit on. References S2, S3 and C5 show slumped cushions, texture and a throw, which is the 'lived in' look the owner keeps asking for.",
+          "honest_fix": "Use a woven fabric (linen or boucle with a fine normal map), add slight seat sag and creasing at the seams, drape a throw over the arm (resting on it, not passing through), and leave a book or remote on the seat."
+        },
+        {
+          "id": "W1-covers-no-type",
+          "frame": "W1",
+          "box": [
+            356,
+            485,
+            646,
+            579
+          ],
+          "severity": "minor",
+          "what": "Every record facing out has purely geometric graphics and no type at all: the three at the console, the one in the shelf above the lamp, and the stack on the rug.",
+          "why_it_reads_fake": "Real record covers almost always carry an artist and title. A set where none do reads as designed filler, not a collection someone built up.",
+          "honest_fix": "Give a few covers clean, legible type in real fonts (invented artists are fine, but no pseudo-letters), and mix in one or two photographic covers."
+        },
+        {
+          "id": "W2-pseudo-kana-print",
+          "frame": "W2",
+          "box": [
+            98,
+            252,
+            156,
+            323
+          ],
+          "severity": "minor",
+          "what": "The small unframed ink print below the yellow-target print reads as malformed hiragana: a loop like め over a stroke like つ.",
+          "why_it_reads_fake": "A Japanese reader will see nonsense, and fake glyphs are a known sign of generated art. Gibberish prints were already flagged in an earlier round.",
+          "honest_fix": "Use one real character brushed properly (for example 音, 'sound'), or an ink mark that is clearly not a letter, such as an enso circle."
+        },
+        {
+          "id": "K2-core-base-cropped",
+          "frame": "K2",
+          "box": [
+            465,
+            593,
+            586,
+            640
+          ],
+          "severity": "minor",
+          "what": "The bottom edge of the frame cuts through the Core's white base, so neither the product's foot nor its contact with the table is shown.",
+          "why_it_reads_fake": "Cutting off the product's foot looks like accidental framing in a product close-up, and it hides the one contact that shows the lamp actually rests on the table.",
+          "honest_fix": "Tilt down a few degrees or pull back so the whole base and a strip of table in front of it are in frame."
+        },
+        {
+          "id": "K2-trunks-smooth-tubes",
+          "frame": "K2",
+          "box": [
+            0,
+            290,
+            250,
+            640
+          ],
+          "severity": "minor",
+          "what": "The money tree's four stems are smooth green tubes of even thickness that merge at the bottom like a moulded part.",
+          "why_it_reads_fake": "Real money tree stems taper and have bark, often braided and grey-brown near the base. In a close-up, smooth hoses read as an artificial plant or a low-detail asset.",
+          "honest_fix": "Use a stem with taper and bark texture, or a braided trunk, and keep the point where the stems join low in the frame."
+        }
+      ],
+      "overall": "None of the three frames would yet pass as a photograph to a careful viewer, although W1's record wall and lamp light and K2's overall lighting come close. In K2 the worst problem is the deformed eyeglasses next to the Core, then the globe reading as a flat clipped disc against a bland, evenly lit wall. In W2 it is the window (glass that reflects nothing, a glowing patch in the transom with no source, and the black floor band below it), and in W1 the products themselves look the most fake: black-hole Tropos fronts, a turntable that is a black lump, and a placeholder amp."
+    },
+    "skeptic": {
+      "verdicts": [
+        {
+          "id": "K2-eyeglasses-malformed",
+          "verdict": "confirmed",
+          "reason": "The glasses do read as malformed, but the critic's description is wrong. The 'long temple' is two separate dark rods: (a) the left temple, from the hinge at (632,630) to where it goes behind the base at (578,617); (b) a separate rod, about 3 px thick, from the base's left edge at (474,611) to a rounded tip at (437,602). Both slope 0.25, but rod (b) sits about 20 px too low: a straight temple would come out of the base at y≈591, not 611 (overlay: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e20/crops/r_k2_lines_overlay.png). Rod (b) has the same thickness and dark brown colour as the temples, so the eye reads one arm, far too long, that kinks behind or into the base. The front and the right temple are NOT mis-sized. The mug's rim ellipse (10-11 px tall over 59 px wide) puts the view about 10° above the table, so depth shrinks about sixfold. The right temple (73 px across plus an 18 px rise, ending in an ear hook) then works out to about 150 mm. The lens centres are 27 px apart, which fits a normal 65-70 mm pair turned about 55-60°. Each half-rim wire arch is about 18 px, roughly a 48 mm lens at that angle. True: no lens glass is visible, only bare half-rim arches. Fix: find and remove or shorten whatever makes rod (b) left of the base, keep the glasses clear of the base, add lens glass. Resizing the front is not needed."
+        },
+        {
+          "id": "W2-night-glass-no-reflection",
+          "verdict": "confirmed",
+          "reason": "The glass is dead flat: lower glass 0.0096 ± 0.0008, upper clear glass 0.0104 ± 0.0004, no structure anywhere. One correction: the clipped shade and the candle the critic cites are in front of the camera, not behind it. The window wall recedes to the left (its top and bottom edges meet far off-frame at x≈-1175), so the glass faces back-left and mirrors the wall opposite the window. That wall is W1's right wall, which measures 0.3-0.54. About 8% reflection would put the glass at 0.025-0.04, 2.5-4x the street, with visible room structure. Glass that reflects nothing reads as a backdrop. Separate from the flat facade already sent."
+        },
+        {
+          "id": "W1-tropos-black-hole-fronts",
+          "verdict": "confirmed",
+          "reason": "The woofer centres are 8-bit 0-5: right woofer linear luminance 0.0008, left 0.0025. Their colour ratio is about 3:1:0.5 red, which means the cone is seen through the red pane. The live product photo shows a neutral grey cone and surround mounted in front of the baffle. A front-mounted cone (about 0.04 albedo) next to walls at 0.3-0.5 would read about 0.02-0.03 (around sRGB 40/255) with a highlight on the surround. Even at 5x gain only a faint dust cap appears, and the bottom ports and braces are unreadable red glints. The core claim holds. Weaker sub-claims: the horns have 0 near-white pixels, but a flat face needn't catch a highlight from these angles, and the posts match the product's own standoffs."
+        },
+        {
+          "id": "W2-transom-glow-no-source",
+          "verdict": "confirmed",
+          "reason": "Near-clipped (luminance 0.89-0.99 across x≈600-650, y≈124-166), soft-edged rounded rectangle over the middle panes; the panes beside it are 0.00-0.08. The facade seen through the clear glass is a flat 0.01 with no lit area. One correction: a source seen upward through a high transom shines downward into the room, so 'no patches on the ceiling' proves nothing. Still, the facade is unlit, so it isn't a street lamp outside. And the lower glass reflects nothing, so it isn't a room lamp reflected in the glass either. No explainable source either way."
+        },
+        {
+          "id": "W2-floor-band-void",
+          "verdict": "confirmed",
+          "reason": "Directly under the lit wall right of the curtain (x=800: wall and skirting 0.10-0.16), the floor is exactly 0.000 from y≈473 down. Under the radiator it is 0.0012 and behind the ottoman 0.003, against 0.06 for the rug in front. One error: the skirting under the radiator is itself dark (0.007), not 0.09. W1 shows the same: at x=880 the wall reads 0.31-0.47 and then the floor drops to 0.000, and the strip between the console and the rug is 0.000. Pure zero next to lit walls is darker than any shadow with bounce light, so the floor material is the likely cause in both frames."
+        },
+        {
+          "id": "W1-turntable-black-lump",
+          "verdict": "confirmed",
+          "reason": "The live mantle-bar picture (scratchpad/cs/research/img/mantle-bar.png) shows this black object IS the MANTLE turntable: dark plinth on a lower slab, black record, white label, tonearm. In W1 the plinth and platter are 8-bit 0-3 (mean luminance 0.0015). Only a 5 px label sliver at about 36/255 and a faint tonearm show without gain, so the critic's 'only at 8x gain' slightly overstates it. The console top right of the amp is 0.0033 against 0.0325 beside the lamp. The product is a black silhouette in its own hero frame."
+        },
+        {
+          "id": "K2-globe-flat-clipped-disc",
+          "verdict": "confirmed",
+          "reason": "91.7% of the central 80×80 px is exactly 1.0. On the centre row the edge goes 0.16 → 0.57 → 1.0 between x 470 and 476. There is no local glow: the wall beside the globe is no brighter than the wall further out on either side. In the company's own mantle-bar shot the Core shows shading and highlights. Here it is a uniform disc; only the thin clear outer shell reads as glass."
+        },
+        {
+          "id": "W2-mesh-shade-no-pattern",
+          "verdict": "refuted",
+          "reason": "The bulb seen through the mesh is about 9 px against a 44 px shade: roughly 6 cm and frosted. With the mesh 10-15 cm from such a bulb, the shadow blur on a surface D cm beyond the mesh is about 6×D/11 cm. On walls at least 10 cm away that is far wider than the 1.5-2 cm hole spacing, so a smooth glow is the physically correct result. A crisp lattice like C1's needs a tiny emitter. The 'opaque-shade cutoff' the critic cites, (367,367) to (437,330), starts at base level and rises away from the lamp. An opaque shade's lower cutoff would fall away from the lamp, and its upper cutoff would start at the top rim (y≈317). It is a soft cast shadow, consistent with this lamp lit from the low coffee-table lamp. A high-pass view shows no defect (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e20/crops/r_w2_lampcorner_log3.png)."
+        },
+        {
+          "id": "K2-bland-flat-wall-weak-pool",
+          "verdict": "confirmed",
+          "reason": "The numbers hold (peak 0.54, 0.45 at x 880, about 0.2 at the top) and the wall is bland, but the critic's cause is wrong. The wall is brightest at x≈700-760 at every height (0.53-0.54 at y 400-460). Directly above the globe (x≈525, y 400-475) it is only 0.28-0.31. Brightness falls steeply toward the corner and gently to the right edge (0.43 at x 940). A pool from the Core alone, even 40-50 cm out, would peak just behind and above the globe. So most of the wall's light comes from something out of frame to the right, not the Core (see missed). Moving the Core toward the wall alone won't make it the primary light."
+        },
+        {
+          "id": "W1-amp-placeholder-box",
+          "verdict": "confirmed",
+          "reason": "A cream box (face luminance about 0.056) with two flush dark discs of unequal size (0.010 and 0.022). The knobs catch no highlight and stand no shadow, so they read as holes. No legend, LED, seams, or visible feet or gap. The MANTLE is the turntable, so this is a prop, not a product with a fixed design. Reads as a placeholder in the centre of the hero frame."
+        },
+        {
+          "id": "W1-cabinet-sides-cream-planks",
+          "verdict": "refuted",
+          "reason": "For the boxed left cabinet the critic's claims are wrong. The side panel (x 117-125, top edge at y≈379) is DARKER than the adjacent wall (0.23-0.31 against 0.37-0.44) and redder (r/g 1.7-2.2 against 1.6). Seen almost edge-on, red acrylic would mostly mirror the wall with a little red, so this is plausible. The 0.5-level 'bright strip' is the wall itself at x≈101-116, y≈440-530 (0.44-0.55, r/g 1.45): it sits between the chair's back post and the panel, fades upward, and has no top edge (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e20/crops/r_w1_lcabside_wide5_stretch.png). So the sent item ('bright vertical strip left of the left cabinet') was correct, and fixing the wall would remove it. The critic's aside about the right speaker does hold; it is listed under missed."
+        },
+        {
+          "id": "W1-chair-arm-seams",
+          "verdict": "confirmed",
+          "reason": "Both arms have a hard, straight tone split square across the arm. On the back arm, luminance jumps from 0.016-0.024 to 0.036-0.041 at x≈170; the front arm has the same split at x≈61. There is a thin lip at the front boundary, so it could pass as a butt joint between two woods. But a 2x step mid-arm, at matching places on both arms, with no grain or glue line, reads as a material or UV split on a foreground object. Minor."
+        },
+        {
+          "id": "W2-sofa-pristine",
+          "verdict": "refuted",
+          "reason": "It is tidy, but it doesn't read fake. At about 9 mm/px no fabric weave could show anyway. The cushions have rounded edges, seams and soft shading, like a firm modern sofa, and a neat sofa with two cushions is normal in real rooms. A throw or a book is a styling choice for the owner's 'lived in' complaint, not a realism defect."
+        },
+        {
+          "id": "W1-covers-no-type",
+          "verdict": "refuted",
+          "reason": "True that no cover carries type. But the console covers are about 65 px wide, where real title type would be a few unreadable pixels. Many real covers have no front type (Unknown Pleasures, Dark Side of the Moon, Power, Corruption & Lies). A careful viewer won't read this as filler, and pseudo-type would be worse."
+        },
+        {
+          "id": "W2-pseudo-kana-print",
+          "verdict": "confirmed",
+          "reason": "At 6x the print shows a looped, malformed め-like glyph over a hooked つ stroke. It reads as two kana that make no word, and the top glyph isn't a clean character. Gibberish prints were flagged in an earlier round. Minor."
+        },
+        {
+          "id": "K2-core-base-cropped",
+          "verdict": "confirmed",
+          "reason": "The base is widest at y≈630 (x 468-581) and only starts to round in at y 636-639 (x 477-574). The frame edge therefore cuts its foot and hides the contact with the table. This is a framing tangent rather than a realism fault, but it shows in a product close-up. Minor."
+        },
+        {
+          "id": "K2-trunks-smooth-tubes",
+          "verdict": "refuted",
+          "reason": "Young Pachira (money tree) stems are smooth and green. The render has node rings, mottling, slight taper and a natural multi-stem fork, and the plant in reference C2 has the same smooth stems. Grey-brown bark or a braided trunk is a choice of plant, not a realism defect."
+        }
+      ],
+      "missed": [
+        "K2, box [400,0,960,480]: the back wall's light does not come from the Core. It is brightest at x≈700-760 at every height (0.53-0.54 at y 400-460), but directly above the globe (x≈525, y 400-475) it is only 0.28-0.31. Brightness falls steeply toward the corner and gently to the right edge (0.43 at x 940). A pool lit by the globe alone would peak just behind and above it, and vignetting cannot put the peak about 200 px off-centre. Some source out of frame to the front-right (or a fill) dominates the wall. That breaks 'the Core must be the primary light' and possibly 'real lights only'. Find it and reduce or remove it before moving the Core.",
+        "W1, box [670,365,686,478]: the right Tropos's inner side panel renders as a bright cream board. Its luminance rises from 0.20 below the cabinet top to 0.68 (r/g 1.65), brighter than the right wall (0.54). The side slot shows as a dark notch at (676-682, 386-394), which confirms this is the cabinet side. Seen at about 70° incidence, red acrylic reflects about 20% (here the dark record shelf) and passes dark red light, so it should read dark red, as in the product photo. Check the side-panel material. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e20/crops/r_w1_rcabside5_stretch.png"
+      ]
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Critic"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Skeptic"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "critic",
+      "phaseIndex": 1,
+      "phaseTitle": "Critic",
+      "agentId": "a6463280764483858",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797220472287,
+      "queuedAt": 1797220472282,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "None of the three frames would yet pass as a photograph to …",
+      "promptPreview": "You are checking low-sample ROUGH renders of two rooms for a small design company's product website (Blender Cycles, path traced).\nFiles (read them with the Read tool; they are images):\n- W1: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e19/w1.png  (960x640, 128 spp) the speakers' room, the hero wall: a packed record wall, a pair of TROPOS speakers at its ends…",
+      "promptFramed": true,
+      "lastProgressAt": 1797222049201,
+      "tokens": 261330,
+      "toolCalls": 81,
+      "durationMs": 1576913,
+      "resultPreview": "{\"findings\":[{\"id\":\"K2-eyeglasses-malformed\",\"frame\":\"K2\",\"box\":[432,594,690,638],\"severity\":\"blocker\",\"what\":\"The eyeglasses beside the Core are malformed. The globe measures 108 px clipped, about 121 px with its clear rim, which gives about 1.24 mm/px at its depth if the globe is 15 cm. On that scale: the long temple runs from the frame at x≈635 to its tip at x≈437, about 198 px or at least 245 …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "skeptic",
+      "phaseIndex": 2,
+      "phaseTitle": "Skeptic",
+      "agentId": "aeb59d2c3671c9838",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797222049212,
+      "queuedAt": 1797222049209,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are checking low-sample ROUGH renders of two rooms for a small design company's product website (Blender Cycles, path traced).\nFiles (read them with the Read tool; they are images):\n- W1: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e19/w1.png  (960x640, 128 spp) the speakers' room, the hero wall: a packed record wall, a pair of TROPOS speakers at its ends…",
+      "promptFramed": true,
+      "lastProgressAt": 1797223815387,
+      "tokens": 288653,
+      "toolCalls": 68,
+      "durationMs": 1766174,
+      "resultPreview": "{\"verdicts\":[{\"id\":\"K2-eyeglasses-malformed\",\"verdict\":\"confirmed\",\"reason\":\"The glasses do read as malformed, but the critic's description is wrong. The 'long temple' is two separate dark rods: (a) the left temple, from the hinge at (632,630) to where it goes behind the base at (578,617); (b) a separate rod, about 3 px thick, from the base's left edge at (474,611) to a rounded tip at (437,602). B…"
+    }
+  ],
+  "totalTokens": 549983,
+  "totalToolCalls": 149
+}
