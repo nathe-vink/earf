@@ -40,7 +40,8 @@ def ext(fn, **kw):
 
 
 def box(size, pos, rz=0.0, **mat):
-    return {'kind': 'kit', 'shape': 'box', 'size': size, 'position': pos, 'rotate': [0, 0, rz], **mat}
+    """A box by its centre (the kit places a box by its foot)."""
+    return {'kind': 'kit', 'shape': 'box', 'size': size, 'position': [pos[0], pos[1], round(pos[2] - size[2] / 2, 5)], 'rotate': [0, 0, rz], **mat}
 
 
 def asset(model, x, y, rz=0.0, z=0.0, scale=1.0):
@@ -134,9 +135,9 @@ def speakers_room():
         ext('sleeves', count=58, start=[cx0 + 0.05, cy - 0.17, 0.085 + 0.0005], rotate=-90, lean=2, seed=31),
         # the amp beside Mantle: a plain brushed front, two knobs, no marks
         box([0.32, 0.30, 0.09], [0.66, cy + 0.02, top + 0.045], material='plain', color='#B9B6AE', roughness=0.35, metal=0.9),
-        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.018, 'depth': 0.02, 'position': [0.58, cy - 0.13 - 0.01, top + 0.045], 'rotate': [90, 0, 0],
+        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.018, 'height': 0.02, 'position': [0.58, cy - 0.13, top + 0.045], 'rotate': [90, 0, 0],
          'material': 'plain', 'color': '#2A2827', 'roughness': 0.4},
-        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.012, 'depth': 0.018, 'position': [0.74, cy - 0.13 - 0.009, top + 0.045], 'rotate': [90, 0, 0],
+        {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.012, 'height': 0.018, 'position': [0.74, cy - 0.13, top + 0.045], 'rotate': [90, 0, 0],
          'material': 'plain', 'color': '#2A2827', 'roughness': 0.4},
         ext('salt_lamp', position=[0.56, cy - 0.02, top + 0.09 + 0.0005], size=[0.12, 0.10, 0.16]),
         # art hung low above the console, a framed sleeve leaning on the wall behind Mantle
@@ -162,7 +163,7 @@ def speakers_room():
               seed=4, fringe=0.06, over=[[1.05, 0.55, 1.6, 2.4, 78, 0.0075]])]
     # the sofa, its cushions and throw; the low table and what is on it
     sx, sy = SOFA
-    P += [ext('sofa', position=[sx, sy], rotate=180, w=2.05, d=0.92, seat=0.44, back=0.80, fabric='caban', tint='#6A6152', seed=3, z=0.016),
+    P += [ext('sofa', position=[sx, sy], rotate=180, w=2.05, d=0.92, seat=0.44, back=0.80, fabric='poly_wool_herringbone', tint='#5E5A50', seed=3, z=0.016),
           ext('cushion', image='kilim', size=[0.46, 0.46, 0.15], position=[sx + 0.72, sy - 0.20, 0.62], rotate=[72, 0, 180 + 8]),
           ext('cushion', image='kilim', size=[0.42, 0.42, 0.14], position=[sx - 0.70, sy - 0.22, 0.61], rotate=[70, 0, 180 - 14], uv_scale=(0.7, 0.4)),
           ext('throw', x0=-0.45, w=0.7, edge=0.0, top=0.80, on=0.20, drop=0.30, r=0.05, image='kilim', uv_scale=(1.5, 1.5),
@@ -202,7 +203,7 @@ def test():
           ext('radiator', x=X0, along=WINDOW['along']),
           ext('leaded', x=X0, along=WINDOW['along'], sill=WINDOW['sill'], size=WINDOW['size'], cols=4, rows=3, upper=0.32,
               tints={'1,2': '#C9A24A'}),
-          ext('asset_part', model='pachira_aquatica_01', keep=0, position=[1.5, -1.5, 0.0])]
+          ext('asset_part', model='pachira_aquatica_01', keep=[6, 7], position=[1.2, 0.9, 0.0])]
     s['sky'] = dict(SKY_DUSK, strength=2.0)
     s['lights'] = {'woven': {'type': 'point', 'position': [-1.5, 1.8, 0.33], 'power_w': round(350 * LM_W, 3), 'color': 2400, 'radius_m': 0.02},
                    'salt': {'type': 'point', 'position': [-1.0, 1.8, 0.12], 'power_w': round(20 * LM_W, 3), 'color': 2200, 'radius_m': 0.01},

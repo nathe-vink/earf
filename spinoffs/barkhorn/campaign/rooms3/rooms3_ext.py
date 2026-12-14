@@ -146,8 +146,8 @@ def asset_part(bpy, name, p, kit):
     def desc(o):
         lo, hi = _bbox(o); return f'{o.name} x {lo[0]:.2f}..{hi[0]:.2f} size {hi[0]-lo[0]:.2f} {hi[1]-lo[1]:.2f} {hi[2]-lo[2]:.2f}'
     print('ASSET_PART', p['model'], len(tops), 'parts:', '; '.join(f'[{i}] ' + desc(o) for i, o in enumerate(tops)))
-    k = p.get('keep', 0)
-    keep = [tops[k]] if isinstance(k, int) else [o for o in tops if k in o.name]
+    ks = p.get('keep', 0); ks = ks if isinstance(ks, list) else [ks]
+    keep = [o for i, o in enumerate(tops) if any((k == i) if isinstance(k, int) else (k in o.name) for k in ks)]
     for o in tops:
         if o not in keep:
             for c in [o] + list(o.children_recursive):
@@ -264,7 +264,7 @@ def sofa(bpy, name, p, kit):
     rnd = random.Random(p.get('seed', 3))
     W, D = p.get('w', 2.05), p.get('d', 0.92); SH, BH = p.get('seat', 0.44), p.get('back', 0.80)
     arm = 0.17; base_h = 0.24
-    fab = assets.pbr(bpy, p.get('fabric', 'caban'), '2k', p.get('tex_scale', 0.5), tint=p.get('tint', '#6E665A'),
+    fab = assets.pbr(bpy, p.get('fabric', 'poly_wool_herringbone'), '2k', p.get('tex_scale', 0.5), tint=p.get('tint', '#6E665A'),
                      tint_mix=p.get('tint_mix', 0.55), coords='object', name=name + '-tweed')
     objs = []
     bm = bmesh.new()
@@ -676,12 +676,13 @@ def radiator(bpy, name, p, kit):
 def hoop_chair(bpy, name, p, kit):
     """A rattan hoop chair: a ring `R` across tilted back `tilt` deg, a cane bowl inside it, four splayed legs, a deep
     round cushion; `position` [x, y] its foot's centre, `rotate` (0 faces -y), `seat` height of the bowl's low point."""
-    R = p.get('R', 0.48); tilt = math.radians(p.get('tilt', 22)); seat = p.get('seat', 0.40)
+    R = p.get('R', 0.48); tilt = math.radians(p.get('tilt', 38)); seat = p.get('seat', 0.40)   # tilt: the ring from horizontal
     objs = []
     rat = mat(bpy, name + '-rattan', '#9C6B3A', 0.55, noise_bump=0.4)
     cane = mat(bpy, name + '-cane', image=os.path.join(TEX, 'cane.png'), alpha=True, rough=0.7, uv_scale=(1, 1))
-    cz = seat + R * 0.62
-    Mtilt = Matrix.Translation(Vector((0, 0.02, cz))) @ Matrix.Rotation(-(math.pi / 2 - tilt), 4, 'X')
+    depth0 = R * 0.55
+    cz = seat + depth0 * math.cos(tilt) * 0.85
+    Mtilt = Matrix.Translation(Vector((0, 0.04, cz))) @ Matrix.Rotation(-tilt, 4, 'X')
     bm = bmesh.new()                                                      # the hoop: a torus
     seg, sseg, rr = 64, 12, 0.013
     rings = [[bm.verts.new(Vector(((R + rr * math.cos(b)) * math.cos(a), (R + rr * math.cos(b)) * math.sin(a), rr * math.sin(b))))
