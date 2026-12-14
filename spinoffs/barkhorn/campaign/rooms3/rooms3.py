@@ -389,7 +389,8 @@ def corner():
     # the big-leaved plant behind the Core, in the corner, so the bare ball throws its leaves up the walls
     P += potted('pachira_aquatica_01', [6, 7], X1 - 0.545, Y1 - 0.52, 0.0, 1.5, 1.0, rot=0)
     # a low leafy plant right by the Core, its leaves at the ball's height, so the shadows are big on the wall behind
-    P += [asset('potted_plant_02', X1 - 0.36, 1.05, 0.0, 0.0, 1.0)]    # its leaves a centimetre off the right wall, the ball 0.6 m back
+    # (round 4: the low leafy plant, set clear of the wall, stood in K1's foreground over the table: out; the big plant's
+    # leaves now come within 2 cm of the right wall, which gives the walls their honest leaf shadows)
     # the window's curtains, half drawn; the radiator under it; the low cabinet with a small hi-fi and records, in shadow
     P += [{'kind': 'curtain', 'position': [X1 - 0.09, CWIN['along'] - 0.72], 'rotate_z': 90, 'size': [0.62, 2.78], 'folds': 7,
            'depth': 0.04, 'color': '#5B4A3C', 'translucent': 0.25},
