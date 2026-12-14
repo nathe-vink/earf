@@ -1019,3 +1019,15 @@ def facade(bpy, name, p, kit):
                 m = dark
             objs.append(obj(bpy, f'{name}-win{i}-{j}', bm, m, smooth=False))
     return objs
+
+
+def path_guiding(bpy, name, p, kit):
+    """Cycles' path guiding on (the coordinator, 14 Dec: the house's light model at clamp 0 with both caustics; guiding,
+    as the speakers' room tested it with the Core, beats the caustic speckle without dropping paths). No geometry."""
+    cy = bpy.context.scene.cycles
+    cy.use_guiding = True
+    cy.use_surface_guiding = True
+    cy.use_volume_guiding = False
+    cy.guiding_training_samples = int(p.get('training', 128))
+    print('PATH_GUIDING on, training', cy.guiding_training_samples)
+    return []

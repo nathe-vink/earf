@@ -326,7 +326,8 @@ def w2():
 # ---- the Core's corner ------------------------------------------------------------------------------------------
 CWIN = {'wall': 'right', 'along': -0.15, 'sill': 0.70, 'size': [1.15, 1.85], 'mullions': [1, 1], 'frame_w': 0.05, 'frame_d': 0.07}
 CHAIR = (0.78, 1.55)
-STAND = (1.93, 1.98)                                    # the side table at the chair's arm, the Core on it
+ARM, ARM_RZ = (0.95, 1.62), -35.0                       # round 4: the soft armchair, its right arm by the side table
+STAND = (1.92, 1.95)                                    # the side table at the chair's right arm, the Core on it
 BOOKCASE = {'x0': -0.40, 'x1': 1.06, 'd': 0.30, 'h': 0.78}
 
 
@@ -364,11 +365,11 @@ def corner():
     cx, cy = CHAIR
     P += [ext('rug', image='rug-b', size=[1.6, 2.4], position=[1.05, 1.05], rotate=12, t=0.007, ripple=0.004, seed=8, fringe=0.05),
           # round 3: a soft armchair (C4's role, not mid-century), a kilim throw folded over its arm
-          ext('sofa', position=[0.72, 1.78], rotate=22, w=0.98, d=0.90, seat=0.43, back=0.84, seats=1, fabric='rough_linen',
-              tint='#D8CCB4', tint_mix=0.75, seed=6, z=0.007),
+          ext('sofa', position=list(ARM), rotate=ARM_RZ, w=0.98, d=0.90, seat=0.43, back=0.84, seats=1, fabric='rough_linen',
+              tint='#D9CDB5', tint_mix=0.9, seed=6, z=0.007),
           ext('cushion', image='kilim', size=[0.30, 0.72, 0.035],
-              position=[0.72 + 0.405 * math.cos(math.radians(22)), 1.78 + 0.405 * math.sin(math.radians(22)), 0.60 + 0.007 + 0.016],
-              rotate=[0, 0, 22], uv_scale=(0.7, 0.7))]
+              position=[ARM[0] + 0.405 * math.cos(math.radians(ARM_RZ)), ARM[1] + 0.405 * math.sin(math.radians(ARM_RZ)), 0.60 + 0.007 + 0.016],
+              rotate=[0, 0, ARM_RZ], uv_scale=(0.7, 0.7))]
     # life low down (C4): books on the floor, a basket of magazines, a second plant by the bookcase
     P += [ext('books', mode='stack', start=[0.25, 0.95, 0.0080], count=5, seed=361),
           asset('wicker_basket_01', -0.05, 1.95, 15.0, 0.0, 0.7),
@@ -376,15 +377,15 @@ def corner():
     P += potted('calathea_orbifolia_01', [0], -0.62, 1.95, 0.0, 1.2, 1.0)
     sx, sy = STAND
     P += [asset('side_table_01', sx, sy, 8.0, 0.0),
-          ext('books', mode='stack', start=[sx + 0.02, sy - 0.48, 0.0005], count=4, seed=341),
+          ext('books', mode='stack', start=[1.70, 1.30, 0.0005], count=4, seed=341),
           ext('mug', position=[sx + 0.15, sy - 0.12, SIDE_TOP + 0.0005], fill=0.06, rotate=120, color='#C9B79A'),
           ext('open_book', position=[sx + 0.13, sy + 0.12, SIDE_TOP + 0.0005], rotate=0, color='#3A4A5C', size=[0.13, 0.20, 0.012]),
           asset('round_spectacles', sx + 0.02, sy - 0.18, 10.0, SIDE_TOP + 0.0005, 1.0),
-          shots._family(cores=[('fog', sx - 0.19, sy - 0.04, SIDE_TOP, 0.0)])]
+          shots._family(cores=[('fog', sx - 0.13, sy - 0.10, SIDE_TOP, 0.0)])]
     # the big-leaved plant behind the Core, in the corner, so the bare ball throws its leaves up the walls
-    P += potted('pachira_aquatica_01', [6, 7], 1.42, Y1 - 0.33, 0.0, 1.9, 1.15)
+    P += potted('pachira_aquatica_01', [6, 7], 1.78, Y1 - 0.30, 0.0, 1.9, 1.15)
     # a low leafy plant right by the Core, its leaves at the ball's height, so the shadows are big on the wall behind
-    P += [asset('potted_plant_02', X1 - 0.17, 1.58, 200.0, 0.0, 1.0)]   # round 3: hard by the wall, the ball 0.4 m back from its leaves
+    P += [asset('potted_plant_02', X1 - 0.17, 1.22, 200.0, 0.0, 1.0)]   # hard by the right wall, the ball about 0.5 m back from its leaves
     # the window's curtains, half drawn; the radiator under it; the low cabinet with a small hi-fi and records, in shadow
     P += [{'kind': 'curtain', 'position': [X1 - 0.09, CWIN['along'] - 0.72], 'rotate_z': 90, 'size': [0.62, 2.78], 'folds': 7,
            'depth': 0.04, 'color': '#5B4A3C', 'translucent': 0.25},
@@ -398,17 +399,19 @@ def corner():
     s['set']['props'] = P
     s['sky'] = dict(SKY_NIGHT, strength=0.05)           # round 3: a dimmer night, so its blue does not fill the chair
     s['lights'] = {}                                    # the Core is the only lamp
-    # round 3: at clamp 0 the Core's caustic paths speckled the walls and rug, and the denoiser kept the speckle as a crumpled
-    # pattern; the engine's default indirect clamp (10) and no reflective caustics; refractive caustics stay (the Core's light
-    # leaves through its clear shell)
-    s['render'].update(exposure=7.2, samples=128, clamp=10.0, caustics_reflective=False)
+    # round 4: the house's light model (both caustics, clamp 0, filter_glossy 0, 32 bounces) with path guiding against the
+    # Core's caustic speckle
+    P.append(ext('path_guiding', training=128))
+    s['render'].update(exposure=7.2, samples=1024, clamp=0, caustics_reflective=True, caustics_refractive=True, filter_glossy=0.0,
+                       bounces=32, diffuse_bounces=32, glossy_bounces=32, transmission_bounces=32, transparent_bounces=32)
     return s
 
 
 def k1():
     s = corner()
     s['title'] = 'The Core\'s corner by night: the hoop chair, the Core (Fog) on the side table (K1; C4/C5)'
-    s['camera'] = {'position': [-0.55, -0.70, 1.0], 'target': [1.30, 1.85, 0.68], 'lens_mm': 32.0, 'level': True, 'fstop': 4.0}
+    # round 4: from the room, the chair's front at three-quarters with the Core at its right arm (C4, C5)
+    s['camera'] = {'position': [0.95, -0.25, 1.05], 'target': [1.40, 1.85, 0.72], 'lens_mm': 30.0, 'level': True, 'fstop': 4.0}
     return s
 
 
