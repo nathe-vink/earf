@@ -1,0 +1,29 @@
+Rooms round 2 vs the references: median L* (CIE, sRGB decoded), 10th and 90th percentiles, share of pixels under L* 15, and the midtones (L* 20-85) share; hue of the midtones.
+reference S1                               Lmed  66.8 p10  16.9 p90  83.4 dark<15   8.7%  R/B 0.94
+reference S2                               Lmed  53.0 p10  14.5 p90  85.6 dark<15  10.5%  R/B 1.21
+reference S3                               Lmed  21.9 p10   8.0 p90  58.9 dark<15  39.8%  R/B 2.72
+reference S4                               Lmed  26.9 p10   8.0 p90  62.5 dark<15  36.3%  R/B 9.77
+reference S5                               Lmed  45.7 p10   8.0 p90  87.8 dark<15  23.5%  R/B 1.39
+reference C1                                   Lmed  41.5 p10   8.3 p90  99.3 dark<15  14.5%  R/B 1.50
+reference C2                                   Lmed  21.5 p10   8.0 p90  51.3 dark<15  36.8%  R/B 5.77
+reference C3                                   Lmed  49.4 p10  17.9 p90  69.5 dark<15   7.9%  R/B 1.75
+reference C4                                   Lmed  32.1 p10   8.0 p90  55.8 dark<15  18.7%  R/B 3.18
+reference C5                                   Lmed  48.1 p10  16.8 p90  74.2 dark<15   6.1%  R/B 5.96
+round 2 w1                                                   Lmed  15.0 p10   8.0 p90  33.6 dark<15  50.0%  R/B 3.04
+round 2 w2                                                   Lmed  20.7 p10   8.0 p90  31.9 dark<15  39.4%  R/B 3.46
+round 2 k1                                                   Lmed   9.7 p10   8.0 p90  41.3 dark<15  63.8%  R/B 2.12
+round 2 k2                                                   Lmed  52.8 p10   9.6 p90  73.9 dark<15  13.2%  R/B 1.91
+reference S1     midtones  83.9%  a*   0.6  b*  -2.3  hue -75.4 deg
+reference S2     midtones  73.5%  a*   4.5  b*   8.3  hue  61.6 deg
+reference S3     midtones  51.3%  a*   9.3  b*  20.2  hue  65.3 deg
+reference S4     midtones  56.6%  a*  16.2  b*  40.9  hue  68.4 deg
+reference S5     midtones  58.8%  a*   4.4  b*  15.1  hue  73.7 deg
+reference C1         midtones  55.8%  a*  15.8  b*  29.5  hue  61.8 deg
+reference C2         midtones  49.8%  a*  22.0  b*  37.7  hue  59.8 deg
+reference C3         midtones  86.1%  a*   4.0  b*  11.3  hue  70.6 deg
+reference C4         midtones  73.5%  a*   7.6  b*  25.7  hue  73.5 deg
+reference C5         midtones  84.1%  a*  12.7  b*  35.6  hue  70.4 deg
+round 2 w1                         midtones  33.8%  a*   8.5  b*  19.1  hue  66.1 deg
+round 2 w2                         midtones  51.4%  a*   8.9  b*  16.6  hue  61.7 deg
+round 2 k1                         midtones  28.2%  a*   7.1  b*  13.0  hue  61.4 deg
+round 2 k2                         midtones  81.8%  a*   5.9  b*  15.1  hue  68.6 deg
