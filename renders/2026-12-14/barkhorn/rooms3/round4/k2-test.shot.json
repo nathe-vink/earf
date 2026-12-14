@@ -451,7 +451,7 @@
     "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
     "fn": "sofa",
     "position": [
-     0.95,
+     0.49999999999999994,
      1.62
     ],
     "rotate": -35.0,
@@ -472,7 +472,7 @@
     "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
     "fn": "arm_throw",
     "position": [
-     0.95,
+     0.49999999999999994,
      1.62,
      0.007
     ],
@@ -585,8 +585,8 @@
     "model": "side_table_01",
     "res": "2k",
     "position": [
-     1.92,
-     1.78,
+     1.6,
+     1.82,
      0.0
     ],
     "rotate": [
@@ -616,8 +616,8 @@
     "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
     "fn": "mug",
     "position": [
-     2.07,
-     1.6600000000000001,
+     1.78,
+     1.6700000000000002,
      0.5551999999999999
     ],
     "fill": 0.06,
@@ -630,8 +630,8 @@
     "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
     "fn": "open_book",
     "position": [
-     1.7999999999999998,
-     1.7,
+     1.4400000000000002,
+     1.6700000000000002,
      0.5511999999999999
     ],
     "rotate": 0,
@@ -648,8 +648,8 @@
     "radius": 0.05,
     "height": 0.004,
     "position": [
-     2.07,
-     1.6600000000000001,
+     1.78,
+     1.6700000000000002,
      0.5511999999999999
     ],
     "material": "plain",
@@ -682,8 +682,8 @@
     "cores": [
      {
       "tint": "ice",
-      "x": 2.03,
-      "y": 1.9,
+      "x": 1.6600000000000001,
+      "y": 1.85,
       "floor_z": 0.5507,
       "rot": 0.0
      }
@@ -695,8 +695,8 @@
     "model": "planter_pot_clay",
     "res": "2k",
     "position": [
-     1.705,
-     2.23,
+     1.4,
+     2.24,
      0.0
     ],
     "rotate": [
@@ -712,8 +712,8 @@
     "radius": 0.17550000000000002,
     "height": 0.004,
     "position": [
-     1.705,
-     2.23,
+     1.4,
+     2.24,
      0.29600000000000004
     ],
     "material": "plain",
@@ -731,8 +731,8 @@
      7
     ],
     "position": [
-     1.705,
-     2.23,
+     1.4,
+     2.24,
      0.30000000000000004
     ],
     "scale": 1.0,
@@ -861,21 +861,94 @@
     "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
     "fn": "path_guiding",
     "training": 128
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.22,
+     0.22,
+     0.4
+    ],
+    "position": [
+     2.04,
+     1.8800000000000001,
+     0.0
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "rectangular_parquet",
+    "tex_res": "2k",
+    "tint": "#6B4E33",
+    "tint_mix": 0.55,
+    "gain": 0.8
+   },
+   {
+    "kind": "kit",
+    "shape": "asset",
+    "model": "planter_pot_clay",
+    "res": "2k",
+    "position": [
+     2.04,
+     1.8800000000000001,
+     0.4
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 0.8
+   },
+   {
+    "kind": "kit",
+    "shape": "cylinder",
+    "radius": 0.09360000000000002,
+    "height": 0.004,
+    "position": [
+     2.04,
+     1.8800000000000001,
+     0.556
+    ],
+    "material": "plain",
+    "color": "#2A2018",
+    "roughness": 0.95
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "asset_part",
+    "model": "calathea_orbifolia_01",
+    "keep": [
+     2
+    ],
+    "position": [
+     2.04,
+     1.8800000000000001,
+     0.56
+    ],
+    "scale": 1.0,
+    "rotate": 0
    }
   ]
  },
  "camera": {
   "position": [
-   0.4,
-   0.3,
-   1.0
+   1.55,
+   0.25,
+   0.8
   ],
   "target": [
-   1.95,
    1.86,
-   0.72
+   2.15,
+   0.74
   ],
-  "lens_mm": 45.0,
+  "lens_mm": 80.0,
   "level": true,
   "fstop": 4.0
  },

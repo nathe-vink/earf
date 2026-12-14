@@ -432,14 +432,35 @@ def k2():
     # the critic's test 10 showed the Core is the only source (the frame went black with it off), so test 14 applies to
     # K2: the Core 15 cm from the right wall and nearer the money tree, its pool tighter and the leaf shadows readable;
     # the open book moved to clear it
-    core_xy = (X1 - 0.22, STAND[1] + 0.12)
+    # (05:52, the coordinator: K2 is the close look at the product, the Core a fifth to a quarter of the frame, and C2's leaf
+    # shadows: blur = ball diameter x leaf-to-wall / ball-to-leaf, so leaves 3 cm off the wall and the ball 28 cm out)
+    # For K2 the side table moves left, the Core on it about 0.53 m from the right wall, and a leafy clump stands on a slim
+    # stool between the table and that wall, its leaves 3.5 cm off the wall at the ball's height: blur = 0.15 x 0.035 /
+    # 0.35, about 1.5 cm. The armchair (out of frame) steps aside; the money tree keeps its place by the walls.
+    tx, ty = 1.60, 1.82
+    core_xy = (tx + 0.06, ty + 0.03)
     for q in s['set']['props']:
-        if (q or {}).get('fn') == 'place' and q.get('cores'):
+        if not q:
+            continue
+        if q.get('fn') == 'place' and q.get('cores'):
             q['cores'][0]['x'], q['cores'][0]['y'] = core_xy
-        if (q or {}).get('fn') == 'open_book':
-            q['position'] = [STAND[0] - 0.12, STAND[1] - 0.08, q['position'][2]]
+        elif q.get('model') == 'side_table_01':
+            q['position'] = [tx, ty] + q['position'][2:]
+        elif q.get('fn') == 'open_book':
+            q['position'] = [tx - 0.16, ty - 0.15, q['position'][2]]
+        elif q.get('fn') == 'mug':
+            q['position'] = [tx + 0.18, ty - 0.15, q['position'][2]]
+        elif q.get('shape') == 'cylinder' and abs(q.get('radius', 0) - 0.05) < 1e-6 and q['position'][2] > 0.5:   # the coaster
+            q['position'] = [tx + 0.18, ty - 0.15, q['position'][2]]
+        elif q.get('fn') in ('sofa', 'arm_throw'):
+            q['position'] = [q['position'][0] - 0.45] + q['position'][1:]
+        elif abs(q.get('position', [0, 0])[0] - (X1 - 0.545)) < 1e-6 and abs(q['position'][1] - (Y1 - 0.52)) < 1e-6:
+            q['position'] = [1.40, 2.24] + q['position'][2:]          # the money tree left, its trunk off the ball
+    clump = (X1 - 0.21, ty + 0.06)
+    s['set']['props'] += [box([0.22, 0.22, 0.40], [clump[0], clump[1], 0.20], **OAKB)]
+    s['set']['props'] += potted('calathea_orbifolia_01', [2], clump[0], clump[1], 0.40, 0.8, 1.0, rot=0)
     s['title'] = 'The Core\'s corner by night: close on the Core and the leaf and lace shadows (K2; C1/C2)'
-    s['camera'] = {'position': [0.40, 0.30, 1.00], 'target': [1.95, 1.86, 0.72], 'lens_mm': 45.0, 'level': True, 'fstop': 4.0}
+    s['camera'] = {'position': [1.55, 0.25, 0.80], 'target': [1.86, 2.15, 0.74], 'lens_mm': 80.0, 'level': True, 'fstop': 4.0}   # along the right wall from the front
     return s
 
 
