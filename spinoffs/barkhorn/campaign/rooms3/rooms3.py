@@ -104,8 +104,8 @@ SOFA = (0.55, -1.05)
 TABLE = (0.35, 0.05)
 LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
 FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp at the sofa's right end (out of W1's frame)
-FRONT_LAMP = (-1.98, 1.55)                              # the critic: a floor lamp left of the left speaker, low light on the fronts
-CHAIR_W = (-1.60, 1.02)                                 # the wood armchair by the window (round 4: 18 cm left, off the woofer)
+FRONT_LAMP = (-2.02, 1.25)                              # the critic: a floor lamp left of the left speaker, low light on the fronts
+CHAIR_W = (-1.72, 0.62)                                 # the wood armchair by the window (round 4: forward and left, out of the left woofer's line)
 HOOK = (-1.72, 1.62)                                    # the hanging plant's ceiling hook
 MID_SHELF, LOW_SHELF = 0.346, 0.044                     # side_table_01's two lower shelves (measured from the mesh)
 
@@ -237,7 +237,7 @@ def speakers_room():
           ext('books', mode='stack', start=[lx - 0.12, ly - 0.10, SIDE_TOP + 0.0005], count=2, seed=12),
           ext('pleated_floor_lamp', position=[fx, fy, 0.0], height=1.42)]
     # the wood armchair by the window, a cushion on it
-    P += [ext('wood_armchair', position=list(CHAIR_W), rotate=80, cushion='#2E4A7A', z=0.007)]
+    P += [ext('wood_armchair', position=list(CHAIR_W), rotate=75, cushion='#2E4A7A', z=0.007)]
     # plants at three heights: the floor, the cube wall's top (above), hanging from the ceiling
     P += potted('pachira_aquatica_01', [6, 7], -1.70, -0.40, 0.0, 1.8, 1.0, rot=0, subsurf=2)
     P += [asset('potted_plant_02', 1.77, 0.15, 0.0, 0.0, 1.3), asset('potted_plant_01', 1.92, -0.85, 0.0, 0.0, 1.05),
@@ -344,7 +344,7 @@ def w1():
     s = speakers_room()
     s['title'] = 'Speakers\' room by evening: the hero wall (W1; S1 layout)'
     # round 3: from beside the sofa's left end, its back out of frame
-    s['camera'] = {'position': [-0.95, -1.35, 1.25], 'target': [0.10, Y1, 1.15], 'lens_mm': 28.0, 'level': True, 'fstop': 5.6}
+    s['camera'] = {'position': [-0.95, -1.35, 1.25], 'target': [0.16, Y1, 1.15], 'lens_mm': 28.0, 'level': True, 'fstop': 5.6}
     s['render'].update(exposure=4.7)
     return s
 
