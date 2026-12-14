@@ -61,7 +61,8 @@ def shell(window=WINDOW, wall='#E6DFD2'):                 # round 3: an off-whit
                 'ceiling': '#E9E3D7', 'frame': '#E4DDD0', 'skirting': {'h': 0.17, 'color': '#E1D9CB', 't': 0.022},
                 'windows': [window], 'props': []}
     s['set']['props'] += [
-        box([W - 0.002, D - 0.002, 0.02], [0.0, 0.0, -0.01], **OAK),                     # worn boards, their top at 0
+        box([W - 0.002, D - 0.002, 0.02], [0.0, 0.0, -0.0097], **OAK),                   # worn boards, their top 0.3 mm over the room's floor plane
+        # (round 4: at exactly 0 the two coplanar faces rendered the visible floor black, as Cycles does)
         ext('cornice', box=[X0, Y0, X1, Y1], top=H),
         ext('plaster_relief', materials=['wall'], hills=0.25),
         {'kind': 'kit', 'shape': 'ext', 'path': LIV, 'fn': 'no_portal', 'windows': ['wall-' + window['wall']]},
@@ -328,7 +329,7 @@ def w2():
     s['title'] = 'Speakers\' room by evening: the sofa and the window (W2; S2 evening)'
     # round 3: wider, from beside the right speaker: the left Tropos at the right edge catching the window, the sofa's front
     # round 4: turned so the left Tropos stands whole at the right edge, the console lamp now at the console's far end
-    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.92, 0.0, 1.0], 'lens_mm': 20.0, 'level': True, 'fstop': 5.6}
+    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.865, -0.203, 1.0], 'lens_mm': 19.0, 'level': True, 'fstop': 5.6}
     s['render'].update(exposure=4.8)
     return s
 
