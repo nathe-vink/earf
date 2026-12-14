@@ -148,7 +148,7 @@ def gallery():
         x = X1 if wall == 'R' else X0
         return ext('framed', image=img, size=size, moulding=moulding, color=col, mount=mount, position=[x, y, z], **(R if wall == 'R' else L))
     return [f('photo.jpg', [1.05, 0.78], 'R', 0.62, 1.58, '#1A1715', 0.08, 0.03),
-            f('cover-08.png', [0.34, 0.34], 'R', 1.42, 1.80), f('cover-14.png', [0.34, 0.34], 'R', 1.42, 1.38),
+            # (round 4: the two sleeves at y 1.42 sat inside the big print's span: removed, nothing passes through anything)
             f('poster-0.jpg', [0.52, 0.70], 'R', -0.30, 1.78, '#2A2420'),
             f('cover-03.png', [0.34, 0.34], 'R', -0.30, 1.16),
             f('cover-04.png', [0.32, 0.32], 'R', -0.80, 1.90, '#6B4A2C', 0.0, 0.02),
