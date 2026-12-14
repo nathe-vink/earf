@@ -429,8 +429,17 @@ def k1():
 
 def k2():
     s = corner()
+    # the critic's test 10 showed the Core is the only source (the frame went black with it off), so test 14 applies to
+    # K2: the Core 15 cm from the right wall and nearer the money tree, its pool tighter and the leaf shadows readable;
+    # the open book moved to clear it
+    core_xy = (X1 - 0.22, STAND[1] + 0.12)
+    for q in s['set']['props']:
+        if (q or {}).get('fn') == 'place' and q.get('cores'):
+            q['cores'][0]['x'], q['cores'][0]['y'] = core_xy
+        if (q or {}).get('fn') == 'open_book':
+            q['position'] = [STAND[0] - 0.12, STAND[1] - 0.08, q['position'][2]]
     s['title'] = 'The Core\'s corner by night: close on the Core and the leaf and lace shadows (K2; C1/C2)'
-    s['camera'] = {'position': [0.40, 0.30, 1.00], 'target': [1.82, 1.78, 0.72], 'lens_mm': 45.0, 'level': True, 'fstop': 4.0}
+    s['camera'] = {'position': [0.40, 0.30, 1.00], 'target': [1.95, 1.86, 0.72], 'lens_mm': 45.0, 'level': True, 'fstop': 4.0}
     return s
 
 
