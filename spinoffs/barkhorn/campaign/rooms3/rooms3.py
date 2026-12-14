@@ -241,7 +241,7 @@ def speakers_room():
     # the window wall and the hero wall, left of the left Tropos, facing into the room, on the floor
     P += [ext('wood_armchair', position=list(CHAIR_W), rotate=CHAIR_RZ, cushion='#2E4A7A', z=0.0)]
     # plants at three heights: the floor, the cube wall's top (above), hanging from the ceiling
-    P += potted('pachira_aquatica_01', [6, 7], -1.70, -0.40, 0.0, 1.8, 1.0, rot=0, subsurf=2)
+    P += potted('pachira_aquatica_01', [6, 7], -1.70, -0.75, 0.0, 1.8, 1.0, rot=0, subsurf=2)   # round 5: 35 cm forward, its leaf off the Hemisphere
     P += [asset('potted_plant_02', 1.77, 0.15, 0.0, 0.0, 1.3), asset('potted_plant_01', 1.92, -0.85, 0.0, 0.0, 1.05)]
     P += potted('calathea_orbifolia_01', [0], -0.62, -1.75, 0.0, 1.3, 1.0)
     P += potted('anthurium_botany_01', [4], 1.93, -2.35, 0.0, 1.3, 1.0, rot=0)
@@ -335,7 +335,7 @@ def w1():
     s = speakers_room()
     s['title'] = 'Speakers\' room by evening: the hero wall (W1; S1 layout)'
     # round 3: from beside the sofa's left end, its back out of frame
-    s['camera'] = {'position': [-0.95, -1.35, 1.25], 'target': [0.16, Y1, 1.15], 'lens_mm': 28.0, 'level': True, 'fstop': 5.6}
+    s['camera'] = {'position': [-0.95, -1.35, 1.25], 'target': [-0.10, Y1, 1.15], 'lens_mm': 28.0, 'level': True, 'fstop': 5.6}
     s['render'].update(exposure=4.7)
     return s
 
