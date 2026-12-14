@@ -54,6 +54,7 @@ SHELF = {'material': 'plain', 'color': '#E7E1D6', 'roughness': 0.55}
 
 
 def shell(window=WINDOW, wall='#D9CFBF'):
+    # (the window's wall is the one no_portal must leave open)
     """The flat: the room, its boards, the cornice, the plaster's relief, the radiator under the window."""
     s = shots._cast_base()
     s['set'] = {'kind': 'room', 'size': [W, D, H], 'center': [0.0, 0.0], 'wall': {'color': wall, 'bump': 0.05, 'drift': 0.07},
@@ -63,7 +64,7 @@ def shell(window=WINDOW, wall='#D9CFBF'):
         box([W - 0.002, D - 0.002, 0.02], [0.0, 0.0, -0.01], **OAK),                     # worn boards, their top at 0
         ext('cornice', box=[X0, Y0, X1, Y1], top=H),
         ext('plaster_relief', materials=['wall'], hills=0.35),
-        {'kind': 'kit', 'shape': 'ext', 'path': LIV, 'fn': 'no_portal', 'windows': ['wall-left']},
+        {'kind': 'kit', 'shape': 'ext', 'path': LIV, 'fn': 'no_portal', 'windows': ['wall-' + window['wall']]},
     ]
     s.pop('haze', None); s.pop('sun', None); s.pop('finish', None)
     s['materials'] = {k: v for k, v in s.get('materials', {}).items() if k != 'sweep'}
@@ -270,6 +271,82 @@ def w2():
     return s
 
 
+# ---- the Core's corner ------------------------------------------------------------------------------------------
+CWIN = {'wall': 'right', 'along': -0.15, 'sill': 0.70, 'size': [1.15, 1.85], 'mullions': [1, 1], 'frame_w': 0.05, 'frame_d': 0.07}
+CHAIR = (1.12, 1.62)
+STAND = (1.93, 1.98)                                    # the side table at the chair's arm, the Core on it
+BOOKCASE = {'x0': -0.10, 'x1': 1.50, 'd': 0.30, 'h': 0.78}
+
+
+def corner():
+    s = shell(window=CWIN, wall='#D6C9B4')
+    s['products'] = []                                  # no speakers in the Core's corner
+    P = s['set']['props']
+    yb = Y1
+    # the low bookcase along the back wall, packed with paperbacks; on it a framed print and a branch in a jar
+    bx0, bx1, bd, bh = BOOKCASE['x0'], BOOKCASE['x1'], BOOKCASE['d'], BOOKCASE['h']
+    by = yb - 0.012 - bd / 2; wood = dict(OAKB)
+    P += [box([bx1 - bx0, bd, 0.022], [(bx0 + bx1) / 2, by, bh - 0.011], **wood),
+          box([bx1 - bx0, bd, 0.05], [(bx0 + bx1) / 2, by, 0.025], material='plain', color='#2A221C', roughness=0.7),
+          box([bx1 - bx0 - 0.04, bd - 0.01, 0.018], [(bx0 + bx1) / 2, by, 0.38], **wood),
+          box([bx1 - bx0, 0.01, bh], [(bx0 + bx1) / 2, yb - 0.012 + 0.005 - 0.0005, bh / 2], **wood)]
+    for xs in (bx0 + 0.011, (bx0 + bx1) / 2, bx1 - 0.011):
+        P.append(box([0.022, bd, bh - 0.022], [xs, by, (bh - 0.022) / 2], **wood))
+    for k, (zs, xa, xb) in enumerate(((0.05, bx0 + 0.025, (bx0 + bx1) / 2 - 0.013), (0.05, (bx0 + bx1) / 2 + 0.013, bx1 - 0.025),
+                                      (0.389, bx0 + 0.025, (bx0 + bx1) / 2 - 0.013), (0.389, (bx0 + bx1) / 2 + 0.013, bx1 - 0.025))):
+        P.append(ext('books', mode='row', start=[xa, by - bd / 2 + 0.02, zs + 0.0005], length=xb - xa, max_h=0.30 if zs < 0.3 else 0.36,
+                     depth=0.20, seed=300 + k))
+    top = bh + 0.0005
+    P += [ext('framed', image='poster-0.jpg', size=[0.34, 0.44], moulding=0.02, color='#2A2420', mount=0.04,
+              position=[0.30, yb - 0.035, top + 0.22], tilt=6.0),
+          {'kind': 'kit', 'shape': 'ext', 'path': LIV, 'fn': 'water_glass', 'profile': [[0, 0], [0.045, 0], [0.05, 0.02], [0.05, 0.16], [0.04, 0.2]],
+           'wall': 0.004, 'base': 0.012, 'fill': 0.07, 'meniscus': 0.0015, 'segments': 96, 'position': [0.95, by, top]},
+          ext('asset_part', model='dry_branches_medium_01', keep=[0], position=[0.95, by, top + 0.013], scale=1.6, rotate=20),
+          ext('candle', position=[-0.0, by, top], r=0.03, h=0.11, lm=0) if False else None,
+          ext('books', mode='stack', start=[1.25, by, top], count=3, seed=331)]
+    P = [q for q in P if q]
+    # the rug, the hoop chair with its cushion and a kilim cushion, the side table with the Core, books and a mug
+    cx, cy = CHAIR
+    P += [ext('rug', image='rug-b', size=[1.6, 2.4], position=[1.05, 1.05], rotate=12, t=0.007, ripple=0.004, seed=8, fringe=0.05),
+          ext('hoop_chair', position=[cx, cy], rotate=-28, R=0.48, tilt=38, seat=0.40, cushion='#B3A285', seed=5)]
+    sx, sy = STAND
+    P += [asset('side_table_01', sx, sy, 8.0, 0.0),
+          ext('books', mode='stack', start=[sx + 0.10, sy + 0.08, SIDE_TOP + 0.0005], count=3, seed=341),
+          ext('mug', position=[sx + 0.15, sy - 0.12, SIDE_TOP + 0.0005], fill=0.06, rotate=120, color='#C9B79A'),
+          shots._family(cores=[('fog', sx - 0.08, sy - 0.02, SIDE_TOP, 0.0)])]
+    # the big-leaved plant behind the Core, in the corner, so the bare ball throws its leaves up the walls
+    P += potted('pachira_aquatica_01', [6, 7], X1 - 0.32, Y1 - 0.30, 0.0, 1.9, 1.15)
+    # the window's curtains, half drawn; the radiator under it; the low cabinet with a small hi-fi and records, in shadow
+    P += [{'kind': 'curtain', 'position': [X1 - 0.09, CWIN['along'] - 0.72], 'rotate_z': 90, 'size': [0.62, 2.78], 'folds': 7,
+           'depth': 0.04, 'color': '#5B4A3C', 'translucent': 0.25},
+          {'kind': 'curtain', 'position': [X1 - 0.09, CWIN['along'] + 0.70], 'rotate_z': 90, 'size': [0.55, 2.78], 'folds': 6,
+           'depth': 0.04, 'color': '#5B4A3C', 'translucent': 0.25}]
+    cab = (X1 - 0.24, -1.45)
+    P += [box([0.40, 0.95, 0.52], [cab[0], cab[1], 0.26], **OAKB),
+          box([0.30, 0.22, 0.07], [cab[0] - 0.02, cab[1] - 0.2, 0.52 + 0.035], material='plain', color='#B8B4AA', roughness=0.35, metal=0.9),
+          box([0.30, 0.22, 0.06], [cab[0] - 0.02, cab[1] - 0.2, 0.59 + 0.03], material='plain', color='#2A2928', roughness=0.4),
+          ext('sleeves', count=40, start=[cab[0] - 0.10, cab[1] + 0.03, 0.52 + 0.0005], rotate=90, lean=6, seed=351)]
+    s['set']['props'] = P
+    s['sky'] = dict(SKY_NIGHT)
+    s['lights'] = {}                                    # the Core is the only lamp
+    s['render'].update(exposure=4.8)
+    return s
+
+
+def k1():
+    s = corner()
+    s['title'] = 'The Core\'s corner by night: the hoop chair, the Core (Fog) on the side table (K1; C4/C5)'
+    s['camera'] = {'position': [-0.35, -0.55, 1.0], 'target': [1.55, 1.95, 0.85], 'lens_mm': 35.0, 'level': True, 'fstop': 4.0}
+    return s
+
+
+def k2():
+    s = corner()
+    s['title'] = 'The Core\'s corner by night: close on the Core and the leaf and lace shadows (K2; C1/C2)'
+    s['camera'] = {'position': [0.55, 0.75, 1.05], 'target': [1.95, 2.55, 1.30], 'lens_mm': 50.0, 'level': True, 'fstop': 4.0}
+    return s
+
+
 def test():
     """The builders on a bare floor, for a first look."""
     s = shell()
@@ -301,7 +378,7 @@ def test():
     return s
 
 
-SHOTS = {'test': test, 'w1': w1, 'w2': w2}
+SHOTS = {'test': test, 'w1': w1, 'w2': w2, 'k1': k1, 'k2': k2}
 
 if __name__ == '__main__':
     od = sys.argv[1]; os.makedirs(od, exist_ok=True)
