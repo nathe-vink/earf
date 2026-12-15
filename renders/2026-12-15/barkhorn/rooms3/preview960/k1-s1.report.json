@@ -1,0 +1,47 @@
+{
+ "shot": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv/k1-s1.json",
+ "image": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv/k1-s1.exr",
+ "seconds": {
+  "build": 12.2,
+  "render": 1643.2
+ },
+ "samples": 512,
+ "size": [
+  960,
+  640
+ ],
+ "applied": [],
+ "pending": [],
+ "sets": [],
+ "glints": [],
+ "sun_aim": null,
+ "flags_crossing_set": [],
+ "model_hash": {},
+ "centre": [
+  0.0,
+  0.0,
+  0.5
+ ],
+ "parts_2d": {},
+ "masks": {
+  "image": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv/k1-s1.mask.png",
+  "parts": 0,
+  "swatch": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv/k1-s1.swatch.png",
+  "paints": 0
+ },
+ "lamps_commit": "654afbd7a32871a16c28de659a83ee6e17d8dd7a",
+ "lamps_root": "/home/user/lamps-654a",
+ "cores_lit": [
+  {
+   "tint": "dust",
+   "in_frame": true,
+   "px": [
+    655,
+    353
+   ],
+   "lum": 1.6341,
+   "x_median": 3133.7,
+   "lit": true
+  }
+ ]
+}
