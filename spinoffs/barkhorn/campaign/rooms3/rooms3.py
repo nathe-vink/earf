@@ -74,7 +74,8 @@ def shell(window=WINDOW, wall=LIMEWASH):                 # editorial: the putty 
         # (round 4: at exactly 0 the two coplanar faces rendered the visible floor black, as Cycles does)
         ext('cornice', box=[X0, Y0, X1, Y1], top=H, color='#D3C4AE'),
         ext('plaster_relief', materials=['wall'], hills=0.25),
-        ext('limewash', materials=['wall']),                                             # editorial: a cloud and a brushed grain
+        ext('limewash', materials=['wall'], cloud=0.045),                                # editorial: a cloud and a brushed grain
+        # (10:08, the coordinator: W2's shadowed wall read as damp blotches; the broad cloud halved, 9 % to 4.5 %, the grain kept)
         {'kind': 'kit', 'shape': 'ext', 'path': LIV, 'fn': 'no_portal', 'windows': ['wall-' + window['wall']]},
     ]
     s.pop('haze', None); s.pop('sun', None); s.pop('finish', None)
@@ -162,6 +163,7 @@ def LEAN_AT(deg, h=0.085 - 0.012, t=0.003):
 
 
 SIDE_TOP = 0.5507                                       # side_table_01's top
+BOOKS2_H = 0.0750                                        # the side table's two art_books (seed 12): their height, measured (--inbox)
 MUSH = (-0.62, SHELF_Y + SHELF_D / 2)
 
 
@@ -344,8 +346,10 @@ def speakers_room():
               tints={'0,1': '#7C9A6A', '3,1': '#7C9A6A', '1,2': '#C9A24A', '2,2': '#C9A24A', '0,0': '#5E7FA0', '3,0': '#5E7FA0'}),
           ext('radiator', x=X0, along=WINDOW['along'], cols=14, h=0.58)]
     # editorial: one large cream wool rug (generated, the Beni register), flat (8 mm), the fringe at its two ends
-    P += [ext('rug', image='rug-beni', size=[RUG_X[1] - RUG_X[0], RUG_Y[1] - RUG_Y[0]], position=[sum(RUG_X) / 2, sum(RUG_Y) / 2],
-              rotate=0, t=0.008, ripple=0.0, seed=5, fringe=0.04)]
+    # (10:08, the coordinator: stretched to 3.9 m its lattice read as tape or cables; now drawn at this rug's own size,
+    # make_textures.beni_w: lozenges ~42 cm, lines 2-3 cm, wobbling and broken, ragged in a tufted pile, bump raised)
+    P += [ext('rug', image='rug-beni-w', size=[RUG_X[1] - RUG_X[0], RUG_Y[1] - RUG_Y[0]], position=[sum(RUG_X) / 2, sum(RUG_Y) / 2],
+              rotate=0, t=0.008, ripple=0.0, seed=5, fringe=0.04, bump=0.8)]
     # editorial: the low cream boucle sofa (A), three soft modules; three linen cushions leaning on its low back, one
     # crushed; a wool throw over the left back
     sx, sy = SOFA; E_ = SOFA_E
@@ -401,7 +405,10 @@ def speakers_room():
                                # spills onto the shelf edge and the neighbouring records. It already stands on the bay's
                                # shelf, so lower than this would mean a lower bay.)
                                ('haze', SHELF_X0 + 0.5 * CELL, SHELF_Y + 0.085, SHELF_Z0 + 3 * CELL + 0.0005, 0.0),
-                               ('ice', lx + 0.02, ly + 0.02, SIDE_TOP + RUG_TOP, 0.0),     # cool, by the blue-hour window
+                               # cool, by the blue-hour window. (10:08, the coordinator: W2's 960 showed it dark; its base
+                               # stood on the table top inside the two books (their top at z 0.6347), which buried the LED
+                               # well. It now stands on the books, centred on the top one's measured extent, 0.5 mm up)
+                               ('ice', lx - 0.075, ly - 0.087, SIDE_TOP + RUG_TOP + 0.0005 + BOOKS2_H + 0.0005, 0.0),
                                ('acid', tx + 0.32, ty - 0.13, T + 0.0005, 0.0)])]          # (06:25) a golden accent, with the violet
     P += cables(cy, top)
     s['set']['props'] = P

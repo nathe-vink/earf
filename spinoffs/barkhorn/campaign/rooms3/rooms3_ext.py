@@ -189,7 +189,7 @@ def _bbox_many(objs):
 # ---- rug -------------------------------------------------------------------------------------------------------
 def rug(bpy, name, p, kit):
     """`image` (rooms3/tex name), `size` [w, l] m, `position` [x, y] its centre, `z` the floor under it, `rotate`,
-    `t` thickness, `ripple` m, `curl` [corner 0-3, lift m, reach m], `fringe` m, `seed`."""
+    `t` thickness, `ripple` m, `curl` [corner 0-3, lift m, reach m], `fringe` m, `seed`, `bump` (the pile, 0.5)."""
     rnd = random.Random(p.get('seed', 1))
     w, l = p['size']; t = p.get('t', 0.008); amp = p.get('ripple', 0.006)
     nx, ny = 48, int(48 * l / w)
@@ -228,7 +228,7 @@ def rug(bpy, name, p, kit):
     for (a1, b1), (a2, b2) in zip(edge, edge[1:] + edge[:1]):
         bm.faces.new([a1, a2, b2, b1])
     img = os.path.join(TEX, p['image'] + '.jpg'); hi = os.path.join(TEX, p['image'] + '_h.png')
-    m = mat(bpy, name + '-pile', image=img, bump_img=hi if os.path.exists(hi) else None, bump=0.5, rough=0.92, sheen=0.35)
+    m = mat(bpy, name + '-pile', image=img, bump_img=hi if os.path.exists(hi) else None, bump=p.get('bump', 0.5), rough=0.92, sheen=0.35)
     o = obj(bpy, name, bm, m, smooth=True)
     objs = [o]
     fr = p.get('fringe', 0.06)
