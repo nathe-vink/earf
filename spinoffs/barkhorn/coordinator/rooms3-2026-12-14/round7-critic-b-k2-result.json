@@ -1,0 +1,248 @@
+{
+ "frame": "K2",
+ "critic": {
+  "findings": [
+   {
+    "id": "K2-01",
+    "box": [
+     0,
+     584,
+     500,
+     640
+    ],
+    "kind": "editorial",
+    "severity": "blocker",
+    "what": "The Core's foot is cut off by the bottom edge, and the table it stands on does not read. The base's colour runs to the last pixel row at almost its full 150 mm width (about 205 px at y 639), so the foot and its contact with the drum are below the frame. The oxblood drum shows only as a 10-46 px sliver of top between its far edge (y about 594 behind the lamp, 630 at x 490) and the frame edge. At this roughly 10-degree grazing view the satin top mirrors the wall: L* 37-44 against 40-42 for the wall just above it, hue 54-57 deg against 62. No red shows, and there is no front edge, no pool and no reflection of the lamp. The pot is cut by the same edge. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e43/crops/foot-4x.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e43/crops/drumtop-2x.png",
+    "why_it_hurts": "In a product close-up the first things an editor checks are the product's foot and the surface under it. A lamp cropped at its base, on a table that reads as more wall, looks like a framing accident. It also hides the one surface where the lamp's own colour would pool.",
+    "honest_fix": "Recompose to include the whole base, 5-8 cm of drum top in front of it and the drum's front edge, with at least 6% of the frame height below that edge. There are two clean ways. (a) Lower the camera to about 0.62-0.66 m, 10-14 cm above the 0.52 m top, as in corner-03: the top becomes a crisp horizontal in the lower third, with the Core standing on it and its reflection in the satin oxblood. (b) Raise the camera to about 1.0 m for a 15-17 degree view that shows the coloured pool around the foot. Keep the camera level and use shift."
+   },
+   {
+    "id": "K2-02",
+    "box": [
+     612,
+     212,
+     882,
+     432
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "The large calathea leaf at centre right renders as a near-black, out-of-focus mass about 265x215 px. Its dark pixels average RGB 23,12,4 (L* about 3). Its edges are softer than the pot rim (10-90% rise about 5 px against 3), so it leans in front of the focal plane, between the camera and the lamp. The Core therefore lights it only from behind. At 8x gain it shows only reflected orange room light and a faint blue sheen from the window. It shows none of the olive light a real leaf transmits when a lamp is behind it. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e43/crops/bigleaf-gain8.png",
+    "why_it_hurts": "It is the darkest shape in the frame and the second largest, right beside the product. With no visible detail it reads as a black cut-out or a draped cloth, not a leaf. It is the element most likely to make a viewer say 'fake', and it fights the lamp for attention.",
+    "honest_fix": "Turn the plant so its leaves face the lamp, or remove that leaf, or use another plant, so that no leaf hangs dark between the camera and the Core. Give the leaf shader plausible translucency: mix in a Translucent BSDF at about 5-10% in green, less in red and blue. Any leaf the Core lights from behind will then glow olive with darker veins, as real leaves do. Or drop the calathea altogether, since it is not in K1 (see K2-09)."
+   },
+   {
+    "id": "K2-03",
+    "box": [
+     0,
+     100,
+     715,
+     585
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "The lamp does not visibly light the wall behind it. It stands 0.9 m from the back wall, so the inverse-square law gives only a broad wash. Across the whole frame the back wall varies about 0.7 stop: L* 38 by the corner, 44-45 at the top edge, 48 just above the ball and 43-45 beside it. The brightest wall in the frame is the right-wall strip at the far right edge (L* 56 at 930,250). That strip is 0.6 m from the lamp but about 690 px from the ball in the picture.",
+    "why_it_hurts": "Only the lit side of the pot tells you where the light comes from. The wall itself reads as evenly lit, as if by a ceiling light, and its brightest patch is at the opposite edge. That is a softer version of the owner's 'not the primary light source' complaint. It also removes the glowing pool that defines the one-lamp night references (corner-01, corner-09), and that pool is the only place Dust's colour could read.",
+    "honest_fix": "Stage the Core 20-30 cm from the wall behind it, and keep the chair and drum against a wall in the K1 restage. At 0.25 m the same ball (about 2.6 cd) gives about 42 lux on the wall directly behind it and about 5 lux 0.45 m above it. That is a 3-stop radial falloff centred on the ball and tinted by its light, with no light added. It also rakes the new limewash relief. Keep the right wall's bright strip out of the frame."
+   },
+   {
+    "id": "K2-04",
+    "box": [
+     172,
+     375,
+     392,
+     640
+    ],
+    "kind": "product",
+    "severity": "major",
+    "what": "Nothing in the frame reads as Dust. The ball clips white (already decided), so the colour has to come from what the lamp lights. The base, the strongest colour carrier, reads coral at 3000 K: hue 37-41 deg, chroma 51-55. That is closer to the live Ember ball (about 34 deg) than to the live Dust ball (about 49 deg), and 3-4 deg pinker than at 3400 K (40-44 deg). The drum top cannot be read (K2-01). The wall is one uniform orange from edge to edge (hue about 62 deg, chroma 40), so the lamp's tint cannot be told apart from the clay.",
+    "why_it_hurts": "Dust is one of eight closely related colours. Seen alone, this frame says 'pink' or 'Ember' lamp, so the product picture misinforms.",
+    "honest_fix": "Make the spill readable rather than the base. Bring the lamp near a wall (K2-03) and the muted clay will show the light's own colour in the pool beside the ball. Before the finals, measure that pool's hue 5-10 cm outside the ball's outline; Dust should land near the live Dust ball, at 45-55 deg. Do not push the base toward peach: a long path through the same dye genuinely reddens. If the pool is off too, check the Dust dye spectrum and the 4000 K LED against a current pour."
+   },
+   {
+    "id": "K2-05",
+    "box": [
+     180,
+     560,
+     386,
+     640
+    ],
+    "kind": "product",
+    "severity": "major",
+    "what": "The base renders as a frosted, self-lit puck, and it is brighter than the shell it is meant to share a material with. The body is L* 45-55 and the band under the ball is L* 81 (241,191,173, nearly white), against L* 23-41 for the clear shell ring. The base shows no see-through and no refraction, only faint vertical streaks. The live photos show this base as dark tinted glass (Dust L* about 5, Ember about 2) with only a bright, saturated top rim (Ember rim 187,32,8). Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e43/crops/base-stretch-5x.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e43/crops/live-dust-4x.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e43/crops/live-ember-base.png",
+    "why_it_hurts": "The lamp in the picture has to look like the object buyers will receive. A pink base that glows evenly, with a white band, reads as a different product: a frosted or LED puck. The brief says the base is the same tinted acrylic as the ball.",
+    "honest_fix": "Check the base against a current pour, photographed lit at night. If it is clear, polished cast acrylic, give it the shell's shader: the same dye, no internal scattering, polished faces, plus any opaque parts the real base holds (battery, circuit board). Its only light should come from the LED and the opal. Light then pipes to the top rim and out through the foot onto the drum, and the faces read as dark tinted glass. If the new pours really do glow like this, keep it and record the finish in the shot file."
+   },
+   {
+    "id": "K2-06",
+    "box": [
+     0,
+     60,
+     620,
+     380
+    ],
+    "kind": "editorial",
+    "severity": "major",
+    "what": "Nothing in the frame says reading corner or lived in, and nothing looks designed. Even with the decided limewash clouding, about half the frame is empty wall (x 0-620, y 60-380). The rest is a lamp, a pot plant on a hidden pedestal, and a stick and one hanging leaf from a tree outside the frame. There is no book (the pale one is a sliver and is being replaced), no chair, cup, glasses or other sign of a person. The lit side of the terracotta pot (L* about 60) is the brightest reflective surface in the frame, brighter than the wall around the lamp.",
+    "why_it_hurts": "The owner asked for 'architectural digest or editorial' while keeping the lived-in feel. K2 is neither. It reads as a lamp test next to a houseplant, not a still life in the league of corner-03 (books under objects, a bowl, lilac, a mirror) or corner-04 (an oxblood drum with a bowl beside a wingback with a throw).",
+    "honest_fix": "Build a vignette on the drum. Put the cloth-spined hardback (already decided) under or beside the Core, plus one personal object: folded reading glasses or a small cup. Bring the chair's oak arm softly into a lower corner, with the throw if it reaches. Use one organic gesture, not two plants: either a pachira branch overhanging the lamp or a single stem in a small vase. Let the lit wall be the empty space, not blank wall."
+   },
+   {
+    "id": "K2-07",
+    "box": [
+     835,
+     0,
+     960,
+     335
+    ],
+    "kind": "editorial",
+    "severity": "major",
+    "what": "The right edge is the most contrasty region of the frame, ranging from L* 12.5 to 56 within about 130 px. A featureless dark egg sits on the right wall (x about 835-960, y 0-225): a flat full shadow at L* 12.5, cut by the top edge. Directly below it is the brightest wall strip in the frame (L* 50-56). The pot's shadow runs off the bottom-right corner (x 925-960, y 520-640).",
+    "why_it_hurts": "Physically, the egg is plausible as the shadow the Core casts of the top calathea leaf. Its depth (7-10% of the lit wall) and its soft edge (5-11 cm wide) are right for a 14 cm glowing ball. But it has no leaf shape, so it reads as a stain, a hole or a hung object. Together with the bright strip it pulls the eye to the frame edge, away from the Core. It is also the only leaf shadow in a shot whose title promises leaf shadows.",
+    "honest_fix": "Recompose so the bright strip and this shadow fall outside the frame. Alternatively, turn the plant so the leaf casting it sits 5-10 cm from the wall: its shadow becomes smaller, crisper and recognisably leaf-shaped, right next to the leaf. Better still, put the leaf shadows on the lit wall behind the lamp (K2-03)."
+   },
+   {
+    "id": "K2-08",
+    "box": [
+     0,
+     0,
+     960,
+     640
+    ],
+    "kind": "exposure",
+    "severity": "major",
+    "what": "For a night frame the tones are bright and flat. The median is L* 43.9 and the 10th-90th percentile range is only 14.5-48.6. Apart from the clipped ball and the black leaf, almost everything lies between L* 38 and 56. The night references sit lower and spread wider: median 24-31, 10th percentile 5-17, 90th percentile 47-65 (corner-01, -02, -09).",
+    "why_it_hurts": "It reads as an evenly lit room at dusk, not as one lamp at night, so the lamp's glow has nothing dark to glow against.",
+    "honest_fix": "After the restage, set the exposure for the pool. Put the wall 5-10 cm outside the ball at about L* 65-75, let the far corners of the frame fall to about 15-25, and aim for a median near 30. Keep AgX. If the falloff still looks compressed, try the 'AgX - Medium High Contrast' look rather than raising the exposure."
+   },
+   {
+    "id": "K2-09",
+    "box": [
+     520,
+     175,
+     960,
+     640
+    ],
+    "kind": "editorial",
+    "severity": "minor",
+    "what": "The calathea and its 0.4 m pedestal exist only in K2's set; K1 has no calathea. The rest has moved too: the drum is at (1.60, 1.82) against K1's (1.92, 1.78), the Core at (1.66, 1.85) against (1.84, 1.71), the tree's planter at x 1.40 against 1.705, and the chair at x 0.50 against 0.95.",
+    "why_it_hurts": "On a page that shows the wide view and the close-up together, a careful viewer will notice a plant that is not in the room.",
+    "honest_fix": "Build the K2 recompose from the restaged K1 set file and move only the camera. Add a prop to K2 only if it is also in K1, or add it to K1 where it would really stand."
+   },
+   {
+    "id": "K2-10",
+    "box": [
+     0,
+     584,
+     138,
+     610
+    ],
+    "kind": "editorial",
+    "severity": "minor",
+    "what": "A dark olive wedge (about RGB 52,37,10), 2-18 px tall, runs along the drum's far edge from the left edge to a point at x about 135. It is the far rim and inside of the tree's planter peeking over the drum. The planter's 0.46 m rim sits just behind and below the drum's 0.52 m edge, so from a camera at 0.8 m the two edges nearly line up.",
+    "why_it_hurts": "It reads as a dark blade or a gap pointing at the lamp, a classic tangent.",
+    "honest_fix": "In the restage, with the new planter, either show the planter rim clearly, at least about 30 px clear of the drum's edge, or hide it fully behind the drum."
+   },
+   {
+    "id": "K2-11",
+    "box": [
+     0,
+     0,
+     300,
+     130
+    ],
+    "kind": "editorial",
+    "severity": "minor",
+    "what": "The tree enters only as fragments. A green stick crosses the top-left corner (x 0-50, y 0-130). One compound leaf hangs from the top edge (x 80-295, y 0-90). A soft dark smudge sits on the top edge at x 65-105, y 0-14; it is an out-of-focus leaf just outside the frame.",
+    "why_it_hurts": "Fragments at the edge with no visible parent look accidental, and the smudge reads as dirt on the lens.",
+    "honest_fix": "Either commit to the tree, with a branch that enters, overhangs the lamp and throws its shadow on the lit wall, or reframe or trim so that no leaf just touches the top edge."
+   },
+   {
+    "id": "K2-12",
+    "box": [
+     705,
+     0,
+     735,
+     560
+    ],
+    "kind": "editorial",
+    "severity": "minor",
+    "what": "The room's corner (x about 718) runs straight down behind the centre of the plant, from the top edge to the pot rim. It splits the plant's background into the back wall (L* 39) and the right wall, which starts darker (L* 34) and rises to 56 at the frame edge.",
+    "why_it_hurts": "The plant straddles a seam in tone and so reads less cleanly. The corner also competes with the lamp as the frame's main vertical.",
+    "honest_fix": "Place the room's corner in a clear gap between objects, or outside the frame."
+   }
+  ],
+  "product_check": "Partly. The Core reads as itself in shape: a ball on a cone-shaped base, with the clear shell showing as a ring about 11 px wide around the opal. The opal measures about 0.89-0.90 of the outer width, close to the spec's 0.87. It does not read as Dust. With the ball clipped white (decided), the colour has to show in what the lamp lights, and in K2 none of the three places does it:\n- The base reads coral: hue 37-41 deg at 3000 K, against about 49 for the live Dust ball and about 34 for Ember.\n- The drum top is a 10-46 px orange sliver and the foot is cut off, so no pool or reflection shows.\n- With the lamp 0.9 m from the back wall, the wall gets a flat wash (about 0.7 stop across the frame) that cannot be told apart from the clay's own colour.\nThe base also renders as a frosted, self-lit puck that is brighter than the shell (L* 45-81 against 23-41), while the live photos show it as dark tinted glass with only a bright top rim.\nWhat is lit honestly and helps: the Core is plainly the key light. Its shadows have the depth (full shadow about 7-10% of the lit wall) and softness (about 8.5 cm soft edge on the pot's shadow, against about 7.7 cm predicted) that a glowing ball 14 cm across should give. The right/back wall ratio fits a source of about 2.6 cd, and the lit side of the pot faces the lamp. I found no floating or intersecting objects, no missing shadows and no light without a source. The one physics miss is the leaf that renders with no translucency (K2-02).\nWhat hurts most: the cut-off foot and the table you cannot read, the lamp standing far from any wall in view, and the coral base.",
+  "recompose_advice": "Build K2 from the restaged K1 set file and move only the camera, so the close-up matches the wide view.\n1) Stage the chair, drum and Core against a wall, with the ball 20-30 cm from it. The limewash then carries a 3-stop pool from the ball that rakes its new relief, like the lamp on the clay wall in corner-09. That pool is where Dust's colour will read on the muted clay.\n2) Camera: keep 80-90 mm at f/4 (f/5.6 if the book and drum edge need to be crisp), level, with shift. Square the camera to the wall behind the lamp. Either drop to about 0.62-0.66 m, so the drum top is a clean horizontal in the lower third and the whole Core stands on it, like the table line in corner-03, or rise to about 1.0 m to see the pool on the oxblood. Never cut the foot, and leave at least 6% of the frame below the drum's front edge. Put the ball roughly on a third, with the lit wall around it as the empty space.\n3) Styling, after corner-04 and corner-02: the cloth-spined hardback under or beside the Core, plus one personal object (folded reading glasses or a small cup). As in corner-01, where a sculptural chair sits beside the lamp, bring the chair's oak arm softly into a lower corner, with the throw if it reaches, so the frame says 'reading corner'.\n4) One plant gesture only. Drop the calathea (it is not in K1), or turn it so no leaf hangs dark between the camera and the lamp. A pachira branch near the wall, overhanging the lamp, gives the soft leaf shadows the shot's title asks for. Lace shadows cannot happen here: there is no sun at blue hour, and the curtains are more than a metre from this view.\n5) Avoid tangents. Keep the room's corner, the planter rim and the frame edges clear of the lamp, the drum edge and the leaves. Keep the bright strip of right wall out of the frame. Do not let the terracotta pot, the brightest reflective surface, sit level with the lamp.\n6) Expose for the pool: the wall beside the ball at L* 65-75, the corners at 15-25, a median near 30. Keep the dim blue-hour window as a faint cool edge on surfaces facing right; it already shows as a blue sheen on the dark leaf when lifted 3 stops.\n7) If the site needs room for copy, make it the lit, textured wall above the pool, not blank wall.",
+  "white_balance": "Yes for the room, at a small cost to the product. Measured on this frame, going from 3400 K to 3000 K:\n- the wall's chroma drops from about 48 to 40 (hue 63 to 62 deg);\n- the lit right wall drops from 45 to 38 and the pot from 44 to 38;\n- the lit calathea leaf moves from olive (87 deg) toward green (93 deg);\n- the frame's mean chroma falls from 44.8 to 37.6.\nThat is still more than twice the night references (15.8-17.1), and no white balance can fix the rest. The wall renders at chroma 40 while the clay's own colour (#C69C84) is about 22, so the cast is the clay multiplied by the peach light. The decided clay mute (about 15 on its own for #C0A592) has to do the rest.\nThe cost: the base, the only coloured part of the Core in the frame, moves from 40-44 to 37-41 deg. That is further from the live Dust ball (about 49) and closer to Ember (about 34).\nKeep 3000 K for the set, and do not go lower for Dust. Judge Dust by the hue of the light on the muted wall next to the ball, not by the base, and check it reads about 45-55 deg before the finals.",
+  "overall": "At a glance it could pass for a photograph: most of the one-lamp physics checks out (shadow depth and softness, the ratio between the two walls), and the terracotta pot is convincing. A careful viewer would still say 'render' or 'test shot', because the staging works against it. The Core is cut off at its foot with no table you can read, a dead-black out-of-focus leaf sits beside it, and with the lamp 0.9 m from the wall the light never visibly comes from the ball, so the frame reads as neither lived in nor designed, and not as Dust."
+ },
+ "skeptic": {
+  "verdicts": [
+   {
+    "id": "K2-01",
+    "verdict": "confirmed",
+    "reason": "Holds. The base widens to about 199 px by y 629 and only starts to turn in on the last rows. The camera model checks: the corner comes out at x 718 and the drum's far edge at y about 590, both as measured. On that model the front of the foot sits at y about 645, so the contact line is below the frame. The drum shows as a 10-46 px sliver at L* 37-45, hue 54-58, against 62 for the wall, so it reads as more wall. That is physically right for a satin top seen at about 10 degrees (Fresnel about 39% at 80 degrees), so the fix belongs to the camera, as proposed. A note on option (a): 10-14 cm above the top, the view is about 5 degrees grazing, and the top mirrors the wall even harder. The drum will then read by its dark front face, like the apron in corner-03, not by a red top. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e43/crops/rf-bottom-3x.png"
+   },
+   {
+    "id": "K2-02",
+    "verdict": "confirmed",
+    "reason": "Holds. About 62% of the box is near black, with mean RGB 26,14,5 (L* 3-5). At 4x gain it shows only orange wall reflection over the stripes and a faint blue sheen, with no green (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e43/crops/rf-bigleaf-2x-g4.png). One correction: its edges (4-6 px) are as soft as the Core's base edges. So it sits at about the Core's depth (about 1.58 m), 0.35-0.4 m to its right, and is lit edge-on to from behind. It is not between the camera and the lamp. For an opaque leaf facing the dim room, L* 3-4 is the honest value. But real calathea leaves pass a few percent of green, and with the ball about 0.4 m away, a 3-8% translucent component would bring it to roughly L* 15-25, olive. The fixes are honest: turn or drop the plant, and give the leaf shader translucency. Dropping the plant also clears K2-09."
+   },
+   {
+    "id": "K2-03",
+    "verdict": "confirmed",
+    "reason": "Holds. The back wall spans only L* 38-48.6 across the frame, about 0.7 stop: 48 straight above the ball, 43-46 beside it and 44 at the top. The brightest wall is the right-wall strip at the frame edge: L* 56.5 at (930,250) and about 59 at (955,250). At 0.9 m the ball can only give a broad wash, so the render is honest. The 0.25 m numbers check: 2.6 cd gives 41.6 lux on the wall behind and 4.8 lux 0.45 m up, about 3.1 stops. The fix is staging only, with no light added."
+   },
+   {
+    "id": "K2-04",
+    "verdict": "confirmed",
+    "reason": "The conclusion holds: no area reads as peach. The wall is hue 62-63, chroma 40, both 15-45 px outside the ball and at the far edges. The ball's 'rim' is 1-2 px of cream (see missed). But the base evidence is mis-aimed. Like for like, the live Dust base's lit rim measures hue about 38-39 (row: mean 39.0, median 37.6), Ember's base rim 30-36, and K2's base 38.3 at 3000 K. So the base matches the product's own base: it is not 'Ember' and should be left alone, as the fix itself says. What is missing is a pool on a near-neutral surface (K2-03), and a hue target that compares like with like (see the white-balance view)."
+   },
+   {
+    "id": "K2-05",
+    "verdict": "confirmed",
+    "reason": "Holds as a look. The body grades from L* 67 to 45, with a band under the ball at L* 82 (hue 45, chroma 22). It is brighter than the wall behind it and shows no see-through, refraction or internal parts. At -4.5 stops (k2-3400K-4.5.png) it still glows coral while the wall goes near black. The live photos show a dark body (Dust L* 4.6, Ember 1.3) with only the top rim lit. That is a difference of finish or structure that the newer dye would not explain, because a frosted face would glow in the dark studio too. The critic's comparison with the shell ring's L* is weaker, since the ring's geometry is different. The fix rightly starts with checking a current pour. If the pour is clear, use the shell's shader and model the battery and circuit board a cordless base must hold. A solid clear block with nothing inside can also refract the opal's underside into a glow much like this one."
+   },
+   {
+    "id": "K2-06",
+    "verdict": "confirmed",
+    "reason": "Holds. The frame holds a lamp, a potted plant, a stem and a leaf whorl. Apart from the pale sliver there is no book, no personal object and no chair. The left two-thirds above the lamp is flat wall at L* 43-48. One small correction: the brightest reflective surface is the pale book sliver (L* about 78), then the pot's lit rim (about 71; its side about 57-60). The point stands, because the book is being replaced and the pot is still brighter than the wall around the lamp. The vignette advice fits corner-03 and corner-04."
+   },
+   {
+    "id": "K2-07",
+    "verdict": "confirmed",
+    "reason": "Holds. The egg (x about 835-960, y 0-225) is a flat umbra at L* 12.4-12.7 with a soft edge of about 70-80 px (about 7 cm on the wall), cut by the top edge. Directly below it the wall is L* 56-59. That is the highest local contrast and the brightest wall in the frame, and it sits at the edge (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e43/crops/rf-rightedge-2x.png). Physically it is sound: a round orbifolia leaf blurred by a 14 cm source gives an oval, and an umbra at about 7% of the lit wall is right for bounce-only fill. But it reads as a stain or a hung oval and pulls the eye off the Core. Small inaccuracy: a second soft shadow sits lower at the right edge (around y 400-470, L* about 35)."
+   },
+   {
+    "id": "K2-08",
+    "verdict": "confirmed",
+    "reason": "Holds. The median is 43.9, p10 14.5 and p90 48.6. 71% of pixels lie between L* 38 and 56 (69% between 38 and 50), and the low tail is almost all the leaf and the egg. The night references measure median 23.6-30.6, p10 4.7-16.8 and p90 47-65. Exposure is a camera setting and the AgX look is a tone curve, so changing either after the restage is honest. Exposure alone cannot create the falloff, since the wall has only about 0.7 stop now, so this has to follow K2-03."
+   },
+   {
+    "id": "K2-09",
+    "verdict": "confirmed",
+    "reason": "Holds. K1's shot file (e41/k1-s1.shot.json) has no pedestal, no clay pot and no calathea. The positions differ exactly as stated: drum 1.60,1.82 vs 1.92,1.78; Core 1.66,1.85 vs 1.84,1.71; planter x 1.40 vs 1.705; chair x 0.50 vs 0.95."
+   },
+   {
+    "id": "K2-10",
+    "verdict": "confirmed",
+    "reason": "Holds. The wedge is about RGB 52,37,10 (L* 13-15). It runs from the left edge and tapers to a point at x about 135 along the drum's far edge (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e43/crops/rf-wedge-5x.png). The geometry checks: from a camera at 0.8 m, the sightline over the drum's far edge reaches the planter's far side at about 0.44 m, just under its 0.46 m rim. A classic near-tangent. Minor, and the new planter changes it anyway."
+   },
+   {
+    "id": "K2-11",
+    "verdict": "confirmed",
+    "reason": "Holds. The stem cuts the top-left corner. It is also the sharpest edge in the frame (2 px), which shows where the focus actually is (see missed). The leaf whorl hangs with its attachment on the frame line. The blob at x 65-105, y 0-14 drops to L* about 18 against 40 and reads as a smudge (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e43/crops/rf-topleft-3x.png). Minor."
+   },
+   {
+    "id": "K2-12",
+    "verdict": "refuted",
+    "reason": "The corner is there: x 717-718, a 4-5 L* step from 39 to 34-35. But it does not hurt. A plant set in front of a room corner reads as depth. The line runs behind the leaf mass and between the stems, not along any outline. The lamp is a ball, not a vertical it could compete with. The real tonal split behind the plant is the bright strip at the edge (K2-07). A careful viewer sees a corner, not a fault, and the recompose drops or moves this plant anyway."
+   }
+  ],
+  "missed": [
+   "Core, box about [170,370,400,640]: THE PRODUCT IS OUT OF FOCUS (major, cheap to fix). The shot file has no 'focus' key. The older studio path tracer in this scratchpad (b134/mech/tree/studio/pathtrace.py) then focuses on the camera target; the rooms renderer is not here, but the edge widths below confirm the same behaviour. The target is (1.86, 2.15, 0.74), |target - camera| = 1.93 m: empty air about 0.33 m behind the Core, which is at about 1.6 m. At 80 mm and f/4 only about +/-7 cm is in focus. The 10-90% edge widths follow depth, not importance: pachira stem (about 1.94 m) 2 px, pot rim (about 1.69 m) 3-4 px, Core base 4-9 px (mostly 5), shell's outer edge 6-8 px. The predicted blur for the Core is about 4.7 px at 960 and about 8 px at the 1600 final. The critic read the big leaf's softness as 'in front of the focal plane' but missed that the product shares it. Base | pot rim | stem side by side: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e43/crops/rf-focus-compare-4x.png. Fix: in the recompose, set the focus on the Core (the front of the ball or base), and use f/5.6 if the book and the drum's front edge must also hold.",
+   "Ball rim, about [176,380,392,590] (a decided item, slightly worse than described): the 'thin peach rim' is 1-2 px at L* 81-87, chroma 15-22, hue 72-85. That reads cream-yellow (AgX's highlight path to white plus the edge blend), not peach (about 49). The only saturated Core colour beside the ball is the dark shell ring (hue 36-55). So the ball contributes no Dust hue at all, and the pool (K2-03) has to carry all of it."
+  ],
+  "advice_view": "Recompose: I agree, with three amendments. (1) Add the focus. Nothing in the advice sets it, and today it falls about 0.33 m behind the lamp, so put the shot's 'focus' on the Core. (2) Option (a) will read through the drum's dark front face, not its top. From 10-14 cm above, the satin top is about 5 degrees grazing and mirrors the lit wall even harder, so do not count on an oxblood top or a readable reflection there. Option (b), at about 1.0 m, is the one that shows Dust's pool on the oxblood, and it does the most for K2-04. (3) The rest is honest and fits corner-03 and corner-09: the lamp 20-30 cm from a wall, one plant gesture, no tangents, the strip out of frame, exposure set for the pool after the restage, and a look change rather than more exposure. White balance: I agree to keep 3000 K and not go lower. The numbers check by my sRGB/D65 conversion: wall chroma 48 to 40 at hue 63 to 62, base 41.3 to 38.3, frame mean chroma about 41 to 35 (about 3 under the critic's figures, same drop). But the stated product cost is mis-measured. The base should be compared with the live Dust base's lit rim (hue about 38-39), which it now matches, not with the ball (49). The 45-55 degree target for the pool is not like for like either. The studio photos are an old mix and appear balanced for the 4000 K LED (the Smoke ball reads chroma about 1), while the room is balanced at 3000 K. Scaling the 3400 to 3000 K step (which moved the base by 3 degrees), Dust light should read roughly 6 degrees pinker in the room, whatever the dye. Before blaming the dye spectrum or the LED, take the target from the Dust ball, or a grey card lit only by it, rendered unclipped at 3000 K from the EXR."
+ }
+}
