@@ -138,7 +138,8 @@ TABLE_E = (0.45, 0.02, 0.34)                            # the travertine block: 
 LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
 FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp at the sofa's right end (out of W1's frame)
 FRONT_LAMP = (-2.02, 1.25)                              # the critic: a floor lamp left of the left speaker, low light on the fronts
-CHAIR_W, CHAIR_RZ = (-1.60, 1.33), 50.0   # (round 7, the rests-on audit) 20 cm forward, wholly on the rug (it ends at y 1.786)
+CHAIR_W, CHAIR_RZ = (-1.45, 1.33), 50.0   # (round 7, the rests-on audit) 20 cm forward, wholly on the rug (it ends at y 1.786); (14:19) 15 cm
+# toward the room, so the Hemisphere over its front half hangs clear of the room's corner in W1
 #                 # editorial: the oak lounge chair in the window/hero-wall corner (its
 # frame 0.66 x 0.72: its back corners 3 cm off the curtain and 9 cm off the left Tropos' front; on the rug)
 # (the critic: 16 cm toward the window, so air shows between it and the left Tropos in W2, and 10 cm right, so in W1 its
@@ -146,7 +147,9 @@ CHAIR_W, CHAIR_RZ = (-1.60, 1.33), 50.0   # (round 7, the rests-on audit) 20 cm 
 # the Hemisphere over the chair's back shoulder (10 cm behind its centre), its rim at 1.55 m (reading height, clear of a
 # seated head); its cord straight up to the canopy on the ceiling (CORD_TOP: the canopy's underside, 50 mm tall)
 # (round 7, W1-07) its canopy 30 cm toward the room's centre, still over the chair, so the cord stands clear of the corner
-HEMI = (CHAIR_W[0] - 0.071 + 0.2166, CHAIR_W[1] + 0.071 - 0.2076); HEMI_RIM = 1.55
+# (14:19, the coordinator: the cord stood on W1's corner line, x 62-65 px) over the chair's front half, 25 cm along the way it
+# faces from its centre: in W1 the cord projects to x 117 px, 51 px clear of the corner (66 px)
+HEMI = (CHAIR_W[0] + 0.25 * math.sin(math.radians(CHAIR_RZ)), CHAIR_W[1] - 0.25 * math.cos(math.radians(CHAIR_RZ))); HEMI_RIM = 1.55
 HEMI_ENV = {'HEMI_TOP': 'A', 'HEMI_LOCK': '0', 'HEMI_COLLAR_CAP': '1', 'CAP_BLACK': 'dielectric', 'COLLAR_PAINT': '0',
             'CLEAR_BOND': '1', 'CORD_STRAIGHT': '1', 'CORD_TOP': '2.9495', 'CANOPY': '1', 'HEMI_LM': '415',
             'CORE_DOCK': '0'}   # round 5 (the critic): the Cores off their docks, so no dock cable reads as a power cord
@@ -606,11 +609,11 @@ def corner():
     # editorial: a framed abstract (its own, an open ink circle) hung over the bookcase
     # (round 7, K1-07) the enso 8 cm lower; (K1-14) the branches in a heavier glazed stoneware jug (24 cm, its bore 26 mm),
     # their tips clear of the frame (x 0.55)
-    jug = (0.82, yb - 0.012 - 0.075); JH = 0.24
-    P += [ext('stretched_canvas', image='canvas-k', size=[0.50, 0.68], position=[0.30, yb - 0.0005, 1.28], rotate=0),
+    jug = (0.93, yb - 0.012 - 0.075); JH = 0.24            # (14:19) 11 cm right, clear of the frame
+    P += [ext('stretched_canvas', image='canvas-k', size=[0.50, 0.68], position=[0.45, yb - 0.0005, 1.20], rotate=0),   # (14:19) wholly in K1's frame
           ext('stone_planter', position=[jug[0], jug[1], top], r_top=0.051, r_bot=0.058, h=JH, wall=0.025, glaze='#5B5046'),
           ext('twigs', position=[jug[0], jug[1], top + JH - 0.03 + 0.0005], stems=6, height=0.62, depth=4, seed=12,
-              neck=[top + JH, 0.019], clip=[0.57, 1.5, 0.0, 1.3, Y1 - 0.02, 2.6], stands_in='stone_planter'),
+              neck=[top + JH, 0.019], clip=[0.72, 1.5, 0.0, 1.3, Y1 - 0.02, 1.52], stands_in='stone_planter'),   # tips 20 px under K1's top edge
           ext('candle', position=[-0.0, by, top], r=0.03, h=0.11, lm=0) if False else None,
           ext('books', mode='stack', start=[0.45, by, top], count=3, seed=331)]
     P = [q for q in P if q]
