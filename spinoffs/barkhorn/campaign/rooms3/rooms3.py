@@ -554,7 +554,7 @@ def w2():
 
 
 # ---- the Core's corner ------------------------------------------------------------------------------------------
-K_WALL = os.environ.get('K_WALL', '#C69C84')           # (round 7, K1-03: the clay muted; #C0A592 and #C2A890 on test)
+K_WALL = os.environ.get('K_WALL', '#C2A890')           # (round 7, K1-03: the clay muted; of #C69C84, #C0A592 and #C2A890 at 64 spp, the lowest rug C*)
 CWIN = {'wall': 'right', 'along': -0.15, 'sill': 0.70, 'size': [1.15, 1.85], 'mullions': [1, 1], 'frame_w': 0.05, 'frame_d': 0.07}
 CHAIR = (0.78, 1.55)
 # (round 7, K1-04: the owner, 10 Dec, "the light is behind the chair... looks bad", and K1 repeated it) the chair turned
