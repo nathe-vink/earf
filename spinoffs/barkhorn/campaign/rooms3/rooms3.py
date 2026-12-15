@@ -221,12 +221,13 @@ def _cube_wall():
                 'cell': CELL, 'y': yf, 'back': yb, 'eye_z': 1.25, 'seed': 2026,
                 # the bays behind the credenza (row 1) all records, whatever stands in front, but the two display bays
                 # behind the Core (2, 1) and Mantle (3, 1): linen-backed (the coordinator, 06:37), a few LPs at a side
-                'fill': [[0, 1], [1, 1], [4, 1]], 'skip': [[-0.01, 0.01, 0.69, 0.71], [0.39, 0.41, 0.69, 0.71],
+                'fill': [[0, 1], [1, 1], [2, 1], [4, 1]], 'skip':   # (16:43, the coordinator's default) the Ember bay (2, 1) records too
+                [[-0.01, 0.01, 0.69, 0.71], [0.39, 0.41, 0.69, 0.71],
                                                            [x0 + 0.5 * CELL - 0.01, x0 + 0.5 * CELL + 0.01, z0 + 3.5 * CELL - 0.01, z0 + 3.5 * CELL + 0.01]] +
                 [[x0 + (i + 0.5) * CELL - 0.01, x0 + (i + 0.5) * CELL + 0.01, z0 + (k + 0.5) * CELL - 0.01, z0 + (k + 0.5) * CELL + 0.01]
                  for i in WIDE_COLS for k in WIDE_ROWS]})
     LINEN = {'material': 'pbr', 'texture': 'rough_linen', 'tex_res': '2k', 'tint': '#E4DBCA', 'tint_mix': 0.6, 'gain': 1.0}
-    for i in (2, 3):                                    # a pale linen back, 6 mm, in front of the walnut, inside the bay
+    for i in (3,):                                      # a pale linen back, 6 mm, in front of the walnut: Mantle's bay only (16:43)
         out.append(box([CELL - t - 0.002, 0.006, CELL - ts - 0.002], [x0 + (i + 0.5) * CELL, yb - 0.0005 - 0.003, z0 + CELL + (CELL - ts) / 2], **LINEN))
     zc = z0 + CELL + 0.0005 + 0.003 * math.sin(math.radians(8)); lean = math.radians(8)
     reach = 3 * (0.003 / math.cos(lean) + 0.0008) + 0.003 * math.cos(lean) + 0.315 * math.sin(lean)
@@ -234,13 +235,18 @@ def _cube_wall():
     out.append(ext('sleeves', count=4, t=0.003, scatter=0, lean=8, stack='x', seed=52, rotate=180.0, covers=['cream-a', 'cream-b', 'cream-a', 'cream-b'],
                    start=[x0 + 3 * CELL + t / 2 + 0.0003 + reach, yf + 0.02 + 0.315, zc]))
     reach3 = reach - (0.003 / math.cos(lean) + 0.0008)
-    out.append(ext('sleeves', count=3, t=0.003, scatter=0, lean=8, stack='x', seed=51, rotate=180.0,         # on (2, 1)'s left stile
-                   start=[x0 + 2 * CELL + t / 2 + 0.0003 + reach3, yf + 0.02 + 0.315, zc]))
     # (07:38, the coordinator) bay (0, 3), the left column's second row: the Haze Core stands in it (placed with the
     # lamps), a few LPs leaning on the back behind it, so the walnut bay holds its violet: a lit jewel in the shelving
     lean = math.radians(10); rch = 3 * (0.003 / math.cos(lean) + 0.0008) + 0.003 * math.cos(lean) + 0.315 * math.sin(lean)
     out.append(ext('sleeves', count=4, t=0.003, scatter=0, lean=10, stack='x', seed=53, rotate=90.0,
                    start=[x0 + 0.5 * CELL + 0.1575, yb - 0.0005 - 0.0003 - rch, z0 + 3 * CELL + 0.0005 + 0.003 * math.sin(lean)]))
+    # (16:43, the coordinator's default: the bay holds records, not a glowing niche) spine-out LPs either side of the Haze
+    # Core, leaning a little onto each stile, their spines 2 cm in from the shelf's front, so its light rakes across them
+    zs = z0 + 3 * CELL + 0.0005 + 0.003 * math.sin(math.radians(3)); l3 = math.radians(3); r3 = 14 * (0.0035 / math.cos(l3) + 0.0008) + 0.0035 * math.cos(l3) + 0.315 * math.sin(l3)
+    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=54, rotate=180.0,
+                   start=[x0 + t / 2 + 0.0003 + r3, yf + 0.02 + 0.315, zs]))
+    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=55, rotate=0.0,
+                   start=[x0 + CELL - t / 2 - 0.0003 - r3, yf + 0.02, zs]))
     # the top row: books. (round 7, W1-09: lived in, not staged) two bays of books laid flat with a thing on top (a small
     # stoneware bottle, a turned bowl), two LPs face out against the back, one bay half empty
     zt = z0 + (NCZ - 1) * CELL + 0.0005
@@ -593,7 +599,9 @@ CHAIR_K_RZ = ARM_RZ - 30.0                               # (7b, K1-01) the chair
 DT_K = 0.52                                              # the drum table's height
 K2_CAM_Z, K2_TILT, K2_PAN = 1.15, 17.0, 4.2               # K2's camera height, frame-centre drop and pan (deg)
 BOOKK_H = 0.028                                          # (7b, K2-02) a thinner hardback, 28 mm (art_books' t)
-PLANTER_K = (1.87, 1.95);   # (7b, K1-02) 15 cm left, off the ball's background; the rug's right edge stops it there (1 cm clear)
+# (7b, K1-02) off the ball's background; (16:43) 30 cm further left, 50+ px clear of the ball in K1, standing wholly on the
+# rug, 1 cm inside its edge (trimming the rug would leave a chair foot off it)
+PLANTER_K = (1.57, 1.96)
 PLANTER_R, PLANTER_H = 0.17, 0.62   # its bore takes the tree's braided trunks
 # the rug under the chair, squared to it, its table-side edge 3 cm short of the drum, its far end clear of the bookcase
 RUG_K = (ARM[0] - 0.20 * _S[0] + 0.39 * _F[0], ARM[1] - 0.20 * _S[1] + 0.39 * _F[1])   # its far corner and fringe 5 mm short of the bookcase
@@ -665,9 +673,9 @@ def corner():
           ext('lamp_env', env={'CORE_DOCK': '0'}),                    # round 5: off its dock, as in W1 and W2 (no cord)
           shots._family(cores=[('dust', round(CORE_K[0], 4), round(CORE_K[1], 4), DT + 0.0005 + BOOKK_H + 0.0005, 0.0)])]   # Dust
     # the big-leaved tree behind the Core, in a slim tall glazed pot (K1-06), 15 cm of air behind the drum
-    P += [ext('stone_planter', position=[PLANTER_K[0], PLANTER_K[1], 0.0], r_top=PLANTER_R, r_bot=PLANTER_R - 0.03, h=PLANTER_H,
+    P += [ext('stone_planter', position=[PLANTER_K[0], PLANTER_K[1], rt], r_top=PLANTER_R, r_bot=PLANTER_R - 0.03, h=PLANTER_H,
               glaze='#3E4A3F'),
-          ext('asset_part', model='pachira_aquatica_01', keep=[6, 7], position=[PLANTER_K[0], PLANTER_K[1], PLANTER_H - 0.03], scale=1.0, rotate=270)]
+          ext('asset_part', model='pachira_aquatica_01', keep=[6, 7], position=[PLANTER_K[0], PLANTER_K[1], rt + PLANTER_H - 0.03], scale=1.0, rotate=270)]
     # a low leafy plant right by the Core, its leaves at the ball's height, so the shadows are big on the wall behind
     # (round 4: the low leafy plant, set clear of the wall, stood in K1's foreground over the table: out; the big plant's
     # leaves now come within 2 cm of the right wall, which gives the walls their honest leaf shadows)
