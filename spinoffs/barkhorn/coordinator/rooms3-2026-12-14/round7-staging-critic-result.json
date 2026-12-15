@@ -1,0 +1,700 @@
+[
+ {
+  "room": "W",
+  "critic": {
+   "findings": [
+    {
+     "id": "W2-01",
+     "frame": "W2",
+     "box": [
+      538,
+      128,
+      692,
+      344
+     ],
+     "kind": "staging",
+     "severity": "major",
+     "what": "The street seen through the lower sash is a flat navy plane with two window cut-outs. It has no brick or render, no reveals, sills or lintels, and no fall-off of sky light down the facade. The lit window is a flat white card with no room behind it. On the 1024-spp preview (e44), the wall between the facade windows varies by only 1-2/255 (std) over 90x60 px, so this is missing geometry and material, not 64-spp noise.",
+     "why_it_hurts": "The window is W2's centre of interest and its most saturated area. A flat colour card there reads as a stage backdrop, which is the 'bad job at looking real' case, and it will be more obvious at 1600.",
+     "honest_fix": "Model the facade at real scale: brick (or render) with mortar relief and slight albedo variation, window reveals of 15-20 cm with projecting stone sills and lintels, a string course and a downpipe. Behind the lit window, build a shallow room box (ceiling, back wall, a half-drawn net curtain) lit by a real 2700 K pendant inside it. Let our own building and the street shade the lower floors, so the gradient sky (still the only outdoor light) lights the facade more at the top."
+    },
+    {
+     "id": "W2-02",
+     "frame": "W2",
+     "box": [
+      446,
+      16,
+      794,
+      462
+     ],
+     "kind": "staging",
+     "severity": "major",
+     "what": "Both sheers hang as flat panels with fine, evenly spaced, shallow vertical pleats from rod to floor. There is no gather at the heading, no taper or sway, no depth to the folds and no break at the hem. At 1024 spp (e44) they read like corrugated board or a vertical blind.",
+     "why_it_hurts": "They frame the window, which is W2's centre. Soft goods that look rigid are the quickest tell of a render, and the sheers in the references (living-01, living-04) are deep, irregular and catch the light.",
+     "honest_fix": "Rebuild them as cloth: a pinch-pleat or wave heading at about 2-2.5x fullness, deep irregular folds (roughly 8-15 cm, varied spacing) that taper from the heading and swing a little, and a hem that breaks 1-2 cm on the floor. Use a cloth sim or a sculpted fold mesh, with sheer transmission so the folds glow where the Hemisphere and the window light them."
+    },
+    {
+     "id": "W1-01",
+     "frame": "W1",
+     "box": [
+      800,
+      240,
+      960,
+      568
+     ],
+     "kind": "staging",
+     "severity": "major",
+     "what": "The money tree is jammed against the right Tropos. The pot's left edge is about 4 px from the box's right edge (x 830 against 826), and its leaves touch the horn pod's top-right corner (812-840, 268-301). The right uplight, low behind the speaker, throws the pot and trunk 2-3x enlarged onto the right wall. The result is a dark rounded mass at x 905-960, y 330-545 (L* 33 at 5.4, next to an uplit strip at L* 64), cut by the frame edge, under the leaf shadows.",
+     "why_it_hurts": "The shadow is physically right, but no viewer connects a shoulder-shaped dark mass at the frame edge with a 40 cm pot, so it reads as a stain or a figure's shadow. The tangent also fuses tree and speaker into one silhouette and crowds the product.",
+     "honest_fix": "Move the tree about 35 cm toward the camera and about 5 cm toward the right wall (use a 32 cm pot if space gets tight), so the pot stands at least 30 px clear of the box and the leaves clear the pod. By my estimate from the frame (right corner at x 893), W1 sees the right wall only within about 0.6 m of the back wall, so the line from the uplight through the moved pot then meets the wall outside the frame; confirm with a quick test. If the leaf shadows are wanted, the honest alternative is a real cut-off on the uplight (a can with a beam of about 60 deg aimed up): the leaves stay in the beam and the pot falls outside it."
+    },
+    {
+     "id": "W1-02",
+     "frame": "W1",
+     "box": [
+      488,
+      385,
+      612,
+      478
+     ],
+     "kind": "product",
+     "severity": "major",
+     "what": "The Mantle reads as a black lump. Its deck and plinth (median sRGB 27/10/11) stand directly in front of the dark face-out sleeve in the bay behind (47/41/24). No edge of the deep-red deck catches light, and its polished top reflects only that sleeve. Turning it toward the Ember did not change this.",
+     "why_it_hurts": "This is an EARF product in the hero frame, and the eye cannot find it. Dark on dark loses the silhouette, and the red acrylic, the point of the product, never shows.",
+     "honest_fix": "Swap that face-out sleeve for a pale cover (cream or white, L* above 70 at the chosen exposure), or move it to another bay so lit spines stand behind the Mantle. The deck then reads in silhouette, and at this grazing angle its polished top reflects a light band. Then check where the Ember's highlight falls on the deck's front edge, and nudge the Mantle a few cm or degrees until it lands there. No added light."
+    },
+    {
+     "id": "W2-03",
+     "frame": "W2",
+     "box": [
+      905,
+      230,
+      960,
+      612
+     ],
+     "kind": "composition",
+     "severity": "major",
+     "what": "The red Tropos is sliced by the right edge from x 910: half the horn pod and the left third of the box and woofer show. Below it is the end of the credenza, and a sliver of the amp's glowing face shows at (950-960, 425-442).",
+     "why_it_hurts": "The most saturated red in the frame, half-cropped at the edge, pulls the eye out of the picture and shows the product as a fragment. W1 already shows the record wall whole.",
+     "honest_fix": "Yaw W2 about 3.5-4 deg to the left (away from the record wall). The speaker, credenza and amp leave the frame, the window moves to about x 660 near the right third, and the Hemisphere to about x 770. Check that the chair keeps at least 50 px from the new right edge (the chair move in W1-03 shifts it about 40 px left in W2). The alternative is to show a deliberate third of the speaker, never a sliver."
+    },
+    {
+     "id": "W1-03",
+     "frame": "W1",
+     "box": [
+      96,
+      462,
+      202,
+      640
+     ],
+     "kind": "composition",
+     "severity": "major",
+     "what": "The oak chair's right arm crosses the left Tropos. Its bend and front upright (x 100-172, y 466-640) cover the box's lower-left corner (box x 122-248) and hide the left port, and the brown arm merges with the red box.",
+     "why_it_hurts": "A foreground layer should frame the product, not cut it. This reads as a collision, and with the tree on the right, neither speaker has a clean outline.",
+     "honest_fix": "Move the chair (not the pendant) about 25 cm toward the camera and about 10 cm toward the window wall, and check for a clash with the radiator. By the frame geometry, that shifts its arm about 60 px left, clear of the box edge at x 122. Keep the dome where the cord fix puts it, at least 60 px inside the frame; it still hangs over the chair, and in W2 the chair stays under it (it moves about 40 px left there)."
+    },
+    {
+     "id": "W2-04",
+     "frame": "W2",
+     "box": [
+      130,
+      526,
+      214,
+      640
+     ],
+     "kind": "composition",
+     "severity": "major",
+     "what": "The Acid Core, the brightest and most saturated object in W2 (clipped ball at x 136-207), sits in the bottom-left corner with its ball 33 px above the bottom edge. The cup stands in front of its glowing base and is cut by the bottom edge (160-212, 603-640).",
+     "why_it_hurts": "The eye lands in the corner first and is led out of the frame. The cup hides the lit base, one of the Core's features, and adds a fragment at the edge.",
+     "honest_fix": "Move the Core about 25-30 cm deeper along the table top (away from the camera, toward the books), so the ball sits around y 480-520 with clear travertine below it and its pool of light rakes across the books. Move the cup to the right of the bowl or off the table. Then re-check the Core's reflection in the window (W2-05)."
+    },
+    {
+     "id": "W1-04",
+     "frame": "W1",
+     "box": [
+      300,
+      585,
+      805,
+      640
+     ],
+     "kind": "composition",
+     "severity": "major",
+     "what": "The base of W1 stacks three collisions into 45 px. First, the rug's far edge lands exactly on the bottom line of the credenza's plinth (rows 597-599: black plinth straight into fringe, with no floorboards between), so 'short of the credenza' reads as butting into it. Second, the green sleeve stands on that fringe. Third, the dark floor sleeves at the bottom right (600-800, 594-640) are cut by the bottom edge, and the die-cut sleeve's pale circle reads as a hole.",
+     "why_it_hurts": "An editor checks the frame edges for discipline. Fragments and tangents there make a composed frame look accidental.",
+     "honest_fix": "Pull the rug's far edge about 25 cm toward the camera, so a band of oak (about 18-20 px at this camera) shows between rug and plinth, or run the rug 10 cm or more under the plinth. Stand the green sleeve on the boards in that band (or see W1-08). Take the floor sleeves out, or set a short, neat pile wholly inside the frame on the boards by the credenza's right end."
+    },
+    {
+     "id": "W1-05",
+     "frame": "W1",
+     "box": [
+      265,
+      125,
+      695,
+      480
+     ],
+     "kind": "exposure",
+     "severity": "major",
+     "what": "At 5.4, W1's subject sinks: the median is L* 38.9, 12.6% of the frame is below L* 10, and the shelf interiors and the Mantle go black. Meanwhile the walls beside the Hemisphere sit at L* 70, matching W2's 70.7 at the same setting.",
+     "why_it_hurts": "The record wall in the hero frame loses its mid-tones. The pair needs one setting that serves the darker frame without lifting the brighter one into a daylight look.",
+     "honest_fix": "Use one exposure for both frames: 5.6 (see the exposure field). No per-frame grading."
+    },
+    {
+     "id": "W1-06",
+     "frame": "W1",
+     "box": [
+      0,
+      0,
+      960,
+      11
+     ],
+     "kind": "composition",
+     "severity": "minor",
+     "what": "The ceiling and cornice run as a 9 px sliver along the whole top edge (rows 0-9).",
+     "why_it_hurts": "A line that kisses the frame edge reads as an accident. The references either show the cornice and ceiling with intent (living-02, -03, -06) or leave them out.",
+     "honest_fix": "Use vertical lens shift, not tilt. Either shift down about 0.015 of the frame height so the cornice leaves the frame, or shift up so the cornice and at least 30 px of ceiling read, widening to about 28 mm so the base keeps its band of floor."
+    },
+    {
+     "id": "W2-05",
+     "frame": "W2",
+     "box": [
+      568,
+      327,
+      590,
+      347
+     ],
+     "kind": "physics",
+     "severity": "minor",
+     "what": "A 14 px yellow-green ball sits exactly on the window sill at (578, 337). By position and size it is the Acid Core's reflection in the lower sash: its mirror image projects to about x 589, y 320, 14 px across. It is physically right, but it lands on the sill line and reads as a small object standing on the sill.",
+     "why_it_hurts": "Viewers will read it as a little glowing ball on the windowsill, a phantom object. An honest reflection should read as a reflection.",
+     "honest_fix": "After the Acid move (W2-04), check where the reflection lands. The move toward the window drops it, so it should fall behind the sill and radiator; otherwise keep it clearly up in the pane, at least 15 px above the sill. Do not suppress it with visibility settings."
+    },
+    {
+     "id": "W2-06",
+     "frame": "W2",
+     "box": [
+      540,
+      356,
+      692,
+      448
+     ],
+     "kind": "physics",
+     "severity": "minor",
+     "what": "The column radiator under the window has no pipework or valves: nothing at its visible left end, and no flow and return pipes to the floor or wall.",
+     "why_it_hurts": "A radiator with no plumbing gives away that the room is a set. Editorial frames show valves and pipes as part of the period detail.",
+     "honest_fix": "Add two 15 mm pipes rising from the floor to the bottom tappings (at least at the visible left end), with a thermostatic valve head on one side and a lockshield valve on the other, painted to match or in brass. Clash-check against the skirting and the rug edge."
+    },
+    {
+     "id": "W1-07",
+     "frame": "W1",
+     "box": [
+      340,
+      456,
+      394,
+      474
+     ],
+     "kind": "staging",
+     "severity": "minor",
+     "what": "The amp's VU meters are two flat near-white rectangles with no scale or needle. Rows 462-469 sit at 245-250, slightly cool (block median sRGB 202/216/226).",
+     "why_it_hurts": "Two glowing cool-white rectangles read as LCD screens on a brushed amp. Small prop details like this say 'render'.",
+     "honest_fix": "Use cream printed dial faces with a black scale and needle, backlit warm (about 2700 K) and dim enough to sit near L* 75-80 at the chosen exposure."
+    },
+    {
+     "id": "W1-08",
+     "frame": "W1",
+     "box": [
+      438,
+      524,
+      518,
+      607
+     ],
+     "kind": "editorial",
+     "severity": "minor",
+     "what": "The saturated green-and-white sleeve leans dead centre under the Ember, on the frame's axis. Its green (about sRGB 0/71/41 at 5.4) is the only strong green in the frame.",
+     "why_it_hurts": "It becomes the third stop on a canvas-Ember-sleeve axis, which stiffens the symmetry and pulls the eye down to the floor, away from the products.",
+     "honest_fix": "Move it off the axis (lean it near the credenza's left end below the amp, or put it in the open bay with the others), or swap it for a quieter cover. If it stays, stand it on the boards, not on the rug fringe."
+    },
+    {
+     "id": "W2-07",
+     "frame": "W2",
+     "box": [
+      256,
+      488,
+      420,
+      593
+     ],
+     "kind": "staging",
+     "severity": "minor",
+     "what": "The stack on the coffee table is five same-format books with near-identical dark covers and cream page blocks, evenly stepped, on top of a saturated blue sheet.",
+     "why_it_hurts": "Uniform stacks look procedural. The tables in the references carry two or three different books (different sizes, cloth colours, a readable spine) and one object.",
+     "honest_fix": "Use three books of different sizes and cloth colours (one pale linen, one with a printed spine), turned slightly against each other. Tone down or remove the blue sheet."
+    },
+    {
+     "id": "W2-08",
+     "frame": "W2",
+     "box": [
+      0,
+      340,
+      320,
+      600
+     ],
+     "kind": "staging",
+     "severity": "minor",
+     "what": "The sofa reads as rigid volumes. The seat cushions show no dip where someone has sat, and the single sage cushion is a flat slab with crisp edges and no crown or crease (the same at 1024 spp in e44).",
+     "why_it_hurts": "The owner likes the lived-in look, and soft goods that have never been sat on read as CG.",
+     "honest_fix": "Give the seat cushion nearest the table a slight dip, and give the sage cushion a soft crown and a chop or crease; perhaps add a second cushion of a different size. Seat them per the soft-contact rule, without hard clashes."
+    },
+    {
+     "id": "W2-09",
+     "frame": "W2",
+     "box": [
+      662,
+      372,
+      726,
+      458
+     ],
+     "kind": "staging",
+     "severity": "minor",
+     "what": "The herringbone throw hangs over the chair's far arm in shadow. From this camera it reads as dark grey vertical folds between the radiator fins and the curtain pleats.",
+     "why_it_hurts": "Three vertical-stripe textures side by side read as noise, and the throw added in round 7 doesn't read as a throw at all.",
+     "honest_fix": "Drape it over the near (camera-side) arm, or fold it across the front of the seat, where the Hemisphere's light shows the herringbone."
+    },
+    {
+     "id": "W1-09",
+     "frame": "W1",
+     "box": [
+      276,
+      138,
+      688,
+      220
+     ],
+     "kind": "staging",
+     "severity": "minor",
+     "what": "The top row of the built-in is dim and unclear. It is lit only from below, bay 4 is empty, and the piece in bay 3 (a dark square with a glowing orange gradient, on flat black books) reads as a small monitor or a mirror.",
+     "why_it_hurts": "The top row frames the canvas. An unreadable dark object and a dark hole there read as unfinished styling.",
+     "honest_fix": "Swap the bay-3 piece for something that reads in low light (a pale ceramic or a light-matted print), and either leave bay 4 deliberately empty or give it one pale object. No added light."
+    },
+    {
+     "id": "W2-10",
+     "frame": "W2",
+     "box": [
+      655,
+      345,
+      850,
+      528
+     ],
+     "kind": "staging",
+     "severity": "minor",
+     "what": "The rebuilt 'oak' frame reads as near-black walnut. The legs are L* 13-18 and the lit top of the armrest is L* 31, darker than the cognac leather (L* 44) and the side of the smoked-walnut credenza (L* 43) in the same frame.",
+     "why_it_hurts": "The bends now read as bent wood, but the material reads as a dark stain, not oak, and it also sits apart from the room's honey-coloured floor.",
+     "honest_fix": "Check the oak albedo and tint (natural oak is about sRGB 180/140/100 as albedo). If a dark stain is intended, keep it and call it that."
+    },
+    {
+     "id": "W1-10",
+     "frame": "W1",
+     "box": [
+      30,
+      180,
+      96,
+      226
+     ],
+     "kind": "composition",
+     "severity": "minor",
+     "what": "The Hemisphere's dome sits 35 px from the left frame edge (the clipped dome spans x 35-90), so the brightest point in the frame is pinned to the edge.",
+     "why_it_hurts": "A bright highlight at the edge pulls the eye out of the frame.",
+     "honest_fix": "Fold this into the cord fix, if that has not already moved the dome: place the canopy so the dome hangs at least 60 px inside the frame."
+    }
+   ],
+   "round7_check": "White balance 3000 K: landed in both. W1's walls now read as warm plaster (hue 59 deg, chroma 16 against 19.5 before; frame mean b* down from 23 to 14), better than the orange e40. The remaining pink comes from the red emitters, which is honest. W2 matches e44, which was already at 3000 K.\nExplicit focus: landed, as far as 64 spp shows. Nothing reads as misfocused; the soft picture rail on W1's left wall is the denoiser (it is crisp in e40).\nOak sling chair rebuilt: landed. The constant-radius bends read as bent wood, better than round 6's boxy frame with a throw over the near arm. But the frame now reads as near-black walnut (W2-10), the herringbone throw is lost on the far arm in W2 (W2-09), and in W1 the arm still crosses the left Tropos (W1-03), though less than e40's throw did.\nW1 Mantle turned toward the Ember: landed, with no visible gain; it is still black against the dark sleeve (W1-02).\nW1 uplights moved behind the speakers' centres: landed, better. Both Tropos now glow evenly through the ports and bracing, and e40's hot patch low in the left box is gone. Side effect: the right uplight throws the money tree's pot shadow onto the right wall (W1-01).\nW1 fern and smaller vase on the built-in: landed, better. They make a quiet asymmetric pair, and nothing touches the top edge the way e40's branches did.\nW1 books laid flat and objects in two bays: landed, a better rhythm than e40's uniform row. The row stays dim, bay 4 is empty, and the bay-3 piece reads as a monitor (W1-09).\nW1 two face-out sleeves: landed. The one behind the Mantle costs it its silhouette (W1-02).\nW1 brushed amp with VU meters: landed. The meters read as flat cool-white screens (W1-07).\nW1 money tree right of the right speaker: landed, but the right edge is worse than e40's clean wall: the tree is tangent to the box and its pot shadow sits on the wall (W1-01).\nW1 rug ending short of the credenza: landed in the model, but from this camera no floor shows between the rug and the plinth, so it reads as butting into the credenza (W1-04). Not better than e40, where the plinth stood on the rug.",
+   "exposure": "Both frames at 5.6.\n\nWhy not 5.4: W1 at 5.4 buries its subject. The median is L* 38.9, 12.6% of the frame is below L* 10, and the shelf interiors and the Mantle go black.\n\nWhy not 5.8: W2 needs no more than it has. At 5.8 (simulated), its lit surfaces climb to about L* 75-76 (the window wall by the Hemisphere, 70.7 at 5.4) and 71-72 (the rug), with a median of about 49. The frame drifts toward a flat daylight look, the blue-hour window lightens, and the cool cast on the front wall shows more.\n\nWhy 5.6: the walls beside the Hemisphere, the one light both frames share, land at L* 72.5 (W1's left wall) and 73.1 (W2's window wall). That is a textured highlight in both. The medians are about 41.5 (W1) and 46.5 (W2); the 5-L* gap comes from content (dark shelving and black woofers against a cream sofa and rug), not from the light.\n\nClipping is not the deciding factor. No diffuse surface clips at any of the three settings: the clipped pixels are only the Cores, the Hemisphere, the lit window opposite and the white transom pane (0.44-0.45% of pixels in W1, 0.78-0.80% in W2). The Tropos red channel never reaches 250, and W2's window glass stays deep blue (sRGB 28/52/88 at 5.6). So 5.8 is safe for highlights and is a mood call; my pick is 5.6.\n\nMethod: the 5.6 frames and W2 at 5.8 are simulated from the 5.4 renders with an AgX model, checked against W1's real 5.4/5.8 pair (median within 1 L*, mean error about 2/255). The simulations are in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e45/crops/: w1-sim5.6.png, w2-sim5.6.png, w2-sim5.8.png and the side-by-side exposure-sheet.png.",
+   "editorial_verdict": "W1 is the nearer of the two to the references (the speaker wall of living-06 and living-09: symmetric, a lit centre, records) but still reads as a styled elevation rather than a photograph, because neither Tropos stands in clear air (the chair arm crosses the left one, and the money tree is jammed against the right one with its pot shadow on the wall), the top and bottom edges carry tangents, and the Mantle vanishes; the single change that would move it most is freeing both speakers, with the tree about 35 cm forward and the chair about 25 cm toward the camera. W2 has editorial bones (level verticals, the sofa-table-window-chair diagonal, the Hemisphere now over the chair) but is further away, because its centre, the window, shows a flat navy card between two stiffly pleated panels where a street facade and real sheers should be, its brightest object (the Acid Core, with a cut-off cup in front of its base) sits in the bottom-left corner, and the red Tropos is sliced by the right edge; the single change that would move it most is building the facade (brick or render, reveals, sills, a lit room behind the lit window). As a pair they already read as one room and one photographer at a shared 5.6 (same plaster hue, rug, chair and pendant, with the walls beside the pendant at about L* 73 in both), so what remains is staging and discipline at the frame edges, not light."
+  },
+  "skeptic": {
+   "verdicts": [
+    {
+     "id": "W2-01",
+     "verdict": "confirmed",
+     "reason": "Holds. In e44 (1024 spp) the facade between and below the windows varies by only 0.5-2.2/255 (std per channel). Top to bottom it barely changes (about 55 to 52/255): one flat colour with two cut-outs, no reveals, sills or lintels. The lit window is a uniform white rectangle with a mullion. It sits in W2's centre of interest, so it is the biggest 'set' tell in the pair. The fix is sound."
+    },
+    {
+     "id": "W2-02",
+     "verdict": "confirmed",
+     "reason": "Holds, with one correction: the left sheer does have a wave heading (dark ripple track at y 15-25). The problem is everything below it. The folds are shallow at a regular pitch of about 7 px (about 5 cm), with low shading contrast from heading to floor. Both panels have dead-straight outer edges and no break at the hem (e44 4x crops). They read as a vertical blind on both sides of the window."
+    },
+    {
+     "id": "W1-01",
+     "verdict": "confirmed",
+     "reason": "Holds. The box's black edge is at x 822-824 and the pot's lit flank starts at 826, so they touch. Leaves overlap the pod's top-right corner at about (823-829, 300-309). At 5.4 the wall shadow runs L* 16-48 beside an uplit strip at L* 72-82, and at 3x it reads as a vase or figure silhouette (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e45/crops/v-w1-rightwall-3x.png). Fix caveat: at 30 mm, moving the pot 35 cm toward camera and 5 cm right puts a 40 cm pot at about x 872-966, cut by the right edge. A 32 cm pot lands at about 881-956, an edge tangent. Test the frame edge as well as the shadow, or move the tree far enough that only leaves enter the frame, or use the beam cut-off."
+    },
+    {
+     "id": "W1-02",
+     "verdict": "confirmed",
+     "reason": "Holds, and it is darker than stated: at 5.4 the deck front is sRGB 0-30. Only the deck's left end (x 492-505, y 448-460) shows faint red. Platter and tonearm sit against the olive sleeve (39/37/20, L* 14). It reads as a generic black turntable and the red acrylic never shows. Exposure won't rescue it: median L* is 1.7/1.9/2.4 at 5.4/5.6/5.8. The pale-sleeve fix is honest. In that dim bay, though, expect a cream cover near L* 40-50, not above 70. That is still enough for a silhouette and a grazing reflection on the deck top."
+    },
+    {
+     "id": "W2-03",
+     "verdict": "confirmed",
+     "reason": "Holds. Red fills x 910-960 from row 260 to 530: about half the pod, and the box with the woofer cut through its middle. The amp sliver is only x 956-959 (3-4 px) and barely registers. The cut red is still the strongest colour at any edge of W2. Removing it costs no continuity, because the dome and the chair already tie W2 to W1."
+    },
+    {
+     "id": "W1-03",
+     "verdict": "confirmed",
+     "reason": "Holds. The front upright runs inside the box (left edge x 122) at x 155-170, from about y 528 to the frame bottom. The arm crosses the box edge at y 480-500, and the brown merges with the red. Fix caveat: a 60 px shift leaves the upright only about 12-25 px from the box edge, a new tangent. The back upright already sits 16 px from it (x 96-106), and the chair gets cut harder by the left edge. Aim for at least 30 px clear and check that the chair still reads under the dome."
+    },
+    {
+     "id": "W2-04",
+     "verdict": "confirmed",
+     "reason": "Holds. The clipped ball spans x 137-204, y 531-597, with its rim reaching about y 607. At 3491 px it is by far W2's largest clipped area (dome 595 px, Ice 85 px), and it sits in the bottom-left corner. The cup (x 160-212) is cut by the bottom edge and covers the lit base."
+    },
+    {
+     "id": "W1-04",
+     "verdict": "confirmed",
+     "reason": "Holds. The rug fringe (rows about 599-602) lies directly under the plinth's bottom line (about 597-598) with no boards between. The green sleeve's foot (about y 605) stands on the fringe, and the floor sleeves are cut by the bottom edge. In e40 the rug ran under the plinth, so the round-7 change created this tangent. The same edge also hugs the plinth at W2's right edge (see missed)."
+    },
+    {
+     "id": "W1-05",
+     "verdict": "refuted",
+     "reason": "The numbers are right (median 38.9, 12.6% below L* 10) but the diagnosis is wrong. The black areas are content and stay black at every setting. At 5.4/5.6/5.8 the Mantle's median L* is 1.7/1.9/2.4 and the top-row bays are 13/15/17. Going to 5.6 only cuts the share below L* 10 from 12.6% to 10.8%. Side by side, the subject box differs only slightly across the three settings (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e45/crops/v-w1-subject-54-56-58.png). The walls sit at L* 64-69 at 5.4, so W1 is not underexposed. This is staging (W1-02, W1-09), not a major exposure finding. The shared exposure stands on other grounds (see the exposure view)."
+    },
+    {
+     "id": "W1-06",
+     "verdict": "confirmed",
+     "reason": "Holds as a minor note. Rows 0-8 form a lighter band with an edge at row 9: L* 68-70 against 62 below at x 200, and 55-58 against 41 at x 760. It is a thin line along the top edge, and e40 had it too. Shifting the lens down also adds floor at the base, which helps W1-04."
+    },
+    {
+     "id": "W2-05",
+     "verdict": "confirmed",
+     "reason": "Holds (minor). The ball at (578, 337) is about 14 px, yellow-green, and its bottom sits exactly on the sill line. It is about 0.21 of the Acid ball's size and lies in the right direction for a reflection in the lower sash. It still reads as a small object on the sill. Re-check after the Acid move, without suppressing it."
+    },
+    {
+     "id": "W2-06",
+     "verdict": "confirmed",
+     "reason": "Holds (minor). In e44 both ends of the radiator were bare: feet, no valve body or pipe. In e45 the right end is behind the chair. The left end, about 13 px from the left sheer's edge, still shows nothing. A plumbed radiator would show at least one valve there."
+    },
+    {
+     "id": "W1-07",
+     "verdict": "confirmed",
+     "reason": "Holds in part (minor). What is judgeable: the meter faces are near-clipped and cool (240-244 / 247-251 / 253-255 at 5.4, about as bright as the Ember ball). In a 3000 K frame they compete with the Ember. The missing needle and scale are fine detail and not judgeable at 64 spp. Warm, dimmer dial faces fix the part that matters."
+    },
+    {
+     "id": "W1-08",
+     "verdict": "confirmed",
+     "reason": "Holds (minor). The sleeve spans x 441-516 (centre about 478), directly under the canvas (centre about 480), with the Ember at about 453. It is the most saturated, highest-contrast graphic in the lower half, and it stands on the rug fringe. Moving it off the axis is cheap and honest."
+    },
+    {
+     "id": "W2-07",
+     "verdict": "confirmed",
+     "reason": "Holds (minor). Five books of the same size, all with dark covers, are stepped evenly with their page edges toward the camera; no spine faces the viewer. The 'blue sheet' looks like a record sleeve (e44 shows a black disc under it). That suits a listening room, so keep it if it is one and fix the books."
+    },
+    {
+     "id": "W2-08",
+     "verdict": "refuted",
+     "reason": "The seat cushions read as a plumped modern modular sofa. Stylists smooth and plump seats before an editorial shoot. The critic's own references (living-06's boucle sofa, living-02's modular) show seats with no dents. Adding a sit-dip pulls away from the 'more designed' brief. The sage cushion's lack of a crown is a small optional polish that a careful viewer would not flag."
+    },
+    {
+     "id": "W2-09",
+     "verdict": "confirmed",
+     "reason": "Holds (minor). The throw reads as dark vertical folds between the radiator fins and the sheer. Fix caveat: W2's near (right) arm is the arm that crosses the left Tropos in W1. In e40/e44 the throw hung on that arm, in front of the speaker. Draping it there again would undo W1-03, so fold it across the seat instead."
+    },
+    {
+     "id": "W1-09",
+     "verdict": "confirmed",
+     "reason": "Holds (minor). Bay 4 is nearly empty, with only a low dark flat shape. The bay-3 piece is a dark square with an orange gradient and a faint circle on a black band, and it reads as a small screen. It sits on the central axis directly above the canvas, and the bay interiors are L* 13-17. Swapping in a pale object is the honest fix."
+    },
+    {
+     "id": "W2-10",
+     "verdict": "refuted",
+     "reason": "The measurements are right (legs L* 12-18, lit armrest top 32, leather 44), but a viewer cannot know the intended species. The frame reads as smoked oak or walnut, a common editorial finish. It gives the chair a crisp silhouette against W2's pale sheer, radiator and rug and against W1's pale wall; natural oak would merge with them. A material check is harmless, but this is not a picture problem."
+    },
+    {
+     "id": "W1-10",
+     "verdict": "refuted",
+     "reason": "The dome (x 35-90) is fully inside the frame, anchored by its cord and the chair below, and it sits where it was in e40. Editorial references put lamps at or across the edge: living-02's pendant is cut at the top left, and living-04's lamp sits on the left edge. The cord fix is moving the canopy anyway; just don't let it end up closer to the edge than it is now."
+    }
+   ],
+   "missed": [
+    "W2 right edge (x 900-960, y 545-640): the round-7 rug edge now runs within a few px of the credenza's plinth along its whole visible length, so it reads as butting into it, the same fault as W1-04. In e44 the rug ran under the credenza. Check the W1-04 fix in W2 too, unless the W2-03 yaw takes the credenza out. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e45/crops/v-w2-rugcred-5x.png",
+    "W2 Hemisphere (minor): the dome's left rim (x about 702) sits about 13 px right of the window's right edge (x about 689). This near-tangent puts the brightest point in W2's upper half against the dark glass; in e44 the dome hung at x 785-825. When the cord fix moves the canopy, keep the dome at least about 30 px clear of the window edge, or clearly in front of the glass. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e45/crops/v-w2-dome-window-6x.png"
+   ],
+   "exposure_view": "I agree: use 5.6 for both frames, but for a different reason than the critic's. Verified medians: W1 is 38.9 at 5.4, 41.4 at 5.6 (sim) and 44.7 at 5.8 (real); W2 is 43.5, 46.3 and 48.9 (both higher settings simulated). The AgX simulation matches the real W1 at 5.8 to within 0.6 L*. No diffuse surface clips at any of the three. W2's brightest diffuse patch, the table top beside the Acid, is L* 86/88/89 with a highest channel of 232-238, and W1's uplit right-wall strip is 80/82/83. So the choice is about placement, not damage. 5.6 keeps each frame nearest the level it was last reviewed at: W1 goes from 44.7 (e40) to 41.4, and W2 from 44.2 (e44) to 46.3. 5.4 would drop W1 by 5.8 L*, and 5.8 would lift W2 by 4.7. At 5.6 the walls beside the shared dome sit at about 72 in both frames. I reject both of the critic's supporting claims. 5.4 does not bury W1: its walls are at L* 64-69, and the Mantle and shelf interiors are black at every setting, so they need the W1-02/W1-09 staging fixes, not exposure. 5.8 does not push W2 toward daylight either: the facade stays deep blue at L* 26 and the wall by the dome reaches only about 74. If W1 still reads heavy after its staging fixes, 5.8 is safe for highlights and is the fallback. 5.4 is the weakest option because it moves the hero frame furthest from its reviewed look, not because it buries it. My clipped shares differ from the critic's: in W1/W2, 0.29%/0.68% of pixels have every channel at 250 or above, and 0.45%/1.36% are above L* 90. No diffuse surface is in either."
+  }
+ },
+ {
+  "room": "K",
+  "critic": {
+   "findings": [
+    {
+     "id": "K1-01",
+     "frame": "K1",
+     "box": [
+      62,
+      295,
+      470,
+      640
+     ],
+     "kind": "staging",
+     "severity": "major",
+     "what": "The rebuilt sling chair is seen dead-on. Its left arm points straight at the lens, so that whole side collapses into one vertical post at x\u2248440-465. The sling reads as a flat cognac rectangle at L* 13-16 (+0.3), and the chair spans 42% of the frame width. The round-7 turn toward the lamp does not read: the chair faces the viewer, with the Core beside its left arm.",
+     "why_it_hurts": "It is the largest and darkest mass in the frame, and it shows the chair's least informative face. The new constant-radius bends are invisible on the near side, and the leather catches the Core only at grazing incidence. Every corner reference shows its chair as a lit three-quarter form (corner-04, -05, -01). A frontal block off to one side reads as coverage, not as a composed picture.",
+     "honest_fix": "Turn the chair about 30\u00b0 on its vertical axis so the seat faces the drum: the front swings toward the lamp and the camera sees a three-quarter. The far arm then reads in profile, the near arm sweeps toward the lens, and the sling turns into the Core's light (about cos 60\u00b0 instead of grazing, so 1-2 stops more on the leather). Re-run the clash check against the bookcase."
+    },
+    {
+     "id": "K1-02",
+     "frame": "K1",
+     "box": [
+      584,
+      314,
+      712,
+      402
+     ],
+     "kind": "composition",
+     "severity": "major",
+     "what": "The celadon planter makes three tangencies with the ball and the drum. Its rim (y\u2248322) sits level with the top of the ball (y\u2248318). The ball's left edge lands on the planter's right edge (about 5 px of overlap). The planter's left side (x\u2248599) runs 13 px inside the drum's left side (x\u2248586), and its foot is hidden behind the drum.",
+     "why_it_hurts": "All three tangencies sit on the product. The pot reads as standing on the drum beside the lamp, and the ball looks parked in the pot's corner. Half of the ball's outline sits against green glaze instead of the wall glow that sells a lit Core.",
+     "honest_fix": "Move the planter about 20 cm left, into the gap between the chair and the drum, against the back wall. Its body and foot then stand visibly on the floor, the trunk rises between chair and lamp, and the Core throws the leaf shadows over the chair. The ball should sit wholly against plain wall, at least 25 px clear of any pot edge."
+    },
+    {
+     "id": "K2-01",
+     "frame": "K2",
+     "box": [
+      0,
+      288,
+      122,
+      640
+     ],
+     "kind": "composition",
+     "severity": "major",
+     "what": "A heavily defocused object enters the left edge, cut by the frame. At the bottom left is a pale glossy curve (95th-percentile L* about 81 at -3.0), with a dark bar and a hot streak above it. Its blur of about 40 px puts it roughly 0.5 m from the lens; at f/5.6 and 80 mm, anything beyond about 1.3 m would be nearly sharp. So it is the reading chair's own oak arm and post.",
+     "why_it_hurts": "An unreadable object at the edge is the first thing a photo editor rejects. Its highlight is the brightest thing in the frame after the ball and its glow, and it pulls the eye off the Core. At about 12% of the width it is too small to read as a deliberate foreground and too big to ignore.",
+     "honest_fix": "Move the camera 8-10 cm sideways to the right (not a pan) and re-aim at the Core. Parallax shifts the arm, at 0.5 m, about 380 px left, but the Core, at 1.7 m, only about 110 px, so the arm leaves the frame. If you want the 'seen from the chair' device, commit to it instead: back off about 20 cm so a recognisable arm curve and leather fill about 20% of the left side."
+    },
+    {
+     "id": "K1-03",
+     "frame": "K1",
+     "box": [
+      785,
+      185,
+      960,
+      485
+     ],
+     "kind": "exposure",
+     "severity": "major",
+     "what": "The right wall within about 30 cm of the Core is a hot slab at L* 85-92 that runs off the right edge. At +0.3, 5.8% of the frame is above L* 85 (7.2% at +0.6), and 11-12.5% is above L* 75. At that level AgX bleaches the Dust light on the wall to cream (a* 3, b* 11).",
+     "why_it_hurts": "The largest bright area sits at the edge, so the eye leaves the frame instead of landing on the Core. The references keep 0-3.7% of pixels above L* 85, lamps included. The slab also erases the colour the lamp throws, which is the point of the frame.",
+     "honest_fix": "Lower it at the source by putting the Core 10-14 cm further from the right wall: swap the Core and the glasses on the book, or centre the book on the drum. By inverse square the nearest wall loses about 0.9-1.2 stops while the rest of the room barely changes, so the bright patch lands near L* 84 at +0.3 with the shadows untouched. Do K1-02 first, or the ball moves in front of the pot. Do not do this with exposure (see the exposure note)."
+    },
+    {
+     "id": "K2-02",
+     "frame": "K2",
+     "box": [
+      95,
+      458,
+      620,
+      640
+     ],
+     "kind": "product",
+     "severity": "major",
+     "what": "The book's face toward the lens is a uniform black slab (L* 0.1-0.8 on every rung, 385\u00d785 px right under the Core). The drum's front below it is equally black, so the lower ~28% of the frame is a void broken only by a thin lit crescent. That face cannot see the Core, which sits on the book, so no material change will lift it.",
+     "why_it_hurts": "The book stops reading as a book (no boards, no page block) and becomes a black plinth, so the lived-in prop turns into a display stand. The dead base also weighs the frame down, where the references keep detail in their dark furniture (corner-03's table front, corner-04's side table).",
+     "honest_fix": "Show less of the unlit face and more of the lit top. Use a thinner hardback, about 2.5-3 cm (a real reading book that still takes the 150 mm base). Raise the K2 camera about 15 cm (to about 1.15 m, about 20\u00b0 down) so the lit cover and the drum's lit top dominate and the unlit faces shrink to thin bands. Alternatively, raise the bottom edge to cut off the drum front, cutting through the drum's lit top rather than at its rim."
+    },
+    {
+     "id": "K1-04",
+     "frame": "K1",
+     "box": [
+      60,
+      596,
+      812,
+      640
+     ],
+     "kind": "composition",
+     "severity": "major",
+     "what": "Nothing in the corner is seen standing on the floor. The chair's front leather roll ends about 5 px above the bottom edge, a tangent. The drum is cut at y=640, and the planter's foot is hidden behind the drum. The top edge slices through the tree's canopy (x\u2248520-810), leaving only stems and a few lower leaves.",
+     "why_it_hurts": "Together with the known enso and branch cuts, every object touches an edge, on all four sides, so the frame reads as a crop out of a larger render. With the furniture's feet out of frame, the viewer cannot see that everything rests on something. The references show their chairs' and tables' feet on the floor.",
+     "honest_fix": "Pull the camera back about 0.5 m (or go to about 26 mm from the same spot), keeping the verticals straight. The chair's feet, the drum's base and the rug edge then sit on the floor with 30-40 px below them. The extra field also gives the canopy and the enso room."
+    },
+    {
+     "id": "K2-03",
+     "frame": "K2",
+     "box": [
+      430,
+      0,
+      946,
+      420
+     ],
+     "kind": "editorial",
+     "severity": "major",
+     "what": "K2 is near-monochrome amber. Its median chroma is 28, against 9-18 in the corner references. The wall reads C* 26-27, where the lamp-lit walls in corner-02 and corner-09 read C* 19-22. Wall, book and drum are all one ochre-brown, and only the pink base breaks it.",
+     "why_it_hurts": "Next to the references, the single colour is the plainest sign of a render. It also removes the separation between wall, book and drum, and gives the Dust colour nothing to read against.",
+     "honest_fix": "Two honest set changes. Bind the hardback in a muted cool cloth (teal or green linen), so one complementary note sits beside the pink base; it also matches the celadon pot in K1. Take the clay wall toward a putty around #BBB0A3 (C* about 7), which the Dust light would warm to about C* 20. If white balance may differ per room, about 2700 K for this room does a similar job. If 3000 K stays so that every Core's colour reads honestly, change the paint instead."
+    },
+    {
+     "id": "K1-05",
+     "frame": "K1",
+     "box": [
+      586,
+      452,
+      812,
+      640
+     ],
+     "kind": "product",
+     "severity": "minor",
+     "what": "The drum that carries the product has a front at L* 2, with no visible form or material. Between the book and the drum's rim is a thin bright pool at L* 90-99 (x 697-770, y 457-467), the second-brightest thing in the frame. A dark matte top 15-20 cm from the ball should be dimmer than that, so most of the pool is a glossy reflection.",
+     "why_it_hurts": "The hero's pedestal reads as a black cylinder with a glowing slot. Given the house rules, a viewer may suspect a hidden LED under the book, and the black drum merges with the dark chair in the bottom third.",
+     "honest_fix": "Give the drum a mid-to-light satin finish: oiled oak, ash or travertine, albedo about 0.2-0.35, roughness at least 0.4. Its window-facing front then holds about L* 10-18, and the lit top reads as a crescent of surface instead of a slot. Setting the book 5-8 cm back from the rim widens that crescent."
+    },
+    {
+     "id": "K2-04",
+     "frame": "K2",
+     "box": [
+      476,
+      352,
+      640,
+      440
+     ],
+     "kind": "physics",
+     "severity": "minor",
+     "what": "The glasses' right temple runs about 100 px past the book's edge. Its earpiece hangs in mid-air beyond the drum's outline, against the wall (tip at about 630, 433). The glasses must therefore be balancing on both rims and the other temple.",
+     "why_it_hurts": "The glasses look precarious, as if about to slide off. A floating earpiece is the kind of small detail that makes a close-up look staged by a computer.",
+     "honest_fix": "Rotate the glasses 20-25\u00b0 about the vertical so both earpieces land on the book, or let the overhanging temple rest on the drum top beside the book."
+    },
+    {
+     "id": "K1-06",
+     "frame": "K1",
+     "box": [
+      205,
+      296,
+      432,
+      312
+     ],
+     "kind": "staging",
+     "severity": "minor",
+     "what": "The new herringbone throw shows only as an 8-12 px grey-blue fold lying on the chair's top rail. No pattern or drape is visible, and it reads like a folded magazine.",
+     "why_it_hurts": "The one soft textile that would make the chair look used is lost, and the chair stays a hard leather block. In corner-04 the throw is draped where the light falls on it.",
+     "honest_fix": "Drape it over the chair's left arm toward the Core, with 30-40 cm hanging down the outside, so the lamp light rakes across the herringbone. This also breaks up the flat leather mass."
+    },
+    {
+     "id": "K2-05",
+     "frame": "K2",
+     "box": [
+      946,
+      0,
+      960,
+      640
+     ],
+     "kind": "composition",
+     "severity": "minor",
+     "what": "A cooler vertical sliver, 10-14 px wide, runs the full height of the right edge (b* falls from about 20 to 5-12). It is a wall corner or reveal just entering the frame.",
+     "why_it_hurts": "A sliver at the edge reads as a stray border, which is an untidy-edge fault.",
+     "honest_fix": "Re-check after the K2-01 camera move. Either clear it entirely or include at least 40 px so it reads as the corner. An 85 mm lens instead of 80 mm trims about 29 px per side."
+    },
+    {
+     "id": "K1-07",
+     "frame": "K1",
+     "box": [
+      290,
+      0,
+      960,
+      330
+     ],
+     "kind": "editorial",
+     "severity": "minor",
+     "what": "The lamp-lit clay walls render at C* 30-35 (b* 29-33), against C* 19-22 for the lamp-lit walls in corner-02 and corner-09. The frame's median chroma is 21, against 9-18. The blue-hour sky barely registers: shadow b* sits between -2.5 and +3.",
+     "why_it_hurts": "The frame still reads more orange than the references. That is down from e41's C* 44, but it is still the first colour difference at a glance, and there is none of the warm/cool split that dusk editorials use (corner-01).",
+     "honest_fix": "Use the same levers as K2-03: putty wall paint, or about 2700 K for this room if allowed. As a test, also raise the sky about 1 stop. The camera-facing shadows (far-left rug, chair front, drum front) then turn visibly cool, while the Core's wall stays several stops brighter, so the Core remains the main source."
+    },
+    {
+     "id": "K2-06",
+     "frame": "K2",
+     "box": [
+      640,
+      0,
+      946,
+      400
+     ],
+     "kind": "editorial",
+     "severity": "minor",
+     "what": "The right third is an empty gradient. With the tree out of frame and the chair reduced to a blur, nothing in K2 says reading corner.",
+     "why_it_hurts": "The detail shots in the references keep a trace of the room (corner-03's mirror and flowers, corner-09's curtain). Without one, K2 is a lamp on a book against a wall, which reads as a product shot.",
+     "honest_fix": "After the K1-02 and K2-01 moves, let a few of the tree's lower leaves or the celadon pot rim enter the top or left edge as a soft background note. Otherwise, decide that the right third is copy space for the site and keep it clean on purpose."
+    }
+   ],
+   "round7_check": "White balance 3000 K: landed, and better. K1's median chroma fell from 32 to 21, K2's from 40 to 28, and the back wall from C* 44 to 33-35. It is still about 1.5 times the lamp-lit references (C* 19-22); see K2-03 and K1-07.\nExplicit focus: landed. K1 is sharp front to back at 30 mm, and K2's ball rim, book edge and glasses are crisp at f/5.6. Side effect: the chair arm about 0.5 m from the lens becomes an unreadable blob at K2's left edge (K2-01).\nChair rebuild: partly landed. The left arm's constant-radius sweep reads, and the right post catches the Core's light cleanly on the lamp side (L* 6 on its left, 55 on its right). Grain and leather are not judgeable at 64 samples. The herringbone throw is only an 8 px grey fold on the top rail (K1-06), and the frontal view hides the bends on the near side.\nChair turned toward the lamp: the lighting relationship landed. The Core sits at the chair's left arm, and the post's shadow falls across the cushion. But the chair now faces the lens, with its left arm pointing straight at the camera, so the turn does not read and the chair has become a flat dark block. Better lighting logic than e41, worse form (K1-01).\nDrum at the chair's arm, Dust Core 26 cm from the right wall: the main ask landed. The light is no longer behind the chair, and the Core is plainly the corner's light source: the wall is brightest beside it, the plant and vase shadows fall up and to the left from it, and the post is lit on the lamp side. Only the dim sky also contributes. The cost is that the 26 cm puts 6-7% of the frame above L* 85 on the right wall (K1-03).\nHardback with reading glasses: landed in K1, where a pale monograph with glasses reads as lived in. In K2 the book's unlit face is a black slab (K2-02), and one temple hangs past the drum (K2-04).\nSlim glazed planter: the celadon glaze is a good cool note, but the placement did not land. The planter hides behind the drum and touches the ball at the rim and the edge (K1-02).\nClay walls (#C2A890): landed, and calmer than e41's salmon. Under the Dust light they still render ochre (C* 30-35).\nSkirting in the wall colour: landed. The base line is quiet on both walls; better.\nK2 rebuilt from K1's set (1.0 m, 16\u00b0 down, 80 mm, f/5.6): landed as a coherent, uncluttered product shot. It is better than e43: the whole base sits on the book and the big dark leaf is gone. But it has lost every trace of the room (K2-06) and inherits the black book face and drum (K2-02).",
+   "exposure": "K1: use +0.3. The median is L* 29.2, against roughly 24-36 in the corner references. The bright patch on the wall reads 90.4, and 5.8% of the frame is above L* 85. +0.6 adds only about 2.5 L* to the chair, while putting 7.2% of the frame above L* 85 (wall 91.9).\n\nDo not hold the patch below L* 85 with exposure. Near white, AgX gives only about 5 L* per stop (90.4 to 91.9 for +0.3), so reaching 85 takes about 1 stop less than +0.3. That drops the median to about 17 (where the curve gives about 12.7 L* per stop), the chair leather to about L* 5-7 and the books to about L* 1-2. That is darker than every corner reference except the wood-panelled corner-04. Instead, lower the patch at the source: move the Core 10-14 cm further from the right wall, which takes about 0.9-1.2 stops off the nearest wall (K1-03), and keep +0.3.\n\nK2: use -3.0. The median is 32.4. The wall 5-10 cm outside the ball reads 65.2 overall (68.8 on the left, 60.7 on the right). The top-right corner reads 22.7 and the bottom-right 9.6. At -1.65 the frame is far too hot (wall ring 79, median 51.4, 4% clipped), and at -3.4 the ring drops to 60.2. If you want the ring mid-band, -2.8 gives about 67-68 with a median about 35.\n\nThe far-corner target of 15-25 cannot be met at any rung. The top-left (59.9 at -3.0) is wall only about 25 cm from the ball, and the bottom-left is the out-of-focus chair arm (K2-01). That asymmetry is the light's real falloff, not an exposure fault.",
+   "editorial_verdict": "K1 has fixed the owner's complaint: the Dust Core sits at the chair's arm and is plainly the corner's main light, but as a composition it is now further from the references than e41, with a frontal, dark, bottom-cropped chair, a planter that touches the ball, a hot wall slab at the right edge and nothing seen standing on the floor (light at reference level, composition well short). K2 is the clearest, most honest view of the product so far, but an unreadable blur on the left edge, a black slab under the lamp where the book's face and the drum are, and an all-amber palette at twice the references' chroma keep it a tabletop product shot rather than an editorial detail. The single change that would move K1 most is turning the chair about 30\u00b0 to a three-quarter toward the lamp and pulling the camera back about 0.5 m so the chair, drum and planter stand on the floor inside the frame; for K2 it is moving the camera about 8-10 cm sideways to the right (not panning) until the out-of-focus chair arm leaves the left edge."
+  },
+  "skeptic": {
+   "verdicts": [
+    {
+     "id": "K1-01",
+     "verdict": "confirmed",
+     "reason": "Holds. The backrest's top edge is level (y\u2248301-303 from x 220 to 380), and the camera-right arm is end-on as a single post at x\u2248440-465. So the chair's axis is within a few degrees of the lens axis: frontal, not turned to the lamp. The leather measures L* 13.8 (back) and 14.9 (seat) at +0.3, and the chair spans x 62-470 (42.5%). Next to e41's three-quarter chair, it reads as a dark slab. A turn of about 30\u00b0 toward the drum is honest; check it against the bookcase."
+    },
+    {
+     "id": "K1-02",
+     "verdict": "confirmed",
+     "reason": "Holds. The planter rim at y\u2248322 is level with the ball's top (y\u2248319-322). The ball's dark rim overlaps the pot's right side by 5-7 px (8x crop). The pot's left side (x\u2248598) runs 11 px inside the drum's (x\u2248587). The pot's visible bottom ends exactly at the drum's top-left rim, so it can read as sitting on the drum. One overstatement: the green sits behind about a quarter of the ball's outline (its left side, y\u2248330-392), not half. The fix is right: move the pot left into the gap and keep the ball against plain wall."
+    },
+    {
+     "id": "K2-01",
+     "verdict": "confirmed",
+     "reason": "Holds. A pale glossy blur fills x 0-110, y 490-640 (p90 L* 71, max 86 at -3.0). Above it sits a dark rounded post with a hot streak (x 0-45, y 290-380). Only the ball and its wall glow are brighter. The depth-of-field figures check: focused at 1.7 m (80 mm, f/5.6), an object at 0.5 m blurs about 45 px. A 9 cm sideways move shifts 0.5 m by about 384 px and 1.7 m by about 113 px, so the object leaves the frame. Whatever it is, it is unreadable and pulls the eye into the corner."
+    },
+    {
+     "id": "K1-03",
+     "verdict": "confirmed",
+     "reason": "Holds, slightly overstated. At +0.3 the right wall (x\u2248810-960, y\u2248190-480) reads L* 85-94. It peaks at 93.6 near x 860 and is still 84-87 at the right edge. Excluding the ball, that puts 5.8% of the frame above 85 (7.2% at +0.6), against 0-3.7% in the references. It bleaches to cream (a* 3.2, b* 12.2). The peak sits 60-100 px right of the ball, not at the edge, so 'the eye leaves the frame' is overstated. But at 93 the wall leaves the clipped ball little separation on that side. Fixing it at the source is honest, and the inverse-square figure holds: (26/38)\u00b2 is about 1.1 stops."
+    },
+    {
+     "id": "K2-02",
+     "verdict": "confirmed",
+     "reason": "Holds. The book face reads median L* 0.8 at -1.65 and 0.1 at -3.0 and -3.4; the drum front reads 0.1-0.9. Apart from the left blur and the thin crescent, y\u2248458-640 is black. In K1 the same book reads as a book (pale cover, grey edge); in K2 it reads as a black plinth under the product. One reference claim is wrong: corner-04's side table body measures L* 2.4, as dark as ours (corner-03's table front is 7.6). A thinner book and a higher camera are both honest."
+    },
+    {
+     "id": "K1-04",
+     "verdict": "confirmed",
+     "reason": "Holds. The leather front roll ends at y\u2248635, a 5 px tangent with the bottom edge. The chair's legs and the drum's base fall below the frame, and the pot's foot is behind the drum, so no furniture is seen on the floor. e41 did show the drum base and the chair legs. Cutting a tall tree at the top is normal on its own, so the fault lies at the bottom edge. Pulling back or a wider lens fixes it and also gives the enso room."
+    },
+    {
+     "id": "K2-03",
+     "verdict": "confirmed",
+     "reason": "Holds, but on a corrected basis. Median C* is 28.3 against 9.3-18.1 in the references. Wall, book top (C* 38.5) and right third (C* 26) share one ochre hue; only the base (C* 43) and the white ball break it. The reference claim is wrong for corner-09: its lamp-side wall strip reads C* 32-49 and its shade 52, so this much wall saturation does occur in real photographs. The real fault is that K2 has no neutral or cool counterpoint, which also leaves the pink Dust base nothing to read against. The paint and book-cloth fixes are honest."
+    },
+    {
+     "id": "K1-05",
+     "verdict": "refuted",
+     "reason": "The pool (x\u2248700-780, y\u2248457-467, L* 97-99) sits directly under the ball and reads as lamp light on a lacquered top. A glossy highlight is plausible there: the ball is steep above and behind, the camera low in front, so the half-vector is about 20\u00b0 off normal. A near-black drum front is exactly what corner-04's drum table shows (body L* 2.4, the same as ours). The drum keeps its form through its sides (left L* 8-18, right 13-53 from the bright wall) and the rim highlight. The floor between them (L* 17) separates it from the chair, so they do not merge. A light satin drum is a taste change, not a fix."
+    },
+    {
+     "id": "K2-04",
+     "verdict": "refuted",
+     "reason": "The geometry is right, but the physics reading is not. The glasses stand on their rim bottoms near the book's front-right corner, with parallel temples running off two edges. The left temple drapes over the front edge. The right temple rests on the right edge where it crosses it, and only beyond that hangs free for about 11 cm. K1 shows the same pair draped over the book's west and south edges, which looks natural. Two rims plus two edge contacts is stable, so nothing is balancing. A temple hanging over an edge is an ordinary lived-in detail, not a sign of a render."
+    },
+    {
+     "id": "K1-06",
+     "verdict": "confirmed",
+     "reason": "Holds as a minor. The throw is an 8 px grey-blue band (y\u2248301-309, x 205-432) lying flat on the top rail, with no drape. It reads as a folded magazine, so the softening the round-7 throw was meant to bring does not show. Draping it over the lamp-side arm would also break up the end-on post from K1-01."
+    },
+    {
+     "id": "K2-05",
+     "verdict": "confirmed",
+     "reason": "Holds as a minor. A strip at x\u2248950-959 runs the full height with a sharp boundary. Its b* drops from 18.6 to 0-9 in rows 0-100 and from 22 to about 14.5 in rows 100-300. It is geometry, not noise, and shows as a thin grey border at 2x. Re-check after the K2-01 camera move."
+    },
+    {
+     "id": "K1-07",
+     "verdict": "refuted",
+     "reason": "The reference basis is wrong. corner-09's lamp-lit wall strip beside the shade reads C* 32-49, not 19-22, so K1's walls at C* 34-36 are within what lamp-lit walls really do. The frame median (C* 20.9) is about 3 above corner-04 (18.1), and far below e41 (32.1). K1 is not monochrome: a green pot and leaves, varied spines, cognac leather, the pink base, a cool rug (b* -2.1) and a lavender book edge (b* 5.7). Those already give a faint warm/cool split. Raising the sky a stop would add a second visible source, when the brief is that the Core is plainly the source."
+    },
+    {
+     "id": "K2-06",
+     "verdict": "refuted",
+     "reason": "The book and the reading glasses already say 'reading corner'. The right third is the Core's own falloff, from the ring at 65 down to 22.7 at the top-right, which is what a detail shot of a lamp is for. The critic itself offers keeping it as copy space, which makes it a choice, not a fault. Pushing leaves or a pot rim in at the edge would bring back the kind of edge intruder that K2-01 objects to and that e43's leaf was."
+    }
+   ],
+   "missed": [
+    "K1, minor tangent: the chair's top line meets the bookcase. Both post tops and the throw sit at y\u2248300-303, exactly on the lower edge of the bookcase's top board/cubby (y\u2248300) for x\u2248172-290, so the chair reads as slotted under the bookcase top. Any K1-01 turn or K1-04 pull-back should open a clear gap of at least 15-20 px. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e45/crops/rfk-k1-chairtop-bookcase-4x.png",
+    "K1, minor tangent: the book's right end (x\u2248814) lines up with the drum's right silhouette (x\u2248810) and pokes about 4 px past it. This happens right against the hottest wall, so the book's end and the drum's side read as one vertical edge. K1-03's 'centre the book on the drum' option cures it; re-check if only the Core is moved. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e45/crops/rfk-k1-drumright-4x.png"
+   ],
+   "exposure_view": "I agree with the critic on both frames.\n\n**K1: use +0.3.** Its median of 29.2 sits in the middle of the corner references (23.6-36.1; corner-04 is 15.4). Going to +0.6 gains only 2.6 L* on the leather (13.8 to 16.4) and 1.8 on the books. It raises the wall peak from 93.6 to 94.9 and the share of frame above L* 85 (excluding the ball) from 5.8% to 7.2%.\n\n**Do not hold the pool below L* 85 with exposure.** Near white, AgX moves only about 5 L* per stop, so it would take more than a stop under +0.3. That drops the median to about 16-17 and puts the leather in single digits. Lower it at the source instead (K1-03).\n\n**K2: use -3.0.** My measurements match the critic's to within 0.5 L*:\n- the wall 5-10 cm outside the ball reads 65.5 (left 69.0, right 60.9)\n- the top-right corner reads 22.7, the bottom-right 9.6 and the top-left 59.0\n- the median is 32.4\n\nAt -1.65 the frame is far too hot (ring 79, median 51.4). At -3.4 the ring falls to 60.5. -2.8 is a fine alternative if you want the ring in the middle of the band. The 15-25 corner target cannot be met on all four corners at once: the top-left is wall only about 25 cm from the ball, and the bottom-right is 9.6. Drop that target for K2, and re-meter after the K2-01 and K2-02 camera moves, which will shift the median.\n\n**Main check: the light is no longer behind the chair.** The Core sits beside the chair's lamp-side arm, unobstructed, and every shadow points back to it. The vase and branch shadows fall up and to the left on the wall. The tree's leaf shadows land on the back wall left of the trunk. A shadow crosses the backrest from the lamp side. The Core is plainly the corner's light source."
+  }
+ }
+]
