@@ -1,0 +1,363 @@
+{
+ "frame": "W2",
+ "critic": {
+  "findings": [
+   {
+    "id": "W2-01",
+    "box": [
+     530,
+     140,
+     695,
+     346
+    ],
+    "kind": "realism",
+    "severity": "blocker",
+    "what": "Through the lower sash, the house opposite is one flat navy plane (L* 20.0, sd 0.8, so no texture at all). It holds two cut-out windows with bright cyan frames and no reveal, sill, lintel, glazing bars or reflection. There is no ground line, no sky and nothing of the street. Its lit window is a separate problem (W2-02).",
+    "why_it_hurts": "This is the centre of interest and the most saturated area in the frame. A perfectly even colour field with cartoon windows reads at once as a painted backdrop. A real dusk view always shows masonry texture, depth in the reveals, glass mirroring the sky and warm pools from street light.",
+    "honest_fix": "Model the facade 10-14 m out as real masonry: London stock brick or painted stucco with a 2-4 mm normal/roughness map and 75 mm courses, 20-25 cm reveals with stone sills and lintels, and 2-over-2 sashes with real glass (it will mirror the sky gradient). Give one window a drawn curtain. If the street is at floor level, let the pavement edge or area railings show at the bottom of the sash. Optionally add one street lantern just out of frame (a real fitting with its own emitter, 2700-3000 K) for a warm falloff on the brick. If that is too much for this round, half-draw the sheers across the lower sash so the street reads only as blue through linen, as living-04 and living-01 do."
+   },
+   {
+    "id": "W2-02",
+    "box": [
+     538,
+     173,
+     591,
+     258
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "The neighbour's lit window is two flat white rectangles (L* 89, a* 0.1, b* 0.3, dead neutral) with nothing behind them: no ceiling, lamp, curtain or depth.",
+    "why_it_hurts": "It reads as a card stuck on the backdrop. A tungsten-lit room across the street, seen at a 3000 K balance, glows amber (b* +15 to +25), not white. If it is an emission plane, it also breaks 'real lights only'.",
+    "honest_fix": "Put a shallow room (2-3 m deep) behind it, lit by a real 2400-2700 K fitting (a fabric-shaded pendant or table lamp, 400-800 lm, with the shade visible) and hung with a sheer. The warm glow, the ceiling gradient and the parallax make it read as a window, and it is then a real lamp with an emitter in its fitting."
+   },
+   {
+    "id": "W2-03",
+    "box": [
+     0,
+     343,
+     318,
+     640
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "The cream boucle sofa renders as smooth foam. Its seat and back carry high-frequency texture energy of 1.0, against 2.9 for the walnut credenza side, which is further from the camera. There are no loops, no nap and no welts, and the Acid Core raking across the seat from 30 cm finds nothing to catch (see the stretched crop: perfectly smooth gradients).",
+    "why_it_hurts": "It is the nearest large surface and fills most of the left third. Boucle is the material that says 'designed interior' in the references (living-06); without it, the sofa reads as a CG primitive.",
+    "honest_fix": "Use a scanned boucle (loops 3-5 mm, 1.5-2 mm high) as true displacement on the seat and back tops, where the Acid light rakes across them, with a normal map elsewhere and a sheen lobe of about 0.4. Add welted seams along the cushion edges, a 1-2 cm crown and a slight sit-dip on the seats. Denoise with albedo and normal guides (prefilter 'accurate') so the loops survive, and check at 1600 that they resolve as 1-2 px grain."
+   },
+   {
+    "id": "W2-04",
+    "box": [
+     270,
+     428,
+     915,
+     640
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "The Beni-style rug is flat felt printed with crisp lines of near-constant width, at about 30% of the ground's luminance. It has no pile depth, no tufts, no lumpy surface and no curl; its only texture is the line edges. It covers about 30% of the frame.",
+    "why_it_hurts": "A Beni Ourain is a 2-3 cm shag whose lines are soft, wobbly and sunk into the pile, so a flat print reads as vinyl. The hard grid is also the highest-contrast pattern in the frame and competes with the Cores for attention.",
+    "honest_fix": "Give it pile: 15-20 mm displacement with \u00b14 mm lumpy variation over 10-20 cm, a tuft-scale normal map (5-8 mm) and sheen of about 0.4. Blur the pattern map by 4-6 mm, wobble the lines \u00b15 mm and vary their width from 15 to 30 mm. Lift one corner slightly. Editorially, choose a sparser, softer Beni, with lines every 40-60 cm at about 65% of the ground's value."
+   },
+   {
+    "id": "W2-05",
+    "box": [
+     690,
+     5,
+     792,
+     470
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "Both sheers read as reeded panels, not linen. Each 55 cm panel has 12 shallow 3 cm folds, so the right one (L* 74) is a regular 8 px rib with fine vertical streaks, like fluted glass or striped wallpaper. The left one (445-532, 15-448) is the same, in shadow. There is no fullness, no irregularity and no weave.",
+    "why_it_hurts": "They frame the focal window, and the right one is among the brightest planes in the frame. Fabric that does not drape is an instant giveaway.",
+    "honest_fix": "Rebuild each panel at 2-2.5x fullness: 6-8 folds at 8-12 cm pitch, depths of 6-10 cm randomised \u00b125%, folds opening slightly toward the hem, and a 1-2 cm break resting on the boards with no penetration. Add a 1 mm linen-slub normal map and translucency of about 0.45, so the Hemisphere glows through the fold edges of the right panel."
+   },
+   {
+    "id": "W2-06",
+    "box": [
+     128,
+     525,
+     216,
+     640
+    ],
+    "kind": "product",
+    "severity": "major",
+    "what": "The hero Acid Core sits 33\u00b0 off axis in the corner of the 24 mm frame, so its ball is drawn as an egg: the clipped area is 69x74 px with an axis ratio of 1.18 along the corner diagonal, matching the predicted 1.20. The mug stands in front of its base and hides about a third of it, and the mug itself is cut by the bottom edge. From 15-30 cm away, the Core floods the cream sofa lime (a* \u22125.7, b* +22).",
+    "why_it_hurts": "On a product page, the Core has to read as a sphere on its base. The stretch and the hidden base are what the owner and buyers will see first, and the brightest object sitting in the corner pulls the eye out of the frame.",
+    "honest_fix": "Move the Core to the table's far half, around (0.15, 0.10). From this camera that is about 20\u00b0 off axis, roughly 6% stretch, with the ball about 50 px. Move the books to the near-right spot where the Core stood, or they will block it from the camera. Clear the magazine and record from under the base, and stand the mug beside the bowl with its handle showing, so nothing is under or in front of the Core. Its spill then falls on the table and books first, and reaches the sofa as a softer wash."
+   },
+   {
+    "id": "W2-07",
+    "box": [
+     900,
+     232,
+     960,
+     640
+    ],
+    "kind": "editorial",
+    "severity": "major",
+    "what": "The right edge cuts three things: a 50 px sliver of the Tropos (the horn pod as a flat red slab on one post, above half a red cabinet), the credenza's corner and the end of the throw. Saturated red sits on the very edge, while the left half is crowded and the window sits off to the right (centre at u 612).",
+    "why_it_hurts": "Editors don't run frames with products cut by the edge or strong colour on it. A speaker reduced to an unidentifiable red sliver does the product harm, and the references are calm, mostly frontal compositions.",
+    "honest_fix": "Test two framings on the 64-spp sheet. (A) Yaw about 6-7\u00b0 toward the record wall, with the target near (\u22121.98, 0.25, 0.86). The window centres at about u 530, the Tropos stands whole at the right as a sculpture beside the chair and Hemisphere (as with the horn in living-01), and the blank front wall nearly leaves the frame. Check that the cabinet clears the edge and that the uplight can behind it stays out; slide the can 10 cm toward the room if it peeks in. (B) Shoot at 28 mm from 12-15 cm further back (x \u2248 2.08) with the same yaw. The sliver and the credenza corner leave the frame, and the front wall shrinks to about 16% of the width. Either way, the Core must move inward (W2-06)."
+   },
+   {
+    "id": "W2-08",
+    "box": [
+     538,
+     356,
+     680,
+     462
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "The column radiator is not plumbed: it has no flow or return pipes, no valves, no wall stays and no bleed valve. It simply stands against the wall on its two end feet.",
+    "why_it_hurts": "Everyone knows a radiator is piped, so without valves it reads as a prop, and it sits directly under the focal window.",
+    "honest_fix": "Add a TRV at the bottom-left end and a lockshield at the bottom-right, each on 15 mm pipe (copper, or painted to match) dropping through the boards in collars 6-8 cm off the wall. Add two wall stays under the top and a bleed valve at the top right. Use satin paint (roughness about 0.35) with a little grime at the column roots."
+   },
+   {
+    "id": "W2-09",
+    "box": [
+     110,
+     495,
+     470,
+     640
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The travertine slab reads as smooth salmon plaster: faint streaks only, with no pits, voids or bedding on the top or the edge.",
+    "why_it_hurts": "Pitting and bedding are what make travertine read as stone. As it is, it is a pink box filling the bottom centre, right under the brightest light in the frame.",
+    "honest_fix": "Use a real travertine: vein-cut on the sides, with open or part-filled 1-6 mm pits on the honed top, roughness about 0.4, and the pits rougher and darker. The low Core will then rake across the pits on the top."
+   },
+   {
+    "id": "W2-10",
+    "box": [
+     288,
+     485,
+     434,
+     592
+    ],
+    "kind": "editorial",
+    "severity": "minor",
+    "what": "Five art books of one trim size and thickness, with the same pale page blocks and plain boards, are stacked with token offsets. Beside them sit a plain matte bowl that takes no highlight from a lit ball 30 cm away, and a saturated violet magazine slab (270-352, 480-520) under the record.",
+    "why_it_hurts": "A stack that looks like a generator default reads as set dressing. AD coffee tables carry two or three chosen things that differ in size, colour and material.",
+    "honest_fix": "Use three books of different formats (about 31x24x3.5, 27x21x2 and 24x17x1.5 cm): one in dark cloth and one with a printed jacket, with page blocks that bulge slightly. Give the bowl a satin glaze (roughness about 0.25) so it catches the Core. Keep the record, but on a matte uncoated magazine with a photographic cover."
+   },
+   {
+    "id": "W2-11",
+    "box": [
+     0,
+     20,
+     192,
+     400
+    ],
+    "kind": "editorial",
+    "severity": "minor",
+    "what": "The front wall fills the upper-left fifth of the frame with nothing on it. The Ice Core and the window light it lavender (b* \u22129.6), while the walls around it read cream, so the eye lands on an empty violet plane.",
+    "why_it_hurts": "In the references, every wall in frame carries art, shelving or a material. A large blank, off-colour plane reads as unfinished.",
+    "honest_fix": "Framing A in W2-07 mostly removes it. Otherwise, hang a large work (about 90x120 cm, centred at 1.5 m) or a slim record ledge 40-60 cm from the corner. Its frame will catch warm light and break up the lavender field."
+   },
+   {
+    "id": "W2-12",
+    "box": [
+     526,
+     28,
+     700,
+     148
+    ],
+    "kind": "physics",
+    "severity": "minor",
+    "what": "The leaded transom, like the lower pane (which spans 0.004-1.096 m), is mounted proud of the 5 cm frame rather than inside it. The frame head and left jamb show through the coloured glass, so the top row of panes is two-tone and the left column striped, and the top lead line sits about 5 cm above the frame's inner edge. A 3-4 cm dark square sits in the top-left corner of the leaded panel (530-537, 54-60).",
+    "why_it_hurts": "Glazing sits in the frame's rebate. Seeing the frame behind the glass, plus a stray block in the corner, reads as planes laid over each other.",
+    "honest_fix": "Inset both glazings into the frame's clear opening, at mid-depth of the frame, with a bead or putty line. Make the leaded border came coincide with the frame's inner edge, and remove the corner block or join it properly."
+   },
+   {
+    "id": "W2-13",
+    "box": [
+     214,
+     170,
+     300,
+     300
+    ],
+    "kind": "editorial",
+    "severity": "minor",
+    "what": "The ink print is half hidden by the pachira, whose leaves cut across its right third. It hangs 60 cm above the Ice Core, so its bottom is washed cyan. The paper also carries a soft grey cloud around the stroke that reads as a stain or a denoiser smear.",
+    "why_it_hurts": "A stylist wouldn't let foliage cut across the art or a coloured lamp wash it, and at 1600 px the cloud will look like a rendering fault.",
+    "honest_fix": "Slide the planter 20 cm toward the window (it stays clear of the left sheer) or turn the plant, so leaves overlap the frame edge at most. If the cloud is part of the image, use a clean sheet, or a wash with hard tide-lines. Keep the Ice Core's pool on the wall below the frame, not on the paper."
+   },
+   {
+    "id": "W2-14",
+    "box": [
+     55,
+     343,
+     188,
+     470
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The cushion is a smooth slab of even thickness: no seam, no fabric texture, and no give where it leans on the back or meets the seat (HF energy 0.75).",
+    "why_it_hurts": "It is large and close to the camera, and it reads as foam board.",
+    "honest_fix": "Make it a feather cushion with a knife-edge seam, slightly dog-eared corners, a soft crease where it bends against the back and a dent where it meets the seat, in a linen or wool weave."
+   },
+   {
+    "id": "W2-15",
+    "box": [
+     526,
+     190,
+     700,
+     208
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The sash meeting rail is a 2 cm stick across the glass, 2-3 px tall, with no second sash behind it, no fastener and no lifts. The frame is only 5 cm wide and 7 cm deep, so the window looks flush with no reveal.",
+    "why_it_hurts": "A period sash has chunky joinery and brass hardware; this thin bar reads as a curtain wire.",
+    "honest_fix": "Model a double-hung sash: 4-5 cm meeting rails with the upper sash about 4 cm outside the lower, 6 cm stiles, a 9 cm bottom rail, a brass fitch fastener and two lifts. Set the frame in a plastered reveal 25-30 cm deep."
+   },
+   {
+    "id": "W2-16",
+    "box": [
+     310,
+     374,
+     390,
+     462
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The 'stone' planter reads as near-black ribbed fibre or wood staves. Although we look down on it at 9\u00b0, no soil or top-dressing shows at the rim.",
+    "why_it_hurts": "It doesn't read as stone, and the empty dark rim makes the plant look stuck in rather than planted.",
+    "honest_fix": "Use a honed limestone or basalt planter (matte, with faint speckle and tool marks), top-dressed with bark or moss, with the trunk flaring into it."
+   },
+   {
+    "id": "W2-17",
+    "box": [
+     568,
+     330,
+     588,
+     349
+    ],
+    "kind": "editorial",
+    "severity": "minor",
+    "what": "The Acid Core's reflection in the lower pane is correct physics, verified by projecting the mirrored Core. But it shows as a 14 px pale yellow-green ball sitting exactly on the bottom rail at the centre of the window.",
+    "why_it_hurts": "At that spot it reads as an object on the sill or a small moon, not a reflection.",
+    "honest_fix": "Leave it as it is honest, or settle it with the Core move in W2-06: from (0.15, 0.10), the reflection drops about 3.5 cm and the bottom rail hides most of it. Either way, confirm the pane is a two-surface glass BSDF, so the lit table's faint reflection sits around it and explains it."
+   },
+   {
+    "id": "W2-18",
+    "box": [
+     0,
+     100,
+     192,
+     345
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "On the dim walls and the ceiling, the colour varies in blotches 30-80 cm across, from violet to salmon. On the front wall below the rail, b* sd is 5.8 and a* sd 3.0 inside one flat patch, while L* sd is only 1.0. With chroma tripled, the walls look like camouflage (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e44/crops/chroma_boost.png).",
+    "why_it_hurts": "Real limewash clouding varies in value within one pigment's hue. Hue swings at constant value read as denoiser blotching.",
+    "honest_fix": "This should go with the decided relief change. On the 64-spp sheet, confirm that b* sd in a flat wall patch falls below about 2, and that the new \u00b16% clouding varies only in value, in the putty hue. Any hue blotching that survives is colour noise from coloured indirect light in the dim zones; the cure there is more samples for the final, not more material."
+   }
+  ],
+  "products_check": "ACID Core (coffee table): reads as a Core, and its colour shows honestly in the light it throws (lime-yellow on sofa and table; sofa a* \u22125.7, b* +22) and in its unclipped pale yellow-green reflection in the window. But the 24 mm corner draws the ball 18% oval (axis ratio 1.18), and the mug hides a third of its base (W2-06).\nICE Core (side table): reads, lit honestly: a clipped 24 px ball on a saturated blue base, with a cyan pool on the wall, print and lower leaves (a* \u221211.5, b* \u221228.5). It is small at 4.3 m, and its pool is the most saturated colour in the room, washing the print (W2-13).\nHEMISPHERE (Fog): reads as a pendant on a straight cord, and its light is honest: a scallop on the wall beside the dome at L* 82, and rug ground at L* 68 at 0.5-1.1 m from its nadir, falling to 49 at 2.4-2.8 m. But clipped, and seen only 7.8\u00b0 from below, it reads as a generic opal-glass shade under a black cap; nothing says cast clear acrylic.\nTROPOS (Ember): a 50 px sliver at the right edge: the horn pod is a flat red slab on one post, over half a red cabinet with its woofer. It is not identifiable as Tropos. Its red spill on the rug by the chair is honest (W2-07).",
+  "editorial_verdict": "An AD or Elle Decoration photo editor would not run W2 as it stands. The references are calm, mostly frontal frames built on one dominant light, a restrained palette and tactile materials (living-06's walnut and boucle, living-04's plaster and fir, living-01's stone with the horn as sculpture). W2 is an oblique 24 mm survey of everything in the room: crowded on the left, products cut at the right edge and in the bottom-left corner, a blank lavender wall, and every surface CG-clean. The two changes that would move it furthest are, first, a material pass on the big planes (real boucle, a deep-pile Beni, full linen sheers, pitted travertine) plus a real street in the window; second, a recompose and edit: yaw about 6-7\u00b0 toward the record wall so the window centres and the Tropos stands whole beside the chair and Hemisphere, bring the Acid Core in from the corner, and pare the coffee table to three chosen things. Keep the lived-in cues (the record on the table, the mug, the throw, a book left open), just placed with intent.",
+  "white_balance": "Yes, 3000 K reads better here. Measured on both PNGs, the surfaces the 2700 K Hemisphere lights read warm-neutral at 3000 K (wall beside the dome L* 82, C* 8.8; right sheer C* 10.2; radiator C* 13.5) instead of peach at 3400 K (C* 12.6, 14.3 and 20.3). The oak and leather stay warm, and the street deepens from b* \u221213.7 to \u221219.4, giving the tungsten-balanced dusk split editorial photographers use. Mean chroma drops from 20.8 to 16.7, which is calmer and nearer the references. What 3000 K costs: the cool-lit front wall tips lavender (b* \u22129.6 vs \u22121.7) and the visible ceiling goes cool (\u22122.6 vs +5.3); the Acid's spill on the sofa slides from yellow (hue 97\u00b0) to chartreuse (104\u00b0, a* \u22125.7); and the neighbour's lit window goes dead neutral (b* 0.3). None of these argues for going back. The lavender wall is a question of what hangs on it and how much of it is in frame (W2-11, W2-07). The chartreuse is the honest colour of the Acid's 4000 K LED behind pale-yellow acrylic at this balance. The neighbour's window needs a warmer real lamp anyway (W2-02). Side-by-side comparison: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e44/crops/wb_side.png",
+  "overall": "No: a careful viewer would call this a render within seconds, but not because of the light. The light is largely honest and well judged, with believable falloffs, a correct Acid reflection in the glass and a plausible late-blue-hour balance. What gives it away is surface and set: the boucle sofa, the Beni rug, the sheers and the travertine are all CG-clean, and the focal window shows a flat navy backdrop with cartoon windows and a white card for a lit room."
+ },
+ "skeptic": {
+  "verdicts": [
+   {
+    "id": "W2-01",
+    "verdict": "confirmed",
+    "reason": "Holds. Plain facade patches measure L* 19.8-21.0 with sd 0.3-0.5 and only a 1.2 L* drift from top to bottom; there is no texture, ground line or sky, and it reads as a painted backdrop at the focal point. Some details are overstated: both windows have glazing bars (one bar in the lit window, two in the dark one) and a projecting bottom sill member; the frames are mid-blue (b* -26 to -42), not cyan; and the facade (C* 20) is not the most saturated area, since the Tropos is C* 51-58 and the Ice wash C* 30. For the fix: the shot file puts the facade 7 m from the window (x -9.25), not 10-14 m, and its albedo is a warm taupe (#5E574F). The navy comes entirely from the 0.04 sky at 3000 K, so masonry, reveals and a warm street lantern all work at the current distance. The alternative of 'half-drawing the sheers across the lower sash' is not possible: the sheers hang from the 2.87 m rod and would cover the transom as well."
+   },
+   {
+    "id": "W2-02",
+    "verdict": "confirmed",
+    "reason": "Holds, and the fix needs one change. Inside the panes the window is a flat plateau at L* 92 (sd about 0), brighter than any lit surface in our own room. Because AgX has already desaturated it, the move from 3400 K to 3000 K shifted its b* by only 3 (+2.2 to -0.8), against 4-7 on the mid-tones. A warmer emitter at this brightness would still render white. The window has to come down into the room's range (about L* 55-75) before any warmth or depth can show. The second lit window [3,1] has the same problem behind the transom (see missed)."
+   },
+   {
+    "id": "W2-03",
+    "verdict": "confirmed",
+    "reason": "Holds. A 20x high-pass of the sofa (crops/v_sofa_hp.png) shows no grain at all on the seats, the back or the cushion, only soft low-frequency mottling: HF energy is 0.7 on the sofa back and 0.16 on the cushion. Before remodelling, look at the un-denoised pass. The shot asks for a 'boucle_sofa', so the single denoise may be erasing a boucle normal that already exists; the same check applies to the rug's bump 0.8."
+   },
+   {
+    "id": "W2-04",
+    "verdict": "confirmed",
+    "reason": "Holds on the main point: the rug has no pile, and the chair's shadows fall on it crisp and clean, as they would on a hard floor. The lines sit at 30-38% of the ground's luminance (Y 9-13% against 30-35%). One detail is wrong: the lines are not crisp or constant in width. They taper, wobble slightly and have soft 2 px edges. 'Lift one corner' is a doubtful fix, because stylists flatten rugs and a curl reads as untidy rather than real."
+   },
+   {
+    "id": "W2-05",
+    "verdict": "confirmed",
+    "reason": "Holds. The shot file confirms 12 folds of 3 cm depth on each 0.55 m panel (translucent 0.75). The lit right sheer reads as a reeded or wood-grain panel of fine vertical streaks with no drape, and the left sheer repeats it in shadow."
+   },
+   {
+    "id": "W2-06",
+    "verdict": "confirmed",
+    "reason": "Holds. I measured the clipped ball at 69 x 75-80 px with an axis ratio of 1.18, about 32 degrees off the level optical axis. The mug hides roughly the lower-right 40% of the base and is itself cut by the bottom edge. Two small slips: the Core is about 45 cm from the sofa front, not 15-30 cm; and the magazine and record are about 70 cm from the current base, so 'clear them from under the base' only applies at the proposed (0.15, 0.10) spot, where they would indeed sit."
+   },
+   {
+    "id": "W2-07",
+    "verdict": "confirmed",
+    "reason": "Mostly holds: the saturated red sliver on the edge pulls the eye out of the frame and shows the product poorly. Corrections: the throw is not cut (it ends at about u 890), and the woofer is visible, so the sliver does read as a speaker. 'Editors don't run frames with products cut by the edge or strong colour on it' is contradicted by the references: living-03's purple screens and living-04's painting are cut at the right edge, and living-06's chaise is cut too. My geometry for framing A agrees: the window centre lands at about u 529 and the Tropos clears the edge by 3-4 degrees. But A pushes the Acid Core out to about u 68, so W2-06 is required, not optional. The uplight can lands within about 0.1 degree of the edge, though by my ray check the credenza top hides it. Framing B only works at the current yaw (its 16% front-wall figure matches that). With A's 7-degree yaw at 28 mm, the Tropos centre sits at about 31 degrees against a 32.7-degree half-FOV and would be cut in half. B also brings the chair and throw within about 1-2 degrees of the right edge, so check it after the chair's 20 cm move."
+   },
+   {
+    "id": "W2-08",
+    "verdict": "confirmed",
+    "reason": "Holds. At 5x there are no valves, tails or pipes at either end, and the radiator simply stands on its two end columns under the focal window. I would rate it minor rather than major: valves would be 8-12 px features in the shadowed bottom corners."
+   },
+   {
+    "id": "W2-09",
+    "verdict": "refuted",
+    "reason": "The description is right (smooth, faint streaks, no pits) but the harm is not. Filled and honed travertine, the normal finish for a coffee table, looks exactly like this: smooth, with faint bedding streaks, which the high-pass shows on both the top and the front. The salmon colour is warm room light on a pale stone. A careful viewer sees a plausible honed stone or plaster block, not a fault. Open pits are a style option and would be only 1-3 px of speckle even at 1600."
+   },
+   {
+    "id": "W2-10",
+    "verdict": "confirmed",
+    "reason": "Holds for the books. Five identical trim sizes, identical dark boards and identical pale page blocks read as prop books. The other two points are taste: a matte stoneware bowl correctly takes no highlight, and the violet magazine is a colour choice, not an error."
+   },
+   {
+    "id": "W2-11",
+    "verdict": "refuted",
+    "reason": "The premise is false. Blank walls are common in the references: living-06's entire left wall is bare plaster, and living-04 and living-01 are largely bare. The lavender is the honest light of the Ice Core and the sky at 3000 K, which the critic's own white-balance view accepts. The wall is dim (L* 43), so the eye does not land there. The only real fault on that wall is the hue blotching, which W2-18 covers."
+   },
+   {
+    "id": "W2-12",
+    "verdict": "confirmed",
+    "reason": "Holds for the leaded light. Each top-row pane has an upper band about 17 px (roughly 11 cm) tall that is brighter (L* 26-32 through amber, against L* 16 below), where the frame head shows through the glass. The left jamb shows through the left column, and the dark block sits at (530-537, 54-60). The lower pane does not have the problem: all four of its edges pass from frame to facade within 2 px, so only the transom needs re-seating. The white in the top-right panes is not the frame. It is the neighbour's second lit window (see missed)."
+   },
+   {
+    "id": "W2-13",
+    "verdict": "refuted",
+    "reason": "Overstated. The leaves cover only the right edge of the print (from about u 282-290 to 298 on a print spanning u 216-298), roughly a sixth of it, not half or a third, and the stroke is clear of them. The 'cloud' is part of the artwork: the W1 canvas (e40/w1+0.7.png) has the same soft wash around its stroke, so it is not a denoiser smear. The cyan at the bottom of the paper (b* -18, against +3 at the top) is the Ice Core's honest light from about 25 cm below. Foliage overlapping the edge of a print is normal editorial layering and reads as lived-in."
+   },
+   {
+    "id": "W2-14",
+    "verdict": "confirmed",
+    "reason": "Holds as minor. The shape reads as a cushion (tapered edges, fuller middle), so 'foam board' is overstated. But it has no weave at all (HF 0.16, the smoothest surface in the frame after the walls) and no compression where it meets the seat or the back. It belongs in the same soft-goods pass as W2-03."
+   },
+   {
+    "id": "W2-15",
+    "verdict": "confirmed",
+    "reason": "Holds as minor, but the measurement is wrong. The bar is about 5 px, roughly 3.3 cm (above half-height on rows 197-202), not 2-3 px or 2 cm, and it reads as a glazing bar, not a curtain wire. What does show is a flat 5 cm frame with no reveal at the head or jambs, no sash offset or hardware, and no transom rail (see missed)."
+   },
+   {
+    "id": "W2-16",
+    "verdict": "refuted",
+    "reason": "A careful viewer would not notice. The planter reads as a plausible dark fluted planter; that the file calls it stone is invisible in the picture. The rim opening is only about 8 px tall at 960, and it is dark, which is consistent with soil in shadow at this light level. Nothing reads as 'stuck in'."
+   },
+   {
+    "id": "W2-17",
+    "verdict": "confirmed",
+    "reason": "Holds as minor. The reflection is a clipped disc (L* 94) about 14 px across whose bottom sits on the rail (v 344, rail top at 345). The rest of the pane is uniform (L* 19.5-20.2, sd 0.2-0.3), so nothing marks it as a reflection, and it reads as a small lamp on the sill. Moving the Core as in W2-06 is the right cure."
+   },
+   {
+    "id": "W2-18",
+    "verdict": "confirmed",
+    "reason": "The blotching is real, but the metric is wrong. Most of the b* sd of 6.0 on the front wall is a smooth, physical gradient between the Ice Core and sky on one side and the warm lamps on the other. After removing a quadratic trend, the residual is b* 1.65, a* 1.30 and L* 0.78; that residual is the blotching (crops/v_wall_dev_Lab.png). A raw 'sd < 2' test would fail even on a perfect wall, so test the detrended residual instead, aiming below about 0.8. Hue swinging at constant value is just as well explained by coloured lamps from different directions striking large-scale relief as by denoiser chroma noise. Check the noisy pass, and expect the relief change to remove most of it."
+   }
+  ],
+  "missed": [
+   "Window, box [526,128,700,150]: there is no transom rail. The leaded light's bottom lead (v about 139) rests directly on the lower glass, and the facade runs on unbroken across the joint. The leaded panel also overhangs the lower opening by about 9 px (roughly 6 cm) on the left: the panel edge is at u about 530, the opening at u about 539. The leaded light has nothing to sit in. A 5-7 cm transom bar with both glazings seated in it fixes this and also removes the W2-12 show-through. Crop: crops/v_transbot.png.",
+   "Transom top-right panes, box [655,45,692,100]: the neighbour's second lit window ([3,1] in the facade spec) sits directly behind them. It shows as a clipped flat white field, L* 94 behind the clear pane and L* 84 behind the green one, covering 988 px above L* 85, more than the Hemisphere dome's 676 px. At night these two panes read as glowing glass. Either unlight [3,1] or give it the same dimmer, warmer room proposed for W2-02.",
+   "Product hierarchy, whole frame: the two neighbour windows together cover about 3,750 px above L* 85. That outshines both the Hemisphere (about 680 px) and the Ice Core (about 410 px); only the Acid is brighter. On a lamp maker's page, a stranger's windows are the second-brightest light in the frame. That, more than realism, is the strongest reason to dim them."
+  ],
+  "views": "Editorial verdict: I agree that an editor would not run W2 as it stands, and with the two levers the critic names, but I would order them differently. The window comes first: it is the focal point and the cheapest big gain (a textured facade with reveals, a transom rail, dimmer and warmer lit windows, or simply sheers drawn full height). The soft goods come second (boucle, pile, full sheers), after checking whether the single denoise is erasing texture the materials already have. Moving the Acid Core comes third. Several of the critic's supporting claims fail against its own references. They are not mostly frontal: living-01 and living-02 are oblique wide views. Blank walls are common in them (living-06, -04, -01). Objects and strong colour are cut at the edges (living-03, -04, -06). So the recompose is justified by the stretched Acid Core and the Tropos sliver, not by a rule, and 'pare the table to three things' is taste.\n\nWhite balance: I agree, and it is already decided. The critic's numbers reproduce: mean C* 20.8 -> 16.7, street b* -13.6 -> -19.3, wall by the dome C* 16.0 -> 11.6, front wall b* -1.2 -> -9.1. One correction: the neighbour's window is neutral because AgX has desaturated its L* 92 highlight, not because of the white balance. Its b* moved only 3 between the two balances, so a warmer lamp alone will not make it read amber; it has to be dimmed as well.\n\nMy crops are the v_*.png files in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e44/crops/. I also left three measuring files (crop.py, lab.py and H.npy) in a new folder, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e44v/. That is outside the crops folder you allowed; it can be deleted. Nothing else was written, and no existing file was touched."
+ }
+}
