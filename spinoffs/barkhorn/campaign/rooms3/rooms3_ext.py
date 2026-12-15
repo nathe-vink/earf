@@ -1167,8 +1167,9 @@ def arm_throw(bpy, name, p, kit):
             for lp, (a_, b_) in zip(f.loops, [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]):
                 lp[uvl].uv = (a_ / nu * s_all * 1.6, b_ / nv * L * 1.6)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    o = obj(bpy, name, bm, mat(bpy, name + '-weave', image=os.path.join(TEX, p.get('image', 'kilim') + '.jpg'), rough=0.85, sheen=0.4,
-                                 noise_bump=0.2))
+    _wm = mat(bpy, name + '-wool', p['color'], 0.9, sheen=0.5, noise_bump=0.35) if p.get('color') else None   # editorial: plain wool
+    o = obj(bpy, name, bm, _wm or mat(bpy, name + '-weave', image=os.path.join(TEX, p.get('image', 'kilim') + '.jpg'), rough=0.85, sheen=0.4,
+                                       noise_bump=0.2))
     sol = o.modifiers.new('cloth', 'SOLIDIFY'); sol.thickness = t; sol.offset = 0.0
     o.matrix_world = Matrix.Translation(Vector(p['position'])) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z')
     return [o]
@@ -1491,3 +1492,13 @@ def art_books(bpy, name, p, kit):
             q.matrix_world = Matrix.Translation(Vector(p['position']) + Vector((dx, dy, z))) @ Matrix.Rotation(a, 4, 'Z') @ q.matrix_world
         objs += [o, o2]; z += t + 0.0004; pw, pd = w, d
     return objs
+
+
+def drum_table(bpy, name, p, kit):
+    """A small drum side table in oxblood lacquer (the corner's references): a cylinder `r` x `h` with softly rounded
+    top and foot edges and a 15 mm shadow recess at the foot. `position` [x, y, z] its foot."""
+    r, h = p.get('r', 0.22), p.get('h', 0.52); e = 0.008
+    prof = [(0.0, 0.0), (r - 0.02, 0.0), (r - 0.02, 0.015), (r - e, 0.015), (r, 0.015 + e), (r, h - e), (r - e * 0.3, h - e * 0.3), (r - e, h), (0.0, h)]
+    bm = bmesh.new(); _lathe(bm, prof, seg=96)
+    m = mat(bpy, name + '-lacquer', p.get('color', '#4A1D18'), 0.28, coat=0.7)
+    o = obj(bpy, name, bm, m); o.location = Vector(p['position']); return [o]

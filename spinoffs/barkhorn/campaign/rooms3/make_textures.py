@@ -394,23 +394,35 @@ def beni(name='rug-beni', W=1536, H=2048, seed=71):
     Image.fromarray((np.clip(pile, 0, 1) * 255).astype(np.uint8)).save(os.path.join(OUT, name + '_h.png'))
 
 
-def canvas(name='canvas', W=1260, H=1720, seed=81):           # portrait (on the window wall)
+def canvas(name='canvas', W=1260, H=1720, seed=81, mode='stroke'):           # portrait (on the window wall)
     """One large abstract painting, invented: earthy washes (ochre, umber, a pale putty, a dusty terracotta) laid in broad
     soft fields that bleed into each other, the raw canvas showing at the edges, and one dark brushed gesture."""
     rnd = np.random.RandomState(seed); R = random.Random(seed)
     yy, xx = np.mgrid[0:H, 0:W].astype(float)
     img = np.ones((H, W, 3)) * hexrgb('#E2D8C6')[None, None, :]
-    for col, cx, cy, rx, ry, a in [('#C29A5C', 0.30, 0.50, 0.42, 0.55, 0.95), ('#7E5C40', 0.72, 0.36, 0.34, 0.38, 0.85),
-                                   ('#A9654A', 0.52, 0.82, 0.40, 0.22, 0.8), ('#D9CCB2', 0.84, 0.76, 0.22, 0.30, 0.9)]:
+    fields = [('#C29A5C', 0.30, 0.50, 0.42, 0.55, 0.95), ('#7E5C40', 0.72, 0.36, 0.34, 0.38, 0.85),
+              ('#A9654A', 0.52, 0.82, 0.40, 0.22, 0.8), ('#D9CCB2', 0.84, 0.76, 0.22, 0.30, 0.9)]
+    if seed != 81:                                        # each painting its own layout (nothing duplicated)
+        R.shuffle(fields)
+        fields = [(c, R.uniform(0.15, 0.85), R.uniform(0.15, 0.85), rx * R.uniform(0.8, 1.3), ry * R.uniform(0.8, 1.3), a) for c, _, _, rx, ry, a in fields]
+    for col, cx, cy, rx, ry, a in fields:
         edge = noise((H, W), 4, rnd) * 0.6
         f = np.clip(1.6 - np.sqrt(((xx / W - cx) / rx) ** 2 + ((yy / H - cy) / ry) ** 2) - edge, 0, 1) ** 0.8
         img = img * (1 - a * f[..., None]) + hexrgb(col)[None, None, :] * a * f[..., None]
     img *= (0.94 + 0.08 * noise((H, W), 12, rnd))[..., None]                  # the wash's own unevenness
     # one dark gesture: a loaded brush dragged in an arc, its edge dry-broken
-    t = np.linspace(0, 1, 400); px = (0.18 + 0.62 * t) * W; py = (0.30 + 0.42 * t - 0.12 * np.sin(np.pi * t * 1.6)) * H
+    t = np.linspace(0, 1, 400)
+    if mode == 'enso':                                    # a single brushed circle, left open
+        a0 = R.uniform(0, 2 * np.pi); ang = a0 + t * 2 * np.pi * 0.88; rr = 0.30 * min(W, H)
+        px = W * 0.5 + rr * np.cos(ang); py = H * 0.47 + rr * np.sin(ang)
+    elif seed != 81:                                      # a long low sweep, its own curve
+        a_, b_, c_, d_, e_ = R.uniform(0.10, 0.2), R.uniform(0.6, 0.75), R.uniform(0.35, 0.6), R.uniform(-0.25, 0.25), R.uniform(0.05, 0.15)
+        px = (a_ + b_ * t) * W; py = (c_ + d_ * t - e_ * np.sin(np.pi * t * R.uniform(0.8, 1.6))) * H
+    else:
+        px = (0.18 + 0.62 * t) * W; py = (0.30 + 0.42 * t - 0.12 * np.sin(np.pi * t * 1.6)) * H
     ges = np.zeros((H, W))
     for k in range(len(t)):
-        w_ = 60 * (1 - 0.8 * t[k]) ** 0.7 + 8
+        w_ = (60 * (1 - 0.8 * t[k]) ** 0.7 + 8) * (min(W, H) / 1260.0) * (0.7 if mode == 'enso' else 1.0)
         x0, x1 = int(max(px[k] - w_, 0)), int(min(px[k] + w_, W)); y0, y1 = int(max(py[k] - w_, 0)), int(min(py[k] + w_, H))
         dd = np.sqrt((xx[y0:y1, x0:x1] - px[k]) ** 2 + (yy[y0:y1, x0:x1] - py[k]) ** 2)
         ges[y0:y1, x0:x1] = np.maximum(ges[y0:y1, x0:x1], np.clip(1.3 - dd / w_, 0, 1))
@@ -425,6 +437,16 @@ def canvas(name='canvas', W=1260, H=1720, seed=81):           # portrait (on the
     weave = ((np.sin(xx * 1.9) * np.sin(yy * 1.9)) * 4)[..., None]            # the canvas's tooth
     img = np.clip(img + weave + (noise((H, W), 300, rnd, 1)[..., None] - 0.5) * 10, 0, 255).astype(np.uint8)
     Image.fromarray(img).save(os.path.join(OUT, name + '.jpg'), quality=92)
+
+
+def canvas_w1():
+    """W1's painting set into the built-in's wide bay (landscape), the same hand at another seed."""
+    canvas('canvas-w1', W=1800, H=1200, seed=93)
+
+
+def canvas_k():
+    """The corner's smaller framed abstract (portrait), another seed."""
+    canvas('canvas-k', W=1100, H=1500, seed=104, mode='enso')
 
 
 if __name__ == '__main__':
