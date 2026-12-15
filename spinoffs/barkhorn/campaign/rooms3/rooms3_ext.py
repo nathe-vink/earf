@@ -1107,6 +1107,7 @@ def split_passes(bpy, name, p, kit):
     out = p['ml_out']
 
     def _save(scene, *a):                  # after the render: every pass, as a multilayer EXR, beside the engine's file
+        bpy.app.handlers.render_post.remove(_save)   # once: the mask and swatch renders after it must not overwrite it
         ims = scene.render.image_settings; keep = (ims.media_type, ims.file_format, ims.color_depth)
         ims.media_type = 'MULTI_LAYER_IMAGE'; ims.file_format = 'OPEN_EXR_MULTILAYER'; ims.color_depth = '32'   # Blender 5: multilayer
         bpy.data.images['Render Result'].save_render(out, scene=scene)

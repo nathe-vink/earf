@@ -5,6 +5,9 @@ weights: equal samples), then OpenImageDenoise runs on the average with the aver
 compositor. Out: a scene-linear EXR like the engine's, for tone_exr.py.
 
     python3.11 merge_denoise.py OUT.exr PASS1.ml.exr PASS2.ml.exr [...]   (--raw also writes OUT.raw.exr, undenoised)
+
+A pass given as a plain EXR (the engine's own file, no '.ml.' in its name) adds its beauty only; the albedo and normal
+are then averaged over the multilayer passes alone (15 Dec: a mask render had overwritten pass 1's multilayer).
 """
 import sys
 import bpy
@@ -24,7 +27,7 @@ def main(argv):
     out, ins = argv[0], argv[1:]
     sc = bpy.context.scene
     imgs = [bpy.data.images.load(p) for p in ins]
-    w, h = exr_size(ins[0])                   # a multilayer image reports 0 x 0 to the API: read its header
+    w, h = exr_size(next(p for p in ins if '.ml.' in p))                   # a multilayer image reports 0 x 0 to the API: read its header
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, h, 100
     sc.render.engine = 'CYCLES'; sc.cycles.samples = 1; sc.cycles.device = 'CPU'
     for o in list(sc.objects):
@@ -37,15 +40,23 @@ def main(argv):
         n = nt.nodes.new('CompositorNodeImage'); n.image = im; nodes.append(n)
     print('PASSES', [s.name for s in nodes[0].outputs])
 
-    def avg(sock):
-        acc = nodes[0].outputs[sock]
-        for k, n in enumerate(nodes[1:], start=2):
+    def avg(sock, ns):
+        acc = ns[0].outputs[sock]
+        for k, n in enumerate(ns[1:], start=2):
             m = nt.nodes.new('ShaderNodeMix'); m.data_type = 'RGBA'; m.blend_type = 'MIX'
             m.inputs['Factor'].default_value = 1.0 / k                  # running mean: acc + (x - acc) / k
             nt.links.new(acc, m.inputs['A']); nt.links.new(n.outputs[sock], m.inputs['B']); acc = m.outputs['Result']
         return acc
-    beauty = avg('Image' if 'Image' in nodes[0].outputs else 'Combined')
-    alb, nrm = avg('Denoising Albedo'), avg('Denoising Normal')
+    sockets = [(n, 'Image' if 'Image' in n.outputs else 'Combined') for n in nodes]
+    acc = sockets[0][0].outputs[sockets[0][1]]
+    for k, (n, so) in enumerate(sockets[1:], start=2):
+        m = nt.nodes.new('ShaderNodeMix'); m.data_type = 'RGBA'; m.blend_type = 'MIX'
+        m.inputs['Factor'].default_value = 1.0 / k
+        nt.links.new(acc, m.inputs['A']); nt.links.new(n.outputs[so], m.inputs['B']); acc = m.outputs['Result']
+    beauty = acc
+    ml = [n for n, p in zip(nodes, ins) if '.ml.' in p]
+    print('BEAUTY', ins, 'ALBEDO/NORMAL', [p for p in ins if '.ml.' in p])
+    alb, nrm = avg('Denoising Albedo', ml), avg('Denoising Normal', ml)
     dn = nt.nodes.new('CompositorNodeDenoise')
     for k, v in (('prefilter', 'ACCURATE'), ('quality', 'HIGH')):
         if hasattr(dn, k):
