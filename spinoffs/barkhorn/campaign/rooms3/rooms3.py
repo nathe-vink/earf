@@ -259,7 +259,8 @@ def speakers_room():
           {'kind': 'kit', 'shape': 'ext', 'path': LIV, 'fn': 'water_glass', 'profile': [[0, 0], [0.034, 0], [0.036, 0.005], [0.037, 0.085]],
            'wall': 0.0032, 'base': 0.014, 'fill': 0.035, 'meniscus': 0.0012, 'segments': 96, 'position': [tx + 0.26, ty + 0.18, T + 0.0005],
            'ior': 1.36, 'color': '#A65812'},
-          ext('candle', position=[tx + 0.47, ty + 0.05, T + 0.0005], r=0.034, h=0.085, lit=False),   # round 5: 26 cm from the Core, blown out
+          ext('candle', position=[tx + 0.165, ty + 0.20, T + 0.0005], r=0.034, h=0.085, lit=False),   # round 5: blown out, between the books and the
+          # glass (2-3 cm from each), 40 cm from the Core: in W2 about 140 px to its right
           ext('books', mode='stack', start=[tx - 0.02, ty + 0.18, T + 0.0005], count=2, seed=8)]
     # the side table by the window (its Core below; round 5, the owner: every lamp a Core)
     lx, ly = LAMP_TABLE
