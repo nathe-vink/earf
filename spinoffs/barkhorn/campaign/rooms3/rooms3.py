@@ -531,9 +531,9 @@ def corner():
               rotate=ARM_RZ + 180.0, pivot=[ARM[0], ARM[1], 0.0], seed=9)]
     sx, sy = STAND; DT = 0.52
     P += [ext('drum_table', position=[sx, sy, 0.0], r=0.22, h=DT),
-          ext('books', mode='stack', start=[sx + 0.06, sy + 0.07, DT + 0.0005], count=1, seed=381),
+          ext('books', mode='stack', start=[sx + 0.07, sy + 0.09, DT + 0.0005], count=1, seed=381),   # 23 cm off the Core
           ext('lamp_env', env={'CORE_DOCK': '0'}),                    # round 5: off its dock, as in W1 and W2 (no cord)
-          shots._family(cores=[('dust', sx - 0.07, sy - 0.06, DT + 0.0005, 0.0)])]   # (06:25) Dust: the corner's amber
+          shots._family(cores=[('dust', sx - 0.08, sy - 0.07, DT + 0.0005, 0.0)])]   # (06:25) Dust: the corner's amber
     # the big-leaved tree behind the Core, in the corner (its leaves' shadows up the walls), in a stone planter
     P += [ext('stone_planter', position=[X1 - 0.545, Y1 - 0.52, 0.0], r_top=0.24, r_bot=0.20, h=0.46),
           ext('asset_part', model='pachira_aquatica_01', keep=[6, 7], position=[X1 - 0.545, Y1 - 0.52, 0.43], scale=1.0, rotate=0)]
@@ -593,7 +593,7 @@ def k2():
         elif q.get('fn') == 'drum_table':
             q['position'] = [tx, ty] + q['position'][2:]
         elif q.get('fn') == 'books' and q.get('seed') == 381:
-            q['start'] = [tx + 0.06, ty + 0.07] + q['start'][2:]
+            q['start'] = [tx - 0.13, ty - 0.08] + q['start'][2:]        # clear of the Core (it had sat on it)
         elif q.get('fn') == 'open_book':
             q['off'] = True                                            # (06:11: a fragment at the frame's edge read as clutter)
         elif q.get('fn') == 'mug':
