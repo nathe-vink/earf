@@ -85,7 +85,7 @@ def shell(window=WINDOW, wall=LIMEWASH):                 # editorial: the putty 
     s['size'] = list(SIZE)
     s['render'] = {**s['render'], 'caustics_refractive': True, 'caustics_reflective': True, 'samples': 48, 'adaptive': 0.02,
                    'denoise': True, 'clamp': 0, 'view': 'AgX', 'look': 'AgX - Base Contrast', 'exposure': 6.0,
-                   'white_balance_k': 3400, 'white_balance_tint': 0.0, 'filter_glossy': 0.0}
+                   'white_balance_k': 3000, 'white_balance_tint': 0.0, 'filter_glossy': 0.0}   # (round 7) one camera setting, 3000 K
     s['lights'] = {}
     return s
 
@@ -537,7 +537,8 @@ def w1():
     s['title'] = 'Speakers\' room by evening: the hero wall (W1; S1 layout)'
     # round 3: from beside the sofa's left end, its back out of frame
     # editorial (07:09): frontal and square to the hi-fi wall, eye height 1.2, verticals true, just behind the sofa's back
-    s['camera'] = {'position': [0.0, -1.60, 1.20], 'target': [0.0, Y1, 1.20], 'lens_mm': 30.0, 'level': True, 'fstop': 5.6}
+    s['camera'] = {'position': [0.0, -1.60, 1.20], 'target': [0.0, Y1, 1.20], 'lens_mm': 30.0, 'level': True, 'fstop': 5.6,
+                   'focus': [CORE_CON[0], CORE_CON[1], CON['h'] + 0.11]}       # (round 7, F) on the Ember Core's plane
     s['render'].update(exposure=4.7)
     return s
 
@@ -548,7 +549,8 @@ def w2():
     s['title'] = 'Speakers\' room by evening: the sofa and the window (W2; S2 evening)'
     # round 3: wider, from beside the right speaker: the left Tropos at the right edge catching the window, the sofa's front
     # round 4: turned so the left Tropos stands whole at the right edge; lens 19 -> 19.6 so the console lamp's shade is out (turning cut the Tropos)
-    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.865, -0.203, 0.86], 'lens_mm': 24.0, 'level': True, 'fstop': 5.6}   # editorial: 24 mm (was 19.6; no room to step back)
+    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.865, -0.203, 0.86], 'lens_mm': 24.0, 'level': True, 'fstop': 5.6,   # editorial: 24 mm
+                   'focus': [-0.144, 0.34, 0.968]}   # (round 7, F) 2.2 m out: the Acid Core (1.6 m) and Ice (4.5 m) both in its depth
     s['render'].update(exposure=4.8)
     return s
 
@@ -560,13 +562,17 @@ CHAIR = (0.78, 1.55)
 # (round 7, K1-04: the owner, 10 Dec, "the light is behind the chair... looks bad", and K1 repeated it) the chair turned
 # 25 deg toward the lamp; the drum table 25 cm off its arm (the arm's outer face 0.33 from the chair's centre, the drum
 # r 0.22), the Core on the drum's near side, so its light rakes across the seat and the backrest
-ARM, ARM_RZ = (0.95, 1.62), -10.0
+# (round 7, K2-03: the Core 20-30 cm from a wall, so its light pools on the clay) the group 15 cm toward the right wall
+ARM, ARM_RZ = (1.10, 1.62), -10.0
 _S = (math.cos(math.radians(ARM_RZ)), math.sin(math.radians(ARM_RZ)))      # the chair's side axis, toward the table
 _F = (math.sin(math.radians(ARM_RZ)), -math.cos(math.radians(ARM_RZ)))     # the way it faces
 STAND = (ARM[0] + 0.80 * _S[0], ARM[1] + 0.80 * _S[1])
-CORE_K = (STAND[0] - 0.12 * _S[0], STAND[1] - 0.12 * _S[1])
+CORE_K = (STAND[0] + 0.10 * _S[0], STAND[1] + 0.10 * _S[1])          # on the drum's far side: its centre 26 cm from the right wall
 # K1-06: the planter changed, not the drum: slimmer and taller, glazed, 15 cm of air behind the drum, off the rug
-PLANTER_K = (1.85, 1.99); PLANTER_R, PLANTER_H = 0.17, 0.62   # its bore takes the tree's braided trunks
+DT_K = 0.52                                              # the drum table's height
+K2_CAM_Z, K2_TILT, K2_PAN = 0.80, 9.5, 4.2                # K2's camera height, frame-centre drop and pan (deg)
+BOOKK_H = 0.0398                                         # the drum's hardback (seed 23), measured (--inbox)
+PLANTER_K = (2.02, 1.95); PLANTER_R, PLANTER_H = 0.17, 0.62   # its bore takes the tree's braided trunks
 # the rug under the chair, squared to it, its table-side edge 3 cm short of the drum, its far end clear of the bookcase
 RUG_K = (ARM[0] - 0.20 * _S[0] + 0.39 * _F[0], ARM[1] - 0.20 * _S[1] + 0.39 * _F[1])   # its far corner and fringe 5 mm short of the bookcase
 BOOKCASE = {'x0': -0.40, 'x1': 1.06, 'd': 0.30, 'h': 0.78}
@@ -605,8 +611,6 @@ def corner():
           ext('stone_planter', position=[jug[0], jug[1], top], r_top=0.051, r_bot=0.058, h=JH, wall=0.025, glaze='#5B5046'),
           ext('twigs', position=[jug[0], jug[1], top + JH - 0.03 + 0.0005], stems=6, height=0.62, depth=4, seed=12,
               neck=[top + JH, 0.019], clip=[0.57, 1.5, 0.0, 1.3, Y1 - 0.02, 2.6], stands_in='stone_planter'),
-          # (K1-12) one personal thing: a pair of reading glasses folded on the bookcase's top
-          asset('round_spectacles', 0.10, by - 0.02, 200.0, top + 0.024, 1.0),     # its lowest point 23 mm under its origin
           ext('candle', position=[-0.0, by, top], r=0.03, h=0.11, lm=0) if False else None,
           ext('books', mode='stack', start=[0.45, by, top], count=3, seed=331)]
     P = [q for q in P if q]
@@ -623,16 +627,22 @@ def corner():
           # over the top back rail and the leather wrapped round it (the sling's outer face 33 mm from the rail's axis)
           ext('throw', x0=ARM[0] - 0.24, w=0.48, edge=ARM[1] - (0.179 + 0.034), top=rt + 0.70 + 0.034 + 0.001, on=0.04, drop=0.42, r=0.034,
               rotate=ARM_RZ + 180.0, pivot=[ARM[0], ARM[1], 0.0], seed=9, t=0.009, weave='poly_wool_herringbone', color='#B7A68A', uv=(1.2, 1.2))]
-    sx, sy = STAND; DT = 0.52
-    # (round 7, K1-15: a hardback with a cloth spine, or nothing; the drum is 44 cm across and the Core takes its near
-    # half, so nothing: the Core alone on the oxblood)
+    sx, sy = STAND; DT = DT_K
+    # (round 7, K2-07: a vignette on the drum) the Core stands on a cloth-bound hardback, its page block showing; a
+    # small cup on the drum's near side, toward the chair
+    bk = (sx + 0.03 * _S[0], sy + 0.03 * _S[1])
     P += [ext('drum_table', position=[round(sx, 4), round(sy, 4), 0.0], r=0.22, h=DT),
+          ext('art_books', position=[round(bk[0], 4), round(bk[1], 4), DT + 0.0005], count=1, rotate=ARM_RZ + 8, seed=23,
+              colors=['#5C3A2E']),
+          # the reading glasses (K1-12's personal thing) folded on the book beside the Core (a cup would not fit the drum)
+          asset('round_spectacles', round(sx - 0.05 * _S[0] + 0.07 * _F[0], 4), round(sy - 0.05 * _S[1] + 0.07 * _F[1], 4), 120.0,
+                DT + 0.0005 + BOOKK_H + 0.024, 1.0),
           ext('lamp_env', env={'CORE_DOCK': '0'}),                    # round 5: off its dock, as in W1 and W2 (no cord)
-          shots._family(cores=[('dust', round(CORE_K[0], 4), round(CORE_K[1], 4), DT + 0.0005, 0.0)])]   # Dust: the corner's amber
+          shots._family(cores=[('dust', round(CORE_K[0], 4), round(CORE_K[1], 4), DT + 0.0005 + BOOKK_H + 0.0005, 0.0)])]   # Dust
     # the big-leaved tree behind the Core, in a slim tall glazed pot (K1-06), 15 cm of air behind the drum
     P += [ext('stone_planter', position=[PLANTER_K[0], PLANTER_K[1], 0.0], r_top=PLANTER_R, r_bot=PLANTER_R - 0.03, h=PLANTER_H,
               glaze='#3E4A3F'),
-          ext('asset_part', model='pachira_aquatica_01', keep=[6, 7], position=[PLANTER_K[0], PLANTER_K[1], PLANTER_H - 0.03], scale=1.0, rotate=0)]
+          ext('asset_part', model='pachira_aquatica_01', keep=[6, 7], position=[PLANTER_K[0], PLANTER_K[1], PLANTER_H - 0.03], scale=1.0, rotate=270)]
     # a low leafy plant right by the Core, its leaves at the ball's height, so the shadows are big on the wall behind
     # (round 4: the low leafy plant, set clear of the wall, stood in K1's foreground over the table: out; the big plant's
     # leaves now come within 2 cm of the right wall, which gives the walls their honest leaf shadows)
@@ -666,22 +676,27 @@ def k1():
     s['title'] = 'The Core\'s corner by night: the oak sling chair, the Core (Dust) on the drum table (K1; C4/C5)'
     # round 4: from the room, the chair's front at three-quarters with the Core at its arm (C4, C5); (round 7) 20 cm
     # nearer, so the ball is 70 px or more across at 960 (K1-16)
-    s['camera'] = {'position': [1.00, -0.05, 1.05], 'target': [1.35, 1.80, 0.70], 'lens_mm': 30.0, 'level': True, 'fstop': 4.0}
+    s['camera'] = {'position': [1.15, -0.05, 1.05], 'target': [1.50, 1.80, 0.70], 'lens_mm': 30.0, 'level': True, 'fstop': 4.0,
+                   'focus': [round(CORE_K[0], 4), round(CORE_K[1], 4), 0.63]}          # (round 7, F) focused on the Core
     return s
 
 
 def k2():
     s = corner()
-    # (round 7, K1-04: K2 recomposed to match K1's restage) the same room: the chair turned to the lamp, the drum at its
-    # arm with the Core, the tree in its slim glazed pot behind. K2 is the close look at the product (the Core a fifth to a
-    # quarter of the frame) with C2's leaf shadows: a leafy clump on a slim stool between the drum and the right wall, its
-    # leaves near the wall at the ball's height (blur = ball diameter x leaf-to-wall / ball-to-leaf). The camera along
-    # the right wall from the front, as before.
-    clump = (X1 - 0.13, STAND[1] + 0.07)
-    s['set']['props'] += [box([0.22, 0.22, 0.40], [clump[0], clump[1], 0.20], **OAKB)]
-    s['set']['props'] += potted('calathea_orbifolia_01', [2], clump[0], clump[1], 0.40, 0.8, 1.0, rot=0)
-    s['title'] = 'The Core\'s corner by night: close on the Core and the leaf and lace shadows (K2; C1/C2)'
-    s['camera'] = {'position': [1.55, 0.25, 0.80], 'target': [1.86, 2.15, 0.74], 'lens_mm': 80.0, 'level': True, 'fstop': 4.0}   # along the right wall from the front
+    # (round 7, K2-01, the critic's blocker) K2 is K1's set with only the camera moved: over the chair's oak arm toward the
+    # Core on its drum and the lit right wall, about 1.15 m from the ball, 80 mm, looking some 15 degrees down onto the
+    # drum's top (level, the tilt as lens shift), the ball near the left third, the wall the open space; focused on the
+    # ball's front at f/5.6 so the book and the drum's front edge hold
+    cz = (CORE_K[0], CORE_K[1], DT_K + 0.0005 + BOOKK_H + 0.0005 + 0.11)
+    arm = (ARM[0] + 0.295 * _S[0] + 0.0, ARM[1] + 0.295 * _S[1])
+    d = (arm[0] - cz[0], arm[1] - cz[1]); L = math.hypot(*d); d = (d[0] / L, d[1] / L)
+    cam = (arm[0] + 0.80 * d[0], arm[1] + 0.80 * d[1], K2_CAM_Z)
+    v = (cz[0] - cam[0], cz[1] - cam[1]); a = math.atan2(v[1], v[0]) - math.radians(K2_PAN)
+    D = 1.2; tz = cam[2] - math.tan(math.radians(K2_TILT)) * D
+    s['camera'] = {'position': [round(c, 4) for c in cam], 'target': [round(cam[0] + D * math.cos(a), 4), round(cam[1] + D * math.sin(a), 4), round(tz, 4)],
+                   'lens_mm': 80.0, 'level': True, 'fstop': 5.6,
+                   'focus': [round(cz[0] - 0.08 * v[0] / math.hypot(*v), 4), round(cz[1] - 0.08 * v[1] / math.hypot(*v), 4), round(cz[2], 4)]}
+    s['title'] = 'The Core\'s corner by night: close on the Core on its drum, the pool on the clay wall (K2; C1/C2)'
     return s
 
 
@@ -732,5 +747,8 @@ SHOTS = {'test': test, 'w1': w1, 'w2': w2, 'k1': k1, 'k2': k2, 'k2_off': k2_off}
 if __name__ == '__main__':
     od = sys.argv[1]; os.makedirs(od, exist_ok=True)
     for n in (sys.argv[2:] or SHOTS):
-        json.dump(SHOTS[n](), open(os.path.join(od, f'{n}.json'), 'w'), indent=1)
+        sh_ = SHOTS[n]()
+        # (round 7, K2-02) leaves let a little light through: after every plant is in the scene
+        sh_['set']['props'].append(ext('leaf_glow', amount=0.06))
+        json.dump(sh_, open(os.path.join(od, f'{n}.json'), 'w'), indent=1)
         print(n)

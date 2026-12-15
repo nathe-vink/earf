@@ -1737,3 +1737,36 @@ def oak_lounge2(bpy, name, p, kit):
     bm.transform(Matrix.Translation(Vector((0, yc - t / 2 - 0.002 - 0.035, zc))) @ Matrix.Rotation(math.radians(-8), 4, 'X'))
     objs.append(obj(bpy, name + '-pad', bm, lth))
     return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
+
+
+def leaf_glow(bpy, name, p, kit):
+    """(round 7, K2-02) Leaves let a little light through: every leaf material (its name matching one of `match`) gets a
+    translucent lobe mixed in at `amount` (3-8 %), its colour the leaf's own weighted toward green, so a leaf the lamp
+    lights from behind glows olive with its darker veins instead of going black."""
+    keys = p.get('match', ['leaves', 'leaf', 'calathea', 'fern', 'anthurium'])
+    amt = p.get('amount', 0.06); w = p.get('weight', (0.7, 1.0, 0.45))
+    for m in bpy.data.materials:
+        if not m.use_nodes or not any(k in m.name.lower() for k in keys):
+            continue
+        nt = m.node_tree
+        out = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'), None)
+        b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if not out or not out.inputs['Surface'].links or not b:
+            continue
+        src = out.inputs['Surface'].links[0].from_socket
+        tr = nt.nodes.new('ShaderNodeBsdfTranslucent')
+        mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
+        ins = [x for x in mul.inputs if x.type == 'RGBA']
+        if b.inputs['Base Color'].links:
+            nt.links.new(b.inputs['Base Color'].links[0].from_socket, ins[0])
+        else:
+            ins[0].default_value = b.inputs['Base Color'].default_value
+        ins[1].default_value = (*w, 1.0)
+        nt.links.new([x for x in mul.outputs if x.type == 'RGBA'][0], tr.inputs['Color'])
+        if b.inputs['Normal'].links:
+            nt.links.new(b.inputs['Normal'].links[0].from_socket, tr.inputs['Normal'])
+        mx = nt.nodes.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = amt
+        nt.links.new(src, mx.inputs[1]); nt.links.new(tr.outputs['BSDF'], mx.inputs[2])
+        nt.links.new(mx.outputs['Shader'], out.inputs['Surface'])
+        print('LEAF_GLOW on', m.name)
+    return []
