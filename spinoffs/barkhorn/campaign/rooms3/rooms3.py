@@ -177,13 +177,19 @@ def _cube_wall():
     out.append(box([cw, cd, 0.06], [x0 + w / 2, Y1 - 0.0005 - cd / 2, BI_TOP + 0.0002 + 0.03], **WALNUT))
     out.append({'kind': 'kit', 'shape': 'ext', 'path': RECWALL, 'fn': 'build', 'x0': x0, 'x1': x1, 'z0': z0, 'z1': z0 + (NCZ - 1) * CELL,
                 'cell': CELL, 'y': yf, 'back': yb, 'eye_z': 1.25, 'seed': 2026,
-                # the bays behind the credenza (row 1) all records, whatever stands in front, but (3, 1) behind Mantle,
-                # dressed by hand (a few LPs at its side, white back left so the arm and counterweight read against it)
-                'fill': [[0, 1], [1, 1], [2, 1], [4, 1]], 'skip': [[0.39, 0.41, 0.69, 0.71]]})
+                # the bays behind the credenza (row 1) all records, whatever stands in front, but the two display bays
+                # behind the Core (2, 1) and Mantle (3, 1): linen-backed (the coordinator, 06:37), a few LPs at a side
+                'fill': [[0, 1], [1, 1], [4, 1]], 'skip': [[-0.01, 0.01, 0.69, 0.71], [0.39, 0.41, 0.69, 0.71]]})
+    LINEN = {'material': 'pbr', 'texture': 'rough_linen', 'tex_res': '2k', 'tint': '#E4DBCA', 'tint_mix': 0.6, 'gain': 1.0}
+    for i in (2, 3):                                    # a pale linen back, 6 mm, in front of the walnut, inside the bay
+        out.append(box([CELL - t - 0.002, 0.006, CELL - ts - 0.002], [x0 + (i + 0.5) * CELL, yb - 0.0005 - 0.003, z0 + CELL + (CELL - ts) / 2], **LINEN))
     zc = z0 + CELL + 0.0005 + 0.003 * math.sin(math.radians(8)); lean = math.radians(8)
     reach = 3 * (0.003 / math.cos(lean) + 0.0008) + 0.003 * math.cos(lean) + 0.315 * math.sin(lean)
     out.append(ext('sleeves', count=4, t=0.003, scatter=0, lean=8, stack='x', seed=52, rotate=180.0,         # on (3, 1)'s left stile
                    start=[x0 + 3 * CELL + t / 2 + 0.0003 + reach, yf + 0.02 + 0.315, zc]))
+    reach3 = reach - (0.003 / math.cos(lean) + 0.0008)
+    out.append(ext('sleeves', count=3, t=0.003, scatter=0, lean=8, stack='x', seed=51, rotate=180.0,         # on (2, 1)'s left stile
+                   start=[x0 + 2 * CELL + t / 2 + 0.0003 + reach3, yf + 0.02 + 0.315, zc]))
     # the near-empty bay (0, 3): a framed photograph standing on its shelf against the back
     out.append(ext('framed', image='photo.jpg', size=[0.28, 0.22], moulding=0.014, color='#2A2420', mount=0.02,
                    position=[x0 + 0.5 * CELL, yb - 0.001, z0 + 3 * CELL + 0.0005 + 0.11], rotate=0))
