@@ -74,7 +74,7 @@ def shell(window=WINDOW, wall=LIMEWASH):                 # editorial: the putty 
         box([W - 0.002, D - 0.002, 0.02], [0.0, 0.0, -0.0097], **PLANKS),                # wide oak planks, their top 0.3 mm over the room's floor plane
         # (round 4: at exactly 0 the two coplanar faces rendered the visible floor black, as Cycles does)
         ext('cornice', box=[X0, Y0, X1, Y1], top=H, color='#D3C4AE'),
-        ext('plaster_relief', materials=['wall'], hills=0.25),
+        ext('plaster_relief', materials=['wall'], hills=0.0),       # (round 7, 13:40: the broad tilts made hue blotches in W2's two-colour light; K's since round 3)
         ext('limewash', materials=['wall'], cloud=0.045, cloud2=0.06, scale2=4.0, relief=0.0008, relief_scale=14.0),   # editorial: a cloud and a brushed grain
         # (round 7, K1-02: raking lamplight must show the lime) its clouding in 10-40 cm patches (+-6 %) and 0.8 mm of relief at 2-10 cm
         # (10:08, the coordinator: W2's shadowed wall read as damp blotches; the broad cloud halved, 9 % to 4.5 %, the grain kept)
