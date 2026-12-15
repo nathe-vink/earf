@@ -71,6 +71,7 @@ def main():
     ap.add_argument('--inbox', action='append', default=[], help='x0,y0,z0,x1,y1,z1: every mesh with vertices in that box, and their extent there; no render')
     ap.add_argument('--pick', action='append', default=[], help='U,V (0-1 from the top left): what the camera sees there; no render')
     ap.add_argument('--support', action='store_true', help='what each product and prop stands on (support.py); no render')
+    ap.add_argument('--clash', action='store_true', help='every pair of meshes that interpenetrates by more than 1 mm (clash.py); no render')
     ap.add_argument('--mirrors', action='store_true', help='with the masks, the mirror map (probe.py); --masks-only writes it anyway')
     a = ap.parse_args()
     if not a.out and not a.no_render:
@@ -360,6 +361,37 @@ def main():
                     break
                 hits.append(f'{ob.name} at ({loc.x:.3f}, {loc.y:.3f}, {loc.z:.3f})'); o = loc + d * 1e-4
             print(f'PICK {uv}: ' + ' | '.join(hits))
+        return
+    if a.clash:
+        import support as Su, clash as Cl
+        pg = [g for lbl, ob in block_objs for g in Su.split(lbl, ob)]
+        props_ = sh.get('set', {}).get('props', []) or []
+        import re as re_
+        def _pi(o):
+            if 'engine_prop' in o:
+                return int(o['engine_prop'])
+            mt = re_.match(r'prop(\d+)-', o.name); return int(mt.group(1)) if mt else -1
+        boxes = {o.name for o in bpy.data.objects if 0 <= _pi(o) < len(props_) and (props_[_pi(o)] or {}).get('shape') == 'box'}
+        lamps = []
+        for p_ in props_:
+            for h in (p_ or {}).get('hemispheres', []):
+                lamps.append((f"hemisphere at ({h['x']:.2f}, {h['y']:.2f})", h['x'], h['y'], h['rim_z'] - 0.4, 9.0, 0.35))
+            for c_ in (p_ or {}).get('cores', []):
+                lamps.append((f"core at ({c_['x']:.2f}, {c_['y']:.2f})", c_['x'], c_['y'], c_['floor_z'] - 0.02, c_['floor_z'] + 0.3, 0.12))
+        inside = []                                   # a prop that says it stands in another (`stands_in`: that prop's fn)
+        for i_, p_ in enumerate(props_):
+            if (p_ or {}).get('stands_in'):
+                xy = (p_.get('position') or p_.get('start'))[:2]
+                c_ = [(abs(q.get('position', [9, 9])[0] - xy[0]) + abs(q.get('position', [9, 9])[1] - xy[1]), j)
+                      for j, q in enumerate(props_) if (q or {}).get('fn') == p_['stands_in']]
+                if c_ and min(c_)[0] < 0.05:
+                    inside.append((i_, min(c_)[1]))
+        res = Cl.check(bpy, pg, boxes=boxes, lamps=lamps, inside=inside)
+        res['shot'] = a.shot
+        out.with_suffix('.clash.json').write_text(json.dumps(res, indent=1) + '\n')
+        print(f"CLASH {res['clashes']} pairs over {res['tol_mm']:.0f} mm (of {res['pairs_tested']} tested); board joints apart: {len(res['joints'])}; in a container: {len(res['contained'])}")
+        for r in res['worst'][:40]:
+            print(f"CLASH {r['depth_mm']:6.1f} mm  {r['a']} [{r['a_group']}]  x  {r['b']} [{r['b_group']}]  at {tuple(r['at'])}")
         return
     if a.support:
         import support as Su

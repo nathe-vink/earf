@@ -237,7 +237,8 @@ def room(bpy, spec, mats):
             if name == 'front' and not sk.get('front', False):
                 continue
             objs += _skirting(bpy, f'skirting-{name}', Vector((*a, 0)), Vector((*b, 0)), t, hh, skm,
-                              [wi for wi in wins if wi.get('wall') == name and wi.get('sill', 1) < hh])
+                              [wi for wi in wins if wi.get('wall') == name and wi.get('sill', 1) < hh] +
+                              [g for g in sk.get('gaps', []) if g.get('wall') == name])   # e.g. behind a built-in: {wall, along, size: [w]}
     wa = spec.get('wainscot')
     if wa:
         objs += _wainscot(bpy, walls, wins, wa)

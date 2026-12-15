@@ -117,7 +117,8 @@ TOE = 16.0                                              # round 3: toed in towar
 TOE_W = (11.0, 26.0)
 CON = {'x0': -0.72, 'x1': 0.72, 'd': 0.50, 'h': 0.50}   # editorial: a walnut credenza (was an oak console) in front of the
                                                         # built-in; 0.50 deep so Mantle turned 18 degrees stands on it
-CON_Y = SHELF_Y - 0.015 - CON['d'] / 2
+CON_GAP = 0.0215                                         # (the clash audit) the bottom row's records stand 18 mm proud of the shelves
+CON_Y = SHELF_Y - CON_GAP - CON['d'] / 2
 ML = (0.84, SHELF_Y - 0.21, 0.31 + 0.018 + 0.0005)   # the small lamp beside Mantle: its foot on the right crate's board
 ML_BH = 0.22   # its base: the bare bulb at z ~0.62, just above the deck, 1 cm inside an opaque drum's open bottom, so it sees
                # the deck's end and top edge directly and the camera sees only the drum
@@ -125,7 +126,8 @@ SOFA = (0.55, -1.05)
 TABLE = (0.35, 0.05)
 # editorial: one large cream wool rug under the sofa, the table, the chair and the credenza's front, 8 mm thick and flat;
 # 5 mm short of the radiator's feet (x -2.13), 9 cm short of the Tropos' fronts (y 2.12)
-RUG_X, RUG_Y, RUG_TOP = (-2.125, 1.75), (-1.88, 2.03), 0.0005 + 0.008
+RUG_X, RUG_Y, RUG_TOP = (-2.1015, 1.75), (-1.88, 1.975), 0.0005 + 0.008   # (clash audit) 5 mm short of the radiator's feet
+# (x -2.1065 since it came off the skirting) and its fringe (4.4 cm) 5 mm short of the right Tropos' foot (y 2.0256)
 SOFA_E = dict(w=2.3, d=0.98, base=0.16, seat=0.38, back=0.68, back_d=0.25)   # the boucle sofa (its own builder)
 TABLE_E = (0.45, 0.02, 0.34)                            # the travertine block: centre, height (1.10 x 0.62)
 LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
@@ -148,7 +150,7 @@ MID_SHELF, LOW_SHELF = 0.346, 0.044                     # side_table_01's two lo
 # top and the arm and counterweight stand against the lit cubby. Its origin is its plinth's front-left corner: the plinth
 # 0.01-0.46 x 0.01-0.37 (the hinge blocks to 0.3795, a front part to -0.032), its top at 0.0941 (the asset, measured)
 MANTLE_RZ = -18.0
-MANTLE_O = (0.04, SHELF_Y - 0.015 - 0.005 - 0.3578)    # its back 5 mm inside the console's back edge (the coordinator, 04:26: 10 cm
+MANTLE_O = (0.04, SHELF_Y - CON_GAP - 0.005 - 0.3578)    # its back 5 mm inside the console's back edge (the coordinator, 04:26: 10 cm
                                                         # nearer the Core still, its left edge 14 cm from the ball)
 
 
@@ -303,6 +305,9 @@ def lean_cushion(x, w, h, t, tilt, rz, back_y, seat_z, back_top, front=1):
 
 def speakers_room():
     s = shell()
+    # (the clash audit, 15 Dec: the back skirting ran on through the built-in's boards) scribed out behind it, its ends
+    # 1 mm off the cheeks (outer faces at x -+1.029)
+    s['set']['skirting']['gaps'] = [{'wall': 'back', 'along': 0.0, 'size': [2.06]}]
     pair(s, xs=(-PAIR_X, PAIR_X), toe=TOE_W)
     cy = CON_Y; top = CON['h'] + RUG_TOP                  # editorial: the credenza stands on the rug
     s['products'].append(shots._mantle(MANTLE_O[0], MANTLE_O[1], top + 0.001, MANTLE_RZ, tint=TINT))
@@ -312,7 +317,9 @@ def speakers_room():
     cx0, cx1 = CON['x0'], CON['x1']; cw = cx1 - cx0
     yfr = cy - CON['d'] / 2; d_ = CON['d']; zin = CON['h'] - 0.03; hin = zin - 0.10   # its front; inside 0.10-0.47 over the rug
     CRED = [                                                 # editorial: the credenza, walnut on a recessed plinth, two sliding
-        box([cw, d_, 0.03], [(cx0 + cx1) / 2, cy, top - 0.015], **WALNUT),                              # doors and an open bay
+        box([cw, d_, 0.03], [(cx0 + cx1) / 2, cy, CON['h'] - 0.015], **WALNUT),                         # doors and an open bay
+        # (the clash audit, 15 Dec: this board was given `top` (already over the rug) and then raised again below: 8.5 mm
+        # high, so the Core, the amp and Mantle stood sunk in it)
         box([0.025, d_, zin - 0.08], [cx0 + 0.0125, cy, 0.08 + (zin - 0.08) / 2], **WALNUT),
         box([0.025, d_, zin - 0.08], [cx1 - 0.0125, cy, 0.08 + (zin - 0.08) / 2], **WALNUT),
         box([cw - 0.051, d_ - 0.01, 0.02], [(cx0 + cx1) / 2, cy + 0.005, 0.09], **WALNUT),                 # its floor, 0.08-0.10
@@ -336,7 +343,10 @@ def speakers_room():
     # on the cube wall's top: the mushroom lamp, ceramics, plants
     # editorial, the built-in's top: restraint. Dry branches in a stoneware vase, one small plant (and the Haze Core)
     P += [asset('ceramic_vase_01', 0.55, MUSH[1], 20.0, SHELF_TOP + 0.0005, 1.0),
-          ext('twigs', position=[0.55, MUSH[1], SHELF_TOP + 0.0005 + 0.02], stems=6, height=0.48, depth=4, seed=17)]
+          # (the clash audit, 15 Dec: twigs went 12 mm through the bottle vase's neck and 10 mm into the cornice): up the
+          # neck's bore (r 12 mm, up to its 40 cm mouth), and ended short of the wall and the cornice
+          ext('twigs', position=[0.55, MUSH[1], SHELF_TOP + 0.0005 + 0.02], stems=6, height=0.48, depth=4, seed=17,
+              lean=0.05, jitter=0.008, neck=[SHELF_TOP + 0.0005 + 0.40, 0.012], clip=[0.0, 2.0, 0.0, 1.2, Y1 - 0.02, 3.0 - 0.12])]
     P += [asset('potted_plant_01', -0.90, MUSH[1], 0.0, SHELF_TOP + 0.0005, 0.6)]          # one small green plant (no red bloom)
     # editorial: one large painting (the small frames gone), on the window wall between the front corner and the tree, where
     # W2 sees it over the side table and its Ice Core; its centre at eye height
@@ -344,7 +354,9 @@ def speakers_room():
     # the window's leaded upper lights and the radiator under it
     P += [ext('leaded', x=X0, along=WINDOW['along'], sill=WINDOW['sill'], size=WINDOW['size'], cols=4, rows=3, upper=0.32,
               tints={'0,1': '#7C9A6A', '3,1': '#7C9A6A', '1,2': '#C9A24A', '2,2': '#C9A24A', '0,0': '#5E7FA0', '3,0': '#5E7FA0'}),
-          ext('radiator', x=X0, along=WINDOW['along'], cols=14, h=0.58)]
+          # (the clash audit: it stood 10 mm into the skirting and 6.5 mm into the sill) on its brackets, 1.5 mm clear of
+          # the 22 mm skirting, and 8 mm lower
+          ext('radiator', x=X0 + 0.0235, along=WINDOW['along'], cols=14, h=0.572)]
     # editorial: one large cream wool rug (generated, the Beni register), flat (8 mm), the fringe at its two ends
     # (10:08, the coordinator: stretched to 3.9 m its lattice read as tape or cables; now drawn at this rug's own size,
     # make_textures.beni_w: lozenges ~42 cm, lines 2-3 cm, wobbling and broken, ragged in a tufted pile, bump raised)
@@ -353,14 +365,16 @@ def speakers_room():
     # editorial: the low cream boucle sofa (A), three soft modules; three linen cushions leaning on its low back, one
     # crushed; a wool throw over the left back
     sx, sy = SOFA; E_ = SOFA_E
-    seat_z = RUG_TOP + E_['seat'] - 0.012; back_y = sy - (E_['d'] / 2 - E_['back_d']); back_top = RUG_TOP + E_['back'] - 0.08
+    # (the clash audit, 15 Dec: the cushions sank 6-8.5 mm into the seat and back modules, which crown above the planes
+    # assumed here: both planes moved out by 9 mm)
+    seat_z = RUG_TOP + E_['seat'] - 0.012 + 0.009; back_y = sy - (E_['d'] / 2 - E_['back_d']) + 0.009; back_top = RUG_TOP + E_['back'] - 0.08
     P += [ext('boucle_sofa', position=[sx, sy], rotate=180, z=RUG_TOP, seed=5, sat=1, color='#E3D8C6', **E_)]
-    for (cx_, w_, t_, tilt, rz, col) in ((sx + 0.78, 0.50, 0.16, 74, 7, '#B9AE98'), (sx - 0.70, 0.46, 0.15, 71, -10, '#8E8A7C'),
-                                        (sx + 0.18, 0.44, 0.10, 58, 16, '#A88A6A')):       # the third crushed, slumped
-        P.append(ext('cushion', color=col, size=[w_, w_, t_], rotate=[tilt, 0, 180 + rz],
-                     position=lean_cushion(cx_, w_, w_, t_, tilt, rz, back_y, seat_z, back_top)))
+    for (cx_, w_, t_, tilt, rz, col, dy) in ((sx + 0.78, 0.50, 0.16, 74, 7, '#B9AE98', 0.008), (sx - 0.70, 0.46, 0.15, 71, -10, '#8E8A7C', 0.0),
+                                            (sx + 0.18, 0.44, 0.10, 58, 16, '#A88A6A', 0.002)):   # the third crushed, slumped
+        P.append(ext('cushion', color=col, size=[w_, w_, t_], rotate=[tilt, 0, 180 + rz],      # dy: off the back's crown
+                     position=lean_cushion(cx_, w_, w_, t_, tilt, rz, back_y + dy, seat_z, back_top)))
     # a book left open on the seat's front, where it barely dips
-    P += [ext('open_book', position=[sx + 0.767, sy + E_['d'] / 2 - 0.16, RUG_TOP + E_['seat'] - 0.004], rotate=172, color='#5A4636', size=[0.16, 0.23, 0.014])]
+    P += [ext('open_book', position=[sx + 0.767, sy + E_['d'] / 2 - 0.16, RUG_TOP + E_['seat'] - 0.0005], rotate=172, color='#5A4636', size=[0.16, 0.23, 0.014])]
     # editorial: the travertine block, styled and used: two art books, a stoneware bowl, a cup, a record out of its sleeve
     tx, ty, th = TABLE_E; T = RUG_TOP + th
     P += [ext('slab_table', position=[tx, ty], rotate=1.5, z=RUG_TOP, size=[1.10, 0.62, th], r=0.02),
@@ -374,12 +388,12 @@ def speakers_room():
           ext('discs', position=[tx - 0.37, ty - 0.12, T + 0.0005 + 0.0035], count=1, seed=5)]
     # the side table by the window (its Core below; round 5, the owner: every lamp a Core)
     lx, ly = LAMP_TABLE
-    P += [asset('side_table_01', lx, ly, 10.0, RUG_TOP),
+    P += [asset('side_table_01', lx, ly, 10.0, RUG_TOP + 0.0024),     # (the clash audit) its feet are 2.4 mm below its origin
           ext('art_books', position=[lx - 0.10, ly - 0.08, SIDE_TOP + RUG_TOP + 0.0005], count=2, rotate=10, seed=12)]
     # editorial: the oak lounge chair with its cognac sling in the corner under the Hemisphere, on the rug
     P += [ext('oak_lounge', position=list(CHAIR_W), rotate=CHAIR_RZ, z=RUG_TOP),
           # the throw half off its right arm (the round member, its top 0.56), hanging outside
-          ext('arm_throw', position=[CHAIR_W[0], CHAIR_W[1], RUG_TOP], rotate=CHAIR_RZ, x_in=0.25, x_out=0.33, top=0.56 + 0.0005, r=0.03,
+          ext('arm_throw', position=[CHAIR_W[0], CHAIR_W[1], RUG_TOP], rotate=CHAIR_RZ, x_in=0.25, x_out=0.33, top=0.56 + 0.0035, r=0.03,
               drop=0.36, length=0.46, y0=-0.07, color='#CDBFA4', seed=9, gather=0.006)]
     # editorial: one tall tree in a matte stone planter by the window (the other pots gone)
     P += [ext('stone_planter', position=[-1.67, -1.00, RUG_TOP], r_top=0.24, r_bot=0.20, h=0.46),
@@ -446,7 +460,7 @@ def potted(model, keep, x, y, z, pot_s, plant_s, rot=None, **kw):
     placed by a wall by its measured extents (round 4: some clumps had passed through the walls)."""
     soil = z + 0.20 * pot_s
     return [asset('planter_pot_clay', x, y, 0.0, z, pot_s),
-            {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.117 * pot_s, 'height': 0.004, 'position': [x, y, soil - 0.004],
+            {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.113 * pot_s,      # (clash audit: 0.117 was 2 mm into the pot) 'height': 0.004, 'position': [x, y, soil - 0.004],
              'material': 'plain', 'color': '#2A2018', 'roughness': 0.95},
             ext('asset_part', model=model, keep=keep, position=[x, y, soil], scale=plant_s, rotate=(x * 97) % 360 if rot is None else rot, **kw)]
 
@@ -470,8 +484,11 @@ def cables(cy, top):
     k = {'kind': 'kit', 'shape': 'tube', 'radius': 0.0035, 'sides': 10, 'material': 'plain', 'color': '#151413', 'roughness': 0.5}
     yb = SHELF_Y - 0.004
     wht = dict(k, radius=0.003, color='#E7E2D8')
-    return [dict(k, points=[[-0.66, yb, 0.0035], [-0.95, yb - 0.01, 0.0035], [-1.10, SHELF_Y - 0.02, 0.0035], [-1.16, Y1 - 0.30, 0.03]]),
-            dict(k, points=[[0.66, yb, 0.0035], [0.95, yb - 0.01, 0.0035], [1.10, SHELF_Y - 0.02, 0.0035], [1.16, Y1 - 0.30, 0.03]]),
+    # (the clash audit, 15 Dec: the leads dipped 1.6 mm into the floor and ended 3-5.5 mm inside the Tropos) 1 mm over the
+    # boards, each ending flat on the floor under its cabinet's overhang (its underside at 12 mm)
+    z = 0.0035 + 0.0003 + 0.001
+    return [dict(k, points=[[-0.66, yb, z], [-0.95, yb - 0.01, z], [-1.10, SHELF_Y - 0.02, z], [-1.13, Y1 - 0.33, z]]),
+            dict(k, points=[[0.66, yb, z], [0.95, yb - 0.01, z], [1.10, SHELF_Y - 0.02, z], [1.13, Y1 - 0.33, z]]),
             ]                                      # round 5: the amp's white lead gone (it ran to the radiator's foot)                                      # round 5: the lamps' leads gone with them (the Core is cordless)
 
 
@@ -510,6 +527,8 @@ def corner():
         if q.get('fn') == 'plaster_relief':
             q['hills'] = 0.0                            # round 3: under the Core's grazing light any relief read as crumpled foil
     s['products'] = []                                  # no speakers in the Core's corner
+    # (the clash audit, 15 Dec: the back skirting ran on through the bookcase) scribed out behind it, 1 mm clear each end
+    s['set']['skirting']['gaps'] = [{'wall': 'back', 'along': (BOOKCASE['x0'] + BOOKCASE['x1']) / 2, 'size': [BOOKCASE['x1'] - BOOKCASE['x0'] + 0.002]}]
     P = s['set']['props']
     yb = Y1
     # the low bookcase along the back wall, packed with paperbacks; on it a framed print and a branch in a jar
@@ -530,7 +549,9 @@ def corner():
     P += [ext('stretched_canvas', image='canvas-k', size=[0.50, 0.68], position=[0.30, yb - 0.0005, 1.36], rotate=0),
           {'kind': 'kit', 'shape': 'ext', 'path': LIV, 'fn': 'water_glass', 'profile': [[0, 0], [0.045, 0], [0.05, 0.02], [0.05, 0.16], [0.04, 0.2]],
            'wall': 0.004, 'base': 0.012, 'fill': 0.07, 'meniscus': 0.0015, 'segments': 96, 'position': [0.82, yb - 0.012 - 0.062, top]},
-          ext('twigs', position=[0.82, yb - 0.012 - 0.062, top + 0.013], stems=6, height=0.70, depth=4, seed=12),
+          # (the clash audit: the twigs went 35 mm through the glass) kept inside it (r 41 mm less a stem) to its 20 cm rim
+          ext('twigs', position=[0.82, yb - 0.012 - 0.062, top + 0.013], stems=6, height=0.70, depth=4, seed=12,
+              neck=[top + 0.20, 0.030], stands_in='water_glass'),
           ext('candle', position=[-0.0, by, top], r=0.03, h=0.11, lm=0) if False else None,
           ext('books', mode='stack', start=[0.45, by, top], count=3, seed=331)]
     P = [q for q in P if q]
@@ -540,7 +561,8 @@ def corner():
     # room's piece) with a wool throw slung over its back rail; a small oxblood drum table at its arm with the Dust Core and
     # one book lying flat; the clutter gone, so one warm pool stands in real darkness
     rt = RUG_TOP
-    P += [ext('rug', image='rug-beni', size=[1.5, 2.0], position=[0.85, 1.35], rotate=12, t=0.008, ripple=0.0, seed=8, fringe=0.04),
+    # (the clash audit: its far fringe lay under the bookcase's plinth) 9 cm nearer the room
+    P += [ext('rug', image='rug-beni', size=[1.5, 2.0], position=[0.85, 1.26], rotate=12, t=0.008, ripple=0.0, seed=8, fringe=0.04),
           ext('oak_lounge', position=list(ARM), rotate=ARM_RZ, z=rt),
           ext('throw', x0=ARM[0] - 0.24, w=0.48, edge=ARM[1] - (0.18 + 0.022), top=rt + 0.70 + 0.022 + 0.001, on=0.04, drop=0.42, r=0.022,
               rotate=ARM_RZ + 180.0, pivot=[ARM[0], ARM[1], 0.0], seed=9)]
@@ -563,7 +585,7 @@ def corner():
            'depth': 0.03, 'color': '#ECE4D4', 'translucent': 0.75}]
     P += rod('right', X1 - 0.09, CWIN['along'] - 0.72 - 0.36, CWIN['along'] + 0.70 + 0.33, 2.78)
     P += picture_rail(CWIN)
-    cab = (X1 - 0.24, -1.45)
+    cab = (X1 - 0.325, -1.45)                         # (the clash audit) clear of the curtain's folds (x 2.13) by 5 mm
     P += [box([0.40, 0.95, 0.52], [cab[0], cab[1], 0.26], **OAKB),
           box([0.30, 0.22, 0.07], [cab[0] - 0.02, cab[1] - 0.2, 0.52 + 0.035], material='plain', color='#B8B4AA', roughness=0.35, metal=0.9),
           box([0.30, 0.22, 0.06], [cab[0] - 0.02, cab[1] - 0.2, 0.59 + 0.03], material='plain', color='#2A2928', roughness=0.4),
@@ -621,6 +643,8 @@ def k2():
             pos[0] += dx_; pos[1] += dy_
         elif q.get('fn') in ('oak_lounge',):
             q['position'] = [q['position'][0] - 0.45] + q['position'][1:]
+        elif q.get('fn') == 'rug':                                       # (the clash audit) the rug goes with the chair, so the
+            q['position'] = [q['position'][0] - 0.45] + q['position'][1:]   # table and the tree stand on the boards, not through it
         elif q.get('fn') == 'throw':
             q['x0'] -= 0.45; q['pivot'][0] -= 0.45
         elif q.get('position') and abs(q['position'][0] - (X1 - 0.545)) < 1e-6 and abs(q['position'][1] - (Y1 - 0.52)) < 1e-6:

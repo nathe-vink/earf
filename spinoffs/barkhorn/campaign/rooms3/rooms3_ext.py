@@ -831,14 +831,26 @@ def twigs(bpy, name, p, kit):
         r = bmesh.ops.create_cone(bm, cap_ends=False, segments=6, radius1=r1, radius2=r2, depth=L)
         M = Matrix.Translation((a + b) / 2) @ d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
         bmesh.ops.transform(bm, matrix=M, verts=r['verts'])
+    neck = p.get('neck'); clip = p.get('clip')            # (the clash audit, 15 Dec) both optional; without them as before
+    axis = Vector(p['position'])
+    def inside(q):
+        return clip is None or all(clip[i] <= q[i] <= clip[i + 3] for i in range(3))
     def grow(a, dirn, L, r, lvl):
         n = rnd.randint(3, 5); pts = [a]
         for k in range(n):                                     # a bent, wandering length
             dirn = (dirn + Vector((rnd.gauss(0, 0.12), rnd.gauss(0, 0.12), rnd.gauss(0, 0.05)))).normalized()
-            pts.append(pts[-1] + dirn * (L / n))
+            q = pts[-1] + dirn * (L / n)
+            if neck and q.z < neck[0]:                         # up a bottle's neck: kept within its bore
+                off = Vector((q.x - axis.x, q.y - axis.y, 0.0))
+                if off.length > neck[1]:
+                    q = Vector((axis.x, axis.y, q.z)) + off.normalized() * neck[1]
+            if not inside(q):                                  # clear of the wall and the cornice: the twig ends here
+                break
+            pts.append(q)
+        n = len(pts) - 1
         for k in range(n):
-            seg(pts[k], pts[k + 1], r * (1 - 0.5 * k / n), r * (1 - 0.5 * (k + 1) / n))
-        if lvl <= 0:
+            seg(pts[k], pts[k + 1], r * (1 - 0.5 * k / max(n, 1)), r * (1 - 0.5 * (k + 1) / max(n, 1)))
+        if lvl <= 0 or n == 0:
             bud = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r * 1.6)
             bmesh.ops.translate(bm, vec=pts[-1], verts=bud['verts'])
             return
@@ -846,11 +858,15 @@ def twigs(bpy, name, p, kit):
             if rnd.random() < 0.55 or k == n:
                 side = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(0.2, 0.9))).normalized()
                 nd = (dirn * 0.55 + side * 0.65).normalized()
+                if neck and pts[k].z < neck[0]:                # no shoot inside the neck
+                    continue
                 grow(pts[k], nd, L * rnd.uniform(0.45, 0.7), max(0.0006, r * 0.62), lvl - 1)
     base = Vector(p['position'])
+    lean = p.get('lean', 0.25)
     for s in range(p.get('stems', 4)):
-        d0 = Vector((rnd.uniform(-0.25, 0.25), rnd.uniform(-0.25, 0.25), 1.0)).normalized()
-        start = base + Vector((rnd.uniform(-0.012, 0.012), rnd.uniform(-0.012, 0.012), 0.0))
+        d0 = Vector((rnd.uniform(-lean, lean), rnd.uniform(-lean, lean), 1.0)).normalized()
+        jit = p.get('jitter', 0.012)
+        start = base + Vector((rnd.uniform(-jit, jit), rnd.uniform(-jit, jit), 0.0))
         grow(start, d0, p.get('height', 0.55) * rnd.uniform(0.6, 0.85), p.get('r0', 0.0035), p.get('depth', 4))
     return [obj(bpy, name, bm, mat(bpy, name + '-bark', '#3B2E24', 0.75), smooth=True)]
 
@@ -1224,7 +1240,7 @@ def amp(bpy, name, p, kit):
     objs.append(obj(bpy, name + '-feet', fb, mat(bpy, name + '-rubber', '#141414', 0.8)))
     cb = bmesh.new()
     _sweep(cb, [(0.08, D / 2 - 0.002, feet_z + 0.03), (0.08, D / 2 + 0.03, feet_z + 0.028), (0.09, D / 2 + 0.06, feet_z + 0.01),
-                (0.10, D / 2 + 0.07, -feet_z + 0.004)], 0.003, 8)
+                (0.10, D / 2 + 0.07, 0.0035)], 0.003, 8)           # (the clash audit) lying on the top, not 8 mm into it
     objs.append(obj(bpy, name + '-lead', cb, mat(bpy, name + '-cable', '#151413', 0.5)))
     return _place(objs, tuple(p['position']), p.get('rotate', 0.0))
 

@@ -1,0 +1,191 @@
+{
+ "tol_mm": 1.0,
+ "pairs_tested": 187,
+ "clashes": 0,
+ "worst": [],
+ "joints": [
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop22-kit",
+   "b_group": "prop22",
+   "depth_mm": 11.0,
+   "at": [
+    -1.0,
+    2.358,
+    0.075
+   ],
+   "crossing_tris": 18
+  },
+  {
+   "a": "prop22-kit",
+   "a_group": "prop22",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 11.0,
+   "at": [
+    1.0,
+    2.358,
+    0.075
+   ],
+   "crossing_tris": 17
+  },
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop14-kit",
+   "b_group": "prop14",
+   "depth_mm": 2.0,
+   "at": [
+    -1.011,
+    2.318,
+    0.075
+   ],
+   "crossing_tris": 13
+  },
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop15-kit",
+   "b_group": "prop15",
+   "depth_mm": 2.0,
+   "at": [
+    -1.011,
+    2.318,
+    0.475
+   ],
+   "crossing_tris": 13
+  },
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop16-kit",
+   "b_group": "prop16",
+   "depth_mm": 2.0,
+   "at": [
+    -1.011,
+    2.318,
+    0.875
+   ],
+   "crossing_tris": 13
+  },
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop17-kit",
+   "b_group": "prop17",
+   "depth_mm": 2.0,
+   "at": [
+    -1.011,
+    2.318,
+    1.275
+   ],
+   "crossing_tris": 15
+  },
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop19-kit",
+   "b_group": "prop19",
+   "depth_mm": 2.0,
+   "at": [
+    -1.011,
+    2.318,
+    1.675
+   ],
+   "crossing_tris": 15
+  },
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop20-kit",
+   "b_group": "prop20",
+   "depth_mm": 2.0,
+   "at": [
+    -1.011,
+    2.318,
+    2.075
+   ],
+   "crossing_tris": 15
+  },
+  {
+   "a": "prop14-kit",
+   "a_group": "prop14",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 2.0,
+   "at": [
+    1.011,
+    2.318,
+    0.075
+   ],
+   "crossing_tris": 15
+  },
+  {
+   "a": "prop15-kit",
+   "a_group": "prop15",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 2.0,
+   "at": [
+    1.011,
+    2.318,
+    0.475
+   ],
+   "crossing_tris": 15
+  },
+  {
+   "a": "prop16-kit",
+   "a_group": "prop16",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 2.0,
+   "at": [
+    1.011,
+    2.318,
+    0.875
+   ],
+   "crossing_tris": 15
+  },
+  {
+   "a": "prop19-kit",
+   "a_group": "prop19",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 2.0,
+   "at": [
+    1.011,
+    2.318,
+    1.675
+   ],
+   "crossing_tris": 13
+  },
+  {
+   "a": "prop20-kit",
+   "a_group": "prop20",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 2.0,
+   "at": [
+    1.011,
+    2.318,
+    2.075
+   ],
+   "crossing_tris": 13
+  },
+  {
+   "a": "prop18-kit",
+   "a_group": "prop18",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 2.0,
+   "at": [
+    1.011,
+    2.318,
+    1.275
+   ],
+   "crossing_tris": 13
+  }
+ ],
+ "shot": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/shots-e7/w1.json"
+}
