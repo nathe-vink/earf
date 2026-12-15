@@ -74,6 +74,7 @@ def shell(window=WINDOW, wall=LIMEWASH):                 # editorial: the putty 
         # (round 4: at exactly 0 the two coplanar faces rendered the visible floor black, as Cycles does)
         ext('cornice', box=[X0, Y0, X1, Y1], top=H, color='#D3C4AE'),
         ext('plaster_relief', materials=['wall'], hills=0.25),
+        ext('limewash', materials=['wall']),                                             # editorial: a cloud and a brushed grain
         {'kind': 'kit', 'shape': 'ext', 'path': LIV, 'fn': 'no_portal', 'windows': ['wall-' + window['wall']]},
     ]
     s.pop('haze', None); s.pop('sun', None); s.pop('finish', None)

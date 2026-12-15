@@ -1272,3 +1272,38 @@ def street_lamp(bpy, name, p, kit):
     for o in objs:
         o.location += Vector((x, y, z0))
     return objs
+
+
+def limewash(bpy, name, p, kit):
+    """Editorial walls: the wall material's colour given a limewash's depth of tone. A broad cloud (`scale`, over a
+    metre or two) and a brushed grain (a noise stretched `stretch` times along the wall's height, the strokes) multiply
+    its colour by 1 -+ `cloud` and 1 -+ `brush`. Only the colour: the plaster's bump and relief stay as they are."""
+    for m in bpy.data.materials:
+        if m.name.split('.')[0] in p.get('materials', ['wall']) and m.use_nodes:
+            nt = m.node_tree; b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+            if not b or not b.inputs['Base Color'].links:
+                continue
+            src = b.inputs['Base Color'].links[0].from_socket
+            geo = nt.nodes.new('ShaderNodeNewGeometry')
+            def ranged(vec, scale, detail, amt):
+                n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail
+                nt.links.new(vec, n.inputs['Vector'])
+                r = nt.nodes.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value = 0.3; r.inputs['From Max'].default_value = 0.7
+                r.inputs['To Min'].default_value = 1 - amt; r.inputs['To Max'].default_value = 1 + amt
+                nt.links.new(n.outputs['Fac'], r.inputs['Value']); return r.outputs['Result']
+            cloud = ranged(geo.outputs['Position'], p.get('scale', 0.35), 4.0, p.get('cloud', 0.09))
+            sv = nt.nodes.new('ShaderNodeVectorMath'); sv.operation = 'MULTIPLY'
+            sv.inputs[1].default_value = (p.get('stretch', 6.0), p.get('stretch', 6.0), 1.0)      # strokes run up the wall
+            nt.links.new(geo.outputs['Position'], sv.inputs[0])
+            brush = ranged(sv.outputs['Vector'], p.get('brush_scale', 0.9), 2.0, p.get('brush', 0.04))
+            mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
+            nt.links.new(cloud, mul.inputs[0]); nt.links.new(brush, mul.inputs[1])
+            mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
+            comb = nt.nodes.new('ShaderNodeCombineColor')
+            for ch in ('Red', 'Green', 'Blue'):
+                nt.links.new(mul.outputs[0], comb.inputs[ch])
+            ins = [x for x in mx.inputs if x.type == 'RGBA']
+            nt.links.new(src, ins[0]); nt.links.new(comb.outputs['Color'], ins[1])
+            nt.links.new([x for x in mx.outputs if x.type == 'RGBA'][0], b.inputs['Base Color'])
+            print('LIMEWASH on', m.name)
+    return []
