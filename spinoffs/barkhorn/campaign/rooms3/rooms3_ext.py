@@ -1409,6 +1409,12 @@ def slab_table(bpy, name, p, kit):
     folder = os.path.join(CACHE, 'ambientcg', 'Travertine001_2K')
     m = _cmat(bpy, name + '-travertine', folder, 'Travertine001_2K-JPG_Color.jpg', 0.55, 'Travertine001_2K-JPG_Displacement.jpg', 0.25, (1.2, 1.2),
               tint=p.get('tint', '#F2E9DA'))
+    # the set is vein-cut (strong bands, which read as wood at this size): mixed 60 % toward a pale cream, so it reads as
+    # the pale cross-cut stone of the references, its bands faint and its pores (in the bump) kept
+    nt = m.node_tree; bsdf = nt.nodes['Principled BSDF']; src = bsdf.inputs['Base Color'].links[0].from_socket
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MIX'; mx.inputs['Factor'].default_value = p.get('flat', 0.6)
+    ins = [x for x in mx.inputs if x.type == 'RGBA']; nt.links.new(src, ins[0]); ins[1].default_value = (*_lin(p.get('cream', '#E4D9C4')), 1)
+    nt.links.new([x for x in mx.outputs if x.type == 'RGBA'][0], bsdf.inputs['Base Color'])
     bm = bmesh.new(); _rbox(bm, (w, d, h), (0, 0, h / 2), p.get('r', 0.02), 3); _box_uv(bm, 0.8)
     return _place([obj(bpy, name, bm, m)], (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
 
