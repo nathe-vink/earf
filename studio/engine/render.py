@@ -386,10 +386,13 @@ def main():
                       for j, q in enumerate(props_) if (q or {}).get('fn') == p_['stands_in']]
                 if c_ and min(c_)[0] < 0.05:
                     inside.append((i_, min(c_)[1]))
-        res = Cl.check(bpy, pg, boxes=boxes, lamps=lamps, inside=inside)
+        soft = [i_ for i_, p_ in enumerate(props_) if (p_ or {}).get('soft')]   # upholstery and soft things (`soft`: true)
+        res = Cl.check(bpy, pg, boxes=boxes, lamps=lamps, inside=inside, soft=soft)
         res['shot'] = a.shot
         out.with_suffix('.clash.json').write_text(json.dumps(res, indent=1) + '\n')
-        print(f"CLASH {res['clashes']} pairs over {res['tol_mm']:.0f} mm (of {res['pairs_tested']} tested); board joints apart: {len(res['joints'])}; in a container: {len(res['contained'])}")
+        print(f"CLASH {res['clashes']} pairs over {res['tol_mm']:.0f} mm (of {res['pairs_tested']} tested); board joints apart: {len(res['joints'])}; in a container: {len(res['contained'])}; soft contacts: {len(res['soft'])}")
+        for r in res['soft']:
+            print(f"SOFT  {r['depth_mm']:6.1f} mm  {r['a']}  x  {r['b']}")
         for r in res['worst'][:40]:
             print(f"CLASH {r['depth_mm']:6.1f} mm  {r['a']} [{r['a_group']}]  x  {r['b']} [{r['b_group']}]  at {tuple(r['at'])}")
         return

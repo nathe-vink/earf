@@ -1,6 +1,6 @@
 {
  "tol_mm": 1.0,
- "pairs_tested": 187,
+ "pairs_tested": 193,
  "clashes": 0,
  "worst": [],
  "joints": [
@@ -187,5 +187,86 @@
    "crossing_tris": 13
   }
  ],
- "shot": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/shots-e7/w2.json"
+ "contained": [],
+ "soft": [
+  {
+   "a": "prop60-kit-back2",
+   "a_group": "prop60",
+   "b": "prop62-kit",
+   "b_group": "prop62",
+   "depth_mm": 5.6,
+   "at": [
+    -0.093,
+    -1.296,
+    0.602
+   ],
+   "crossing_tris": 28
+  },
+  {
+   "a": "prop60-kit-seat2",
+   "a_group": "prop60",
+   "b": "prop62-kit",
+   "b_group": "prop62",
+   "depth_mm": 8.5,
+   "at": [
+    0.086,
+    -1.196,
+    0.379
+   ],
+   "crossing_tris": 65
+  },
+  {
+   "a": "prop60-kit-back1",
+   "a_group": "prop60",
+   "b": "prop63-kit",
+   "b_group": "prop63",
+   "depth_mm": 7.0,
+   "at": [
+    0.547,
+    -1.3,
+    0.627
+   ],
+   "crossing_tris": 46
+  },
+  {
+   "a": "prop60-kit-seat1",
+   "a_group": "prop60",
+   "b": "prop63-kit",
+   "b_group": "prop63",
+   "depth_mm": 6.8,
+   "at": [
+    0.489,
+    -1.155,
+    0.379
+   ],
+   "crossing_tris": 29
+  },
+  {
+   "a": "prop60-kit-seat0",
+   "a_group": "prop60",
+   "b": "prop61-kit",
+   "b_group": "prop61",
+   "depth_mm": 8.5,
+   "at": [
+    1.572,
+    -1.128,
+    0.378
+   ],
+   "crossing_tris": 63
+  },
+  {
+   "a": "prop60-kit-seat0",
+   "a_group": "prop60",
+   "b": "prop64-kit-cover",
+   "b_group": "prop64",
+   "depth_mm": 2.5,
+   "at": [
+    1.137,
+    -0.814,
+    0.384
+   ],
+   "crossing_tris": 10
+  }
+ ],
+ "shot": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/shots-e8/w1.json"
 }

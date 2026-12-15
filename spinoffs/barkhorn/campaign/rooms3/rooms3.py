@@ -365,16 +365,16 @@ def speakers_room():
     # editorial: the low cream boucle sofa (A), three soft modules; three linen cushions leaning on its low back, one
     # crushed; a wool throw over the left back
     sx, sy = SOFA; E_ = SOFA_E
-    # (the clash audit, 15 Dec: the cushions sank 6-8.5 mm into the seat and back modules, which crown above the planes
-    # assumed here: both planes moved out by 9 mm)
-    seat_z = RUG_TOP + E_['seat'] - 0.012 + 0.009; back_y = sy - (E_['d'] / 2 - E_['back_d']) + 0.009; back_top = RUG_TOP + E_['back'] - 0.08
-    P += [ext('boucle_sofa', position=[sx, sy], rotate=180, z=RUG_TOP, seed=5, sat=1, color='#E3D8C6', **E_)]
-    for (cx_, w_, t_, tilt, rz, col, dy) in ((sx + 0.78, 0.50, 0.16, 74, 7, '#B9AE98', 0.008), (sx - 0.70, 0.46, 0.15, 71, -10, '#8E8A7C', 0.0),
-                                            (sx + 0.18, 0.44, 0.10, 58, 16, '#A88A6A', 0.002)):   # the third crushed, slumped
-        P.append(ext('cushion', color=col, size=[w_, w_, t_], rotate=[tilt, 0, 180 + rz],      # dy: off the back's crown
+    # (the clash audit, 15 Dec: the cushions press 6-9 mm into the seat and back modules' crowns: upholstery compressing,
+    # the coordinator's rule, so sofa, cushions and book are `soft` and listed as soft contacts up to 10 mm)
+    seat_z = RUG_TOP + E_['seat'] - 0.012; back_y = sy - (E_['d'] / 2 - E_['back_d']); back_top = RUG_TOP + E_['back'] - 0.08
+    P += [ext('boucle_sofa', position=[sx, sy], rotate=180, z=RUG_TOP, seed=5, sat=1, color='#E3D8C6', soft=True, **E_)]
+    for (cx_, w_, t_, tilt, rz, col, dy) in ((sx + 0.78, 0.50, 0.16, 74, 7, '#B9AE98', 0.0), (sx - 0.70, 0.46, 0.15, 71, -10, '#8E8A7C', 0.0),
+                                            (sx + 0.18, 0.44, 0.10, 58, 16, '#A88A6A', 0.0)):   # the third crushed, slumped
+        P.append(ext('cushion', color=col, size=[w_, w_, t_], rotate=[tilt, 0, 180 + rz], soft=True,
                      position=lean_cushion(cx_, w_, w_, t_, tilt, rz, back_y + dy, seat_z, back_top)))
     # a book left open on the seat's front, where it barely dips
-    P += [ext('open_book', position=[sx + 0.767, sy + E_['d'] / 2 - 0.16, RUG_TOP + E_['seat'] - 0.0005], rotate=172, color='#5A4636', size=[0.16, 0.23, 0.014])]
+    P += [ext('open_book', position=[sx + 0.767, sy + E_['d'] / 2 - 0.16, RUG_TOP + E_['seat'] - 0.004], rotate=172, color='#5A4636', size=[0.16, 0.23, 0.014], soft=True)]
     # editorial: the travertine block, styled and used: two art books, a stoneware bowl, a cup, a record out of its sleeve
     tx, ty, th = TABLE_E; T = RUG_TOP + th
     P += [ext('slab_table', position=[tx, ty], rotate=1.5, z=RUG_TOP, size=[1.10, 0.62, th], r=0.02),

@@ -86,7 +86,7 @@ def _merge(groups, pad=0.002):
     return [f(i) for i in range(len(groups))]
 
 
-def check(bpy, groups, tol=0.001, pad=0.0005, boxes=(), lamps=(), inside=()):
+def check(bpy, groups, tol=0.001, pad=0.0005, boxes=(), lamps=(), inside=(), soft=(), soft_cap=0.010):
     """`groups`: the product blocks' pieces [(label, objs)], merged where they meet. Set props by their objects' names
     (propNN-kit...: one group per prop, an ext's pieces together). `lamps`: [(label, x, y, z0, z1, r)], the family's
     lamps (their parts carry no prop tag): an untagged part inside one's cylinder is that lamp's. Everything else
@@ -94,7 +94,9 @@ def check(bpy, groups, tol=0.001, pad=0.0005, boxes=(), lamps=(), inside=()):
     meet are a joint, as a cabinet's are (the built-in, the credenza), listed apart under 'joints', not counted.
     `inside`: pairs of prop indices (i, j), prop i standing in container j (twigs in a glass of water, kept inside its
     bore by construction): the audit cannot tell a hollow's cavity from its wall, so these are listed apart under
-    'contained', not counted."""
+    'contained', not counted. `soft`: prop indices of upholstery and soft things (a sofa, cushions, a book left on a
+    seat): two of them pressing in by up to `soft_cap` (10 mm) is compression, listed under 'soft', not counted;
+    anything hard into anything stays a clash."""
     import re
     dg = bpy.context.evaluated_depsgraph_get()
     gid, label = {}, {}
@@ -122,7 +124,8 @@ def check(bpy, groups, tol=0.001, pad=0.0005, boxes=(), lamps=(), inside=()):
         else:
             gid[o.name] = 'room'; label[o.name] = 'room shell'
     names = sorted(meshes, key=lambda n: meshes[n]['lo'].x)
-    out, joints, held, tested = [], [], [], 0
+    out, joints, held, squash, tested = [], [], [], [], 0
+    soft = {('prop', i) for i in soft}
     inside = {frozenset((('prop', i), ('prop', j))) for i, j in inside}
     for i, na in enumerate(names):
         A = meshes[na]
@@ -140,7 +143,8 @@ def check(bpy, groups, tol=0.001, pad=0.0005, boxes=(), lamps=(), inside=()):
                 continue
             d, at = max(_depth(A, B, pairs, 0), _depth(B, A, pairs, 1), key=lambda t: t[0])
             if d > tol:
-                (joints if na in boxes and nb in boxes else held if frozenset((gid[na], gid[nb])) in inside else out).append({'a': na, 'a_group': label[na], 'b': nb, 'b_group': label[nb], 'depth_mm': round(d * 1000, 1), 'at': [round(c, 3) for c in at],
+                (joints if na in boxes and nb in boxes else held if frozenset((gid[na], gid[nb])) in inside
+                 else squash if gid[na] in soft and gid[nb] in soft and d <= soft_cap else out).append({'a': na, 'a_group': label[na], 'b': nb, 'b_group': label[nb], 'depth_mm': round(d * 1000, 1), 'at': [round(c, 3) for c in at],
                             'crossing_tris': len(pairs)})
     out.sort(key=lambda r: -r['depth_mm']); joints.sort(key=lambda r: -r['depth_mm'])
-    return {'tol_mm': tol * 1000, 'pairs_tested': tested, 'clashes': len(out), 'worst': out, 'joints': joints, 'contained': held}
+    return {'tol_mm': tol * 1000, 'pairs_tested': tested, 'clashes': len(out), 'worst': out, 'joints': joints, 'contained': held, 'soft': squash}
