@@ -130,16 +130,16 @@ SOFA = (0.55, -1.05)
 TABLE = (0.35, 0.05)
 # editorial: one large cream wool rug under the sofa, the table, the chair and the credenza's front, 8 mm thick and flat;
 # 5 mm short of the radiator's feet (x -2.13), 9 cm short of the Tropos' fronts (y 2.12)
-RUG_X, RUG_Y, RUG_TOP = (-2.1015, 1.75), (-1.88, 1.786), 0.0005 + 0.008   # (clash audit) 5 mm short of the radiator's feet
-# (round 7, W1-17: the credenza's plinth straddled the rug's end, its back half floating by the rug's thickness) the rug
-# now ends 5 cm in front of the plinth (y 1.8365) and the credenza stands wholly on the boards
+RUG_X, RUG_Y, RUG_TOP = (-2.1015, 1.75), (-1.88, 1.536), 0.0005 + 0.008   # (clash audit) 5 mm short of the radiator's feet
+# (round 7, W1-17) the credenza wholly on the boards; (7b, W1-04) the rug's far edge 25 cm further back, a band of
+# oak between it and the plinth
 # (x -2.1065 since it came off the skirting) and its fringe (4.4 cm) 5 mm short of the right Tropos' foot (y 2.0256)
 SOFA_E = dict(w=2.3, d=0.98, base=0.16, seat=0.38, back=0.68, back_d=0.25)   # the boucle sofa (its own builder)
 TABLE_E = (0.45, 0.02, 0.34)                            # the travertine block: centre, height (1.10 x 0.62)
 LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
 FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp at the sofa's right end (out of W1's frame)
 FRONT_LAMP = (-2.02, 1.25)                              # the critic: a floor lamp left of the left speaker, low light on the fronts
-CHAIR_W, CHAIR_RZ = (-1.45, 1.33), 50.0   # (round 7, the rests-on audit) 20 cm forward, wholly on the rug (it ends at y 1.786); (14:19) 15 cm
+CHAIR_W, CHAIR_RZ = tuple(json.loads(os.environ.get('CHAIR_W', '[-1.45, 1.33]'))), float(os.environ.get('CHAIR_RZ', 50.0))   # (round 7, the rests-on audit) 20 cm forward, wholly on the rug (it ends at y 1.786); (14:19) 15 cm
 # toward the room, so the Hemisphere over its front half hangs clear of the room's corner in W1
 #                 # editorial: the oak lounge chair in the window/hero-wall corner (its
 # frame 0.66 x 0.72: its back corners 3 cm off the curtain and 9 cm off the left Tropos' front; on the rug)
@@ -162,7 +162,7 @@ MID_SHELF, LOW_SHELF = 0.346, 0.044                     # side_table_01's two lo
 # 0.01-0.46 x 0.01-0.37 (the hinge blocks to 0.3795, a front part to -0.032), its top at 0.0941 (the asset, measured)
 # (round 7, W1-06: its deck read black at every rung) turned 13 degrees back, so its front-left edge faces the Ember Core
 # and the camera; its back corner still 5 mm inside the console's back edge (the rotated plinth and hinge blocks' reach)
-MANTLE_RZ = -5.0
+MANTLE_RZ = -8.0                                        # (7b) 3 deg more, the Ember's highlight along the deck's front edge
 _MB = max(x * math.sin(math.radians(MANTLE_RZ)) + y * math.cos(math.radians(MANTLE_RZ)) for x in (0.01, 0.46) for y in (-0.032, 0.3795))
 MANTLE_O = (0.04, SHELF_Y - CON_GAP - 0.005 - _MB)       # its back 5 mm inside the console's back edge (the coordinator, 04:26: 10 cm
                                                         # nearer the Core still, its left edge 14 cm from the ball)
@@ -226,7 +226,8 @@ def _cube_wall():
         out.append(box([CELL - t - 0.002, 0.006, CELL - ts - 0.002], [x0 + (i + 0.5) * CELL, yb - 0.0005 - 0.003, z0 + CELL + (CELL - ts) / 2], **LINEN))
     zc = z0 + CELL + 0.0005 + 0.003 * math.sin(math.radians(8)); lean = math.radians(8)
     reach = 3 * (0.003 / math.cos(lean) + 0.0008) + 0.003 * math.cos(lean) + 0.315 * math.sin(lean)
-    out.append(ext('sleeves', count=4, t=0.003, scatter=0, lean=8, stack='x', seed=52, rotate=180.0,         # on (3, 1)'s left stile
+    # (round 7b, W1-02: the dark face-out jacket behind Mantle killed its silhouette) pale covers
+    out.append(ext('sleeves', count=4, t=0.003, scatter=0, lean=8, stack='x', seed=52, rotate=180.0, covers=['cream-a', 'cream-b', 'cream-a', 'cream-b'],
                    start=[x0 + 3 * CELL + t / 2 + 0.0003 + reach, yf + 0.02 + 0.315, zc]))
     reach3 = reach - (0.003 / math.cos(lean) + 0.0008)
     out.append(ext('sleeves', count=3, t=0.003, scatter=0, lean=8, stack='x', seed=51, rotate=180.0,         # on (2, 1)'s left stile
@@ -248,7 +249,8 @@ def _cube_wall():
                        asset('wooden_bowl_01', bx - 0.02, yf + 0.19, 30.0, hz, 0.5))
         elif i == 2:                                        # two jackets face out, leaning on the back
             lean = math.radians(9); rch = 2 * (0.003 / math.cos(lean) + 0.0008) + 0.003 * math.cos(lean) + 0.315 * math.sin(lean)
-            out.append(ext('sleeves', count=2, t=0.003, scatter=0, lean=9, stack='x', seed=61, rotate=90.0, covers=['ring-a', 'ring-b'],
+            # (7b, W1-09: the two dark face-out jackets read as a small monitor) a matted print and a pale jacket
+            out.append(ext('sleeves', count=2, t=0.003, scatter=0, lean=9, stack='x', seed=61, rotate=90.0, covers=['cream-b', 'mat-print'],
                            start=[x0 + (i + 0.5) * CELL + 0.1575, yb - 0.0005 - 0.0003 - rch, zt + 0.003 * math.sin(lean)]))
         else:
             out.append(ext('books', mode='row', start=[x0 + i * CELL + 0.012, yf + 0.03, zt],
@@ -364,8 +366,8 @@ def speakers_room():
         ext('sleeves', count=36, start=[0.215, cy - 0.16, 0.10 + 0.0005], rotate=-90, lean=2, seed=31),   # the open bay's LPs
         # the amp beside Mantle: a plain brushed front, two knobs, no marks
         ext('amp', position=[-0.52, cy + 0.02, top + 0.0005], meters=True),   # (round 7, W1-09) brushed face, lit meters, vents
-        # the playing record's jacket on the back door, in front of Mantle (the coordinator: not between the Core and Mantle)
-        ext('sleeves', count=1, t=0.003, scatter=0, start=[0.15, yfr + 0.020 - 0.0005 - (0.003 * math.cos(math.radians(14)) + 0.315 * math.sin(math.radians(14))), RUG_TOP + 0.0005],
+        # the playing record's jacket: (round 7b, W1-08) off W1's centre axis, against the front sliding door, on the boards
+        ext('sleeves', count=1, t=0.003, scatter=0, start=[-0.47, yfr - 0.0005 - (0.003 * math.cos(math.radians(14)) + 0.315 * math.sin(math.radians(14))), 0.0005],
             rotate=90, lean=14, seed=57),
     ]
     P += CRED
@@ -435,9 +437,7 @@ def speakers_room():
     P += [ext('stone_planter', position=[-1.67, -1.00, RUG_TOP], r_top=0.24, r_bot=0.20, h=0.46),
           ext('asset_part', model='pachira_aquatica_01', keep=[6, 7], position=[-1.67, -1.00, RUG_TOP + 0.43], scale=1.0, rotate=0, subsurf=2)]
     # signs of use: the low LP stack on the rug by the credenza, art books on the floor by the built-in
-    P += [ext('magazines', position=[0.98, 1.55, RUG_TOP + 0.0005], count=8, size=[0.315, 0.315, 0.004], seed=14, rotate=12,
-              images=[f'cover-{k:02d}.png' for k in range(16)]),
-          ]
+    # (round 7b: the floor stack was cut by W1's bottom edge) out
     # round 5, the owner: the lamps as the family's own. The Hemisphere (Fog, the live build: top A without the lock, the
     # inside black, hung by its cord alone, straight, from its canopy and driver on the ceiling) over the chair's shoulder;
     # a Core (Fog, 200 lm, 2700 K) wherever a lamp stood: on the console beside Mantle (it lights the deck's end), on the
@@ -478,8 +478,10 @@ def speakers_room():
                                 'power_w': round(NEIGHBOUR_LM * W_, 4), 'color': 2500, 'radius_m': 0.05}
     # (round 7, W1-09) a tall plant in a big pot in the bare strip right of the right cabinet, by the wall: the pack's
     # smaller money tree (not the big one by the window) in a tall matte stone planter, its crown over the cabinet's top
-    P += [ext('stone_planter', position=[1.97, 2.45, 0.0], r_top=0.19, r_bot=0.16, h=0.50),
-          ext('asset_part', model='pachira_aquatica_01', keep=['bark_a', 'leaves_a'], position=[1.97, 2.45, 0.50 - 0.03 + 0.0105], scale=0.85,
+    # (7b, W1-01: jammed against the right Tropos, its pot's shadow from the can a figure on the wall) forward and right, a
+    # smaller pot and tree: 30 px clear of the box, its shadow off the visible wall
+    P += [ext('stone_planter', position=[2.04, 2.22, 0.0], r_top=0.15, r_bot=0.12, h=0.42),
+          ext('asset_part', model='pachira_aquatica_01', keep=['bark_a', 'leaves_a'], position=[2.04, 2.22, 0.42 - 0.03 + 0.0105], scale=0.70,
               rotate=90, subsurf=2)]
     # W2's view: the house across the street, a few windows lit; sheer curtains drawn back at the window's sides
     wz0, wz1 = WINDOW['sill'], WINDOW['sill'] + WINDOW['size'][1] * 0.68
@@ -487,10 +489,10 @@ def speakers_room():
     # real glass; the neighbours' rooms dark but one, a shallow room lit by a real dimmed lamp (below)
     P += [ext('facade2', x=X0 - 7.0, y0=-6.0, w=14.0, h=12.0, cols=7, rows=4, lit=[[3, 1]], color='#5E574F', reveal=0.22),
           # editorial: linen sheers to the floor, fuller (12 folds), on a slim rod just above them
-          {'kind': 'curtain', 'position': [X0 + 0.09, WINDOW['along'] - 0.78], 'rotate_z': 90, 'size': [0.55, 2.86], 'folds': 12,
-           'depth': 0.03, 'color': '#ECE4D4', 'translucent': 0.75},
-          {'kind': 'curtain', 'position': [X0 + 0.09, WINDOW['along'] + 0.78], 'rotate_z': 90, 'size': [0.55, 2.86], 'folds': 12,
-           'depth': 0.03, 'color': '#ECE4D4', 'translucent': 0.75}]
+          # (round 7b, W2-02: 12 regular 3 cm folds read as a vertical blind) real sheers: irregular 8-15 cm folds, 6-10 cm
+          # deep, pinched at the heading, 2.2x fullness, a 1.5 cm break on the boards, sheer
+          ext('sheer', x=X0 + 0.09, y0=WINDOW['along'] - 0.78 - 0.275, y1=WINDOW['along'] - 0.78 + 0.275, top=2.86, seed=21, fullness=2.2),
+          ext('sheer', x=X0 + 0.09, y0=WINDOW['along'] + 0.78 - 0.275, y1=WINDOW['along'] + 0.78 + 0.275, top=2.86, seed=22, fullness=2.2)]
     P += rod('left', X0 + 0.09, WINDOW['along'] - 0.78 - 0.33, WINDOW['along'] + 0.78 + 0.33, 2.86)
     P.append(ext('floor_finish', match='oak_wood_planks', floor_lin=0.09, coat=0.25, coat_rough=0.4))   # a soft satin
     s['sky'] = dict(SKY_BLUE)
@@ -545,7 +547,7 @@ def w1():
     s['title'] = 'Speakers\' room by evening: the hero wall (W1; S1 layout)'
     # round 3: from beside the sofa's left end, its back out of frame
     # editorial (07:09): frontal and square to the hi-fi wall, eye height 1.2, verticals true, just behind the sofa's back
-    s['camera'] = {'position': [0.0, -1.60, 1.20], 'target': [0.0, Y1, 1.20], 'lens_mm': 30.0, 'level': True, 'fstop': 5.6,
+    s['camera'] = {'position': [0.0, -1.60, 1.20], 'target': [0.0, Y1, 1.20], 'lens_mm': 30.0, 'level': True, 'fstop': 5.6, 'shift_y': -0.01,   # (7b, W1-06) 1.5 % of the height down
                    'focus': [CORE_CON[0], CORE_CON[1], CON['h'] + 0.11]}       # (round 7, F) on the Ember Core's plane
     s['render'].update(exposure=4.7)
     return s
@@ -557,8 +559,9 @@ def w2():
     s['title'] = 'Speakers\' room by evening: the sofa and the window (W2; S2 evening)'
     # round 3: wider, from beside the right speaker: the left Tropos at the right edge catching the window, the sofa's front
     # round 4: turned so the left Tropos stands whole at the right edge; lens 19 -> 19.6 so the console lamp's shade is out (turning cut the Tropos)
-    # (round 7, W2-07) yawed about 6-7 deg toward the record wall: the window centres, the Tropos stands whole at the right
-    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.98, 0.25, 0.86], 'lens_mm': 24.0, 'level': True, 'fstop': 5.6,   # editorial: 24 mm
+    # (round 7, W2-07) yawed about 6-7 deg toward the record wall; (7b, W2-03) instead 3.75 deg AWAY from it (from e10's -162.5 to -158.75 deg):
+    # the Tropos, credenza and bays leave the frame, the window near the right third
+    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.778, -0.45, 0.86], 'lens_mm': 24.0, 'level': True, 'fstop': 5.6,   # editorial: 24 mm
                    'focus': [-0.207, 0.588, 0.968]}  # (round 7, F) 2.2 m out: the Acid Core (1.6 m) and Ice (4.5 m) both in its depth
     s['render'].update(exposure=4.8)
     return s
@@ -577,12 +580,15 @@ ARM, ARM_RZ = (1.10, 1.62), -10.0
 _S = (math.cos(math.radians(ARM_RZ)), math.sin(math.radians(ARM_RZ)))      # the chair's side axis, toward the table
 _F = (math.sin(math.radians(ARM_RZ)), -math.cos(math.radians(ARM_RZ)))     # the way it faces
 STAND = (ARM[0] + 0.80 * _S[0], ARM[1] + 0.80 * _S[1])
-CORE_K = (STAND[0] + 0.10 * _S[0], STAND[1] + 0.10 * _S[1])          # on the drum's far side: its centre 26 cm from the right wall
+# (7b, K1-03: the wall beside it was a hot slab) the Core nearly centred on the drum, 9 cm further from the right wall (35 cm)
+CORE_K = (STAND[0] + 0.01 * _S[0], STAND[1] + 0.01 * _S[1])
+CHAIR_K_RZ = ARM_RZ - 30.0                               # (7b, K1-01) the chair turned 30 deg more, its seat toward the drum
 # K1-06: the planter changed, not the drum: slimmer and taller, glazed, 15 cm of air behind the drum, off the rug
 DT_K = 0.52                                              # the drum table's height
-K2_CAM_Z, K2_TILT, K2_PAN = 1.00, 13.3, 4.2               # K2's camera height, frame-centre drop and pan (deg)
-BOOKK_H = 0.0398                                         # the drum's hardback (seed 23), measured (--inbox)
-PLANTER_K = (2.02, 1.95); PLANTER_R, PLANTER_H = 0.17, 0.62   # its bore takes the tree's braided trunks
+K2_CAM_Z, K2_TILT, K2_PAN = 1.15, 17.0, 4.2               # K2's camera height, frame-centre drop and pan (deg)
+BOOKK_H = 0.028                                          # (7b, K2-02) a thinner hardback, 28 mm (art_books' t)
+PLANTER_K = (1.87, 1.95);   # (7b, K1-02) 15 cm left, off the ball's background; the rug's right edge stops it there (1 cm clear)
+PLANTER_R, PLANTER_H = 0.17, 0.62   # its bore takes the tree's braided trunks
 # the rug under the chair, squared to it, its table-side edge 3 cm short of the drum, its far end clear of the bookcase
 RUG_K = (ARM[0] - 0.20 * _S[0] + 0.39 * _F[0], ARM[1] - 0.20 * _S[1] + 0.39 * _F[1])   # its far corner and fringe 5 mm short of the bookcase
 BOOKCASE = {'x0': -0.40, 'x1': 1.06, 'd': 0.30, 'h': 0.78}
@@ -633,20 +639,21 @@ def corner():
     # (the clash audit: its far fringe lay under the bookcase's plinth) 9 cm nearer the room
     P += [ext('rug', image='rug-beni', size=[1.5, 2.0], position=[round(RUG_K[0], 4), round(RUG_K[1], 4)], rotate=ARM_RZ, t=0.008, ripple=0.0, seed=8, fringe=0.04,
               fringe_soft=True),
-          ext('oak_lounge2', position=list(ARM), rotate=ARM_RZ, z=rt),
-          # over the top back rail and the leather wrapped round it (the sling's outer face 33 mm from the rail's axis)
-          ext('throw', x0=ARM[0] - 0.24, w=0.48, edge=ARM[1] - (0.179 + 0.034), top=rt + 0.70 + 0.034 + 0.001, on=0.04, drop=0.42, r=0.034,
-              rotate=ARM_RZ + 180.0, pivot=[ARM[0], ARM[1], 0.0], seed=9, t=0.009, weave='poly_wool_herringbone', color='#B7A68A', uv=(1.2, 1.2))]
+          ext('oak_lounge2', position=list(ARM), rotate=CHAIR_K_RZ, z=rt),
+          # (7b, K1-06) the throw over the chair's lamp-side arm, 35 cm hanging, so the Core rakes across the herringbone
+          ext('arm_throw', position=[ARM[0], ARM[1], rt], rotate=CHAIR_K_RZ, x_in=0.25, x_out=0.33, top=0.56 + 0.0035, r=0.03,
+              drop=0.35, length=0.34, y0=-0.03, color='#B7A68A', seed=9, gather=0.006, t=0.009, hem=0.006, side=1,
+              weave='poly_wool_herringbone', uv=(1.2, 1.2))]
     sx, sy = STAND; DT = DT_K
     # (round 7, K2-07: a vignette on the drum) the Core stands on a cloth-bound hardback, its page block showing; a
     # small cup on the drum's near side, toward the chair
-    bk = (sx + 0.03 * _S[0], sy + 0.03 * _S[1])
+    bk = (sx + 0.03 * _S[0], sy + 0.03 * _S[1])            # (7b) a smaller book (22 x 18 cm), the Core 2 cm off its centre
     P += [ext('drum_table', position=[round(sx, 4), round(sy, 4), 0.0], r=0.22, h=DT),
-          ext('art_books', position=[round(bk[0], 4), round(bk[1], 4), DT + 0.0005], count=1, rotate=ARM_RZ + 8, seed=23,
-              colors=['#5C3A2E']),
+          ext('art_books', position=[round(bk[0], 4), round(bk[1], 4), DT + 0.0005], count=1, rotate=ARM_RZ, seed=23,
+              colors=['#3E5F5A'], w=0.22, d=0.18, t=BOOKK_H),          # (7b, K2-03) teal linen, a cool counterpoint
           # the reading glasses (K1-12's personal thing) folded on the book beside the Core (a cup would not fit the drum)
-          asset('round_spectacles', round(sx - 0.05 * _S[0] + 0.07 * _F[0], 4), round(sy - 0.05 * _S[1] + 0.07 * _F[1], 4), 120.0,
-                DT + 0.0005 + BOOKK_H + 0.024, 1.0),
+          asset('round_spectacles', round(sx - 0.155 * _S[0], 4), round(sy - 0.155 * _S[1], 4), ARM_RZ,
+                DT + 0.0005 + 0.024, 1.0),                         # (7b) on the drum beside the book
           ext('lamp_env', env={'CORE_DOCK': '0'}),                    # round 5: off its dock, as in W1 and W2 (no cord)
           shots._family(cores=[('dust', round(CORE_K[0], 4), round(CORE_K[1], 4), DT + 0.0005 + BOOKK_H + 0.0005, 0.0)])]   # Dust
     # the big-leaved tree behind the Core, in a slim tall glazed pot (K1-06), 15 cm of air behind the drum
@@ -686,7 +693,8 @@ def k1():
     s['title'] = 'The Core\'s corner by night: the oak sling chair, the Core (Dust) on the drum table (K1; C4/C5)'
     # round 4: from the room, the chair's front at three-quarters with the Core at its arm (C4, C5); (round 7) 20 cm
     # nearer, so the ball is 70 px or more across at 960 (K1-16)
-    s['camera'] = {'position': [1.15, -0.05, 1.05], 'target': [1.50, 1.80, 0.70], 'lens_mm': 30.0, 'level': True, 'fstop': 4.0,
+    # (7b, K1-04) 0.5 m further back, so the chair's feet, the drum's base and the rug edge stand on the floor
+    s['camera'] = {'position': [1.057, -0.541, 1.05], 'target': [1.50, 1.80, 0.50], 'lens_mm': 28.0, 'level': True, 'fstop': 4.0,
                    'focus': [round(CORE_K[0], 4), round(CORE_K[1], 4), 0.63]}          # (round 7, F) focused on the Core
     return s
 
@@ -700,7 +708,11 @@ def k2():
     cz = (CORE_K[0], CORE_K[1], DT_K + 0.0005 + BOOKK_H + 0.0005 + 0.11)
     arm = (ARM[0] + 0.295 * _S[0] + 0.0, ARM[1] + 0.295 * _S[1])
     d = (arm[0] - cz[0], arm[1] - cz[1]); L = math.hypot(*d); d = (d[0] / L, d[1] / L)
-    cam = (arm[0] + 1.10 * d[0], arm[1] + 1.10 * d[1], K2_CAM_Z)   # (13:23) about 1.0 m high, 1.7 m out: 16 deg down onto the drum
+    cam = (arm[0] + 1.10 * d[0], arm[1] + 1.10 * d[1], K2_CAM_Z)   # (13:23) 1.7 m out; (7b, K2-02) 1.15 m high, about 20 deg down
+    rt_ = (-d[1], d[0])                                          # (7b, K2-01) 9 cm to the camera's right, so the arm leaves the left edge
+    if (cz[0] - cam[0]) * rt_[1] - (cz[1] - cam[1]) * rt_[0] > 0:
+        rt_ = (d[1], -d[0])
+    cam = (cam[0] + 0.09 * rt_[0], cam[1] + 0.09 * rt_[1], cam[2])
     v = (cz[0] - cam[0], cz[1] - cam[1]); a = math.atan2(v[1], v[0]) - math.radians(K2_PAN)
     D = 1.2; tz = cam[2] - math.tan(math.radians(K2_TILT)) * D
     s['camera'] = {'position': [round(c, 4) for c in cam], 'target': [round(cam[0] + D * math.cos(a), 4), round(cam[1] + D * math.sin(a), 4), round(tz, 4)],

@@ -1288,7 +1288,7 @@ def amp(bpy, name, p, kit):
         objs.append(obj(bpy, f'{name}-pointer{kx:+.2f}', bm, mat(bpy, f'{name}-pointer{kx:+.2f}', '#1A1918', 0.5), smooth=False))
     if p.get('meters'):                     # two backlit VU meters between the knobs, their needles resting; slots on top
         dark = mat(bpy, name + '-bezel', '#141312', 0.35)
-        face = mat(bpy, name + '-vu', '#000000', 0.5, emission='#F0D3A0', strength=0.8)
+        face = mat(bpy, name + '-vu', '#E9DCC0', 0.5, emission='#FFC98A', strength=0.18)   # (7b, W1-07) printed cream dials, dim warm backlight
         ndl = mat(bpy, name + '-needle', '#1A1412', 0.4)
         zc = feet_z + H * 0.55
         for mx_ in (-0.040, 0.016):
@@ -1589,6 +1589,7 @@ def art_books(bpy, name, p, kit):
     cols = p.get('colors', ['#3F4A44', '#8C7B62', '#B9AE98', '#5A4636', '#2E3440', '#A4876A', '#6E6A5E', '#C9BBA2'])
     for k in range(p.get('count', 3)):
         w, d, t = rnd.uniform(0.25, 0.33), rnd.uniform(0.21, 0.27), rnd.uniform(0.022, 0.042)
+        w, d, t = p.get('w', w), p.get('d', d), p.get('t', t)     # (7b) a given format
         if k:                                               # each a little smaller than the one under it, mostly
             w, d = min(w, pw + 0.01), min(d, pd + 0.01)
         bt = 0.0025                                          # boards and a spine in cloth, the page block 3 mm inside
@@ -1912,3 +1913,52 @@ def facade2(bpy, name, p, kit):
              obj(bpy, name + '-glass', gb, glass, smooth=False), obj(bpy, name + '-rooms', db, dark, smooth=False),
              obj(bpy, name + '-litroom', wb, warm, smooth=False)]
     return objs
+
+
+def sheer(bpy, name, p, kit):
+    """(round 7b, W2-02) A linen sheer hung from a rod along a wall (the cloth's mean plane x = `x`, from y `y0` to `y1`,
+    its heading at z `top`): irregular folds, each `pitch` 8-15 cm and `depth` 6-10 cm (each +-25 %), pinched at the
+    heading and opening toward the hem, `fullness` (2-2.5x) taken up in the folds, a 1-2 cm break lying on the boards,
+    a slubbed linen normal and sheer transmission (`translucent` 0.45). The room side is +x (`side` -1: -x)."""
+    rnd = random.Random(p.get('seed', 21)); sd = p.get('side', 1)
+    x0, ya, yb, top = p['x'], p['y0'], p['y1'], p['top']; span = yb - ya
+    folds, y = [], 0.0
+    while y < span - 0.04:
+        pt = rnd.uniform(0.08, 0.15); folds.append((y, pt, rnd.uniform(0.06, 0.10) * rnd.uniform(0.75, 1.25))); y += pt
+    sc = span / y; folds = [(a * sc, b * sc, d) for a, b, d in folds]
+    brk = p.get('break', 0.015)
+    def disp(yy, z):                                     # the fold's offset from the mean plane at (y along, z)
+        for a, b, d in folds:
+            if a <= yy <= a + b + 1e-9:
+                u = (yy - a) / b
+                taper = 0.45 + 0.55 * min(1.0, (top - z) / 0.6)        # pinched at the heading, full below
+                return sd * d / 2 * math.sin(2 * math.pi * u) * taper
+        return 0.0
+    nu, nv = 220, 48
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.new(); grid = []
+    for j in range(nv + 1):
+        z = top - (top - 0.0006) * j / nv
+        row = []
+        for i in range(nu + 1):
+            yy = span * i / nu
+            row.append(bm.verts.new((x0 + disp(yy, z), ya + yy, z)))
+        grid.append(row)
+    # the break: the hem turns out onto the boards toward the room by `brk`
+    hem = [bm.verts.new((v.co.x + sd * brk, v.co.y, 0.0006)) for v in grid[-1]]
+    grid.append(hem)
+    for j in range(len(grid) - 1):
+        for i in range(nu):
+            f = bm.faces.new([grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]])
+            for lp, (jj, ii) in zip(f.loops, [(j, i), (j, i + 1), (j + 1, i + 1), (j + 1, i)]):
+                lp[uvl].uv = (ii / nu * span * p.get('fullness', 2.2) * 2.0, (nv - jj) / nv * top * 2.0)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    folder = os.path.join(CACHE, 'textures', 'rough_linen')
+    m = _cmat(bpy, name + '-linen', folder, 'rough_linen_diff_2k.jpg', 0.9, 'rough_linen_disp_2k.png', 0.4, (1.0, 1.0),
+              tint=p.get('color', '#ECE4D4'), sheen=0.3)
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']; out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+    tr = nt.nodes.new('ShaderNodeBsdfTranslucent'); tr.inputs['Color'].default_value = (*_lin(p.get('color', '#ECE4D4')), 1)
+    mx = nt.nodes.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = p.get('translucent', 0.45)
+    nt.links.new(b.outputs['BSDF'], mx.inputs[1]); nt.links.new(tr.outputs['BSDF'], mx.inputs[2]); nt.links.new(mx.outputs['Shader'], out.inputs['Surface'])
+    o = obj(bpy, name, bm, m)
+    sol = o.modifiers.new('cloth', 'SOLIDIFY'); sol.thickness = 0.0008; sol.offset = 0.0
+    return [o]

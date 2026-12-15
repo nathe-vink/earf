@@ -472,6 +472,29 @@ def ring_covers(S=1024):
     Image.fromarray(np.clip(_ringwear(img, rnd, S), 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'ring-b.jpg'), quality=90)
 
 
+def pale_covers(S=1024):
+    """(round 7b) Pale LP covers and a matted print, wordless: cream-a (a cream field, one soft ochre form), cream-b (warm
+    grey, a thin drawn circle), mat-print (a cream mat, a small dusk photograph inset, as a print leaning on a shelf)."""
+    rnd = np.random.RandomState(301)
+    yy, xx = np.mgrid[0:S, 0:S].astype(float)
+    base = hexrgb('#E7DDC9')[None, None, :] * (0.96 + 0.05 * noise((S, S), 6, rnd))[..., None]
+    blob = np.exp(-(((xx - 0.62 * S) / (0.22 * S)) ** 2 + ((yy - 0.42 * S) / (0.30 * S)) ** 2)) * (0.8 + 0.2 * noise((S, S), 12, rnd))
+    img = base * (1 - 0.35 * blob[..., None]) + hexrgb('#C59A5E')[None, None, :] * 0.35 * blob[..., None]
+    img += rnd.normal(0, 3, (S, S, 1)); _save = lambda a, n: Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(os.path.join(OUT, n), quality=90)
+    _save(_ringwear(img, rnd, S), 'cream-a.jpg')
+    img = hexrgb('#CFC6B6')[None, None, :] * (0.97 + 0.04 * noise((S, S), 5, rnd))[..., None]
+    rr = np.hypot(xx - S / 2, yy - S / 2); ring = np.exp(-((rr - 0.3 * S) / 2.5) ** 2) * (0.7 + 0.3 * noise((S, S), 40, rnd, 1))
+    img = img * (1 - 0.6 * ring[..., None]) + hexrgb('#4A4038')[None, None, :] * 0.6 * ring[..., None]
+    img += rnd.normal(0, 3, (S, S, 1)); _save(_ringwear(img, rnd, S), 'cream-b.jpg')
+    mat_ = hexrgb('#EEE7D8')[None, None, :] * np.ones((S, S, 1)) * (0.98 + 0.03 * noise((S, S), 8, rnd))[..., None]
+    ph = np.asarray(Image.open(os.path.join(OUT, 'ring-a.jpg')).convert('RGB').resize((int(S * 0.56), int(S * 0.42))), float)
+    y0, x0 = int(S * 0.24), int(S * 0.22)
+    mat_[y0:y0 + ph.shape[0], x0:x0 + ph.shape[1]] = ph
+    bev = np.zeros((S, S)); bev[y0 - 4:y0 + ph.shape[0] + 4, x0 - 4:x0 + ph.shape[1] + 4] = 1; bev[y0:y0 + ph.shape[0], x0:x0 + ph.shape[1]] = 0
+    mat_ = mat_ * (1 - 0.08 * bev[..., None]) + 255 * 0.08 * bev[..., None]
+    _save(mat_, 'mat-print.jpg')
+
+
 def canvas(name='canvas', W=1260, H=1720, seed=81, mode='stroke'):           # portrait (on the window wall)
     """One large abstract painting, invented: earthy washes (ochre, umber, a pale putty, a dusty terracotta) laid in broad
     soft fields that bleed into each other, the raw canvas showing at the edges, and one dark brushed gesture."""
