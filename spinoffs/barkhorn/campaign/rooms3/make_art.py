@@ -6,7 +6,7 @@ different works, no two sharing a medium, palette or motif, no circles, no black
     W2  photo-bw  print area of the 0.70 x 0.95 glazed frame: a black-and-white photograph, a portrait crop of the bare
                                  tree over still water in Poly Haven's 'gray_pier' HDRI by Sergey Rudavin (CC0,
                                  polyhaven.com/a/gray_pier), toned to a neutral silver gelatin print with grain
-    K   textile-k 0.50 x 0.68 m  a hand-woven panel: indigo and teal stepped bands and lozenges on an undyed ground,
+    K   textile-k 0.50 x 0.68 m  a hand-woven panel: indigo and teal stripes of varied width on an undyed ground,
                                  the weave's warp and weft drawn in (+ a height map); hung from a rod, fringed (rooms3_ext)
 
 All generated here from noise and geometry, no source artwork. Run with the CAD venv's Python (numpy, scipy, PIL):
@@ -107,19 +107,15 @@ def textile_k(W=1000, H=1360, seed=7):
     col = np.broadcast_to(ground, (H, W, 3)).copy()
     def band(y0, y1, c):
         msk = (gy_c >= y0) & (gy_c < y1); col[msk] = c
-    band(14, 20, indigo); band(24, 26, teal); band(300, 302, teal); band(306, 312, indigo)
-    # a middle field of stepped lozenges (diamonds on a stepped outline, no curves): indigo, teal centres
-    cyc, cxc = 160, W / pitch / 2
-    for k, (cy, s) in enumerate([(70, 1), (160, 1), (250, 1)]):
-        for cxk in (cxc,):
-            d = np.abs(gx_c - cxk) + np.abs(gy_c - cy) * 0.75
-            step = np.floor(d / 6) * 6
-            col[(step <= 36) & (step >= 30)] = indigo
-            col[(step <= 18) & (step >= 12)] = teal
-            col[(step < 6)] = dk
-    # stepped teeth along the bands
-    t = (np.floor(gx_c / 8) % 2 == 0)
-    col[(gy_c >= 20) & (gy_c < 23) & t] = indigo; col[(gy_c >= 303) & (gy_c < 306) & t] = indigo
+    # (16:41, the coordinator: no diamonds, they echoed the rugs' lozenges) horizontal stripes of varied width, weft-faced,
+    # grouped toward the top and the hem with a wide quiet ground between: picks counted from the top (340 in all)
+    for y0, n, c in [(10, 3, indigo), (16, 12, indigo), (31, 2, teal), (36, 5, teal), (44, 2, indigo),
+                     (118, 2, teal), (124, 22, indigo), (149, 3, teal), (155, 2, indigo),
+                     (268, 4, teal), (275, 2, indigo), (280, 14, teal), (297, 2, indigo), (302, 8, indigo), (313, 2, teal)]:
+        band(y0, y0 + n, c)
+    # a weft-float ticking in two of the stripes (the yarns swapped every 6 warps), so they read as woven, not printed
+    t = (np.floor(gx_c / 6) % 2 == 0)
+    col[(gy_c >= 20) & (gy_c < 24) & t] = teal; col[(gy_c >= 285) & (gy_c < 289) & t] = indigo
     # abrash: the dyes vary pick by pick (hand-dyed yarn), and a thread's slub
     abr = 1 + 0.025 * G(rnd.standard_normal((int(H / pitch) + 1, 1)), (1.5, 0))[gy.astype(int), 0][..., None] * 3
     slub = 1 + 0.035 * G(rnd.standard_normal((H, W)), (0.7, 6))[..., None]
