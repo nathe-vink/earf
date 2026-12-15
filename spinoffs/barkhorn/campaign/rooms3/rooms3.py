@@ -473,7 +473,7 @@ def speakers_room():
                                # stood on the table top inside the two books (their top at z 0.6347), which buried the LED
                                # well. It now stands on the books, centred on the top one's measured extent, 0.5 mm up)
                                ('ice', lx - 0.045, ly - 0.057, SIDE_TOP + RUG_TOP + 0.0005 + BOOKS2_H + 0.0005, 0.0),
-                               ('acid', tx - 0.30, ty + 0.00, T + 0.0005, 0.0)])]          # (06:25) a golden accent; (round 7) the far half; (7b sheet) 8 cm nearer W1's camera, its top under W1's bottom edge
+                               ('acid', tx - 0.34, ty - 0.10, T + 0.0005, 0.0)])]          # (06:25) a golden accent; (7b sheet, W1 preview) 18 cm nearer W1's camera in all, 4 cm left of the bowl, its top under W1's bottom edge
     P += cables(cy, top)
     s['set']['props'] = P
     W_ = LM_W
