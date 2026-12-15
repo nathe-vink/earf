@@ -83,7 +83,8 @@ def pair(s, tint=TINT, xs=(-1.88, 1.88), y=None, toe=0.0):   # Tropos is 0.56 wi
     out = []
     for blk in s['products']:
         i = blk['instances'][k]
-        out.append({**blk, 'instances': [{**copy.deepcopy(i), 'position': [x, y, 0.0], 'rotate_z': (toe if x < 0 else -toe)} for x in xs]})
+        tl, tr = toe if isinstance(toe, (tuple, list)) else (toe, toe)   # round 5: each its own toe
+        out.append({**blk, 'instances': [{**copy.deepcopy(i), 'position': [x, y, 0.0], 'rotate_z': (tl if x < 0 else -tr)} for x in xs]})
     s['products'] = out
     shots._approved(s, order=[tint, tint])
 
@@ -95,7 +96,11 @@ SHELF_Y = Y1 - 0.012 - SHELF_D                          # the cube wall's front 
 SHELF_TOP = SHELF_Z0 + NCZ * CELL + 0.009
 PAIR_X = 1.40                                           # the pair's centres: their inner edges at x -1.12 and 1.12
 TOE = 16.0                                              # round 3: toed in toward the sofa, so the fronts catch the room's lamps
-CON = {'x0': -0.70, 'x1': 0.70, 'd': 0.42, 'h': 0.50}   # the low console, standing in front of the cube wall
+# round 5 (the critic): the cabinets' sides caught the bright wall at grazing (cream strips): the left 5 degrees less, the
+# right more, each nearer W1's eye on its own axis (W1 sees the left 4 degrees, the right 7 degrees off axis)
+TOE_W = (11.0, 26.0)
+CON = {'x0': -0.70, 'x1': 0.70, 'd': 0.50, 'h': 0.50}   # the low console, standing in front of the cube wall (round 5: 8 cm
+                                                        # deeper, so Mantle turned 18 degrees stands on it)
 CON_Y = SHELF_Y - 0.015 - CON['d'] / 2
 ML = (0.84, SHELF_Y - 0.21, 0.31 + 0.018 + 0.0005)   # the small lamp beside Mantle: its foot on the right crate's board
 ML_BH = 0.22   # its base: the bare bulb at z ~0.62, just above the deck, 1 cm inside an opaque drum's open bottom, so it sees
@@ -105,15 +110,23 @@ TABLE = (0.35, 0.05)
 LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
 FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp at the sofa's right end (out of W1's frame)
 FRONT_LAMP = (-2.02, 1.25)                              # the critic: a floor lamp left of the left speaker, low light on the fronts
-CHAIR_W, CHAIR_RZ = (-1.82, 1.74), 45.0                 # round 5: the armchair in the window/hero-wall corner, facing the room
+CHAIR_W, CHAIR_RZ = (-1.72, 1.58), 45.0                 # round 5: the armchair in the window/hero-wall corner, facing the room
+# (the critic: 16 cm toward the window, so air shows between it and the left Tropos in W2, and 10 cm right, so in W1 its
+# front post stands inside the woofer's rim, not along it; its back 3 cm clear of the curtain)
 # the Hemisphere over the chair's back shoulder (10 cm behind its centre), its rim at 1.55 m (reading height, clear of a
 # seated head); its cord straight up to the canopy on the ceiling (CORD_TOP: the canopy's underside, 50 mm tall)
 HEMI = (CHAIR_W[0] - 0.071, CHAIR_W[1] + 0.071); HEMI_RIM = 1.55
 HEMI_ENV = {'HEMI_TOP': 'A', 'HEMI_LOCK': '0', 'HEMI_COLLAR_CAP': '1', 'CAP_BLACK': 'dielectric', 'COLLAR_PAINT': '0',
-            'CLEAR_BOND': '1', 'CORD_STRAIGHT': '1', 'CORD_TOP': '2.9495', 'CANOPY': '1', 'HEMI_LM': '415'}
+            'CLEAR_BOND': '1', 'CORD_STRAIGHT': '1', 'CORD_TOP': '2.9495', 'CANOPY': '1', 'HEMI_LM': '415',
+            'CORE_DOCK': '0'}   # round 5 (the critic): the Cores off their docks, so no dock cable reads as a power cord
 CORE_CON = (-0.12, CON_Y + 0.02)                         # the console's Core, where its linen lamp stood, beside Mantle
 HOOK = (-1.35, 0.95)                                    # the hanging plant's ceiling hook (round 5: out of the Hemisphere's corner)
 MID_SHELF, LOW_SHELF = 0.346, 0.044                     # side_table_01's two lower shelves (measured from the mesh)
+# round 5 (the critic): Mantle 17 cm toward the console's Core and turned 18 degrees toward it, so the Core rakes across its
+# top and the arm and counterweight stand against the lit cubby. Its origin is its plinth's front-left corner: the plinth
+# 0.01-0.46 x 0.01-0.37 (the hinge blocks to 0.3795, a front part to -0.032), its top at 0.0941 (the asset, measured)
+MANTLE_RZ = -18.0
+MANTLE_O = (0.14, SHELF_Y - 0.015 - 0.005 - 0.3578)    # its back 5 mm inside the console's back edge
 
 
 def _rot_off(x, y, rz, dx, dy):
@@ -137,7 +150,17 @@ def _cube_wall():
         out.append(box([w + t, SHELF_D, t], [x0 + w / 2, yf + SHELF_D / 2, z0 + k * CELL], **SHELF))
     out.append({'kind': 'kit', 'shape': 'ext', 'path': RECWALL, 'fn': 'build', 'x0': x0, 'x1': x0 + w, 'z0': z0, 'z1': z0 + (NCZ - 1) * CELL,
                 'cell': CELL, 'y': yf, 'back': yb, 'eye_z': 1.25, 'seed': 2026,
-                'plain': [[0, 2], [1, 3]]})     # round 4 (the critic): two cells of blank storage boxes made records
+                'plain': [[0, 2], [1, 3]],      # round 4 (the critic): two cells of blank storage boxes made records
+                # round 5: the cells behind the console as they were (Mantle's move would have emptied (3, 1)); (2, 1) behind
+                # the Core and (4, 1) behind Mantle dressed by hand (a few LPs at a side, white left for the glow)
+                'fill': [[3, 1]], 'skip': [[-0.19, -0.17, 0.61, 0.63], [0.53, 0.55, 0.61, 0.63]]})
+    # round 5 (the critic: two bare cubbies read as display niches): four LPs leaning on a side board in each, covers out
+    zc = z0 + CELL + t / 2 + 0.0005 + 0.003 * math.sin(math.radians(8)); lean = math.radians(8)
+    reach = 3 * (0.003 / math.cos(lean) + 0.0008) + 0.003 * math.cos(lean) + 0.315 * math.sin(lean)
+    out.append(ext('sleeves', count=4, t=0.003, scatter=0, lean=8, stack='x', seed=51, rotate=0.0,           # on (2, 1)'s right board
+                   start=[x0 + 3 * CELL - t / 2 - 0.0003 - reach, yf + 0.02, zc]))
+    out.append(ext('sleeves', count=4, t=0.003, scatter=0, lean=8, stack='x', seed=52, rotate=180.0,         # on (4, 1)'s left board
+                   start=[x0 + 4 * CELL + t / 2 + 0.0003 + reach, yf + 0.02 + 0.315, zc]))
     # the near-empty cell (0, 4): a framed photograph standing on its shelf against the back
     out.append(ext('framed', image='photo.jpg', size=[0.28, 0.22], moulding=0.014, color='#2A2420', mount=0.02,
                    position=[x0 + 0.5 * CELL, yb - 0.001, z0 + 4 * CELL + t / 2 + 0.0005 + 0.11], rotate=0))
@@ -175,9 +198,9 @@ def gallery():
 
 def speakers_room():
     s = shell()
-    pair(s, xs=(-PAIR_X, PAIR_X), toe=TOE)
+    pair(s, xs=(-PAIR_X, PAIR_X), toe=TOE_W)
     cy = CON_Y; top = CON['h']
-    s['products'].append(shots._mantle(0.36, cy - 0.01, top + 0.001, 4.0, tint=TINT))
+    s['products'].append(shots._mantle(MANTLE_O[0], MANTLE_O[1], top + 0.001, MANTLE_RZ, tint=TINT))
     P = s['set']['props']
     P += _cube_wall()
     cx0, cx1 = CON['x0'], CON['x1']; cw = cx1 - cx0
@@ -193,10 +216,15 @@ def speakers_room():
         # the second woven lamp on the console's left end; sleeves leaning on the console's front
         ext('sleeves', count=7, start=[-0.30, cy - CON['d'] / 2 - 0.079, 0.0005], rotate=90, lean=14, seed=33),
     ]
+    # round 5 (the critic, lived in): the playing record's jacket leaning on Mantle's left side, its cover to the room: its
+    # inner face meets the plinth's top edge (0.0941 up, the feet 1 mm) at 15 degrees, its foot 0.5 mm off the console
+    ls = math.radians(15); zs = top + 0.003 * math.sin(ls) + 0.0005
+    gx = 0.003 / math.cos(ls) + (top + 0.001 + 0.0941 - zs) * math.tan(ls)
+    sx_, sy_ = _rot_off(MANTLE_O[0], MANTLE_O[1], MANTLE_RZ, 0.01 - 0.0005 - gx, 0.03)
+    P.append(ext('sleeves', count=1, t=0.003, scatter=0, lean=15, seed=57, rotate=MANTLE_RZ, start=[sx_, sy_, zs]))
     # on the cube wall's top: the mushroom lamp, ceramics, plants
     P += [asset('ceramic_vase_01', -0.28, MUSH[1], 20.0, SHELF_TOP + 0.0005, 0.55),
-          asset('potted_plant_01', 0.10, MUSH[1], 0.0, SHELF_TOP + 0.0005, 0.62),
-          asset('ceramic_vase_03', 0.86, MUSH[1], 0.0, SHELF_TOP + 0.0005, 0.45)]
+          asset('potted_plant_01', 0.10, MUSH[1], 0.0, SHELF_TOP + 0.0005, 0.62)]   # round 5: the pale vase at 0.86 gone (a ghost)
     P += potted('fern_02', [0], -0.95, 2.46, SHELF_TOP + 0.0005, 0.9, 0.6, rot=0)
     P += potted('anthurium_botany_01', [4], 0.52, 2.43, SHELF_TOP + 0.0005, 0.8, 0.9, rot=0)
     P += gallery()
@@ -213,7 +241,7 @@ def speakers_room():
     P += [ext('sofa', position=[sx, sy], rotate=180, w=2.05, d=0.92, seat=0.44, back=0.80, fabric='poly_wool_herringbone', tint='#5E5A50', seed=3, z=0.009),
           ext('cushion', image='kilim', size=[0.46, 0.46, 0.15], position=[sx + 0.70, sy + 0.04, 0.62], rotate=[72, 0, 180 + 8]),
           ext('cushion', image='kilim', size=[0.42, 0.42, 0.14], position=[sx - 0.68, sy + 0.03, 0.61], rotate=[70, 0, 180 - 14], uv_scale=(0.7, 0.4)),
-          ext('cushion', image='rug-b', size=[0.40, 0.40, 0.13], position=[sx - 0.22, sy + 0.02, 0.60], rotate=[74, 0, 180 + 4], uv_scale=(0.35, 0.35)),
+          ext('cushion', color='#CDBFA4', size=[0.40, 0.40, 0.13], position=[sx - 0.22, sy + 0.02, 0.60], rotate=[74, 0, 180 + 4]),   # round 5: oatmeal linen, not the rug's print
           ext('throw', x0=sx - 0.62, w=0.78, edge=sy - 0.46, top=0.80 + 0.009 + 0.001, on=0.17, drop=0.34, r=0.05, image='kilim',
               uv_scale=(1.5, 1.5), seed=7)]
     # the low table, cluttered: records out of their sleeves, sleeves, magazines, a mug, a glass, the candle, the salt lamp
@@ -231,7 +259,7 @@ def speakers_room():
           {'kind': 'kit', 'shape': 'ext', 'path': LIV, 'fn': 'water_glass', 'profile': [[0, 0], [0.034, 0], [0.036, 0.005], [0.037, 0.085]],
            'wall': 0.0032, 'base': 0.014, 'fill': 0.035, 'meniscus': 0.0012, 'segments': 96, 'position': [tx + 0.26, ty + 0.18, T + 0.0005],
            'ior': 1.36, 'color': '#A65812'},
-          ext('candle', position=[tx + 0.42, ty - 0.12, T + 0.0005], r=0.034, h=0.085, lm=12),
+          ext('candle', position=[tx + 0.47, ty + 0.05, T + 0.0005], r=0.034, h=0.085, lit=False),   # round 5: 26 cm from the Core, blown out
           ext('books', mode='stack', start=[tx - 0.02, ty + 0.18, T + 0.0005], count=2, seed=8)]
     # the side table by the window (its Core below; round 5, the owner: every lamp a Core)
     lx, ly = LAMP_TABLE
@@ -240,6 +268,9 @@ def speakers_room():
     # round 5 (the owner: a Hemisphere hanging in a corner above the chair): the bentwood armchair in the corner between
     # the window wall and the hero wall, left of the left Tropos, facing into the room, on the floor
     P += [ext('wood_armchair', position=list(CHAIR_W), rotate=CHAIR_RZ, cushion='#2E4A7A', z=0.0)]
+    # round 5 (the critic, lived in): a jacket left on the chair's seat (its cushion's top 0.470, dished 12 mm at the middle)
+    P += [ext('magazines', position=[CHAIR_W[0], CHAIR_W[1] - 0.01, 0.4680], count=1, size=[0.315, 0.315, 0.003], seed=61,
+              rotate=CHAIR_RZ + 12, images=['cover-07.png'])]
     # plants at three heights: the floor, the cube wall's top (above), hanging from the ceiling
     P += potted('pachira_aquatica_01', [6, 7], -1.67, -1.00, 0.0, 1.8, 1.0, rot=0, subsurf=2)   # round 5: 60 cm forward, its leaves out of W1 and off the Hemisphere; 2 cm clear of the left wall's frames
     P += [asset('potted_plant_02', 1.77, 0.15, 0.0, 0.0, 1.3), asset('potted_plant_01', 1.92, -0.85, 0.0, 0.0, 1.05)]
@@ -315,7 +346,9 @@ def crate(x, y, rz, seed):
             out.append(box([0.012, 0.36, 0.07], [x + sx * 0.184, y, zz + 0.035], rz, **wood))
             out.append(box([0.38, 0.012, 0.07], [x, y + sx * 0.174, zz + 0.035], rz, **wood))
     out.append(box([0.36, 0.34, 0.012], [x, y, 0.006], rz, **wood))
-    out.append(ext('sleeves', count=34, start=[x - 0.16, y - 0.16, 0.0125], rotate=rz, lean=6, seed=seed))
+    # round 5 (the critic: the crates read empty): the LPs face to back, covers to the room, leaning back on each other
+    out.append(ext('sleeves', count=34, start=list(_rot_off(x, y, rz, 0.157, -0.155)) + [0.0125 + 0.0006], rotate=rz + 90, lean=6,
+                   stack='x', seed=seed))
     return out
 
 
@@ -326,9 +359,7 @@ def cables(cy, top):
     wht = dict(k, radius=0.003, color='#E7E2D8')
     return [dict(k, points=[[-0.66, yb, 0.0035], [-0.95, yb - 0.02, 0.0035], [-1.10, CON_Y - 0.08, 0.0035], [-1.16, Y1 - 0.30, 0.03]]),
             dict(k, points=[[0.66, yb, 0.0035], [0.95, yb - 0.02, 0.0035], [1.10, CON_Y - 0.08, 0.0035], [1.16, Y1 - 0.30, 0.03]]),
-            dict(wht, points=[[-0.60, cy - CON['d'] / 2 + 0.01, 0.0035], [-0.78, cy - 0.32, 0.003], [-1.05, 0.9, 0.003], [-1.6, 0.4, 0.003],
-                              [X0 + 0.03, 0.15, 0.003]]),
-            ]                                      # round 5: the lamps' leads gone with them (the Core is cordless)
+            ]                                      # round 5: the amp's white lead gone (it ran to the radiator's foot)                                      # round 5: the lamps' leads gone with them (the Core is cordless)
 
 
 def w1():

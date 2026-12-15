@@ -175,6 +175,7 @@ def build(bpy, name, p, kit):
             hit = bpy.context.scene.ray_cast(dg, Vector((cx, yf - 0.6, z + 0.16)), Vector((0, 1, 0)), distance=0.6 + (yb - yf) * 0.55)
             if not hit[0]:
                 cells.add((i, k))
+    cells |= {tuple(c) for c in p.get('fill', [])}   # cells taken whatever stands in front of them (rooms3 round 5)
     gone = []
     for o in list(bpy.data.objects):
         if o.name.split('.')[0] in ('records-sleeves', 'records-faceout'):

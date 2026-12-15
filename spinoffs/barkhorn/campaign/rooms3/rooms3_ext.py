@@ -325,8 +325,11 @@ def cushion(bpy, name, p, kit):
     for f in bm.faces:
         for l in f.loops:
             l[uv].uv = (l.vert.co.x / w + 0.5, l.vert.co.y / h + 0.5)
-    m = mat(bpy, name + '-cover', image=os.path.join(TEX, p.get('image', 'kilim') + '.jpg'), rough=0.85, sheen=0.3, noise_bump=0.15,
-            uv_scale=p.get('uv_scale', (0.5, 0.5)))
+    if p.get('color'):                     # round 5 (the critic): a plain woven cover (linen, boucle) instead of a print
+        m = mat(bpy, name + '-cover', p['color'], 0.9, sheen=0.45, noise_bump=p.get('weave', 0.35))
+    else:
+        m = mat(bpy, name + '-cover', image=os.path.join(TEX, p.get('image', 'kilim') + '.jpg'), rough=0.85, sheen=0.3, noise_bump=0.15,
+                uv_scale=p.get('uv_scale', (0.5, 0.5)))
     o = obj(bpy, name, bm, m)
     rx, ry, rz = p.get('rotate', [0, 0, 0])
     o.rotation_euler = (math.radians(rx), math.radians(ry), math.radians(rz)); o.location = Vector(p['position'])
@@ -454,7 +457,8 @@ def candle(bpy, name, p, kit):
     _lathe(bm, prof, seg=16)
     area = 2 * math.pi * 0.003 * 0.022
     watts = p.get('lm', 12) * 0.0065
-    objs.append(obj(bpy, name + '-flame', bm, mat(bpy, name + '-flame', '#000000', 1.0, emission='#FFB04A', strength=watts / area)))
+    if p.get('lit', True):                 # round 5: `lit` False, a blown-out candle (no flame, the wick burnt)
+      objs.append(obj(bpy, name + '-flame', bm, mat(bpy, name + '-flame', '#000000', 1.0, emission='#FFB04A', strength=watts / area)))
     for o in objs:
         o.location += Vector(p['position'])
     return objs
@@ -767,7 +771,7 @@ def sleeves(bpy, name, p, kit):
     edge = mat(bpy, name + '-card', '#D8CFBE', 0.8)
     bm = bmesh.new(); y = 0.0
     for k in range(p['count']):
-        t = rnd.choice([0.003, 0.003, 0.0035, 0.006])
+        t = rnd.choice([0.003, 0.003, 0.0035, 0.006]); t = p.get('t', t)
         r = bmesh.ops.create_cube(bm, size=1.0)
         vs = r['verts']
         for v in vs:
@@ -777,10 +781,12 @@ def sleeves(bpy, name, p, kit):
             f.material_index = ci if abs(f.normal.x) > 0.9 else 16
             for l in f.loops:
                 l[uv].uv = (l.vert.co.y / 0.315, l.vert.co.z / 0.315)
-        lean = math.radians(p.get('lean', 8) + rnd.uniform(-1.5, 1.5))
-        M = Matrix.Translation(Vector((0, y, 0))) @ Matrix.Rotation(math.radians(rnd.uniform(-1.5, 1.5)), 4, 'Z') @ Matrix.Rotation(lean, 4, 'Y')
+        sc = p.get('scatter', 1.0)         # 0: every jacket at exactly `lean`, square (placed to touch something)
+        lean = math.radians(p.get('lean', 8) + rnd.uniform(-1.5, 1.5) * sc)
+        step = Vector((y, 0, 0)) if p.get('stack') == 'x' else Vector((0, y, 0))   # 'x': face to back, as in a crate
+        M = Matrix.Translation(step) @ Matrix.Rotation(math.radians(rnd.uniform(-1.5, 1.5) * sc), 4, 'Z') @ Matrix.Rotation(lean, 4, 'Y')
         bmesh.ops.transform(bm, matrix=M, verts=vs)
-        y += 0.315 * 0 + t / math.cos(lean) * 1.0 + rnd.uniform(0, 0.0015)
+        y += 0.315 * 0 + t / math.cos(lean) * 1.0 + (rnd.uniform(0, 0.0015) if sc else p.get('gap', 0.0008))
     o = obj(bpy, name, bm, covers + [edge], smooth=False)
     o.matrix_world = Matrix.Translation(Vector(p['start'])) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z')
     return [o]
