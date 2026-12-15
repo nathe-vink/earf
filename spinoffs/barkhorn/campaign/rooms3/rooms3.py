@@ -473,7 +473,8 @@ def speakers_room():
         s['lights'][f'uplight-{"l" if sx_ < 0 else "r"}'] = {'type': 'point', 'position': [cx_, Y1 - 0.09, 0.10],
                                                              'power_w': round(300 * W_, 4), 'color': 2700, 'radius_m': 0.03}
     # (round 7, W2-01) the one lit room across the street: a real lamp, dimmed, in facade2's shallow room behind window (3, 1)
-    s['lights']['neighbour'] = {'type': 'point', 'position': [X0 - 7.0 - 0.22 - 0.06 - 0.45, 1.0, 4.75 + 0.25],
+    # (its lamp off to the side behind the pier, so the bulb itself is not seen through the glass, only the room it lights)
+    s['lights']['neighbour'] = {'type': 'point', 'position': [X0 - 7.0 - 0.22 - 0.06 - 0.55, 1.0 + 0.62, 4.75 - 0.15],
                                 'power_w': round(NEIGHBOUR_LM * W_, 4), 'color': 2500, 'radius_m': 0.05}
     # (round 7, W1-09) a tall plant in a big pot in the bare strip right of the right cabinet, by the wall: the pack's
     # smaller money tree (not the big one by the window) in a tall matte stone planter, its crown over the cabinet's top
@@ -564,7 +565,7 @@ def w2():
 
 
 # ---- the Core's corner ------------------------------------------------------------------------------------------
-NEIGHBOUR_LM = float(os.environ.get('NEIGHBOUR_LM', 60))   # (round 7) the lit room's lamp, tuned so its window reads L* 55-70
+NEIGHBOUR_LM = float(os.environ.get('NEIGHBOUR_LM', 80))   # (round 7) the lit room's lamp, tuned so its window reads L* 55-70
 K_WALL = os.environ.get('K_WALL', '#C2A890')           # (round 7, K1-03: the clay muted; of #C69C84, #C0A592 and #C2A890 at 64 spp, the lowest rug C*)
 CWIN = {'wall': 'right', 'along': -0.15, 'sill': 0.70, 'size': [1.15, 1.85], 'mullions': [1, 1], 'frame_w': 0.05, 'frame_d': 0.07}
 CHAIR = (0.78, 1.55)
