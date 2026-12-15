@@ -354,7 +354,7 @@ def speakers_room():
                         cores=[('ember', CORE_CON[0], CORE_CON[1], top + 0.0005, 0.0),     # beside Mantle, with the Tropos
                                ('ice', MUSH[0], MUSH[1], SHELF_TOP + 0.0005, 0.0),         # a cool accent up high
                                ('haze', lx + 0.02, ly + 0.02, SIDE_TOP, 0.0),              # violet by the night window
-                               ('dust', tx + 0.31, ty - 0.16, T + 0.0005, 0.0)])]          # warm orange where people sit
+                               ('acid', tx + 0.31, ty - 0.16, T + 0.0005, 0.0)])]          # (06:25) a golden accent, with the violet
     P += [ext('magazines', position=[-0.62, 1.62, 0.0080], count=14, size=[0.315, 0.315, 0.003], seed=14, rotate=12,
               images=[f'cover-{k:02d}.png' for k in range(16)]),
           ext('books', mode='stack', start=[1.62, -0.45, 0.0005], count=9, seed=21),
@@ -511,7 +511,7 @@ def corner():
           {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.05, 'height': 0.004, 'position': [sx + 0.15, sy - 0.12, SIDE_TOP + 0.0005],
            'material': 'plain', 'color': '#8A6A48', 'roughness': 0.8},
           ext('lamp_env', env={'CORE_DOCK': '0'}),                    # round 5: off its dock, as in W1 and W2 (no cord)
-          shots._family(cores=[('acid', sx - 0.13, sy - 0.10, SIDE_TOP, 0.0)])]   # the owner: Acid, the corner's amber
+          shots._family(cores=[('dust', sx - 0.13, sy - 0.10, SIDE_TOP, 0.0)])]   # (06:25) Dust: the corner's amber, honestly (Acid read olive)
     # the big-leaved plant behind the Core, in the corner, so the bare ball throws its leaves up the walls
     P += potted('pachira_aquatica_01', [6, 7], X1 - 0.545, Y1 - 0.52, 0.0, 1.5, 1.0, rot=0)
     # a low leafy plant right by the Core, its leaves at the ball's height, so the shadows are big on the wall behind
