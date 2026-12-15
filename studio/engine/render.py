@@ -387,7 +387,7 @@ def main():
                 if c_ and min(c_)[0] < 0.05:
                     inside.append((i_, min(c_)[1]))
         soft = [i_ for i_, p_ in enumerate(props_) if (p_ or {}).get('soft')]   # upholstery and soft things (`soft`: true)
-        HUNG = ('stretched_canvas', 'curtain', 'rod', 'cornice', 'pane', 'twigs', 'asset_part', 'uplight_glow', 'hanging_plant', 'facade',
+        HUNG = ('stretched_canvas', 'curtain', 'rod', 'cornice', 'pane', 'twigs', 'asset_part', 'uplight_glow', 'hanging_plant', 'facade', 'facade2',
                 'throw', 'arm_throw', 'drape')       # hung on a wall, held in a pot or vase, or draped over something
         hung = [i_ for i_, p_ in enumerate(props_) if (p_ or {}).get('fn') in HUNG or (p_ or {}).get('kind') == 'curtain' or (p_ or {}).get('hung')]
         st_ = sh.get('set', {}); walls = None

@@ -228,7 +228,7 @@ def room(bpy, spec, mats):
     sill_mat = frame_mat
     for name, (a, b) in walls.items():
         holes = [wi for wi in wins if wi.get('wall') == name]
-        objs += _wall(bpy, f'wall-{name}', Vector((*a, 0)), Vector((*b, 0)), h, holes, plaster, frame_mat, sill_mat)
+        objs += _wall(bpy, f'wall-{name}', Vector((*a, 0)), Vector((*b, 0)), h, holes, plaster, frame_mat, sill_mat, T=spec.get('wall_t', 0.2))
     sk = spec.get('skirting', {'h': 0.1, 'color': '#EEECE7'})
     if sk:
         skm = M.make(bpy, 'skirting', 'satin_paint', {'color': sk.get('color', '#EEECE7'), 'roughness': 0.3, 'specular': 0.5})
@@ -316,13 +316,13 @@ def _wainscot(bpy, walls, wins, wa):
     return out
 
 
-def _wall(bpy, name, a, b, h, holes, mat, frame_mat, sill_mat):
+def _wall(bpy, name, a, b, h, holes, mat, frame_mat, sill_mat, T=0.2):
     """A wall from a to b (its inner face; the room on the right as you walk a->b), with rectangular openings. Built as a
     thick slab with boolean-free geometry: the face is split round each hole, and each hole gets reveals, a frame,
     mullions and a sill."""
     along = (b - a); L = along.length; u = along.normalized()
     n_out = Vector((-u.y, u.x, 0)); n_in = -n_out      # the walls run with the room on their right: left is outside
-    T = 0.2   # wall thickness
+    # T: the wall's thickness (0.2; a room's `wall_t` sets it, e.g. a deep plastered reveal)
     # rectangles of the wall face not covered by holes: split by the holes' x-extents into columns
     hs = []
     for wi in holes:

@@ -9,7 +9,7 @@ compositor. Out: a scene-linear EXR like the engine's, for tone_exr.py.
 A pass given as a plain EXR (the engine's own file, no '.ml.' in its name) adds its beauty only; the albedo and normal
 are then averaged over the multilayer passes alone (15 Dec: a mask render had overwritten pass 1's multilayer).
 """
-import sys
+import os, sys
 import bpy
 
 
@@ -61,11 +61,22 @@ def main(argv):
     for k, v in (('prefilter', 'ACCURATE'), ('quality', 'HIGH')):
         if hasattr(dn, k):
             setattr(dn, k, v)
+    # (round 7, N: the denoise erased the soft goods' fine texture) Blender 5 takes these as the node's inputs, not its
+    # properties, so the old setattr never set them: 'Accurate' was the default anyway, 'High' quality was not
+    for k, v in (('Prefilter', 'Accurate'), ('Quality', 'High')):
+        if k in dn.inputs:
+            dn.inputs[k].default_value = v
+    print('DENOISE', {k: dn.inputs[k].default_value for k in ('Prefilter', 'Quality', 'HDR') if k in dn.inputs})
     if 'HDR' in dn.inputs:
         dn.inputs['HDR'].default_value = True
     elif hasattr(dn, 'use_hdr'):
         dn.use_hdr = True
-    nt.links.new(beauty, dn.inputs['Image']); nt.links.new(alb, dn.inputs['Albedo']); nt.links.new(nrm, dn.inputs['Normal'])
+    nt.links.new(beauty, dn.inputs['Image'])
+    if os.environ.get('DENOISE_GUIDES', 'albedo,normal') != 'none':
+        nt.links.new(alb, dn.inputs['Albedo'])
+    if 'normal' in os.environ.get('DENOISE_GUIDES', 'albedo,normal'):
+        nt.links.new(nrm, dn.inputs['Normal'])
+    print('DENOISE guides', os.environ.get('DENOISE_GUIDES', 'albedo,normal'))
     go = nt.nodes.new('NodeGroupOutput')
     nt.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
     for path, src in ([(out[:-4] + '.raw.exr', beauty)] if raw else []) + [(out, dn.outputs['Image'])]:

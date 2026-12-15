@@ -30,7 +30,8 @@ LM_W = 0.0065                                            # the lamps lane's watt
 PROOF = dict(samples=48, adaptive=0.02)
 SIZE = (960, 640)
 TINT = 'ember'
-WINDOW = {'wall': 'left', 'along': 0.55, 'sill': 0.62, 'size': [1.10, 2.05], 'mullions': [1, 2], 'frame_w': 0.05, 'frame_d': 0.07}
+WINDOW = {'wall': 'left', 'along': 0.55, 'sill': 0.62, 'size': [1.10, 2.05], 'mullions': [1, 1], 'frame_w': 0.05, 'frame_d': 0.07,
+          'inset': 0.20}   # (round 7, W2-02) its box frame at the back of a 28 cm plastered reveal; the sashes are sash_window's
 SKY_DUSK = {'kind': 'gradient', 'zenith': '#24345E', 'horizon': '#B27E5C', 'ground': '#1B1D24', 'strength': 0.015}
 SKY_BLUE = {'kind': 'gradient', 'zenith': '#2B4A85', 'horizon': '#8C9DBF', 'ground': '#1C2028', 'strength': 0.04}   # blue hour
 SKY_NIGHT = {'kind': 'gradient', 'zenith': '#0B1430', 'horizon': '#1D2E5C', 'ground': '#0A0C12', 'strength': 0.12}
@@ -333,6 +334,7 @@ def lean_cushion(x, w, h, t, tilt, rz, back_y, seat_z, back_top, front=1):
 
 def speakers_room():
     s = shell()
+    s['set']['wall_t'] = 0.28                          # (round 7, W2-02) a 28 cm plastered reveal
     # (the clash audit, 15 Dec: the back skirting ran on through the built-in's boards) scribed out behind it, its ends
     # 1 mm off the cheeks (outer faces at x -+1.029)
     s['set']['skirting']['gaps'] = [{'wall': 'back', 'along': 0.0, 'size': [2.06]}]
@@ -381,11 +383,14 @@ def speakers_room():
     # W2 sees it over the side table and its Ice Core; its centre at eye height
     P += [ext('stretched_canvas', image='canvas', size=[0.70, 0.95], position=[X0 + 0.0005, -2.12, 1.45], rotate=90)]   # (07:09) the smaller one   # portrait: clear of the tree's leaves (y > -1.5)
     # the window's leaded upper lights and the radiator under it
-    P += [ext('leaded', x=X0, along=WINDOW['along'], sill=WINDOW['sill'], size=WINDOW['size'], cols=4, rows=3, upper=0.32,
+    # (round 7, W2-02/12/15) a real window in the opening: a transom rail, the leaded light at the frame's mid-depth, a pair
+    # of double-hung sashes (meeting rails, the upper sash 4 cm outside), a fastener and lifts
+    P += [ext('sash_window', x=X0, along=WINDOW['along'], sill=WINDOW['sill'], size=WINDOW['size'], frame_w=WINDOW['frame_w'],
+              frame_d=WINDOW['frame_d'], inset=WINDOW['inset'], cols=4, rows=3, upper=0.32,
               tints={'0,1': '#7C9A6A', '3,1': '#7C9A6A', '1,2': '#C9A24A', '2,2': '#C9A24A', '0,0': '#5E7FA0', '3,0': '#5E7FA0'}),
           # (the clash audit: it stood 10 mm into the skirting and 6.5 mm into the sill) on its brackets, 1.5 mm clear of
           # the 22 mm skirting, and 8 mm lower
-          ext('radiator', x=X0 + 0.0235, along=WINDOW['along'], cols=14, h=0.572)]
+          ext('radiator', x=X0 + 0.0235, along=WINDOW['along'], cols=14, h=0.572, plumbed=True, stay_back=0.0235)]   # (round 7, W2 O) plumbed
     # editorial: one large cream wool rug (generated, the Beni register), flat (8 mm), the fringe at its two ends
     # (10:08, the coordinator: stretched to 3.9 m its lattice read as tape or cables; now drawn at this rug's own size,
     # make_textures.beni_w: lozenges ~42 cm, lines 2-3 cm, wobbling and broken, ragged in a tufted pile, bump raised)
@@ -407,16 +412,13 @@ def speakers_room():
     # editorial: the travertine block, styled and used: two art books, a stoneware bowl, a cup, a record out of its sleeve
     tx, ty, th = TABLE_E; T = RUG_TOP + th
     P += [ext('slab_table', position=[tx, ty], rotate=1.5, z=RUG_TOP, size=[1.10, 0.62, th], r=0.02),
-          # laid out so nothing touches: books back-centre, the bowl back-right, the cup at the end, the record on its
-          # sleeve front-left (seed 141: turned under 5 degrees), the Acid Core front-right
-          # (round 7, the rests-on audit: the sleeve's corner hung over the slab's rounded edge) the tower 3 cm right, the
-          # sleeve and record wholly on the flat top
-          ext('art_books', position=[tx - 0.02, ty + 0.135, T + 0.0005], count=5, rotate=4, seed=8),    # a tower, clear of the back edge
-          ext('bowl', position=[tx + 0.27, ty + 0.17, T + 0.0005], r=0.11, h=0.07),
-          ext('mug', position=[tx + 0.48, ty + 0.06, T + 0.0005], fill=0.06, rotate=40, color='#D6CCBA'),
-          ext('magazines', position=[tx - 0.33, ty - 0.115, T + 0.0005], count=1, size=[0.315, 0.315, 0.003], seed=141, rotate=-3,
-              images=['cover-05.png']),
-          ext('discs', position=[tx - 0.31, ty - 0.11, T + 0.0005 + 0.0035], count=1, seed=5)]
+          # (round 7, W2-06/17/10) re-laid: the Acid Core on the far half (about (0.15, 0.10), 20 deg off W2's axis, so the
+          # ball draws round and its reflection drops behind the rail); three books of different formats at the near
+          # right; the bowl and the cup, its handle to the camera, at the near left; nothing in front of or under the Core
+          ext('art_books', position=[tx + 0.30, ty + 0.13, T + 0.0005], count=3, rotate=12, seed=31,
+              colors=['#2B2F38', '#C9B48A', '#6E4B3A']),
+          ext('bowl', position=[tx + 0.10, ty - 0.15, T + 0.0005], r=0.11, h=0.07),
+          ext('mug', position=[tx + 0.29, ty - 0.16, T + 0.0005], fill=0.06, rotate=120, color='#D6CCBA')]
     # the side table by the window (its Core below; round 5, the owner: every lamp a Core)
     lx, ly = LAMP_TABLE
     P += [asset('side_table_01', lx, ly, 10.0, RUG_TOP + 0.0024),     # (the clash audit) its feet are 2.4 mm below its origin
@@ -457,7 +459,7 @@ def speakers_room():
                                # stood on the table top inside the two books (their top at z 0.6347), which buried the LED
                                # well. It now stands on the books, centred on the top one's measured extent, 0.5 mm up)
                                ('ice', lx - 0.045, ly - 0.057, SIDE_TOP + RUG_TOP + 0.0005 + BOOKS2_H + 0.0005, 0.0),
-                               ('acid', tx + 0.32, ty - 0.13, T + 0.0005, 0.0)])]          # (06:25) a golden accent, with the violet
+                               ('acid', tx - 0.30, ty + 0.08, T + 0.0005, 0.0)])]          # (06:25) a golden accent; (round 7) the far half
     P += cables(cy, top)
     s['set']['props'] = P
     W_ = LM_W
@@ -470,6 +472,9 @@ def speakers_room():
         P.append(ext('uplight', position=[cx_, Y1 - 0.09, 0.0]))
         s['lights'][f'uplight-{"l" if sx_ < 0 else "r"}'] = {'type': 'point', 'position': [cx_, Y1 - 0.09, 0.10],
                                                              'power_w': round(300 * W_, 4), 'color': 2700, 'radius_m': 0.03}
+    # (round 7, W2-01) the one lit room across the street: a real lamp, dimmed, in facade2's shallow room behind window (3, 1)
+    s['lights']['neighbour'] = {'type': 'point', 'position': [X0 - 7.0 - 0.22 - 0.06 - 0.45, 1.0, 4.75 + 0.25],
+                                'power_w': round(NEIGHBOUR_LM * W_, 4), 'color': 2500, 'radius_m': 0.05}
     # (round 7, W1-09) a tall plant in a big pot in the bare strip right of the right cabinet, by the wall: the pack's
     # smaller money tree (not the big one by the window) in a tall matte stone planter, its crown over the cabinet's top
     P += [ext('stone_planter', position=[1.97, 2.45, 0.0], r_top=0.19, r_bot=0.16, h=0.50),
@@ -477,10 +482,9 @@ def speakers_room():
               rotate=90, subsurf=2)]
     # W2's view: the house across the street, a few windows lit; sheer curtains drawn back at the window's sides
     wz0, wz1 = WINDOW['sill'], WINDOW['sill'] + WINDOW['size'][1] * 0.68
-    P += [ext('pane', x=X0 + 0.03, y0=WINDOW['along'] - WINDOW['size'][0] / 2 + 0.004, y1=WINDOW['along'] + WINDOW['size'][0] / 2 - 0.004,
-              z0=wz0 + 0.004, z1=wz1 - 0.004),
-          # editorial: blue hour; the street lamp gone; the house opposite darker, two of the four windows W2 sees lit
-          ext('facade', x=X0 - 7.0, y0=-6.0, w=14.0, h=12.0, cols=7, rows=4, lit=[[2, 0], [3, 1]], lit_w=0.6, color='#5E574F', seed=11),
+    # (round 7, W2-01, the blocker) the house opposite in stucco with deep reveals, sills, lintels and 2-over-2 sashes of
+    # real glass; the neighbours' rooms dark but one, a shallow room lit by a real dimmed lamp (below)
+    P += [ext('facade2', x=X0 - 7.0, y0=-6.0, w=14.0, h=12.0, cols=7, rows=4, lit=[[3, 1]], color='#5E574F', reveal=0.22),
           # editorial: linen sheers to the floor, fuller (12 folds), on a slim rod just above them
           {'kind': 'curtain', 'position': [X0 + 0.09, WINDOW['along'] - 0.78], 'rotate_z': 90, 'size': [0.55, 2.86], 'folds': 12,
            'depth': 0.03, 'color': '#ECE4D4', 'translucent': 0.75},
@@ -552,13 +556,15 @@ def w2():
     s['title'] = 'Speakers\' room by evening: the sofa and the window (W2; S2 evening)'
     # round 3: wider, from beside the right speaker: the left Tropos at the right edge catching the window, the sofa's front
     # round 4: turned so the left Tropos stands whole at the right edge; lens 19 -> 19.6 so the console lamp's shade is out (turning cut the Tropos)
-    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.865, -0.203, 0.86], 'lens_mm': 24.0, 'level': True, 'fstop': 5.6,   # editorial: 24 mm
-                   'focus': [-0.144, 0.34, 0.968]}   # (round 7, F) 2.2 m out: the Acid Core (1.6 m) and Ice (4.5 m) both in its depth
+    # (round 7, W2-07) yawed about 6-7 deg toward the record wall: the window centres, the Tropos stands whole at the right
+    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.98, 0.25, 0.86], 'lens_mm': 24.0, 'level': True, 'fstop': 5.6,   # editorial: 24 mm
+                   'focus': [-0.207, 0.588, 0.968]}  # (round 7, F) 2.2 m out: the Acid Core (1.6 m) and Ice (4.5 m) both in its depth
     s['render'].update(exposure=4.8)
     return s
 
 
 # ---- the Core's corner ------------------------------------------------------------------------------------------
+NEIGHBOUR_LM = float(os.environ.get('NEIGHBOUR_LM', 60))   # (round 7) the lit room's lamp, tuned so its window reads L* 55-70
 K_WALL = os.environ.get('K_WALL', '#C2A890')           # (round 7, K1-03: the clay muted; of #C69C84, #C0A592 and #C2A890 at 64 spp, the lowest rug C*)
 CWIN = {'wall': 'right', 'along': -0.15, 'sill': 0.70, 'size': [1.15, 1.85], 'mullions': [1, 1], 'frame_w': 0.05, 'frame_d': 0.07}
 CHAIR = (0.78, 1.55)

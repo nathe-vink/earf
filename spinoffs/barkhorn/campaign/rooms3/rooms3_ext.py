@@ -710,7 +710,31 @@ def radiator(bpy, name, p, kit):
         _rbox(bm, (0.12, 0.05, 0.03), (p['x'] + 0.06, y, 0.115), 0.01, 2)
     for s in (-1, 1):
         _rbox(bm, (0.12, 0.04, 0.10), (p['x'] + 0.06, p['along'] + s * (n - 1) / 2 * pitch, 0.05), 0.008, 1)
-    return [obj(bpy, name, bm, mat(bpy, name + '-paint', p.get('color', '#D9D2C4'), 0.45, noise_bump=0.25))]
+    objs = [obj(bpy, name, bm, mat(bpy, name + '-paint', p.get('color', '#D9D2C4'), 0.45, noise_bump=0.25))]
+    if p.get('plumbed'):                    # (round 7, W2 O) plumbed: a valve and a lockshield on 15 mm pipes from the boards
+        cu = mat(bpy, name + '-chrome', '#C9C7C2', 0.2, metal=1.0)
+        wht = mat(bpy, name + '-valvehead', '#E8E6E0', 0.4)
+        pb = bmesh.new(); hb = bmesh.new()
+        xc = p['x'] + 0.06; ye = (n - 1) / 2 * pitch + 0.025      # the end columns' outer faces
+        for s_, head in ((-1, True), (1, False)):
+            y_end = p['along'] + s_ * ye
+            _sweep(pb, [(xc, y_end - s_ * 0.004, 0.115), (xc, y_end + s_ * 0.045, 0.115)], 0.0075, 12)          # the tail out of the end
+            g = bmesh.ops.create_cone(pb, cap_ends=True, segments=16, radius1=0.013, radius2=0.013, depth=0.05)   # the valve body
+            bmesh.ops.translate(pb, vec=Vector((xc, y_end + s_ * 0.06, 0.115)), verts=g['verts'])
+            _sweep(pb, [(xc, y_end + s_ * 0.06, 0.09), (xc, y_end + s_ * 0.06, 0.0043)], 0.0075, 12)              # down to the boards
+            g = bmesh.ops.create_cone(pb, cap_ends=True, segments=24, radius1=0.016, radius2=0.016, depth=0.004)  # the collar
+            bmesh.ops.translate(pb, vec=Vector((xc, y_end + s_ * 0.06, 0.0003 + 0.002 + 0.0005)), verts=g['verts'])
+            if head:                         # a thermostatic head; the other end a lockshield cap
+                g = bmesh.ops.create_cone(hb, cap_ends=True, segments=24, radius1=0.022, radius2=0.02, depth=0.06)
+                bmesh.ops.translate(hb, vec=Vector((xc, y_end + s_ * 0.06, 0.115 + 0.025 + 0.03)), verts=g['verts'])
+            else:
+                g = bmesh.ops.create_cone(pb, cap_ends=True, segments=16, radius1=0.01, radius2=0.01, depth=0.022)
+                bmesh.ops.translate(pb, vec=Vector((xc, y_end + s_ * 0.06, 0.115 + 0.025 + 0.011)), verts=g['verts'])
+        _sweep(pb, [(xc, p['along'] + ye - 0.004, h - 0.005), (xc, p['along'] + ye + 0.012, h - 0.005)], 0.004, 8)   # the bleed valve
+        for yy in (p['along'] - ye + 0.09, p['along'] + ye - 0.09):                                              # two wall stays
+            _sweep(pb, [(p['x'] - p.get('stay_back', 0.0235) + 0.0005, yy, h - 0.06), (p['x'] + 0.012, yy, h - 0.06)], 0.005, 8)
+        objs += [obj(bpy, name + '-valves', pb, cu), obj(bpy, name + '-heads', hb, wht)]
+    return objs
 
 
 # ---- the hoop chair --------------------------------------------------------------------------------------------
@@ -1770,3 +1794,121 @@ def leaf_glow(bpy, name, p, kit):
         nt.links.new(mx.outputs['Shader'], out.inputs['Surface'])
         print('LEAF_GLOW on', m.name)
     return []
+
+
+def sash_window(bpy, name, p, kit):
+    """(round 7, W2-01/02/12/15) A real window inside the room's opening (the wall's face the plane x = `x`, facing +x;
+    the opening centred at y `along`, from `sill` up, `size` [w, h]; the engine's box frame `frame_w` wide, `frame_d`
+    deep, at `inset` from the face): a 6 cm transom rail; over it the leaded light (cames and panes, `tints` as before)
+    seated at the frame's mid-depth; under it a pair of double-hung sashes, the upper sash 4 cm outside the lower, 6 cm
+    stiles, 5 cm top rails, 4 cm meeting rails, a 9 cm bottom rail, each glazed at its own mid-depth; a brass fastener
+    on the meeting rails and two lifts on the lower sash. Painted timber (`color`)."""
+    W, H = p['size']; X = p['x']; fw, fd, ins = p.get('frame_w', 0.05), p.get('frame_d', 0.07), p.get('inset', 0.20)
+    ya, yb = p['along'] - W / 2 + fw, p['along'] + W / 2 - fw
+    za, zb = p['sill'] + fw, p['sill'] + H - fw
+    xm = X - ins - fd / 2                                        # the frame's mid-depth (outside is -x)
+    paint = mat(bpy, name + '-paint', p.get('color', '#DCD2C2'), 0.42, coat=0.1, noise_bump=0.05)
+    glass = mat(bpy, name + '-glass', '#FFFFFF', 0.0, transmission=1.0, ior=1.5)
+    brass = mat(bpy, name + '-brass', '#B08D57', 0.3, metal=1.0)
+    lead = mat(bpy, name + '-lead', '#2B2A28', 0.5, metal=0.6)
+    objs = []
+    up = p.get('upper', 0.32); zt = zb - (zb - za) * up          # the transom rail's centre
+    tr = 0.06
+    bm = bmesh.new(); _rbox(bm, (fd, yb - ya, tr), (xm, (ya + yb) / 2, zt), 0.003, 1)
+    objs.append(obj(bpy, name + '-transom', bm, paint, smooth=False))
+    # the leaded light over the rail: cames and panes at mid-depth
+    c, r = p.get('cols', 4), p.get('rows', 3); y0, y1, z0, z1 = ya, yb, zt + tr / 2, zb
+    bm = bmesh.new()                                             # the inner cames (the frame and rail hold the outer edges)
+    for i in range(1, c):
+        _rbox(bm, (0.012, 0.007, z1 - z0 - 0.002), (xm, y0 + (y1 - y0) * i / c, (z0 + z1) / 2), 0.0, 1)
+    for j in range(1, r):
+        _rbox(bm, (0.012, y1 - y0 - 0.002, 0.007), (xm, (y0 + y1) / 2, z0 + (z1 - z0) * j / r), 0.0, 1)
+    objs.append(obj(bpy, name + '-cames', bm, lead, smooth=False))
+    tints = p.get('tints', {})
+    for i in range(c):
+        for j in range(r):
+            col = tints.get(f'{i},{j}')
+            bm = bmesh.new(); _rbox(bm, (0.004, (y1 - y0) / c - 0.008, (z1 - z0) / r - 0.008),
+                                    (xm, y0 + (y1 - y0) * (i + 0.5) / c, z0 + (z1 - z0) * (j + 0.5) / r), 0.0, 1)
+            g = mat(bpy, f'{name}-pane{i}{j}', col or '#F2F1EA', 0.04 if not col else 0.12, transmission=1.0, ior=1.5, noise_bump=0.4 if not col else 0.2)
+            objs.append(obj(bpy, f'{name}-pane{i}-{j}', bm, g, smooth=False))
+    # the two sashes under the rail
+    st, trl, mr, br, sd = 0.06, 0.05, 0.04, 0.09, 0.045
+    lo_z0, hi_z1 = za, zt - tr / 2
+    meet = (lo_z0 + hi_z1) / 2
+    for k, (s0, s1, xs, bot, top) in enumerate(((lo_z0, meet + mr / 2, xm + 0.02, br, mr), (meet - mr / 2, hi_z1, xm - 0.02, mr, trl))):
+        bm = bmesh.new()
+        _rbox(bm, (sd, st, s1 - s0), (xs, ya + st / 2, (s0 + s1) / 2), 0.002, 1)
+        _rbox(bm, (sd, st, s1 - s0), (xs, yb - st / 2, (s0 + s1) / 2), 0.002, 1)
+        _rbox(bm, (sd, yb - ya - 2 * st, bot), (xs, (ya + yb) / 2, s0 + bot / 2), 0.002, 1)
+        _rbox(bm, (sd, yb - ya - 2 * st, top), (xs, (ya + yb) / 2, s1 - top / 2), 0.002, 1)
+        _rbox(bm, (sd * 0.6, 0.02, s1 - s0 - bot - top), (xs, (ya + yb) / 2, s0 + bot + (s1 - s0 - bot - top) / 2), 0.001, 1)   # its glazing bar
+        objs.append(obj(bpy, f'{name}-sash{k}', bm, paint, smooth=False))
+        bm = bmesh.new(); _rbox(bm, (0.004, yb - ya - 2 * st + 0.01, s1 - s0 - bot - top + 0.01), (xs, (ya + yb) / 2, s0 + bot + (s1 - s0 - bot - top) / 2), 0.0, 1)
+        objs.append(obj(bpy, f'{name}-sash{k}-glass', bm, glass, smooth=False))
+    bm = bmesh.new()
+    _rbox(bm, (0.012, 0.05, 0.014), (xm + 0.02 + sd / 2 + 0.006 + 0.0005, (ya + yb) / 2, meet + mr / 2 + 0.007 + 0.0005), 0.002, 1)   # fastener
+    for yy in (ya + 0.18, yb - 0.18):                                                                                         # lifts
+        _rbox(bm, (0.018, 0.035, 0.012), (xm + 0.02 + sd / 2 + 0.009 + 0.0005, yy, lo_z0 + br * 0.5), 0.003, 1)
+    objs.append(obj(bpy, name + '-brass', bm, brass, smooth=False))
+    return objs
+
+
+def facade2(bpy, name, p, kit):
+    """(round 7, W2-01, the blocker) The house across the street rebuilt: a painted stucco front (a CC0 plaster scan,
+    tinted `color`, its 2-4 mm relief as a normal) standing in the plane x = `x` (facing +x), `w` wide from y `y0`, `h`
+    tall, `cols` x `rows` windows, each in a `reveal` deep opening with a projecting stone sill and a lintel band, a
+    2-over-2 sash pair (frames, meeting rails, a glazing bar) glazed with real glass that mirrors the sky, and behind it
+    a closed dark room. The windows in `lit` open on a shallow room with warm walls instead, lit by a real lamp that
+    the shot's `lights` carry (`lit_rooms` in the report: each room's centre). A cornice line at the top."""
+    x, y0, w, h = p['x'], p['y0'], p['w'], p['h']; c, r = p.get('cols', 7), p.get('rows', 4); rv = p.get('reveal', 0.22)
+    objs = []
+    folder = os.path.join(CACHE, 'textures', 'concrete_wall_008')
+    stucco = _cmat(bpy, name + '-stucco', folder, 'concrete_wall_008_diff_2k.jpg', 0.85, 'concrete_wall_008_disp_2k.png', 0.6, (0.5, 0.5),
+                   tint=p.get('color', '#5E574F'))
+    stone = mat(bpy, name + '-stone', p.get('stone', '#8A8274'), 0.8, noise_bump=0.25)
+    paint = mat(bpy, name + '-paint', '#CFC8BA', 0.45)
+    glass = mat(bpy, name + '-glass', '#FFFFFF', 0.0, transmission=1.0, ior=1.5)
+    dark = mat(bpy, name + '-dark', '#121315', 0.9)
+    warm = mat(bpy, name + '-warm', p.get('room', '#B49A7A'), 0.85)
+    ww, wh = w / c * 0.42, (h - 2.0) / r * 0.55
+    ys = [y0 + w * (i + 0.5) / c for i in range(c)]; zs = [1.0 + (h - 2.0) * (j + 0.5) / r for j in range(r)]
+    T = rv + 0.03
+    bm = bmesh.new()
+    edges_y = [y0] + [v for yc in ys for v in (yc - ww / 2, yc + ww / 2)] + [y0 + w]
+    for a_, b_ in zip(edges_y[0::2], edges_y[1::2]):
+        _rbox(bm, (T, b_ - a_, h), (x - T / 2, (a_ + b_) / 2, h / 2), 0.0, 1)
+    edges_z = [0.0] + [v for zc in zs for v in (zc - wh / 2, zc + wh / 2)] + [h]
+    for yc in ys:
+        for a_, b_ in zip(edges_z[0::2], edges_z[1::2]):
+            _rbox(bm, (T, ww, b_ - a_), (x - T / 2, yc, (a_ + b_) / 2), 0.0, 1)
+    _box_uv(bm, 1.0)
+    objs.append(obj(bpy, name + '-wall', bm, stucco, smooth=False))
+    bm = bmesh.new(); _rbox(bm, (0.14, w + 0.2, 0.25), (x + 0.07, y0 + w / 2, h - 0.4), 0.02, 2); _box_uv(bm, 1.0)
+    objs.append(obj(bpy, name + '-cornice', bm, stucco))
+    lit = set(tuple(q) for q in p.get('lit', []))
+    sb = bmesh.new(); fb = bmesh.new(); gb = bmesh.new(); db = bmesh.new(); wb = bmesh.new()
+    for i, yc in enumerate(ys):
+        for j, zc in enumerate(zs):
+            _rbox(sb, (rv * 0.5 + 0.05, ww + 0.10, 0.06), (x - rv * 0.5 + (rv * 0.5 + 0.05) / 2, yc, zc - wh / 2 - 0.03), 0.004, 1)   # sill
+            _rbox(sb, (0.015, ww + 0.16, 0.10), (x + 0.0075, yc, zc + wh / 2 + 0.05 + 0.001), 0.002, 1)                   # lintel band
+            xf = x - rv
+            for dz, sz_ in ((wh / 2 - 0.025, 0.05), (-wh / 2 + 0.035, 0.07)):                                             # frame head, sill rail
+                _rbox(fb, (0.06, ww, sz_), (xf - 0.03, yc, zc + dz), 0.0, 1)
+            for dy in (-ww / 2 + 0.025, ww / 2 - 0.025):
+                _rbox(fb, (0.06, 0.05, wh - 0.12), (xf - 0.03, yc + dy, zc + 0.01 - 0.01), 0.0, 1)
+            _rbox(fb, (0.05, ww - 0.10, 0.04), (xf - 0.03, yc, zc), 0.0, 1)                                                  # meeting rails
+            _rbox(fb, (0.03, 0.02, wh - 0.12), (xf - 0.03, yc, zc), 0.0, 1)                                                  # glazing bar
+            _rbox(gb, (0.004, ww - 0.09, wh - 0.11), (xf - 0.03, yc, zc), 0.0, 1)
+            # behind the glass: a closed room, dark, or a shallow lit one
+            dep = 1.2 if (i, j) not in lit else 0.9
+            tgt = wb if (i, j) in lit else db
+            bx0 = xf - 0.06 - 0.001
+            for (cx, cy, cz, sx, sy, sz) in ((bx0 - dep - 0.01, yc, zc, 0.02, ww + 1.2, wh + 0.8),                          # back wall
+                                             (bx0 - dep / 2, yc - (ww + 1.2) / 2, zc, dep, 0.02, wh + 0.8), (bx0 - dep / 2, yc + (ww + 1.2) / 2, zc, dep, 0.02, wh + 0.8),
+                                             (bx0 - dep / 2, yc, zc - (wh + 0.8) / 2, dep, ww + 1.2, 0.02), (bx0 - dep / 2, yc, zc + (wh + 0.8) / 2, dep, ww + 1.2, 0.02)):
+                _rbox(tgt, (sx, sy, sz), (cx - 0.02, cy, cz), 0.0, 1)
+    objs += [obj(bpy, name + '-sills', sb, stone, smooth=False), obj(bpy, name + '-sashes', fb, paint, smooth=False),
+             obj(bpy, name + '-glass', gb, glass, smooth=False), obj(bpy, name + '-rooms', db, dark, smooth=False),
+             obj(bpy, name + '-litroom', wb, warm, smooth=False)]
+    return objs
