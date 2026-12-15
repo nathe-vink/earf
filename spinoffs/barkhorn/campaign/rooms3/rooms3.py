@@ -395,8 +395,12 @@ def speakers_room():
                         cores=[('ember', CORE_CON[0], CORE_CON[1], top + 0.0005, 0.0),     # beside Mantle, with the Tropos
                                # (06:25, the coordinator's rule: the editorial check still showed Haze's violet over the
                                # left wall and ceiling, so Haze and Ice swap)
-                               # (07:38) in bay (0, 3), 12 cm in from the shelf's front, its glow held by the walnut
-                               ('haze', SHELF_X0 + 0.5 * CELL, SHELF_Y + 0.12, SHELF_Z0 + 3 * CELL + 0.0005, 0.0),
+                               # (07:38) in bay (0, 3), its glow held by the walnut. (08:57, the coordinator, for the
+                               # 1600 final: at 1024 spp the bay read as a coloured LED niche, so the Core stands at the
+                               # shelf lip, its ball 5 mm behind the shelf's front and its base 1 cm in, so the light
+                               # spills onto the shelf edge and the neighbouring records. It already stands on the bay's
+                               # shelf, so lower than this would mean a lower bay.)
+                               ('haze', SHELF_X0 + 0.5 * CELL, SHELF_Y + 0.085, SHELF_Z0 + 3 * CELL + 0.0005, 0.0),
                                ('ice', lx + 0.02, ly + 0.02, SIDE_TOP + RUG_TOP, 0.0),     # cool, by the blue-hour window
                                ('acid', tx + 0.32, ty - 0.13, T + 0.0005, 0.0)])]          # (06:25) a golden accent, with the violet
     P += cables(cy, top)
