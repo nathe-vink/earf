@@ -645,7 +645,12 @@ def framed(bpy, name, p, kit):
     f = bm.faces.new(vs)
     for l, (u, v) in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
         l[uv].uv = (u, v)
-    objs.append(obj(bpy, name + '-print', bm, mat(bpy, name + '-print', image=path, rough=0.7), smooth=False))
+    objs.append(obj(bpy, name + '-print', bm, mat(bpy, name + '-print', image=path, rough=p.get('print_rough', 0.7)), smooth=False))
+    if p.get('glazed'):     # (16:22) float glass in the rebate, 1.5 mm, 1 mm short of the moulding all round, 1.5 mm in front of the print
+        bm = bmesh.new(); r = bmesh.ops.create_cube(bm, size=1.0)
+        for v in r['verts']:
+            v.co = Vector((v.co.x * (iw - 0.002), -0.01075 + v.co.y * 0.0015, v.co.z * (ih - 0.002)))
+        objs.append(obj(bpy, name + '-glass', bm, mat(bpy, name + '-glass', '#FFFFFF', 0.02, transmission=1.0, ior=1.52), smooth=False))
     M = Matrix.Translation(Vector(p['position'])) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z') @ \
         Matrix.Rotation(math.radians(-p.get('tilt', 0.0)), 4, 'X')
     for o in objs:
@@ -1537,7 +1542,9 @@ def stretched_canvas(bpy, name, p, kit):
             l[uv].uv = (l.vert.co.x / W + 0.5, l.vert.co.z / H + 0.5)
         f.material_index = 0 if f.normal.y < -0.9 else 1
     img = os.path.join(TEX, p['image'] + '.jpg')
-    objs.append(obj(bpy, name + '-canvas', bm, [mat(bpy, name + '-paint', image=img, rough=0.75, noise_bump=0.08),
+    bimg = os.path.join(TEX, p['bump']) if p.get('bump') else None        # (16:22) the painting's own impasto (make_art.py)
+    objs.append(obj(bpy, name + '-canvas', bm, [mat(bpy, name + '-paint', image=img, rough=p.get('rough', 0.75), bump_img=bimg,
+                                                    bump=p.get('bump_s', 0.6), noise_bump=0.0 if bimg else 0.08),
                                                mat(bpy, name + '-raw', '#D8CCB6', 0.9, noise_bump=0.2)], smooth=False))
     fm = mat(bpy, name + '-tray', p.get('frame', '#A07A50'), 0.5, coat=0.1, noise_bump=0.1)
     bm = bmesh.new(); ow, oh = W + 2 * gap + 2 * ft, H + 2 * gap + 2 * ft
@@ -1962,3 +1969,79 @@ def sheer(bpy, name, p, kit):
     o = obj(bpy, name, bm, m)
     sol = o.modifiers.new('cloth', 'SOLIDIFY'); sol.thickness = 0.0008; sol.offset = 0.0
     return [o]
+
+
+def textile_panel(bpy, name, p, kit):
+    """(16:22) A hand-woven panel hung from a rod: `size` [w, h] the panel below the rod, `image`/`bump` (rooms3/tex), its
+    top a sleeve round an oak rod (ø 18) whose ends rest on two small oak brackets screwed to the wall, a fringe of
+    undyed warp ends below (`fringe` long). `position` [x, y, z]: the wall face at the panel's centre (x, y) and the
+    rod's centre height (z); `rotate` z (0 faces -y). The cloth hangs straight down from the rod's front, 2 mm thick."""
+    W, H = p['size']; t = 0.002; rr = 0.009; d0 = 0.030          # the rod's centre 30 mm off the wall
+    rnd = random.Random(p.get('seed', 3)); objs = []
+    img = os.path.join(TEX, p['image']); bimg = os.path.join(TEX, p['bump']) if p.get('bump') else None
+    cloth = mat(bpy, name + '-weave', image=img, rough=0.92, bump_img=bimg, bump=0.5, sheen=0.4)
+    # the profile in (d off the wall, z from the rod's centre): the back flap's end, round the rod's top, down the front
+    rs = rr + 0.0005
+    prof = [(d0 - rs, -0.03), (d0 - rs, 0.0)]
+    prof += [(d0 - rs * math.cos(math.radians(a)), rs * math.sin(math.radians(a))) for a in range(15, 180, 15)]
+    prof += [(d0 + rs, 0.0)]
+    nz = 40
+    prof += [(d0 + rs + 0.0015 * math.sin(k * 1.7), -H * k / nz) for k in range(1, nz + 1)]   # a faint ripple down the drop
+    L = [0.0]
+    for a_, b_ in zip(prof, prof[1:]):
+        L.append(L[-1] + math.hypot(b_[0] - a_[0], b_[1] - a_[1]))
+    i0 = len(prof) - nz - 1                                       # the front's top: v 1 there, 0 at the hem
+    nx = 48
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.verify()
+    def nrm(i):
+        a_, b_ = prof[max(i - 1, 0)], prof[min(i + 1, len(prof) - 1)]
+        dx, dz = b_[0] - a_[0], b_[1] - a_[1]; n = math.hypot(dx, dz)
+        return (dz / n, -dx / n)                                    # the walk's right: away from the rod, out from the wall
+    rows = []
+    for side in (0, 1):
+        ring = []
+        for i, (dd, zz) in enumerate(prof):
+            n = nrm(i); off = t if side else 0.0
+            ring.append([bm.verts.new((-W / 2 + W * j / nx, -(dd + n[0] * off), zz + n[1] * off)) for j in range(nx + 1)])
+        rows.append(ring)
+    vv = lambda i: 1.0 if i <= i0 else max(0.0, 1.0 - (L[i] - L[i0]) / (L[-1] - L[i0]))
+    for side in (0, 1):
+        R = rows[side]
+        for i in range(len(prof) - 1):
+            for j in range(nx):
+                q = [R[i][j], R[i][j + 1], R[i + 1][j + 1], R[i + 1][j]]
+                f = bm.faces.new(q if side else q[::-1])
+                for l, (ii, jj) in zip(f.loops, ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)) if side else ((i + 1, j), (i + 1, j + 1), (i, j + 1), (i, j))):
+                    l[uvl].uv = (jj / nx, vv(ii))
+    for i in range(len(prof) - 1):                                # the side edges and the two ends
+        for j in (0, nx):
+            bm.faces.new((rows[0][i][j], rows[0][i + 1][j], rows[1][i + 1][j], rows[1][i][j]))
+    for i in (0, len(prof) - 1):
+        for j in range(nx):
+            bm.faces.new((rows[0][i][j], rows[0][i][j + 1], rows[1][i][j + 1], rows[1][i][j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    objs.append(obj(bpy, name + '-cloth', bm, cloth))
+    oak = mat(bpy, name + '-oak', '#B08A5E', 0.5, coat=0.1, noise_bump=0.1)
+    ext_ = W / 2 + 0.035
+    bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=rr, radius2=rr, depth=2 * ext_)
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(90), 3, 'Y'))
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(0, -d0, 0))
+    objs.append(obj(bpy, name + '-rod', bm, oak))
+    bm = bmesh.new()                                              # the brackets: oak blocks from the wall, the rod on their tops
+    for sx in (-1, 1):
+        _rbox(bm, (0.022, d0 + 0.008, 0.03), (sx * (W / 2 + 0.018), -(d0 + 0.008) / 2, -rr - 0.015), 0.002, 1)
+    objs.append(obj(bpy, name + '-brackets', bm, oak, smooth=False))
+    # the fringe: undyed warp ends knotted in pairs, hanging from the hem
+    fr = p.get('fringe', 0.06); yarn = mat(bpy, name + '-yarn', p.get('yarn', '#D6C9AE'), 0.95, sheen=0.5)
+    bm = bmesh.new(); zh = -H; dh = d0 + rs + t / 2 + 0.0015 * math.sin(nz * 1.7)
+    nfr = int(W / 0.007)
+    for k in range(nfr):
+        x = -W / 2 + 0.004 + (W - 0.008) * k / (nfr - 1); ln = fr * rnd.uniform(0.85, 1.1)
+        sw = rnd.uniform(-0.004, 0.004)
+        pts = [(x, -dh, zh + 0.002), (x + sw * 0.3, -dh - 0.001, zh - ln * 0.4), (x + sw, -dh - 0.002, zh - ln)]
+        _tube_uv(bm, bm.loops.layers.uv.verify(), pts, 0.0011, (0, 1, 0), sides=6)
+    objs.append(obj(bpy, name + '-fringe', bm, yarn))
+    M = Matrix.Translation(Vector(p['position'])) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z')
+    for o in objs:
+        o.matrix_world = M @ o.matrix_world
+    return objs

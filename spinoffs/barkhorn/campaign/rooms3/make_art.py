@@ -1,0 +1,135 @@
+"""The rooms' three wall pieces (the owner, 15 Dec 16:22: "you're using the same wall art in multiple places"): three
+different works, no two sharing a medium, palette or motif, no circles, no black stroke on washed paper.
+
+    W1  art-w1    1.00 x 0.62 m  an abstract painted with a knife on linen: angular scraped planes in earth and slate,
+                                 the raw linen showing between them, impasto ridges along the knife's drag (+ a height map)
+    W2  photo-bw  print area of the 0.70 x 0.95 glazed frame: a black-and-white photograph, a portrait crop of the bare
+                                 tree over still water in Poly Haven's 'gray_pier' HDRI by Sergey Rudavin (CC0,
+                                 polyhaven.com/a/gray_pier), toned to a neutral silver gelatin print with grain
+    K   textile-k 0.50 x 0.68 m  a hand-woven panel: indigo and teal stepped bands and lozenges on an undyed ground,
+                                 the weave's warp and weft drawn in (+ a height map); hung from a rod, fringed (rooms3_ext)
+
+All generated here from noise and geometry, no source artwork. Run with the CAD venv's Python (numpy, scipy, PIL):
+    .venv-fab/bin/python spinoffs/barkhorn/campaign/rooms3/make_art.py
+"""
+import os, sys
+import numpy as np
+from PIL import Image
+from scipy.ndimage import gaussian_filter as G, map_coordinates
+
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'tex')
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
+hexc = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float) / 255
+
+
+def save(a, name, q=90):
+    Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).save(os.path.join(OUT, name), quality=q)
+
+
+def linen(h, w, rnd):
+    """Raw linen: irregular slubbed threads both ways, about 22 threads per cm at 2000 px a metre (so ~9 px a thread)."""
+    y, x = np.mgrid[0:h, 0:w].astype(float)
+    jx = G(rnd.standard_normal((h, w)), 30) * 40; jy = G(rnd.standard_normal((h, w)), 30) * 40
+    wa = 0.5 + 0.5 * np.sin(2 * np.pi * (x + jx) / 4.6); we = 0.5 + 0.5 * np.sin(2 * np.pi * (y + jy) / 4.6)
+    slub = G(rnd.standard_normal((h, w)), (0.8, 12)) * 0.5 + G(rnd.standard_normal((h, w)), (12, 0.8)) * 0.5
+    chk = ((np.floor((x + jx) / 4.6) + np.floor((y + jy) / 4.6)) % 2)
+    return np.clip(0.5 + 0.25 * (chk * wa - (1 - chk) * we) + 0.6 * slub, 0, 1)
+
+
+def art_w1(W=2000, H=1240, seed=11):
+    rnd = np.random.default_rng(seed)
+    y, x = np.mgrid[0:H, 0:W].astype(float)
+    ln = linen(H, W, rnd)
+    raw = hexc('#CFC2A8')[None, None] * (0.86 + 0.18 * ln[..., None])
+    col = raw.copy(); hgt = 0.15 * ln; cover = np.zeros((H, W))
+    # the planes: scraped quadrilaterals laid down in order, each dragged with the knife along its own angle
+    planes = [('#4F5B62', [(-60, 260), (1180, 140), (1260, 760), (-80, 880)], 12),     # slate, the left mass
+              ('#7A6A55', [(980, -40), (2080, -60), (2060, 620), (1060, 700)], -8),     # umber, upper right
+              ('#A69A80', [(520, 640), (1540, 560), (1600, 1300), (430, 1300)], 4),     # pale ochre-grey, lower
+              ('#353839', [(1180, 520), (1420, 500), (1460, 1080), (1210, 1120)], 88),  # charcoal, an upright slab
+              ('#8C979A', [(140, 980), (700, 930), (760, 1300), (100, 1300)], -3),      # grey-blue, lower left
+              ('#D6CFBF', [(1500, 700), (2060, 640), (2060, 1010), (1560, 1060)], 6)]   # chalk, a lit edge
+    for hx, quad, ang in planes:
+        q = np.array(quad, float) + rnd.normal(0, 18, (4, 2))
+        # a ragged-edged mask: inside the polygon, its edge broken by the knife's lift
+        from matplotlib.path import Path
+        m = Path(q).contains_points(np.c_[x.ravel(), y.ravel()]).reshape(H, W).astype(float)
+        edge = G(rnd.standard_normal((H, W)), 5) * 14 + G(rnd.standard_normal((H, W)), 25) * 40   # the knife's lift, fine and broad
+        m = np.clip(G(m, 6.0) + 0.05 * edge, 0, 1); m = (m > 0.5).astype(float)
+        a = np.radians(ang); u = x * np.cos(a) + y * np.sin(a); v = -x * np.sin(a) + y * np.cos(a)
+        # drag: long streaks along u, where the paint is thin the linen shows through
+        streak = G(rnd.standard_normal((H, W)), (2, 2)) ; streak = map_coordinates(G(rnd.standard_normal((H // 2 + 400, W // 2 + 400)), (1.6, 30)),
+                                                                                [(v / 2) % (H // 2 + 399), (u / 6) % (W // 2 + 399)], order=1)
+        streak = (streak - streak.mean()) / (streak.std() + 1e-9)
+        patch = G(rnd.standard_normal((H, W)), 35); patch /= patch.std() + 1e-9
+        thin = np.clip(0.62 + 0.16 * streak + 0.28 * patch, 0, 1)   # 1 thick paint, 0 scraped to the weave
+        base = hexc(hx)[None, None]
+        tone = base * (0.95 + 0.05 * np.clip(streak, -2, 2)[..., None] / 2) * (1 + 0.06 * patch[..., None])
+        k = (m * (0.55 + 0.45 * thin))[..., None]
+        k = np.where(m[..., None] > 0, np.maximum(k, 0.35 + 0.65 * (1 - 0.6 * (1 - ln[..., None]))), 0)
+        col = col * (1 - k) + tone * k
+        ridge = np.abs(G(np.diff(np.pad(thin, ((0, 0), (0, 1)), mode='edge'), axis=1), 1.5)) * 6
+        hgt = hgt * (1 - m) + m * (0.45 + 0.35 * thin + ridge); cover = np.maximum(cover, m)
+    # a knife's ridge along every plane's edge (paint pushed to the end of a stroke)
+    e = G(cover, 1.2); rim = np.clip(np.abs(np.gradient(e)[0]) + np.abs(np.gradient(e)[1]), 0, 0.5) * 2
+    hgt = np.clip(hgt + 0.5 * rim, 0, 1)
+    shade = 1 + 0.10 * (G(hgt, 1.0) - G(hgt, 4.0))[..., None] * 3      # the impasto catches the light a little in the albedo
+    save(col * shade, 'art-w1.jpg'); save(np.repeat(G(hgt, 0.7)[..., None], 3, -1), 'art-w1_h.png')
+
+
+def photo_bw(W=900, H=1310, seed=5):
+    sys.path.insert(0, os.path.join(ROOT, 'studio', 'engine')); import assets
+    rgb = assets.read_hdr(os.path.join(ROOT, 'studio', 'assets', 'cache', 'hdris', 'gray_pier_4k.hdr'))   # CC0, Poly Haven
+    h, w = rgb.shape[:2]
+    cx, top, ch = int(w * 0.684), int(h * 0.115), int(h * 0.64)                # the bare tree, the bank and its reflection
+    cw = int(ch * W / H)
+    c = rgb[top:top + ch, cx - cw // 2:cx + cw // 2]
+    y = c @ np.array([0.2126, 0.7152, 0.0722])
+    y = y / (np.percentile(y, 99.5) + 1e-9); y = np.clip(y, 0, 1) ** (1 / 2.2)
+    y = np.array(Image.fromarray((y * 65535).astype(np.uint16)).resize((W, H), Image.LANCZOS)) / 65535.0
+    y = 0.04 + 0.92 * (3 * y ** 2 - 2 * y ** 3) ** 1.15                           # a print's paper white and black, a firm grade
+    rnd = np.random.default_rng(seed)
+    y = np.clip(y + 0.028 * G(rnd.standard_normal(y.shape), 0.6) * np.sqrt(np.clip(y * (1 - y), 0, 1)) * 2, 0, 1)   # silver grain
+    yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot((xx - W / 2) / W, (yy - H / 2) / H)
+    y = y * (1 - 0.10 * r ** 2)                                                      # a slight burn at the corners
+    save(np.stack([y * 0.995, y * 0.99, y * 0.975], -1), 'photo-bw.jpg', 92)       # neutral, a hair warm (fibre paper)
+
+
+def textile_k(W=1000, H=1360, seed=7):
+    rnd = np.random.default_rng(seed)
+    y, x = np.mgrid[0:H, 0:W].astype(float)
+    pitch = 4.0                                                                       # about 5 threads a cm at 2000 px a m
+    gx = np.floor(x / pitch); gy = np.floor(y / pitch)
+    over = ((gx + gy) % 2).astype(float)                                              # plain weave: warp over, then weft
+    ground = hexc('#D9CDB4'); indigo = hexc('#24395A'); teal = hexc('#2F6B6A'); dk = hexc('#1C2638')
+    # the design in cells (weft-faced bands: the colour is the weft's), drawn on a coarse grid of 'picks'
+    gy_c = gy; gx_c = gx
+    col = np.broadcast_to(ground, (H, W, 3)).copy()
+    def band(y0, y1, c):
+        msk = (gy_c >= y0) & (gy_c < y1); col[msk] = c
+    band(14, 20, indigo); band(24, 26, teal); band(300, 302, teal); band(306, 312, indigo)
+    # a middle field of stepped lozenges (diamonds on a stepped outline, no curves): indigo, teal centres
+    cyc, cxc = 160, W / pitch / 2
+    for k, (cy, s) in enumerate([(70, 1), (160, 1), (250, 1)]):
+        for cxk in (cxc,):
+            d = np.abs(gx_c - cxk) + np.abs(gy_c - cy) * 0.75
+            step = np.floor(d / 6) * 6
+            col[(step <= 36) & (step >= 30)] = indigo
+            col[(step <= 18) & (step >= 12)] = teal
+            col[(step < 6)] = dk
+    # stepped teeth along the bands
+    t = (np.floor(gx_c / 8) % 2 == 0)
+    col[(gy_c >= 20) & (gy_c < 23) & t] = indigo; col[(gy_c >= 303) & (gy_c < 306) & t] = indigo
+    # abrash: the dyes vary pick by pick (hand-dyed yarn), and a thread's slub
+    abr = 1 + 0.025 * G(rnd.standard_normal((int(H / pitch) + 1, 1)), (1.5, 0))[gy.astype(int), 0][..., None] * 3
+    slub = 1 + 0.035 * G(rnd.standard_normal((H, W)), (0.7, 6))[..., None]
+    thread = 0.88 + 0.12 * np.sin(np.pi * ((x % pitch) / pitch * over + (y % pitch) / pitch * (1 - over)))[..., None]
+    col = np.clip(col * abr * slub * thread, 0, 1)
+    hgt = 0.5 + 0.35 * (thread[..., 0] - 0.9) / 0.1 * 0.5 + 0.15 * over
+    save(col, 'textile-k.jpg'); save(np.repeat(G(hgt, 0.5)[..., None], 3, -1), 'textile-k_h.png')
+
+
+if __name__ == '__main__':
+    which = sys.argv[1:] or ['art_w1', 'photo_bw', 'textile_k']
+    for f in which:
+        globals()[f](); print('made', f)

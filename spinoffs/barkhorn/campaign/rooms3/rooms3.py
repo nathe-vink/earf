@@ -210,7 +210,7 @@ def _cube_wall():
         out.append(box([w + 2 * ci - 0.001, SHELF_D, ts], [x0 + w / 2, yf + SHELF_D / 2, z0 + k * CELL - ts / 2], **WALNUT))
     # the painting in the wide bay, on its back, centred
     wx = x0 + (WIDE_COLS[0] + WIDE_COLS[-1] + 1) / 2 * CELL; wz = z0 + (WIDE_ROWS[0] * CELL + (WIDE_ROWS[-1] + 1) * CELL - ts) / 2
-    out.append(ext('stretched_canvas', image='canvas-w1', size=[1.00, 0.62], position=[wx, yb - 0.001, wz], rotate=0))
+    out.append(ext('stretched_canvas', image='art-w1', bump='art-w1_h.png', size=[1.00, 0.62], position=[wx, yb - 0.001, wz], rotate=0))
     out.append(box([w + 2 * ci + 2 * (ch - ci) - 0.08, SHELF_D - 0.04, z0 - ts - 0.0005],                            # plinth
                    [x0 + w / 2, yf + 0.04 + (SHELF_D - 0.04) / 2, (z0 - ts - 0.0005) / 2], **PLINTH))
     cw = w + 2 * (ch - ci) + 0.04                                                                                    # cornice
@@ -386,7 +386,9 @@ def speakers_room():
     P += potted('fern_02', [0], -0.80, MUSH[1], SHELF_TOP + 0.0005, 0.9, 0.7)
     # editorial: one large painting (the small frames gone), on the window wall between the front corner and the tree, where
     # W2 sees it over the side table and its Ice Core; its centre at eye height
-    P += [ext('stretched_canvas', image='canvas', size=[0.70, 0.95], position=[X0 + 0.0005, -2.12, 1.45], rotate=90)]   # (07:09) the smaller one   # portrait: clear of the tree's leaves (y > -1.5)
+    # (16:22, the owner: one piece per wall, all different) a black-and-white photograph, matted and glazed in a thin black frame
+    P += [ext('framed', image='photo-bw.jpg', size=[0.70, 0.95], moulding=0.018, depth=0.028, color='#151413', rough=0.35, mount=0.085,
+              glazed=True, print_rough=0.55, position=[X0 + 0.0005, -2.12, 1.45], rotate=90, hung=True)]   # (07:09) the smaller one   # portrait: clear of the tree's leaves (y > -1.5)
     # the window's leaded upper lights and the radiator under it
     # (round 7, W2-02/12/15) a real window in the opening: a transom rail, the leaded light at the frame's mid-depth, a pair
     # of double-hung sashes (meeting rails, the upper sash 4 cm outside), a fastener and lifts
@@ -626,7 +628,9 @@ def corner():
     # (round 7, K1-07) the enso 8 cm lower; (K1-14) the branches in a heavier glazed stoneware jug (24 cm, its bore 26 mm),
     # their tips clear of the frame (x 0.55)
     jug = (0.93, yb - 0.012 - 0.075); JH = 0.24            # (14:19) 11 cm right, clear of the frame
-    P += [ext('stretched_canvas', image='canvas-k', size=[0.50, 0.68], position=[0.45, yb - 0.0005, 1.20], rotate=0),   # (14:19) wholly in K1's frame
+    # (16:22, the owner) a woven panel on an oak rod, indigo and teal on an undyed ground, fringed: K's cool counterpoint
+    P += [ext('textile_panel', image='textile-k.jpg', bump='textile-k_h.png', size=[0.50, 0.68], position=[0.45, yb - 0.0005, 1.55],
+              rotate=0, fringe=0.06, hung=True),   # (14:19) wholly in K1's frame
           ext('stone_planter', position=[jug[0], jug[1], top], r_top=0.051, r_bot=0.058, h=JH, wall=0.025, glaze='#5B5046'),
           ext('twigs', position=[jug[0], jug[1], top + JH - 0.03 + 0.0005], stems=6, height=0.62, depth=4, seed=12,
               neck=[top + JH, 0.019], clip=[0.72, 1.5, 0.0, 1.3, Y1 - 0.02, 1.52], stands_in='stone_planter'),   # tips 20 px under K1's top edge
