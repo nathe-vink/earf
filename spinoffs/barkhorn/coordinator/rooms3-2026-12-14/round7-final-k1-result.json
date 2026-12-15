@@ -1,0 +1,287 @@
+{
+ "frame": "K1",
+ "critic": {
+  "findings": [
+   {
+    "id": "F1",
+    "box": [
+     180,
+     236,
+     512,
+     610
+    ],
+    "kind": "repetition",
+    "severity": "major",
+    "what": "K1 reuses the living room's set dressing. It has the same bent-tube oak sling chair in cognac leather with a throw slung over the arm in the same pleated drape (W2's window chair). It has the same cream Beni rug with black lines (W2, and W1's foreground). It has the same pachira (braided in W1, a tree in W2, multi-stem here). It also repeats W2's 'Core on books on a side table beside the tree' vignette. Side by side: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k1_repeat_compare.png",
+    "why_it_hurts": "The brief calls K1 a different room. Today the owner complained about the same wall art in several places. On the 2x2 sheet, the chair with its draped throw reads as a copy-paste between two rooms: 'that again'. The house starts to look like a staging kit.",
+    "honest_fix": "Keep W2's chair under the Hemisphere and change K1. Use a different chair (an upholstered or leather wingback or club chair as in corner-04, or a Scandinavian lounge chair as in corner-05). Use a different rug type (a faded flatweave or kilim, or an antique low-pile, in another palette). Use a different tree (olive, ficus, strelitzia or kentia), or drop the pachira from one W frame. Minimum if there is no new chair asset: another sling or leather colour, the throw folded rather than slung (F4), a different rug (F5) and a different tree."
+   },
+   {
+    "id": "F2",
+    "box": [
+     452,
+     200,
+     545,
+     300
+    ],
+    "kind": "composition",
+    "severity": "major",
+    "what": "The pachira trunk comes down exactly onto the top of the chair's right back post. The trunk at x 461-470 ends at y\u2248254; the post top is at x 466-486, y\u2248251. The trunk's entry into the pot and the pot's left half are hidden behind the post. Five verticals stack inside about 80 px: trunk, post, pot edge (487), throw edge (~495) and back leg (490-507).",
+    "why_it_hurts": "The tree reads as growing out of the chair, and chair, pot and plant can't be told apart. This is the first thing a photo editor circles, and a careful viewer calls it 'not normal'.",
+    "honest_fix": "Move the plant inside its pot about 8-10 cm to camera-right, or rotate it about the pot's axis, so the trunk rises from the visible centre of the pot mouth (x\u2248505-515) with at least 20 px of wall between trunk and post. The pot stays clear of the ball, and the canopy is still about 150 px above it. Alternative: slide the chair about 10 cm left so the post clears the trunk-to-rim junction."
+   },
+   {
+    "id": "F3",
+    "box": [
+     592,
+     252,
+     626,
+     336
+    ],
+    "kind": "composition",
+    "severity": "major",
+    "what": "The wall corner (x=600, plumb from the top of the frame) runs straight into the product stack. The ball's left edge is only 10 px from it (x=610). The teal book's left edge (x\u2248603) continues the corner line, and the right temple of the glasses ends on that same point.",
+    "why_it_hurts": "This tangent sits on the hero object. The ball looks pinned to the corner and the book merges into the wall line, which flattens the depth that makes the Core read as a lamp standing in the room. It undoes the earlier ask to put the ball against plain wall.",
+    "honest_fix": "Slide the Core and its book about 5 cm to camera-right on the drum top. It stays at least 26 cm from the right wall and the pool remains. That gives about 17 px more clearance (\u224827 px at 960, \u224845 px at 1600), so the corner, the book edge and the ball separate. It also frees the front-left of the book for the glasses (F7)."
+   },
+   {
+    "id": "F4",
+    "box": [
+     385,
+     308,
+     505,
+     522
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "The 'herringbone wool' throw renders as a smooth satin-like sheet. It has six pleats at an even 10-12 px pitch (autocorrelation 0.79 at 10 px), a sausage-rolled hem with lumpy tassels, and no herringbone or wool fuzz. A 6x high-pass shows only the fold ridges (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k1_throw_hp.png). W2's throw has the same organ-pipe drape.",
+    "why_it_hurts": "It is the palest, most central textile, right beside the product, and it reads as a cloth simulation: 'render'. This is the owner's worst case, something doing a bad job at looking real.",
+    "honest_fix": "Preferred: fold it in thirds and lay it over the arm or across the seat front. Flat folds read real and break the W2 repeat. Otherwise re-simulate it as heavy wool (about 450 g/m\u00b2, bending stiffness up about 10x, no stretch) so it drops in 2-3 broad, irregular folds. Give it a herringbone at real scale (8-12 mm chevrons) in albedo and normal, a sheen/fuzz layer, and a loose twisted fringe instead of the rolled hem."
+   },
+   {
+    "id": "F5",
+    "box": [
+     0,
+     425,
+     575,
+     640
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "The Beni rug is a smooth felt plane with crisp, brush-stroke black lines. There is no pile height, no tufting, no visible edge thickness and no fringe, and the high-pass shows only fine isotropic grain. Small 'staple' glyphs sit at x 207-232, y 445-500. Its colour reads lilac-grey in the chair's shadow (#594756) and dusty pink where lit (#725553), not cream.",
+    "why_it_hurts": "The Core's light grazes this rug from the right, which is exactly the light that would show a 2-3 cm shag. A flat, printed-looking Beni over a quarter of the frame is a classic render tell. The lilac makes 'cream' read purple. It is also the W2 rug language (F1).",
+    "honest_fix": "Preferred: swap it for a flatweave (kilim, r\u00f6lakan or Swedish flatweave), which is honest as a flat surface with a weave bump and breaks the repeat. Otherwise give the Beni real pile: 20-25 mm hair curves with clumping, lines dyed into the yarn so their edges break up, a 2 cm visible edge and knotted fringe on the short ends. In either case use a warmer ivory or oatmeal ground so the blue-hour fill doesn't push it to lilac."
+   },
+   {
+    "id": "F6",
+    "box": [
+     105,
+     15,
+     265,
+     218
+    ],
+    "kind": "staging",
+    "severity": "major",
+    "what": "The woven panel fills about 89% of the wall between the frame top and the bookcase. Its rod is 22 px below the top edge. Its fringe ends about 2 px (\u22481-2 cm) above the bookcase top, directly over the red book. It hangs like a rigid board: an even 8 px shadow runs down its whole left side, with no sag, no edge wave and no visible nail, cord or bracket for the rod.",
+    "why_it_hurts": "It reads as propped on the bookcase and jammed against the frame edge, which no stylist would do. The stiff-board shadow says 'card', not cloth. With the books and the plant it crowds the left half.",
+    "honest_fix": "Use a shorter panel (about 50-55 cm instead of about 80 cm). Hang it with 15-20 cm clear above the bookcase and about 45-50 px of wall above the rod at 960. Hang the rod from a cord or leather loop on one nail, or rest it on two visible pegs. Let the cloth fall against the wall: shadow widest under the rod, tapering to the hem, with a slight wave at the side edges. Move the red book a little right of the fringe."
+   },
+   {
+    "id": "F7",
+    "box": [
+     544,
+     306,
+     604,
+     334
+    ],
+    "kind": "staging",
+    "severity": "minor",
+    "what": "Wire glasses sit at the back-left edge of the drum with the temples splayed up and out like antennae. The left tip (549,311) projects 8 px past the table's left edge into the gap by the pot. The right tip ends on the book's corner at the corner line. They are faint gold on beige and about 40 px wide.",
+    "why_it_hurts": "They can't be read at viewing size, and at 1600 they read as perched over the edge. A lived-in touch ends up looking like a stray scribble.",
+    "honest_fix": "Fold them and lay them lens-up on the drum top in front of the book, between the book and the chair, after F3 frees the space. There the Core lights the rims against the darker lacquer. Keep them clear of the table edge."
+   },
+   {
+    "id": "F8",
+    "box": [
+     300,
+     240,
+     480,
+     475
+    ],
+    "kind": "staging",
+    "severity": "minor",
+    "what": "The 'cognac' leather reads near-black oxblood: back pad #2B0E09, seat rail #31110B, and the lamp-lit seat patch peaks at only #5C240E. That matches the drum's hue and value (#220904). The oak frame shows its honey colour (#B7895A) only on the lamp-side edge.",
+    "why_it_hurts": "Chair and drum fuse into one dark red-brown mass, so the cognac, oxblood and oak palette and the AD-style layering don't come across.",
+    "honest_fix": "Raise the leather albedo to a true cognac (base around #9A5A2E, with some edge wear) and keep the light as it is. The shadow side stays dark but turns warmer and separates from the drum. If F1 swaps the chair, choose a lighter upholstery."
+   },
+   {
+    "id": "F9",
+    "box": [
+     500,
+     440,
+     560,
+     475
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The planter's right side sits flush on the rug's right edge: pot edge x\u2248532-535, rug edge x\u2248537 at y 455-468.",
+    "why_it_hurts": "It is a tangent, and a tall heavy planter standing on the rim of a pile rug would tilt. Stylists keep planters off rug edges.",
+    "honest_fix": "Stand the planter on bare floor at least 10 cm clear of the rug, or fully on a flatweave. This comes out of the rug change in F5."
+   },
+   {
+    "id": "F10",
+    "box": [
+     110,
+     420,
+     340,
+     445
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The rug's back edge runs parallel to the bookcase plinth, only 2-4 px below it.",
+    "why_it_hurts": "This horizontal tangent reads as the rug jammed against the bookcase.",
+    "honest_fix": "Size and place the new rug so its back edge is at least 15 cm in front of the plinth, or rotate it a few degrees."
+   },
+   {
+    "id": "F11",
+    "box": [
+     600,
+     0,
+     880,
+     420
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The limewash right wall is a perfectly smooth gradient: 0.4/255 residual after removing the light falloff, although the Core stands 26-40 cm from it.",
+    "why_it_hurts": "Light that close grazes the wall and would show any plaster or limewash relief. A featureless gradient reads as a render plane.",
+    "honest_fix": "Add a fine, albedo-neutral relief: bump only, 0.2-0.5 mm deep at 1-10 cm scale, with no colour variation so it can't read as the 'blotchy' the owner rejected. Check it at the final sample count."
+   },
+   {
+    "id": "F12",
+    "box": [
+     290,
+     150,
+     325,
+     212
+    ],
+    "kind": "repetition",
+    "severity": "minor",
+    "what": "The 'glazed stoneware jug' is a straight dark-green glossy cylinder with a single vertical highlight. It matches the shape and colour family of the celadon pot about 180 px away.",
+    "why_it_hurts": "Two near-identical vessels in one vignette read as a repeated prop.",
+    "honest_fix": "Put the twigs in a real jug (handle, belly, lip) in a contrasting glaze: tenmoku brown, iron red or matte white."
+   },
+   {
+    "id": "F13",
+    "box": [
+     612,
+     302,
+     664,
+     330
+    ],
+    "kind": "product",
+    "severity": "minor",
+    "what": "The Dust base renders salmon-pink (#FABFB4, hue \u22489\u00b0), while the ball's tinted rim reads peach (#E0B59A, hue \u224824\u00b0).",
+    "why_it_hurts": "If Dust is the peach shown in the studio photos, the base reads nearer pink or Ember, and buyers would see a different colour from the one they get.",
+    "honest_fix": "Check the base's thickness-driven tint against the owner's 21 Nov Dust pour (a lit Dust base photographed at about 3000 K). Set the absorption so the thick base lands on the pour; don't adjust it by eye."
+   },
+   {
+    "id": "F14",
+    "box": [
+     578,
+     385,
+     640,
+     500
+    ],
+    "kind": "noise",
+    "severity": "minor",
+    "what": "Two things on screen could look like blotches. One is a pale purple-grey crescent on the drum's left-centre, visible at viewing size. The other is a set of dark soft patches on the back wall left of the plant (x 330-420, y 30-200). Neither is denoise noise. The crescent is the lacquer reflecting the rug, and the wall patches are the leaves' soft shadows from the Core. Neither wall shows colour mottling at viewing size: the gradient-removed high-pass and chroma maps are clean (\u22641 level on the right wall).",
+    "why_it_hurts": "It hurts only if someone reads the crescent as a stain.",
+    "honest_fix": "Nothing is required. If the crescent reads as a smudge, raise the drum lacquer's roughness slightly (satin)."
+   }
+  ],
+  "owner_notes_check": "Editorial/AD, lived in but intentionally designed: partly met. It is a composed corner with a considered palette, and the glasses, book and throw are lived-in cues. Simulated-looking textiles (F4-F6) and living-room repeats (F1) pull it down.\nUse different colour Cores: met. Dust here; the W frames use other colours.\nHemisphere hanging in a corner above the chair: met in W2 (above the window chair). There is no pendant in K1, which is fine unless the owner meant this corner.\nReplace any lamp with a Core: met. The Dust Core is the only lamp.\n'The light is behind the chair and it's not the primary light source': fixed. The Core stands at the chair's right arm, fully visible, and is plainly the key light; the window is only a dim blue fill.\n'Same wall art in multiple places': met for the art (the woven panel is unique). The same complaint now applies to the chair with its slung throw, the Beni rug and the pachira repeated from W2/W1 (F1).\n'That blotchy isn't normal': met at viewing size. No colour mottling on either wall. The drum's pale crescent is a reflection and the dark patches left of the plant are leaf shadows (F14).\n'Fill the shelf spots with records': not applicable (living room). K1's bookcase is full of books.\n'What's technically possible trumps what looks cool': met. One Core plus a dim sky; contacts, shadows, the drum's shadow on the wall and the pool all behave correctly; nothing floats or intersects.\n'Something doing a bad job at looking real is the worst case': not yet met (throw F4, rug F5, panel F6).\nEarlier critics: chair in three-quarter, met. Pot clear of the ball, met (70 px). Ball against plain wall, met but only 10 px from the corner (F3). Core 26-40 cm from the right wall with its pool showing, met. Nothing cut at the floor line, met (all feet and bases in frame; only the sheer's hem meets the frame edge). Enso replaced, met.",
+  "products_check": "The Dust Core is the only product and the only lamp. It is lit and unobstructed, on a teal hardback on the oxblood drum at the chair's right arm, in front of the plain right wall. Its pool, the drum's shadow on that wall, and its reflections in the pot glaze and the drum top all read correctly. The ball clips white (accepted). Problems: its left edge is 10 px from the wall corner and the book's left edge sits on the corner line (F3). The base renders salmon-pink (#FABFB4, hue \u22489\u00b0) against a peach rim (#E0B59A); confirm against the Dust pour (F13). No Hemisphere, Tropos or Mantle in K1; the Hemisphere-above-the-chair note is met in W2.",
+  "exposure": "Keep +0.3 (median L* 33.9). The right-wall pool peaks at 246/228/209 with its gradation intact. Outside the ball only the base top, the book top and the pot's glint clip. 13% of pixels fall below L 20, almost all in book gaps and under the plinth. At +0.0 (L* 30.0) the bookcase and chair sink (15.8% below L 20; 7.4k near-black px). At +0.6 (L* 38.0) the pool rises to 249/232/215 and the sheer brightens to compete, so the evening reads as dusk. +0.3 is the right rung for the finals.",
+  "send_to_owner": "No, not yet. First make the cheap scene moves and run one 1024-spp preview:\n- F2: move the plant in its pot so the trunk clears the chair post.\n- F3: slide the Core and book about 5 cm right.\n- F4: fold or rebuild the throw.\n- F6: use a shorter panel, hung 15-20 cm off the bookcase.\n- F7: move the glasses.\nThen decide F1 before the 2x2 goes out, because the owner flagged repetition today. Swapping K1's rug for a flatweave also clears F5, F9 and F10; then change K1's chair (or at least its throw treatment) and its tree. None of this touches the light. The exposure (+0.3) stands.",
+  "overall": "The light is right: one Dust Core at the chair's arm clearly keys the scene, the pool and the drum's dome shadow on the right wall are correct, and the blue-hour fill is plausible. Contacts and shadows are clean, verticals are true (corner plumb at x=600, sheer edge at 879-881), nothing floats or passes through anything, and no wall mottling shows at viewing size. No physics blockers.\n\nThree things keep it out of the references' league:\n1. Set dressing that repeats the living room: the same sling chair with a slung throw, the same Beni rug, the same pachira, and a Core on books beside a tree (F1).\n2. Two tangents a photo editor would circle first: the tree trunk landing on the chair's back post (F2), and the wall corner running into the book and kissing the ball (F3).\n3. Textiles that look simulated: the evenly pleated, satin-like throw (F4), the flat printed-looking Beni (F5), and the board-stiff panel jammed between the frame top and the bookcase (F6).\n\nAll of these are scene or material changes, cheap now and costly after the 1.5-day finals.\n\nCrops are in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/:\n- k1_findings_annot.png: the boxes drawn on a 2x frame.\n- k1_repeat_compare.png: K1 against W1/W2.\n- k1_center2x.png: the trunk-post and corner-ball tangents.\n- k1_throw_hp.png: the pleat regularity."
+ },
+ "skeptic": {
+  "verdicts": [
+   {
+    "id": "F1",
+    "verdict": "confirmed",
+    "reason": "The repeat is real, and it is new this round. W2 (e51, under the Hemisphere) and K1 use the same bent-tube oak sling chair in cognac leather, each with the same sage throw hung over an arm in the same even pleats. The owner's last sheet (e42/owner/previews-1-3.jpg) had a boxy square-armed chair in the record-wall frame, so the owner has not seen this repeat yet. They flagged repetition today, and side by side on the 2x2 the chair and throw read as 'that again'. The rug (a lattice Beni in W2, an X-line Beni here) and the three pachiras are weaker repeats on their own (different patterns and forms), but they add up. The cheapest relief is all in K1: change the throw (see F4) and its colour, and change the leather colour or use another chair (for example the round-6 boxy chair, if it is still in the kit). The rug and tree swaps can wait for the owner's reaction."
+   },
+   {
+    "id": "F2",
+    "verdict": "confirmed",
+    "reason": "The main stem (x\u2248460-470) disappears exactly at the post cap (x\u2248462-484, y\u2248250), and the pot's visible rim starts at the post's right edge (x\u2248486). At viewing size the tree grows out of the chair; it is the most visible fault in the frame. The cause is that the plant sits at the pot's left rim (stems at x\u2248461-470, pot \u2248461-540). Use the critic's first fix and re-centre the plant in its pot. Do not use the alternative of sliding the chair left: that would expose stems rising straight out of the rim (see missed). Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/sk_trunkpost_grid.png"
+   },
+   {
+    "id": "F3",
+    "verdict": "confirmed",
+    "reason": "Real, but minor. The corner is a visible 12-14 L* step at x=600 (back wall \u224860, right wall \u224847 next to it) from y\u224860 down to the book. The ball's left edge is at 610, the book's left edge (601-603) continues the line, and the glasses' right temple ends on it. The ball is still wholly against plain right wall, so 'undoes the plain-wall ask' is overstated. The fix as written has costs. A 5 cm (~17 px) slide moves the Core toward the right wall, which round 7 deliberately moved it away from (e45 K1-03, to cool the hot slab). The wall beside the ball is already L* 86 median / 91 p95 at +0.3, with 2.9% of the frame above L* 85 (6.6% in e45). The slide also takes the book's right end from x\u2248688 to \u2248705, within ~7 px of the drum's right silhouette (\u2248712), the tangent flagged in e45. Use 2-3 cm plus a 10-15\u00b0 turn of the book, and recheck the wall. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/sk_drumtop_grid.png"
+   },
+   {
+    "id": "F4",
+    "verdict": "confirmed",
+    "reason": "The fold ridges sit at x 418, 427, 438, 448, 458, 470, 481 and 488: an even 10-11 px pitch, about 2.5-3 cm at the chair. That is how thin cloth drapes, not heavy wool, and the hem ends in lumpy rolled blobs (y\u2248500-515). The herringbone could not resolve at 960 anyway (8-12 mm chevrons are 2-4 px), so the tell is the drape, not the missing weave. It is the palest textile, in the middle of the frame, beside the product, and W2's throw has the same organ-pipe drape. Caution on the fold option: round 7's first throw lay folded on the top rail and was rejected as 'a folded magazine' (e45 K1-06). A fold therefore needs real thickness and a visible fringe; otherwise re-simulate it heavy with 2-3 broad folds. Either way, use a colour unlike W2's."
+   },
+   {
+    "id": "F5",
+    "verdict": "refuted",
+    "reason": "The measurements are right: smooth fine grain, mauve in the shadow (#594653, hue \u2248339\u00b0) and dusty pink where lit (#785B5A). The conclusions are not. The rug does have a fringe: short threads along its back edge at y\u2248429-432. The mauve is the honest result of blue-hour fill plus the Dust Core's peach-pink light at a 3000 K balance. At viewing size it reads as a low-pile Beni-pattern rug, a common real type, not as a render plane. The 'staple' glyphs are tiny hollow motif outlines in shadow. A careful viewer would not call it fake. The repetition belongs to F1 and the edge tangents to F9/F10. A flatweave or a warmer ground is an honest styling option, not a needed realism fix. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/sk_rug_back_edge.png"
+   },
+   {
+    "id": "F6",
+    "verdict": "confirmed",
+    "reason": "The fringe tips end 1-2 px above the back edge of the bookcase top (fringe to y\u2248205, top surface \u2248206-220), right over the red book, and the rod is ~22 px under the frame top. The panel fills ~87% of that wall and reads as hung too low or resting on the shelf, a real staging flaw against the owner's AD/editorial ask. Two of the critic's arguments are wrong. A textile hung from a rod hangs plumb at the rod's standoff, so an even shadow down its side is physically correct, not 'card'. And hidden nails behind the rod ends are the normal way to hang one, so no visible hardware is fine. Fix: use a shorter panel, or raise it and let the rod leave the frame top, so that 15 cm or more of wall shows above the bookcase. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/sk_panelbottom_grid.png"
+   },
+   {
+    "id": "F7",
+    "verdict": "confirmed",
+    "reason": "Minor. The left temple tip at about (549, 311) is 7-8 px outside the drum's leftmost silhouette (x\u2248556-557), so it cannot be resting on the top; it sticks out over the gap by the pot. Both temples read as upright 'antennae' against the plain wall rather than lying on the table, and at 1x the glasses are a faint scribble beside the hero. The fix is cheap: fold them and lay them on the drum top in front of the book."
+   },
+   {
+    "id": "F8",
+    "verdict": "refuted",
+    "reason": "The numbers are right (back pad #2C0E0A, L* 7.9; drum #210906), but the chair and drum never touch. The green pot (x 461-540) and the pale throw sit between them, so nothing fuses. The leather reads as dark reddish leather under a 200 lm lamp, with warm lit edges, and it reads cognac at +0.6. It was about as dark in e45 (#341610). Dark leather in low light is honest, so this is a palette preference, not a fault. If F1 changes K1's leather anyway, pick a lighter one then."
+   },
+   {
+    "id": "F9",
+    "verdict": "confirmed",
+    "reason": "Minor. The pot's right side (x\u2248534) lands on the rug's right edge (x\u2248534-537) at y 450-468, so the pot stands on the rug's rim and its side continues the cream/oak edge as one line. The rug shows no thickness, so there is no tilt, but it is a tangent on a high-contrast edge. The rug is boxed in on that side: the drum's foot is only 7-10 px from the same edge. So the fix is a narrower rug, a different rug, or moving the rug clear past the pot, not sliding it right."
+   },
+   {
+    "id": "F10",
+    "verdict": "confirmed",
+    "reason": "Minor. The plinth's bottom line is at y\u2248427-428 and the rug's fringe at y\u2248429-432 (rug body \u2248432): a few cm of floor, parallel along the whole bookcase. It reads as the rug butted against the bookcase, the same fault already corrected in W1 this round. Pulling the rug ~15 cm toward the camera is cheap, and the chair stays on it."
+   },
+   {
+    "id": "F11",
+    "verdict": "refuted",
+    "reason": "True, the walls are dead smooth (luminance high-pass \u03c3\u22480.5/255 on the right wall). But a smooth painted wall lit by a lamp looks like this at 960 and at 1600, and nobody reads smooth paint as fake. The owner rejected blotchy walls today. Relief that shows under the Core's grazing light is exactly what could come back as 'blotchy', or as noise, at the finals. The risk outweighs the gain."
+   },
+   {
+    "id": "F12",
+    "verdict": "refuted",
+    "reason": "The vase is small (about 35x60 px), dark (L* \u224820) and in shadow on the bookcase. The pot is about 3x taller, mid olive-green with a lit highlight, 180 px away. At viewing size it reads as a deliberate colour echo, a common styling device, not a repeated prop. That the vase is a cylinder rather than the 'jug' in the brief is a brief mismatch, not a picture problem."
+   },
+   {
+    "id": "F13",
+    "verdict": "uncertain",
+    "reason": "The pixels agree that the base is pinker than the ball rim: base median #E69C89 (HSV hue \u224812\u00b0) against the rim ring \u2248#BD895C (\u224828\u00b0), and K2 shows the same pink base. But thick tinted acrylic shifts redder with path length, so the shift alone does not prove the tint is wrong, and the owner's 21 Nov Dust pour photo is not on disk to compare. It is product colour and a cheap check, so do it before the finals."
+   },
+   {
+    "id": "F14",
+    "verdict": "confirmed",
+    "reason": "Neither is denoise noise. A mid-scale chroma map shows no mottle on either wall (chroma deviation \u03c3\u22481.4 on the right wall, \u22482 at the top left). The soft patches left of the plant read as palmate leaf shadows from the Core, and the drum crescent is a faint lacquer reflection. Nothing is required. Map: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/sk_chroma_mottle_x12.png"
+   }
+  ],
+  "missed": [
+   "The cause of F2: the pachira is planted at the pot's left rim. Its stems rise at x\u2248461-470 while the pot spans \u2248461-540 (in e51 the trunk was a third of the way in), so it is about 10 cm off-centre, and only the post hides where the stems meet the rim. Use the critic's first fix (re-centre the plant in the pot). The alternative, sliding the chair 10 cm left, would expose stems growing out of the rim.",
+   "F3's fix as written conflicts with two earlier round-7 decisions. Sliding the Core 5 cm toward the right wall partly undoes e45 K1-03, which moved the Core 10-14 cm off that wall to cool the hot slab (now 2.9% of the frame above L* 85, down from 6.6%). It also puts the book's right end within about 7 px of the drum's right silhouette, the tangent the e45 skeptic flagged. 2-3 cm plus a slight turn of the book clears the corner without either cost."
+  ],
+  "send_to_owner_view": "Not yet, but it is one cheap pass away. What is ready: the light, the exposure (+0.3: median L* 33.9, 2.9% of the frame above L* 85) and the walls. The walls show no mottle at viewing size, the soft wall patches are leaf shadows, and the owner's light-behind-the-chair complaint is fixed. Before the owner sees it, make these set moves and run one 1024 preview: (1) re-centre the pachira in its pot (F2); (2) re-drape the throw as heavy wool, or as a thick fold with its fringe showing, in a colour unlike W2's (F4); (3) shorten or raise the woven panel so 15 cm or more of wall shows above the bookcase (F6); (4) lay the glasses folded on the drum top in front of the book (F7); (5) pull the rug about 15 cm off the plinth and clear the pot from its edge (F10, F9); (6) optionally, move the Core and book 2-3 cm right (not 5) with a slight turn of the book, rechecking the right wall's brightness (F3). Decide F1 before the 2x2 goes out. The bent-tube chair is new to both W2 and K1 this round, so the owner has not seen the repeat yet. At minimum change K1's throw and leather colour, or use another chair. The rug and tree swaps and the F8, F11 and F12 changes are not needed. Check the Dust base against the owner's pour before the finals (F13). None of this touches the light."
+ }
+}
