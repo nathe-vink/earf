@@ -141,8 +141,9 @@ FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp
 FRONT_LAMP = (-2.02, 1.25)                              # the critic: a floor lamp left of the left speaker, low light on the fronts
 # (7b, W1-03, the coordinator's (3)) the chair and the Hemisphere serve W2 alone: in front of the window facing the speakers, out of
 # W1's frame; in W2 the dome hangs over the window's glass, 30+ px clear of its edges, the sheers' edges and the tree's crown
-CHAIR_W, CHAIR_RZ = tuple(json.loads(os.environ.get('CHAIR_W', '[-1.65, 0.25]'))), float(os.environ.get('CHAIR_RZ', 170.0))
-HEMI_O = float(os.environ.get('HEMI_O', 0.25))                 # the dome 25 cm along the chair's facing   # (round 7, the rests-on audit) 20 cm forward, wholly on the rug (it ends at y 1.786); (14:19) 15 cm
+CHAIR_W, CHAIR_RZ = tuple(json.loads(os.environ.get('CHAIR_W', '[-1.72, 0.175]'))), float(os.environ.get('CHAIR_RZ', 170.0))
+HEMI_O = float(os.environ.get('HEMI_O', 0.20))                 # the dome 20 cm along the chair's facing; (7b sheet) centred in the
+#   left lower pane (the panes are ~85 px wide in W2, so ~22 px clear of the frame and the mullion each side, not 30)   # (round 7, the rests-on audit) 20 cm forward, wholly on the rug (it ends at y 1.786); (14:19) 15 cm
 # toward the room, so the Hemisphere over its front half hangs clear of the room's corner in W1
 #                 # editorial: the oak lounge chair in the window/hero-wall corner (its
 # frame 0.66 x 0.72: its back corners 3 cm off the curtain and 9 cm off the left Tropos' front; on the rug)
@@ -464,7 +465,7 @@ def speakers_room():
                                # stood on the table top inside the two books (their top at z 0.6347), which buried the LED
                                # well. It now stands on the books, centred on the top one's measured extent, 0.5 mm up)
                                ('ice', lx - 0.045, ly - 0.057, SIDE_TOP + RUG_TOP + 0.0005 + BOOKS2_H + 0.0005, 0.0),
-                               ('acid', tx - 0.30, ty + 0.08, T + 0.0005, 0.0)])]          # (06:25) a golden accent; (round 7) the far half
+                               ('acid', tx - 0.30, ty + 0.00, T + 0.0005, 0.0)])]          # (06:25) a golden accent; (round 7) the far half; (7b sheet) 8 cm nearer W1's camera, its top under W1's bottom edge
     P += cables(cy, top)
     s['set']['props'] = P
     W_ = LM_W
@@ -564,9 +565,9 @@ def w2():
     s['title'] = 'Speakers\' room by evening: the sofa and the window (W2; S2 evening)'
     # round 3: wider, from beside the right speaker: the left Tropos at the right edge catching the window, the sofa's front
     # round 4: turned so the left Tropos stands whole at the right edge; lens 19 -> 19.6 so the console lamp's shade is out (turning cut the Tropos)
-    # (round 7, W2-07) yawed about 6-7 deg toward the record wall; (7b, W2-03) instead 3.75 deg AWAY from it (from e10's -162.5 to -158.75 deg):
+    # (round 7, W2-07) yawed about 6-7 deg toward the record wall; (7b, W2-03) instead 4.35 deg AWAY from it (from e10's -162.5 to -158.15 deg; 0.6 more at the 7b sheet, the leaning cover's sliver out):
     # the Tropos, credenza and bays leave the frame, the window near the right third
-    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.778, -0.45, 0.86], 'lens_mm': 24.0, 'level': True, 'fstop': 5.6,   # editorial: 24 mm
+    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.763, -0.489, 0.86], 'lens_mm': 24.0, 'level': True, 'fstop': 5.6,   # editorial: 24 mm
                    'focus': [-0.207, 0.588, 0.968]}  # (round 7, F) 2.2 m out: the Acid Core (1.6 m) and Ice (4.5 m) both in its depth
     s['render'].update(exposure=4.8)
     return s
@@ -715,11 +716,16 @@ def k2():
     cz = (CORE_K[0], CORE_K[1], DT_K + 0.0005 + BOOKK_H + 0.0005 + 0.11)
     arm = (ARM[0] + 0.295 * _S[0] + 0.0, ARM[1] + 0.295 * _S[1])
     d = (arm[0] - cz[0], arm[1] - cz[1]); L = math.hypot(*d); d = (d[0] / L, d[1] / L)
+    # (7b sheet) the chair turned 30 deg brought its back upright into the old line: the camera swung round the Core
+    ra = math.radians(float(os.environ.get('K2_ROT', 28.0)))     # 28 deg: the upright out of frame
+    d = (d[0] * math.cos(ra) - d[1] * math.sin(ra), d[0] * math.sin(ra) + d[1] * math.cos(ra))
+    arm = (cz[0] + L * d[0], cz[1] + L * d[1])
     cam = (arm[0] + 1.10 * d[0], arm[1] + 1.10 * d[1], K2_CAM_Z)   # (13:23) 1.7 m out; (7b, K2-02) 1.15 m high, about 20 deg down
     rt_ = (-d[1], d[0])                                          # (7b, K2-01) 9 cm to the camera's right, so the arm leaves the left edge
     if (cz[0] - cam[0]) * rt_[1] - (cz[1] - cam[1]) * rt_[0] > 0:
         rt_ = (d[1], -d[0])
-    cam = (cam[0] + 0.09 * rt_[0], cam[1] + 0.09 * rt_[1], cam[2])
+    sh = float(os.environ.get('K2_SHIFT', 0.09))
+    cam = (cam[0] + sh * rt_[0], cam[1] + sh * rt_[1], cam[2])
     v = (cz[0] - cam[0], cz[1] - cam[1]); a = math.atan2(v[1], v[0]) - math.radians(K2_PAN)
     D = 1.2; tz = cam[2] - math.tan(math.radians(K2_TILT)) * D
     s['camera'] = {'position': [round(c, 4) for c in cam], 'target': [round(cam[0] + D * math.cos(a), 4), round(cam[1] + D * math.sin(a), 4), round(tz, 4)],

@@ -1,0 +1,2310 @@
+{
+ "title": "Speakers' room by evening: the sofa and the window (W2; S2 evening)",
+ "size": [
+  960,
+  640
+ ],
+ "set": {
+  "kind": "room",
+  "size": [
+   4.5,
+   5.5,
+   3.0
+  ],
+  "center": [
+   0.0,
+   0.0
+  ],
+  "wall": {
+   "color": "#C9B8A0",
+   "bump": 0.07,
+   "drift": 0.1
+  },
+  "ceiling": "#E3DACB",
+  "frame": "#DCD2C2",
+  "skirting": {
+   "h": 0.17,
+   "color": "#C4B39A",
+   "t": 0.022,
+   "gaps": [
+    {
+     "wall": "back",
+     "along": 0.0,
+     "size": [
+      2.06
+     ]
+    }
+   ]
+  },
+  "windows": [
+   {
+    "wall": "left",
+    "along": 0.55,
+    "sill": 0.62,
+    "size": [
+     1.1,
+     2.05
+    ],
+    "mullions": [
+     1,
+     1
+    ],
+    "frame_w": 0.05,
+    "frame_d": 0.07,
+    "inset": 0.2
+   }
+  ],
+  "props": [
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     4.498,
+     5.498,
+     0.02
+    ],
+    "position": [
+     0.0,
+     0.0,
+     -0.0197
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "oak_wood_planks",
+    "tex_res": "2k",
+    "tint": "#B08E6A",
+    "tint_mix": 0.2,
+    "gain": 1.05
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "cornice",
+    "box": [
+     -2.25,
+     -2.75,
+     2.25,
+     2.75
+    ],
+    "top": 3.0,
+    "color": "#D3C4AE"
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "plaster_relief",
+    "materials": [
+     "wall"
+    ],
+    "hills": 0.0
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "limewash",
+    "materials": [
+     "wall"
+    ],
+    "cloud": 0.045,
+    "cloud2": 0.06,
+    "scale2": 4.0,
+    "relief": 0.0008,
+    "relief_scale": 14.0
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/living/living_ext.py",
+    "fn": "no_portal",
+    "windows": [
+     "wall-left"
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     2.023,
+     0.012,
+     2.025
+    ],
+    "position": [
+     0.0,
+     2.7434999999999996,
+     0.075
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.04,
+     0.422,
+     2.1
+    ],
+    "position": [
+     -1.009,
+     2.527,
+     0.0
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85,
+    "grain_z": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.04,
+     0.422,
+     2.1
+    ],
+    "position": [
+     1.009,
+     2.527,
+     0.0
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85,
+    "grain_z": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.022,
+     0.422,
+     2.0
+    ],
+    "position": [
+     -0.6,
+     2.527,
+     0.1
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85,
+    "grain_z": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.022,
+     0.422,
+     0.775
+    ],
+    "position": [
+     -0.19999999999999996,
+     2.527,
+     0.1
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85,
+    "grain_z": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.022,
+     0.422,
+     0.3999999999999999
+    ],
+    "position": [
+     -0.19999999999999996,
+     2.527,
+     1.7
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85,
+    "grain_z": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.022,
+     0.422,
+     0.775
+    ],
+    "position": [
+     0.20000000000000018,
+     2.527,
+     0.1
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85,
+    "grain_z": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.022,
+     0.422,
+     0.3999999999999999
+    ],
+    "position": [
+     0.20000000000000018,
+     2.527,
+     1.7
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85,
+    "grain_z": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.022,
+     0.422,
+     2.0
+    ],
+    "position": [
+     0.6000000000000001,
+     2.527,
+     0.1
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85,
+    "grain_z": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     2.0220000000000002,
+     0.42,
+     0.025
+    ],
+    "position": [
+     0.0,
+     2.528,
+     0.075
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     2.0220000000000002,
+     0.42,
+     0.025
+    ],
+    "position": [
+     0.0,
+     2.528,
+     0.475
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     2.0220000000000002,
+     0.42,
+     0.025
+    ],
+    "position": [
+     0.0,
+     2.528,
+     0.875
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.42200000000000015,
+     0.42,
+     0.025
+    ],
+    "position": [
+     -0.8,
+     2.528,
+     1.275
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.42200000000000004,
+     0.42,
+     0.025
+    ],
+    "position": [
+     0.8,
+     2.528,
+     1.275
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     2.0220000000000002,
+     0.42,
+     0.025
+    ],
+    "position": [
+     0.0,
+     2.528,
+     1.675
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     2.0220000000000002,
+     0.42,
+     0.025
+    ],
+    "position": [
+     0.0,
+     2.528,
+     2.075
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "stretched_canvas",
+    "image": "art-w1",
+    "bump": "art-w1_h.png",
+    "size": [
+     1.0,
+     0.62
+    ],
+    "position": [
+     0.0,
+     2.737,
+     1.2875000000000003
+    ],
+    "rotate": 0
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     2.0,
+     0.38,
+     0.07450000000000001
+    ],
+    "position": [
+     0.0,
+     2.548,
+     0.0
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "plain",
+    "color": "#1C1612",
+    "roughness": 0.7
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     2.097,
+     0.4505,
+     0.06
+    ],
+    "position": [
+     0.0,
+     2.52425,
+     2.1002
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/bar_life/record_wall.py",
+    "fn": "build",
+    "x0": -1.0,
+    "x1": 1.0,
+    "z0": 0.1,
+    "z1": 1.7000000000000002,
+    "cell": 0.4,
+    "y": 2.318,
+    "back": 2.738,
+    "eye_z": 1.25,
+    "seed": 2026,
+    "fill": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "skip": [
+     [
+      -0.01,
+      0.01,
+      0.69,
+      0.71
+     ],
+     [
+      0.39,
+      0.41,
+      0.69,
+      0.71
+     ],
+     [
+      -0.81,
+      -0.79,
+      1.4900000000000002,
+      1.5100000000000002
+     ],
+     [
+      -0.4099999999999999,
+      -0.3899999999999999,
+      1.09,
+      1.11
+     ],
+     [
+      -0.4099999999999999,
+      -0.3899999999999999,
+      1.4900000000000002,
+      1.5100000000000002
+     ],
+     [
+      -0.01,
+      0.01,
+      1.09,
+      1.11
+     ],
+     [
+      -0.01,
+      0.01,
+      1.4900000000000002,
+      1.5100000000000002
+     ],
+     [
+      0.3900000000000001,
+      0.41000000000000014,
+      1.09,
+      1.11
+     ],
+     [
+      0.3900000000000001,
+      0.41000000000000014,
+      1.4900000000000002,
+      1.5100000000000002
+     ]
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.376,
+     0.006,
+     0.373
+    ],
+    "position": [
+     0.0,
+     2.7344999999999997,
+     0.501
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "rough_linen",
+    "tex_res": "2k",
+    "tint": "#E4DBCA",
+    "tint_mix": 0.6,
+    "gain": 1.0
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.376,
+     0.006,
+     0.373
+    ],
+    "position": [
+     0.40000000000000013,
+     2.7344999999999997,
+     0.501
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "rough_linen",
+    "tex_res": "2k",
+    "tint": "#E4DBCA",
+    "tint_mix": 0.6,
+    "gain": 1.0
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "sleeves",
+    "count": 4,
+    "t": 0.003,
+    "scatter": 0,
+    "lean": 8,
+    "stack": "x",
+    "seed": 52,
+    "rotate": 180.0,
+    "covers": [
+     "cream-a",
+     "cream-b",
+     "cream-a",
+     "cream-b"
+    ],
+    "start": [
+     0.2695987791613131,
+     2.653,
+     0.5009175193028801
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "sleeves",
+    "count": 3,
+    "t": 0.003,
+    "scatter": 0,
+    "lean": 8,
+    "stack": "x",
+    "seed": 51,
+    "rotate": 180.0,
+    "start": [
+     -0.13423070355624292,
+     2.653,
+     0.5009175193028801
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "sleeves",
+    "count": 4,
+    "t": 0.003,
+    "scatter": 0,
+    "lean": 10,
+    "stack": "x",
+    "seed": 53,
+    "rotate": 90.0,
+    "start": [
+     -0.6425000000000001,
+     2.668007561268908,
+     1.301020944533001
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "books",
+    "mode": "row",
+    "start": [
+     -0.988,
+     2.348,
+     1.7005000000000001
+    ],
+    "length": 0.374,
+    "max_h": 0.345,
+    "depth": 0.26,
+    "seed": 100
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "books",
+    "mode": "stack",
+    "start": [
+     -0.41999999999999993,
+     2.5180000000000002,
+     1.7005000000000001
+    ],
+    "count": 4,
+    "seed": 141
+   },
+   {
+    "kind": "kit",
+    "shape": "asset",
+    "model": "ceramic_vase_03",
+    "res": "2k",
+    "position": [
+     -0.4399999999999999,
+     2.5180000000000002,
+     1.7525000000000002
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 0.45
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "sleeves",
+    "count": 2,
+    "t": 0.003,
+    "scatter": 0,
+    "lean": 9,
+    "stack": "x",
+    "seed": 61,
+    "rotate": 90.0,
+    "covers": [
+     "cream-b",
+     "mat-print"
+    ],
+    "start": [
+     0.1575,
+     2.6772852877358133,
+     1.7009693033951208
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "books",
+    "mode": "stack",
+    "start": [
+     0.3800000000000001,
+     2.5180000000000002,
+     1.7005000000000001
+    ],
+    "count": 3,
+    "seed": 143
+   },
+   {
+    "kind": "kit",
+    "shape": "asset",
+    "model": "wooden_bowl_01",
+    "res": "2k",
+    "position": [
+     0.3800000000000001,
+     2.508,
+     1.7337
+    ],
+    "rotate": [
+     0,
+     0,
+     30.0
+    ],
+    "scale": 0.5
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "books",
+    "mode": "row",
+    "start": [
+     0.6120000000000001,
+     2.348,
+     1.7005000000000001
+    ],
+    "length": 0.187,
+    "max_h": 0.345,
+    "depth": 0.26,
+    "seed": 104
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.022,
+     2.689,
+     0.045
+    ],
+    "position": [
+     -2.2384999999999997,
+     -1.4045,
+     2.115
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "plain",
+    "color": "#D3C4AE",
+    "roughness": 0.6,
+    "hung": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.022,
+     1.589,
+     0.045
+    ],
+    "position": [
+     -2.2384999999999997,
+     1.9545000000000001,
+     2.115
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "plain",
+    "color": "#D3C4AE",
+    "roughness": 0.6,
+    "hung": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.022,
+     5.498,
+     0.045
+    ],
+    "position": [
+     2.2384999999999997,
+     0.0,
+     2.115
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "plain",
+    "color": "#D3C4AE",
+    "roughness": 0.6,
+    "hung": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     1.1775000000000004,
+     0.022,
+     0.045
+    ],
+    "position": [
+     -1.6382500000000002,
+     2.7384999999999997,
+     2.115
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "plain",
+    "color": "#D3C4AE",
+    "roughness": 0.6,
+    "hung": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     1.1775000000000004,
+     0.022,
+     0.045
+    ],
+    "position": [
+     1.6382500000000002,
+     2.7384999999999997,
+     2.115
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "plain",
+    "color": "#D3C4AE",
+    "roughness": 0.6,
+    "hung": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     4.454000000000001,
+     0.022,
+     0.045
+    ],
+    "position": [
+     0.0,
+     -2.7384999999999997,
+     2.115
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "plain",
+    "color": "#D3C4AE",
+    "roughness": 0.6,
+    "hung": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     1.44,
+     0.5,
+     0.03
+    ],
+    "position": [
+     0.0,
+     2.0465,
+     0.47
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.025,
+     0.5,
+     0.39049999999999996
+    ],
+    "position": [
+     -0.7075,
+     2.0465,
+     0.08
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85,
+    "grain_z": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.025,
+     0.5,
+     0.39049999999999996
+    ],
+    "position": [
+     0.7075,
+     2.0465,
+     0.08
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85,
+    "grain_z": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     1.391,
+     0.49,
+     0.02
+    ],
+    "position": [
+     0.0,
+     2.0515,
+     0.08
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     1.389,
+     0.012,
+     0.37
+    ],
+    "position": [
+     0.0,
+     2.29,
+     0.1
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.02,
+     0.46699999999999997,
+     0.369
+    ],
+    "position": [
+     0.2,
+     2.044,
+     0.1005
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85,
+    "grain_z": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     1.3599999999999999,
+     0.42,
+     0.0795
+    ],
+    "position": [
+     0.0,
+     2.0465,
+     0.0
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "plain",
+    "color": "#1C1612",
+    "roughness": 0.7
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.455,
+     0.018,
+     0.369
+    ],
+    "position": [
+     -0.4674999999999999,
+     1.8054999999999999,
+     0.1005
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.455,
+     0.018,
+     0.369
+    ],
+    "position": [
+     -0.037500000000000006,
+     1.8255,
+     0.1005
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "pbr",
+    "texture": "smoked_walnut_veneer",
+    "tex_res": "2k",
+    "tint": "#4A2E1C",
+    "tint_mix": 0.55,
+    "gain": 0.85
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "sleeves",
+    "count": 36,
+    "start": [
+     0.215,
+     1.8865,
+     0.1005
+    ],
+    "rotate": -90,
+    "lean": 2,
+    "seed": 31
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "amp",
+    "position": [
+     -0.52,
+     2.0665,
+     0.5005
+    ],
+    "meters": true
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "sleeves",
+    "count": 1,
+    "t": 0.003,
+    "scatter": 0,
+    "start": [
+     -0.47,
+     1.7168837157072767,
+     0.0005
+    ],
+    "rotate": 90,
+    "lean": 14,
+    "seed": 57
+   },
+   {
+    "kind": "kit",
+    "shape": "asset",
+    "model": "ceramic_vase_01",
+    "res": "2k",
+    "position": [
+     0.55,
+     2.528,
+     2.1605000000000003
+    ],
+    "rotate": [
+     0,
+     0,
+     20.0
+    ],
+    "scale": 0.75
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "twigs",
+    "position": [
+     0.55,
+     2.528,
+     2.1755000000000004
+    ],
+    "stems": 6,
+    "height": 0.4,
+    "depth": 4,
+    "seed": 17,
+    "lean": 0.05,
+    "jitter": 0.006,
+    "neck": [
+     2.4605,
+     0.009
+    ],
+    "clip": [
+     0.0,
+     2.0,
+     0.0,
+     1.2,
+     2.73,
+     2.5900000000000003
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "asset",
+    "model": "planter_pot_clay",
+    "res": "2k",
+    "position": [
+     -0.8,
+     2.528,
+     2.1605000000000003
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 0.9
+   },
+   {
+    "kind": "kit",
+    "shape": "cylinder",
+    "radius": 0.09000000000000001,
+    "height": 0.004,
+    "position": [
+     -0.8,
+     2.528,
+     2.3365000000000005
+    ],
+    "material": "plain",
+    "color": "#2A2018",
+    "roughness": 0.95,
+    "hung": true
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "asset_part",
+    "model": "fern_02",
+    "keep": [
+     0
+    ],
+    "position": [
+     -0.8,
+     2.528,
+     2.3405000000000005
+    ],
+    "scale": 0.7,
+    "rotate": 282.4
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "framed",
+    "image": "photo-bw.jpg",
+    "size": [
+     0.7,
+     0.95
+    ],
+    "moulding": 0.018,
+    "depth": 0.028,
+    "color": "#151413",
+    "rough": 0.35,
+    "mount": 0.085,
+    "glazed": true,
+    "print_rough": 0.55,
+    "position": [
+     -2.2495,
+     -2.12,
+     1.45
+    ],
+    "rotate": 90,
+    "hung": true
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "sash_window",
+    "x": -2.25,
+    "along": 0.55,
+    "sill": 0.62,
+    "size": [
+     1.1,
+     2.05
+    ],
+    "frame_w": 0.05,
+    "frame_d": 0.07,
+    "inset": 0.2,
+    "cols": 4,
+    "rows": 3,
+    "upper": 0.32,
+    "tints": {
+     "0,1": "#7C9A6A",
+     "3,1": "#7C9A6A",
+     "1,2": "#C9A24A",
+     "2,2": "#C9A24A",
+     "0,0": "#5E7FA0",
+     "3,0": "#5E7FA0"
+    }
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "radiator",
+    "x": -2.2265,
+    "along": 0.55,
+    "cols": 14,
+    "h": 0.572,
+    "plumbed": true,
+    "stay_back": 0.0235
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "rug",
+    "image": "rug-beni-w",
+    "size": [
+     3.8515,
+     3.416
+    ],
+    "position": [
+     -0.17575000000000007,
+     -0.17199999999999993
+    ],
+    "rotate": 0,
+    "t": 0.008,
+    "ripple": 0.0,
+    "seed": 5,
+    "fringe": 0.04,
+    "bump": 0.8
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "boucle_sofa",
+    "position": [
+     0.55,
+     -1.05
+    ],
+    "rotate": 180,
+    "z": 0.0085,
+    "seed": 5,
+    "sat": 1,
+    "color": "#E3D8C6",
+    "soft": true,
+    "w": 2.3,
+    "d": 0.98,
+    "base": 0.16,
+    "seat": 0.38,
+    "back": 0.68,
+    "back_d": 0.25
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "cushion",
+    "color": "#B9AE98",
+    "size": [
+     0.5,
+     0.5,
+     0.16
+    ],
+    "rotate": [
+     74,
+     0,
+     187
+    ],
+    "soft": true,
+    "position": [
+     1.33,
+     -1.2082,
+     0.6243
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "cushion",
+    "color": "#8E8A7C",
+    "size": [
+     0.46,
+     0.46,
+     0.15
+    ],
+    "rotate": [
+     71,
+     0,
+     170
+    ],
+    "soft": true,
+    "position": [
+     -0.15,
+     -1.2123,
+     0.6021
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "cushion",
+    "color": "#A88A6A",
+    "size": [
+     0.44,
+     0.44,
+     0.1
+    ],
+    "rotate": [
+     58,
+     0,
+     196
+    ],
+    "soft": true,
+    "position": [
+     0.73,
+     -1.1962,
+     0.5717
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "open_book",
+    "position": [
+     1.3170000000000002,
+     -0.7200000000000001,
+     0.3845
+    ],
+    "rotate": 172,
+    "color": "#5A4636",
+    "size": [
+     0.16,
+     0.23,
+     0.014
+    ],
+    "soft": true
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "slab_table",
+    "position": [
+     0.45,
+     0.02
+    ],
+    "rotate": 1.5,
+    "z": 0.0085,
+    "size": [
+     1.1,
+     0.62,
+     0.34
+    ],
+    "r": 0.02
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "art_books",
+    "position": [
+     0.6,
+     0.05,
+     0.34900000000000003
+    ],
+    "count": 3,
+    "rotate": 12,
+    "seed": 31,
+    "colors": [
+     "#2B2F38",
+     "#C9B48A",
+     "#6E4B3A"
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "bowl",
+    "position": [
+     0.30000000000000004,
+     -0.13,
+     0.34900000000000003
+    ],
+    "r": 0.11,
+    "h": 0.07
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "mug",
+    "position": [
+     0.47000000000000003,
+     -0.18000000000000002,
+     0.34900000000000003
+    ],
+    "fill": 0.06,
+    "rotate": 120,
+    "color": "#D6CCBA"
+   },
+   {
+    "kind": "kit",
+    "shape": "asset",
+    "model": "side_table_01",
+    "res": "2k",
+    "position": [
+     -1.62,
+     -1.55,
+     0.0109
+    ],
+    "rotate": [
+     0,
+     0,
+     10.0
+    ],
+    "scale": 1.0
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "art_books",
+    "position": [
+     -1.6900000000000002,
+     -1.6,
+     0.5596999999999999
+    ],
+    "count": 2,
+    "rotate": 10,
+    "seed": 12
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "oak_lounge2",
+    "position": [
+     -1.65,
+     0.25
+    ],
+    "rotate": 170.0,
+    "z": 0.0085
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "arm_throw",
+    "position": [
+     -1.65,
+     0.25,
+     0.0085
+    ],
+    "rotate": 170.0,
+    "x_in": 0.25,
+    "x_out": 0.33,
+    "top": 0.5635,
+    "r": 0.03,
+    "drop": 0.36,
+    "length": 0.34,
+    "y0": -0.03,
+    "color": "#CDBFA4",
+    "seed": 9,
+    "gather": 0.006,
+    "t": 0.009,
+    "hem": 0.006,
+    "side": -1,
+    "weave": "poly_wool_herringbone",
+    "uv": [
+     1.2,
+     1.2
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "stone_planter",
+    "position": [
+     -1.67,
+     -1.0,
+     0.0085
+    ],
+    "r_top": 0.24,
+    "r_bot": 0.2,
+    "h": 0.46
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "asset_part",
+    "model": "pachira_aquatica_01",
+    "keep": [
+     6,
+     7
+    ],
+    "position": [
+     -1.67,
+     -1.0,
+     0.4385
+    ],
+    "scale": 1.0,
+    "rotate": 0,
+    "subsurf": 2
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "lamp_env",
+    "env": {
+     "HEMI_TOP": "A",
+     "HEMI_LOCK": "0",
+     "HEMI_COLLAR_CAP": "1",
+     "CAP_BLACK": "dielectric",
+     "COLLAR_PAINT": "0",
+     "CLEAR_BOND": "1",
+     "CORD_STRAIGHT": "1",
+     "CORD_TOP": "2.9495",
+     "CANOPY": "1",
+     "HEMI_LM": "415",
+     "CORE_DOCK": "0"
+    }
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/planet/afterhours/lamps_final.py",
+    "fn": "place",
+    "led_k": {
+     "red": 2200,
+     "green": 2700,
+     "ice": 2700,
+     "violet": 3000,
+     "orange": 4000,
+     "amber": 4000,
+     "blue": 4000,
+     "black": 4000
+    },
+    "core_load": {
+     "orange": 1.5,
+     "amber": 1.5,
+     "blue": 1.5,
+     "black": 0.3,
+     "green": 0.3
+    },
+    "hemispheres": [
+     {
+      "tint": "ice",
+      "x": -1.6065879555832674,
+      "y": 0.49620193825305203,
+      "rim_z": 1.55
+     }
+    ],
+    "cores": [
+     {
+      "tint": "red",
+      "x": -0.12,
+      "y": 2.0665,
+      "floor_z": 0.5005,
+      "rot": 0.0
+     },
+     {
+      "tint": "violet",
+      "x": -0.8,
+      "y": 2.403,
+      "floor_z": 1.3005000000000002,
+      "rot": 0.0
+     },
+     {
+      "tint": "blue",
+      "x": -1.665,
+      "y": -1.607,
+      "floor_z": 0.6351999999999998,
+      "rot": 0.0
+     },
+     {
+      "tint": "amber",
+      "x": 0.15000000000000002,
+      "y": 0.1,
+      "floor_z": 0.34900000000000003,
+      "rot": 0.0
+     }
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "tube",
+    "radius": 0.0035,
+    "sides": 10,
+    "material": "plain",
+    "color": "#151413",
+    "roughness": 0.5,
+    "points": [
+     [
+      -0.66,
+      2.314,
+      0.0048000000000000004
+     ],
+     [
+      -0.95,
+      2.3040000000000003,
+      0.0048000000000000004
+     ],
+     [
+      -1.1,
+      2.298,
+      0.0048000000000000004
+     ],
+     [
+      -1.13,
+      2.42,
+      0.0048000000000000004
+     ]
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "tube",
+    "radius": 0.0035,
+    "sides": 10,
+    "material": "plain",
+    "color": "#151413",
+    "roughness": 0.5,
+    "points": [
+     [
+      0.66,
+      2.314,
+      0.0048000000000000004
+     ],
+     [
+      0.95,
+      2.3040000000000003,
+      0.0048000000000000004
+     ],
+     [
+      1.1,
+      2.298,
+      0.0048000000000000004
+     ],
+     [
+      1.13,
+      2.42,
+      0.0048000000000000004
+     ]
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "uplight",
+    "position": [
+     -1.523,
+     2.66,
+     0.0
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "uplight",
+    "position": [
+     1.523,
+     2.66,
+     0.0
+    ]
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "stone_planter",
+    "position": [
+     2.04,
+     2.22,
+     0.0
+    ],
+    "r_top": 0.16,
+    "r_bot": 0.13,
+    "h": 0.42
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "asset_part",
+    "model": "pachira_aquatica_01",
+    "keep": [
+     "bark_a",
+     "leaves_a"
+    ],
+    "position": [
+     2.04,
+     2.22,
+     0.4005
+    ],
+    "scale": 0.7,
+    "rotate": 90,
+    "subsurf": 2
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "facade2",
+    "x": -9.25,
+    "y0": -6.0,
+    "w": 14.0,
+    "h": 12.0,
+    "cols": 7,
+    "rows": 4,
+    "lit": [
+     [
+      3,
+      1
+     ]
+    ],
+    "color": "#5E574F",
+    "reveal": 0.22
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "sheer",
+    "x": -2.16,
+    "y0": -0.505,
+    "y1": 0.04500000000000004,
+    "top": 2.86,
+    "seed": 21,
+    "fullness": 2.2
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "sheer",
+    "x": -2.16,
+    "y0": 1.0550000000000002,
+    "y1": 1.605,
+    "top": 2.86,
+    "seed": 22,
+    "fullness": 2.2
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.016,
+     2.22,
+     0.016
+    ],
+    "position": [
+     -2.16,
+     0.55,
+     2.867
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "plain",
+    "color": "#2A2622",
+    "roughness": 0.4,
+    "metal": 0.6,
+    "hung": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.08949999999999986,
+     0.012,
+     0.02
+    ],
+    "position": [
+     -2.20475,
+     -0.52,
+     2.865
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "plain",
+    "color": "#2A2622",
+    "roughness": 0.4,
+    "metal": 0.6,
+    "hung": true
+   },
+   {
+    "kind": "kit",
+    "shape": "box",
+    "size": [
+     0.08949999999999986,
+     0.012,
+     0.02
+    ],
+    "position": [
+     -2.20475,
+     1.62,
+     2.865
+    ],
+    "rotate": [
+     0,
+     0,
+     0.0
+    ],
+    "material": "plain",
+    "color": "#2A2622",
+    "roughness": 0.4,
+    "metal": 0.6,
+    "hung": true
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "floor_finish",
+    "match": "oak_wood_planks",
+    "floor_lin": 0.09,
+    "coat": 0.25,
+    "coat_rough": 0.4
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "path_guiding",
+    "training": 128
+   },
+   {
+    "kind": "kit",
+    "shape": "ext",
+    "path": "spinoffs/barkhorn/campaign/rooms3/rooms3_ext.py",
+    "fn": "leaf_glow",
+    "amount": 0.06
+   }
+  ],
+  "wall_t": 0.28
+ },
+ "camera": {
+  "position": [
+   1.95,
+   1.0,
+   1.1
+  ],
+  "target": [
+   -1.778,
+   -0.45,
+   0.86
+  ],
+  "lens_mm": 24.0,
+  "level": true,
+  "fstop": 5.6,
+  "focus": [
+   -0.207,
+   0.588,
+   0.968
+  ]
+ },
+ "sky": {
+  "kind": "gradient",
+  "zenith": "#2B4A85",
+  "horizon": "#8C9DBF",
+  "ground": "#1C2028",
+  "strength": 0.04
+ },
+ "render": {
+  "samples": 1024,
+  "adaptive": 0,
+  "denoise": true,
+  "clamp": 0,
+  "bounces": 32,
+  "view": "AgX",
+  "exposure": 4.8,
+  "white_balance_k": 3000,
+  "white_balance_tint": 0.0,
+  "glossy_bounces": 32,
+  "transmission_bounces": 32,
+  "caustics_refractive": true,
+  "caustics_reflective": true,
+  "look": "AgX - Base Contrast",
+  "filter_glossy": 0.0,
+  "diffuse_bounces": 32,
+  "transparent_bounces": 32,
+  "format": "EXR"
+ },
+ "materials": {
+  "builtin-led": {
+   "glow": 0.0
+  },
+  "builtin-led-brace": {
+   "glow": 0.0
+  },
+  "horn-satin": {
+   "roughness": 0.05
+  }
+ },
+ "lights": {
+  "uplight-l": {
+   "type": "point",
+   "position": [
+    -1.523,
+    2.66,
+    0.1
+   ],
+   "power_w": 1.95,
+   "color": 2700,
+   "radius_m": 0.03
+  },
+  "uplight-r": {
+   "type": "point",
+   "position": [
+    1.523,
+    2.66,
+    0.1
+   ],
+   "power_w": 1.95,
+   "color": 2700,
+   "radius_m": 0.03
+  },
+  "neighbour": {
+   "type": "point",
+   "position": [
+    -10.080000000000002,
+    1.62,
+    4.6
+   ],
+   "power_w": 0.52,
+   "color": 2500,
+   "radius_m": 0.05
+  }
+ },
+ "products": [
+  {
+   "def": "studio/products/barkhorn-cloud.json",
+   "flavour": "cloud-red",
+   "instances": [
+    {
+     "position": [
+      -1.4,
+      2.316,
+      0.0
+     ],
+     "rotate_z": 11.0,
+     "flavour": "cloud-red",
+     "hide": [
+      "cloth-disc",
+      "post-*",
+      "post-sleeves",
+      "post-sockets",
+      "woofer-ring"
+     ]
+    },
+    {
+     "position": [
+      1.4,
+      2.316,
+      0.0
+     ],
+     "rotate_z": -26.0,
+     "flavour": "cloud-red",
+     "hide": [
+      "cloth-disc",
+      "post-*",
+      "post-sleeves",
+      "post-sockets",
+      "woofer-ring"
+     ]
+    }
+   ]
+  },
+  {
+   "def": "studio/products/barkhorn-variants.json",
+   "flavour": "cloud-red",
+   "instances": [
+    {
+     "position": [
+      -1.4,
+      2.316,
+      0.0
+     ],
+     "rotate_z": 11.0,
+     "flavour": "cloud-red",
+     "hide": [
+      "horn-topo*",
+      "base-out*",
+      "horn-strata"
+     ],
+     "options": []
+    },
+    {
+     "position": [
+      1.4,
+      2.316,
+      0.0
+     ],
+     "rotate_z": -26.0,
+     "flavour": "cloud-red",
+     "hide": [
+      "horn-topo*",
+      "base-out*",
+      "horn-strata"
+     ],
+     "options": []
+    }
+   ]
+  },
+  {
+   "asset_blend": "studio/assets/cache/mantle/fa0c3a65/mantle-strata.blend",
+   "manifest": "studio/assets/cache/mantle/fa0c3a65/mantle-strata.manifest.json",
+   "tint": "ember",
+   "collection": "Mantle Strata Ember",
+   "forbid": [
+    "brass"
+   ],
+   "asset_sha": "fa0c3a6568d5bcc2085c742b83900fae0c1c6aad",
+   "instances": [
+    {
+     "position": [
+      0.04,
+      1.9170849989221748,
+      0.501
+     ],
+     "rotate_z": -8.0
+    }
+   ]
+  }
+ ]
+}
