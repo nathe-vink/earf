@@ -352,8 +352,10 @@ def speakers_room():
                         # the owner (06:03, "use different color cores"): each Core its own colour, its own pour and LED
                         # as the lamps code has them; the Hemisphere stays Fog, the reading light
                         cores=[('ember', CORE_CON[0], CORE_CON[1], top + 0.0005, 0.0),     # beside Mantle, with the Tropos
-                               ('ice', MUSH[0], MUSH[1], SHELF_TOP + 0.0005, 0.0),         # a cool accent up high
-                               ('haze', lx + 0.02, ly + 0.02, SIDE_TOP, 0.0),              # violet by the night window
+                               # (06:25, the coordinator's rule: the editorial check still showed Haze's violet over the
+                               # left wall and ceiling, so Haze and Ice swap)
+                               ('haze', MUSH[0], MUSH[1], SHELF_TOP + 0.0005, 0.0),        # violet up high
+                               ('ice', lx + 0.02, ly + 0.02, SIDE_TOP, 0.0),               # cool, by the blue-hour window
                                ('acid', tx + 0.31, ty - 0.16, T + 0.0005, 0.0)])]          # (06:25) a golden accent, with the violet
     P += [ext('magazines', position=[-0.62, 1.62, 0.0080], count=14, size=[0.315, 0.315, 0.003], seed=14, rotate=12,
               images=[f'cover-{k:02d}.png' for k in range(16)]),
@@ -376,7 +378,7 @@ def speakers_room():
     P += [ext('pane', x=X0 + 0.03, y0=WINDOW['along'] - WINDOW['size'][0] / 2 + 0.004, y1=WINDOW['along'] + WINDOW['size'][0] / 2 - 0.004,
               z0=wz0 + 0.004, z1=wz1 - 0.004),
           # editorial: blue hour; the street lamp gone; the house opposite darker, two of the four windows W2 sees lit
-          ext('facade', x=X0 - 7.0, y0=-6.0, w=14.0, h=12.0, cols=7, rows=4, lit=[[2, 0], [3, 1]], lit_w=2.0, color='#5E574F', seed=11),
+          ext('facade', x=X0 - 7.0, y0=-6.0, w=14.0, h=12.0, cols=7, rows=4, lit=[[2, 0], [3, 1]], lit_w=0.6, color='#5E574F', seed=11),
           # editorial: linen sheers to the floor, fuller (12 folds), on a slim rod just above them
           {'kind': 'curtain', 'position': [X0 + 0.09, WINDOW['along'] - 0.78], 'rotate_z': 90, 'size': [0.55, 2.86], 'folds': 12,
            'depth': 0.03, 'color': '#ECE4D4', 'translucent': 0.75},
