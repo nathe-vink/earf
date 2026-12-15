@@ -397,33 +397,34 @@ def beni(name='rug-beni', W=1536, H=2048, seed=71):
 def beni_w(name='rug-beni-w', size=(3.875, 3.91), W=2048, H=2048, seed=73):
     """The speakers' room's rug, drawn at its real size (the coordinator, 15 Dec: at 3.9 m the first beni's lattice
     stretched into long thin crisp lines that read as tape or cables on a cream floor). Hand-knotted at this scale:
-    lozenges about 42 cm across, the lines 2-3 cm wide, wobbling by a few cm, broken into runs, their edges ragged with
+    lozenges about 30 cm across, the lines 2-3 cm wide, wobbling by a few cm, broken into runs, their edges ragged with
     the knots and sunk a little in the pile; the pile itself tufted, so it reads as wool."""
     rnd = np.random.RandomState(seed); R = random.Random(seed)
     w_m, h_m = size; mx, my = w_m / W, h_m / H                      # metres per pixel
     yy, xx = np.mgrid[0:H, 0:W].astype(float); xm, ym = xx * mx, yy * my
     cyc = lambda m: max(2, h_m / m)                                  # noise scale for a feature about m metres long
-    tone = 0.92 + 0.08 * noise((H, W), cyc(1.2), rnd) + 0.03 * (noise((H, W), cyc(0.08), rnd, 2) - 0.5)
+    tone = 0.92 + 0.08 * noise((H, W), cyc(1.2), rnd) + 0.07 * (noise((H, W), cyc(0.08), rnd, 2) - 0.5)   # the wool's mottle
     base = hexrgb('#E6DDCB')[None, None, :] * tone[..., None]
     knots = 0.6 * noise((H, W), cyc(0.012), rnd, 2) + 0.4 * noise((H, W), cyc(0.005), rnd, 1)   # knot-scale: ragged edges
-    ink = np.zeros((H, W)); pitch = 0.42
+    ink = np.zeros((H, W)); pitch = 0.30
     for sgn in (1, -1):                                              # two families of diagonals make the lozenges
-        wob = (noise((H, W), cyc(0.9), rnd) - 0.5) * 0.10 + (noise((H, W), cyc(0.22), rnd, 2) - 0.5) * 0.05
+        wob = (noise((H, W), cyc(0.9), rnd) - 0.5) * 0.10 + (noise((H, W), cyc(0.22), rnd, 2) - 0.5) * 0.07 \
+            + (noise((H, W), cyc(0.05), rnd, 1) - 0.5) * 0.016           # the knots' own steps
         u = (xm + sgn * ym * 0.62 + wob) / pitch
         d = np.abs(u - np.round(u)) * pitch / np.sqrt(1 + 0.62 ** 2)  # distance across the line, metres
-        half = 0.0105 + 0.0045 * (noise((H, W), cyc(0.5), rnd) - 0.5) * 2    # 1.5-3 cm wide along its length
+        half = 0.0150 + 0.0050 * (noise((H, W), cyc(0.5), rnd) - 0.5) * 2    # 2-4 cm wide along its length
         line = (d < half * (0.55 + 0.9 * knots)).astype(float)
         runs = noise((H, W), cyc(0.30), rnd, 2) > 0.40               # broken: runs left out
         ink = np.maximum(ink, line * runs)
     for _ in range(9):                                               # small lozenge eyes in some cells
         cx, cy, r = R.uniform(0.1, 0.9) * w_m, R.uniform(0.1, 0.9) * h_m, R.uniform(0.05, 0.08)
         dd = np.abs(xm - cx) / 0.62 + np.abs(ym - cy)
-        ink = np.maximum(ink, (np.abs(dd - r) < 0.010 * (0.8 + 0.45 * knots)).astype(float))
-    ink = np.asarray(Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), float) / 255
-    halo = np.asarray(Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)), float) / 255
-    ink = np.maximum(ink, 0.45 * halo)                                # stray fibres of the dyed wool at the line's edge
-    ink *= 0.80 + 0.20 * noise((H, W), cyc(0.15), rnd, 2)            # the dyed wool's own unevenness
-    dark = hexrgb('#2E2924')
+        ink = np.maximum(ink, (np.abs(dd - r) < 0.014 * (0.8 + 0.45 * knots)).astype(float))
+    ink = np.asarray(Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5)), float) / 255
+    halo = np.asarray(Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14)), float) / 255
+    ink = np.maximum(ink, 0.6 * halo)                                # stray fibres of the dyed wool at the line's edge
+    ink *= 0.62 + 0.25 * noise((H, W), cyc(0.15), rnd, 2)            # the dyed wool's own unevenness, sunk in the pile
+    dark = hexrgb('#3A322B')
     img = base * (1 - ink[..., None]) + dark[None, None, :] * ink[..., None]
     ends = np.clip(1 - np.minimum(yy, H - 1 - yy) / (0.07 * H), 0, 1) ** 2
     path = np.exp(-((xx - 0.42 * W) / (0.22 * W)) ** 2) * (0.5 + 0.5 * noise((H, W), 4, rnd))
