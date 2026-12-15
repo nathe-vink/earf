@@ -437,6 +437,41 @@ def beni_w(name='rug-beni-w', size=(3.875, 3.91), W=2048, H=2048, seed=73):
     Image.fromarray((np.clip(pile, 0, 1) * 255).astype(np.uint8)).save(os.path.join(OUT, name + '_h.png'))
 
 
+def _ringwear(img, rnd, S):
+    """A record's ring worn into a jacket: a lighter, scuffed circle where the disc pressed, and soft corner wear."""
+    yy, xx = np.mgrid[0:S, 0:S].astype(float); c = S / 2 + rnd.uniform(-6, 6)
+    rr = np.hypot(xx - c, yy - c); ring = np.exp(-((rr - 0.455 * S) / (0.018 * S)) ** 2) * (0.6 + 0.4 * noise((S, S), 30, rnd, 2))
+    disc = np.clip(1 - rr / (0.47 * S), 0, 1) ** 0.3 * 0.05 * noise((S, S), 6, rnd)
+    corner = np.clip(1 - np.minimum(np.minimum(xx, S - 1 - xx), np.minimum(yy, S - 1 - yy)) / (0.03 * S), 0, 1) ** 2
+    lift = np.clip(0.22 * ring + disc + 0.25 * corner * noise((S, S), 40, rnd, 1), 0, 1)[..., None]
+    return img * (1 - lift) + 225 * lift
+
+
+def ring_covers(S=1024):
+    """Two LP covers for face-out display (round 7, W1-09): photographic, wordless, with ring wear. ring-a: a dusk
+    seascape, soft and grainy (a photograph's tones, no subject); ring-b: a black-and-white study of light falling
+    through a blind on a wall."""
+    rnd = np.random.RandomState(211)
+    yy, xx = np.mgrid[0:S, 0:S].astype(float); v = yy / S
+    sky = np.array([[86, 92, 118], [214, 160, 120], [236, 196, 150]], float)
+    t = np.clip((v - 0.05) / 0.55, 0, 1)[..., None]
+    img = np.where(t < 0.6, sky[0] * (1 - t / 0.6) + sky[1] * (t / 0.6), sky[1] * (1 - (t - 0.6) / 0.4) + sky[2] * ((t - 0.6) / 0.4))
+    hz = 0.62 + 0.01 * (noise((S, S), 3, rnd) - 0.5)
+    sea = (v > hz)[..., None]
+    water = np.array([48, 58, 74], float) + (noise((S, S), 60, rnd, 2)[..., None] - 0.5) * 40 + np.exp(-((xx - 0.6 * S) / (0.08 * S)) ** 2)[..., None] * (v > hz)[..., None] * 90
+    img = np.where(sea, water, img)
+    img = img + (rnd.normal(0, 7, (S, S, 1)))
+    img = np.asarray(Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6)), float)
+    Image.fromarray(np.clip(_ringwear(img, rnd, S), 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'ring-a.jpg'), quality=90)
+    base = 70 + 30 * noise((S, S), 4, rnd)
+    bars = (np.sin((xx * 0.8 + yy * 0.45) / S * 2 * np.pi * 7) > 0.15).astype(float)
+    mask = np.exp(-(((xx - 0.55 * S) / (0.33 * S)) ** 2 + ((yy - 0.45 * S) / (0.38 * S)) ** 2))
+    g = base + 150 * bars * mask
+    g = np.asarray(Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)), float) + rnd.normal(0, 9, (S, S))
+    img = np.repeat(np.clip(g, 0, 255)[..., None], 3, 2)
+    Image.fromarray(np.clip(_ringwear(img, rnd, S), 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'ring-b.jpg'), quality=90)
+
+
 def canvas(name='canvas', W=1260, H=1720, seed=81, mode='stroke'):           # portrait (on the window wall)
     """One large abstract painting, invented: earthy washes (ochre, umber, a pale putty, a dusty terracotta) laid in broad
     soft fields that bleed into each other, the raw canvas showing at the edges, and one dark brushed gesture."""

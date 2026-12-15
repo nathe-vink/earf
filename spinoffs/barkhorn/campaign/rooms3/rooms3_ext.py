@@ -234,10 +234,17 @@ def rug(bpy, name, p, kit):
     fr = p.get('fringe', 0.06)
     if fr:
         fb = bmesh.new(); n = int(w / 0.012)
+        soft = p.get('fringe_soft'); ga = 0.0                       # (round 7, K1-12) tufts that lie their own ways
         for end in (-1, 1):
             for k in range(n):
                 x = (k + 0.5) / n * w - w / 2; y0 = end * l / 2
                 ln = fr * rnd.uniform(0.75, 1.1); a = math.radians(rnd.gauss(0, 9))
+                if soft:
+                    if k % 4 == 0:
+                        ga = rnd.gauss(0, 16)
+                    if rnd.random() < 0.12:
+                        continue
+                    ln = fr * rnd.uniform(0.5, 1.25); a = math.radians(ga + rnd.gauss(0, 6))
                 x1 = x + math.sin(a) * ln; y1 = y0 + end * math.cos(a) * ln
                 r = bmesh.ops.create_cube(fb, size=1.0)
                 for v in r['verts']:
@@ -342,7 +349,16 @@ def throw(bpy, name, p, kit):
     sys.path.insert(0, os.path.join(ROOT, 'spinoffs', 'barkhorn', 'campaign', 'bar_life'))
     import bar_life
     objs = bar_life.drape(bpy, name, p, kit)
-    if p.get('image'):
+    if p.get('weave'):                      # (round 7) a heavier wool with its weave (a cached CC0 set), tinted
+        folder = os.path.join(CACHE, 'textures', p['weave'])
+        m = _cmat(bpy, name + '-weave', folder, p['weave'] + '_diff_2k.jpg', 0.92, p['weave'] + '_disp_2k.png', 0.5, p.get('uv', (1.0, 1.0)),
+                  tint=p.get('color'), sheen=0.5)
+        for o in objs:
+            if o.type == 'MESH':
+                o.data.materials.clear(); o.data.materials.append(m)
+                if not o.data.uv_layers:
+                    bm = bmesh.new(); bm.from_mesh(o.data); _box_uv(bm, 1.2); bm.to_mesh(o.data); bm.free()
+    elif p.get('image'):
         m = mat(bpy, name + '-weave', image=os.path.join(TEX, p['image'] + '.jpg'), rough=0.85, sheen=0.4, noise_bump=0.2,
                 uv_scale=p.get('uv_scale', (1, 1)))
         for o in objs:
@@ -768,6 +784,10 @@ def sleeves(bpy, name, p, kit):
     rnd = random.Random(p.get('seed', 9))
     objs = []
     covers = [mat(bpy, f'{name}-cover{k:02d}', image=os.path.join(LIFE_TEX, f'cover-{k:02d}.png'), rough=0.55) for k in range(16)]
+    pick = p.get('covers')                  # (round 7) named covers (rooms3/tex), one per jacket in turn, face out
+    if pick:
+        covers = [mat(bpy, f'{name}-cv{k}', image=os.path.join(TEX, c + '.jpg'), rough=0.6, noise_bump=0.05) for k, c in enumerate(pick)]
+        covers += [covers[-1]] * (16 - len(covers))
     edge = mat(bpy, name + '-card', '#D8CFBE', 0.8)
     bm = bmesh.new(); y = 0.0
     for k in range(p['count']):
@@ -777,6 +797,8 @@ def sleeves(bpy, name, p, kit):
         for v in vs:
             v.co = Vector(((v.co.x + 0.5) * t, (v.co.y + 0.5) * 0.315, (v.co.z + 0.5) * 0.315))
         uv = bm.loops.layers.uv.verify(); ci = rnd.randrange(16)
+        if pick:
+            ci = k % len(pick)
         for f in {f for v in vs for f in v.link_faces}:
             f.material_index = ci if abs(f.normal.x) > 0.9 else 16
             for l in f.loops:
@@ -1182,8 +1204,17 @@ def arm_throw(bpy, name, p, kit):
             f = bm.faces.new([grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]])
             for lp, (a_, b_) in zip(f.loops, [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]):
                 lp[uvl].uv = (a_ / nu * s_all * 1.6, b_ / nv * L * 1.6)
+    if p.get('hem'):                       # (round 7) a rolled hem along the hanging edge, a little heavier than the cloth
+        _sweep(bm, [pt(s_all, j / nv - 0.5) + Vector((t * 0.3, 0, 0)) for j in range(nv + 1)], p['hem'], 8)
+    if p.get('side', 1) < 0:               # (round 7) over the chair's other arm: the cloth mirrored in x
+        bmesh.ops.scale(bm, vec=Vector((-1, 1, 1)), verts=bm.verts[:]); bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    _wm = mat(bpy, name + '-wool', p['color'], 0.9, sheen=0.5, noise_bump=0.35) if p.get('color') else None   # editorial: plain wool
+    if p.get('weave'):                     # (round 7) a heavier wool with its weave: a cached CC0 set, tinted
+        folder = os.path.join(CACHE, 'textures', p['weave'])
+        _wm = _cmat(bpy, name + '-weave', folder, p['weave'] + '_diff_2k.jpg', 0.92, p['weave'] + '_disp_2k.png', 0.5, p.get('uv', (1.0, 1.0)),
+                    tint=p.get('color'), sheen=0.5)
+    else:
+        _wm = mat(bpy, name + '-wool', p['color'], 0.9, sheen=0.5, noise_bump=0.35) if p.get('color') else None   # editorial: plain wool
     o = obj(bpy, name, bm, _wm or mat(bpy, name + '-weave', image=os.path.join(TEX, p.get('image', 'kilim') + '.jpg'), rough=0.85, sheen=0.4,
                                        noise_bump=0.2))
     sol = o.modifiers.new('cloth', 'SOLIDIFY'); sol.thickness = t; sol.offset = 0.0
@@ -1216,6 +1247,8 @@ def amp(bpy, name, p, kit):
     objs = []
     case = mat(bpy, name + '-case', p.get('color', '#B9B6AE'), 0.35, metal=0.85)
     plate = mat(bpy, name + '-plate', '#2A2928', 0.3, metal=0.8, noise_bump=0.05)
+    if p.get('meters'):                     # (round 7, W1-09) a believable amp: a brushed aluminium face
+        plate = mat(bpy, name + '-plate', '#C4C0B6', 0.32, metal=1.0, noise_bump=0.08)
     knob_m = mat(bpy, name + '-knob', '#C9C6BE', 0.25, metal=1.0)
     feet_z = 0.012
     bm = bmesh.new(); _rbox(bm, (W, D, H), (0, 0, feet_z + H / 2), 0.004, 2)
@@ -1229,6 +1262,23 @@ def amp(bpy, name, p, kit):
         objs.append(obj(bpy, f'{name}-knob{kx:+.2f}', bm, knob_m))
         bm = bmesh.new(); _rbox(bm, (0.002, 0.002, kr * 0.7), (kx, -D / 2 - 0.0265, feet_z + H / 2 + kr * 0.35), 0.0, 1)
         objs.append(obj(bpy, f'{name}-pointer{kx:+.2f}', bm, mat(bpy, f'{name}-pointer{kx:+.2f}', '#1A1918', 0.5), smooth=False))
+    if p.get('meters'):                     # two backlit VU meters between the knobs, their needles resting; slots on top
+        dark = mat(bpy, name + '-bezel', '#141312', 0.35)
+        face = mat(bpy, name + '-vu', '#000000', 0.5, emission='#F0D3A0', strength=0.8)
+        ndl = mat(bpy, name + '-needle', '#1A1412', 0.4)
+        zc = feet_z + H * 0.55
+        for mx_ in (-0.040, 0.016):
+            bm = bmesh.new(); _rbox(bm, (0.050, 0.003, 0.034), (mx_, -D / 2 - 0.006 - 0.0015, zc), 0.002, 1)
+            objs.append(obj(bpy, f'{name}-bezel{mx_:+.3f}', bm, dark, smooth=False))
+            bm = bmesh.new(); _rbox(bm, (0.044, 0.001, 0.028), (mx_, -D / 2 - 0.0075 - 0.0005 - 0.0005, zc), 0.0, 1)
+            objs.append(obj(bpy, f'{name}-vu{mx_:+.3f}', bm, face, smooth=False))
+            bm = bmesh.new(); _rbox(bm, (0.0007, 0.0006, 0.022), (0, 0, 0.011), 0.0, 1)
+            bm.transform(Matrix.Translation(Vector((mx_, -D / 2 - 0.0090 - 0.0006, zc - 0.012))) @ Matrix.Rotation(math.radians(38), 4, 'Y'))
+            objs.append(obj(bpy, f'{name}-needle{mx_:+.3f}', bm, ndl, smooth=False))
+        bm = bmesh.new()
+        for k in range(9):                  # ventilation slots over the output stage
+            _rbox(bm, (0.004, 0.11, 0.0006), (0.02 + k * 0.012, 0.04, feet_z + H + 0.0003 + 0.0003), 0.0, 1)
+        objs.append(obj(bpy, name + '-vents', bm, dark, smooth=False))
     bm = bmesh.new(); g = bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=0.0025)
     bmesh.ops.translate(bm, vec=Vector((0.125, -D / 2 - 0.006, feet_z + H * 0.72)), verts=g['verts'])
     objs.append(obj(bpy, name + '-led', bm, mat(bpy, name + '-led', '#000000', 0.3, emission='#FFB25A', strength=3.0)))
@@ -1315,6 +1365,19 @@ def limewash(bpy, name, p, kit):
             brush = ranged(sv.outputs['Vector'], p.get('brush_scale', 0.9), 2.0, p.get('brush', 0.04))
             mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
             nt.links.new(cloud, mul.inputs[0]); nt.links.new(brush, mul.inputs[1])
+            if p.get('cloud2'):             # (round 7, K1-02) the lime's own clouding in patches of 10-40 cm
+                c2 = ranged(geo.outputs['Position'], p.get('scale2', 4.0), 3.0, p['cloud2'])
+                m2 = nt.nodes.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'
+                nt.links.new(mul.outputs[0], m2.inputs[0]); nt.links.new(c2, m2.inputs[1]); mul = m2
+            if p.get('relief'):             # (round 7) 0.5-1 mm of relief at 2-10 cm, so raking lamplight shows the trowel
+                rn = nt.nodes.new('ShaderNodeTexNoise'); rn.inputs['Scale'].default_value = p.get('relief_scale', 14.0)
+                rn.inputs['Detail'].default_value = 4.0; rn.inputs['Roughness'].default_value = 0.55
+                nt.links.new(geo.outputs['Position'], rn.inputs['Vector'])
+                bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 1.0; bp.inputs['Distance'].default_value = p['relief']
+                nt.links.new(rn.outputs['Fac'], bp.inputs['Height'])
+                if b.inputs['Normal'].links:
+                    nt.links.new(b.inputs['Normal'].links[0].from_socket, bp.inputs['Normal'])
+                nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
             mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
             comb = nt.nodes.new('ShaderNodeCombineColor')
             for ch in ('Red', 'Green', 'Blue'):
@@ -1468,10 +1531,13 @@ def stretched_canvas(bpy, name, p, kit):
 def stone_planter(bpy, name, p, kit):
     """A matte stone planter (a slightly tapered cylinder, `r_top`, `r_bot`, `h`, walls 25 mm) with its soil 30 mm below
     the rim; the CC0 concrete set from ambientCG, tinted warm. `position` [x, y, z] its foot."""
-    rt, rb, h = p.get('r_top', 0.24), p.get('r_bot', 0.20), p.get('h', 0.46); wt = 0.025
+    rt, rb, h = p.get('r_top', 0.24), p.get('r_bot', 0.20), p.get('h', 0.46); wt = p.get('wall', 0.025)
     folder = os.path.join(CACHE, 'ambientcg', 'Concrete044A_2K')
     col = next((f for f in os.listdir(folder) if f.endswith('_Color.jpg')), None)
-    m = _cmat(bpy, name + '-stone', folder, col, 0.85, None, 0.0, (1.5, 1.5), tint=p.get('tint', '#CFC3B0')) if col else mat(bpy, name + '-stone', '#B9AE9C', 0.85, noise_bump=0.3)
+    if p.get('glaze'):                      # (round 7) a glazed stoneware: the colour pooling darker, a gloss coat over a fine bump
+        m = mat(bpy, name + '-glaze', p['glaze'], 0.3, coat=0.8, noise_bump=0.12)
+    else:
+        m = _cmat(bpy, name + '-stone', folder, col, 0.85, None, 0.0, (1.5, 1.5), tint=p.get('tint', '#CFC3B0')) if col else mat(bpy, name + '-stone', '#B9AE9C', 0.85, noise_bump=0.3)
     bm = bmesh.new()
     _lathe(bm, [(0.0, 0.0), (rb, 0.0), (rb + 0.004, 0.006), (rt, h - 0.004), (rt - 0.003, h), (rt - wt, h), (rt - wt - 0.002, h - 0.03)], seg=64,
            uv=(4.0, 1.0))
@@ -1524,3 +1590,150 @@ def drum_table(bpy, name, p, kit):
     bm = bmesh.new(); _lathe(bm, prof, seg=96)
     m = mat(bpy, name + '-lacquer', p.get('color', '#4A1D18'), 0.28, coat=0.7)
     o = obj(bpy, name, bm, m); o.location = Vector(p['position']); return [o]
+
+
+# ---- round 7 (the coordinator, 15 Dec 12:19: the critic's W1/K1 list) -------------------------------------------
+def _tube_uv(bm, uvl, pts, r, side, sides=16, tile=0.6):
+    """A tube along a planar polyline whose rings keep one fixed `side` axis (no twist), UV'd with u along its length and
+    v round it, both in metres / `tile`, so a veneer's grain runs along the member."""
+    P = [Vector(q) for q in pts]; S = Vector(side).normalized()
+    s = [0.0]
+    for a, b in zip(P, P[1:]):
+        s.append(s[-1] + (b - a).length)
+    rings = []
+    for k, q in enumerate(P):
+        d = (P[min(k + 1, len(P) - 1)] - P[max(k - 1, 0)]).normalized()
+        a = (S - d * S.dot(d)).normalized(); b = d.cross(a)
+        rings.append([bm.verts.new(q + r * (math.cos(2 * math.pi * i / sides) * a + math.sin(2 * math.pi * i / sides) * b)) for i in range(sides)])
+    for k, (ra, rb) in enumerate(zip(rings, rings[1:])):
+        for i in range(sides):
+            f = bm.faces.new([ra[i], ra[(i + 1) % sides], rb[(i + 1) % sides], rb[i]])
+            for lp, (kk, ii) in zip(f.loops, [(k, i), (k, i + 1), (k + 1, i + 1), (k + 1, i)]):
+                lp[uvl].uv = (s[kk] / tile, ii / sides * 2 * math.pi * r / tile)
+    for ring, rev in ((rings[0], True), (rings[-1], False)):
+        f = bm.faces.new(ring[::-1] if rev else ring)
+        for lp in f.loops:
+            lp[uvl].uv = (0.0, 0.0)
+
+
+def _fillet(p0, c, p1, R, n=14):
+    """The polyline p0 -> c -> p1 with its corner at c rounded at a constant radius R (a steam-bent member)."""
+    p0, c, p1 = Vector(p0), Vector(c), Vector(p1)
+    u0 = (p0 - c).normalized(); u1 = (p1 - c).normalized()
+    half = u0.angle(u1) / 2; d = R / math.tan(half)
+    t0, t1 = c + u0 * d, c + u1 * d
+    bis = (u0 + u1).normalized(); ctr = c + bis * (R / math.sin(half))
+    a0, a1 = (t0 - ctr).normalized(), (t1 - ctr).normalized()
+    out = [p0]
+    for i in range(n + 1):
+        f = i / n; v = (a0 * math.sin((1 - f) * (math.pi - 2 * half)) + a1 * math.sin(f * (math.pi - 2 * half))) / math.sin(math.pi - 2 * half)
+        out.append(ctr + v.normalized() * R)
+    out.append(p1)
+    return out
+
+
+def _leather(bpy, name, color, rough=0.45):
+    """Aniline leather: its colour a little uneven, a fine pebble grain (a Voronoi bump about 1.5 mm across) under a thin coat."""
+    m = mat(bpy, name, color, rough, coat=0.12)
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 650.0; nt.links.new(tc.outputs['Object'], vo.inputs['Vector'])
+    ns = nt.nodes.new('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = 18.0; nt.links.new(tc.outputs['Object'], ns.inputs['Vector'])
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.35; bp.inputs['Distance'].default_value = 0.0006
+    nt.links.new(vo.outputs['Distance'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.9; mr.inputs['To Max'].default_value = 1.08
+    nt.links.new(ns.outputs['Fac'], mr.inputs['Value'])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
+    cc = nt.nodes.new('ShaderNodeCombineColor')
+    for ch in ('Red', 'Green', 'Blue'):
+        nt.links.new(mr.outputs['Result'], cc.inputs[ch])
+    ins = [x for x in mx.inputs if x.type == 'RGBA']; ins[0].default_value = (*_lin(color), 1); nt.links.new(cc.outputs['Color'], ins[1])
+    nt.links.new([x for x in mx.outputs if x.type == 'RGBA'][0], b.inputs['Base Color'])
+    return m
+
+
+def oak_lounge2(bpy, name, p, kit):
+    """The oak sling chair rebuilt (round 7, the critic K1-01, a blocker; W1-12): each side frame one steam-bent member,
+    the front leg rising into the arm round a constant 10 cm radius, the arm running level back into the raked back
+    leg at a visible joint; solid oak with its grain along every member (a veneer scan, tinted to oak, laid by UVs along
+    the length); rails between the frames. The sling: aniline leather with a pebble grain, 6 mm, wrapped round the front
+    rail and the top back rail, drooping a few millimetres between the frames, with stretch creases where it wraps; a
+    loose leather pad on its back. Same footprint and arm as oak_lounge (arm top 0.56, outer face at x 0.33). 0 faces -y."""
+    rnd = random.Random(p.get('seed', 4))
+    folder = os.path.join(CACHE, 'textures', 'american_walnut_veneer')
+    oak = _cmat(bpy, name + '-oak', folder, 'american_walnut_veneer_diff_2k.jpg', 0.45, 'american_walnut_veneer_disp_2k.png', 0.15,
+                (1.0, 1.0), tint=p.get('wood', '#E2B887'), coat=0.12)
+    lth = _leather(bpy, name + '-leather', p.get('leather', '#8A4B26'))
+    hw = p.get('w', 0.66) / 2 - 0.03; r = 0.03; AZ = 0.53
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.new()
+    yb_at = lambda z: 0.33 - 0.16 * (z / 0.74)                   # the raked back leg's centre line
+    for sx in (-1, 1):
+        x = sx * hw
+        # (the rests-on audit) the front leg's end cut flat on the floor (the old chair's legs stopped 3 cm short of it)
+        _tube_uv(bm, uvl, _fillet((x, -0.30, 0.0), (x, -0.30, AZ), (x, yb_at(AZ), AZ), 0.10), r, (1, 0, 0))   # leg, bend, arm
+        zb = 0.95 * r * math.sin(math.atan2(0.16, 0.74)) + 0.0001                                    # its tilted end's low edge on the floor
+        nv0 = len(bm.verts)
+        _tube_uv(bm, uvl, [(x, yb_at(zb), zb), (x, 0.17, 0.74)], r * 0.95, (1, 0, 0))                     # the back leg
+        bm.verts.ensure_lookup_table()
+        for v in bm.verts[nv0:nv0 + 16]:                                                             # its foot cut level
+            v.co.z = 0.0
+    for (y, z, rr) in ((-0.30, 0.30, 0.022), (yb_at(0.13), 0.13, 0.018), (yb_at(0.70), 0.70, 0.022)):     # front, low back, top back rails
+        _tube_uv(bm, uvl, [(-hw, y, z), (hw, y, z)], rr, (0, 0, 1))
+    objs = [obj(bpy, name + '-frame', bm, oak)]
+    # the sling's mid-surface profile in (y, z): wrapped over the front rail, sagging to the seat, up and over the top rail
+    t = 0.006; cl = 0.002
+    F, rf = (-0.30, 0.30), 0.022 + t / 2 + cl
+    T, rt = (yb_at(0.70), 0.70), 0.022 + t / 2 + cl
+    wrapF = [(F[0] + rf * math.cos(math.radians(a)), F[1] + rf * math.sin(math.radians(a))) for a in range(215, 59, -12)]
+    wrapT = [(T[0] + rt * math.cos(math.radians(a)), T[1] + rt * math.sin(math.radians(a))) for a in range(200, -41, -12)]
+    def cr(pts, n=8):
+        P = [Vector((0, a, b)) for a, b in pts]; out = []
+        for k in range(len(P) - 1):
+            p0, p1, p2, p3 = P[max(k - 1, 0)], P[k], P[k + 1], P[min(k + 2, len(P) - 1)]
+            for i in range(n):
+                s_ = i / n
+                q = 0.5 * ((2 * p1) + (-p0 + p2) * s_ + (2 * p0 - 5 * p1 + 4 * p2 - p3) * s_ * s_ + (-p0 + 3 * p1 - 3 * p2 + p3) * s_ ** 3)
+                out.append((q.y, q.z))
+        return out
+    mid = cr([wrapF[-1], (-0.16, 0.25), (0.02, 0.21), (0.12, 0.26), (0.160, 0.45), wrapT[0]], 10)
+    prof = wrapF[:-1] + mid + wrapT
+    nW = len(wrapF) - 1; nT = len(prof) - len(wrapT)
+    dwrap = []                                                  # distance (along the profile) from the nearer wrap
+    acc = [0.0]
+    for a, b in zip(prof, prof[1:]):
+        acc.append(acc[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    sF, sT = acc[nW], acc[nT]
+    for i in range(len(prof)):
+        dwrap.append(max(0.0, min(acc[i] - sF, sT - acc[i])))
+    sw = hw - r - 0.008; nx = 28
+    ph = [rnd.uniform(0, 6.28) for _ in range(4)]
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.new(); grid = []
+    for i, (y, z) in enumerate(prof):
+        a_, b_ = prof[max(i - 1, 0)], prof[min(i + 1, len(prof) - 1)]
+        ty, tz = b_[0] - a_[0], b_[1] - a_[1]; L = math.hypot(ty, tz) or 1.0; ny, nz = -tz / L, ty / L      # the sitter's side
+        row = []
+        for j in range(nx + 1):
+            u = j / nx * 2 - 1; xx = u * sw
+            w = 1 - math.exp(-dwrap[i] / 0.05)                   # taut at the wraps, free between
+            droop = -0.004 * (1 - u * u) * w                     # it droops between the frames
+            near = math.exp(-dwrap[i] / 0.035) if dwrap[i] > 0 else 0.0
+            crease = 0.0015 * near * abs(math.sin(2 * math.pi * xx / 0.055 + ph[0] + 0.7 * math.sin(xx * 31 + ph[1])))   # outward only
+            off = droop + crease
+            row.append(bm.verts.new((xx, y + ny * off, z + nz * off)))
+        grid.append(row)
+    for i in range(len(grid) - 1):
+        for j in range(nx):
+            f = bm.faces.new([grid[i][j], grid[i][j + 1], grid[i + 1][j + 1], grid[i + 1][j]])
+            for lp, (ii, jj) in zip(f.loops, [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]):
+                lp[uvl].uv = (jj / nx * 2 * sw, acc[ii])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    o = obj(bpy, name + '-sling', bm, lth)
+    sol = o.modifiers.new('leather', 'SOLIDIFY'); sol.thickness = t; sol.offset = 0.0
+    objs.append(o)
+    # the loose back pad on the sling's back, 2 mm off it at its middle (the sling's y at z 0.52, measured on the profile)
+    zc = 0.52
+    yc = min((abs(z - zc), y) for y, z in mid)[1]
+    bm = bmesh.new(); _rbox(bm, (2 * sw - 0.03, 0.07, 0.30), (0, 0, 0), 0.03, 3)
+    bm.transform(Matrix.Translation(Vector((0, yc - t / 2 - 0.002 - 0.035, zc))) @ Matrix.Rotation(math.radians(-8), 4, 'X'))
+    objs.append(obj(bpy, name + '-pad', bm, lth))
+    return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))

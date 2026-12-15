@@ -10,6 +10,8 @@ the penetration is measured: each vertex of the crossing triangles that lies beh
 
     render.py SHOT --out X --clash            writes X.clash.json, prints CLASH lines; no render
 """
+import os
+
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
@@ -86,7 +88,7 @@ def _merge(groups, pad=0.002):
     return [f(i) for i in range(len(groups))]
 
 
-def check(bpy, groups, tol=0.001, pad=0.0005, boxes=(), lamps=(), inside=(), soft=(), soft_cap=0.010):
+def check(bpy, groups, tol=0.001, pad=0.0005, boxes=(), lamps=(), inside=(), soft=(), soft_cap=0.010, rest=True, hung=(), walls=None, hung_lamps=()):
     """`groups`: the product blocks' pieces [(label, objs)], merged where they meet. Set props by their objects' names
     (propNN-kit...: one group per prop, an ext's pieces together). `lamps`: [(label, x, y, z0, z1, r)], the family's
     lamps (their parts carry no prop tag): an untagged part inside one's cylinder is that lamp's. Everything else
@@ -147,4 +149,78 @@ def check(bpy, groups, tol=0.001, pad=0.0005, boxes=(), lamps=(), inside=(), sof
                  else squash if gid[na] in soft and gid[nb] in soft and d <= soft_cap else out).append({'a': na, 'a_group': label[na], 'b': nb, 'b_group': label[nb], 'depth_mm': round(d * 1000, 1), 'at': [round(c, 3) for c in at],
                             'crossing_tris': len(pairs)})
     out.sort(key=lambda r: -r['depth_mm']); joints.sort(key=lambda r: -r['depth_mm'])
-    return {'tol_mm': tol * 1000, 'pairs_tested': tested, 'clashes': len(out), 'worst': out, 'joints': joints, 'contained': held, 'soft': squash}
+    fl = rests(bpy, meshes, gid, label, {('prop', i) for i in hung} | {('lamp', i) for i in hung_lamps}, walls,
+               joined={gid[r['a']] for r in joints} | {gid[r['b']] for r in joints},
+               held={gid[r['a']] for r in squash + held} | {gid[r['b']] for r in squash + held}) if rest else []
+    return {'floating': fl, 'floats': len(fl), 'tol_mm': tol * 1000, 'pairs_tested': tested, 'clashes': len(out), 'worst': out, 'joints': joints, 'contained': held, 'soft': squash}
+
+
+def rests(bpy, meshes, gid, label, skip_groups=(), walls=None, tol=0.003, band=0.003, samples=64, hover=0.03, joined=(), held=()):
+    """What each thing stands on (round 7, the coordinator: the clash audit cannot see a thing floating, as the
+    credenza's plinth did over the rug's end). For every group but the room shell and those in `skip_groups` (things
+    hung, draped or held: a painting, a pendant, a curtain, a throw), points on its underside (the vertices and face
+    centres within `band` of its lowest point, and 5 mm in from their corners) are tested: a point bears if some other thing lies within `tol` of it, or
+    a ray cast down from `tol` above it meets another thing within `tol` below. A group none of whose points bears is
+    FLOATING; one with 10 % or more of its points hovering (clear by 5 mm to `hover`, 3 cm: the
+    gap of a rug's thickness, a missed seat) HOVERS. A board spanning between supports (its middle over a 30 cm drop)
+    is neither; nor is a board held in a joint (`joined`: groups with a board joint), a soft thing pressed into
+    upholstery or a thing in a container (`held`), or the ground itself."""
+    V, T, own = [], [], []
+    for n, m in meshes.items():
+        b = len(V); V += m['V']; T += [(a + b, c + b, d + b) for a, c, d in m['T']]; own += [gid[n]] * len(m['T'])
+    tree = BVHTree.FromPolygons(V, T, all_triangles=True)
+    by = {}
+    for n, m in meshes.items():
+        if gid[n] == 'room' or gid[n] in skip_groups or gid[n] in joined or gid[n] in held:
+            continue
+        by.setdefault(gid[n], []).append(n)
+    down = Vector((0, 0, -1)); out = []
+    for g, names in by.items():
+        z0 = min(meshes[n]['lo'].z for n in names)
+        if z0 < -0.005:                                         # the ground itself
+            continue
+        pts = []                                            # the underside: down-facing faces near the lowest point
+        for n in names:
+            m = meshes[n]
+            for t in m['T']:
+                a, b_, c = (m['V'][k] for k in t)
+                if max(a.z, b_.z, c.z) <= z0 + band and (b_ - a).cross(c - a).normalized().z < -0.5:
+                    ctr = (a + b_ + c) / 3; pts.append(ctr)
+                    for q in (a, b_, c):                    # and 5 mm in from each corner, where a board meets its supports
+                        dv = ctr - q
+                        if dv.length > 0.006:
+                            pts.append(q + dv.normalized() * 0.005)
+        if not pts:                                         # no face looks down (a thin edge stands on): its low vertices
+            pts = [v for n in names for v in meshes[n]['V'] if v.z <= z0 + 0.0005]
+        if not pts:
+            continue
+        step = max(1, len(pts) // samples); pts = pts[::step]
+        if walls and all(min(abs(q.x - walls[0]), abs(q.x - walls[2]), abs(q.y - walls[1]), abs(q.y - walls[3])) < 0.03 for q in pts):
+            continue
+        bear, hov, gaps = 0, 0, []
+        for q in pts:
+            if any(own[i] != g for _l, _n, i, _d in tree.find_nearest_range(q, tol)):
+                bear += 1; continue
+            o = q + Vector((0, 0, tol)); gap = None
+            for _ in range(16):
+                loc, _n, i, d = tree.ray_cast(o, down)
+                if loc is None:
+                    break
+                if own[i] == g:
+                    o = loc + down * 1e-5; continue
+                gap = q.z - loc.z; loc_hit = (round(loc.z, 4), [k for k, v in gid.items() if v == own[i]][:1]); break
+            gap = 9.0 if gap is None else gap
+            gaps.append(gap)
+            if gap <= tol:
+                bear += 1
+            elif 0.005 < gap <= hover:                     # 3-5 mm: a rounded underside's own curve, not a hover
+                hov += 1
+                if os.environ.get('CLASH_DEBUG') and os.environ['CLASH_DEBUG'] in label[names[0]]:
+                    print('HOVERPT', label[names[0]], tuple(round(c, 4) for c in q), 'gap', round(gap, 4), 'over', loc_hit)
+        n_ = len(pts)
+        if bear == 0 or hov / n_ >= 0.10:
+            out.append({'group': label[names[0]], 'objects': names[:4], 'state': 'floating' if bear == 0 else 'hovers',
+                        'bears': round(bear / n_, 2), 'hovering': round(hov / n_, 2),
+                        'min_gap_mm': round(min(gaps) * 1000, 1) if gaps else None, 'z': round(z0, 4)})
+    out.sort(key=lambda r: (r['state'], r['bears']))
+    return out

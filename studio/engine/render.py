@@ -387,12 +387,22 @@ def main():
                 if c_ and min(c_)[0] < 0.05:
                     inside.append((i_, min(c_)[1]))
         soft = [i_ for i_, p_ in enumerate(props_) if (p_ or {}).get('soft')]   # upholstery and soft things (`soft`: true)
-        res = Cl.check(bpy, pg, boxes=boxes, lamps=lamps, inside=inside, soft=soft)
+        HUNG = ('stretched_canvas', 'curtain', 'rod', 'cornice', 'pane', 'twigs', 'asset_part', 'uplight_glow', 'hanging_plant', 'facade',
+                'throw', 'arm_throw', 'drape')       # hung on a wall, held in a pot or vase, or draped over something
+        hung = [i_ for i_, p_ in enumerate(props_) if (p_ or {}).get('fn') in HUNG or (p_ or {}).get('kind') == 'curtain' or (p_ or {}).get('hung')]
+        st_ = sh.get('set', {}); walls = None
+        if st_.get('kind') == 'room':
+            (cx_, cy_), (W_, D_) = st_.get('center', [0, 0])[:2], st_['size'][:2]; walls = [cx_ - W_ / 2, cy_ - D_ / 2, cx_ + W_ / 2, cy_ + D_ / 2]
+        res = Cl.check(bpy, pg, boxes=boxes, lamps=lamps, inside=inside, soft=soft, hung=hung, walls=walls,
+                       hung_lamps=[i_ for i_, l_ in enumerate(lamps) if l_[0].startswith('hemisphere')])
         res['shot'] = a.shot
         out.with_suffix('.clash.json').write_text(json.dumps(res, indent=1) + '\n')
         print(f"CLASH {res['clashes']} pairs over {res['tol_mm']:.0f} mm (of {res['pairs_tested']} tested); board joints apart: {len(res['joints'])}; in a container: {len(res['contained'])}; soft contacts: {len(res['soft'])}")
         for r in res['soft']:
             print(f"SOFT  {r['depth_mm']:6.1f} mm  {r['a']}  x  {r['b']}")
+        print(f"RESTS {res['floats']} things floating or hovering")
+        for r in res['floating']:
+            print(f"FLOAT {r['state']:9s} bears {r['bears']:.2f} hovering {r['hovering']:.2f} min gap {r['min_gap_mm']} mm  {r['group']}  {r['objects']}  z {r['z']}")
         for r in res['worst'][:40]:
             print(f"CLASH {r['depth_mm']:6.1f} mm  {r['a']} [{r['a_group']}]  x  {r['b']} [{r['b_group']}]  at {tuple(r['at'])}")
         return

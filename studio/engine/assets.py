@@ -233,12 +233,14 @@ def _img(bpy, nt, path, colour, x, y):
 
 
 def pbr(bpy, aid, res='2k', scale=None, displace=0.0, tint=None, tint_mix=0.0, rough_mul=1.0, bump=1.0,
-        coords='object', name=None, translucency=0.0, emit=0.0, gain=1.0):
+        coords='object', name=None, translucency=0.0, emit=0.0, gain=1.0, grain_z=False):
     """A Cycles material from a Poly Haven texture set (or an ambientCG one, its id prefixed 'acg:', e.g. 'acg:Lava004',
     whose emission map glows at `emit`), laid at its real size (`scale` metres a tile overrides it).
     `displace` (metres) lifts the surface by its height map where the mesh is dense enough (Cycles displacement, bump
     beyond); `tint` (hex) blended in by `tint_mix` shifts its colour toward a set's palette; `coords` 'object' (box
-    projection in object space, for ground and rock without UVs) or 'uv'; `gain` scales the base colour (a stain)."""
+    projection in object space, for ground and rock without UVs) or 'uv'; `gain` scales the base colour (a stain).
+    `grain_z`: the texture's horizontal (a veneer's grain) laid up the piece on its upright faces, front, back and sides
+    alike, for an upright board (a stile, a divider), as a joiner cuts it; its top and bottom faces left smeared."""
     acg = aid.startswith('acg:')
     maps = ambientcg(aid[4:], res.upper()) if acg else texture(aid, res)
     sx = sy = scale if scale else None
@@ -253,7 +255,17 @@ def pbr(bpy, aid, res='2k', scale=None, displace=0.0, tint=None, tint_mix=0.0, r
     tc = nt.nodes.new('ShaderNodeTexCoord'); tc.location = (-900, 0)
     mp = nt.nodes.new('ShaderNodeMapping'); mp.location = (-700, 0)
     mp.inputs['Scale'].default_value = (1.0 / sx, 1.0 / sy, 1.0 / sx)
-    nt.links.new(tc.outputs['UV' if coords == 'uv' else 'Object'], mp.inputs['Vector'])
+    if grain_z and coords == 'object':
+        # box projection reads (x, z) on a face whose normal is y and (y, z) on one whose normal is x: (z, z, x + y) puts
+        # the object's height along the texture's u on both, and across it the face's own width
+        sp = nt.nodes.new('ShaderNodeSeparateXYZ'); sp.location = (-1100, -200); nt.links.new(tc.outputs['Object'], sp.inputs['Vector'])
+        ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'; ad.location = (-1000, -300)
+        nt.links.new(sp.outputs['X'], ad.inputs[0]); nt.links.new(sp.outputs['Y'], ad.inputs[1])
+        cb = nt.nodes.new('ShaderNodeCombineXYZ'); cb.location = (-850, -200)
+        nt.links.new(sp.outputs['Z'], cb.inputs['X']); nt.links.new(sp.outputs['Z'], cb.inputs['Y']); nt.links.new(ad.outputs['Value'], cb.inputs['Z'])
+        nt.links.new(cb.outputs['Vector'], mp.inputs['Vector'])
+    else:
+        nt.links.new(tc.outputs['UV' if coords == 'uv' else 'Object'], mp.inputs['Vector'])
     vec = mp.outputs['Vector']
     proj = 'BOX' if coords == 'object' else 'FLAT'
 
