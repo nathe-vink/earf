@@ -126,12 +126,18 @@ MID_SHELF, LOW_SHELF = 0.346, 0.044                     # side_table_01's two lo
 # top and the arm and counterweight stand against the lit cubby. Its origin is its plinth's front-left corner: the plinth
 # 0.01-0.46 x 0.01-0.37 (the hinge blocks to 0.3795, a front part to -0.032), its top at 0.0941 (the asset, measured)
 MANTLE_RZ = -18.0
-MANTLE_O = (0.14, SHELF_Y - 0.015 - 0.005 - 0.3578)    # its back 5 mm inside the console's back edge
+MANTLE_O = (0.04, SHELF_Y - 0.015 - 0.005 - 0.3578)    # its back 5 mm inside the console's back edge (the coordinator, 04:26: 10 cm
+                                                        # nearer the Core still, its left edge 14 cm from the ball)
 
 
 def _rot_off(x, y, rz, dx, dy):
     """(x, y) moved by (dx, dy) in a frame turned rz degrees."""
     a = math.radians(rz); return (x + dx * math.cos(a) - dy * math.sin(a), y + dx * math.sin(a) + dy * math.cos(a))
+
+
+def LEAN_AT(deg, h=0.085 - 0.012, t=0.003):
+    """How far a jacket's foot stands out from what it leans on, touching it `h` above its foot at `deg` degrees."""
+    a = math.radians(deg); return t / math.cos(a) + h * math.tan(a)
 
 
 SIDE_TOP = 0.5507                                       # side_table_01's top
@@ -214,14 +220,13 @@ def speakers_room():
         # the amp beside Mantle: a plain brushed front, two knobs, no marks
         ext('amp', position=[-0.52, cy + 0.02, top + 0.0005]),             # the critic: a real amp, not a blank box
         # the second woven lamp on the console's left end; sleeves leaning on the console's front
-        ext('sleeves', count=7, start=[-0.30, cy - CON['d'] / 2 - 0.079, 0.0005], rotate=90, lean=14, seed=33),
+        # the jackets leaning on the console's lower shelf's front edge (z 0.085, its face 5 mm behind the console's), standing
+        # on the rug (its top 7.5-11.5 mm): round 5, they had stood in the rug and leant on air once the console deepened
+        ext('sleeves', count=7, start=[-0.30, cy - (CON['d'] - 0.01) / 2 - 0.0005 - LEAN_AT(15.5, t=0.006), 0.012], rotate=90, lean=14, seed=33),
+        # the playing record's jacket with them, in front of Mantle (the coordinator: not between the Core and Mantle)
+        ext('sleeves', count=1, t=0.003, scatter=0, start=[0.45, cy - (CON['d'] - 0.01) / 2 - 0.0005 - LEAN_AT(14.0), 0.012],
+            rotate=90, lean=14, seed=57),
     ]
-    # round 5 (the critic, lived in): the playing record's jacket leaning on Mantle's left side, its cover to the room: its
-    # inner face meets the plinth's top edge (0.0941 up, the feet 1 mm) at 15 degrees, its foot 0.5 mm off the console
-    ls = math.radians(15); zs = top + 0.003 * math.sin(ls) + 0.0005
-    gx = 0.003 / math.cos(ls) + (top + 0.001 + 0.0941 - zs) * math.tan(ls)
-    sx_, sy_ = _rot_off(MANTLE_O[0], MANTLE_O[1], MANTLE_RZ, 0.01 - 0.0005 - gx, 0.03)
-    P.append(ext('sleeves', count=1, t=0.003, scatter=0, lean=15, seed=57, rotate=MANTLE_RZ, start=[sx_, sy_, zs]))
     # on the cube wall's top: the mushroom lamp, ceramics, plants
     P += [asset('ceramic_vase_01', -0.28, MUSH[1], 20.0, SHELF_TOP + 0.0005, 0.55),
           asset('potted_plant_01', 0.10, MUSH[1], 0.0, SHELF_TOP + 0.0005, 0.62)]   # round 5: the pale vase at 0.86 gone (a ghost)
