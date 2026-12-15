@@ -139,7 +139,9 @@ TABLE_E = (0.45, 0.02, 0.34)                            # the travertine block: 
 LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
 FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp at the sofa's right end (out of W1's frame)
 FRONT_LAMP = (-2.02, 1.25)                              # the critic: a floor lamp left of the left speaker, low light on the fronts
-CHAIR_W, CHAIR_RZ = tuple(json.loads(os.environ.get('CHAIR_W', '[-1.45, 1.33]'))), float(os.environ.get('CHAIR_RZ', 50.0))   # (round 7, the rests-on audit) 20 cm forward, wholly on the rug (it ends at y 1.786); (14:19) 15 cm
+# (7b, W1-03, the coordinator's (3)) the chair and the Hemisphere serve W2 alone: left of the window, out of W1's frame, a three-quarter in W2
+CHAIR_W, CHAIR_RZ = tuple(json.loads(os.environ.get('CHAIR_W', '[-1.50, 0.05]'))), float(os.environ.get('CHAIR_RZ', 45.0))
+HEMI_O = float(os.environ.get('HEMI_O', 0.20))                 # the dome 20 cm along the chair's facing   # (round 7, the rests-on audit) 20 cm forward, wholly on the rug (it ends at y 1.786); (14:19) 15 cm
 # toward the room, so the Hemisphere over its front half hangs clear of the room's corner in W1
 #                 # editorial: the oak lounge chair in the window/hero-wall corner (its
 # frame 0.66 x 0.72: its back corners 3 cm off the curtain and 9 cm off the left Tropos' front; on the rug)
@@ -150,7 +152,7 @@ CHAIR_W, CHAIR_RZ = tuple(json.loads(os.environ.get('CHAIR_W', '[-1.45, 1.33]'))
 # (round 7, W1-07) its canopy 30 cm toward the room's centre, still over the chair, so the cord stands clear of the corner
 # (14:19, the coordinator: the cord stood on W1's corner line, x 62-65 px) over the chair's front half, 25 cm along the way it
 # faces from its centre: in W1 the cord projects to x 117 px, 51 px clear of the corner (66 px)
-HEMI = (CHAIR_W[0] + 0.25 * math.sin(math.radians(CHAIR_RZ)), CHAIR_W[1] - 0.25 * math.cos(math.radians(CHAIR_RZ))); HEMI_RIM = 1.55
+HEMI = (CHAIR_W[0] + HEMI_O * math.sin(math.radians(CHAIR_RZ)), CHAIR_W[1] - HEMI_O * math.cos(math.radians(CHAIR_RZ))); HEMI_RIM = 1.55
 HEMI_ENV = {'HEMI_TOP': 'A', 'HEMI_LOCK': '0', 'HEMI_COLLAR_CAP': '1', 'CAP_BLACK': 'dielectric', 'COLLAR_PAINT': '0',
             'CLEAR_BOND': '1', 'CORD_STRAIGHT': '1', 'CORD_TOP': '2.9495', 'CANOPY': '1', 'HEMI_LM': '415',
             'CORE_DOCK': '0'}   # round 5 (the critic): the Cores off their docks, so no dock cable reads as a power cord
