@@ -4081,5 +4081,37 @@
   "paints": 2
  },
  "lamps_commit": "654afbd7a32871a16c28de659a83ee6e17d8dd7a",
- "lamps_root": "/home/user/lamps-654a"
+ "lamps_root": "/home/user/lamps-654a",
+ "cores_lit": [
+  {
+   "tint": "ember",
+   "in_frame": false
+  },
+  {
+   "tint": "haze",
+   "in_frame": false
+  },
+  {
+   "tint": "ice",
+   "in_frame": true,
+   "px": [
+    272,
+    347
+   ],
+   "lum": 0.0004,
+   "x_median": 0.1,
+   "lit": false
+  },
+  {
+   "tint": "acid",
+   "in_frame": true,
+   "px": [
+    171,
+    558
+   ],
+   "lum": 2.5185,
+   "x_median": 761.0,
+   "lit": true
+  }
+ ]
 }
