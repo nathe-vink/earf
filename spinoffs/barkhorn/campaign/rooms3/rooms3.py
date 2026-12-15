@@ -198,7 +198,8 @@ def _cube_wall():
                 'cell': CELL, 'y': yf, 'back': yb, 'eye_z': 1.25, 'seed': 2026,
                 # the bays behind the credenza (row 1) all records, whatever stands in front, but the two display bays
                 # behind the Core (2, 1) and Mantle (3, 1): linen-backed (the coordinator, 06:37), a few LPs at a side
-                'fill': [[0, 1], [1, 1], [4, 1]], 'skip': [[-0.01, 0.01, 0.69, 0.71], [0.39, 0.41, 0.69, 0.71]] +
+                'fill': [[0, 1], [1, 1], [4, 1]], 'skip': [[-0.01, 0.01, 0.69, 0.71], [0.39, 0.41, 0.69, 0.71],
+                                                           [x0 + 0.5 * CELL - 0.01, x0 + 0.5 * CELL + 0.01, z0 + 3.5 * CELL - 0.01, z0 + 3.5 * CELL + 0.01]] +
                 [[x0 + (i + 0.5) * CELL - 0.01, x0 + (i + 0.5) * CELL + 0.01, z0 + (k + 0.5) * CELL - 0.01, z0 + (k + 0.5) * CELL + 0.01]
                  for i in WIDE_COLS for k in WIDE_ROWS]})
     LINEN = {'material': 'pbr', 'texture': 'rough_linen', 'tex_res': '2k', 'tint': '#E4DBCA', 'tint_mix': 0.6, 'gain': 1.0}
@@ -211,9 +212,11 @@ def _cube_wall():
     reach3 = reach - (0.003 / math.cos(lean) + 0.0008)
     out.append(ext('sleeves', count=3, t=0.003, scatter=0, lean=8, stack='x', seed=51, rotate=180.0,         # on (2, 1)'s left stile
                    start=[x0 + 2 * CELL + t / 2 + 0.0003 + reach3, yf + 0.02 + 0.315, zc]))
-    # the near-empty bay (0, 3): a framed photograph standing on its shelf against the back
-    out.append(ext('framed', image='photo.jpg', size=[0.28, 0.22], moulding=0.014, color='#2A2420', mount=0.02,
-                   position=[x0 + 0.5 * CELL, yb - 0.001, z0 + 3 * CELL + 0.0005 + 0.11], rotate=0))
+    # (07:38, the coordinator) bay (0, 3), the left column's second row: the Haze Core stands in it (placed with the
+    # lamps), a few LPs leaning on the back behind it, so the walnut bay holds its violet: a lit jewel in the shelving
+    lean = math.radians(10); rch = 3 * (0.003 / math.cos(lean) + 0.0008) + 0.003 * math.cos(lean) + 0.315 * math.sin(lean)
+    out.append(ext('sleeves', count=4, t=0.003, scatter=0, lean=10, stack='x', seed=53, rotate=90.0,
+                   start=[x0 + 0.5 * CELL + 0.1575, yb - 0.0005 - 0.0003 - rch, z0 + 3 * CELL + 0.0005 + 0.003 * math.sin(lean)]))
     for i in range(NCX):                                    # the top row: books
         out.append(ext('books', mode='row', start=[x0 + i * CELL + 0.012, yf + 0.03, z0 + (NCZ - 1) * CELL + 0.0005],
                        length=CELL - 0.026, max_h=CELL - ts - 0.03, depth=0.26, seed=100 + i))
@@ -392,7 +395,8 @@ def speakers_room():
                         cores=[('ember', CORE_CON[0], CORE_CON[1], top + 0.0005, 0.0),     # beside Mantle, with the Tropos
                                # (06:25, the coordinator's rule: the editorial check still showed Haze's violet over the
                                # left wall and ceiling, so Haze and Ice swap)
-                               ('haze', MUSH[0], MUSH[1], SHELF_TOP + 0.0005, 0.0),        # violet up high
+                               # (07:38) in bay (0, 3), 12 cm in from the shelf's front, its glow held by the walnut
+                               ('haze', SHELF_X0 + 0.5 * CELL, SHELF_Y + 0.12, SHELF_Z0 + 3 * CELL + 0.0005, 0.0),
                                ('ice', lx + 0.02, ly + 0.02, SIDE_TOP + RUG_TOP, 0.0),     # cool, by the blue-hour window
                                ('acid', tx + 0.32, ty - 0.13, T + 0.0005, 0.0)])]          # (06:25) a golden accent, with the violet
     P += cables(cy, top)
@@ -476,7 +480,7 @@ def w2():
     s['title'] = 'Speakers\' room by evening: the sofa and the window (W2; S2 evening)'
     # round 3: wider, from beside the right speaker: the left Tropos at the right edge catching the window, the sofa's front
     # round 4: turned so the left Tropos stands whole at the right edge; lens 19 -> 19.6 so the console lamp's shade is out (turning cut the Tropos)
-    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.865, -0.203, 1.0], 'lens_mm': 24.0, 'level': True, 'fstop': 5.6}   # editorial: 24 mm (was 19.6; no room to step back)
+    s['camera'] = {'position': [1.95, 1.00, 1.10], 'target': [-1.865, -0.203, 0.86], 'lens_mm': 24.0, 'level': True, 'fstop': 5.6}   # editorial: 24 mm (was 19.6; no room to step back)
     s['render'].update(exposure=4.8)
     return s
 
@@ -490,7 +494,7 @@ BOOKCASE = {'x0': -0.40, 'x1': 1.06, 'd': 0.30, 'h': 0.78}
 
 
 def corner():
-    s = shell(window=CWIN)                              # editorial: the same putty limewash (was #D6C9B4)
+    s = shell(window=CWIN, wall='#C69C84')              # (07:38) a warmer clay limewash, so Dust's orange reads amber, not olive
     for q in s['set']['props']:
         if q.get('fn') == 'plaster_relief':
             q['hills'] = 0.0                            # round 3: under the Core's grazing light any relief read as crumpled foil
