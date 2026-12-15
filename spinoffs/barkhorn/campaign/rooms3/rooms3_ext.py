@@ -152,7 +152,7 @@ def asset_part(bpy, name, p, kit):
         if o not in keep:
             for c in [o] + list(o.children_recursive):
                 bpy.data.objects.remove(c, do_unlink=True)
-    lo, hi = _bbox_many(keep)
+    lo, hi = _bbox_many([o for o in keep if p['anchor'] in o.name] if p.get('anchor') else keep)   # (20:48) `anchor`: one part sets the centre and foot
     sc = p.get('scale', 1.0); sc = (sc,) * 3 if isinstance(sc, (int, float)) else tuple(sc)
     off = Vector(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]))
     for o in keep:

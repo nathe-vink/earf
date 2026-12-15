@@ -595,7 +595,8 @@ _S = (math.cos(math.radians(ARM_RZ)), math.sin(math.radians(ARM_RZ)))      # the
 _F = (math.sin(math.radians(ARM_RZ)), -math.cos(math.radians(ARM_RZ)))     # the way it faces
 STAND = (ARM[0] + 0.80 * _S[0], ARM[1] + 0.80 * _S[1])
 # (7b, K1-03: the wall beside it was a hot slab) the Core nearly centred on the drum, 9 cm further from the right wall (35 cm)
-CORE_K = (STAND[0] + 0.01 * _S[0], STAND[1] + 0.01 * _S[1])
+CORE_K = (STAND[0] + 0.035 * _S[0] - 0.05 * _F[0], STAND[1] + 0.035 * _S[1] - 0.05 * _F[1])   # (20:48, F3) 2.5 cm right, 5 cm back
+CHAIR_K = (1.01, 1.55)      # (20:48) the K chair (Poly Haven's CC0 modern_arm_chair_01): back feet 9 cm short of the rug's back edge
 CHAIR_K_RZ = ARM_RZ - 30.0                               # (7b, K1-01) the chair turned 30 deg more, its seat toward the drum
 # K1-06: the planter changed, not the drum: slimmer and taller, glazed, 15 cm of air behind the drum, off the rug
 DT_K = 0.52                                              # the drum table's height
@@ -603,10 +604,13 @@ K2_CAM_Z, K2_TILT, K2_PAN = 1.15, 17.0, 4.2               # K2's camera height, 
 BOOKK_H = 0.028                                          # (7b, K2-02) a thinner hardback, 28 mm (art_books' t)
 # (7b, K1-02) off the ball's background; (16:43) 30 cm further left, 50+ px clear of the ball in K1, standing wholly on the
 # rug, 1 cm inside its edge (trimming the rug would leave a chair foot off it)
-PLANTER_K = (1.57, 1.96)
+PLANTER_K = (1.86, 2.50)     # (20:48) the terracotta-potted plant off the rug's corner, ~30 px clear of the ball in K1
 PLANTER_R, PLANTER_H = 0.17, 0.62   # its bore takes the tree's braided trunks
 # the rug under the chair, squared to it, its table-side edge 3 cm short of the drum, its far end clear of the bookcase
-RUG_K = (ARM[0] - 0.20 * _S[0] + 0.39 * _F[0], ARM[1] - 0.20 * _S[1] + 0.39 * _F[1])   # its far corner and fringe 5 mm short of the bookcase
+RUG_K = (ARM[0] - 0.20 * _S[0] + 0.39 * _F[0], ARM[1] - 0.20 * _S[1] + 0.39 * _F[1])   # (round 7) the Beni's centre, kept for the K2 camera
+# (20:48, the critic's K round: not a Beni) a flatweave squared to the room, its back edge 21 cm in front of the bookcase,
+# its right edge 4 cm short of the drum, the chair's four feet 6 cm or more inside it
+RUGK_X, RUGK_Y = (0.33, 1.63), (0.85, 2.24)
 BOOKCASE = {'x0': -0.40, 'x1': 1.06, 'd': 0.30, 'h': 0.78}
 
 
@@ -640,13 +644,13 @@ def corner():
     # their tips clear of the frame (x 0.55)
     jug = (0.93, yb - 0.012 - 0.075); JH = 0.24            # (14:19) 11 cm right, clear of the frame
     # (16:22, the owner) a woven panel on an oak rod, indigo and teal on an undyed ground, fringed: K's cool counterpoint
-    P += [ext('textile_panel', image='textile-k.jpg', bump='textile-k_h.png', size=[0.50, 0.68], position=[0.45, yb - 0.0005, 1.55],
-              rotate=0, fringe=0.06, hung=True),   # (14:19) wholly in K1's frame
+    P += [ext('textile_panel', image='textile-k.jpg', bump='textile-k_h.png', size=[0.50, 0.50], position=[0.45, yb - 0.0005, 1.51],   # (F6) 50 cm, its 5 cm fringe 15 cm above the bookcase
+              rotate=0, fringe=0.05, hung=True),   # (14:19) wholly in K1's frame
           ext('stone_planter', position=[jug[0], jug[1], top], r_top=0.051, r_bot=0.058, h=JH, wall=0.025, glaze='#5B5046'),
           ext('twigs', position=[jug[0], jug[1], top + JH - 0.03 + 0.0005], stems=6, height=0.62, depth=4, seed=12,
               neck=[top + JH, 0.019], clip=[0.72, 1.5, 0.0, 1.3, Y1 - 0.02, 1.52], stands_in='stone_planter'),   # tips 20 px under K1's top edge
           ext('candle', position=[-0.0, by, top], r=0.03, h=0.11, lm=0) if False else None,
-          ext('books', mode='stack', start=[0.45, by, top], count=3, seed=331)]
+          ext('books', mode='stack', start=[0.62, by, top], count=3, seed=331)]     # (F6) right of the fringe
     P = [q for q in P if q]
     # the rug, the hoop chair with its cushion and a kilim cushion, the side table with the Core, books and a mug
     cx, cy = CHAIR
@@ -655,29 +659,31 @@ def corner():
     # one book lying flat; the clutter gone, so one warm pool stands in real darkness
     rt = RUG_TOP
     # (the clash audit: its far fringe lay under the bookcase's plinth) 9 cm nearer the room
-    P += [ext('rug', image='rug-beni', size=[1.5, 2.0], position=[round(RUG_K[0], 4), round(RUG_K[1], 4)], rotate=ARM_RZ, t=0.008, ripple=0.0, seed=8, fringe=0.04,
-              fringe_soft=True),
-          ext('oak_lounge2', position=list(ARM), rotate=CHAIR_K_RZ, z=rt),
-          # (7b, K1-06) the throw over the chair's lamp-side arm, 35 cm hanging, so the Core rakes across the herringbone
-          ext('arm_throw', position=[ARM[0], ARM[1], rt], rotate=CHAIR_K_RZ, x_in=0.25, x_out=0.33, top=0.56 + 0.0035, r=0.03,
-              drop=0.35, length=0.34, y0=-0.03, color='#B7A68A', seed=9, gather=0.006, t=0.009, hem=0.006, side=1,
-              weave='poly_wool_herringbone', uv=(1.2, 1.2))]
+    # (20:48, the critic's K round: K reused W2's chair, throw, rug and tree) a Scandinavian lounge chair in wood and
+    # leather (CC0), three-quarter toward the drum; no throw: its arms are curved wooden loops a throw would cut through
+    rt = 0.0005 + 0.006
+    P += [ext('rug', image='rug-k-flat', size=[RUGK_X[1] - RUGK_X[0], RUGK_Y[1] - RUGK_Y[0]], position=[sum(RUGK_X) / 2, sum(RUGK_Y) / 2],
+              rotate=0.0, t=0.006, ripple=0.0, seed=8, fringe=0.0),
+          asset('modern_arm_chair_01', CHAIR_K[0], CHAIR_K[1], CHAIR_K_RZ + 180.0, rt, 1.0)]   # the model faces +y
     sx, sy = STAND; DT = DT_K
     # (round 7, K2-07: a vignette on the drum) the Core stands on a cloth-bound hardback, its page block showing; a
     # small cup on the drum's near side, toward the chair
-    bk = (sx + 0.03 * _S[0], sy + 0.03 * _S[1])            # (7b) a smaller book (22 x 18 cm), the Core 2 cm off its centre
+    bk = (sx + 0.055 * _S[0] - 0.05 * _F[0], sy + 0.055 * _S[1] - 0.05 * _F[1])   # (F3) 2.5 cm right and 5 cm back, the glasses in front
     P += [ext('drum_table', position=[round(sx, 4), round(sy, 4), 0.0], r=0.22, h=DT),
-          ext('art_books', position=[round(bk[0], 4), round(bk[1], 4), DT + 0.0005], count=1, rotate=ARM_RZ, seed=23,
+          ext('art_books', position=[round(bk[0], 4), round(bk[1], 4), DT + 0.0005], count=1, rotate=ARM_RZ + 6.0, seed=23,
               colors=['#3E5F5A'], w=0.22, d=0.18, t=BOOKK_H),          # (7b, K2-03) teal linen, a cool counterpoint
           # the reading glasses (K1-12's personal thing) folded on the book beside the Core (a cup would not fit the drum)
-          asset('round_spectacles', round(sx - 0.155 * _S[0], 4), round(sy - 0.155 * _S[1], 4), ARM_RZ,
-                DT + 0.0005 + 0.024, 1.0),                         # (7b) on the drum beside the book
+          # (F7) lens-up on the drum in front of the book (the CC0 pair is modelled open: it can't be folded)
+          asset('round_spectacles', round(sx - 0.02 * _S[0] + 0.085 * _F[0], 4), round(sy - 0.02 * _S[1] + 0.085 * _F[1], 4), ARM_RZ + 180.0,
+                DT + 0.0005 + 0.024, 1.0),
           ext('lamp_env', env={'CORE_DOCK': '0'}),                    # round 5: off its dock, as in W1 and W2 (no cord)
           shots._family(cores=[('dust', round(CORE_K[0], 4), round(CORE_K[1], 4), DT + 0.0005 + BOOKK_H + 0.0005, 0.0)])]   # Dust
     # the big-leaved tree behind the Core, in a slim tall glazed pot (K1-06), 15 cm of air behind the drum
-    P += [ext('stone_planter', position=[PLANTER_K[0], PLANTER_K[1], rt], r_top=PLANTER_R, r_bot=PLANTER_R - 0.03, h=PLANTER_H,
-              glaze='#3E4A3F'),
-          ext('asset_part', model='pachira_aquatica_01', keep=[6, 7], position=[PLANTER_K[0], PLANTER_K[1], rt + PLANTER_H - 0.03], scale=1.0, rotate=270)]
+    # (20:48, the critic: a different species from W's pachira) Poly Haven's CC0 potted_plant_01 in its terracotta pot, on the
+    # boards off the rug; its pebbles mesh dipped 14 mm under the floor, so the soil is a disc at their level
+    P += [ext('asset_part', model='potted_plant_01', keep=['01_pot', 'leaves', 'stem'], anchor='01_pot', position=[PLANTER_K[0], PLANTER_K[1], 0.0], scale=1.0, rotate=200),
+          {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.205, 'height': 0.004, 'position': [PLANTER_K[0], PLANTER_K[1], 0.495],
+           'material': 'plain', 'color': '#2A2018', 'roughness': 0.95, 'hung': True}]
     # a low leafy plant right by the Core, its leaves at the ball's height, so the shadows are big on the wall behind
     # (round 4: the low leafy plant, set clear of the wall, stood in K1's foreground over the table: out; the big plant's
     # leaves now come within 2 cm of the right wall, which gives the walls their honest leaf shadows)

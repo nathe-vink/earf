@@ -125,6 +125,28 @@ def textile_k(W=1000, H=1360, seed=7):
     save(col, 'textile-k.jpg'); save(np.repeat(G(hgt, 0.5)[..., None], 3, -1), 'textile-k_h.png')
 
 
+def rug_k(W=1500, H=1900, seed=21):
+    """(20:48, the critic's K round) K's rug, not a Beni: a flatweave in an oatmeal ground, tightly weft-faced, heathered
+    yarn with a faint abrash, and a quiet border: a 5 cm taupe band 7 cm in from the edge with a fine line inside it.
+    No stripes in the field, no lozenges. About 1.0 m per 1000 px (the rug is sized in the room)."""
+    rnd = np.random.default_rng(seed)
+    y, x = np.mgrid[0:H, 0:W].astype(float)
+    ground, band, line = hexc('#CDBFA6'), hexc('#9C8E78'), hexc('#7E7262')
+    col = np.broadcast_to(ground, (H, W, 3)).copy()
+    d = np.minimum(np.minimum(x, W - 1 - x), np.minimum(y, H - 1 - y))          # px from the nearest edge
+    col[(d >= 70) & (d < 120)] = band
+    col[(d >= 132) & (d < 137)] = line
+    pitch = 3.0
+    pick = np.floor(y / pitch)
+    heather = G(rnd.standard_normal((H, W)), (0.6, 2.5)) * 0.06                       # yarns of several shades, along the weft
+    abr = G(rnd.standard_normal((int(H / pitch) + 2, 1)), (2.0, 0))[pick.astype(int), 0] * 0.015
+    ridge = 0.5 + 0.5 * np.cos(2 * np.pi * (y % pitch) / pitch)                    # each weft pick a low ridge
+    warp = 0.5 + 0.5 * np.cos(2 * np.pi * x / 2.2)
+    col = np.clip(col * (1 + heather[..., None] + abr[..., None]) * (0.93 + 0.07 * ridge[..., None]), 0, 1)
+    hgt = 0.45 * ridge + 0.15 * warp + 0.4 * G(rnd.standard_normal((H, W)), 3) * 2
+    save(col, 'rug-k-flat.jpg'); save(np.repeat(np.clip(hgt, 0, 1)[..., None], 3, -1), 'rug-k-flat_h.png')
+
+
 if __name__ == '__main__':
     which = sys.argv[1:] or ['art_w1', 'photo_bw', 'textile_k']
     for f in which:
