@@ -570,7 +570,7 @@ STAND = (ARM[0] + 0.80 * _S[0], ARM[1] + 0.80 * _S[1])
 CORE_K = (STAND[0] + 0.10 * _S[0], STAND[1] + 0.10 * _S[1])          # on the drum's far side: its centre 26 cm from the right wall
 # K1-06: the planter changed, not the drum: slimmer and taller, glazed, 15 cm of air behind the drum, off the rug
 DT_K = 0.52                                              # the drum table's height
-K2_CAM_Z, K2_TILT, K2_PAN = 0.80, 9.5, 4.2                # K2's camera height, frame-centre drop and pan (deg)
+K2_CAM_Z, K2_TILT, K2_PAN = 1.00, 13.3, 4.2               # K2's camera height, frame-centre drop and pan (deg)
 BOOKK_H = 0.0398                                         # the drum's hardback (seed 23), measured (--inbox)
 PLANTER_K = (2.02, 1.95); PLANTER_R, PLANTER_H = 0.17, 0.62   # its bore takes the tree's braided trunks
 # the rug under the chair, squared to it, its table-side edge 3 cm short of the drum, its far end clear of the bookcase
@@ -690,7 +690,7 @@ def k2():
     cz = (CORE_K[0], CORE_K[1], DT_K + 0.0005 + BOOKK_H + 0.0005 + 0.11)
     arm = (ARM[0] + 0.295 * _S[0] + 0.0, ARM[1] + 0.295 * _S[1])
     d = (arm[0] - cz[0], arm[1] - cz[1]); L = math.hypot(*d); d = (d[0] / L, d[1] / L)
-    cam = (arm[0] + 0.80 * d[0], arm[1] + 0.80 * d[1], K2_CAM_Z)
+    cam = (arm[0] + 1.10 * d[0], arm[1] + 1.10 * d[1], K2_CAM_Z)   # (13:23) about 1.0 m high, 1.7 m out: 16 deg down onto the drum
     v = (cz[0] - cam[0], cz[1] - cam[1]); a = math.atan2(v[1], v[0]) - math.radians(K2_PAN)
     D = 1.2; tz = cam[2] - math.tan(math.radians(K2_TILT)) * D
     s['camera'] = {'position': [round(c, 4) for c in cam], 'target': [round(cam[0] + D * math.cos(a), 4), round(cam[1] + D * math.sin(a), 4), round(tz, 4)],
