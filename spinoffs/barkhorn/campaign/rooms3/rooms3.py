@@ -243,9 +243,11 @@ def _cube_wall():
     # (16:43, the coordinator's default: the bay holds records, not a glowing niche) spine-out LPs either side of the Haze
     # Core, leaning a little onto each stile, their spines 2 cm in from the shelf's front, so its light rakes across them
     zs = z0 + 3 * CELL + 0.0005 + 0.003 * math.sin(math.radians(3)); l3 = math.radians(3); r3 = 14 * (0.0035 / math.cos(l3) + 0.0008) + 0.0035 * math.cos(l3) + 0.315 * math.sin(l3)
-    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=54, rotate=180.0,
+    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=54,
+                   spines=['#2B2A28', '#6E5A44', '#1F2A33', '#8A7A62', '#3A2E2A', '#C9BFA9', '#4B5A55', '#2E2B30', '#7A4E3A', '#1C1C1E', '#9A8F7A', '#36404A', '#5A4636', '#232323'], rotate=180.0,
                    start=[x0 + t / 2 + 0.0003 + r3, yf + 0.02 + 0.315, zs]))
-    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=55, rotate=0.0,
+    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=55,
+                   spines=['#3A2E2A', '#9A8F7A', '#1C1C1E', '#5A4636', '#2B2A28', '#36404A', '#7A4E3A', '#C9BFA9', '#1F2A33', '#232323', '#6E5A44', '#4B5A55', '#8A7A62', '#2E2B30'], rotate=0.0,
                    start=[x0 + CELL - t / 2 - 0.0003 - r3, yf + 0.02, zs]))
     # the top row: books. (round 7, W1-09: lived in, not staged) two bays of books laid flat with a thing on top (a small
     # stoneware bottle, a turned bowl), two LPs face out against the back, one bay half empty

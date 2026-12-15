@@ -818,6 +818,8 @@ def sleeves(bpy, name, p, kit):
         covers = [mat(bpy, f'{name}-cv{k}', image=os.path.join(TEX, c + '.jpg'), rough=0.6, noise_bump=0.05) for k, c in enumerate(pick)]
         covers += [covers[-1]] * (16 - len(covers))
     edge = mat(bpy, name + '-card', '#D8CFBE', 0.8)
+    # (16:43) `spines`: hex colours, one per jacket in turn, for its edges (spine-out records read as spines, not card)
+    spines = [mat(bpy, f'{name}-sp{j}', h, 0.7, noise_bump=0.05) for j, h in enumerate(p.get('spines', []))]
     bm = bmesh.new(); y = 0.0
     for k in range(p['count']):
         t = rnd.choice([0.003, 0.003, 0.0035, 0.006]); t = p.get('t', t)
@@ -829,7 +831,7 @@ def sleeves(bpy, name, p, kit):
         if pick:
             ci = k % len(pick)
         for f in {f for v in vs for f in v.link_faces}:
-            f.material_index = ci if abs(f.normal.x) > 0.9 else 16
+            f.material_index = ci if abs(f.normal.x) > 0.9 else (17 + k % len(spines) if spines else 16)
             for l in f.loops:
                 l[uv].uv = (l.vert.co.y / 0.315, l.vert.co.z / 0.315)
         sc = p.get('scatter', 1.0)         # 0: every jacket at exactly `lean`, square (placed to touch something)
@@ -838,7 +840,7 @@ def sleeves(bpy, name, p, kit):
         M = Matrix.Translation(step) @ Matrix.Rotation(math.radians(rnd.uniform(-1.5, 1.5) * sc), 4, 'Z') @ Matrix.Rotation(lean, 4, 'Y')
         bmesh.ops.transform(bm, matrix=M, verts=vs)
         y += 0.315 * 0 + t / math.cos(lean) * 1.0 + (rnd.uniform(0, 0.0015) if sc else p.get('gap', 0.0008))
-    o = obj(bpy, name, bm, covers + [edge], smooth=False)
+    o = obj(bpy, name, bm, covers + [edge] + spines, smooth=False)
     o.matrix_world = Matrix.Translation(Vector(p['start'])) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z')
     return [o]
 
