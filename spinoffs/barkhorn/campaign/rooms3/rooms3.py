@@ -139,9 +139,10 @@ TABLE_E = (0.45, 0.02, 0.34)                            # the travertine block: 
 LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
 FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp at the sofa's right end (out of W1's frame)
 FRONT_LAMP = (-2.02, 1.25)                              # the critic: a floor lamp left of the left speaker, low light on the fronts
-# (7b, W1-03, the coordinator's (3)) the chair and the Hemisphere serve W2 alone: left of the window, out of W1's frame, a three-quarter in W2
-CHAIR_W, CHAIR_RZ = tuple(json.loads(os.environ.get('CHAIR_W', '[-1.50, 0.05]'))), float(os.environ.get('CHAIR_RZ', 45.0))
-HEMI_O = float(os.environ.get('HEMI_O', 0.20))                 # the dome 20 cm along the chair's facing   # (round 7, the rests-on audit) 20 cm forward, wholly on the rug (it ends at y 1.786); (14:19) 15 cm
+# (7b, W1-03, the coordinator's (3)) the chair and the Hemisphere serve W2 alone: in front of the window facing the speakers, out of
+# W1's frame; in W2 the dome hangs over the window's glass, 30+ px clear of its edges, the sheers' edges and the tree's crown
+CHAIR_W, CHAIR_RZ = tuple(json.loads(os.environ.get('CHAIR_W', '[-1.65, 0.25]'))), float(os.environ.get('CHAIR_RZ', 170.0))
+HEMI_O = float(os.environ.get('HEMI_O', 0.25))                 # the dome 25 cm along the chair's facing   # (round 7, the rests-on audit) 20 cm forward, wholly on the rug (it ends at y 1.786); (14:19) 15 cm
 # toward the room, so the Hemisphere over its front half hangs clear of the room's corner in W1
 #                 # editorial: the oak lounge chair in the window/hero-wall corner (its
 # frame 0.66 x 0.72: its back corners 3 cm off the curtain and 9 cm off the left Tropos' front; on the rug)
@@ -482,7 +483,7 @@ def speakers_room():
     # smaller money tree (not the big one by the window) in a tall matte stone planter, its crown over the cabinet's top
     # (7b, W1-01: jammed against the right Tropos, its pot's shadow from the can a figure on the wall) forward and right, a
     # smaller pot and tree: 30 px clear of the box, its shadow off the visible wall
-    P += [ext('stone_planter', position=[2.04, 2.22, 0.0], r_top=0.15, r_bot=0.12, h=0.42),
+    P += [ext('stone_planter', position=[2.04, 2.22, 0.0], r_top=0.16, r_bot=0.13, h=0.42),   # (7b clash) 1 cm wider: the trunk's flare met its rim
           ext('asset_part', model='pachira_aquatica_01', keep=['bark_a', 'leaves_a'], position=[2.04, 2.22, 0.42 - 0.03 + 0.0105], scale=0.70,
               rotate=90, subsurf=2)]
     # W2's view: the house across the street, a few windows lit; sheer curtains drawn back at the window's sides
