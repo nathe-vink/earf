@@ -604,7 +604,7 @@ K2_CAM_Z, K2_TILT, K2_PAN = 1.15, 17.0, 4.2               # K2's camera height, 
 BOOKK_H = 0.028                                          # (7b, K2-02) a thinner hardback, 28 mm (art_books' t)
 # (7b, K1-02) off the ball's background; (16:43) 30 cm further left, 50+ px clear of the ball in K1, standing wholly on the
 # rug, 1 cm inside its edge (trimming the rug would leave a chair foot off it)
-PLANTER_K = (1.86, 2.50)     # (20:48) the terracotta-potted plant off the rug's corner, ~30 px clear of the ball in K1
+PLANTER_K, PLANT_RZ = (1.85, 2.458), 180.0   # (20:48) the plant off the rug's corner; (20:54) its leaves inside both walls, ~80 px clear of the ball in K1
 PLANTER_R, PLANTER_H = 0.17, 0.62   # its bore takes the tree's braided trunks
 # the rug under the chair, squared to it, its table-side edge 3 cm short of the drum, its far end clear of the bookcase
 RUG_K = (ARM[0] - 0.20 * _S[0] + 0.39 * _F[0], ARM[1] - 0.20 * _S[1] + 0.39 * _F[1])   # (round 7) the Beni's centre, kept for the K2 camera
@@ -681,9 +681,14 @@ def corner():
     # the big-leaved tree behind the Core, in a slim tall glazed pot (K1-06), 15 cm of air behind the drum
     # (20:48, the critic: a different species from W's pachira) Poly Haven's CC0 potted_plant_01 in its terracotta pot, on the
     # boards off the rug; its pebbles mesh dipped 14 mm under the floor, so the soil is a disc at their level
-    P += [ext('asset_part', model='potted_plant_01', keep=['01_pot', 'leaves', 'stem'], anchor='01_pot', position=[PLANTER_K[0], PLANTER_K[1], 0.0], scale=1.0, rotate=200),
-          {'kind': 'kit', 'shape': 'cylinder', 'radius': 0.205, 'height': 0.004, 'position': [PLANTER_K[0], PLANTER_K[1], 0.495],
-           'material': 'plain', 'color': '#2A2018', 'roughness': 0.95, 'hung': True}]
+    # (20:54, the coordinator: no pot repeats across rooms; W1's fern is in terracotta, W1's money tree in matte stone) the
+    # plant's own pot dropped for a glazed ceramic in ink blue-black; its trunk's base (the model's origin, 4.9 cm from
+    # the stems' bounding-box centre) set on the pot's centre, on its soil
+    ra_ = math.radians(PLANT_RZ); dx_, dy_ = 0.049, -0.021
+    tb_ = (PLANTER_K[0] - (math.cos(ra_) * dx_ - math.sin(ra_) * dy_), PLANTER_K[1] - (math.sin(ra_) * dx_ + math.cos(ra_) * dy_))
+    P += [ext('stone_planter', position=[PLANTER_K[0], PLANTER_K[1], 0.0], r_top=0.21, r_bot=0.17, h=0.50, glaze='#2C2E33'),
+          ext('asset_part', model='potted_plant_01', keep=['leaves', 'stem'], anchor='stem', position=[round(tb_[0], 4), round(tb_[1], 4), 0.50 - 0.03 + 0.0005],
+              scale=1.0, rotate=PLANT_RZ, stands_in='stone_planter')]
     # a low leafy plant right by the Core, its leaves at the ball's height, so the shadows are big on the wall behind
     # (round 4: the low leafy plant, set clear of the wall, stood in K1's foreground over the table: out; the big plant's
     # leaves now come within 2 cm of the right wall, which gives the walls their honest leaf shadows)
@@ -742,6 +747,10 @@ def k2():
         rt_ = (d[1], -d[0])
     sh = float(os.environ.get('K2_SHIFT', 0.09))
     cam = (cam[0] + sh * rt_[0], cam[1] + sh * rt_[1], cam[2])
+    # (20:48, the K round: the new lounge chair's high back filled the old line over the arm) the camera 1.7 m out from the
+    # ball on a bearing from the room's front-right, its line clear of the chair, at the same height and lens
+    bd = math.radians(float(os.environ.get('K2_BEARING', -130.0)))
+    cam = (cz[0] + 1.7 * math.cos(bd), cz[1] + 1.7 * math.sin(bd), K2_CAM_Z)
     v = (cz[0] - cam[0], cz[1] - cam[1]); a = math.atan2(v[1], v[0]) - math.radians(K2_PAN)
     D = 1.2; tz = cam[2] - math.tan(math.radians(K2_TILT)) * D
     s['camera'] = {'position': [round(c, 4) for c in cam], 'target': [round(cam[0] + D * math.cos(a), 4), round(cam[1] + D * math.sin(a), 4), round(tz, 4)],
