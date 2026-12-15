@@ -32,6 +32,7 @@ SIZE = (960, 640)
 TINT = 'ember'
 WINDOW = {'wall': 'left', 'along': 0.55, 'sill': 0.62, 'size': [1.10, 2.05], 'mullions': [1, 2], 'frame_w': 0.05, 'frame_d': 0.07}
 SKY_DUSK = {'kind': 'gradient', 'zenith': '#24345E', 'horizon': '#B27E5C', 'ground': '#1B1D24', 'strength': 0.015}
+SKY_BLUE = {'kind': 'gradient', 'zenith': '#2B4A85', 'horizon': '#8C9DBF', 'ground': '#1C2028', 'strength': 0.04}   # blue hour
 SKY_NIGHT = {'kind': 'gradient', 'zenith': '#0B1430', 'horizon': '#1D2E5C', 'ground': '#0A0C12', 'strength': 0.12}
 
 
@@ -51,19 +52,27 @@ def asset(model, x, y, rz=0.0, z=0.0, scale=1.0):
 OAK = {'material': 'pbr', 'texture': 'old_wooden_floor_02', 'tex_res': '2k', 'tint': '#A88560', 'tint_mix': 0.25, 'gain': 1.15}   # round 4: lighter worn boards
 OAKB = {'material': 'pbr', 'texture': 'rectangular_parquet', 'tex_res': '2k', 'tint': '#6B4E33', 'tint_mix': 0.55, 'gain': 0.8}
 SHELF = {'material': 'plain', 'color': '#E7E1D6', 'roughness': 0.55}
+# editorial (the owner, 06:05: "a little more like something you'd find in an architectural digest"): joinery in smoked
+# walnut, the floor wide oak planks, the walls a warm putty limewash
+WALNUT = {'material': 'pbr', 'texture': 'smoked_walnut_veneer', 'tex_res': '2k', 'tint': '#4A2E1C', 'tint_mix': 0.55, 'gain': 0.85}
+PLINTH = {'material': 'plain', 'color': '#1C1612', 'roughness': 0.7}
+PLANKS = {'material': 'pbr', 'texture': 'oak_wood_planks', 'tex_res': '2k', 'tint': '#B08E6A', 'tint_mix': 0.2, 'gain': 1.05}
+LIMEWASH = '#C9B8A0'                                     # putty, albedo about 0.5 (was an off-white about 0.7)
+RAIL_Z = 2.16                                            # the picture rail's top, level with the built-in's cornice
 
 
-def shell(window=WINDOW, wall='#E6DFD2'):                 # round 3: an off-white plaster (albedo about 0.7)
+def shell(window=WINDOW, wall=LIMEWASH):                 # editorial: the putty limewash (was #E6DFD2)
     # (the window's wall is the one no_portal must leave open)
     """The flat: the room, its boards, the cornice, the plaster's relief, the radiator under the window."""
     s = shots._cast_base()
-    s['set'] = {'kind': 'room', 'size': [W, D, H], 'center': [0.0, 0.0], 'wall': {'color': wall, 'bump': 0.04, 'drift': 0.03},
-                'ceiling': '#E9E3D7', 'frame': '#E4DDD0', 'skirting': {'h': 0.17, 'color': '#E1D9CB', 't': 0.022},
+    # limewash: the slow colour drift stronger (+-10 %) and the trowel's bump up, so the wall has depth of tone
+    s['set'] = {'kind': 'room', 'size': [W, D, H], 'center': [0.0, 0.0], 'wall': {'color': wall, 'bump': 0.07, 'drift': 0.10},
+                'ceiling': '#E3DACB', 'frame': '#DCD2C2', 'skirting': {'h': 0.17, 'color': '#C4B39A', 't': 0.022},
                 'windows': [window], 'props': []}
     s['set']['props'] += [
-        box([W - 0.002, D - 0.002, 0.02], [0.0, 0.0, -0.0097], **OAK),                   # worn boards, their top 0.3 mm over the room's floor plane
+        box([W - 0.002, D - 0.002, 0.02], [0.0, 0.0, -0.0097], **PLANKS),                # wide oak planks, their top 0.3 mm over the room's floor plane
         # (round 4: at exactly 0 the two coplanar faces rendered the visible floor black, as Cycles does)
-        ext('cornice', box=[X0, Y0, X1, Y1], top=H),
+        ext('cornice', box=[X0, Y0, X1, Y1], top=H, color='#D3C4AE'),
         ext('plaster_relief', materials=['wall'], hills=0.25),
         {'kind': 'kit', 'shape': 'ext', 'path': LIV, 'fn': 'no_portal', 'windows': ['wall-' + window['wall']]},
     ]
@@ -90,17 +99,21 @@ def pair(s, tint=TINT, xs=(-1.88, 1.88), y=None, toe=0.0):   # Tropos is 0.56 wi
 
 
 # ---- the speakers' room ----------------------------------------------------------------------------------------
-SHELF_X0, CELL, NCX, NCZ = -1.08, 0.36, 6, 6           # round 2: the cube wall 6 x 6, wall to wall between the pair
-SHELF_D, SHELF_Z0 = 0.38, 0.08
-SHELF_Y = Y1 - 0.012 - SHELF_D                          # the cube wall's front face
-SHELF_TOP = SHELF_Z0 + NCZ * CELL + 0.009
+# editorial: the record wall a built-in, 5 x 5 bays of 0.40 (was a 6 x 6 cube grid of 0.36), 0.42 deep, on a recessed
+# plinth 0.10 tall, under a cornice 0.06 whose top (2.16) the picture rail meets. Inner stiles 22 mm (record_wall keeps
+# 11.5 mm each side of a bay's line), the cheeks 40 mm, the shelves 25 mm with their tops on the bays' lines
+SHELF_X0, CELL, NCX, NCZ = -1.00, 0.40, 5, 5
+SHELF_D, SHELF_Z0 = 0.42, 0.10
+SHELF_Y = Y1 - 0.012 - SHELF_D                          # the built-in's front face (the shelves' fronts)
+BI_TOP = SHELF_Z0 + NCZ * CELL                          # the carcass's top, 2.10
+SHELF_TOP = BI_TOP + 0.06                               # the cornice's top, 2.16 (what stands on the built-in stands here)
 PAIR_X = 1.40                                           # the pair's centres: their inner edges at x -1.12 and 1.12
 TOE = 16.0                                              # round 3: toed in toward the sofa, so the fronts catch the room's lamps
 # round 5 (the critic): the cabinets' sides caught the bright wall at grazing (cream strips): the left 5 degrees less, the
 # right more, each nearer W1's eye on its own axis (W1 sees the left 4 degrees, the right 7 degrees off axis)
 TOE_W = (11.0, 26.0)
-CON = {'x0': -0.70, 'x1': 0.70, 'd': 0.50, 'h': 0.50}   # the low console, standing in front of the cube wall (round 5: 8 cm
-                                                        # deeper, so Mantle turned 18 degrees stands on it)
+CON = {'x0': -0.72, 'x1': 0.72, 'd': 0.50, 'h': 0.50}   # editorial: a walnut credenza (was an oak console) in front of the
+                                                        # built-in; 0.50 deep so Mantle turned 18 degrees stands on it
 CON_Y = SHELF_Y - 0.015 - CON['d'] / 2
 ML = (0.84, SHELF_Y - 0.21, 0.31 + 0.018 + 0.0005)   # the small lamp beside Mantle: its foot on the right crate's board
 ML_BH = 0.22   # its base: the bare bulb at z ~0.62, just above the deck, 1 cm inside an opaque drum's open bottom, so it sees
@@ -145,35 +158,71 @@ MUSH = (-0.62, SHELF_Y + SHELF_D / 2)
 
 
 def _cube_wall():
-    """The carcass: boards 18 mm, a back panel; record_wall fills the open cells; the top row takes books instead."""
-    x0, z0 = SHELF_X0, SHELF_Z0; w = NCX * CELL; h = NCZ * CELL; yb = Y1 - 0.012; yf = yb - SHELF_D
-    t = 0.018
-    out = [box([w + t, 0.012, h + t], [x0 + w / 2, yb + 0.006 - 0.0005, z0 + h / 2], **SHELF)]                 # back
-    out.append(box([w + t, SHELF_D, z0], [x0 + w / 2, yf + SHELF_D / 2, z0 / 2], material='plain', color='#2B2622', roughness=0.6))
-    for i in range(NCX + 1):
-        out.append(box([t, SHELF_D, h + t], [x0 + i * CELL, yf + SHELF_D / 2, z0 + h / 2], **SHELF))
-    for k in range(NCZ + 1):
-        out.append(box([w + t, SHELF_D, t], [x0 + w / 2, yf + SHELF_D / 2, z0 + k * CELL], **SHELF))
-    out.append({'kind': 'kit', 'shape': 'ext', 'path': RECWALL, 'fn': 'build', 'x0': x0, 'x1': x0 + w, 'z0': z0, 'z1': z0 + (NCZ - 1) * CELL,
+    """The built-in (editorial): smoked walnut, a back panel, cheeks 40 mm, inner stiles 22 mm and the cheeks 2 mm proud
+    of the shelves (a face frame), shelves 25 mm, a recessed dark plinth, a cornice; record_wall fills the open bays and
+    the top row takes books."""
+    x0, z0 = SHELF_X0, SHELF_Z0; w = NCX * CELL; h = NCZ * CELL; yb = Y1 - 0.012; yf = yb - SHELF_D; x1 = x0 + w
+    t = 0.022; ts = 0.025; ch = 0.04; ci = 0.0115                       # stile, shelf, cheek; record_wall's margin
+    out = [box([w + 2 * ci, 0.012, h + ts], [x0 + w / 2, yb + 0.006 - 0.0005, z0 + h / 2 - ts / 2], **WALNUT)]       # back
+    for xc in (x0 + ci - ch / 2 - 0.0005, x1 - ci + ch / 2 + 0.0005):                                                # cheeks
+        out.append(box([ch, SHELF_D + 0.002, BI_TOP], [xc, yf + SHELF_D / 2 - 0.001, BI_TOP / 2], **WALNUT))
+    for i in range(1, NCX):                                                                                          # stiles
+        out.append(box([t, SHELF_D + 0.002, h], [x0 + i * CELL, yf + SHELF_D / 2 - 0.001, z0 + h / 2], **WALNUT))
+    for k in range(NCZ + 1):                                    # shelves: their tops on the bays' lines (records stand there)
+        out.append(box([w + 2 * ci - 0.001, SHELF_D, ts], [x0 + w / 2, yf + SHELF_D / 2, z0 + k * CELL - ts / 2], **WALNUT))
+    out.append(box([w + 2 * ci + 2 * (ch - ci) - 0.08, SHELF_D - 0.04, z0 - ts - 0.0005],                            # plinth
+                   [x0 + w / 2, yf + 0.04 + (SHELF_D - 0.04) / 2, (z0 - ts - 0.0005) / 2], **PLINTH))
+    cw = w + 2 * (ch - ci) + 0.04                                                                                    # cornice
+    cd = SHELF_D + 0.012 + 0.02 - 0.0015                                                  # 2 cm proud, 0.5 mm off the wall
+    out.append(box([cw, cd, 0.06], [x0 + w / 2, Y1 - 0.0005 - cd / 2, BI_TOP + 0.0002 + 0.03], **WALNUT))
+    out.append({'kind': 'kit', 'shape': 'ext', 'path': RECWALL, 'fn': 'build', 'x0': x0, 'x1': x1, 'z0': z0, 'z1': z0 + (NCZ - 1) * CELL,
                 'cell': CELL, 'y': yf, 'back': yb, 'eye_z': 1.25, 'seed': 2026,
-                'plain': [[0, 2], [1, 3]],      # round 4 (the critic): two cells of blank storage boxes made records
-                # round 5: the cells behind the console as they were (Mantle's move would have emptied (3, 1)); (2, 1) behind
-                # the Core and (4, 1) behind Mantle dressed by hand (a few LPs at a side, white left for the glow)
-                'fill': [[3, 1]], 'skip': [[-0.19, -0.17, 0.61, 0.63], [0.53, 0.55, 0.61, 0.63]]})
-    # round 5 (the critic: two bare cubbies read as display niches): four LPs leaning on a side board in each, covers out
-    zc = z0 + CELL + t / 2 + 0.0005 + 0.003 * math.sin(math.radians(8)); lean = math.radians(8)
+                # the bays behind the credenza (row 1) all records, whatever stands in front, but (3, 1) behind Mantle,
+                # dressed by hand (a few LPs at its side, white back left so the arm and counterweight read against it)
+                'fill': [[0, 1], [1, 1], [2, 1], [4, 1]], 'skip': [[0.39, 0.41, 0.69, 0.71]]})
+    zc = z0 + CELL + 0.0005 + 0.003 * math.sin(math.radians(8)); lean = math.radians(8)
     reach = 3 * (0.003 / math.cos(lean) + 0.0008) + 0.003 * math.cos(lean) + 0.315 * math.sin(lean)
-    out.append(ext('sleeves', count=4, t=0.003, scatter=0, lean=8, stack='x', seed=51, rotate=0.0,           # on (2, 1)'s right board
-                   start=[x0 + 3 * CELL - t / 2 - 0.0003 - reach, yf + 0.02, zc]))
-    out.append(ext('sleeves', count=4, t=0.003, scatter=0, lean=8, stack='x', seed=52, rotate=180.0,         # on (4, 1)'s left board
-                   start=[x0 + 4 * CELL + t / 2 + 0.0003 + reach, yf + 0.02 + 0.315, zc]))
-    # the near-empty cell (0, 4): a framed photograph standing on its shelf against the back
+    out.append(ext('sleeves', count=4, t=0.003, scatter=0, lean=8, stack='x', seed=52, rotate=180.0,         # on (3, 1)'s left stile
+                   start=[x0 + 3 * CELL + t / 2 + 0.0003 + reach, yf + 0.02 + 0.315, zc]))
+    # the near-empty bay (0, 3): a framed photograph standing on its shelf against the back
     out.append(ext('framed', image='photo.jpg', size=[0.28, 0.22], moulding=0.014, color='#2A2420', mount=0.02,
-                   position=[x0 + 0.5 * CELL, yb - 0.001, z0 + 4 * CELL + t / 2 + 0.0005 + 0.11], rotate=0))
+                   position=[x0 + 0.5 * CELL, yb - 0.001, z0 + 3 * CELL + 0.0005 + 0.11], rotate=0))
     for i in range(NCX):                                    # the top row: books
-        out.append(ext('books', mode='row', start=[x0 + i * CELL + 0.012, yf + 0.03, z0 + (NCZ - 1) * CELL + t / 2 + 0.0005],
-                       length=CELL - 0.026, max_h=CELL - 0.03, depth=0.26, seed=100 + i))
+        out.append(ext('books', mode='row', start=[x0 + i * CELL + 0.012, yf + 0.03, z0 + (NCZ - 1) * CELL + 0.0005],
+                       length=CELL - 0.026, max_h=CELL - ts - 0.03, depth=0.26, seed=100 + i))
     return out
+
+
+def picture_rail(window, back_gap=None):
+    """The picture rail round the room, its top at RAIL_Z, 45 x 22 mm, painted like the cornice; broken round the window
+    (its frame 5 cm) and, on the back wall, round `back_gap` (x0, x1): the built-in's cornice, which it meets."""
+    m = dict(material='plain', color='#D3C4AE', roughness=0.6); hz, dp = 0.045, 0.022; zc = RAIL_Z - hz / 2
+    def run(a, b, wall):
+        L = b - a
+        if L <= 0.01:
+            return None
+        if wall in ('left', 'right'):
+            x = X0 + dp / 2 + 0.0005 if wall == 'left' else X1 - dp / 2 - 0.0005
+            return box([dp, L, hz], [x, (a + b) / 2, zc], **m)
+        y = Y1 - dp / 2 - 0.0005 if wall == 'back' else Y0 + dp / 2 + 0.0005
+        return box([L, dp, hz], [(a + b) / 2, y, zc], **m)
+    segs = {'left': [(Y0 + 0.001, Y1 - 0.001)], 'right': [(Y0 + 0.001, Y1 - 0.001)],
+            'back': [(X0 + dp + 0.001, X1 - dp - 0.001)], 'front': [(X0 + dp + 0.001, X1 - dp - 0.001)]}
+    if window['sill'] + window['size'][1] > RAIL_Z - hz:
+        a, b = window['along'] - window['size'][0] / 2 - window['frame_w'] - 0.01, window['along'] + window['size'][0] / 2 + window['frame_w'] + 0.01
+        (l0, l1), = segs[window['wall']]; segs[window['wall']] = [(l0, a), (b, l1)]
+    if back_gap:
+        (l0, l1), = segs['back']; segs['back'] = [(l0, back_gap[0]), (back_gap[1], l1)]
+    return [q for w_, ss in segs.items() for a, b in ss for q in [run(a, b, w_)] if q]
+
+
+def rod(wall, x, ya, yb, top):
+    """A slim curtain rod (16 mm, dark bronze-black) along y from `ya` to `yb` at x, 7 mm over the sheers' top, on two
+    brackets from the wall; the cornice's cove starts 0.11 down, so the brackets stop under it."""
+    m = dict(material='plain', color='#2A2622', roughness=0.4, metal=0.6); z = top + 0.007 + 0.008
+    xw = X0 if wall == 'left' else X1; sg = 1 if wall == 'left' else -1; L = abs(x - xw) - 0.0005   # wall to the rod's axis
+    return [box([0.016, yb - ya, 0.016], [x, (ya + yb) / 2, z], **m)] + \
+           [box([L, 0.012, 0.02], [xw + sg * (0.0005 + L / 2), y_, z], **m) for y_ in (ya + 0.04, yb - 0.04)]
 
 
 def gallery():
@@ -184,7 +233,7 @@ def gallery():
         return ext('framed', image=img, size=size, moulding=moulding, color=col, mount=mount, position=[x, y, z], **(R if wall == 'R' else L))
     return [f('photo.jpg', [1.05, 0.78], 'R', 0.62, 1.58, '#1A1715', 0.08, 0.03),
             # (round 4: the two sleeves at y 1.42 sat inside the big print's span: removed, nothing passes through anything)
-            f('poster-0.jpg', [0.52, 0.70], 'R', -0.30, 1.78, '#2A2420'),
+            f('poster-0.jpg', [0.52, 0.70], 'R', -0.30, 1.72, '#2A2420'),        # (editorial: under the picture rail)
             f('cover-03.png', [0.34, 0.34], 'R', -0.30, 1.16),
             f('cover-04.png', [0.32, 0.32], 'R', -0.80, 1.90, '#6B4A2C', 0.0, 0.02),
             f('cover-11.png', [0.34, 0.34], 'R', -0.80, 1.40),
@@ -209,28 +258,35 @@ def speakers_room():
     s['products'].append(shots._mantle(MANTLE_O[0], MANTLE_O[1], top + 0.001, MANTLE_RZ, tint=TINT))
     P = s['set']['props']
     P += _cube_wall()
+    P += picture_rail(WINDOW, back_gap=(SHELF_X0 - 0.0285 - 0.02 - 0.001, SHELF_X0 + NCX * CELL + 0.0285 + 0.02 + 0.001))
     cx0, cx1 = CON['x0'], CON['x1']; cw = cx1 - cx0
-    P += [                                                 # the console: oak boards on a plinth, an open shelf of records
-        box([cw, CON['d'], 0.03], [(cx0 + cx1) / 2, cy, top - 0.015], **OAKB),
-        box([0.03, CON['d'], top - 0.03 - 0.06], [cx0 + 0.015, cy, 0.06 + (top - 0.09) / 2], **OAKB),
-        box([0.03, CON['d'], top - 0.03 - 0.06], [cx1 - 0.015, cy, 0.06 + (top - 0.09) / 2], **OAKB),
-        box([cw - 0.06, CON['d'] - 0.01, 0.025], [(cx0 + cx1) / 2, cy, 0.06 + 0.0125], **OAKB),
-        box([cw - 0.08, CON['d'] - 0.04, 0.06], [(cx0 + cx1) / 2, cy, 0.03], material='plain', color='#211B16', roughness=0.7),
-        ext('sleeves', count=78, start=[cx0 + 0.05, cy - 0.16, 0.085 + 0.0005], rotate=-90, lean=2, seed=31),
+    yfr = cy - CON['d'] / 2; d_ = CON['d']; zin = top - 0.03; hin = zin - 0.10   # its front; the carcass inside 0.10-0.47
+    P += [                                                 # editorial: the credenza, walnut on a recessed plinth, two sliding
+        box([cw, d_, 0.03], [(cx0 + cx1) / 2, cy, top - 0.015], **WALNUT),                              # doors and an open bay
+        box([0.025, d_, zin - 0.08], [cx0 + 0.0125, cy, 0.08 + (zin - 0.08) / 2], **WALNUT),
+        box([0.025, d_, zin - 0.08], [cx1 - 0.0125, cy, 0.08 + (zin - 0.08) / 2], **WALNUT),
+        box([cw - 0.051, d_ - 0.01, 0.02], [(cx0 + cx1) / 2, cy + 0.005, 0.09], **WALNUT),                 # its floor, 0.08-0.10
+        box([cw - 0.051, 0.012, hin], [(cx0 + cx1) / 2, cy + d_ / 2 - 0.0065, 0.10 + hin / 2], **WALNUT),   # back
+        box([0.02, d_ - 0.02 - 0.013, hin - 0.001], [0.20, cy - 0.0025, 0.10 + hin / 2], **WALNUT),         # the open bay's divider
+        box([cw - 0.08, d_ - 0.08, 0.0795], [(cx0 + cx1) / 2, cy, 0.0795 / 2], **PLINTH),                  # plinth, 4 cm in
+        # two sliding doors, 18 mm, the front one flush with the carcass, the other 2 mm behind it, overlapping 25 mm
+        box([0.455, 0.018, hin - 0.004], [cx0 + 0.025 + 0.2275, yfr + 0.009, 0.10 + hin / 2], **WALNUT),
+        box([0.455, 0.018, hin - 0.004], [0.19 - 0.2275, yfr + 0.020 + 0.009, 0.10 + hin / 2], **WALNUT),
+        ext('sleeves', count=36, start=[0.215, cy - 0.16, 0.10 + 0.0005], rotate=-90, lean=2, seed=31),   # the open bay's LPs
         # the amp beside Mantle: a plain brushed front, two knobs, no marks
         ext('amp', position=[-0.52, cy + 0.02, top + 0.0005]),             # the critic: a real amp, not a blank box
-        # the second woven lamp on the console's left end; sleeves leaning on the console's front
-        # the jackets leaning on the console's lower shelf's front edge (z 0.085, its face 5 mm behind the console's), standing
-        # on the rug (its top 7.5-11.5 mm): round 5, they had stood in the rug and leant on air once the console deepened
-        ext('sleeves', count=7, start=[-0.30, cy - (CON['d'] - 0.01) / 2 - 0.0005 - LEAN_AT(15.5, t=0.006), 0.012], rotate=90, lean=14, seed=33),
-        # the playing record's jacket with them, in front of Mantle (the coordinator: not between the Core and Mantle)
-        ext('sleeves', count=1, t=0.003, scatter=0, start=[0.45, cy - (CON['d'] - 0.01) / 2 - 0.0005 - LEAN_AT(14.0), 0.012],
+        # jackets leaning on the front door, standing on the rug (its top 7.5-11.5 mm); their tops touch the door (the
+        # most-leaning at 14.45 degrees, the thickest 6 mm)
+        ext('sleeves', count=7, start=[-0.30, yfr - 0.0005 - (0.006 * math.cos(math.radians(14.45)) + 0.315 * math.sin(math.radians(14.45))), 0.012],
+            rotate=90, lean=14, scatter=0.3, seed=33),
+        # the playing record's jacket on the back door, in front of Mantle (the coordinator: not between the Core and Mantle)
+        ext('sleeves', count=1, t=0.003, scatter=0, start=[0.15, yfr + 0.020 - 0.0005 - (0.003 * math.cos(math.radians(14)) + 0.315 * math.sin(math.radians(14))), 0.012],
             rotate=90, lean=14, seed=57),
     ]
     # on the cube wall's top: the mushroom lamp, ceramics, plants
     P += [asset('ceramic_vase_01', -0.28, MUSH[1], 20.0, SHELF_TOP + 0.0005, 0.55),
           asset('potted_plant_01', 0.10, MUSH[1], 0.0, SHELF_TOP + 0.0005, 0.62)]   # round 5: the pale vase at 0.86 gone (a ghost)
-    P += potted('fern_02', [0], -0.95, 2.46, SHELF_TOP + 0.0005, 0.9, 0.6, rot=0)
+    P += potted('fern_02', [0], -0.88, 2.46, SHELF_TOP + 0.0005, 0.9, 0.6, rot=0)
     P += potted('anthurium_botany_01', [4], 0.52, 2.43, SHELF_TOP + 0.0005, 0.8, 0.9, rot=0)
     P += gallery()
     # the window's leaded upper lights and the radiator under it
@@ -319,15 +375,16 @@ def speakers_room():
     wz0, wz1 = WINDOW['sill'], WINDOW['sill'] + WINDOW['size'][1] * 0.68
     P += [ext('pane', x=X0 + 0.03, y0=WINDOW['along'] - WINDOW['size'][0] / 2 + 0.004, y1=WINDOW['along'] + WINDOW['size'][0] / 2 - 0.004,
               z0=wz0 + 0.004, z1=wz1 - 0.004),
-          ext('street_lamp', position=[X0 - 3.2, 1.2], height=3.8),
-          ext('facade', x=X0 - 7.0, y0=-6.0, w=14.0, h=12.0, cols=7, rows=4, lit=[], seed=11),
-          {'kind': 'curtain', 'position': [X0 + 0.09, WINDOW['along'] - 0.78], 'rotate_z': 90, 'size': [0.55, 2.86], 'folds': 7,
-           'depth': 0.035, 'color': '#F2EEE4', 'translucent': 0.75},
-          {'kind': 'curtain', 'position': [X0 + 0.09, WINDOW['along'] + 0.78], 'rotate_z': 90, 'size': [0.55, 2.86], 'folds': 7,
-           'depth': 0.035, 'color': '#F2EEE4', 'translucent': 0.75}]
-    s['lights']['street-lamp'] = {'type': 'point', 'position': [X0 - 3.2, 1.2, 3.66], 'power_w': round(2500 * W_, 4), 'color': 3000, 'radius_m': 0.08}
-    P.append(ext('floor_finish', floor_lin=0.09, coat=0.35, coat_rough=0.3))
-    s['sky'] = dict(SKY_DUSK)
+          # editorial: blue hour; the street lamp gone; the house opposite darker, two of the four windows W2 sees lit
+          ext('facade', x=X0 - 7.0, y0=-6.0, w=14.0, h=12.0, cols=7, rows=4, lit=[[2, 0], [3, 1]], lit_w=2.0, color='#5E574F', seed=11),
+          # editorial: linen sheers to the floor, fuller (12 folds), on a slim rod just above them
+          {'kind': 'curtain', 'position': [X0 + 0.09, WINDOW['along'] - 0.78], 'rotate_z': 90, 'size': [0.55, 2.86], 'folds': 12,
+           'depth': 0.03, 'color': '#ECE4D4', 'translucent': 0.75},
+          {'kind': 'curtain', 'position': [X0 + 0.09, WINDOW['along'] + 0.78], 'rotate_z': 90, 'size': [0.55, 2.86], 'folds': 12,
+           'depth': 0.03, 'color': '#ECE4D4', 'translucent': 0.75}]
+    P += rod('left', X0 + 0.09, WINDOW['along'] - 0.78 - 0.33, WINDOW['along'] + 0.78 + 0.33, 2.86)
+    P.append(ext('floor_finish', match='oak_wood_planks', floor_lin=0.09, coat=0.25, coat_rough=0.4))   # a soft satin
+    s['sky'] = dict(SKY_BLUE)
     # the house's light model for the finals (clamp 0, both caustics, filter_glossy 0, 32 bounces), path guiding, adaptive
     # off (round 4: an inherited setting had left these frames at clamp 8)
     P.append(ext('path_guiding', training=128))
@@ -399,7 +456,7 @@ BOOKCASE = {'x0': -0.40, 'x1': 1.06, 'd': 0.30, 'h': 0.78}
 
 
 def corner():
-    s = shell(window=CWIN, wall='#D6C9B4')
+    s = shell(window=CWIN)                              # editorial: the same putty limewash (was #D6C9B4)
     for q in s['set']['props']:
         if q.get('fn') == 'plaster_relief':
             q['hills'] = 0.0                            # round 3: under the Core's grazing light any relief read as crumpled foil
@@ -461,17 +518,20 @@ def corner():
     # (round 4: the low leafy plant, set clear of the wall, stood in K1's foreground over the table: out; the big plant's
     # leaves now come within 2 cm of the right wall, which gives the walls their honest leaf shadows)
     # the window's curtains, half drawn; the radiator under it; the low cabinet with a small hi-fi and records, in shadow
-    P += [{'kind': 'curtain', 'position': [X1 - 0.09, CWIN['along'] - 0.72], 'rotate_z': 90, 'size': [0.62, 2.78], 'folds': 7,
-           'depth': 0.04, 'color': '#5B4A3C', 'translucent': 0.25},
-          {'kind': 'curtain', 'position': [X1 - 0.09, CWIN['along'] + 0.70], 'rotate_z': 90, 'size': [0.55, 2.78], 'folds': 6,
-           'depth': 0.04, 'color': '#5B4A3C', 'translucent': 0.25}]
+    # editorial: linen sheers (were heavy brown drapes), fuller, on a slim rod
+    P += [{'kind': 'curtain', 'position': [X1 - 0.09, CWIN['along'] - 0.72], 'rotate_z': 90, 'size': [0.62, 2.78], 'folds': 12,
+           'depth': 0.03, 'color': '#ECE4D4', 'translucent': 0.75},
+          {'kind': 'curtain', 'position': [X1 - 0.09, CWIN['along'] + 0.70], 'rotate_z': 90, 'size': [0.55, 2.78], 'folds': 11,
+           'depth': 0.03, 'color': '#ECE4D4', 'translucent': 0.75}]
+    P += rod('right', X1 - 0.09, CWIN['along'] - 0.72 - 0.36, CWIN['along'] + 0.70 + 0.33, 2.78)
+    P += picture_rail(CWIN)
     cab = (X1 - 0.24, -1.45)
     P += [box([0.40, 0.95, 0.52], [cab[0], cab[1], 0.26], **OAKB),
           box([0.30, 0.22, 0.07], [cab[0] - 0.02, cab[1] - 0.2, 0.52 + 0.035], material='plain', color='#B8B4AA', roughness=0.35, metal=0.9),
           box([0.30, 0.22, 0.06], [cab[0] - 0.02, cab[1] - 0.2, 0.59 + 0.03], material='plain', color='#2A2928', roughness=0.4),
           ext('sleeves', count=40, start=[cab[0] - 0.10, cab[1] + 0.03, 0.52 + 0.0005], rotate=90, lean=6, seed=351)]
     s['set']['props'] = P
-    s['sky'] = dict(SKY_NIGHT, strength=0.05)           # round 3: a dimmer night, so its blue does not fill the chair
+    s['sky'] = dict(SKY_BLUE)                           # editorial: blue hour (was a dim night)
     s['lights'] = {}                                    # the Core is the only lamp
     # round 4: the house's light model (both caustics, clamp 0, filter_glossy 0, 32 bounces) with path guiding against the
     # Core's caustic speckle
