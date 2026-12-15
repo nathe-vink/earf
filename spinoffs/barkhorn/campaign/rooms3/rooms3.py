@@ -415,10 +415,10 @@ def speakers_room():
           # (round 7, W2-06/17/10) re-laid: the Acid Core on the far half (about (0.15, 0.10), 20 deg off W2's axis, so the
           # ball draws round and its reflection drops behind the rail); three books of different formats at the near
           # right; the bowl and the cup, its handle to the camera, at the near left; nothing in front of or under the Core
-          ext('art_books', position=[tx + 0.30, ty + 0.13, T + 0.0005], count=3, rotate=12, seed=31,
+          ext('art_books', position=[tx + 0.15, ty + 0.03, T + 0.0005], count=3, rotate=12, seed=31,   # (W2 check: the near edge was cut by the frame)
               colors=['#2B2F38', '#C9B48A', '#6E4B3A']),
-          ext('bowl', position=[tx + 0.10, ty - 0.15, T + 0.0005], r=0.11, h=0.07),
-          ext('mug', position=[tx + 0.29, ty - 0.16, T + 0.0005], fill=0.06, rotate=120, color='#D6CCBA')]
+          ext('bowl', position=[tx - 0.15, ty - 0.15, T + 0.0005], r=0.11, h=0.07),
+          ext('mug', position=[tx + 0.02, ty - 0.20, T + 0.0005], fill=0.06, rotate=120, color='#D6CCBA')]
     # the side table by the window (its Core below; round 5, the owner: every lamp a Core)
     lx, ly = LAMP_TABLE
     P += [asset('side_table_01', lx, ly, 10.0, RUG_TOP + 0.0024),     # (the clash audit) its feet are 2.4 mm below its origin
