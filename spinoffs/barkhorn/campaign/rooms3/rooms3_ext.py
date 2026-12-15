@@ -1307,3 +1307,187 @@ def limewash(bpy, name, p, kit):
             nt.links.new([x for x in mx.outputs if x.type == 'RGBA'][0], b.inputs['Base Color'])
             print('LIMEWASH on', m.name)
     return []
+
+
+# ---- editorial pieces (15 Dec: the owner, "architectural digest"; the coordinator's picks, anchor A) ------------
+CACHE = os.path.join(ROOT, 'studio', 'assets', 'cache')
+
+
+def _cmat(bpy, name, folder, color_file, rough=0.6, bump_file=None, bump=0.2, uv=(1, 1), tint=None, coat=0.0, sheen=0.0):
+    """A material from a cached CC0 texture set (its colour map, optionally tinted, and a bump from a height map)."""
+    m = mat(bpy, name, '#808080', rough, image=os.path.join(folder, color_file),
+            bump_img=os.path.join(folder, bump_file) if bump_file else None, bump=bump, uv_scale=uv, coat=coat, sheen=sheen)
+    if tint:
+        nt = m.node_tree; b = nt.nodes['Principled BSDF']; src = b.inputs['Base Color'].links[0].from_socket
+        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
+        ins = [x for x in mx.inputs if x.type == 'RGBA']; nt.links.new(src, ins[0]); ins[1].default_value = (*_lin(tint), 1)
+        nt.links.new([x for x in mx.outputs if x.type == 'RGBA'][0], b.inputs['Base Color'])
+    return m
+
+
+def boucle_sofa(bpy, name, p, kit):
+    """A low, generous modular sofa in cream boucle (A): `n` armless seat modules on a soft plinth, each a rounded seat
+    block and a rounded low back, all big radii; `w` x `d`, the seat's top `seat`, the back's top `back`, `back_d` deep.
+    `position` [x, y] its footprint's centre, `rotate` (0 faces -y), `z` the floor under it. The seats sag a little,
+    one more than the others (sat in)."""
+    rnd = random.Random(p.get('seed', 5))
+    W, D = p.get('w', 2.3), p.get('d', 0.98); n = p.get('n', 3); base = p.get('base', 0.16)
+    st, bt, bd = p.get('seat', 0.38), p.get('back', 0.68), p.get('back_d', 0.25); g = 0.012
+    tex = os.path.join(CACHE, 'textures', 'wool_boucle')
+    # the cached set's colour map is a plaid: only its height map (the boucle's loops) is used, on a plain cream
+    fab = mat(bpy, name + '-boucle', p.get('color', '#E3D8C6'), 0.95, bump_img=os.path.join(tex, 'wool_boucle_disp_2k.png'), bump=0.7,
+              uv_scale=(4.0, 4.0), sheen=0.6)
+    objs = []
+    bm = bmesh.new(); _rbox(bm, (W, D, base), (0, 0, base / 2), 0.05, 4); _box_uv(bm, 1.0)
+    objs.append(obj(bpy, name + '-plinth', bm, fab))
+    mw = W / n
+    for k in range(n):
+        cx = -W / 2 + mw * (k + 0.5)
+        bm = bmesh.new(); sd = D - bd - g
+        _rbox(bm, (mw - g, sd, st - base), (cx, -D / 2 + sd / 2, base + (st - base) / 2), 0.07, 5)
+        sag = 0.012 + (0.012 if k == p.get('sat', 1) else 0.0) * rnd.uniform(0.8, 1.2)
+        for v in bm.verts:                                   # a soft dip in the seat's top, deepest at its middle
+            if v.co.z > st - 0.03:
+                u = (v.co.x - cx) / (mw / 2); q = (v.co.y + D / 2 - sd / 2) / (sd / 2)
+                v.co.z -= sag * max(0.0, 1 - u * u) * max(0.0, 1 - q * q)
+        _box_uv(bm, 1.0); objs.append(obj(bpy, f'{name}-seat{k}', bm, fab))
+        bm = bmesh.new()
+        _rbox(bm, (mw - g, bd, bt - base), (cx, D / 2 - bd / 2, base + (bt - base) / 2), 0.08, 5)
+        _box_uv(bm, 1.0); objs.append(obj(bpy, f'{name}-back{k}', bm, fab))
+    return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
+
+
+def oak_lounge(bpy, name, p, kit):
+    """A low, heavy-limbed lounge chair (unnamed, built here): two solid-oak side frames of thick rounded members (a
+    front leg rising into the arm, the arm running back, a raked back leg), joined by rails; a worn cognac leather sling
+    hung from the front rail to the top back rail, sagging, with a loose leather back pad. 0 faces -y."""
+    wood = mat(bpy, name + '-oak', p.get('wood', '#9A6C42'), 0.5, coat=0.15, noise_bump=0.15)
+    lth = mat(bpy, name + '-leather', p.get('leather', '#8A4B26'), 0.42, coat=0.12, noise_bump=0.35)
+    hw = p.get('w', 0.66) / 2 - 0.03; r = 0.03
+    bm = bmesh.new()
+    def curve(pts, n=6):
+        P = [Vector(q) for q in pts]; out = []
+        for k in range(len(P) - 1):
+            p0, p1, p2, p3 = P[max(k - 1, 0)], P[k], P[k + 1], P[min(k + 2, len(P) - 1)]
+            for i in range(n):
+                s_ = i / n
+                out.append(0.5 * ((2 * p1) + (-p0 + p2) * s_ + (2 * p0 - 5 * p1 + 4 * p2 - p3) * s_ * s_ + (-p0 + 3 * p1 - 3 * p2 + p3) * s_ ** 3))
+        out.append(P[-1]); return out
+    for sx in (-1, 1):
+        x = sx * hw
+        _sweep(bm, curve([(x, -0.30, r), (x, -0.30, 0.30), (x, -0.27, 0.50), (x, -0.10, 0.53), (x, 0.12, 0.52), (x, 0.24, 0.40)]), r)
+        _sweep(bm, curve([(x, 0.33, r), (x, 0.26, 0.30), (x, 0.20, 0.62), (x, 0.17, 0.74)]), r * 0.9)
+    for (y, z, rr) in ((-0.28, 0.30, 0.022), (0.27, 0.13, 0.018), (0.18, 0.70, 0.022)):   # front, low back, top back rails
+        _sweep(bm, [(-hw, y, z), (hw, y, z)], rr)
+    objs = [obj(bpy, name + '-frame', bm, wood)]
+    # the sling: across the width (inside the frames), a strip from the front rail sagging to the back's top rail
+    prof = curve([(-0.28, 0.326), (-0.16, 0.25), (0.02, 0.21), (0.12, 0.26), (0.17, 0.45), (0.18, 0.70)], 8)
+    bm = bmesh.new(); sw = hw - r - 0.008; t = 0.006
+    rows = []
+    for i, (y, z) in enumerate(prof):                        # 6 mm thick along the sling's own normal (sitter's side up/front)
+        a_, b_ = prof[max(i - 1, 0)], prof[min(i + 1, len(prof) - 1)]
+        ty, tz = b_[0] - a_[0], b_[1] - a_[1]; L = math.hypot(ty, tz); ny, nz = -tz / L, ty / L
+        up = [(y + ny * t / 2, z + nz * t / 2), (y - ny * t / 2, z - nz * t / 2)]
+        rows.append([bm.verts.new((xx, up[0][0], up[0][1])) for xx in (-sw, sw)] + [bm.verts.new((xx, up[1][0], up[1][1])) for xx in (sw, -sw)])
+    for a, b_ in zip(rows, rows[1:]):
+        for k in range(4):
+            bm.faces.new([a[k], a[(k + 1) % 4], b_[(k + 1) % 4], b_[k]])
+    bm.faces.new(rows[0][::-1]); bm.faces.new(rows[-1])
+    objs.append(obj(bpy, name + '-sling', bm, lth))
+    # the loose back pad lying on the sling's back (which leans back about 8 degrees), 2 mm off it
+    bm = bmesh.new(); _rbox(bm, (2 * sw - 0.03, 0.07, 0.30), (0, 0, 0), 0.03, 3)
+    bm.transform(Matrix.Translation(Vector((0, 0.133, 0.52))) @ Matrix.Rotation(math.radians(-8), 4, 'X'))
+    objs.append(obj(bpy, name + '-pad', bm, lth))
+    return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
+
+
+def slab_table(bpy, name, p, kit):
+    """A solid stone block table (travertine, honed): `size` [w, d, h], soft edges `r`, `position` [x, y], `rotate`,
+    `z` the floor under it; the CC0 travertine set from ambientCG (its colour and normal; pores in the colour)."""
+    w, d, h = p.get('size', [1.10, 0.62, 0.34])
+    folder = os.path.join(CACHE, 'ambientcg', 'Travertine001_2K')
+    m = _cmat(bpy, name + '-travertine', folder, 'Travertine001_2K-JPG_Color.jpg', 0.55, 'Travertine001_2K-JPG_Displacement.jpg', 0.25, (1.2, 1.2),
+              tint=p.get('tint', '#F2E9DA'))
+    bm = bmesh.new(); _rbox(bm, (w, d, h), (0, 0, h / 2), p.get('r', 0.02), 3); _box_uv(bm, 0.8)
+    return _place([obj(bpy, name, bm, m)], (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
+
+
+def stretched_canvas(bpy, name, p, kit):
+    """A large painting on a stretched canvas (35 mm deep, its wrapped sides the raw canvas) floating in a thin oak tray
+    frame (an 8 mm shadow gap); hung on a wall: `position` the back's centre on the wall face, `rotate` z (0 faces -y),
+    `size` [w, h] the canvas, `image` (rooms3/tex)."""
+    W, H = p['size']; cd, gap, ft, fd = 0.035, 0.008, 0.012, 0.045
+    objs = []
+    bm = bmesh.new(); uv = bm.loops.layers.uv.verify()
+    r = bmesh.ops.create_cube(bm, size=1.0)
+    for v in r['verts']:
+        v.co = Vector((v.co.x * W, (v.co.y - 0.5) * cd, v.co.z * H))
+    for f in bm.faces:
+        for l in f.loops:
+            l[uv].uv = (l.vert.co.x / W + 0.5, l.vert.co.z / H + 0.5)
+        f.material_index = 0 if f.normal.y < -0.9 else 1
+    img = os.path.join(TEX, p['image'] + '.jpg')
+    objs.append(obj(bpy, name + '-canvas', bm, [mat(bpy, name + '-paint', image=img, rough=0.75, noise_bump=0.08),
+                                               mat(bpy, name + '-raw', '#D8CCB6', 0.9, noise_bump=0.2)], smooth=False))
+    fm = mat(bpy, name + '-tray', p.get('frame', '#A07A50'), 0.5, coat=0.1, noise_bump=0.1)
+    bm = bmesh.new(); ow, oh = W + 2 * gap + 2 * ft, H + 2 * gap + 2 * ft
+    for (cx, cz, sx, sz) in ((0, oh / 2 - ft / 2, ow, ft), (0, -oh / 2 + ft / 2, ow, ft), (ow / 2 - ft / 2, 0, ft, oh - 2 * ft), (-ow / 2 + ft / 2, 0, ft, oh - 2 * ft)):
+        _rbox(bm, (sx, fd, sz), (cx, -fd / 2 - 0.001, cz), 0.0015, 1)
+    _rbox(bm, (W + 2 * gap, 0.006, H + 2 * gap), (0, -0.001 - 0.003, 0), 0.0, 1)        # the tray's back, the canvas on it
+    objs.append(obj(bpy, name + '-tray', bm, fm, smooth=False))
+    objs[0].location.y -= 0.007
+    M = Matrix.Translation(Vector(p['position'])) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z')
+    for o in objs:
+        o.matrix_world = M @ o.matrix_world
+    return objs
+
+
+def stone_planter(bpy, name, p, kit):
+    """A matte stone planter (a slightly tapered cylinder, `r_top`, `r_bot`, `h`, walls 25 mm) with its soil 30 mm below
+    the rim; the CC0 concrete set from ambientCG, tinted warm. `position` [x, y, z] its foot."""
+    rt, rb, h = p.get('r_top', 0.24), p.get('r_bot', 0.20), p.get('h', 0.46); wt = 0.025
+    folder = os.path.join(CACHE, 'ambientcg', 'Concrete044A_2K')
+    col = next((f for f in os.listdir(folder) if f.endswith('_Color.jpg')), None)
+    m = _cmat(bpy, name + '-stone', folder, col, 0.85, None, 0.0, (1.5, 1.5), tint=p.get('tint', '#CFC3B0')) if col else mat(bpy, name + '-stone', '#B9AE9C', 0.85, noise_bump=0.3)
+    bm = bmesh.new()
+    _lathe(bm, [(0.0, 0.0), (rb, 0.0), (rb + 0.004, 0.006), (rt, h - 0.004), (rt - 0.003, h), (rt - wt, h), (rt - wt - 0.002, h - 0.03)], seg=64,
+           uv=(4.0, 1.0))
+    objs = [obj(bpy, name, bm, m)]
+    bm = bmesh.new(); _lathe(bm, [(0.0, h - 0.03), (rt - wt - 0.002, h - 0.03)], seg=64)
+    objs.append(obj(bpy, name + '-soil', bm, mat(bpy, name + '-soil', '#2A2018', 0.95, noise_bump=0.4)))
+    for o in objs:
+        o.location += Vector(p['position'])
+    return objs
+
+
+def bowl(bpy, name, p, kit):
+    """A stoneware bowl, thrown: `r`, `h`, a speckled matte glaze outside and in. `position` [x, y, z] its foot."""
+    r, h = p.get('r', 0.11), p.get('h', 0.07); t = 0.006
+    bm = bmesh.new()
+    _lathe(bm, [(0.0, 0.0), (r * 0.42, 0.0), (r * 0.45, 0.008), (r * 0.80, h * 0.45), (r, h), (r - t, h), (r * 0.78 - t, h * 0.48), (r * 0.40, 0.008 + t), (0.0, 0.008 + t)], seg=64)
+    o = obj(bpy, name, bm, mat(bpy, name + '-glaze', p.get('color', '#CFC6B4'), 0.55, noise_bump=0.25, coat=0.2))
+    o.location = Vector(p['position']); return [o]
+
+
+def art_books(bpy, name, p, kit):
+    """A stack of `count` large art books (cloth covers in muted colours, no titles), each turned and shifted a little,
+    the page block inset 3 mm and cream. `position` [x, y, z] the stack's foot, `rotate` z."""
+    rnd = random.Random(p.get('seed', 7)); z = 0.0; objs = []
+    cols = p.get('colors', ['#3F4A44', '#8C7B62', '#B9AE98', '#5A4636', '#2E3440', '#A4876A', '#6E6A5E', '#C9BBA2'])
+    for k in range(p.get('count', 3)):
+        w, d, t = rnd.uniform(0.25, 0.33), rnd.uniform(0.21, 0.27), rnd.uniform(0.022, 0.042)
+        if k:                                               # each a little smaller than the one under it, mostly
+            w, d = min(w, pw + 0.01), min(d, pd + 0.01)
+        bt = 0.0025                                          # boards and a spine in cloth, the page block 3 mm inside
+        bm = bmesh.new()
+        _rbox(bm, (w, d, bt), (0, 0, bt / 2), 0.0008, 1); _rbox(bm, (w, d, bt), (0, 0, t - bt / 2), 0.0008, 1)
+        _rbox(bm, (0.004, d, t - 2 * bt + 0.0004), (-w / 2 + 0.002, 0, t / 2), 0.0, 1)
+        cm = mat(bpy, f'{name}-cloth{k}', rnd.choice(cols), 0.8, noise_bump=0.25)
+        o = obj(bpy, f'{name}-{k}', bm, cm, smooth=False)
+        bm2 = bmesh.new(); _rbox(bm2, (w - 0.004 - 0.003, d - 0.006, t - 2 * bt - 0.0004), (-w / 2 + 0.004 + (w - 0.007) / 2, 0.0, t / 2), 0.0, 1)
+        o2 = obj(bpy, f'{name}-pages{k}', bm2, mat(bpy, f'{name}-pages{k}', '#EAE2D2', 0.85), smooth=False)
+        a = math.radians(p.get('rotate', 0.0) + rnd.uniform(-5, 5)); dx, dy = rnd.uniform(-0.01, 0.01), rnd.uniform(-0.01, 0.01)
+        for q in (o, o2):
+            q.matrix_world = Matrix.Translation(Vector(p['position']) + Vector((dx, dy, z))) @ Matrix.Rotation(a, 4, 'Z') @ q.matrix_world
+        objs += [o, o2]; z += t + 0.0004; pw, pd = w, d
+    return objs

@@ -355,8 +355,85 @@ def cane(seed=61):
     Image.fromarray(rgba, 'RGBA').save(os.path.join(OUT, 'cane.png'))
 
 
+# ---- editorial (the owner, 15 Dec: "something you'd find in an architectural digest") ---------------------------
+def beni(name='rug-beni', W=1536, H=2048, seed=71):
+    """A cream wool pile rug in the Beni register, invented: a sparse lattice of dark hand-knotted lozenge lines (wobbling,
+    broken, uneven in weight), the field's natural wool varying in tone, the pile worn lower at the ends and along a path;
+    with a pile height map for the bump."""
+    rnd = np.random.RandomState(seed); R = random.Random(seed)
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    tone = 0.92 + 0.08 * noise((H, W), 3, rnd) + 0.03 * (noise((H, W), 40, rnd, 2) - 0.5)
+    base = hexrgb('#E6DDCB')[None, None, :] * tone[..., None]
+    ink = np.zeros((H, W))
+    pitch = W / 2.4; wob = (noise((H, W), 5, rnd) - 0.5) * 90 + (noise((H, W), 30, rnd, 2) - 0.5) * 14
+    for sgn in (1, -1):                                     # two families of diagonals make the lozenges
+        u = (xx * 1.0 + sgn * yy * 0.62 + wob) / pitch
+        d = np.abs(u - np.round(u)) * pitch
+        wgt = 7.0 + 6.0 * noise((H, W), 4, rnd)             # line weight varies along its length (hand-knotted)
+        line = np.clip(1.4 - d / wgt, 0, 1)
+        gaps = noise((H, W), 7, rnd) > 0.42                 # broken: some runs left out, so the lattice is sparse
+        ink = np.maximum(ink, line * gaps)
+    # a few small lozenge "eyes" at some crossings
+    for _ in range(4):
+        cx, cy, r = R.uniform(0.15, 0.85) * W, R.uniform(0.1, 0.9) * H, R.uniform(40, 70)
+        dd = np.abs(xx - cx) / 0.62 + np.abs(yy - cy)
+        ink = np.maximum(ink, np.clip(1.3 - np.abs(dd - r) / 7.0, 0, 1))
+    ink = np.asarray(Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5)), float) / 255   # the pile softens the lines
+    ink *= 0.85 + 0.15 * noise((H, W), 30, rnd, 2)
+    dark = hexrgb('#2B2723')
+    img = base * (1 - ink[..., None]) + dark[None, None, :] * ink[..., None]
+    # wear: the pile lower at the two ends and down a soft path, the ground showing a little warmer and darker there
+    ends = np.clip(1 - np.minimum(yy, H - 1 - yy) / (0.07 * H), 0, 1) ** 2
+    path = np.exp(-((xx - 0.42 * W) / (0.22 * W)) ** 2) * (0.5 + 0.5 * noise((H, W), 4, rnd))
+    wear = np.clip(0.55 * ends + 0.25 * path * (noise((H, W), 8, rnd) > 0.55), 0, 1)
+    img = img * (1 - 0.18 * wear[..., None]) + hexrgb('#B9A78A')[None, None, :] * 0.18 * wear[..., None]
+    grain = (noise((H, W), 220, rnd, 1) - 0.5) * 18
+    img = np.clip(img + grain[..., None], 0, 255).astype(np.uint8)
+    Image.fromarray(img).save(os.path.join(OUT, name + '.jpg'), quality=92)
+    pile = 0.75 + 0.25 * noise((H, W), 160, rnd, 2) - 0.35 * wear - 0.08 * ink
+    Image.fromarray((np.clip(pile, 0, 1) * 255).astype(np.uint8)).save(os.path.join(OUT, name + '_h.png'))
+
+
+def canvas(name='canvas', W=1260, H=1720, seed=81):           # portrait (on the window wall)
+    """One large abstract painting, invented: earthy washes (ochre, umber, a pale putty, a dusty terracotta) laid in broad
+    soft fields that bleed into each other, the raw canvas showing at the edges, and one dark brushed gesture."""
+    rnd = np.random.RandomState(seed); R = random.Random(seed)
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    img = np.ones((H, W, 3)) * hexrgb('#E2D8C6')[None, None, :]
+    for col, cx, cy, rx, ry, a in [('#C29A5C', 0.30, 0.50, 0.42, 0.55, 0.95), ('#7E5C40', 0.72, 0.36, 0.34, 0.38, 0.85),
+                                   ('#A9654A', 0.52, 0.82, 0.40, 0.22, 0.8), ('#D9CCB2', 0.84, 0.76, 0.22, 0.30, 0.9)]:
+        edge = noise((H, W), 4, rnd) * 0.6
+        f = np.clip(1.6 - np.sqrt(((xx / W - cx) / rx) ** 2 + ((yy / H - cy) / ry) ** 2) - edge, 0, 1) ** 0.8
+        img = img * (1 - a * f[..., None]) + hexrgb(col)[None, None, :] * a * f[..., None]
+    img *= (0.94 + 0.08 * noise((H, W), 12, rnd))[..., None]                  # the wash's own unevenness
+    # one dark gesture: a loaded brush dragged in an arc, its edge dry-broken
+    t = np.linspace(0, 1, 400); px = (0.18 + 0.62 * t) * W; py = (0.30 + 0.42 * t - 0.12 * np.sin(np.pi * t * 1.6)) * H
+    ges = np.zeros((H, W))
+    for k in range(len(t)):
+        w_ = 60 * (1 - 0.8 * t[k]) ** 0.7 + 8
+        x0, x1 = int(max(px[k] - w_, 0)), int(min(px[k] + w_, W)); y0, y1 = int(max(py[k] - w_, 0)), int(min(py[k] + w_, H))
+        dd = np.sqrt((xx[y0:y1, x0:x1] - px[k]) ** 2 + (yy[y0:y1, x0:x1] - py[k]) ** 2)
+        ges[y0:y1, x0:x1] = np.maximum(ges[y0:y1, x0:x1], np.clip(1.3 - dd / w_, 0, 1))
+    dry = noise((H, W), 90, rnd, 2)
+    streak = noise((H, W), 4, rnd) * 0 + (np.sin(yy * 0.35 + xx * 0.12) * 0.5 + 0.5)       # the bristles' streaks
+    ges = np.clip(ges * (0.8 + 0.5 * dry) * (0.92 + 0.1 * streak) - 0.5 * (dry < 0.3) * np.clip(1.2 - ges, 0, 1), 0, 1)
+    ges = np.asarray(Image.fromarray((ges * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), float) / 255
+    img = img * (1 - ges[..., None]) + hexrgb('#231D19')[None, None, :] * ges[..., None]
+    edge = np.minimum(np.minimum(xx, W - 1 - xx), np.minimum(yy, H - 1 - yy)) + (noise((H, W), 20, rnd, 2) - 0.5) * 40
+    raw = np.clip(1 - (edge - 25) / 30, 0, 1)[..., None]                       # the raw canvas showing at the edges
+    img = img * (1 - raw) + hexrgb('#DCD1BD')[None, None, :] * raw
+    weave = ((np.sin(xx * 1.9) * np.sin(yy * 1.9)) * 4)[..., None]            # the canvas's tooth
+    img = np.clip(img + weave + (noise((H, W), 300, rnd, 1)[..., None] - 0.5) * 10, 0, 255).astype(np.uint8)
+    Image.fromarray(img).save(os.path.join(OUT, name + '.jpg'), quality=92)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
+    import sys
+    if sys.argv[1:]:                                    # only the named ones (editorial: beni canvas)
+        for n in sys.argv[1:]:
+            globals()[n]()
+        raise SystemExit
     rug('rug-a', 1536, 2304, {'field': '#7A1F1C', 'border': '#1E2A44', 'guard': '#9C4A26', 'ivory': '#D9CBB0',
                               'gold': '#B98A3E', 'accent': '#2C5E62', 'dark': '#231A17', 'medal': '#1E2A44'}, 1)
     rug('rug-b', 1280, 1920, {'field': '#D7C9AC', 'border': '#8E3B2A', 'guard': '#2B3550', 'ivory': '#EDE3CF',
