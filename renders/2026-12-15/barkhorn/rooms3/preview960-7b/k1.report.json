@@ -1,0 +1,99 @@
+{
+ "shot": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv2/k1-s1.json",
+ "image": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv2/k1-s1.exr",
+ "seconds": {
+  "build": 7.4,
+  "render": 1529.3
+ },
+ "samples": 512,
+ "size": [
+  960,
+  640
+ ],
+ "applied": [],
+ "pending": [],
+ "sets": [],
+ "glints": [],
+ "sun_aim": null,
+ "flags_crossing_set": [],
+ "model_hash": {},
+ "centre": [
+  0.0,
+  0.0,
+  0.5
+ ],
+ "parts_2d": {},
+ "masks": {
+  "image": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv2/k1-s1.mask.png",
+  "parts": 0,
+  "swatch": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv2/k1-s1.swatch.png",
+  "paints": 0
+ },
+ "clash": {
+  "tol_mm": 1.0,
+  "pairs_tested": 82,
+  "clashes": 0,
+  "worst": [],
+  "joints": [
+   {
+    "a": "prop9-kit",
+    "a_group": "prop9",
+    "b": "prop7-kit",
+    "b_group": "prop7",
+    "depth_mm": 2.0,
+    "at": [
+     -0.38,
+     2.733,
+     0.371
+    ],
+    "crossing_tris": 10
+   },
+   {
+    "a": "prop7-kit",
+    "a_group": "prop7",
+    "b": "prop11-kit",
+    "b_group": "prop11",
+    "depth_mm": 2.0,
+    "at": [
+     1.04,
+     2.443,
+     0.371
+    ],
+    "crossing_tris": 10
+   }
+  ],
+  "contained": [
+   {
+    "a": "prop18-kit",
+    "a_group": "prop18",
+    "b": "prop17-kit",
+    "b_group": "prop17",
+    "depth_mm": 1.1,
+    "at": [
+     0.942,
+     2.686,
+     1.02
+    ],
+    "crossing_tris": 16
+   }
+  ],
+  "soft": [],
+  "floats": 0,
+  "floating": []
+ },
+ "cores_lit": [
+  {
+   "tint": "dust",
+   "in_frame": true,
+   "px": [
+    637,
+    281
+   ],
+   "lum": 1.5717,
+   "x_median": 3108.1,
+   "lit": true
+  }
+ ],
+ "lamps_commit": "654afbd7a32871a16c28de659a83ee6e17d8dd7a",
+ "lamps_root": "/home/user/lamps-654a"
+}
