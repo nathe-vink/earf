@@ -138,6 +138,7 @@ RUG_X, RUG_Y, RUG_TOP = (-2.0915, 1.75), (-1.88, 1.536), 0.0005 + RUG_T   # (cla
 # oak between it and the plinth
 # (x -2.1065 since it came off the skirting) and its fringe (4.4 cm) 5 mm short of the right Tropos' foot (y 2.0256)
 SOFA_E = dict(w=2.3, d=0.98, base=0.16, seat=0.38, back=0.68, back_d=0.25)   # the boucle sofa (its own builder)
+ACID_XY = tuple(json.loads(os.environ.get('ACID_XY', '[0.85, -0.12]')))   # the Acid Core on the travertine table (model x, y)
 TABLE_E = (0.45, 0.02, 0.34)                            # the travertine block: centre, height (1.10 x 0.62)
 LAMP_TABLE = (-1.62, -1.63)                             # the first woven lamp's side table, by the window
 FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp at the sofa's right end (out of W1's frame)
@@ -487,7 +488,7 @@ def speakers_room():
                                # stood on the table top inside the two books (their top at z 0.6347), which buried the LED
                                # well. It now stands on the books, centred on the top one's measured extent, 0.5 mm up)
                                ('ice', lx - 0.045, ly - 0.057, SIDE_TOP + RUG_TOP + 0.0005 + BOOKS2_H + 0.0005, 0.0),
-                               ('acid', tx + 0.40, ty - 0.14, T + 0.0005, 0.0)])]          # (06:25) a golden accent; (W1 final critic, fix 1) at the table's right end: from its old place its light, through the turned right cabinet's acrylic, made the white disc inside it (Acid-only tests); nearer W1's camera, its top under W1's bottom edge
+                               ('acid', *ACID_XY, T + 0.0005, 0.0)])]          # (06:25) a golden accent; (W1 final critic, fix 1) at the table's right end: from its old place its light, through the turned right cabinet's acrylic, made the white disc inside it (Acid-only tests); nearer W1's camera, its top under W1's bottom edge
     P += cables(cy, top)
     s['set']['props'] = P
     W_ = LM_W
