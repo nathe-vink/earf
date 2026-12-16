@@ -741,11 +741,12 @@ def corner():
           ext('book_open_down', position=[round(bkw[0], 4), round(bkw[1], 4), rt + 0.5482], rotate=CHAIR_K_RZ + 180.0, tilt=[-4.58, -0.75],
               rz_local=10.0, angle=11.0, size=[0.15, 0.22, 0.024], color='#3E5F5A', soft=True),   # its two edges on the seat: a pose searched on a 1 cm raycast of the model's seat (rests and clash both clear)
           # (K2 final critic, fix 5) turned 25 deg off K2's axis, their nearest point 5 cm inside the bullnose
-          ext('readers', position=[1.980, 1.410, DT + 0.0005], rotate=-5.0, tilt=25.0),   # (K1+K2 critics) front-right: 22 deg off square-on to K1, 39 to K2; 4 cm off the base   # (K2 critic, fix 3) folded, standing, leaning back on their temples, 12 deg further turned
+          ext('readers', position=[1.830, 1.355, DT + 0.0005 + 0.0307 - 0.0004], rotate=-30.0, tilt=84.0),   # (K1 critic's set-down) folded, lying lens-up on the case, square with it (front-right they crowded the base in K2)   # (K2 critic, fix 3) folded, standing, leaning back on their temples, 12 deg further turned
           # (K2 final critic, fix 3: with the book gone the frame was all peach and rust) the readers' teal hard case on the
           # drum's back-right in the Core's light, tangent to the rim, 3 cm in from the edge, 9 cm clear of the ball's foot
           ext('glasses_case', position=[1.830, 1.355, DT + 0.0005], rotate=-30.0, size=[0.14, 0.06, 0.032],   # (K1+K2 critics) front-left, long side to K1, 10 cm off the base
-              color=os.environ.get('CASE_COL', '#3A6A8E')),   # (K2 critic, fix 2) 2 cm+ clear of the base, front-right; a bluer albedo (LCh hue 258) that renders blue-green
+              color=os.environ.get('CASE_COL', '#1A50D0')),   # (the coordinator 11:23, option a) a deep bottle green under Dust's light (rendered hue ~125); no albedo comes back blue-green
+                # (K2 critic, fix 2) 2 cm+ clear of the base, front-right; a bluer albedo (LCh hue 258) that renders blue-green
           ext('lamp_env', env={'CORE_DOCK': '0'}),                    # round 5: off its dock, as in W1 and W2 (no cord)
           *family(cores=[('dust', round(CORE_K[0], 4), round(CORE_K[1], 4), DT + 0.0005, 0.0)])]   # Dust, on its felt foot
     # the big-leaved tree behind the Core, in a slim tall glazed pot (K1-06), 15 cm of air behind the drum

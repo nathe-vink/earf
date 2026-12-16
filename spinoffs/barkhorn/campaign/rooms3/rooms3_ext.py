@@ -2314,6 +2314,8 @@ def readers(bpy, name, p, kit):
         pts = [(x0, yb_, ze), (x0 - sg_ * 0.010, yb_, ze), (x1, yb_, ze - 0.003)]
         th_ = -tilt; zt_ = (dep * math.sin(th_) - yb_ * math.sin(th_)) / math.cos(th_)   # the tip lands level with the rims' feet
         D = ze - 0.003 - zt_ - 0.0018                                               # (less half the bar: its underside on the surface)
+        if p.get('tilt', 25.0) > 60:                                                 # lying folded: the ear bends just turned, not legs
+            D = 0.006
         for k in range(1, 7):                                                        # the ear bend, curving down to the surface
             a_ = math.radians(15 * k); pts.append((x1 - sg_ * 0.014 * math.sin(a_), yb_, ze - 0.003 - D * (1 - math.cos(a_))))
         _bar_path(tb, pts, 0.0045, 0.0035, (0, 1, 0))
@@ -2383,7 +2385,7 @@ def glasses_case(bpy, name, p, kit):
     40 % of its height; a fine pebble bump, roughness 0.5. `position` [x, y, z] the surface under it, `rotate` z."""
     l, w, h = p.get('size', [0.15, 0.06, 0.032]); a, b, c = l / 2, w / 2, h / 2
     sg = lambda t, e: math.copysign(abs(t) ** e, t)
-    e1, e2, nu, nv = 0.45, 0.62, 96, 40
+    e1, e2, nu, nv = 0.35, 0.62, 96, 40              # (the readers lie on it) a flatter crown
     zs, zf = -c + 0.40 * h, -0.86 * c                    # the seam's height; the flat foot
     bm = bmesh.new(); rows = []
     for j in range(nv + 1):
@@ -2393,7 +2395,7 @@ def glasses_case(bpy, name, p, kit):
             x = a * sg(math.cos(et), e1) * sg(math.cos(om), e2); y = b * sg(math.cos(et), e1) * sg(math.sin(om), e2)
             z = c * sg(math.sin(et), e1)
             if z > 0:
-                z *= 1.0 + 0.18 * (1 - (x / a) ** 2)     # the lid a little domed
+                z *= 1.0 + 0.06 * (1 - (x / a) ** 2)     # the lid a little domed
             z = max(z, zf)
             g = math.exp(-((z - zs) / 0.0005) ** 2)      # the seam: 0.5 mm in, about 1 mm wide
             rr = math.hypot(x / a, y / b) or 1.0
@@ -2406,7 +2408,7 @@ def glasses_case(bpy, name, p, kit):
     bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-6)
     bmesh.ops.holes_fill(bm, edges=bm.edges[:], sides=0)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    m = mat(bpy, name + '-leather', p.get('color', '#3A6A8E'), 0.5, coat=0.1)
+    m = mat(bpy, name + '-leather', p.get('color', '#1A50D0'), p.get('rough', 0.62))   # (K2 test: a 0.1 coat made the top a white sheen) no coat
     nt = m.node_tree; bs = nt.nodes['Principled BSDF']                 # pebble grain: Voronoi cells about 1.2 mm
     tc = nt.nodes.new('ShaderNodeTexCoord'); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'
     vo.inputs['Scale'].default_value = 800.0; nt.links.new(tc.outputs['Object'], vo.inputs['Vector'])
