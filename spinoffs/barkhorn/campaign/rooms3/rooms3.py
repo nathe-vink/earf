@@ -429,8 +429,9 @@ def speakers_room():
     # the coordinator's rule, so sofa, cushions and book are `soft` and listed as soft contacts up to 10 mm)
     seat_z = RUG_TOP + E_['seat'] - 0.012; back_y = sy - (E_['d'] / 2 - E_['back_d']); back_top = RUG_TOP + E_['back'] - 0.08
     P += [ext('boucle_sofa', position=[sx, sy], rotate=180, z=RUG_TOP, seed=5, sat=1, color='#E3D8C6', soft=True, **E_)]
-    for (cx_, w_, t_, tilt, rz, col, dy) in ((sx + 0.78, 0.50, 0.16, 74, 7, '#B9AE98', 0.0), (sx - 0.70, 0.46, 0.15, 71, -10, '#8E8A7C', 0.0),
-                                            (sx + 0.18, 0.44, 0.10, 58, 16, '#A88A6A', 0.0)):   # the third crushed, slumped
+    # (W2 final critic, fix 8) the crushed third cushion (sx + 0.18) was cut by W2's left edge (u -166..22): removed; the
+    # sofa is behind W1's camera, so only W2 changes
+    for (cx_, w_, t_, tilt, rz, col, dy) in ((sx + 0.78, 0.50, 0.16, 74, 7, '#B9AE98', 0.0), (sx - 0.70, 0.46, 0.15, 71, -10, '#8E8A7C', 0.0)):
         P.append(ext('cushion', color=col, size=[w_, w_, t_], rotate=[tilt, 0, 180 + rz], soft=True,
                      position=lean_cushion(cx_, w_, w_, t_, tilt, rz, back_y + dy, seat_z, back_top)))
     # a book left open on the seat's front, where it barely dips
