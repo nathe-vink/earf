@@ -509,8 +509,9 @@ def speakers_room():
     # smaller money tree (not the big one by the window) in a tall matte stone planter, its crown over the cabinet's top
     # (7b, W1-01: jammed against the right Tropos, its pot's shadow from the can a figure on the wall) forward and right, a
     # smaller pot and tree: 30 px clear of the box, its shadow off the visible wall
-    # (W1 final critic, fix 6: the can's spill threw its leaves and pot big on the side wall) 18 cm toward the camera
-    TREE_W = tuple(json.loads(os.environ.get('TREE_W', '[2.04, 2.04]')))
+    # (W1 final critic, fix 6: the can's spill threw its leaves and pot big on the side wall) 10 cm toward the camera and 8 cm in
+    # from the wall (the coordinator, 01:42: the whole pot, 20 px off the frame's edge, 40 px clear of the Tropos, no wall shadows)
+    TREE_W = tuple(json.loads(os.environ.get('TREE_W', '[1.96, 2.12]')))
     P += [ext('stone_planter', position=[TREE_W[0], TREE_W[1], 0.0], r_top=0.16, r_bot=0.13, h=0.42),   # (7b clash) 1 cm wider: the trunk's flare met its rim
           ext('asset_part', model='pachira_aquatica_01', keep=['bark_a', 'leaves_a'], position=[TREE_W[0], TREE_W[1], 0.42 - 0.03 + 0.0105], scale=0.70,
               rotate=90, subsurf=2)]
