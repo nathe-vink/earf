@@ -1,0 +1,138 @@
+{
+ "frame": "K2",
+ "critic": {
+  "findings": [
+   {
+    "id": "F2-readers",
+    "box": [
+     92,
+     528,
+     298,
+     596
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "The custom readers don't read as folded readers. The front lies dead flat on the lacquer: each lens is only about 18-20 px tall for a lens of about 40 mm, which is what a lens lying flat measures at this angle. The temples show as one straight rod under both lenses, with stubs of about 10-15 px sticking out past each end-piece like axle pins. There are no hinges and no ear bends. Rounded-square rims echo the rounded-rectangle case, so it all looks built from one shape. At 960 px it reads as a black dumbbell, goggles or a toy; at 1600 px the build will be plainer still. The last critic's ask (4) is also not met on two counts. (a) The turn: the two ends differ by only 13 px, so the front is about 10-17 degrees off square-on (the JSON's -60 degrees is about 15 degrees off the optical axis), and the pair sits parallel to the frame's bottom edge. (b) The margin: back-projected, the front edge is about 3.5-5 cm inside the outer edge (plus or minus 1.5 cm). That is only about 1-3 cm inside where the roughly 2 cm bullnose starts, and the readers' shadows and reflections reach the bullnose band at y about 590. The mesh sits about 4-5 cm forward-left of its anchor (1.7778, 1.4111), so the notes' figure of '5 cm inside the bullnose', taken from the anchor, overstates the margin.",
+    "why_it_hurts": "After the lamp, this is the next thing the eye lands on in a close-up. A careful viewer's word for it is 'render', which is the owner's worst case.",
+    "honest_fix": "Use real folded readers. Either go back to the round_spectacles asset (it read at once as glasses) or rebuild the acetate pair: soft-oval fronts, hinge barrels inside the end-pieces, temples folded flat behind the front and overlapping behind the bridge with their ear bends showing, and nothing sticking out past the end-pieces. Pose them the way folded readers land: front standing about 60-75 degrees up and leaning back on the folded temples, lens bottoms on the lacquer. Place them by the mesh's footprint, not the anchor. Move them about 4 cm toward the drum's centre (anchor about (1.811, 1.433)) and turn to about -72 degrees, which is about 30 degrees off square-on. Then check that the nearest point is at least 4 cm inside the bullnose and the shadow stays off the bullnose band."
+   },
+   {
+    "id": "F1-cold-sliver-under-base",
+    "box": [
+     252,
+     489,
+     312,
+     503
+    ],
+    "kind": "product",
+    "severity": "major",
+    "what": "A cool white sliver of light sits under the front of the Core's base: L* 76-81, a* +1 to +6, b* -2 to +3 at x 262-290, y 497-501, inside a band of L* 66-70 about 45 px wide (x 258-302, y 492-497). Around it, the base's foot and its reflection are salmon (L* 52-60, a* +24 to +38, b* +31). The light is untinted, LED-coloured: it never passed through the tinted acrylic. The likeliest source is the base's open or clear underside, with the lacquer reflecting the lit white liner inside through the 0.5 mm gap. It was not there when the base stood on the matte book.",
+    "why_it_hurts": "It reads as a light leak, or as the lamp hovering on a line of light, right under the hero product. It undercuts ask (3), 'standing on the drum', and the rule that a Core shows its colour in the light it throws.",
+    "honest_fix": "Model the base's underside to match the real Core (check the product). If the real one has a closed bottom or a foot, give the model an opaque floor under the white liner plus a thin dark foot ring (felt or silicone, about 2 mm, inset about 5 mm) touching at floor_z 0.5200-0.5205. No untinted light can then leave downward, and the lacquer shows only the salmon glow and a dark contact line. If the real Core is genuinely open or clear underneath, keep it and say so. Check it on a 128-spp crop of x 170-390, y 380-520."
+   },
+   {
+    "id": "F3-case-reads-as-soap",
+    "box": [
+     366,
+     404,
+     494,
+     516
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "The 'teal' case reads as a bar of mint soap. Its top measures L* 76, a* -22, b* +25 (hue 132 degrees): mint or pistachio green, not blue-green. It is smooth with faint horizontal streaks and has no leatherette grain. A 1-2 mm flange sticks out around its lower third and reads as a soap-dish lip or a mould line. Its far-left corner touches the base's silhouette in the image (x 366-382, y 404-470). In 3D the gap is about 0-5 mm (from the shot data: the case's far corner is 7.46 cm from the Core's axis, against a 7.5 cm foot radius). It stands beside the Core, 3.6 cm nearer the camera than the Core's axis, not behind-right as ask (1) placed it. With the Core nudged to 1.9507, 1.5205, nothing 15 cm long fits behind-right without touching the foot or the bullnose.",
+    "why_it_hurts": "The only cool note reads as a toiletry. The touching edges are a tangent a photo editor will flag, and they make the case look shoved against the lamp.",
+    "honest_fix": "Make it read as the leatherette clamshell the notes describe. Give it a deep blue-teal base colour (about #1D5A60), roughness about 0.5 and a 0.3-0.5 mm pebble-grain bump, so the Dust light lands it near L* 50-58, hue 185-200 degrees. Replace the flange with a recessed 0.5 mm seam, a slightly domed lid over a flatter base, and softly tapered ends. Open a gap of at least 2 cm (about 25 px) to the base, in one of two ways. (a) Keep the Core and move the case front-right to about (1.990, 1.390), rotation 40: 2.0 cm clear of the foot, everything within r 0.195. (b) Revert the Core's 2 cm nudge to (1.931, 1.5242) and put the case at (2.015, 1.415), rotation 60: 2.2 cm clear, 2.9 cm inside the rim. Option (b) also moves the ball about 20 px left and touches K1."
+   },
+   {
+    "id": "F4-drum-read-and-bottom-crop",
+    "box": [
+     0,
+     584,
+     545,
+     640
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "Coordinator's check: the drum is not pale pink, and its lacquer matches K1's, but K2 shows almost nothing but its lit top. Measured on the visible top (objects, the reflected twin of the lamp and near-blacks excluded): median L* 53.0, a* 27.8, b* 31.9 (hue 49 degrees, copper-terracotta, sRGB #B55D3B to #793215); b* is at least a* over 78% of it. K1's top: L* 55.0, a* 18.8, b* 28.1, so the same lightness, with K2 about 9 a* redder. The side is near-black in both: K2 L* 1-5 (#130603), K1 L* 2.4 (#130706). The previous K2 top was darker: L* 46.5, a* 19.8. The base sitting on the lacquer is part of the cause. Its glow now falls straight on the lacquer and leaves a salmon halo (x 175-380, y 430-500: L* 52-59, a* +36 to +41, #CD634E), plus about +11 L* near the base, where the teal book used to shield it. The 'front side' that reads pale is the roughly 2 cm bullnose, which now carries the lamp's reflection as a cream streak (x 150-345, y 584-616: L* 57-72, #CEBB91), as a gloss round-over under a lamp should. The far-right top and the right side mirror the bright wall 14 cm away (L* 52-70), so the drum's right edge melts into the shadowed wall (only 0-6 L* contrast at x about 540, y 575-640). Only a 25-50 px strip of the near-black side is in frame, and the bright bullnose streak runs parallel to the bottom edge 25-30 px above it, a near-tangent.",
+    "why_it_hurts": "In K1, the dark side is what makes the drum read oxblood. Without it, K2's drum alone reads as a copper-pink gloss table, and next to K1 it looks lighter and pinker. That is a consistency risk, not a physics error.",
+    "honest_fix": "No material change: the lacquer is right. Optional and cheap: tilt down 1 degree (target z 0.783 to about 0.760; the ball moves to about y 286, still near centre). That puts about 60-85 px of near-black side along the bottom, which gives the frame K1's oxblood mass, separates the drum's right edge from the wall and ends the near-tangent at the bottom edge. Lowering the camera instead gains little (about 20 px of side at 1.00 m)."
+   },
+   {
+    "id": "F5-wall-hotspot-over-85",
+    "box": [
+     491,
+     129,
+     581,
+     274
+    ],
+    "kind": "exposure",
+    "severity": "minor",
+    "what": "At -1.2, the wall-ring metric passes (median 69.3, 0% of the ring above L* 85). But the pool's hotspot behind the lamp, about 287 px from the ball's centre and outside the ring, has 8,324 wall pixels above L* 85, peaking at 86.2 at (536, 190). That breaks the stated 'no wall pixel above L* 85'. At -1.5, no wall pixel is above 85 (maximum 84.2) and the ring sits at 65.9.",
+    "why_it_hurts": "It is a slight overshoot of the agreed target in the brightest part of the pool. It is not clipped; it just runs a little hot.",
+    "honest_fix": "Grade the finals at -1.4: wall maximum about 84.9 and ring about 67, both inside the target. Or keep -1.2 if the 85 limit was only ever meant for the ring."
+   },
+   {
+    "id": "F6-wall-caustic-smudge",
+    "box": [
+     486,
+     326,
+     550,
+     366
+    ],
+    "kind": "physics",
+    "severity": "minor",
+    "what": "This is the only blotch on the wall and it is barely visible at viewing size: a soft whitish diagonal smudge with two lobes, delta L* +1.8 and delta b* -2.4 (delta E about 3) against the local wall. It is 6-7 times the wall's residual noise (sd 0.27), and the same spot in the previous K2 shows nothing (delta L* 1.07, delta b* about 0). It is NOT the 1/root-N mottling. It is a single coherent mark, slightly cooler than the wall, sitting where light from the ball reflected off the drum's back bullnose or the new case's rounded glossy end would land, so most likely a reflected caustic, and it will stay at 2048 spp. Elsewhere, no sampling-noise blotches are visible at viewing size: the residual is 0.27-0.36 L* sd on the lit wall and about 0.6-0.9 on the dim upper-left, below what the eye can see.",
+    "why_it_hurts": "Little. It is honest physics and most viewers won't see it, but at 1600 px a sharp eye may read it as a smudge.",
+    "honest_fix": "Leave it, and don't suppress caustics. If it still shows at 2048 spp and is unwanted, the leatherette roughness of about 0.5 proposed in F3 is the likely cure, if the case is the source."
+   }
+  ],
+  "owner_notes_check": "'AD/editorial but lived in': partly met. A tight still life of a Core with a reader's things fits, but the readers (F2) and the case (F3) currently read as toy and soap.\n'Use different color cores': met. Dust is the only lamp here.\n'Hemisphere in a corner above the chair, replace any lamp with a core': no Hemisphere is in frame, and the only lamp is a Core. Both K shot files list hemispheres []. If that note was meant for this reading corner, it has to be met in K1.\n'Light behind the chair, not the primary source': met. The Core is the primary and only light.\n'Same wall art in multiple places': met. No art in frame.\n'That blotchy isn't normal': met. No visible blotches; the one faint mark is a caustic (F6).\n'Fill the shelf spots with records': not applicable, no shelf in frame.\n'Technically possible trumps cool' and 'a bad job at looking real is the worst case': not yet met. The readers (F2), the soap-like case (F3) and the untinted sliver under the base (F1) are the frame's render tells.",
+  "products_check": "CORE (Dust): The ball clips white (accepted). The tinted outer shell reads peach-pink, with a correct green reflection of the case at its lower right. The base glows salmon (refuted last time, not raised). The light it throws is honest: a warm peach pool on the wall, centred where the wall's nearest point to the lamp projects (about 538, 245), and a salmon glow on the lacquer around the base. It is cordless with no cord or dock in view. Sizes check out: the ball measures about 162 mm and the base foot about 155 mm. It stands at floor_z 0.5205 with the ball's centre at about (281.5, 323.5), the frame's vertical centre. Defect: a cold, untinted light sliver under the base (F1), which reads as a leak or as the lamp hovering. No Hemisphere, Tropos or Mantle is in this frame, and none is expected.",
+  "exposure": "Of the three rungs, -1.2 is the right one and is the last critic's pick. Its wall ring median is 69.3, inside the 65-75 target, with 0% of the ring above L* 85; my wall-masked recount matches the coordinator's ladder: 65.9 / 69.3 / 72.5, with 5.6 / 7.2 / 12.2% of the frame above 85. One caveat: at -1.2 the pool's hotspot (x 491-581, y 129-274) reaches L* 86.2, which breaks 'no wall pixel above 85'. -1.5 meets both targets (wall maximum 84.2, ring 65.9) but sits at the bottom of the ring range. -0.9 is too hot (wall maximum 87.9, 12% of the frame above 85). For the finals I'd grade at -1.4: wall maximum about 84.9, ring about 67.",
+  "send_to_owner": "No, not yet. Three cheap fixes first: rebuild or re-pose the readers and move them about 4 cm inward, turned about 30 degrees (F2); close the Core base's underside so no untinted light shows in the lacquer (F1); recolour the case to a deep teal, give it leatherette grain and a recessed seam, and open at least 2 cm to the base (F3). Then run a 128-spp check of x 80-500, y 380-620 before the 2048-spp final. Optional: a 1-degree tilt down to bring in the dark drum side (F4), and grading the finals at -1.4 (F5).",
+  "overall": "The frame is close on light, exposure and placement. The Dust Core is the only and primary light, its pool on the clay wall sits where the geometry puts it, and the drum's shadow on the lower wall is right. The ball is at the frame's vertical centre (about 281.5, 323.5).\n\nThe last critic's asks, one by one:\n(1) A cool object is there, but it renders mint (hue 132 degrees), not blue-green, and reads as a soap bar.\n(2) Met. The drum's rim leaves the left edge about 10 px out, and the lowest wall in frame is at about 0.37 m, above the 0.17 m skirting.\n(3) Met on position and centring, but the cold sliver under the base suggests a gap.\n(4) Not met: the readers are wholly on the lacquer but only about 1-3 cm inside where the bullnose starts, turned only about 10-17 degrees, and they don't read as glasses.\n(5) -1.2 is right on the ring, slightly over 85 at the hotspot.\n\nThe coordinator's drum question: it is not pale pink. The visible top's median is L* 53, a* 28, b* 32 (copper-terracotta), the same lightness as K1's top (L* 55); the side is near-black in both. The base on the lacquer adds a salmon halo, the bullnose carries the lamp's reflection as a cream streak, and the right side mirrors the wall. K2 crops away the dark side that makes K1's drum read oxblood, so on its own it reads as a copper-pink gloss table. That is a framing matter; an optional 1-degree tilt fixes it.\n\nRanked by how much they hurt: the readers, the cold sliver under the base, the soap-like case. All three are cheap now and expensive after a day and a half of finals.\n\nCrops are in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/ (prefix k2T_). The most useful:\n- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2T_findings_annot.png\n- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2T_readers_radii_4x.png\n- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2T_base_footprint_5x.png\n- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2T_base_case_gap_5x.png\n- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2T_k1drum_vs_k2.png\n- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2T_wallstreak_5x_gain6.png"
+ },
+ "skeptic": {
+  "verdicts": [
+   {
+    "id": "F2-readers",
+    "verdict": "confirmed",
+    "reason": "The build problem is real, and the readers are the next thing the eye lands on after the lamp. At 5x and at final scale, two rounded-square fronts lie flat with one straight rod running under both. Identical straight stubs (about 13-18 px) stick out past each end-piece, and there are no hinge barrels or ear bends. At 960 px it reads as square glasses on an axle, which gives the render away beside the product. The turn claim also holds. Rotate -60 against the camera's right vector at -45.3 degrees is 14.7 degrees off square-on, and the stub tips back-project to about 10 degrees. That is short of the 20-30 asked, and the pair lies nearly parallel to the bottom edge. The margin claim is wrong. The shot's camera is level with a vertical shift; I checked that model against the Core's axis (x 282) and the base's front contact (predicted y 497.9, seen at 496-499). The lens glints and their mirror images put the table plane at y about 561 and 570 under the two lenses. The footprint centre lands 0.3 cm from the anchor (1.7778, 1.4111). The nearest rim points are 13.9-15.1 cm from the drum's centre: 4.9-6.1 cm inside where the bullnose starts, and 6.9-8.1 cm inside the outer edge. The critic's 'mesh 4-5 cm forward-left of its anchor' is what a look-at camera model gives; that model puts the anchor 28 px too high. The shadow and reflection at y about 590 lie on the flat top (r about 0.18), not on the bullnose. Fix: rebuild the temples and hinges and turn the pair about 10-15 degrees further (rotate about -70 to -75). Do not move it 4 cm inward. Lying flat, lenses up, is a natural way folded readers land. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2V_readers_5x.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2V_readers_1600scale.png"
+   },
+   {
+    "id": "F1-cold-sliver-under-base",
+    "verdict": "confirmed",
+    "reason": "Real, and stronger than reported. The core of the line is clipped white, not L* 76-81: it reaches L* 98-100 at y 497-498, x 265-290. The whole line is 47 px wide (x 258-305, y 496-501) and neutral to cool (a* about 0, b* -2 to -6), with salmon all round it. It sits exactly where the base's front contact projects (y 497.9). The old K2, with the base on the matte book, shows nothing at its contact (maximum L* 77, salmon above green). The Core's own design drawings show a closed bottom with an inset foot plate: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/v13/tree/spinoffs/barkhorn/companions/ip/core/core-7-bottom.png and core-2-front.png. So untinted light escaping under the base comes from the model, not the product, and the critic's opaque floor plus inset dark foot matches the drawing. At viewing size it reads as a light leak or an LED strip under the hero product, and it undercuts 'standing on the drum'. W1's Ember Core stands on matte wood and shows no such line, so a fix applied only to the K set will not disturb W1 or W2. It is also the likely source of F6. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2V_base_foot_5x.png"
+   },
+   {
+    "id": "F3-case-reads-as-soap",
+    "verdict": "confirmed",
+    "reason": "Colour: the case's top measures L* 77, a* -22, b* +24, hue 131 degrees (sRGB about 165/201/146). That is mint or sage, not blue-green. The case is smooth with faint streaks and has a thin lip sticking out along its bottom; at 960 px it reads as a bar of mint soap or a plastic tin. Gap: only 2-6 px of drum top separates the case from the base's outline at y 440-465. In 3D the case's 15 x 6 cm footprint comes 7.42 cm from the Core's axis against a 7.5 cm foot radius. That is a touch inside the 1 mm clash tolerance, so a sub-millimetre overlap may be hidden behind the base. Placement: 3.6 cm nearer the camera and 11.8 cm right of the Core's axis, as the critic says. One correction to the fix: under the Dust light at 3000 K, the teal book (#3E5F5A, albedo hue 184) rendered at hue 119, a shift of about -65 degrees. The proposed #1D5A60 (albedo hue 208) would land near hue 140-150, a dark green, not the 185-200 predicted. To read blue-green under this light the case needs a bluer albedo (a petrol or denim blue); test it on a crop. Option (a), 2 cm clear of the base, is right. Any change also shows in K1. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2V_case_5x.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2V_case_base_gap_10x.png"
+   },
+   {
+    "id": "F4-drum-read-and-bottom-crop",
+    "verdict": "confirmed",
+    "reason": "On the coordinator's check: the drum is not pale pink, and it is the same lacquer as in K1. By my masks, K2's flat top (objects excluded) has median L* 48.6, a* 24.8, b* 32.2. Without the lamp's reflection and the base's glow it is L* 40.6, a* 27.9, b* 34.2. K1's top (e56/k1, +0.3) is L* 56.3, a* 16.6, b* 29.5. K1's side is L* 4.2, and K2's strip of side along the bottom is L* 1-5. So K2's top is no lighter than K1's, but it is 8-11 a* redder where the base's salmon glow lands on it (L* 52-60, a* +36-41). It reads rosier because the frame holds almost nothing but the lit top. Near-black is 22% of the visible drum in K2, against 81% in K1. The glow, the lamp's reflection and the right side mirroring the wall add to it; the right edge's contrast with the wall is only 0-7 L* at x 541, as the critic says. At the far left, away from the glow, the top reads deep rust-oxblood (L* 25-32, a* +25-28). Beside K1 it reads as the same drum lit from above. Minor, and no material change is needed. The 1-degree tilt is not worth doing as written. With this level, shifted camera, lowering the target 2.3 cm slides the picture up about 41 px, not 24. The ball would go to about y 275, 45 px above centre, and the bottom would gain a 60-100 px near-black band, the black void the last round argued down. Leave the framing. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2V_k1drum2x_vs_k2drum.png"
+   },
+   {
+    "id": "F5-wall-hotspot-over-85",
+    "verdict": "confirmed",
+    "reason": "Reproduced exactly. At -1.2, 8,324 wall pixels (1.8% of the wall) are above L* 85, peaking at 86.2 at (536, 190), all inside the critic's box. At -1.5 the wall maximum is 84.2 and the ring is 65.5-65.9. At -0.9, 8.2% of the wall is above 85. The last critic chose -1.2 because it was the only rung with no wall pixel above 85 on the old render (84.8); the restage broke that. Nothing clips, and no viewer will see 86 against 85, but it is the stated target and the fix costs nothing: the rungs are re-grades of one EXR. The denoiser's darkening shrinks at 2048 samples, which will lift the wall about 1-2 L*. So choose the exposure on the final EXR, keeping the wall maximum at or below 85 and the ring at 65-75 (about -1.4 to -1.6 on this preview), rather than locking in -1.4 now."
+   },
+   {
+    "id": "F6-wall-caustic-smudge",
+    "verdict": "confirmed",
+    "reason": "A real mark, not sampling noise: +1.0-1.5 L*, b* -1.4 to -2.0, a* about 0, against a residual of 0.18-0.23. It is just visible at 2x without enhancement, which is about final scale. The old K2 has nothing at the same wall point (+0.4 L*). The cause is probably not a caustic from the case or the bullnose. It sits on the right-hand wall at z 0.53-0.55, 1-3 cm above the drum top and about 22 cm out from the Core's foot. It is also neutral-cool, like the F1 line. Light from the ball, or reflected off the case, would be peach (or green, bounced off the case). Most likely it is the base's untinted leak skimming across the lacquer. Closing the base's underside (F1) should clear it, and roughening the case probably won't. It will not shrink with more samples. Given the owner's 'blotchy' note, confirm it is gone in the check render. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2V_f6_2x_plain.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2V_f6_stretch6_new_old.png"
+   }
+  ],
+  "missed": [
+   "F1 is understated. The line's core is clipped white (L* 98-100), not L* 76-81, and it is the brightest cool thing under the product. It should be the first of the three fixes.",
+   "F6's wall smudge most likely comes from F1's leak, not from the case or the bullnose. It sits just above the drum top beside the foot, its colour is neutral-cool, and it is absent from the old K2. Expect the F1 fix to clear it.",
+   "F2's margin sub-claim and its 'mesh offset from the anchor' come from a camera-model error: the shot uses a level camera with shift, not a look-at camera. The readers sit on their anchor, 4.9-6.1 cm inside where the bullnose starts. Don't move them; only rebuild and turn them.",
+   "F3's proposed #1D5A60 will render dark green under the Dust light: the hue shift measured on the teal book is about -65 degrees. Choose a bluer albedo and test it on a crop.",
+   "F4's tilt estimate is off. With this camera the shift is about 41 px, not 24, so the ball would go to about y 275, and the bottom would gain a 60-100 px black band."
+  ],
+  "send_to_owner_view": "No, not yet, but it is close and the fixes are cheap. Status of the asks: (2) is met. The camera turned 1.11 degrees right, the drum's outline now sits about 46 px outside the frame, and no skirting line shows. (3) is met. The base's foot lands exactly where floor_z 0.5205 projects, and the ball sits at about (280, 313), just above centre. (4) is met for the margin only: the readers are 4.9-6.1 cm inside the bullnose. They are turned only about 10-15 degrees and don't read cleanly as glasses. (1) is not met: the case reads mint, not blue-green. (5) needs a re-grade at the finals. The drum is not pale pink. It is the same oxblood lacquer as in K1, rosier because K2 shows almost only its lit top and the base's glow on it; change nothing there. Before the owner sees it: (a) Close the Core's underside and add the inset dark foot from the design drawing, in the K set only. That removes the clipped white line and probably the wall smudge. (b) Move the case 2 cm clear of the base, and give it leatherette grain, a recessed seam and a bluer albedo, tested to land blue-green under the Dust light. (c) Rebuild the readers' temples and hinges without the straight stubs, and turn them 10-15 degrees further where they are. Then run a 128-spp check of x 80-500, y 380-620, plus the wall at x 480-560, y 320-370. Because K1 shares these props and its critic is judging the current ones, re-check K1's drum top as well. Don't tilt the camera. Set the final exposure on the 2048-spp EXR so that no wall pixel passes L* 85."
+ }
+}
