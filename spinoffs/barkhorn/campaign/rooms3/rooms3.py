@@ -46,6 +46,18 @@ def box(size, pos, rz=0.0, **mat):
     return {'kind': 'kit', 'shape': 'box', 'size': size, 'position': [pos[0], pos[1], round(pos[2] - size[2] / 2, 5)], 'rotate': [0, 0, rz], **mat}
 
 
+CORE_FEET = os.environ.get('CORE_FEET', '1') == '1'
+FOOT_H = 0.002                                           # the Core stands this much up, on its felt foot (core_foot)
+
+
+def family(hemis=(), cores=()):
+    """(K2 re-preview critic, fix 1) shots._family, every Core on its felt foot: the product's closed bottom."""
+    if not CORE_FEET:
+        return [shots._family(hemis=hemis, cores=cores)]
+    up = [(t, x, y, z + FOOT_H, r) for t, x, y, z, r in cores]
+    return [shots._family(hemis=hemis, cores=up)] + [ext('core_foot', position=[x, y, z]) for t, x, y, z, r in cores]
+
+
 def asset(model, x, y, rz=0.0, z=0.0, scale=1.0):
     return {'kind': 'kit', 'shape': 'asset', 'model': model, 'res': '2k', 'position': [x, y, z], 'rotate': [0, 0, rz], 'scale': scale}
 
@@ -478,7 +490,7 @@ def speakers_room():
     # a Core (Fog, 200 lm, 2700 K) wherever a lamp stood: on the console beside Mantle (it lights the deck's end), on the
     # record wall's top, on the side table, on the low table. The lane's code at LAMPS_ROOT (654afbd7a3).
     P += [ext('lamp_env', env=HEMI_ENV),
-          shots._family(hemis=[('fog', HEMI[0], HEMI[1], HEMI_RIM)],
+          *family(hemis=[('fog', HEMI[0], HEMI[1], HEMI_RIM)],
                         # the owner (06:03, "use different color cores"): each Core its own colour, its own pour and LED
                         # as the lamps code has them; the Hemisphere stays Fog, the reading light
                         cores=[('ember', CORE_CON[0], CORE_CON[1], top + 0.0005, 0.0),     # beside Mantle, with the Tropos
@@ -728,12 +740,12 @@ def corner():
           ext('book_open_down', position=[round(bkw[0], 4), round(bkw[1], 4), rt + 0.5482], rotate=CHAIR_K_RZ + 180.0, tilt=[-4.58, -0.75],
               rz_local=10.0, angle=11.0, size=[0.15, 0.22, 0.024], color='#3E5F5A', soft=True),   # its two edges on the seat: a pose searched on a 1 cm raycast of the model's seat (rests and clash both clear)
           # (K2 final critic, fix 5) turned 25 deg off K2's axis, their nearest point 5 cm inside the bullnose
-          ext('readers', position=[round(sx - 0.11, 4), round(sy - 0.07, 4), DT + 0.0005], rotate=-60.0),
+          ext('readers', position=[round(sx - 0.11, 4), round(sy - 0.07, 4), DT + 0.0005], rotate=-72.0, tilt=25.0),   # (K2 critic, fix 3) folded, standing, leaning back on their temples, 12 deg further turned
           # (K2 final critic, fix 3: with the book gone the frame was all peach and rust) the readers' teal hard case on the
           # drum's back-right in the Core's light, tangent to the rim, 3 cm in from the edge, 9 cm clear of the ball's foot
-          ext('glasses_case', position=[round(sx + 0.12, 4), round(sy - 0.07, 4), DT + 0.0005], rotate=60.0, size=[0.15, 0.06, 0.032]),
+          ext('glasses_case', position=[1.990, 1.390, DT + 0.0005], rotate=40.0, size=[0.15, 0.06, 0.032], color=os.environ.get('CASE_COL', '#3A6A8E')),   # (K2 critic, fix 2) 2 cm+ clear of the base, front-right; a bluer albedo (LCh hue 258) that renders blue-green
           ext('lamp_env', env={'CORE_DOCK': '0'}),                    # round 5: off its dock, as in W1 and W2 (no cord)
-          shots._family(cores=[('dust', round(CORE_K[0], 4), round(CORE_K[1], 4), DT + 0.0005, 0.0)])]   # Dust
+          *family(cores=[('dust', round(CORE_K[0], 4), round(CORE_K[1], 4), DT + 0.0005, 0.0)])]   # Dust, on its felt foot
     # the big-leaved tree behind the Core, in a slim tall glazed pot (K1-06), 15 cm of air behind the drum
     # (20:48, the critic: a different species from W's pachira) Poly Haven's CC0 potted_plant_01 in its terracotta pot, on the
     # boards off the rug; its pebbles mesh dipped 14 mm under the floor, so the soil is a disc at their level

@@ -2256,52 +2256,80 @@ def _ring_prism(bm, cx, cy, ow, oh, rim, z0, z1, r=0.012, n=40):
     return I
 
 
+def _bar_path(bm, pts, w, t, side):
+    """A rectangular bar (`w` wide along `side`, `t` thick) along a polyline `pts` (3-tuples), one block a segment,
+    each a hair longer so the joints close."""
+    S = Vector(side).normalized()
+    for a_, b_ in zip(pts, pts[1:]):
+        A, B = Vector(a_), Vector(b_); d = (B - A); L = d.length; d.normalize()
+        A, B = A - d * 0.0008, B + d * 0.0008
+        n = d.cross(S).normalized(); s_ = n.cross(d).normalized()
+        c = [A - s_ * w / 2 - n * t / 2, B - s_ * w / 2 - n * t / 2, B + s_ * w / 2 - n * t / 2, A + s_ * w / 2 - n * t / 2]
+        c2 = [q + n * t for q in c]
+        _hexbox(bm, [tuple(q) for q in c] + [tuple(q) for q in c2])
+
+
 def readers(bpy, name, p, kit):
-    """Reading glasses in dark acetate, folded and lying lens-up: two rounded rims (`lens` [w, h], 5 mm rims, 5 mm thick),
-    a keyhole bridge, the temples (5 x 4 mm) folded flat under the front, the front resting on them, flat lenses.
-    `position` [x, y, z] the surface under them, `rotate` z (the brow toward -y before turning)."""
-    lw, lh = p.get('lens', [0.050, 0.038]); rim, th, tt = 0.005, 0.005, 0.004
-    gap = 0.016; cxs = (-(gap / 2 + lw / 2), gap / 2 + lw / 2)
-    ac = mat(bpy, name + '-acetate', p.get('color', '#17110D'), 0.2, coat=0.6)
+    """(K2 re-preview critic, fix 3) Reading glasses in black acetate, folded and standing as folded readers land: soft-oval
+    rims (`lens` [w, h], 5 mm faces, 5 mm deep) and a keyhole bridge; end-pieces with hinge barrels; both temples folded
+    flat behind the front, their ear bends turned down; the front leaning back `tilt` deg from upright, its rims' bottoms
+    on the surface, the ear-bend tips on the surface behind. `position` [x, y, z] the surface, `rotate` z (the front faces
+    -y before turning)."""
+    lw, lh = p.get('lens', [0.050, 0.036]); rim, dep = 0.005, 0.005; gap = 0.017
+    tilt = math.radians(p.get('tilt', 25.0))
+    ac = mat(bpy, name + '-acetate', p.get('color', '#16100C'), 0.22, coat=0.6)
     gl = mat(bpy, name + '-lens', '#FFFFFF', 0.03, transmission=1.0, ior=1.5)
-    fb = bmesh.new(); lb = bmesh.new()
-    z0, z1 = tt + 0.0003, tt + 0.0003 + th
+    fb, lb, tb = bmesh.new(), bmesh.new(), bmesh.new()
+    cxs = (-(gap / 2 + lw / 2), gap / 2 + lw / 2); zc = lh / 2                     # built upright: x across, z up, y back
+    n = 48
+    def oval(cx, w, h, k=2.6):                                                       # a soft oval (superellipse)
+        return [(cx + w / 2 * math.copysign(abs(math.cos(2 * math.pi * i / n)) ** (2 / k), math.cos(2 * math.pi * i / n)),
+                 zc + h / 2 * math.copysign(abs(math.sin(2 * math.pi * i / n)) ** (2 / k), math.sin(2 * math.pi * i / n))) for i in range(n)]
     for cx in cxs:
-        I = _ring_prism(fb, cx, 0.0, lw, lh, rim, z0, z1)
-        # the lens: a 2 mm plate seated in the rim's groove (0.3 mm inside its inner face)
-        lv_b = [lb.verts.new((cx + (x - cx) * 1.0 - 0.0, y, z0 + 0.0015)) for x, y in I]
-        lv_t = [lb.verts.new((x, y, z0 + 0.0035)) for x, y in I]
-        cxv = sum(v.co.x for v in lv_b) / len(lv_b)
-        for v in lv_b + lv_t:
-            v.co.x = cxv + (v.co.x - cxv) * 0.985; v.co.y *= 0.985
-        lb.faces.new(lv_b[::-1]); lb.faces.new(lv_t)
-        for k in range(len(I)):
-            j = (k + 1) % len(I); lb.faces.new([lv_b[k], lv_b[j], lv_t[j], lv_t[k]])
-    # the bridge, a low arch between the rims' upper inner corners
-    bx = gap / 2 + rim * 0.6
-    _hexbox(fb, [(-bx, 0.004, z0 + 0.001), (bx, 0.004, z0 + 0.001), (bx, 0.011, z0 + 0.001), (-bx, 0.011, z0 + 0.001),
-                 (-bx, 0.004, z1 - 0.001), (bx, 0.004, z1 - 0.001), (bx, 0.011, z1 - 0.001), (-bx, 0.011, z1 - 0.001)])
-    # the hinges' end pieces, and the temples folded in under the front, crossing a little
-    ex = gap / 2 + lw + 0.003
-    for sg in (-1, 1):
-        _hexbox(fb, [(sg * (ex - 0.006), 0.006, z0 + 0.0005), (sg * ex, 0.006, z0 + 0.0005), (sg * ex, 0.016, z0 + 0.0005), (sg * (ex - 0.006), 0.016, z0 + 0.0005),
-                     (sg * (ex - 0.006), 0.006, z1), (sg * ex, 0.006, z1), (sg * ex, 0.016, z1), (sg * (ex - 0.006), 0.016, z1)])
-    tb = bmesh.new()
-    for sg, yy, ang in ((-1, 0.008, 2.0), (1, 0.001, -3.0)):
-        L = 0.128; a = math.radians(ang)
-        x0 = sg * (ex - 0.003); x1 = x0 - sg * L * math.cos(a); y1 = yy + L * math.sin(a)
-        nx, ny = -(y1 - yy) / L * 0.0025, (x1 - x0) / L * 0.0025 * sg
-        c = [(x0 - nx, yy - ny), (x1 - nx, y1 - ny), (x1 + nx, y1 + ny), (x0 + nx, yy + ny)]
-        if sg < 0:
-            c = c[::-1]
-        z_ = 0.0 if sg < 0 else 0.0
-        _hexbox(tb, [(x, y, z_) for x, y in c] + [(x, y, z_ + tt) for x, y in c])
+        O, I = oval(cx, lw, lh), oval(cx, lw - 2 * rim, lh - 2 * rim)
+        of = [fb.verts.new((x, 0.0, z)) for x, z in O]; ob = [fb.verts.new((x, dep, z)) for x, z in O]
+        inf = [fb.verts.new((x, 0.0, z)) for x, z in I]; ib = [fb.verts.new((x, dep, z)) for x, z in I]
+        for k in range(n):
+            q = (k + 1) % n
+            fb.faces.new([of[k], of[q], ob[q], ob[k]]); fb.faces.new([inf[q], inf[k], ib[k], ib[q]])
+            fb.faces.new([of[q], of[k], inf[k], inf[q]]); fb.faces.new([ob[k], ob[q], ib[q], ib[k]])
+        I2 = oval(cx, lw - 2 * rim + 0.0006, lh - 2 * rim + 0.0006)                  # the lens seated 0.3 mm into the rim
+        lf = [lb.verts.new((x, dep / 2 - 0.001, z)) for x, z in I2]; lbk = [lb.verts.new((x, dep / 2 + 0.001, z)) for x, z in I2]
+        lb.faces.new(lf[::-1]); lb.faces.new(lbk)
+        for k in range(n):
+            q = (k + 1) % n; lb.faces.new([lf[k], lf[q], lbk[q], lbk[k]])
+    # the bridge: a low keyhole arch joining the rims' upper inner sides
+    br = [(-gap / 2 - 0.002, 0.0, zc + 0.006), (-gap / 4, 0.0, zc + 0.010), (gap / 4, 0.0, zc + 0.010), (gap / 2 + 0.002, 0.0, zc + 0.006)]
+    _bar_path(fb, [(x, dep / 2, z) for x, _, z in br], 0.0045, dep - 0.0004, (0, 1, 0))
+    # end-pieces at the rims' outer tops, reaching back to the hinge barrels
+    ex = gap / 2 + lw - 0.001; ze = zc + lh * 0.28
+    for sg_ in (-1, 1):
+        _hexbox(fb, [(sg_ * ex, -0.0002, ze - 0.004), (sg_ * (ex + 0.004), -0.0002, ze - 0.004), (sg_ * (ex + 0.004), 0.010, ze - 0.004), (sg_ * ex, 0.010, ze - 0.004),
+                     (sg_ * ex, -0.0002, ze + 0.004), (sg_ * (ex + 0.004), -0.0002, ze + 0.004), (sg_ * (ex + 0.004), 0.010, ze + 0.004), (sg_ * ex, 0.010, ze + 0.004)])
+        hb = bmesh.ops.create_cone(fb, cap_ends=True, segments=16, radius1=0.0022, radius2=0.0022, depth=0.009)
+        bmesh.ops.translate(fb, verts=hb['verts'], vec=Vector((sg_ * (ex + 0.0005), 0.0095, ze)))
+    # the temples folded in behind the front (the left over the right), straight to the ear bend, which turns down
+    for sg_, yb_ in ((-1, 0.0125), (1, 0.0175)):
+        x0 = sg_ * (ex + 0.0005); x1 = x0 - sg_ * 0.108
+        pts = [(x0, yb_, ze), (x0 - sg_ * 0.010, yb_, ze), (x1, yb_, ze - 0.003)]
+        th_ = -tilt; zt_ = (dep * math.sin(th_) - yb_ * math.sin(th_)) / math.cos(th_)   # the tip lands level with the rims' feet
+        D = ze - 0.003 - zt_ - 0.0018                                               # (less half the bar: its underside on the surface)
+        for k in range(1, 7):                                                        # the ear bend, curving down to the surface
+            a_ = math.radians(15 * k); pts.append((x1 - sg_ * 0.014 * math.sin(a_), yb_, ze - 0.003 - D * (1 - math.cos(a_))))
+        _bar_path(tb, pts, 0.0045, 0.0035, (0, 1, 0))
     for b_ in (fb, tb, lb):
         bmesh.ops.recalc_face_normals(b_, faces=b_.faces[:])
     objs = [obj(bpy, name + '-front', fb, ac, smooth=True), obj(bpy, name + '-temples', tb, ac, smooth=False),
             obj(bpy, name + '-lenses', lb, gl, smooth=True)]
+    # stand them: the front leans back `tilt` about its rims' bottom line; then lift so the lowest point is on the surface
+    R = Matrix.Rotation(-tilt, 4, 'X')
+    for o in objs:
+        o.matrix_world = R @ o.matrix_world
+    bpy.context.view_layer.update()
+    zmin = min((o.matrix_world @ v.co).z for o in objs for v in o.data.vertices)
+    for o in objs:
+        o.matrix_world = Matrix.Translation(Vector((0, 0, -zmin + 0.0002))) @ o.matrix_world
     return _place(objs, tuple(p['position']), p.get('rotate', 0.0))
-
 
 def book_open_down(bpy, name, p, kit):
     """A hardback left open, face down: two halves (cloth board over its page block) sloping from a raised spine at
@@ -2350,12 +2378,52 @@ def book_open_down(bpy, name, p, kit):
 
 
 def glasses_case(bpy, name, p, kit):
-    """(K2 final critic, fix 3) a hard case for the readers in teal leatherette: a rounded capsule `size` [l, w, h] with
-    a fine seam where its lid meets its tray. `position` [x, y, z] the surface under it, `rotate` z."""
-    l, w, h = p.get('size', [0.15, 0.06, 0.032]); r = min(w, h) * 0.45
-    bm = bmesh.new(); _rbox(bm, (l, w, h), (0, 0, h / 2), r, 5)
-    m = mat(bpy, name + '-leather', p.get('color', '#2E6A63'), 0.5, noise_bump=0.35, coat=0.15)
+    """(K2 re-preview critic, fix 2: a bar of mint soap) a hard clamshell for the readers in pebble-grain leatherette: a
+    superellipsoid `size` [l, w, h] with softly tapered ends, a flat foot, a slightly domed lid, a 0.5 mm recessed seam at
+    40 % of its height; a fine pebble bump, roughness 0.5. `position` [x, y, z] the surface under it, `rotate` z."""
+    l, w, h = p.get('size', [0.15, 0.06, 0.032]); a, b, c = l / 2, w / 2, h / 2
+    sg = lambda t, e: math.copysign(abs(t) ** e, t)
+    e1, e2, nu, nv = 0.45, 0.62, 96, 40
+    zs, zf = -c + 0.40 * h, -0.86 * c                    # the seam's height; the flat foot
+    bm = bmesh.new(); rows = []
+    for j in range(nv + 1):
+        et = -math.pi / 2 + math.pi * j / nv; row = []
+        for i in range(nu):
+            om = -math.pi + 2 * math.pi * i / nu
+            x = a * sg(math.cos(et), e1) * sg(math.cos(om), e2); y = b * sg(math.cos(et), e1) * sg(math.sin(om), e2)
+            z = c * sg(math.sin(et), e1)
+            if z > 0:
+                z *= 1.0 + 0.18 * (1 - (x / a) ** 2)     # the lid a little domed
+            z = max(z, zf)
+            g = math.exp(-((z - zs) / 0.0005) ** 2)      # the seam: 0.5 mm in, about 1 mm wide
+            rr = math.hypot(x / a, y / b) or 1.0
+            k = 1 - 0.0005 * g / max(math.hypot(x, y), 1e-4)
+            row.append(bm.verts.new((x * k, y * k, z - zf)))
+        rows.append(row)
+    for j in range(nv):
+        for i in range(nu):
+            bm.faces.new([rows[j][i], rows[j][(i + 1) % nu], rows[j + 1][(i + 1) % nu], rows[j + 1][i]])
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-6)
+    bmesh.ops.holes_fill(bm, edges=bm.edges[:], sides=0)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    m = mat(bpy, name + '-leather', p.get('color', '#3A6A8E'), 0.5, coat=0.1)
+    nt = m.node_tree; bs = nt.nodes['Principled BSDF']                 # pebble grain: Voronoi cells about 1.2 mm
+    tc = nt.nodes.new('ShaderNodeTexCoord'); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'
+    vo.inputs['Scale'].default_value = 800.0; nt.links.new(tc.outputs['Object'], vo.inputs['Vector'])
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.7; bp.inputs['Distance'].default_value = 0.0004
+    nt.links.new(vo.outputs['Distance'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], bs.inputs['Normal'])
     o = obj(bpy, name, bm, m, smooth=True)
-    sb = bmesh.new(); _rbox(sb, (l + 0.0006, w + 0.0006, 0.0012), (0, 0, h * 0.42), r * 0.98, 5)   # the seam, a dark hairline proud by 0.3 mm
-    s_ = obj(bpy, name + '-seam', sb, mat(bpy, name + '-seam', '#1B3B37', 0.7), smooth=True)
-    return _place([o, s_], tuple(p['position']), p.get('rotate', 0.0))
+    return _place([o], tuple(p['position']), p.get('rotate', 0.0))
+
+def core_foot(bpy, name, p, kit):
+    """(K2 re-preview critic, fix 1: an untinted light line under the Core's base, from its open bottom through the 0.2 mm
+    lift) the product's closed bottom (companions/ip/core/core-7-bottom.png): a dark felt foot disc, r 70 mm (5 mm inside
+    the base's 75 mm foot), 2.15 mm thick, under the base; the Core stands 2 mm up on it, so the disc's top is 0.05 mm
+    under the acrylic foot ring and closes the bottom. `position` [x, y, z] the surface under it."""
+    r, h = p.get('r', 0.070), p.get('h', 0.00215)
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=96, radius1=r, radius2=r, depth=h)
+    for v in bm.verts:
+        v.co.z += h / 2
+    o = obj(bpy, name, bm, mat(bpy, name + '-felt', p.get('color', '#151413'), 0.95, noise_bump=0.2), smooth=True)
+    return _place([o], tuple(p['position']), 0.0)
