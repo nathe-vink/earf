@@ -637,7 +637,7 @@ CHAIR_K = (1.01 - 0.055 + _KDX, 1.55)   # (K1 final, fix 3) 5.5 cm camera-left w
 # (the owner, 16 Dec 05:44: "Why is that chair facing the corner creepy") the chair faces OUT of the corner, its front
 # three-quarters to K1's camera (35 deg off its axis), the drum and the Core 23 cm off its left arm's front; 20 cm left of
 # the first try so its rear post clears the pot by 25 px and its front leg the drum by 70 (pick scans)
-CHAIR_K = tuple(json.loads(os.environ.get('K_CHAIR_XY', '[0.90, 1.70]')))
+CHAIR_K = tuple(json.loads(os.environ.get('K_CHAIR_XY', '[0.80, 1.78]')))
 # was      # (20:48) the K chair (Poly Haven's CC0 modern_arm_chair_01): back feet 9 cm short of the rug's back edge
 CHAIR_K_RZ = float(os.environ.get('K_CHAIR_RZ', '-146.0'))   # the model's front is its -y: facing -56 deg in the room; was ARM_RZ - 30 + 14
 _unused_ = 0.0                               # (7b, K1-01) the chair turned 30 deg more, its seat toward the drum
@@ -654,7 +654,7 @@ PLANTER_R, PLANTER_H = 0.17, 0.62   # its bore takes the tree's braided trunks
 RUG_K = (ARM[0] - 0.20 * _S[0] + 0.39 * _F[0], ARM[1] - 0.20 * _S[1] + 0.39 * _F[1])   # (round 7) the Beni's centre, kept for the K2 camera
 # (20:48, the critic's K round: not a Beni) a flatweave squared to the room, its back edge 21 cm in front of the bookcase,
 # its right edge 4 cm short of the drum, the chair's four feet 6 cm or more inside it
-RUGK_X, RUGK_Y = (0.18, 1.48), (0.97, 2.36)   # (the owner's 05:44 note) under the turned chair, its four feet 4 cm or more inside
+RUGK_X, RUGK_Y = (0.18, 1.48), (1.03, 2.42)   # (the owner's 05:44 note) under the turned chair, its four feet 4 cm or more inside
 BOOKCASE = {'x0': -0.40, 'x1': 1.06, 'd': 0.30, 'h': 0.78}
 
 
@@ -686,7 +686,8 @@ def corner():
     # editorial: a framed abstract (its own, an open ink circle) hung over the bookcase
     # (round 7, K1-07) the enso 8 cm lower; (K1-14) the branches in a heavier glazed stoneware jug (24 cm, its bore 26 mm),
     # their tips clear of the frame (x 0.55)
-    jug = (0.93, yb - 0.012 - 0.075); JH = 0.24            # (14:19) 11 cm right, clear of the frame
+    jug = (0.99, yb - 0.012 - 0.075); JH = 0.24   # (K1 restage) 6 cm right, off the turned backrest's shoulder; was 0.93
+    _j_ = 0            # (14:19) 11 cm right, clear of the frame
     # (16:22, the owner) a woven panel on an oak rod, indigo and teal on an undyed ground, fringed: K's cool counterpoint
     P += [ext('textile_panel', image='textile-k.jpg', bump='textile-k_h.png', size=[0.50, 0.33], position=[0.45, yb - 0.0005, 1.51],   # (K1 final, fix 4) a 50 x 33 cm piece and a 4.5 cm fringe: 37.5 cm below the rod
                 # (F6) 50 cm, its 5 cm fringe 15 cm above the bookcase
