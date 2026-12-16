@@ -149,6 +149,10 @@ RUG_X, RUG_Y, RUG_TOP = (-2.0915, 1.75), (-1.88, 1.536), 0.0005 + RUG_T   # (cla
 # (round 7, W1-17) the credenza wholly on the boards; (7b, W1-04) the rug's far edge 25 cm further back, a band of
 # oak between it and the plinth
 # (x -2.1065 since it came off the skirting) and its fringe (4.4 cm) 5 mm short of the right Tropos' foot (y 2.0256)
+SHEER_L_DY = float(os.environ.get('SHEER_L_DY', '0.20'))   # (W2 final 19:03, blocker 1) the left sheer's stack and the rod's left end 20 cm toward the window
+SOFA_V2 = os.environ.get('SOFA_V2', '1') == '1'
+THROW_SIDE = int(os.environ.get('THROW_SIDE', '-1'))       # (W2 final 19:03, major 3) on test: +1 the other arm
+PACH_RZ = float(os.environ.get('PACH_RZ', '0'))            # (W2 final 19:03, F3) on test
 SOFA_E = dict(w=2.3, d=0.98, base=0.16, seat=0.38, back=0.68, back_d=0.25)   # the boucle sofa (its own builder)
 # (the coordinator, 02:44: at (0.85, -0.12) W2 drew the ball as an egg, 1.18) Acid-alone W1 tests at 32 spp: the disc in the
 # right cabinet shows for x <= 0.40 (0.00, 0.20, 0.30, 0.40 at y -0.16/-0.12; 0.40 at -0.24 too), a sliver at (0.45, -0.16),
@@ -445,11 +449,11 @@ def speakers_room():
     # (the clash audit, 15 Dec: the cushions press 6-9 mm into the seat and back modules' crowns: upholstery compressing,
     # the coordinator's rule, so sofa, cushions and book are `soft` and listed as soft contacts up to 10 mm)
     seat_z = RUG_TOP + E_['seat'] - 0.012; back_y = sy - (E_['d'] / 2 - E_['back_d']); back_top = RUG_TOP + E_['back'] - 0.08
-    P += [ext('boucle_sofa', position=[sx, sy], rotate=180, z=RUG_TOP, seed=5, sat=1, color='#E3D8C6', soft=True, **E_)]
+    P += [ext('boucle_sofa', position=[sx, sy], rotate=180, z=RUG_TOP, seed=5, sat=1, color='#E3D8C6', soft=True, v2=SOFA_V2, **E_)]   # (W2 final 19:03, blocker 2) v2: displaced nubs, sheen, crowns, a dent
     # (W2 final critic, fix 8) the crushed third cushion (sx + 0.18) was cut by W2's left edge (u -166..22): removed; the
     # sofa is behind W1's camera, so only W2 changes
     for (cx_, w_, t_, tilt, rz, col, dy) in ((sx + 0.78, 0.50, 0.16, 74, 7, '#B9AE98', 0.0), (sx - 0.70, 0.46, 0.15, 71, -10, '#8E8A7C', 0.0)):
-        P.append(ext('cushion', color=col, size=[w_, w_, t_], rotate=[tilt, 0, 180 + rz], soft=True,
+        P.append(ext('cushion', color=col, size=[w_, w_, t_], rotate=[tilt, 0, 180 + rz], soft=True, feather=(0.35 if SOFA_V2 else 0.0), seed=int(abs(rz)),
                      position=lean_cushion(cx_, w_, w_, t_, tilt, rz, back_y + dy, seat_z, back_top)))
     # a book left open on the seat's front, where it barely dips
     P += [ext('open_book', position=[sx + 0.767, sy + E_['d'] / 2 - 0.16, RUG_TOP + E_['seat'] - 0.004], rotate=172, color='#5A4636', size=[0.16, 0.23, 0.014], soft=True)]
@@ -478,11 +482,12 @@ def speakers_room():
           # the throw half off its arm (the round member, its top 0.56), hanging outside: (round 7) a heavier herringbone
           # wool with a rolled hem, over the arm away from the left Tropos (clear of its woofer and port)
           ext('arm_throw', position=[CHAIR_W[0], CHAIR_W[1], RUG_TOP], rotate=CHAIR_RZ, x_in=0.25, x_out=0.33, top=0.56 + 0.0035, r=0.03,
-              drop=0.36, length=0.34, y0=-0.03, color='#CDBFA4', seed=9, gather=0.006, t=0.009, hem=0.006, side=-1,
+              drop=0.36, length=0.34, y0=-0.03, color='#CDBFA4', seed=9, gather=0.006, t=0.009, hem=0.006, side=THROW_SIDE,
               weave='poly_wool_herringbone', uv=(1.2, 1.2))]
     # editorial: one tall tree in a matte stone planter by the window (the other pots gone)
     P += [ext('stone_planter', position=[-1.67, -1.00, RUG_TOP], r_top=0.24, r_bot=0.20, h=0.46),
-          ext('asset_part', model='pachira_aquatica_01', keep=[6, 7], position=[-1.67, -1.00, RUG_TOP + 0.43], scale=1.0, rotate=0, subsurf=2)]
+          ext('asset_part', model='pachira_aquatica_01', keep=[6, 7], position=[-1.67, -1.00, RUG_TOP + 0.43], scale=1.0, rotate=PACH_RZ, subsurf=2,
+              **({'cull': json.loads(os.environ['PACH_CULL'])} if os.environ.get('PACH_CULL') else {}))]
     # signs of use: the low LP stack on the rug by the credenza, art books on the floor by the built-in
     # (round 7b: the floor stack was cut by W1's bottom edge) out
     # round 5, the owner: the lamps as the family's own. The Hemisphere (Fog, the live build: top A without the lock, the
@@ -550,11 +555,11 @@ def speakers_room():
           # editorial: linen sheers to the floor, fuller (12 folds), on a slim rod just above them
           # (round 7b, W2-02: 12 regular 3 cm folds read as a vertical blind) real sheers: irregular 8-15 cm folds, 6-10 cm
           # deep, pinched at the heading, 2.2x fullness, a 1.5 cm break on the boards, sheer
-          ext('sheer', x=X0 + 0.09, y0=WINDOW['along'] - 0.78 - 0.275, y1=WINDOW['along'] - 0.78 + 0.275, top=2.8585, seed=21, fullness=2.2,     # its top 1.5 mm lower: the rings' feet
+          ext('sheer', x=X0 + 0.09, y0=WINDOW['along'] - 0.78 - 0.275 + SHEER_L_DY, y1=WINDOW['along'] - 0.78 + 0.275 + SHEER_L_DY, top=2.8585, seed=21, fullness=2.2,     # its top 1.5 mm lower: the rings' feet
                   v2=True, fan=0.20, fan_anchor=1.0, heading=0.07, slub=True, rings=2.86 + 0.015, stop_x=RUG_X[0] - 0.009, **{'break': [0.02, 0.04]}),
           ext('sheer', x=X0 + 0.09, y0=WINDOW['along'] + 0.78 - 0.275, y1=WINDOW['along'] + 0.78 + 0.275, top=2.8585, seed=22, fullness=2.2,     # its top 1.5 mm lower: the rings' feet
                   v2=True, fan=0.20, fan_anchor=0.0, heading=0.07, slub=True, rings=2.86 + 0.015, stop_x=RUG_X[0] - 0.009, **{'break': [0.02, 0.04]})]
-    P += rod('left', X0 + 0.09, WINDOW['along'] - 0.78 - 0.33, WINDOW['along'] + 0.78 + 0.33, 2.86)
+    P += rod('left', X0 + 0.09, WINDOW['along'] - 0.78 - 0.33 + SHEER_L_DY, WINDOW['along'] + 0.78 + 0.33, 2.86)
     P.append(ext('floor_finish', match='oak_wood_planks', floor_lin=0.09, coat=0.25, coat_rough=0.4))   # a soft satin
     s['sky'] = dict(SKY_BLUE)
     # the house's light model for the finals (clamp 0, both caustics, filter_glossy 0, 32 bounces), path guiding, adaptive

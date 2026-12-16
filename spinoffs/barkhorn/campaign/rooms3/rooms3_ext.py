@@ -168,6 +168,19 @@ def asset_part(bpy, name, p, kit):
             if o.type == 'MESH' and p.get('subsurf_match', 'leaves') in o.name.lower():
                 m = o.modifiers.new('smooth', 'SUBSURF'); m.levels = m.render_levels = p['subsurf']
                 print('ASSET_PART subsurf', o.name, len(o.data.polygons))
+    cu = p.get('cull')                      # (W2 final critic 19:03, F3) leaves removed: {'above': z} or {'spheres': [[x, y, z, r], ...]}
+    if cu:
+        bpy.context.view_layer.update()
+        for o in [c for k in keep for c in [k] + list(k.children_recursive)]:
+            if o.type != 'MESH' or 'leaves' not in o.name.lower():
+                continue
+            bm = bmesh.new(); bm.from_mesh(o.data); M = o.matrix_world; gone = []
+            for f_ in bm.faces:
+                c_ = M @ f_.calc_center_median()
+                if ('above' in cu and c_.z > cu['above']) or any((c_ - Vector(s_[:3])).length < s_[3] for s_ in cu.get('spheres', [])):
+                    gone.append(f_)
+            bmesh.ops.delete(bm, geom=gone, context='FACES'); bm.to_mesh(o.data); bm.free()
+            print('ASSET_PART cull', o.name, len(gone), 'faces')
     return [root] + [c for o in keep for c in [o] + list(o.children_recursive)]
 
 
@@ -363,10 +376,23 @@ def cushion(bpy, name, p, kit):
     w, h, t = p.get('size', [0.45, 0.45, 0.14])
     bm = bmesh.new(); r = bmesh.ops.create_cube(bm, size=1.0)
     bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=8, use_grid_fill=True)
+    fe = p.get('feather', 0.0)                 # (W2 final critic 19:03) fuller, feather-filled, soft creases toward the corners
+    if fe:
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=2, use_grid_fill=True)
+    rc = random.Random(p.get('seed', 3))
+    ph = [rc.uniform(0, 6.283) for _ in range(4)]
     for v in bm.verts:
         x, y, z = v.co.x * 2, v.co.y * 2, v.co.z * 2                     # -1..1
         puff = (1 - x * x) * (1 - y * y)
-        v.co = Vector((x * w / 2 * (1 - 0.08 * (1 - y * y)), y * h / 2 * (1 - 0.08 * (1 - x * x)), z * t / 2 * (0.25 + 0.75 * puff)))
+        if fe:
+            puff = puff ** 0.6                                          # a rounder, fuller belly
+        X_, Y_ = x * w / 2 * (1 - 0.08 * (1 - y * y)), y * h / 2 * (1 - 0.08 * (1 - x * x))
+        Z_ = z * t / 2 * (0.25 + 0.75 * puff)
+        if fe:                                                          # creases radiating into each corner
+            cn = (abs(x) * abs(y)) ** 2
+            ang = math.atan2(y, x); q_ = (0 if x > 0 else 1) + (0 if y > 0 else 2)
+            Z_ += math.copysign(1, z) * fe * t * cn * math.sin(7 * ang + ph[q_]) * 0.5
+        v.co = Vector((X_, Y_, Z_))
     uv = bm.loops.layers.uv.verify()
     for f in bm.faces:
         for l in f.loops:
@@ -1530,6 +1556,10 @@ def boucle_sofa(bpy, name, p, kit):
     fab = mat(bpy, name + '-boucle', p.get('color', '#E3D8C6'), 0.95, bump_img=os.path.join(tex, 'wool_boucle_disp_2k.png'), bump=0.7,
               uv_scale=(4.0, 4.0), sheen=0.45)
     _boucle_nubs(fab)
+    v2 = p.get('v2', False)                    # (W2 final critic 19:03, blocker 2: still foam) displaced nubs, sheen, crowns, a dent
+    if v2:
+        bs_ = next(n_ for n_ in fab.node_tree.nodes if n_.type == 'BSDF_PRINCIPLED')
+        bs_.inputs['Sheen Weight'].default_value = 0.9; bs_.inputs['Sheen Roughness'].default_value = 0.55
     objs = []
     bm = bmesh.new(); _rbox(bm, (W, D, base), (0, 0, base / 2), 0.05, 4); _box_uv(bm, 1.0)
     objs.append(obj(bpy, name + '-plinth', bm, fab))
@@ -1539,10 +1569,18 @@ def boucle_sofa(bpy, name, p, kit):
         bm = bmesh.new(); sd = D - bd - g
         _rbox(bm, (mw - g, sd, st - base), (cx, -D / 2 + sd / 2, base + (st - base) / 2), 0.07, 5)
         sag = 0.012 + (0.012 if k == p.get('sat', 1) else 0.0) * rnd.uniform(0.8, 1.2)
+        if v2:                                               # rows enough for the crown and the dent
+            bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if (e.verts[0].co - e.verts[1].co).length > 0.05], cuts=10, use_grid_fill=True)
+        crown = rnd.uniform(-0.008, 0.010) if v2 else 0.0        # (v2) each module's crown a little different
+        dx_, dy_ = rnd.uniform(-0.12, 0.12), rnd.uniform(-0.05, 0.05)
         for v in bm.verts:                                   # a soft dip in the seat's top, deepest at its middle
             if v.co.z > st - 0.03:
                 u = (v.co.x - cx) / (mw / 2); q = (v.co.y + D / 2 - sd / 2) / (sd / 2)
-                v.co.z -= sag * max(0.0, 1 - u * u) * max(0.0, 1 - q * q)
+                bell = max(0.0, 1 - u * u) * max(0.0, 1 - q * q)
+                v.co.z -= sag * bell - crown * bell
+                if v2 and k == p.get('sat', 1):              # one sitting dent, off centre toward the front
+                    r2 = ((v.co.x - cx - dx_) ** 2 + (v.co.y - (-D / 2 + sd * 0.42 + dy_)) ** 2) / 0.16 ** 2
+                    v.co.z -= 0.022 * math.exp(-r2)
         _box_uv(bm, 1.0); objs.append(obj(bpy, f'{name}-seat{k}', bm, fab))
         bm = bmesh.new()
         _rbox(bm, (mw - g, bd, bt - base), (cx, D / 2 - bd / 2, base + (bt - base) / 2), 0.08, 5)
@@ -1559,7 +1597,25 @@ def boucle_sofa(bpy, name, p, kit):
         c8 = crest(0.08)
         _tube_uv(bm, uvl, [(cx - hx + c8, D / 2 - bd + c8 - 0.001, bt - c8), (cx + hx - c8, D / 2 - bd + c8 - 0.001, bt - c8)], rw, (0, 0, 1), sides=8)
         objs.append(obj(bpy, f'{name}-welt{k}', bm, fab))
+    if v2:
+        _boucle_displace(bpy, name, [o for o in objs if '-welt' not in o.name], p.get('nub', [0.018, 0.0035, 0.008, 0.0015]))
     return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
+
+
+def _boucle_displace(bpy, name, objs, nub):
+    """(v2) real boucle relief: a simple subdivision down to about 6 mm, then nubs clustered 1.5-2.5 cm (Voronoi, `nub`[0]
+    cells, `nub`[1] high) over 6-10 mm loops (clouds, `nub`[2], `nub`[3] high), displaced about the surface (mid 0.5)."""
+    tv = bpy.data.textures.new(name + '-nubs', 'VORONOI'); tv.noise_scale = nub[0]; tv.distance_metric = 'DISTANCE'
+    tv.weight_1 = 1.0; tv.weight_2 = 0.0; tv.noise_intensity = 1.0
+    tc = bpy.data.textures.new(name + '-loops', 'CLOUDS'); tc.noise_scale = nub[2]; tc.noise_depth = 2; tc.noise_basis = 'BLENDER_ORIGINAL'
+    for o in objs:
+        me = o.data
+        mx = max(((me.vertices[e.vertices[0]].co - me.vertices[e.vertices[1]].co).length for e in me.edges), default=0.01)
+        lv = max(0, min(6, math.ceil(math.log2(max(mx, 1e-3) / 0.006))))
+        if lv:
+            sm = o.modifiers.new('fine', 'SUBSURF'); sm.subdivision_type = 'SIMPLE'; sm.levels = lv; sm.render_levels = lv
+        for tex, st_ in ((tv, nub[1]), (tc, nub[3])):
+            dm = o.modifiers.new('boucle', 'DISPLACE'); dm.texture = tex; dm.texture_coords = 'GLOBAL'; dm.strength = st_; dm.mid_level = 0.5
 
 
 def oak_lounge(bpy, name, p, kit):
