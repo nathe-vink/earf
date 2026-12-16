@@ -635,8 +635,9 @@ CORE_K = (STAND[0] + 0.035 * _S[0] - 0.05 * _F[0] + 0.0197, STAND[1] + 0.035 * _
 _KDX = float(os.environ.get('K_CHAIR_DX', '-0.015'))
 CHAIR_K = (1.01 - 0.055 + _KDX, 1.55)   # (K1 final, fix 3) 5.5 cm camera-left with the rug, off the planter
 # (the owner, 16 Dec 05:44: "Why is that chair facing the corner creepy") the chair faces OUT of the corner, its front
-# three-quarters to K1's camera (35 deg off its axis), the drum and the Core just ahead of its left arm
-CHAIR_K = tuple(json.loads(os.environ.get('K_CHAIR_XY', '[1.10, 1.675]')))
+# three-quarters to K1's camera (35 deg off its axis), the drum and the Core 23 cm off its left arm's front; 20 cm left of
+# the first try so its rear post clears the pot by 25 px and its front leg the drum by 70 (pick scans)
+CHAIR_K = tuple(json.loads(os.environ.get('K_CHAIR_XY', '[0.90, 1.70]')))
 # was      # (20:48) the K chair (Poly Haven's CC0 modern_arm_chair_01): back feet 9 cm short of the rug's back edge
 CHAIR_K_RZ = float(os.environ.get('K_CHAIR_RZ', '-146.0'))   # the model's front is its -y: facing -56 deg in the room; was ARM_RZ - 30 + 14
 _unused_ = 0.0                               # (7b, K1-01) the chair turned 30 deg more, its seat toward the drum
@@ -653,7 +654,7 @@ PLANTER_R, PLANTER_H = 0.17, 0.62   # its bore takes the tree's braided trunks
 RUG_K = (ARM[0] - 0.20 * _S[0] + 0.39 * _F[0], ARM[1] - 0.20 * _S[1] + 0.39 * _F[1])   # (round 7) the Beni's centre, kept for the K2 camera
 # (20:48, the critic's K round: not a Beni) a flatweave squared to the room, its back edge 21 cm in front of the bookcase,
 # its right edge 4 cm short of the drum, the chair's four feet 6 cm or more inside it
-RUGK_X, RUGK_Y = (0.36, 1.66), (0.93, 2.32)   # (the owner's 05:44 note) under the turned chair, its four feet 4 cm or more inside, 8 mm short of the drum
+RUGK_X, RUGK_Y = (0.18, 1.48), (0.97, 2.36)   # (the owner's 05:44 note) under the turned chair, its four feet 4 cm or more inside
 BOOKCASE = {'x0': -0.40, 'x1': 1.06, 'd': 0.30, 'h': 0.78}
 
 
