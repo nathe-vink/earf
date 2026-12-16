@@ -138,7 +138,10 @@ RUG_X, RUG_Y, RUG_TOP = (-2.0915, 1.75), (-1.88, 1.536), 0.0005 + RUG_T   # (cla
 # oak between it and the plinth
 # (x -2.1065 since it came off the skirting) and its fringe (4.4 cm) 5 mm short of the right Tropos' foot (y 2.0256)
 SOFA_E = dict(w=2.3, d=0.98, base=0.16, seat=0.38, back=0.68, back_d=0.25)   # the boucle sofa (its own builder)
-ACID_XY = tuple(json.loads(os.environ.get('ACID_XY', '[0.85, -0.12]')))   # the Acid Core on the travertine table (model x, y)
+# (the coordinator, 02:44: at (0.85, -0.12) W2 drew the ball as an egg, 1.18) Acid-alone W1 tests at 32 spp: the disc in the
+# right cabinet shows for x <= 0.40 (0.00, 0.20, 0.30, 0.40 at y -0.16/-0.12; 0.40 at -0.24 too), a sliver at (0.45, -0.16),
+# none at (0.45, -0.22), (0.50, -0.16), (0.60, -0.12); (0.50, -0.16) is the nearest to W2's axis without it
+ACID_XY = tuple(json.loads(os.environ.get('ACID_XY', '[0.50, -0.16]')))   # the Acid Core on the travertine table (model x, y)
 TABLE_E = (0.45, 0.02, 0.34)                            # the travertine block: centre, height (1.10 x 0.62)
 LAMP_TABLE = (-1.62, -1.63)                             # the first woven lamp's side table, by the window
 FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp at the sofa's right end (out of W1's frame)
@@ -443,12 +446,13 @@ def speakers_room():
           # (round 7, W2-06/17/10) re-laid: the Acid Core on the far half (about (0.15, 0.10), 20 deg off W2's axis, so the
           # ball draws round and its reflection drops behind the rail); three books of different formats at the near
           # right; the bowl and the cup, its handle to the camera, at the near left; nothing in front of or under the Core
-          ext('art_books', position=[tx + 0.15, ty + 0.03, T + 0.0005], count=3, rotate=12, seed=31,   # (W2 final critic, fix 6) three different books
+          ext('art_books', position=[tx - 0.30, ty + 0.10, T + 0.0005], count=3, rotate=12, seed=31,   # (Acid move) to the far half   # (W2 final critic, fix 6) three different books
               books=[{'w': 0.31, 'd': 0.24, 't': 0.030, 'pages': '#F4F1EA'}, {'w': 0.27, 'd': 0.21, 't': 0.020, 'pages': '#E6D9BE', 'rz': 180.0, 'band': '#B8A06A'},
                      {'w': 0.22, 'd': 0.15, 't': 0.040, 'pages': '#BFB8AC'}],   # (W2 check: the near edge was cut by the frame)
               colors=['#2B2F38', '#C9B48A', '#6E4B3A']),
-          ext('bowl', position=[tx - 0.15, ty - 0.15, T + 0.0005], r=0.11, h=0.07),
-          ext('mug', position=[tx + 0.02, ty - 0.20, T + 0.0005], fill=0.06, rotate=120, color='#D6CCBA')]
+          # (Acid move) the bowl behind the Core's right in W2, overlapping the books there (no tangents); the mug on the books
+          ext('bowl', position=[tx + 0.01, ty + 0.13, T + 0.0005], r=0.11, h=0.07),
+          ext('mug', position=[tx - 0.28, ty + 0.10, T + 0.0005 + 0.0918], fill=0.06, rotate=120, color='#D6CCBA')]
     # the side table by the window (its Core below; round 5, the owner: every lamp a Core)
     lx, ly = LAMP_TABLE
     P += [asset('side_table_01', lx, ly, 10.0, RUG_TOP + 0.0024),     # (the clash audit) its feet are 2.4 mm below its origin
