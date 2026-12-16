@@ -1297,7 +1297,13 @@ def amp(bpy, name, p, kit):
         dark = mat(bpy, name + '-bezel', '#141312', 0.35)
         # (W1 final critic, fix 5: the faces read cold, flat L* 89) a printed scale (make_art.vu_scale), a warm incandescent
         # backlight (~2300 K, so it stays warm under the frame's 3000 K balance) at a quarter of the old strength, a glass front
-        face = mat(bpy, name + '-vu', image=os.path.join(TEX, 'vu-scale.jpg'), rough=0.5, emission='#FF9B45', strength=0.045)
+        face = mat(bpy, name + '-vu', image=os.path.join(TEX, 'vu-scale.jpg'), rough=0.5, emission='#FF9B45', strength=p.get('vu_strength', 0.045))
+        # (the coordinator, 01:09) a backlit dial's ink blocks the light: the emission is the printed scale times the warm tint
+        nt_ = face.node_tree; bs_ = next(n for n in nt_.nodes if n.type == 'BSDF_PRINCIPLED')
+        ti_ = next(n for n in nt_.nodes if n.type == 'TEX_IMAGE')
+        mx_m = nt_.nodes.new('ShaderNodeMix'); mx_m.data_type = 'RGBA'; mx_m.blend_type = 'MULTIPLY'; mx_m.inputs['Factor'].default_value = 1.0
+        mx_m.inputs['B'].default_value = (1.0, 0.33, 0.06, 1.0)                 # ~2300 K (linear)
+        nt_.links.new(ti_.outputs['Color'], mx_m.inputs['A']); nt_.links.new(mx_m.outputs['Result'], bs_.inputs['Emission Color'])
         vglass = mat(bpy, name + '-vuglass', '#FFFFFF', 0.06, transmission=1.0, ior=1.5)
         ndl = mat(bpy, name + '-needle', '#1A1412', 0.4)
         zc = feet_z + H * 0.55
@@ -1314,10 +1320,23 @@ def amp(bpy, name, p, kit):
                 fq.normal_flip()
             objs.append(obj(bpy, f'{name}-vu{mx_:+.3f}', bm, face, smooth=False))
             bm = bmesh.new(); _rbox(bm, (0.0007, 0.0006, 0.022), (0, 0, 0.011), 0.0, 1)
-            bm.transform(Matrix.Translation(Vector((mx_, -D / 2 - 0.0090 - 0.0006, zc - 0.012))) @ Matrix.Rotation(math.radians(38), 4, 'Y'))
+            ang_ = 8.0 if mx_ < 0 else 12.0                 # (01:09) a record playing: near 0 VU (60 % across), left and right apart
+            bm.transform(Matrix.Translation(Vector((mx_, -D / 2 - 0.0090 - 0.0006, zc - 0.012))) @ Matrix.Rotation(math.radians(ang_), 4, 'Y'))
             objs.append(obj(bpy, f'{name}-needle{mx_:+.3f}', bm, ndl, smooth=False))
-            bm = bmesh.new(); _rbox(bm, (0.046, 0.0006, 0.030), (mx_, -D / 2 - 0.0102, zc), 0.0, 1)    # the glass, just ahead of the needle
+            # the glass 0.3 mm ahead of the needle (its front at -0.0099), seated in a pocket on the bezel: four walls its
+            # edges touch, from the bezel's face (-0.009) to a 1 mm lip over the glass's front edge
+            gy0, gy1 = -D / 2 - 0.0102, -D / 2 - 0.0108
+            bm = bmesh.new(); _rbox(bm, (0.046, gy0 - gy1, 0.030), (mx_, (gy0 + gy1) / 2, zc), 0.0, 1)
             objs.append(obj(bpy, f'{name}-vuglass{mx_:+.3f}', bm, vglass, smooth=False))
+            ya, yb_ = -D / 2 - 0.0090, -D / 2 - 0.0112; yl = (ya + yb_) / 2; dl = ya - yb_
+            bm = bmesh.new()
+            for (cx_, cz_, sx_, sz_) in ((mx_, zc + 0.0155, 0.048, 0.001), (mx_, zc - 0.0155, 0.048, 0.001),
+                                         (mx_ + 0.0235, zc, 0.001, 0.030), (mx_ - 0.0235, zc, 0.001, 0.030)):
+                _rbox(bm, (sx_, dl, sz_), (cx_, yl, cz_), 0.0, 1)                                   # the pocket's walls
+            for (cx_, cz_, sx_, sz_) in ((mx_, zc + 0.0145, 0.046, 0.001), (mx_, zc - 0.0145, 0.046, 0.001),
+                                         (mx_ + 0.0225, zc, 0.001, 0.028), (mx_ - 0.0225, zc, 0.001, 0.028)):
+                _rbox(bm, (sx_, 0.0004, sz_), (cx_, gy1 - 0.0002, cz_), 0.0, 1)                     # the lip on the glass's front edge
+            objs.append(obj(bpy, f'{name}-vulip{mx_:+.3f}', bm, dark, smooth=False))
         bm = bmesh.new()
         for k in range(9):                  # ventilation slots over the output stage
             _rbox(bm, (0.004, 0.11, 0.0006), (0.02 + k * 0.012, 0.04, feet_z + H + 0.0003 + 0.0003), 0.0, 1)
