@@ -256,10 +256,10 @@ def _cube_wall():
     # (16:43, the coordinator's default: the bay holds records, not a glowing niche) spine-out LPs either side of the Haze
     # Core, leaning a little onto each stile, their spines 2 cm in from the shelf's front, so its light rakes across them
     zs = z0 + 3 * CELL + 0.0005 + 0.003 * math.sin(math.radians(3)); l3 = math.radians(3); r3 = 14 * (0.0035 / math.cos(l3) + 0.0008) + 0.0035 * math.cos(l3) + 0.315 * math.sin(l3)
-    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=54, plain={'0': os.environ.get('HAZE_END', '#8E7656')},   # (W1 critic, fix 1; check b: 40 % read as a pale slab) the jacket facing the ball: dark kraft, ~25 %
+    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=54, plain={'0': os.environ.get('HAZE_END', '#6E5C46')},   # (W1 critic, fix 1; check b: 40 % read as a pale slab, 25 % L* 70) the jacket facing the ball: dark kraft, ~15 %: L* 63
                    spines=['#2B2A28', '#6E5A44', '#1F2A33', '#8A7A62', '#3A2E2A', '#C9BFA9', '#4B5A55', '#2E2B30', '#7A4E3A', '#1C1C1E', '#9A8F7A', '#36404A', '#5A4636', '#232323'], rotate=180.0,
                    start=[x0 + t / 2 + 0.0003 + r3, yf + 0.02 + 0.315, zs]))
-    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=55, plain={'0': os.environ.get('HAZE_END', '#8E7656')},   # (W1 critic, fix 1; check b: 40 % read as a pale slab) the jacket facing the ball: dark kraft, ~25 %
+    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=55, plain={'0': os.environ.get('HAZE_END', '#6E5C46')},   # (W1 critic, fix 1; check b: 40 % read as a pale slab, 25 % L* 70) the jacket facing the ball: dark kraft, ~15 %: L* 63
                    spines=['#3A2E2A', '#9A8F7A', '#1C1C1E', '#5A4636', '#2B2A28', '#36404A', '#7A4E3A', '#C9BFA9', '#1F2A33', '#232323', '#6E5A44', '#4B5A55', '#8A7A62', '#2E2B30'], rotate=0.0,
                    start=[x0 + CELL - t / 2 - 0.0003 - r3, yf + 0.02, zs]))
     # the top row: books. (round 7, W1-09: lived in, not staged) two bays of books laid flat with a thing on top (a small
@@ -391,7 +391,7 @@ def speakers_room():
         box([0.455, 0.018, hin - 0.001], [0.19 - 0.2275, yfr + 0.020 + 0.009, 0.10 + hin / 2], **WALNUT),
         ext('sleeves', count=36, start=[0.215, cy - 0.16, 0.10 + 0.0005], rotate=-90, lean=2, seed=31),   # the open bay's LPs
         # the amp beside Mantle: a plain brushed front, two knobs, no marks
-        ext('amp', position=[-0.52, cy + 0.02, top + 0.0005], meters=True, vu_card=os.environ.get('VU_CARD', '#E8B878')),   # (W1 check, test a) an amber card   # (round 7, W1-09) brushed face, lit meters, vents
+        ext('amp', position=[-0.52, cy + 0.02, top + 0.0005], meters=True, vu_card=os.environ.get('VU_CARD', '') or None),   # (W1 check, test a: an amber card reached only b* +17 of the +25 asked) off   # (round 7, W1-09) brushed face, lit meters, vents
         # the playing record's jacket: (round 7b, W1-08) off W1's centre axis, against the front sliding door, on the boards; (W2 preview) 7 cm right, its edge out of W2's frame
         ext('sleeves', count=1, t=0.003, scatter=0, start=[-0.40, yfr - 0.0005 - (0.003 * math.cos(math.radians(14)) + 0.315 * math.sin(math.radians(14))), 0.0005],
             rotate=90, lean=14, seed=57),
