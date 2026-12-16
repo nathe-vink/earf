@@ -2400,8 +2400,10 @@ def glasses_case(bpy, name, p, kit):
     40 % of its height; a fine pebble bump, roughness 0.5. `position` [x, y, z] the surface under it, `rotate` z."""
     l, w, h = p.get('size', [0.15, 0.06, 0.032]); a, b, c = l / 2, w / 2, h / 2
     sg = lambda t, e: math.copysign(abs(t) ** e, t)
-    e1, e2, nu, nv = 0.35, 0.62, 96, 40              # (the readers lie on it) a flatter crown
-    zs, zf = -c + 0.40 * h, -0.86 * c                    # the seam's height; the flat foot
+    v2 = 'seam' in p                                     # (the coordinator 16:16: at K2's scale a 0.5 mm seam is under a pixel)
+    e1, e2, nu, nv = 0.35, 0.62, 96, (160 if v2 else 40) # (the readers lie on it) a flatter crown; rows fine enough for the seam
+    zs, zf = -c + p.get('seam_at', 0.40) * h, -0.86 * c  # the seam's height; the flat foot
+    sw, sd = p.get('seam', [0.0012, 0.0005])             # its width and depth
     bm = bmesh.new(); rows = []
     for j in range(nv + 1):
         et = -math.pi / 2 + math.pi * j / nv; row = []
@@ -2412,9 +2414,8 @@ def glasses_case(bpy, name, p, kit):
             if z > 0:
                 z *= 1.0 + 0.06 * (1 - (x / a) ** 2)     # the lid a little domed
             z = max(z, zf)
-            g = math.exp(-((z - zs) / 0.0005) ** 2)      # the seam: 0.5 mm in, about 1 mm wide
-            rr = math.hypot(x / a, y / b) or 1.0
-            k = 1 - 0.0005 * g / max(math.hypot(x, y), 1e-4)
+            g = math.exp(-((z - zs) / (sw / 2.4)) ** 2)  # the seam: `sd` in at its centre, about `sw` across
+            k = 1 - sd * g / max(math.hypot(x, y), 1e-4)
             row.append(bm.verts.new((x * k, y * k, z - zf)))
         rows.append(row)
     for j in range(nv):
@@ -2425,11 +2426,18 @@ def glasses_case(bpy, name, p, kit):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     m = mat(bpy, name + '-leather', p.get('color', '#1A50D0'), p.get('rough', 0.62))   # (K2 test: a 0.1 coat made the top a white sheen) no coat
     nt = m.node_tree; bs = nt.nodes['Principled BSDF']                 # pebble grain: Voronoi cells about 1.2 mm
+    if 'spec' in p:                                                    # (16:16) a dry leather's weaker specular
+        bs.inputs['Specular IOR Level'].default_value = p['spec']
     tc = nt.nodes.new('ShaderNodeTexCoord'); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'
     vo.inputs['Scale'].default_value = 800.0; nt.links.new(tc.outputs['Object'], vo.inputs['Vector'])
     bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.7; bp.inputs['Distance'].default_value = 0.0004
     nt.links.new(vo.outputs['Distance'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], bs.inputs['Normal'])
     o = obj(bpy, name, bm, m, smooth=True)
+    if v2:                                               # the opening line's shadowed gap, a dark band in the groove
+        o.data.materials.append(mat(bpy, name + '-seam', '#050506', 0.9))
+        for f_ in o.data.polygons:
+            if abs(f_.center.z - (zs - zf)) < sw / 2:
+                f_.material_index = 1
     return _place([o], tuple(p['position']), p.get('rotate', 0.0))
 
 def core_foot(bpy, name, p, kit):
