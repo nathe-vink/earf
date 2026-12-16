@@ -450,9 +450,10 @@ def speakers_room():
               books=[{'w': 0.31, 'd': 0.24, 't': 0.030, 'pages': '#F4F1EA'}, {'w': 0.27, 'd': 0.21, 't': 0.020, 'pages': '#E6D9BE', 'rz': 180.0, 'band': '#B8A06A'},
                      {'w': 0.22, 'd': 0.15, 't': 0.040, 'pages': '#BFB8AC'}],   # (W2 check: the near edge was cut by the frame)
               colors=['#2B2F38', '#C9B48A', '#6E4B3A']),
-          # (Acid move) the bowl behind the Core's right in W2, overlapping the books there (no tangents); the mug on the books
+          # (Acid move) the bowl behind the Core's right in W2, overlapping the books there (no tangents)
           ext('bowl', position=[tx + 0.01, ty + 0.13, T + 0.0005], r=0.11, h=0.07),
-          ext('mug', position=[tx - 0.28, ty + 0.10, T + 0.0005 + 0.0918], fill=0.06, rotate=120, color='#D6CCBA')]
+          # (W1 re-preview: on the books its rim rose into W1's bottom edge) on the table, behind the books' far corner in W2
+          ext('mug', position=[tx - 0.48, ty - 0.20, T + 0.0005], fill=0.06, rotate=120, color='#D6CCBA')]
     # the side table by the window (its Core below; round 5, the owner: every lamp a Core)
     lx, ly = LAMP_TABLE
     P += [asset('side_table_01', lx, ly, 10.0, RUG_TOP + 0.0024),     # (the clash audit) its feet are 2.4 mm below its origin
