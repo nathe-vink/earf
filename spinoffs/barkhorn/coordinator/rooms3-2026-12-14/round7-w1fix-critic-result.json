@@ -1,0 +1,265 @@
+{
+ "frame": "W1",
+ "critic": {
+  "findings": [
+   {
+    "id": "F1",
+    "box": [
+     450,
+     158,
+     510,
+     208
+    ],
+    "kind": "repetition",
+    "severity": "major",
+    "what": "The same 'cream-b' record cover appears twice, one above the other near the centre line. One copy is in the top-centre bay (prop 31, L* 37, lit grey-green). The other is the 'now playing' sleeve behind the Mantle at u 527-593, v 385-440 (prop 25, L* 59). Both are pale squares with the same hairline circle. This is new since the last critic: the now-playing sleeve was L* 16 in the previous W1 preview, so its cover was not readable then. It is not the refuted 'circle covers' point (several different covers sharing a motif). This is one identical cover used twice.",
+    "why_it_hurts": "At 2x it is plainly the same sleeve, and at 1x it reads as two matching pale squares. Today the owner said 'You're using the same wall art in multiple places', so they are already looking for repeats, and this is the same kind of repeat.",
+    "honest_fix": "Keep the now-playing sleeve, since it is what separates the Mantle from its bay. Change the top-centre bay's covers from ['cream-b','mat-print'] to two covers used nowhere else in W1/W2, for example a dark photo cover and a kraft or spot-colour sleeve. This is a data change only and can go into the mug re-render."
+   },
+   {
+    "id": "F2",
+    "box": [
+     716,
+     414,
+     810,
+     510
+    ],
+    "kind": "product",
+    "severity": "major",
+    "what": "Ask (2) is not met: the woofers still don't match. On the right Tropos, the outer roll of the surround (r 38-41 px from the woofer centre) reads olive at a* about 0, b* +5 to +8. The left one reads neutral-warm at a* +3 to +6, b* +3 to +4. In the same ring, 639 pixels are olive on the right against 19 on the left. The right cone is also flatter and darker (L* 3.8 against 6.6; the left still shows a faint dust cap). The likely cause is the right cabinet's 26 degree toe-in: it turns the satin roll (roughness 0.45) to mirror the green money tree and the lit right wall.",
+    "why_it_hurts": "Against saturated red, a neutral-olive ring reads green. One woofer with a green rim and one without looks like a product defect or a render error. It shows at 2x and is catchable at 1x, and at 1600 it will be about 7 px wide. The owner knows this product well.",
+    "honest_fix": "The cheapest fix is to raise driver-surround roughness from 0.45 to about 0.65 on both woofers. Rubber surrounds are satin-matte, so the plant reflection would blur into a neutral dark sheen. Check it with a 128 spp region render of both woofers and aim for the same olive count. The deeper fix is F8 (mirror the toe-in), which equalises the cones as well."
+   },
+   {
+    "id": "F3",
+    "box": [
+     292,
+     226,
+     313,
+     285
+    ],
+    "kind": "staging",
+    "severity": "major",
+    "what": "Ask (3) is only partly met in the Haze bay. The back sleeve with the purple triangle is gone, but the sleeve at the end of the left record row faces the ball and shows the same graphic: a near-white triangle (L* 85-90, apex at v 240, base at v 281) on a violet face (L* 50-60, a* +48, b* -35), with a dark tick inside. It was there in the previous preview too, beside the back sleeve that was removed.",
+    "why_it_hurts": "At 1x it reads as a sharp white wedge of light right next to the hero lamp, not as a record. The look the last critic asked to remove is still there.",
+    "honest_fix": "Give that end sleeve a plain mid-tone cover: kraft, mid-grey or a soft photo, around 40-55% reflectance. Don't use white, because 6 cm from the ball a white face would blow out into a bright lavender slab. A mid-tone face still shows the Haze's true violet better than the walnut, which reads magenta-pink. Alternatively, turn that one sleeve so its plain back faces out."
+   },
+   {
+    "id": "F4",
+    "box": [
+     346,
+     452,
+     371,
+     460
+    ],
+    "kind": "product",
+    "severity": "minor",
+    "what": "Ask (5) is not met on the numbers. At 5.6 the VU faces read: left L* 69.2, a* +8.0, b* +14.0; right L* 67.9, a* +10.8, b* +15.4. The target is L* 55-65 with b* +25 to +35. They are no warmer or dimmer than the 0.02 region check (66.9 / +16.8), so the step to 0.015 plus the amber cream changed nothing measurable. Even at 5.3, b* is only +15 to +17. Each face is about 9 x 6 px, too small to resolve the scale or needles at 960.",
+    "why_it_hurts": "They read as two small pale cream 'screens' next to the Ember, closer to LCDs than to warm incandescent-backlit meters. It is a small area, but it sits in the zone the eye goes to first.",
+    "honest_fix": "Dim the emission to about 0.6x (0.015 to about 0.009; part of the face's brightness is Ember light, so the emission has to drop more than the L* ratio suggests). Put the amber into the emission colour itself, roughly linear (1.0, 0.45, 0.12), instead of relying on the face's diffuse cream, which the emission swamps. Region test at 128 spp for L* about 60 and b* about +30, then check the needles in a 1600 crop of the final."
+   },
+   {
+    "id": "F5",
+    "box": [
+     737,
+     405,
+     747,
+     415
+    ],
+    "kind": "noise",
+    "severity": "minor",
+    "what": "There is a new blue speck in the right Tropos above the upper-left of the woofer, on brace-2: pixels 740-743, 409-412 at L* 36, b* -38. The same pixel had b* +9 in the previous preview. The last region check reported 'no blue speck'. A fainter blue-violet pair sits at 776-780, 503-510. It is most likely an honest specular of a blue source (the Ice Core across the room or the Haze base) on a rounded brace edge, made more noticeable now that the hot spot is gone.",
+    "why_it_hurts": "A lone 3 px blue dot on red acrylic reads as a firefly or dust at 1x and will be about 5 px at 1600. If it is a true glint it will survive 4096 samples.",
+    "honest_fix": "It will move or disappear with the F8 toe-in change. Otherwise, add a slight bevel roughness on the brace edges, or accept it as an honest glint after checking it in the first final tile."
+   },
+   {
+    "id": "F6",
+    "box": [
+     946,
+     318,
+     960,
+     356
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The money tree's rightmost leaf tips run into the right frame edge: leaf pixels in every column from 950 to 959 at v 329-352, and 2 px still dark at u 959. The tip is shaved by the edge rather than cut decisively.",
+    "why_it_hurts": "It is a classic tangent at the frame edge, and the eye snags on it. The pot itself now passes the clearance rule (25 px to the edge, 39 px to the speaker).",
+    "honest_fix": "Rotate the tree about its trunk by 10-15 degrees (rotate 90 to about 75-80) so the tips pull back at least 10 px, or turn it so a whole leaf is clearly cut by the edge. Don't move it, because the side-wall shadows are fixed now."
+   },
+   {
+    "id": "F7",
+    "box": [
+     905,
+     605,
+     960,
+     640
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The rug's back-right corner sits just inside the bottom-right corner of the frame. The corner is at u 926, v 611, and its side edge runs to u 960, v 633, leaving a small floor triangle. Elsewhere the rug comes in as a 27 px band parallel to the bottom edge.",
+    "why_it_hurts": "A corner barely inside a frame corner looks accidental, which an editorial photographer would avoid.",
+    "honest_fix": "If W2 can take it, extend the rug's +x edge by about 0.3 m (x1 from 1.75 to about 2.05) so the corner leaves W1. Check W2's sofa-side view first, because the same rug edge shows there. Otherwise accept it."
+   },
+   {
+    "id": "F8",
+    "box": [
+     698,
+     288,
+     832,
+     578
+    ],
+    "kind": "staging",
+    "severity": "minor",
+    "what": "The speakers' toe-in is asymmetric: left rotate_z +11, right -26. From the centred camera, the left cabinet shows its inner (right) flank and the right cabinet, turned past facing the lens, shows its outer (right) flank. Both show a pale right-side sliver at the top, so the pair reads as yawed the same way instead of mirrored. This also drives F2 and probably F5.",
+    "why_it_hurts": "In an otherwise strictly symmetric hero wall, an audiophile or careful viewer notices speakers that aren't mirror images. It also produces the olive woofer and the blue glint.",
+    "honest_fix": "Mirror the toe-in at about plus and minus 15 degrees. Before committing, run a 128 spp region check of the right cabinet for any new caustic from the Acid at its new spot, and check W2's 'no Tropos sliver'. If either fails, use F2's roughness fix alone."
+   },
+   {
+    "id": "F9",
+    "box": [
+     842,
+     285,
+     960,
+     580
+    ],
+    "kind": "repetition",
+    "severity": "minor",
+    "what": "W1's braided money tree is the same species and asset (pachira_aquatica_01) as the big tree in W2, the other side of the same room. Both stand in near-identical dark, vertically streaked cylindrical planters from stone_planter. An earlier K-round crop (k1K_repeat_plants.png) already set them side by side.",
+    "why_it_hurts": "Someone flipping between W1 and W2 on the site sees the same plant in the same pot twice, which is the owner's 'that again'.",
+    "honest_fix": "The cheapest fix is to change W1's planter to a pale limestone or terracotta finish at the same size and position, so lighting and shadows don't change. A bigger fix is a different species (kentia, olive, or snake plant), but that would mean re-checking ask (6)."
+   },
+   {
+    "id": "F10",
+    "box": [
+     280,
+     488,
+     311,
+     535
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The visible left part of the bottom-left bay holds a featureless black cube with a slightly lighter top edge. It is the record wall's 'other' cell box.",
+    "why_it_hurts": "A plain black primitive reads as a placeholder; it could be anything or nothing. It is small, dark and partly hidden, but this is a collector's wall where every other object is legible.",
+    "honest_fix": "Replace it with something identifiable at this size: a stack of LPs lying flat, a wooden record crate, or a small subwoofer with its driver facing out."
+   },
+   {
+    "id": "F11",
+    "box": [
+     490,
+     424,
+     598,
+     470
+    ],
+    "kind": "product",
+    "severity": "minor",
+    "what": "The Mantle separates well (ask (4) passes: deck L* about 6 against the sleeve at L* 59). But its 25 mm deep-red acrylic deck reads near-black. The only red is a 5 px glint at the front-left corner (u 510-517, v 437-445), because the Ember sits behind the deck's front plane, so the front face gets no direct light.",
+    "why_it_hurts": "On a product site, the Mantle's identifying red deck isn't visible; it reads as a generic black turntable. The coordinator accepted the silhouette, so this is optional.",
+    "honest_fix": "Optional: move the Ember about 8-10 cm forward on the credenza (y 2.0665 to about 1.97) so its light grazes the deck's front-left edge, or turn the Mantle a few more degrees toward the Ember (-8 to about -12) if it still doesn't look oddly angled. Check the Ember's clipped-pool share again afterwards."
+   },
+   {
+    "id": "F12",
+    "box": [
+     0,
+     380,
+     66,
+     535
+    ],
+    "kind": "exposure",
+    "severity": "minor",
+    "what": "The hidden 2700 K uplights make the brightest surfaces in the frame apart from the lamps, and they sit at the frame edges: the left side wall near the floor (p95 L* 85 at 5.6), the slivers between each speaker and the built-in (u 257-268 and 690-700, p95 L* 88), and the right side wall at u 880-960, v 440-480 (above 85). That is brighter than most of the Ember's own pool on the credenza (median about 73).",
+    "why_it_hurts": "It is an inverse vignette: the eye is pulled to the lower-left edge. It also edges toward the owner's own rule that a hidden light should not be the primary one. The uplights themselves were accepted and the owner was told; this is about their level.",
+    "honest_fix": "Dim both uplights by about 25% (1.95 to about 1.45 W). The red glass will still read, at about 0.4 stop less backlight. Or use a deeper can so the beam stays on the wall behind each speaker and spills less onto the side walls."
+   },
+   {
+    "id": "F13",
+    "box": [
+     70,
+     0,
+     890,
+     110
+    ],
+    "kind": "noise",
+    "severity": "minor",
+    "what": "There is no blotchiness visible at viewing size. With 3x contrast, the dim upper wall shows soft colour mottling 20-40 px across (band-pass sigma about 0.3-0.4 in L*, a* and b*; p99-p1 about 1.5-2 units). That is the known 1/root-N denoised noise from lamp-glass light, plus the limewash cloud. The lower walls, side walls and floor are clean (no specks found on smooth areas).",
+    "why_it_hurts": "It does not hurt at 1x. It is listed only because the owner raised 'blotchy'.",
+    "honest_fix": "No action. The 4096 spp finals halve its variance."
+   }
+  ],
+  "owner_notes_check": "'Architectural Digest / editorial, lived in but intentionally designed': met. It reads as a curated, symmetric listening wall with real lived-in cues (records leaning, a now-playing sleeve, a speaker cable). The only set-dressing tells are F1 (duplicate cover) and F10 (black cube).\n'Use different color cores': met. Ember (red) and Haze (violet) are in frame.\n'Hemisphere in a corner above the chair, replace any lamp with a core': met for W1. There are no non-Core lamps in frame; the Hemisphere is out of frame.\n'Light behind the chair that isn't the primary looks bad': the uplights were accepted and the owner was told. But their wash is the brightest non-lamp surface, at the frame edges (F12). The visible Ember is still the hero, and a 25% dim would settle it.\n'Same wall art in multiple places': the knife painting is unique, but the same record cover appears twice in this frame (F1), so this is not met in spirit.\n'That blotchy isn't normal': met. Nothing is visible at 1x; the faint upper-wall mottling only shows at 3x and is the known noise (F13).\n'Fill the shelf spots with records': met. Every record bay is full, including the row-3 right bay and both glowing cubbies; F3 is only the Haze row's end cover.\n'Technically possible beats looks cool' / 'a bad job at looking real is the worst case': met. I found no physical impossibility. Light directions agree: the fern and vase shadows fall right from the front-left Hemisphere, the Ember lights the central bay's ceiling and the painting's upper half, and the Haze base turns the spine tops in the bay below blue (239 px with b* below -10, none in other bays).",
+  "products_check": "EMBER Core on the credenza: the ball clips white with a red rim, and the base is dark red with a lit top rim, matching the live product photo. The pool is honest and barely clips at 5.6 (0.03%), and it lights the amp's side and the spines behind it.\nHAZE Core at the bay lip: the ball clips white with a lavender rim and the base reads indigo, matching the product row. Magenta-pink light on walnut is physically right. F3 is the end-sleeve graphic.\nTROPOS pair: the red glass reads, and the horn pods, posts and ports are all correct. Ask (1) passes: the right-cabinet hot spot is gone (max L* 84 at an edge, against 94.6 before; p99.5 is 66 on both sides). Ask (2) fails: olive surround on the right woofer (F2). There is also a new blue glint (F5) and the toe-in asymmetry (F8).\nMANTLE: turned toward the Ember, and a distinct silhouette against the pale sleeve, so ask (4) passes. Its red acrylic deck reads near-black (F11, optional).\nHEMISPHERE, Ice and Acid are out of frame. The Acid's spill is gone from the left half and its top no longer shows at the bottom edge, so ask (8) passes.\nOther asks: (6) passes (no enlarged leaf or pot shadows; the pot is whole, 25 px from the edge and 39 px from the speaker; only F6's leaf tip). (7) passes (the fern's frond shadows are now soft and attached, and the detached island is gone).",
+  "exposure": "5.6. It is the same rung as W2, in the same room. The Ember pool hardly clips (ring at or above 99: 0.03%; above 85: 0.6%). Books (L* 23), the right-column spines (30), the credenza (40) and the Mantle silhouette all stay readable. The non-lamp highlights stay below white: the uplight slivers have p95 88 and the left side wall p95 85.\n5.9 puts 1.5% of the frame above 85, and almost all of the extra is side walls and slivers at the frame edges, which strengthens F12's inverse vignette. 6.2 is worse (2.7%).\n5.3 is moodier and holds everything under 85, but it drops the books to 20 and the credenza to 36, and it would sit 0.3 stop under W2. If F12's uplight dim is done, 5.6 gets even better.",
+  "send_to_owner": "No, not this file, though it is close and nothing needs a new layout. The frame has to be re-rendered for the mug anyway, so fold these into the same render:\n- F1: swap the cover in the top-centre bay.\n- F3: give the Haze row's end sleeve a plain mid-tone cover.\n- F2: raise the surround roughness to about 0.65 on both woofers, checked with a 128 spp region render.\n- F4: change the VU emission strength and colour, if the region test is quick.\nThen it is ready to show at 5.6. F5-F13 can go into the final or be accepted. F8 (mirrored toe-in) is the better long-term fix for F2 and F5, but only after a caustic and W2 check.",
+  "overall": "This is a strong, believable record wall that reads as a real collector's room: symmetric and designed, with lived-in touches, consistent light directions and no physics problems. The fixes from the last round mostly landed: (1), (4), (6), (7) and (8) pass, the Ember bay and the row-3 right bay in (3) pass, and the painting and records hold up in crops.\n\nWhat a careful owner could still catch:\n- the same cover used twice, one above the other near the centre line (F1);\n- a green-rimmed right woofer (F2, ask (2) not met);\n- a white triangle wedge still beside the Haze ball (F3, ask (3) only partly met);\n- VU faces that are still pale cream at L* 68-69 and b* +14-15 (F4, ask (5) not met).\n\nSmaller edge and staging nits: a new blue glint (F5), a leaf tip shaved by the right edge (F6), the rug corner in the bottom-right corner (F7), asymmetric toe-in (F8), the same tree and planter as W2 (F9), a black placeholder cube (F10), the Mantle's red deck reading black (F11), and uplight-bright frame edges (F12). No blotchiness at viewing size (F13).\n\nKey crops, all in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/:\n- F1: e56w1_twin_sleeves_6x.png and e56w1_mantlebay_prev_new_5x.png\n- F2: e56w1_woofers_LR_6x.png and e56w1_tropos_pair_2x.png\n- F3: e56w1_haze_prev_vs_new.png and e56w1_haze_leftsleeve_10x.png\n- F4: e56w1_amp.png\n- F5 and ask (1): e56w1_bluespeck_prev_new_8x.png\n- F6: e56w1_tree_rightedge_8x.png\n- F7: e56w1_rug_rcorner_8x.png\n- F10: e56w1_leftbottombay_5x.png\n- ask (7): e56w1_fern_boost_prev_new.png\n- ask (6): e56w1_rightwall_boost.png\n- Ember bay: e56w1_emberbay_prev_new_6x.png\n- F13: e56w1_wallUL_boost3.png and e56w1_wallUR_boost3.png\n- rungs: e56w1_rungs_53_56_59.png\n\nI wrote nothing outside e53/crops, apart from one helper script I created by mistake in a new scratchpad folder and deleted straight away."
+ },
+ "skeptic": {
+  "verdicts": [
+   {
+    "id": "F1",
+    "verdict": "confirmed",
+    "reason": "This holds, but it is minor, not major. Props 25 and 31 both carry 'cream-b', and both show the same hairline circle on a pale square: the top-centre bay at L* 36-39 and the now-playing sleeve at L* 57-60. The circle is a 1 px line only 2-4 L* darker than the cover. At 960 1x the two read as two plain pale sleeves in different tones (one grey and half in shadow, one pink-cream). At 2x, and so at 1600, the matching circle shows. The owner is hunting repeats today and the fix is a free data swap that can ride on the mug re-render, so do it. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f1_centre_2x.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f1_topbay_new_old_6x.png"
+   },
+   {
+    "id": "F2",
+    "verdict": "confirmed",
+    "reason": "This holds, so ask (2) is not met. Measured from each woofer's centre (left 186.5,461.8; right 760.7,462.2), the outer roll at r 38-41 px reads L* 9.7, a* +0.2, b* +5.7 on the right, against L* 8.2, a* +3.1, b* +2.8 on the left. The right cone is L* 3.6-3.8 against 6.5-7.4, with no dust cap. It is better than e53 (b* was +7.0 there, and the r 41-44 ring moved from a* +3 to +11), but side by side at 1x the right woofer still has a thin olive rim. The product photo shows a grey satin surround. Both instances have identical hide lists and share one surround material, so the cause is the -26 degree toe-in reflecting the plant and the lit wall. Surround roughness at about 0.65 on both, checked with a 128 spp region render, is honest and cheap. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f2_speakers_1x.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f2_speakers_1600sim.png"
+   },
+   {
+    "id": "F3",
+    "verdict": "confirmed",
+    "reason": "This holds, and it matters more than the critic says. This is the cubby the owner circled in e42/owner/glowing-cubbies.jpg, and the end sleeve shows the same white triangle on purple. The wedge measures L* 80-90 (a* +17 to +20, b* -15 to -20) at u 297-304, with its apex at v 238-240 and its base at v 281, beside a violet face at L* 55-65 (a* +40, b* -32). It is printed, not a reflection: the camera's mirror rays off that +x-facing face run deeper into the bay, so they cannot reach the ball, which stands at the front lip. Last round's critic already listed 'a tall pale triangle at the left' (F11), but only the back sleeve was taken out. Fix it with a plain mid-tone cover, or turn the sleeve back or spine out; it is a data change for the mug re-render. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f3_haze_new_old_5x.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f3_upperleft_1600sim.png"
+   },
+   {
+    "id": "F4",
+    "verdict": "confirmed",
+    "reason": "The numbers hold, but it is minor. At 5.6 the faces read L* 68.7 and 67.1, a* +8.1 and +11.1, b* +14.3 and +15.4, against a target of L* 55-65 and b* +25 to +35. At 5.3 they reach L* 63-65, but b* is still only +16 to +17. That is a big step from e53 (L* 88.5, b* -3.2). At 1x and at 1600 they read as warm peach meter windows, not cold screens, so 'closer to LCDs' overstates it. The needles show only as 2-4 L* dips. Fold the change in only if its 128 spp region test is quick; it is not a reason to hold the frame. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f4_amp_new_old_8x.png"
+   },
+   {
+    "id": "F5",
+    "verdict": "refuted",
+    "reason": "The speck is real: at u 741-743, v 409-411 it reads b* -37, L* 35. In e53 the same spot already leaned blue (b* +9 against +25 around it), probably cancelled by the Acid's yellow light, which has now gone. So this is a stable glint of a real blue source (the blue-hour window or the Ice Core) on a brace edge, not a firefly, and it is honest light. It is 3x3 px at 960 and about 5 px at 1600, among other brace glints, so a careful viewer will not stop on it. Roughening polished acrylic edges to hide it would be less real. The pair at 776-780, 503-510 was already in e53. At most, glance at it in the first final tile. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_ask1_rspk_top_new_old_4x.png"
+   },
+   {
+    "id": "F6",
+    "verdict": "refuted",
+    "reason": "Two leaves do reach u 959, at v 332-334 and v 346-350. But a few leaf tips cut by the frame edge is ordinary in a plant shot, and last round's skeptic already said the leaves crossing the edge are fine on their own. The pot is whole and clear, and the side-wall shadows are now clean. Rotating the tree would re-roll exactly those shadows for no visible gain. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f6_rwall_boost3_pair.png"
+   },
+   {
+    "id": "F7",
+    "verdict": "refuted",
+    "reason": "The corner is where the critic says, but it is unchanged from e53 and was not raised then. It sits in the far bottom-right corner, where nothing else happens, and reads plainly as the rug's corner. That is honest geometry, not something a viewer reads as an accident. Moving it also moves W2's rug edge. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f7_rugcorner_new_old_5x.png"
+   },
+   {
+    "id": "F8",
+    "verdict": "refuted",
+    "reason": "The angles are right, but the camera sits about 19.7 degrees in from each speaker. That puts the left cabinet 8.7 degrees off face-on and the right 6.3 degrees, so both fronts read almost square to the lens and the pair looks matched at 1x and 2x. The flank difference is a few pixels of clear acrylic. Mirroring the toe-in risks a new Acid caustic and W2's no-sliver check, and F2's roughness change fixes the woofer without it. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f8_speakers_2x.png"
+   },
+   {
+    "id": "F9",
+    "verdict": "refuted",
+    "reason": "The data is correct, but last round's skeptic already refuted this repeat (F17): two pachiras in one living room, a small braided one here and a tall standard in W2, is a weak repeat and W1 needs no change. Nothing has changed since. Matching planters in one room read as deliberate styling, not as the reused art the owner objected to."
+   },
+   {
+    "id": "F10",
+    "verdict": "refuted",
+    "reason": "This is the box refuted last time as the 'white box'. It went black only because the Acid's light no longer reaches the bay (the credenza now blocks it, which is honest). Its front reads L* 3-5 inside a bay at L* 0-7, partly behind the leaning sleeve. At viewing size the bay reads as a shadowed cubby with a dark box in it, which is less noticeable than the white version was. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f10_lowerleft_new_old_3x.png"
+   },
+   {
+    "id": "F11",
+    "verdict": "refuted",
+    "reason": "Ask (4) passes: the Mantle stands out clearly against the L* 57-60 sleeve. It is not just a glint: the deck top and platter edge read dark red (L* 12-20, a* +15 to +25), plus the red corner glint. That is how deep-red acrylic looks when the only nearby light is behind it. The critic itself calls this optional, and moving the Ember would reopen the pool share and the Ember-bay balance. It is not a fix to make before the owner sees the frame. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f11_mantle_new_old_6x.png"
+   },
+   {
+    "id": "F12",
+    "verdict": "refuted",
+    "reason": "The levels are identical to e53: left wall near the floor p95 85.5 in both, slivers p95 87.4 and 86.7 in both. Last round's critic and skeptic both kept this exposure without raising it. It is a smooth, low wash from accepted fixtures the owner knows about. Bright side walls are normal in the references too: in living-06 the left wall is the brightest surface. Dimming the uplights by 25% would weaken the red-glass glow they are there for. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f12_leftside_boost2.png"
+   },
+   {
+    "id": "F13",
+    "verdict": "confirmed",
+    "reason": "This is accurate. At 4x contrast the upper wall shows only soft colour mottling 20-40 px across: the known 1/root-N noise from light through the lamps' glass. Nothing shows at 1x, and the detached fern-frond shadow from e53 is gone (ask 7 passes). No action is needed; 4096 spp halves the variance. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/e57v_f13_topwall_x4_pair.png"
+   }
+  ],
+  "missed": [],
+  "send_to_owner_view": "Not this file, but it is close and needs no new layout. It has to be re-rendered for the mug anyway, so put three cheap fixes into that render and it is ready to show at 5.6.\n\nRung: keep 5.6, the same as W2. 5.3 calms the side walls and brings the VU faces to the target lightness, but it sinks the walnut and the Mantle. 5.9 flattens the walls and more than doubles the frame above L* 85 (1.52% against 0.66%).\n\nThe eight asks:\n- Passed: (1) the hot spot is gone: the right speaker zone now peaks at RGB 214,83,79, against 223,94,93 on the left; e53 peaked at 252,240,221. (3) The Ember bay shows real LP spines, and the row-3 right bay is full. (4) The Mantle stands out against the sleeve. (6) There are no tree or pot shadows on the side wall, and the pot is whole and clear. (7) There is no detached frond shadow. (8) No Acid shows at the bottom edge.\n- Partly met: (2) the right woofer still has an olive rim (F2). (3) The Haze end sleeve still shows the white triangle on purple that the owner circled (F3). (5) The VU faces are now warm peach, but short of the target (F4).\n\nBlotches: none at viewing size. The only one is the known soft lamp-glass mottling on the upper wall, which shows only at 4x contrast.\n\nIn the mug re-render:\n1. F3 first, since it is the cubby the owner pointed at: give the end sleeve a plain mid-tone cover, or turn it back or spine out.\n2. F2: set the surround roughness to about 0.65 on both woofers, after a 128 spp region check of both.\n3. F1: swap the top-centre bay's covers so 'cream-b' appears only once.\n4. F4 only if its region test is quick.\n\nLeave F5-F12 as they are, and glance at F5's blue glint in the first final tile. After the re-render, check crops of the Haze bay, both woofers and the top-centre bay, then send it to the owner. I found nothing else wrong."
+ }
+}
