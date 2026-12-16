@@ -268,7 +268,7 @@ def rug(bpy, name, p, kit):
         bm.faces.new([a1, a2, b2, b1])
     img = os.path.join(TEX, p['image'] + '.jpg'); hi = os.path.join(TEX, p['image'] + '_h.png')
     m = mat(bpy, name + '-pile', image=img, bump_img=hi if os.path.exists(hi) else None, bump=p.get('bump', 0.5), rough=0.92, sheen=0.35)
-    o = obj(bpy, name, bm, m, smooth=True)
+    o = obj(bpy, name, bm, m, smooth=p.get('smooth', True))      # (K1 final, fix 5) smooth=False: square corners
     objs = [o]
     fr = p.get('fringe', 0.06)
     if fr:
@@ -2215,3 +2215,120 @@ def _boucle_nubs(m):
     nt.links.new(bp.outputs['Normal'], bs.inputs['Normal'])
     mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.82; mr.inputs['To Max'].default_value = 1.0
     nt.links.new(nz.outputs['Fac'], mr.inputs['Value']); nt.links.new(mr.outputs['Result'], bs.inputs['Roughness'])
+
+
+# ---- (K1 final critic, fixes 1 and 2) folded acetate readers; a book left open, face down -------------------------
+def _hexbox(bm, corners):
+    """A hexahedron from its 8 corners (bottom 4 then top 4, counter-clockwise); returns its verts."""
+    vs = [bm.verts.new(c) for c in corners]
+    for f in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
+        bm.faces.new([vs[i] for i in f])
+    return vs
+
+
+def _ring_prism(bm, cx, cy, ow, oh, rim, z0, z1, r=0.012, n=40):
+    """A rounded-rectangle rim (outside ow x oh, `rim` wide) as a closed solid from z0 to z1."""
+    def loop(w, h, rr):
+        pts = []
+        for k in range(n):
+            a = 2 * math.pi * k / n; c, s = math.cos(a), math.sin(a)
+            px = (w / 2 - rr) * (1 if c >= 0 else -1) + rr * c; py = (h / 2 - rr) * (1 if s >= 0 else -1) + rr * s
+            pts.append((cx + px, cy + py))
+        return pts
+    O, I = loop(ow, oh, r), loop(ow - 2 * rim, oh - 2 * rim, max(0.002, r - rim))
+    ob = [bm.verts.new((x, y, z0)) for x, y in O]; ot = [bm.verts.new((x, y, z1)) for x, y in O]
+    ib = [bm.verts.new((x, y, z0)) for x, y in I]; it = [bm.verts.new((x, y, z1)) for x, y in I]
+    for k in range(n):
+        j = (k + 1) % n
+        bm.faces.new([ob[k], ob[j], ot[j], ot[k]]); bm.faces.new([ib[j], ib[k], it[k], it[j]])
+        bm.faces.new([ot[k], ot[j], it[j], it[k]]); bm.faces.new([ob[j], ob[k], ib[k], ib[j]])
+    return I
+
+
+def readers(bpy, name, p, kit):
+    """Reading glasses in dark acetate, folded and lying lens-up: two rounded rims (`lens` [w, h], 5 mm rims, 5 mm thick),
+    a keyhole bridge, the temples (5 x 4 mm) folded flat under the front, the front resting on them, flat lenses.
+    `position` [x, y, z] the surface under them, `rotate` z (the brow toward -y before turning)."""
+    lw, lh = p.get('lens', [0.050, 0.038]); rim, th, tt = 0.005, 0.005, 0.004
+    gap = 0.016; cxs = (-(gap / 2 + lw / 2), gap / 2 + lw / 2)
+    ac = mat(bpy, name + '-acetate', p.get('color', '#17110D'), 0.2, coat=0.6)
+    gl = mat(bpy, name + '-lens', '#FFFFFF', 0.03, transmission=1.0, ior=1.5)
+    fb = bmesh.new(); lb = bmesh.new()
+    z0, z1 = tt + 0.0003, tt + 0.0003 + th
+    for cx in cxs:
+        I = _ring_prism(fb, cx, 0.0, lw, lh, rim, z0, z1)
+        # the lens: a 2 mm plate seated in the rim's groove (0.3 mm inside its inner face)
+        lv_b = [lb.verts.new((cx + (x - cx) * 1.0 - 0.0, y, z0 + 0.0015)) for x, y in I]
+        lv_t = [lb.verts.new((x, y, z0 + 0.0035)) for x, y in I]
+        cxv = sum(v.co.x for v in lv_b) / len(lv_b)
+        for v in lv_b + lv_t:
+            v.co.x = cxv + (v.co.x - cxv) * 0.985; v.co.y *= 0.985
+        lb.faces.new(lv_b[::-1]); lb.faces.new(lv_t)
+        for k in range(len(I)):
+            j = (k + 1) % len(I); lb.faces.new([lv_b[k], lv_b[j], lv_t[j], lv_t[k]])
+    # the bridge, a low arch between the rims' upper inner corners
+    bx = gap / 2 + rim * 0.6
+    _hexbox(fb, [(-bx, 0.004, z0 + 0.001), (bx, 0.004, z0 + 0.001), (bx, 0.011, z0 + 0.001), (-bx, 0.011, z0 + 0.001),
+                 (-bx, 0.004, z1 - 0.001), (bx, 0.004, z1 - 0.001), (bx, 0.011, z1 - 0.001), (-bx, 0.011, z1 - 0.001)])
+    # the hinges' end pieces, and the temples folded in under the front, crossing a little
+    ex = gap / 2 + lw + 0.003
+    for sg in (-1, 1):
+        _hexbox(fb, [(sg * (ex - 0.006), 0.006, z0 + 0.0005), (sg * ex, 0.006, z0 + 0.0005), (sg * ex, 0.016, z0 + 0.0005), (sg * (ex - 0.006), 0.016, z0 + 0.0005),
+                     (sg * (ex - 0.006), 0.006, z1), (sg * ex, 0.006, z1), (sg * ex, 0.016, z1), (sg * (ex - 0.006), 0.016, z1)])
+    tb = bmesh.new()
+    for sg, yy, ang in ((-1, 0.008, 2.0), (1, 0.001, -3.0)):
+        L = 0.128; a = math.radians(ang)
+        x0 = sg * (ex - 0.003); x1 = x0 - sg * L * math.cos(a); y1 = yy + L * math.sin(a)
+        nx, ny = -(y1 - yy) / L * 0.0025, (x1 - x0) / L * 0.0025 * sg
+        c = [(x0 - nx, yy - ny), (x1 - nx, y1 - ny), (x1 + nx, y1 + ny), (x0 + nx, yy + ny)]
+        if sg < 0:
+            c = c[::-1]
+        z_ = 0.0 if sg < 0 else 0.0
+        _hexbox(tb, [(x, y, z_) for x, y in c] + [(x, y, z_ + tt) for x, y in c])
+    for b_ in (fb, tb, lb):
+        bmesh.ops.recalc_face_normals(b_, faces=b_.faces[:])
+    objs = [obj(bpy, name + '-front', fb, ac, smooth=True), obj(bpy, name + '-temples', tb, ac, smooth=False),
+            obj(bpy, name + '-lenses', lb, gl, smooth=True)]
+    return _place(objs, tuple(p['position']), p.get('rotate', 0.0))
+
+
+def book_open_down(bpy, name, p, kit):
+    """A hardback left open, face down: two halves (cloth board over its page block) sloping from a raised spine at
+    `angle` to the surface. `size` [w one half, h, t the whole page block], `color`, `position` [x, y, z], `rotate` z,
+    `tilt` [rx, ry] deg (the surface's slope), `rz_local` deg."""
+    w, h, t = p.get('size', [0.15, 0.23, 0.026]); bt = 0.0025; a = math.radians(p.get('angle', 11.0))
+    th = bt + t / 2; Zr = w * math.sin(a) + th * math.cos(a)
+    cb, pb = bmesh.new(), bmesh.new()
+    for s in (-1, 1):
+        o = Vector((s * math.cos(a), 0, -math.sin(a))); n = Vector((s * math.sin(a), 0, math.cos(a))); R = Vector((0, 0, Zr))
+        def C(u, v, y):
+            return tuple(R + o * u + n * v + Vector((0, y, 0)))
+        cv = [C(0.002, -bt, -h / 2), C(w, -bt, -h / 2), C(w, -bt, h / 2), C(0.002, -bt, h / 2),
+              C(0.002, 0, -h / 2), C(w, 0, -h / 2), C(w, 0, h / 2), C(0.002, 0, h / 2)]
+        if s < 0:
+            cv = [cv[1], cv[0], cv[3], cv[2], cv[5], cv[4], cv[7], cv[6]]
+        _hexbox(cb, cv)
+        i = 0.003
+        pv = [C(0.004, -th + 0.0003, -h / 2 + i), C(w - i, -th + 0.0003, -h / 2 + i), C(w - i, -th + 0.0003, h / 2 - i), C(0.004, -th + 0.0003, h / 2 - i),
+              C(0.004, -bt - 0.0002, -h / 2 + i), C(w - i, -bt - 0.0002, -h / 2 + i), C(w - i, -bt - 0.0002, h / 2 - i), C(0.004, -bt - 0.0002, h / 2 - i)]
+        if s < 0:
+            pv = [pv[1], pv[0], pv[3], pv[2], pv[5], pv[4], pv[7], pv[6]]
+        _hexbox(pb, pv)
+    # the spine, a rounded cloth back over the ridge
+    sp = bmesh.new(); rr = 0.006; nseg = 10
+    ring = [(rr * math.cos(math.pi * k / nseg), Zr - rr * 0.55 + rr * 0.55 * math.sin(math.pi * k / nseg)) for k in range(nseg + 1)]
+    vb = [sp.verts.new((x, -h / 2, z)) for x, z in ring]; vt = [sp.verts.new((x, h / 2, z)) for x, z in ring]
+    for k in range(nseg):
+        sp.faces.new([vb[k], vb[k + 1], vt[k + 1], vt[k]])
+    sp.faces.new(vb[::-1]); sp.faces.new(vt)
+    for b_ in (cb, pb, sp):
+        bmesh.ops.recalc_face_normals(b_, faces=b_.faces[:])
+    cl = mat(bpy, name + '-cloth', p.get('color', '#3E5F5A'), 0.8, noise_bump=0.25)
+    objs = [obj(bpy, name + '-boards', cb, cl, smooth=False), obj(bpy, name + '-pages', pb, mat(bpy, name + '-pages', '#EAE2D2', 0.85), smooth=False),
+            obj(bpy, name + '-spine', sp, cl, smooth=True)]
+    rx, ry = p.get('tilt', [0.0, 0.0])
+    M = Matrix.Translation(Vector(p['position'])) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z') @ \
+        Matrix.Rotation(math.radians(rx), 4, 'X') @ Matrix.Rotation(math.radians(ry), 4, 'Y') @ Matrix.Rotation(math.radians(p.get('rz_local', 0.0)), 4, 'Z')
+    for q in objs:
+        q.matrix_world = M @ q.matrix_world
+    return objs

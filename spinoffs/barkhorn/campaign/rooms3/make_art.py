@@ -147,6 +147,34 @@ def rug_k(W=1500, H=1900, seed=21):
     save(col, 'rug-k-flat.jpg'); save(np.repeat(np.clip(hgt, 0, 1)[..., None], 3, -1), 'rug-k-flat_h.png')
 
 
+def rug_k2(seed=21, mm=0.5):
+    """(K1 final critic, fix 5) K's flatweave at its true size (1.30 x 1.39 m, 0.5 mm a pixel): a warmer flax ground
+    (b* about +5 on the last), heathered yarn (about 4-6 L* at 0.5-3 cm), a weft-faced rib every 4 mm (the normal), a
+    faint abrash along the picks, and a 5.5 cm taupe band 6 cm in from the edge, woven like the field, its inner edge
+    wandering a few mm. Square corners; no hairlines."""
+    rnd = np.random.default_rng(seed)
+    W, H = int(1300 / mm), int(1390 / mm)
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    ground, band = hexc('#D2BF9B'), hexc('#8F7F68')
+    d = np.minimum(np.minimum(x, W - 1 - x), np.minimum(y, H - 1 - y)) * mm        # mm from the nearest edge
+    wob = G(rnd.standard_normal((H, W)).astype(np.float32), 60); wob = wob / wob.std() * 2.5     # the inner edge wanders (+-2.5 mm)
+    pk = rnd.standard_normal((H, 1)).astype(np.float32) * 0.8                       # and steps a little with each pick
+    inb = (d >= 60 + 0.4 * pk) & (d < 115 + wob + pk)
+    col = np.where(inb[..., None], band, ground).astype(np.float32)
+    pitch = 4.0 / mm                                                                # a rib every 4 mm, along the weft (x)
+    ridge = 0.5 + 0.5 * np.cos(2 * np.pi * y / pitch)
+    pick = np.floor(y / pitch).astype(int)
+    abr = G(rnd.standard_normal(pick.max() + 2).astype(np.float32), 3)[pick] * 0.03            # abrash: picks of a shade
+    heat = (G(rnd.standard_normal((H, W)).astype(np.float32), (4, 20)) * 3.0 +                  # 0.5-3 cm heathering
+            G(rnd.standard_normal((H, W)).astype(np.float32), (12, 50)) * 6.0)
+    heat = heat / heat.std() * 0.055                                                # about +-5 L* on the ground
+    yarn = G(rnd.standard_normal((H, W)).astype(np.float32), (0.8, 3.0)); yarn = yarn / yarn.std() * 0.03
+    col = np.clip(col * (1 + heat + yarn + abr)[..., None] * (0.94 + 0.06 * ridge)[..., None], 0, 1)
+    warp = 0.5 + 0.5 * np.cos(2 * np.pi * x / (2.5 / mm))
+    hgt = 0.55 * ridge + 0.12 * warp + 0.33 * (0.5 + yarn * 8)
+    save(col, 'rug-k-flat2.jpg'); Image.fromarray((np.clip(hgt, 0, 1) * 255).astype(np.uint8), 'L').save(os.path.join(OUT, 'rug-k-flat2_h.png'), optimize=True)
+
+
 def vu_scale(W=440, H=280):
     """(W1 final critic, fix 5) a VU meter's printed scale, wordless: a cream card, a thin black arc with ticks, the last
     third of the arc and its ticks red, the needle's pivot below the card (the needle is modelled)."""
