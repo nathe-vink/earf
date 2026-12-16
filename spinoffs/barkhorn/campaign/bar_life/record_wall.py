@@ -201,11 +201,18 @@ def build(bpy, name, p, kit):
     # wall's own face-out cells do, from yf + 0.09, none proud, so the sleeve leans on them and passes through nothing)
     setback = {tuple(c) for c in p.get('setback', [])}
     R0 = rnd
+    force = {tuple(c) for c in p.get('full', [])}       # (rooms3, 16 Dec: cells that must read as full rows of LPs, whatever the shuffle drew)
     for (i, k) in sorted(cells):
         rnd = R0
         xa = x0w + i * cell + 0.0115; xb = x0w + (i + 1) * cell - 0.0115; z = z0w + k * cell + 0.0002
         kind = kinds.get((i, k), 'full')
-        if kind == 'other' and (i, k) in plain:
+        if (i, k) in force and kind != 'full':
+            # records from a stream of its own, so the rest of the wall is unchanged
+            if kind == 'other':
+                other.append(None)
+            kind = 'full'; rnd = random.Random(p.get('seed', 1313) * 1000 + i * 10 + k)
+            print('RECORD WALL full records forced in cell', (i, k))
+        elif kind == 'other' and (i, k) in plain:
             # records from a stream of its own, so the rest of the wall (and the other cells' contents) is unchanged
             other.append(None); kind = 'full'; rnd = random.Random(p.get('seed', 1313) * 1000 + i * 10 + k)
             print('RECORD WALL plain records in cell', (i, k))

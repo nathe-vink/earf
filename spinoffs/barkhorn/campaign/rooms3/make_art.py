@@ -147,6 +147,22 @@ def rug_k(W=1500, H=1900, seed=21):
     save(col, 'rug-k-flat.jpg'); save(np.repeat(np.clip(hgt, 0, 1)[..., None], 3, -1), 'rug-k-flat_h.png')
 
 
+def vu_scale(W=440, H=280):
+    """(W1 final critic, fix 5) a VU meter's printed scale, wordless: a cream card, a thin black arc with ticks, the last
+    third of the arc and its ticks red, the needle's pivot below the card (the needle is modelled)."""
+    from PIL import ImageDraw
+    im = Image.new('RGB', (W, H), '#E8DDC2'); d = ImageDraw.Draw(im)
+    cx, cy, r = W / 2, H * 1.18, H * 0.95
+    import math as m
+    a0, a1 = m.radians(-48), m.radians(48)
+    pts = [(cx + r * m.sin(a0 + (a1 - a0) * t / 100), cy - r * m.cos(a0 + (a1 - a0) * t / 100)) for t in range(101)]
+    d.line(pts[:68], fill='#1A1714', width=3); d.line(pts[67:], fill='#B3261E', width=5)
+    for k in range(21):
+        a = a0 + (a1 - a0) * k / 20; L = 22 if k % 5 == 0 else 12; col = '#B3261E' if k >= 14 else '#1A1714'
+        d.line([(cx + r * m.sin(a), cy - r * m.cos(a)), (cx + (r - L) * m.sin(a), cy - (r - L) * m.cos(a))], fill=col, width=3 if k % 5 == 0 else 2)
+    im.save(os.path.join(OUT, 'vu-scale.jpg'), quality=92)
+
+
 if __name__ == '__main__':
     which = sys.argv[1:] or ['art_w1', 'photo_bw', 'textile_k']
     for f in which:

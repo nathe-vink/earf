@@ -83,6 +83,8 @@ def shell(window=WINDOW, wall=LIMEWASH):                 # editorial: the putty 
     ]
     s.pop('haze', None); s.pop('sun', None); s.pop('finish', None)
     s['materials'] = {k: v for k, v in s.get('materials', {}).items() if k != 'sweep'}
+    # (W1 final critic, fix 2: the right woofer's surround read olive, a glossy reflection) a satin rubber finish
+    s['materials']['driver-surround'] = {**s['materials'].get('driver-surround', {}), 'roughness': 0.45}
     s['size'] = list(SIZE)
     s['render'] = {**s['render'], 'caustics_refractive': True, 'caustics_reflective': True, 'samples': 48, 'adaptive': 0.02,
                    'denoise': True, 'clamp': 0, 'view': 'AgX', 'look': 'AgX - Base Contrast', 'exposure': 6.0,
@@ -219,6 +221,7 @@ def _cube_wall():
     out.append(box([cw, cd, 0.06], [x0 + w / 2, Y1 - 0.0005 - cd / 2, BI_TOP + 0.0002 + 0.03], **WALNUT))
     out.append({'kind': 'kit', 'shape': 'ext', 'path': RECWALL, 'fn': 'build', 'x0': x0, 'x1': x1, 'z0': z0, 'z1': z0 + (NCZ - 1) * CELL,
                 'cell': CELL, 'y': yf, 'back': yb, 'eye_z': 1.25, 'seed': 2026,
+                'full': [[2, 1], [4, 2]],   # (W1 final critic, fix 3b/3c) the shuffle drew the Ember bay as boxes and (4, 2) as a flat stack
                 # the bays behind the credenza (row 1) all records, whatever stands in front, but the two display bays
                 # behind the Core (2, 1) and Mantle (3, 1): linen-backed (the coordinator, 06:37), a few LPs at a side
                 'fill': [[0, 1], [1, 1], [2, 1], [4, 1]], 'skip':   # (16:43, the coordinator's default) the Ember bay (2, 1) records too
@@ -238,8 +241,12 @@ def _cube_wall():
     # (07:38, the coordinator) bay (0, 3), the left column's second row: the Haze Core stands in it (placed with the
     # lamps), a few LPs leaning on the back behind it, so the walnut bay holds its violet: a lit jewel in the shelving
     lean = math.radians(10); rch = 3 * (0.003 / math.cos(lean) + 0.0008) + 0.003 * math.cos(lean) + 0.315 * math.sin(lean)
-    out.append(ext('sleeves', count=4, t=0.003, scatter=0, lean=10, stack='x', seed=53, rotate=90.0,
-                   start=[x0 + 0.5 * CELL + 0.1575, yb - 0.0005 - 0.0003 - rch, z0 + 3 * CELL + 0.0005 + 0.003 * math.sin(lean)]))
+    # (W1 final critic, fix 3a) the four LPs leaning on the Haze bay's back (a purple sleeve showed) gone: records only
+    # (W1 final critic, fix 4: the Mantle a dark lump against the shaded bay) the 'now playing' sleeve, pale, standing
+    # face out against the linen behind the deck, its foot on the bay's shelf
+    l6 = math.radians(6); r6 = (0.003 / math.cos(l6) + 0.0008) + 0.003 * math.cos(l6) + 0.315 * math.sin(l6)
+    out.append(ext('sleeves', count=1, t=0.003, scatter=0, lean=6, stack='x', seed=56, rotate=90.0, covers=['cream-b'],
+                   start=[x0 + 3.5 * CELL + 0.1575, yb - 0.0065 - 0.0003 - r6, z0 + CELL + 0.0005 + 0.003 * math.sin(l6)]))
     # (16:43, the coordinator's default: the bay holds records, not a glowing niche) spine-out LPs either side of the Haze
     # Core, leaning a little onto each stile, their spines 2 cm in from the shelf's front, so its light rakes across them
     zs = z0 + 3 * CELL + 0.0005 + 0.003 * math.sin(math.radians(3)); l3 = math.radians(3); r3 = 14 * (0.0035 / math.cos(l3) + 0.0008) + 0.0035 * math.cos(l3) + 0.315 * math.sin(l3)
@@ -392,7 +399,7 @@ def speakers_room():
           ext('twigs', position=[0.55, MUSH[1], SHELF_TOP + 0.0005 + 0.015], stems=6, height=0.40, depth=4, seed=17,
               lean=0.05, jitter=0.006, neck=[SHELF_TOP + 0.0005 + 0.30, 0.009], clip=[0.0, 2.0, 0.0, 1.2, Y1 - 0.02, 2.89 - 0.30])]
     # (round 7, W1-08) a lower, wider plant: a fern in a clay pot, its fronds spilling over the built-in's front
-    P += potted('fern_02', [0], -0.80, MUSH[1], SHELF_TOP + 0.0005, 0.9, 0.7)
+    P += potted('fern_02', [0], -0.80, MUSH[1], SHELF_TOP + 0.0005, 0.9, 0.7, rot=(-0.80 * 97) % 360 + 45.0)   # (fix 7) 45 deg: its tall frond's shadow off the clean wall
     # editorial: one large painting (the small frames gone), on the window wall between the front corner and the tree, where
     # W2 sees it over the side table and its Ice Core; its centre at eye height
     # (16:22, the owner: one piece per wall, all different) a black-and-white photograph, matted and glazed in a thin black frame
@@ -484,8 +491,17 @@ def speakers_room():
         # cabinet's centre), so the wall's hot spot falls behind the opaque woofer, not the port
         cx_ = round(sx_ * PAIR_X * (Y1 - 0.09 + 1.60) / (Y1 - 0.22 - 0.214 + 1.60), 4)
         P.append(ext('uplight', position=[cx_, Y1 - 0.09, 0.0]))
-        s['lights'][f'uplight-{"l" if sx_ < 0 else "r"}'] = {'type': 'point', 'position': [cx_, Y1 - 0.09, 0.10],
-                                                             'power_w': round(300 * W_, 4), 'color': 2700, 'radius_m': 0.03}
+        # (W1 final critic, fix 1: the right can's bare bulb lit the turned cabinet's inside, a white disc through the red
+        # acrylic) a real uplight's snoot: a spot, its cone up the wall and tilted toward it, nothing thrown into the cabinet
+        UPL = os.environ.get('UPLIGHT', 'spot')
+        if UPL == 'point':
+            s['lights'][f'uplight-{"l" if sx_ < 0 else "r"}'] = {'type': 'point', 'position': [cx_, Y1 - 0.09, 0.10],
+                                                                 'power_w': round(300 * W_, 4), 'color': 2700, 'radius_m': 0.03}
+        else:
+            s['lights'][f'uplight-{"l" if sx_ < 0 else "r"}'] = {'type': 'spot', 'position': [cx_, Y1 - 0.09, 0.10],
+                                                                 'target': [cx_, Y1 + float(os.environ.get('UPL_LEAN', 0.15)), 1.10],
+                                                                 'cone_deg': float(os.environ.get('UPL_CONE', 50.0)), 'blend': 0.4,
+                                                                 'power_w': round(300 * W_, 4), 'color': 2700, 'radius_m': 0.03}
     # (round 7, W2-01) the one lit room across the street: a real lamp, dimmed, in facade2's shallow room behind window (3, 1)
     # (its lamp off to the side behind the pier, so the bulb itself is not seen through the glass, only the room it lights)
     s['lights']['neighbour'] = {'type': 'point', 'position': [X0 - 7.0 - 0.22 - 0.06 - 0.55, 1.0 + 0.62, 4.75 - 0.15],

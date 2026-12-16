@@ -1295,17 +1295,29 @@ def amp(bpy, name, p, kit):
         objs.append(obj(bpy, f'{name}-pointer{kx:+.2f}', bm, mat(bpy, f'{name}-pointer{kx:+.2f}', '#1A1918', 0.5), smooth=False))
     if p.get('meters'):                     # two backlit VU meters between the knobs, their needles resting; slots on top
         dark = mat(bpy, name + '-bezel', '#141312', 0.35)
-        face = mat(bpy, name + '-vu', '#E9DCC0', 0.5, emission='#FFC98A', strength=0.18)   # (7b, W1-07) printed cream dials, dim warm backlight
+        # (W1 final critic, fix 5: the faces read cold, flat L* 89) a printed scale (make_art.vu_scale), a warm incandescent
+        # backlight (~2300 K, so it stays warm under the frame's 3000 K balance) at a quarter of the old strength, a glass front
+        face = mat(bpy, name + '-vu', image=os.path.join(TEX, 'vu-scale.jpg'), rough=0.5, emission='#FF9B45', strength=0.045)
+        vglass = mat(bpy, name + '-vuglass', '#FFFFFF', 0.06, transmission=1.0, ior=1.5)
         ndl = mat(bpy, name + '-needle', '#1A1412', 0.4)
         zc = feet_z + H * 0.55
         for mx_ in (-0.040, 0.016):
             bm = bmesh.new(); _rbox(bm, (0.050, 0.003, 0.034), (mx_, -D / 2 - 0.006 - 0.0015, zc), 0.002, 1)
             objs.append(obj(bpy, f'{name}-bezel{mx_:+.3f}', bm, dark, smooth=False))
-            bm = bmesh.new(); _rbox(bm, (0.044, 0.001, 0.028), (mx_, -D / 2 - 0.0075 - 0.0005 - 0.0005, zc), 0.0, 1)
+            bm = bmesh.new(); uvl = bm.loops.layers.uv.verify()               # (fix 5) a UV'd face for the printed scale
+            yq = -D / 2 - 0.0092
+            vq = [bm.verts.new((mx_ + dx, yq, zc + dz)) for dx, dz in ((-0.022, -0.014), (0.022, -0.014), (0.022, 0.014), (-0.022, 0.014))]
+            fq = bm.faces.new(vq)
+            for l, uvq in zip(fq.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+                l[uvl].uv = uvq
+            if fq.normal.y > 0:
+                fq.normal_flip()
             objs.append(obj(bpy, f'{name}-vu{mx_:+.3f}', bm, face, smooth=False))
             bm = bmesh.new(); _rbox(bm, (0.0007, 0.0006, 0.022), (0, 0, 0.011), 0.0, 1)
             bm.transform(Matrix.Translation(Vector((mx_, -D / 2 - 0.0090 - 0.0006, zc - 0.012))) @ Matrix.Rotation(math.radians(38), 4, 'Y'))
             objs.append(obj(bpy, f'{name}-needle{mx_:+.3f}', bm, ndl, smooth=False))
+            bm = bmesh.new(); _rbox(bm, (0.046, 0.0006, 0.030), (mx_, -D / 2 - 0.0102, zc), 0.0, 1)    # the glass, just ahead of the needle
+            objs.append(obj(bpy, f'{name}-vuglass{mx_:+.3f}', bm, vglass, smooth=False))
         bm = bmesh.new()
         for k in range(9):                  # ventilation slots over the output stage
             _rbox(bm, (0.004, 0.11, 0.0006), (0.02 + k * 0.012, 0.04, feet_z + H + 0.0003 + 0.0003), 0.0, 1)
