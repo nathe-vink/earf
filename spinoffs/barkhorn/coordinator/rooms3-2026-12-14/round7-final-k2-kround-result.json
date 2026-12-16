@@ -1,0 +1,135 @@
+{
+ "frame": "K2",
+ "critic": {
+  "findings": [
+   {
+    "id": "K2-1",
+    "box": [
+     165,
+     368,
+     522,
+     528
+    ],
+    "kind": "staging",
+    "severity": "major",
+    "what": "The palette has one note, and change (1) removes the only cool colour. 92.8% of the frame is warm-hued with chroma above 8. Median chroma is 24.2 / 26.1 / 27.9 on the three rungs, against 9.3-18.1 on the corner references. Hue p10-p90 spans only 55-76 degrees. The teal book (h 121, which reads mint under the peach light) is the only cool hue: 1.7% of the frame plus its reflection in the lacquer. Once the book goes to the chair seat, more than 99.5% of the frame is peach, amber or rust. Round 7's 'not near-monochrome amber' ask already fails and will fail harder.",
+    "why_it_hurts": "The frame reads like a sepia filter, not a photograph. Every night reference keeps a cool or neutral counter-note (a sheer, glass, grey upholstery, city light), and this frame will have none.",
+    "honest_fix": "Put a cool note back in the same re-preview. (a) Raise the blue-hour sky: at 0.04 it does nothing visible here. Aim for the window-facing right half of the drum's side and its bullnose (about x 330-600, y 585-640) to take a cool blue-maroon sheen at L* 8-12 with b* below 0, and for the window's reflection streak to show on the lacquer cylinder. Same set, so check K1: the Core must stay the main source and the room must still read as night. And/or (b) keep one blue-green object in the Core's light, as the book was. For example a teal hard case for the readers, or a small teal ceramic dish, on the drum's back-right where the book's right half was (about x 430-560, y 430-500): clear of the ball's outline, at least 3 cm in from the edge, and also visible in K1. Navy or smoke acetate on the readers is not enough: under the peach light it reads as warm dark grey."
+   },
+   {
+    "id": "K2-2",
+    "box": [
+     0,
+     455,
+     45,
+     640
+    ],
+    "kind": "composition",
+    "severity": "major",
+    "what": "There is a sliver at the left edge with two tangents. The drum's left outline runs 24 px inside the frame edge. That leaves a 0-24 px strip of wall, skirting and floor. In the strip, the skirting's lit top edge runs from (0,466) down to (38,487) and meets the drum's outline exactly where the side turns into the top rim. The floor/skirting junction also shows at (0-24, 612-640).",
+    "why_it_hurts": "The drum kisses the frame edge, and the skirting line kisses the drum's rim. The eye snags on a strip of architecture that explains nothing. It is the kind of edge clutter round 7 asked to remove (no corner sliver, no edge intruder).",
+    "honest_fix": "Turn the camera about 1.1 degrees to the right: move the target about 2.3 cm along the camera's right vector, to roughly (1.691, 1.067, 0.783). The drum's left edge then leaves the frame by about 15 px, and the sliver and both tangents go. The ball moves to x about 281, and the room corner stays about 130 px outside the frame. The readers (see K2-5) land around x 140-325 after the turn, well clear of the edge. Giving the drum more room on the left instead does not fix it: the skirting line still meets the rim unless the camera also drops about 9 cm."
+   },
+   {
+    "id": "K2-3",
+    "box": [
+     430,
+     0,
+     960,
+     540
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "The clay limewash wall is about 55% of the frame and has no visible surface. On plain wall, band-pass variation is 0.10-0.13 L* at 1-8 px and 0.13-0.32 L* at 4-30 px; the reference walls measure 0.4-1.7 and 0.9-2.2 L*. At 2x the light pool is a perfect airbrushed falloff. 8-bit values stay flat for up to 16 px across and 61 px down. The faint mottling that does exist only appears under 5x local contrast.",
+    "why_it_hurts": "At 1600 px the largest area in the frame reads as a paper backdrop or CG gradient: 'something doing a bad job at looking real'. The flat one-step gradient can also band after web JPEG compression.",
+    "honest_fix": "Give the limewash fine tooth, not blotches. Add a fine relief layer of brush or trowel marks at roughly 5-20 mm scale and 0.3-0.5 mm depth. The light rakes across the wall at the frame's left (about 70 degrees incidence) and will show it at about 1 L* local contrast. Leave the albedo clouds as they are; the owner objected to blotches. Test on a 400x300 wall crop at final samples, and accept when the 4-30 px band-pass reaches about 0.8-1.2 L* with no feature larger than about 3 cm. K1 shares the wall and stays consistent. If the pipeline allows a capture finish, a fine luminance grain at final size (about 0.5 L*) also removes the banding risk."
+   },
+   {
+    "id": "K2-4",
+    "box": [
+     23,
+     556,
+     605,
+     640
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The drum's front side is crushed to a black band: 3.1-3.5% of the frame below L* 10, median L* 2.8, with no form at all. It is tallest at the far left (from y 556) and about 40 px tall in the middle. The book's black faces (L* 3-5, about 1% of the frame) leave with the book, so the band is what remains of round 7's 'black void'.",
+    "why_it_hurts": "A dark side in shadow is honest, and the references carry about 5% near-black. A dead, flat bar along the bottom edge still reads as void rather than lacquer.",
+    "honest_fix": "No separate change and no shadow lift in grading. The K2-1(a) sky raise lights the window-facing half of this side and adds the window's reflection streak, which gives the band form. The K2-2 turn crops off the tallest left part."
+   },
+   {
+    "id": "K2-5",
+    "box": [
+     245,
+     527,
+     400,
+     606
+    ],
+    "kind": "repetition",
+    "severity": "minor",
+    "what": "The lacquer mirrors the lamp. Today's mirror image of the ball (the 'twin') peaks at RGB 252/248/230, just under the ball's clip. With the book gone, the base stands directly on the lacquer, and the whole lamp gets mirrored beneath it: a pink band (the base), then a near-white band (the base's bright collar and the ball), about 190 px wide at roughly (222-420, 490-600). Readers placed 'front-left' per the K1 fix project in K2 onto roughly (180-365, 535-580), across the left two-thirds of that twin.",
+    "why_it_hurts": "A clipped ball with a near-clipped twin right below it can read as two lamps ('that again') and pulls the eye to the bottom edge. Removing the readers would leave the twin bare.",
+    "honest_fix": "Keep the readers rather than remove them. Their dark acetate breaks up the twin, and the pool of lamp light is where someone would put them down. Turn them 20-30 degrees off the camera axis so they don't lie across it like a bar. Keep their nearest point at least 4 cm inside the bullnose; today both wire temple tips, at (365-378, 600-620) and (536-544, 556-574), hang past the drum's outline. Expect two small glints of the ball in the lens-up lenses. If the re-preview still reads as two lamps, a satin rather than gloss lacquer (in K1 too) softens the twin honestly."
+   },
+   {
+    "id": "K2-6",
+    "box": [
+     229,
+     365,
+     418,
+     458
+    ],
+    "kind": "product",
+    "severity": "minor",
+    "what": "The glowing Dust base reads salmon-pink: h 39 degrees, RGB 213/118/96. That is closer to Ember (h 35 in the studio row) than to the ball's shell rim (h 47-48) or the studio Dust (h 48, though that photo is the 17 Nov mix). Part of this is expected: the 3000 K balance renders Dust's 4000 K LED cooler, which pushes peach toward pink.",
+    "why_it_hurts": "The base is the frame's only clear statement of the Dust colour, because the light it throws on the clay wall just reads as warm. If the owner sees pink, the owner will say the colour is wrong.",
+    "honest_fix": "No grading. Compare against the owner's 21 Nov Dust pour photographed at about 3000 K. If the real base is peachier, correct the base's dye density or path length in the lamp model; that changes every Dust frame. If it matches, leave it."
+   }
+  ],
+  "owner_notes_check": "Editorial / AD, 'lived in but designed': partly met. The vignette is clean and styled. The one-note peach palette (K2-1) and the textureless wall (K2-3) hold it back from the references' league. Once the book leaves, the readers will carry 'lived in'.\n'Use different color cores': not applicable here. One Dust Core is correct for this frame.\n'Hemisphere in a corner above the chair; replace any lamp with a core': no chair corner in this frame, and the only light is a Core, so met. Note that this set's shot file has hemispheres: []. Make sure the hemisphere request is met in whichever frame the owner meant.\n'Light behind the chair, not the primary source': met. The Core is the only lamp and clearly the main light. The wall's hot spot measures at (592,190), exactly where the ball's nearest point on the wall projects (596,203).\n'Same wall art in multiple places': met. No art in frame.\n'That blotchy isn't normal': met. No blotchiness at viewing size: wall variation is at most 0.5 L*, colour mottling median dE 0.7, no fireflies. Faint mottling appears only under 5x local contrast. It is the soft limewash cloud plus denoised sampling noise (soft colour mottling on a wall lit only through the lamp's glass), and it falls about 1/root 2 at 2048 samples.\n'Fill the shelf spots with records': not applicable. No shelves in frame.\n'Technically possible trumps cool' / 'bad job at looking real is the worst case': physics is consistent. The pool falls off correctly, the drum's shadow lands on the wall correctly, the twin's shape fits a bullnosed lacquer top, and the clash report shows 0 clashes. The remaining 'render' risk is the textureless wall (K2-3).",
+  "products_check": "CORE, Dust: present, lit and cordless. In K2 nothing near the base reads as a cord. True to size: the outer ball measures about 198 px (x 222-420) and the base foot 188 px (x 229-417) at 1.70 m, which is 160 mm and 150 mm. The base glows, and the shell rim reads as tinted acrylic, dark crescent on the left and light on the right. The clipped ball is accepted. The base colour reads salmon-pink rather than peach (K2-6). No Hemisphere, Tropos or Mantle in frame, which is correct for this shot.",
+  "exposure": "Pick k2-3000K-1.2.png (absolute exposure 6.0, ring L* 67.3).\n(1) It is the only rung where no wall pixel goes above L* 85 (wall maximum 84.8), so the pool keeps its clay colour and gradation everywhere. On 0.9, 5.3% of the wall is above 85 and the hot patch turns cream; on 0.6 it is 15.4%. Excluding the ball, only 1.4% of the frame is above 85 on 1.2, against 4.9% on 0.9 and 11.3% on 0.6.\n(2) At the final's 2048 samples, the denoiser's roughly 14% darkening of glass-lit walls shrinks, so the wall will come up about 1-2 L*. That puts 1.2 at about 68.5-70, in the middle of 65-75. 0.9 lands at about 72-73, and 0.6 at about 75 or more, at or above the top of the target.\n(3) It is the closest of the three to the references' night tonality. Their median L* is 15-36; this frame is 67-74 on every rung.\nThe cost: chroma is 1.8 higher than on 0.9 and 3.7 higher than on 0.6, and there is 0.4% more near-black. The K2-1 cool note deals with the chroma far more than any rung change would.",
+  "send_to_owner": "No, not this render: the book and the wire glasses are being replaced anyway. Re-preview at 1.2 with changes (1) and (2), plus K2-1 (a cool note to replace the teal) and K2-2 (turn the camera about 1.1 degrees right to drop the left sliver). In the same re-preview, set the Core's floor_z to the drum top (0.5205; at today's 0.549 it would float 28.5 mm) and place the readers as in K2-5. Start the wall-relief test (K2-3) now so it can go into that same re-preview; it is cheap now and costs a day and a half later. If K2-1 and K2-2 land, the frame is ready to show the owner as a preview.",
+  "overall": "The light is physically right. The frame now needs colour, an edge fix and a real wall surface.\n\n**What already works:**\n- The light is believable. The wall's hot spot sits at (592,190), where the ball's nearest point on the wall projects (596,203), and it falls off smoothly.\n- The drum's soft shadow on the wall is correct.\n- The twin under the lamp fits a gloss lacquer top with a rounded edge.\n- The ball and base are true to size, there are no clashes, and there is no blotchiness at viewing size.\n\n**What holds it back, ranked by how much it hurts:**\n1. **K2-1:** the palette is one note: median chroma 24-28 against the references' 9-18, hue spread 55-76 degrees. The teal book is the only cool colour, and it is leaving.\n2. **K2-3:** the 'clay limewash' is a seamless CG gradient filling 55% of the frame.\n3. **K2-2:** a 24 px left-edge sliver in which the skirting line meets the drum's rim.\n4. **K2-4:** a crushed black band along the drum's front.\n5. **K2-5:** the lacquer twin, which grows after the change.\n6. **K2-6:** the Dust base reads salmon-pink.\n\n**Round 7 asks:**\n- No defocused object entering an edge: met.\n- Lower part not a black void: partly met. The book's black faces (L* 3-5) leave with the book; the drum's side band (about 3.3%, median L* 2.8) stays (K2-4).\n- Not near-monochrome amber: fails now and will fail harder (K2-1).\n- Nothing hanging past an outline: fails now, because both wire temple tips cross the drum's outline. It goes away if the readers sit at least 4 cm inside the edge.\n- No cooler corner sliver: met (the corner is 92 px outside the frame), but a warm skirting/floor sliver remains (K2-2).\n- Ball against plain wall: met, and still met after the drop.\n\n**How the frame reads after the two changes:**\n- The Core drops 28 mm, about 35 px: ball centre about (321,320), top about 221.\n- The pool on the wall drops about 30 px, bringing more of its upper half into frame.\n- The base stands on the lacquer with a crisp mirrored contact and a pink glow around its foot.\n- The twin grows to about 190 px wide at roughly (222-420, 490-600).\n- The lower half brightens as the book's dark faces go.\n- The readers, if placed 'front-left' per the K1 fix, project in K2 onto roughly (180-365, 535-580), across the twin. That is good: keep them rather than remove them.\n- The palette becomes almost entirely warm.\n\n**What must move with the changes:**\n- Core floor_z goes to 0.5205.\n- A cool note to replace the teal (K2-1).\n- The readers' placement (K2-5).\n- The K2-2 camera turn fits with all of this.\n\nAnnotated boxes: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2N_findings_annot.png\nLeft-edge detail: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2N_leftedge6.png\nBlack-band mask: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2N_blackmask_L10.png\nWall at 5x local contrast: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2N_localcontrast5.png"
+ },
+ "skeptic": {
+  "verdicts": [
+   {
+    "id": "K2-1",
+    "verdict": "confirmed",
+    "reason": "The numbers hold. Median chroma is 24.2 / 26.1 / 27.9 on the rungs against 9.3-18.1 on the corner references. Hue p10-p90 is 55.8-76.3. The teal book (h about 119, C 33, mint under this light) is the only cool hue, at 1.71% of the frame, and it leaves with change (1). '99.5% warm afterwards' overstates it: the clipped ball (about 4%) and the near-black drum side (about 3.6%) are neutral, but both read as lamp and shadow, not as a counter-note. Round 7's ask fails on every rung, and worst at 1.2. Caveat on the fixes: neither one moves the median chroma. That number comes from the clay wall (h about 74, C 20-35) under the peach light. The honest aim is a counter-note that shows the warmth is the light and not a filter. (b) does that and costs nothing in realism. (a) won't do it. The window's reflection is already there: about 400 px under the bullnose at about (456, 602), at L* 4.6 and b* -6.2, invisible. Lifting it to L* 8-12 still leaves a dim sliver inside the black band. (a) is also a light change to the shared set, against the K1 round's 'no light changes', and more blue-hour fill pushes K1's rug shadow further toward the mauve-lilac the K1 critic already flagged. Use (b), not (a)."
+   },
+   {
+    "id": "K2-2",
+    "verdict": "confirmed",
+    "reason": "Confirmed, but minor, not major. The drum's outline sits at x about 24. The skirting's lit edge is codes 55-61 against 42-48 around it. It runs from (0, 467) to about (34, 488) and meets the drum's top outline about 30 px above where the rim turns into the side, at about (25, 520). The rim there is just as bright (52-60), so the line reads as the drum's rim continuing to the frame edge. A 24 px near-tangent to the edge plus that line is real edge clutter, if small: 2.5% of the width and a line about 5 L* above its surroundings. The 1.1-degree turn is the right cheap fix; the target math checks: 2.3 cm on the right vector is about 1.05 degrees, giving about (1.691, 1.066, 0.783). A 44 px shift simulating it (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2S_turn1p1_approx.png) gives a clean cut through the drum. The ball goes to x about 280 and the room corner about 137 px outside the frame. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2S_leftedge5.png."
+   },
+   {
+    "id": "K2-3",
+    "verdict": "refuted",
+    "reason": "The wall is very smooth. I measure 0.07-0.14 L* in every band, and it is a perfect gradient at 2x. The comparison is inflated, though. Plain walls and ceilings in the references (corner-03's wall, the ceilings in corner-02, -04 and -09) measure 0.19-0.55 L* below 4 px, mostly grain (adjacent-pixel noise 0.14-0.49), and 0.27-0.74 at 8-30 px. The 0.4-2.2 quoted comes from textured surfaces or edges. At viewing size the K2 wall reads as smooth matte paint, as those reference surfaces do (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2S_ref03_wall_2x.png beside /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2S_wallR_2x.png). The fix overshoots: the 0.8-1.2 L* target exceeds every plain reference wall and invites the 'blotchy' note the owner made today. The relief would show most at the frame's left, where the light rakes, but that wall is about 0.9 m behind focus, a 6-7 px blur circle at 960, so the 1 L* the critic expects is optimistic, and it still costs a test at final samples. K1's critic and skeptic passed the same wall. Banding: a quality-75 JPEG at 1600 px shows only 8-bit contour rings below one code value (std 0.75), visible only at 10x boost (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2S_wall_jpeg75_hp10.png). If the finals look too clean, a fine luminance grain of 0.3-0.5 L* at export is the low-risk option, and it also dithers those rings."
+   },
+   {
+    "id": "K2-4",
+    "verdict": "refuted",
+    "reason": "3.56% of the frame is below L* 10 outside the book (2.85% at 0.6), and the middle is flat at L* 1-3. But the band has form. The right flank rises to L* 15-28 with a warm sheen, the left shows gradation, and a faint window streak sits under the bullnose (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2S_bottom_x6gain.png). With the bright bullnose above it, at viewing size it reads as the shadowed side of a gloss drum, not as a void. The critic's benchmark is wrong: the references carry far more near-black, not about 5% (corner-03 34.5%, corner-04 36.8%, corner-09 23.6%, corner-01 15.9%). The band is down from 11.9% in round 7b, and the book's black faces (1.1%) leave with change (1). K1's critic and skeptic accepted the same drum front at L* about 4, and the critic proposes no change of its own. Lifting it would flatten a frame that is already high-key (median L* 67)."
+   },
+   {
+    "id": "K2-5",
+    "verdict": "refuted",
+    "reason": "The twin is the honest specular reflection of a source far over white. At about 69 degrees incidence a clear-coat reflects about 16%, and the ball is about 207 times the frame median (report: Dust LIT 206.8x), so a near-white reflection is correct. Measured peak is 246/245/224 at 1.2, and it covers 1.1% of the frame. It is flattened, inside the lacquer's outline and directly under the lamp, and it reads as gloss, not as a second lamp (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2S_twin4.png). After the change it joins the base through a pink band, which makes it read even more plainly as a reflection. It sits at y 490-600, not at the bottom edge. Satin lacquer would remove a true material cue in both K frames. Keeping the readers is a fine styling choice, and 'wholly on the top, nearest point at least 4 cm inside the bullnose' is right for whatever replaces the wire pair. Nothing about the twin needs fixing."
+   },
+   {
+    "id": "K2-6",
+    "verdict": "refuted",
+    "reason": "The base is salmon (h 39.6, C 41.5, L* 65, rgb 221/140/120), but setting it against the Ember ball (h 35) compares a base with a ball. In the studio Dust crop (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e42/crops/ref_dust_core_x4.png, 17 Nov mix), the real base is much redder than its own ball (h about 22 against 48). Thick tinted acrylic going redder with path length is how the product itself behaves, and the render's base sits between the two. It is lighter and far less saturated than Ember (C 41 against 66), so the two can't be confused. Some of the pink comes from the accepted 3000 K balance on Dust's 4000 K LED. K1's final critic made the same check and kept the base. A side-by-side with a 21 Nov pour does no harm if one exists, but nothing shows an error, and a dye change would touch every Dust frame."
+   }
+  ],
+  "missed": [
+   "How the frame reads after change (1) is missing. The ball drops about 33 px: its centre goes from (322, 288) to about y 321, the frame's vertical centre, and the base's foot to about y 490. A look-at camera fit reproduces the bullnose position at about y 582. With the K2-2 turn the ball lands near (280, 321), still against plain wall. Nothing must move with it. Re-aiming to put the ball back up would add about 33 px of black drum side along the bottom, against round 7's lower-frame ask.",
+   "No reason is given for the 1.2 rung. In K2 all the light comes through the Core's glass, so the denoiser's ~14% darkening applies to the whole frame and shrinks at 2048 samples. The finals will land about 0.2 EV brighter than this preview: 1.2's ring goes from 67.3 to about 70, while 0.6's goes from 73.7 to about 77, outside the 65-75 band. 1.2 also has the least hot wall: 1.4% of the frame above L* 85 outside the ball, against 4.9% at 0.9 and 11.3% at 0.6. Its cost is the highest chroma of the three (27.9), which is one more reason K2-1(b) matters."
+  ],
+  "send_to_owner_view": "Not this render, since the book and glasses change anyway, but it is close. The physics are clean, the Core is plainly the key, and the ball sits against plain wall. Pick 1.2. It has the least hot wall, and because the denoiser's ~14% darkening shrinks at 2048, it should reach about ring L* 70 in the finals; 0.6 would drift to about 77.\n\nRe-preview at 1.2 with:\n- changes (1) and (2), with the Core's floor_z set to 0.5205 (the critic is right that at 0.549 it would float 28.5 mm);\n- the readers wholly on the lacquer, nearest point at least 4 cm inside the bullnose;\n- the K2-2 turn of about 1.1 degrees right;\n- one blue-green object in the Core's light (K2-1b), or teal/bottle-green acetate on the readers if the viewport shows them reading green (navy or smoke won't).\n\nDo not raise the sky for K2-1. It would barely show here, and it changes K1's light, deepening the rug's lilac shadow.\n\nSkip the wall-relief test (K2-3). If the finals look too clean, add a fine 0.3-0.5 L* grain at export instead. Keep the gloss lacquer, the Dust base and the dark drum side.\n\nAfter the change the ball sits about 33 px lower, at the vertical centre (about x 280 after the turn). Keep that framing.\n\nNo blotchiness at viewing size: about 0.5 dE colour deviation on the walls, only 8-bit contour rings at 40x boost (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/k2S_chromadev_x40.png), and no fireflies.\n\nIf the re-preview shows the cool note and a clean left edge, it is ready to show the owner as a preview. My crops are the k2S_ files in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/."
+ }
+}
