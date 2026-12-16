@@ -667,7 +667,8 @@ K2_CAM_Z, K2_TILT, K2_PAN = 1.15, 17.0, 4.2 + 1.1 - 0.45   # (K2 final, fix 4) 1
 BOOKK_H = 0.028                                          # (7b, K2-02) a thinner hardback, 28 mm (art_books' t)
 # (7b, K1-02) off the ball's background; (16:43) 30 cm further left, 50+ px clear of the ball in K1, standing wholly on the
 # rug, 1 cm inside its edge (trimming the rug would leave a chair foot off it)
-PLANTER_K, PLANT_RZ = (1.85 + float(os.environ.get('K_POT_DX', '0.0')), 2.458), 180.0   # (20:48) the plant off the rug's corner; (20:54) its leaves inside both walls, ~80 px clear of the ball in K1
+PLANT_S = float(os.environ.get('K_PLANT_S', '0.85'))   # (21:08, the coordinator) the planter and plant at 0.85, 8 cm along the back wall, back still 8 cm off it: 12 px clear of the case, 22 px to the chair in K1
+PLANTER_K, PLANT_RZ = (1.85 + float(os.environ.get('K_POT_DX', '-0.08')), 2.458 + 0.21 * (1 - PLANT_S)), 180.0   # (20:48) the plant off the rug's corner; (20:54) its leaves inside both walls, ~80 px clear of the ball in K1
 PLANTER_R, PLANTER_H = 0.17, 0.62   # its bore takes the tree's braided trunks
 # the rug under the chair, squared to it, its table-side edge 3 cm short of the drum, its far end clear of the bookcase
 RUG_K = (ARM[0] - 0.20 * _S[0] + 0.39 * _F[0], ARM[1] - 0.20 * _S[1] + 0.39 * _F[1])   # (round 7) the Beni's centre, kept for the K2 camera
@@ -764,11 +765,11 @@ def corner():
     # (20:54, the coordinator: no pot repeats across rooms; W1's fern is in terracotta, W1's money tree in matte stone) the
     # plant's own pot dropped for a glazed ceramic in ink blue-black; its trunk's base (the model's origin, 4.9 cm from
     # the stems' bounding-box centre) set on the pot's centre, on its soil
-    ra_ = math.radians(PLANT_RZ); dx_, dy_ = 0.049, -0.021
+    ra_ = math.radians(PLANT_RZ); dx_, dy_ = 0.049 * PLANT_S, -0.021 * PLANT_S
     tb_ = (PLANTER_K[0] - (math.cos(ra_) * dx_ - math.sin(ra_) * dy_), PLANTER_K[1] - (math.sin(ra_) * dx_ + math.cos(ra_) * dy_))
-    P += [ext('stone_planter', position=[PLANTER_K[0], PLANTER_K[1], 0.0], r_top=0.21, r_bot=0.17, h=0.50, glaze='#2C2E33'),
+    P += [ext('stone_planter', position=[PLANTER_K[0], PLANTER_K[1], 0.0], r_top=round(0.21 * PLANT_S, 4), r_bot=round(0.17 * PLANT_S, 4), h=0.50, glaze='#2C2E33'),
           ext('asset_part', model='potted_plant_01', keep=['leaves', 'stem'], anchor='stem', position=[round(tb_[0], 4), round(tb_[1], 4), 0.50 - 0.03 + 0.0005],
-              scale=1.0, rotate=PLANT_RZ, stands_in='stone_planter')]
+              scale=PLANT_S, rotate=PLANT_RZ, stands_in='stone_planter')]
     # a low leafy plant right by the Core, its leaves at the ball's height, so the shadows are big on the wall behind
     # (round 4: the low leafy plant, set clear of the wall, stood in K1's foreground over the table: out; the big plant's
     # leaves now come within 2 cm of the right wall, which gives the walls their honest leaf shadows)
