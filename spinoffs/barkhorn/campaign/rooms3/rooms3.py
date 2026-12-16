@@ -449,11 +449,11 @@ def speakers_room():
     # (the clash audit, 15 Dec: the cushions press 6-9 mm into the seat and back modules' crowns: upholstery compressing,
     # the coordinator's rule, so sofa, cushions and book are `soft` and listed as soft contacts up to 10 mm)
     seat_z = RUG_TOP + E_['seat'] - 0.012; back_y = sy - (E_['d'] / 2 - E_['back_d']); back_top = RUG_TOP + E_['back'] - 0.08
-    P += [ext('boucle_sofa', position=[sx, sy], rotate=180, z=RUG_TOP, seed=5, sat=1, color='#E3D8C6', soft=True, v2=SOFA_V2, **E_)]   # (W2 final 19:03, blocker 2) v2: displaced nubs, sheen, crowns, a dent
+    P += [ext('boucle_sofa', position=[sx, sy], rotate=180, z=RUG_TOP, seed=5, sat=1, color='#E3D8C6', soft=True, v2=SOFA_V2, nub=json.loads(os.environ.get('SOFA_NUB', '[0.025, 0.006, 0.010, 0.0025]')), **E_)]   # (W2 final 19:03, blocker 2) v2: displaced nubs, sheen, crowns, a dent
     # (W2 final critic, fix 8) the crushed third cushion (sx + 0.18) was cut by W2's left edge (u -166..22): removed; the
     # sofa is behind W1's camera, so only W2 changes
     for (cx_, w_, t_, tilt, rz, col, dy) in ((sx + 0.78, 0.50, 0.16, 74, 7, '#B9AE98', 0.0), (sx - 0.70, 0.46, 0.15, 71, -10, '#8E8A7C', 0.0)):
-        P.append(ext('cushion', color=col, size=[w_, w_, t_], rotate=[tilt, 0, 180 + rz], soft=True, feather=(0.35 if SOFA_V2 else 0.0), seed=int(abs(rz)),
+        P.append(ext('cushion', color=col, size=[w_, w_, t_], rotate=[tilt, 0, 180 + rz], soft=True, feather=(float(os.environ.get('CUSH_FE', '0.6')) if SOFA_V2 else 0.0), weave=(float(os.environ.get('CUSH_WEAVE', '0.8')) if SOFA_V2 else 0.35), seed=int(abs(rz)),
                      position=lean_cushion(cx_, w_, w_, t_, tilt, rz, back_y + dy, seat_z, back_top)))
     # a book left open on the seat's front, where it barely dips
     P += [ext('open_book', position=[sx + 0.767, sy + E_['d'] / 2 - 0.16, RUG_TOP + E_['seat'] - 0.004], rotate=172, color='#5A4636', size=[0.16, 0.23, 0.014], soft=True)]
