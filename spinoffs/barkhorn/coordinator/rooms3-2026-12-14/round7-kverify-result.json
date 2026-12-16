@@ -1,0 +1,159 @@
+{
+ "verify": {
+  "items": [
+   {
+    "id": "K1-1",
+    "result": "pass",
+    "evidence": "Old-line zone x620-679, y328-339: bright untinted or cool px (L*>70 with C*<14 or b*<0.6a*) went from 113 (old) to 5 (new). The 5 are the edge of the lacquer's reflection of the ball, x656-662. The old spot (641-654, 332-336) now reads L*63.8 a*+11.3 b*+27.8 (the case's lit top edge, warm); before it was L*79.0 a*12.5 b*12.5. Felt foot: visible right of the case (x657-672, y332-334) as a darker warm band, L*49-56; the base above is 65-71 and the lacquer below 64-78. In front of the base the foot is now hidden by the case and readers. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k1-foot-grid-new.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k1-foot-grid-old.png"
+   },
+   {
+    "id": "K1-2",
+    "result": "fail",
+    "evidence": "Front-left: yes (case x605-657, base x625-672). Long side to the camera: yes (52x17 px). In from the front rim: yes; case front-bottom at y~348, rim at y~352 (about 4 px, about 32 mm at the nearest corner per the shot). Drum top visible between case and base: 0 px. The case's lit top-back edge (y~331) sits 3 px inside the base's bottom outline (y~334) across x625-657. The 8.4 px gap exists only on the drum plane (footprint about 99 mm in front of the base). The case's own 32 mm height, about 12 px at K1's ~13 deg camera elevation, hides it. At 1:1 the blue block reads as stacked under the lamp's base. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k1-lamp-1x-and-2x.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k1-lampgroup-x3.png"
+   },
+   {
+    "id": "K1-3",
+    "result": "fail",
+    "evidence": "On the case: yes (lower edge on the case's top-back edge, y~331). Legible as glasses: at 3x, two rims and a bridge read clearly; at 1:1 they are a 47x10 px pale-gold bar, which is marginal. Distance from the base: none. Their top edge (y~322) lies 11-12 px inside the base's outline across x625-656 (colour map: reader rows 322-331 sit within the pink base). Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k1-foot-grid-new.png"
+   },
+   {
+    "id": "K1-4",
+    "result": "pass",
+    "evidence": "Bottom row (y639): the rug runs continuously from x1 to x539 (its right edge); the right border stripe leaves the frame at x~486-520. No front edge or corner in frame: per the shot, the front-right corner is about 12 cm beyond the bottom row. Row-mean L* (x60-420, y560-639) stays between 31.7 and 36.5, so no band. The old frame dipped to 29.6 at y616-628 (its front border). Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k1-rug-new-x2.png vs /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k1-rug-old-x2.png"
+   },
+   {
+    "id": "K1-5",
+    "result": "pass",
+    "evidence": "Pot's rightmost px: x~583 (rim y280-283 and body y286-316). Corner line: x~601 (luminance drops from 126-131 to 88-99 between x600 and x602). Gap: 18 px; the old frame had about 11 px (edge at x~590). Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k1-pot-corner-grid-new.png"
+   },
+   {
+    "id": "K1-6",
+    "result": "pass",
+    "evidence": "The chair is unchanged in the shot diff (rot 34): still three-quarters out and natural. Chair front leg/armrest end (x~432) to the pot's left edge (x~483): about 51 px of wall; the leftmost leaf tip (~477, 222) is 45+ px from the armrest. Panel right edge (x~251) to the nearest blurred twig (x~270): about 19 px. Panel fringe bottom (y~125) to backrest top (y~155): about 30 px. Ball (x622-677) to corner (x~601): 21+ px, on plain wall; a leaf spray crosses the corner cleanly, as before. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k1-chair-planter-grid.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k1-panel-twigs-grid.png"
+   },
+   {
+    "id": "K2-1",
+    "result": "pass",
+    "evidence": "Clipped px (all channels >=250) outside the ball: 0. All 25,538 clipped px sit in the ball's box (x193-369, y232-415); the old frame had 21 at x267-284, y432-497. The old line's spot (258-305, 496-501) is now behind the readers' lower rims, which are bright but not clipped, e.g. (253,244,228). The lacquer visible under the readers is tinted (L*60-65, a*+16-23, b*+28-31). Smudge: gone. The b* residual against a 30 px blur in x480-560, y320-370 is -0.13 (surrounding wall -0.10/-0.11; old -0.30). The 12x chroma-residual map shows the old greenish streak at ~(490-540, 330-360) only in the old frame. Both walls are blotch-free at 14x. Caveat: in K2 the readers hide the base's bottom edge and felt foot. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k2-wall-chroma-resid-new.png vs /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k2-wall-chroma-resid-old.png"
+   },
+   {
+    "id": "K2-2",
+    "result": "unclear",
+    "evidence": "Not mint soap: yes. Clears the base's outline: yes; the case's top-back edge (y~511-535) is at least 14 px below the base's bottom (~494-497). Navy: weak. The front face is near-black (L*1-3, a*~+1, b* -7 to -8). The lit top face reads olive-khaki (L*50-70, a* -4 to -7, b* +29 to +35) from the lamp's warm sheen. At 1:1 it reads as a dark olive and black case, so the cool counter-note barely registers. It is physically plausible, not fake. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k2-readers-case-x4.png"
+   },
+   {
+    "id": "K2-3",
+    "result": "fail",
+    "evidence": "They read as glasses: yes (two cream rims, a bridge and folded temples, clear at 1:1). Lying on the case: no. They stand nearly upright above the case's back edge, and drum-coloured lacquer (L*60-65, a*+16-23, b*+28-31) shows between their lower edge and the case top. The strip is 3-5 px at x236-320 and 7-22 px at x332-392 (right hinge at y470-497, case top at y~510-519). At 1:1 they read as glasses propped against the base behind the case, with the right end looking unsupported. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k2-baseright-grid-new.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k2-lowerleft-1x.png"
+   },
+   {
+    "id": "K2-4",
+    "result": "pass",
+    "evidence": "The drum top runs off the left edge between y~457 and y~590; the drum's side silhouette is not in frame. No skirting line anywhere: the strongest horizontal edges right of the drum are only the frame-edge rows (0-2 and 635-638). Ball centroid at (281.3, 323.8), 3.8 px below the frame centre. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k2-leftedge-x3.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/k2-drumright-x2.png"
+   },
+   {
+    "id": "K2-5",
+    "result": "pass",
+    "evidence": "Reproduced at -1.4: wall max L*84.8 at (533,201), 0 px above 85 (4,482 px above 84). Ring: the stated 67.5 is the median of the upper half of the R164-227 px annulus around the ball centre. Other rungs (wall max / ring): -1.6 gives 83.2 / 65.1; -1.2 gives 86.2 with 8,294 px above 85 / 69.7. The full annulus is lopsided (sector medians run from 34 on the left to 81 on the right; the full wall-only ring is 77.4), so 65-75 holds only for the upper-half definition."
+   },
+   {
+    "id": "CROSS",
+    "result": "pass",
+    "evidence": "The K1 shot props and both images agree. Drum: r 0.22 at (1.888, 1.481). Case: at (1.83, 1.355), rot -30, 140x60x32 mm. Readers: same xy, z 0.5508. K1 shows the case front-left of the base with its right end lower; K2 shows it directly in front, slightly right of the base's centre, with its right end higher. Both match the camera geometry, and the readers span the case in both. The readers' seating reads differently: on the case's back edge in K1, with lacquer showing under them in K2 (see K2-3)."
+   }
+  ],
+  "new_issues": [
+   {
+    "frame": "K2",
+    "box": [
+     186,
+     455,
+     400,
+     535
+    ],
+    "severity": "major",
+    "what": "The upright readers cover the bottom ~17-25 px of the glowing base: their top rims are at y~468-478 and the base's bottom outline is at ~494-497 behind them. This hides the base's bottom edge and the new felt foot in the product close-up. The base's bottom-left outline also runs straight into the readers' left hinge at ~(210,486), a tangent at the focal point.",
+    "honest_fix": "Re-stage the readers and case so neither touches the base's outline in either frame. Lay the readers flat (lenses up) on the case so they add only a few px. Move the case beside the lamp on the drum's camera-left, long axis turned toward the camera, rather than in front of the base: at K1's ~13 deg elevation the 32 mm case rises ~12 px, so in front of the base it can never show 8-10 px of drum. Targets: in K1 the case's right end at x<=~617, with at least 8 px of drum to the base. In K2, at least 8 px of clear lacquer between the readers and the base's outline, and no gap under the readers. Check K2's left-edge framing, then re-render both frames."
+   }
+  ],
+  "ready_for_owner": "No for both frames. K1: the case and readers sit on the base's outline at the focal point, so they stack onto the lamp (K1-2, K1-3); the case's top edge is at y~331 against the base's bottom at ~334, and the readers' top at y~322. K2: the upright readers cover the base's bottom, run into its bottom-left corner, and show lacquer under them (K2-3 and the new issue). What must change first: re-stage the case and readers beside the lamp with the readers laid flat, re-render both frames, and re-check only that group. Everything else passes: the K1 felt foot and line, the rug, the planter gap, the chair/panel/twigs/ball spacing, the K2 smudge and clipped line, the drum edge, and both exposures (all reproduced). Optional: K2's case reads olive-black rather than navy."
+ },
+ "skeptic": {
+  "item_calls": [
+   {
+    "id": "K1-1",
+    "agree": true,
+    "reason": "PASS confirmed. At the old spot (642-654, 333-335) the old frame was clipped and untinted (L* 90-100, a* about 0, b* about 0). The new frame reads L* 50-78, a* -1 to +34, b* +21 to +33 there: the case's lit top, warm. Right of the case the felt foot shows as a 2 px darker warm band (x657-672, y332-333; L* 44-60, a* +33 to +38, b* +31 to +36). Bright untinted or cool px in x620-679, y328-339 fell from 113 to 5. Those 5 are the lacquer's reflection of the ball (x656-662), present before too. No blue-white line anywhere under the base. The base's front-bottom is now mostly hidden by the case and readers. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/s-k1-lamp-old-vs-new-x4.png"
+   },
+   {
+    "id": "K1-2",
+    "agree": true,
+    "reason": "FAIL confirmed. The case spans x605-657 with a navy front (RGB 0,13-26,35-58). Column x645 reads: readers y318-327, dark temple band 328-330, a 2 px warm strip 331-332, the case's lit top 333-337, navy front 338-347, lacquer 348-351, rim 352. I projected the base's bottom outline from the shot camera (level, 28 mm; it reproduces the drum's x 556-714 and rim y 351-354): y 331.0 at x630 and 333.6 at x650. So the case's top edge sits on the base's bottom outline, with 0 px of drum between them. In front, only about 5 px of drum shows before the rim. On the drum plane the gap is about 95 mm (about 8 px), but the 32 mm case (about 12 px) covers it. Long side to the camera and front-left: yes. At 1:1 the ball, base, gold bar and navy block stack into one tower: a tangent at the focal point. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/s-k1-lamp-old-vs-new-1x.png"
+   },
+   {
+    "id": "K1-3",
+    "agree": true,
+    "reason": "FAIL confirmed. The readers occupy y322-330, x610-657, so their top sits 9-12 px inside the base's outline (base bottom 331-334). They are 0 px from the base, not 8. One addition: they stand upright rather than lie. They are about 8-9 px tall, which fits a roughly 25 mm frame front seen face-on at K1's 14 deg; lying flat they would be 2-3 px. The K1 shot gives readers 'tilt': 84.0 at z 0.5508 (case top 0.5525), and that is why they rise into the base. At 1:1 they are a 47x8 px cream bar with two dark lens gaps, so they read as glasses only marginally. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/s-k1-lamp-new-2x.png"
+   },
+   {
+    "id": "K1-4",
+    "agree": true,
+    "reason": "PASS confirmed. Bottom rows y634-639 read: rug field to x about 486, the right border stripe at x about 486-510, the border field to x about 538, then floor (luminance 58-64). The rug runs off the bottom edge, with no front edge or corner in frame and no band parallel to the bottom. The old frame showed the front border and corner along the bottom. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/s-k1-rug-old-top-new-bottom.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/s-k1-rug-rightcorner-x4.png"
+   },
+   {
+    "id": "K1-5",
+    "agree": true,
+    "reason": "PASS confirmed. The pot's right edge is at x about 583: luminance steps 97->127 at x583-584 (rim, y282) and 81->120 at x582-583 (body, y300). The corner line is at x about 600.5 (138-140 -> 112-115 between x600 and x601), a gap of 17-18 px. The old pot edge was at x about 589-590, about 10-11 px."
+   },
+   {
+    "id": "K1-6",
+    "agree": true,
+    "reason": "PASS confirmed. The chair is unchanged in the shot diff (rot 34) and still faces out three-quarters; it reads naturally. Armrest end (x about 432) to the pot's left edge (x about 483): about 51 px of wall, partly the pot's own shadow. This is about 7 px less than before because the planter moved left, still well over 20. Panel right edge (x about 251) to the nearest twig (x about 270-272): about 19-20 px, unchanged. Panel fringe to backrest top (y about 158): about 30 px. Ball left edge (x about 622) to the corner (x about 600.5): about 21 px of plain wall. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/s-k1-chair-planter-old-left-new-right.png"
+   },
+   {
+    "id": "K2-1",
+    "agree": true,
+    "reason": "PASS confirmed, with the verifier's caveat. Clipped px outside the ball: 0; all 25,538 sit in x193-369, y232-415 (the old frame had 116 outside). Smudge: the b* residual against a 31 px box blur in x480-560, y320-370 is -0.031, the same as the surround (-0.032). The minimum is -0.69, against -1.86 in the old frame, and the old streak at about (490-545, 320-365) is gone from the residual map. The old line's spot is now behind the readers. The only exposed part of the base's bottom, its lower-left corner (188,466)-(208,484), shows a dark warm felt edge (L* 22-32, a* +24 to +37) and no bright line. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/s-k2-wall-chroma-resid-old-left-new-right.png"
+   },
+   {
+    "id": "K2-2",
+    "agree": false,
+    "reason": "By the verifier's own observation this is a FAIL on the navy and cool-counter-note criterion, not 'unclear'. It is minor and not a realism fault. The top face median is L* 55.7, a* -5.9, b* +34 (olive-khaki, RGB about 124-182,115-172,54-119). The front face median is L* 1.1, a* +1, b* -5.8 (RGB about 0,3-5,11-19, effectively black). At 1:1 it is a dark olive and black case, and the cool note does not register. In K1 the same case reads navy (front L* 5, b* -19). Not mint soap: pass. Clears the base: pass (case top at y 510 or lower, base bottom at 495 or higher, at least 15 px). It is physically plausible: blue diffuse plus warm sheen at -1.4 EV. Fix it in the same restage (a more matte leatherette, or a spot where the lamp grazes its side). It does not block on its own. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/s-k2-group-1x-and-k1-group-2.5x.png"
+   },
+   {
+    "id": "K2-3",
+    "agree": true,
+    "reason": "FAIL confirmed. At 1:1 they read as glasses (two cream rims, bridge, temples). They are not lying on the case. A band of lacquer (L* 58-67, a* +10 to +22, b* +28 to +33) runs between the temples' bottom (y about 505-509 on the left, 494-500 on the right) and the case's top silhouette (about 512-518). I measure about 5-7 px at x248-330, 7-10 px at x344-360 and about 17 px at x376, a little wider than the verifier's 3-5 px on the left; the conclusion is the same. I back-projected through the shot camera; it reproduces the ball's x 282 and the case's outline to within about 7 mm. This puts the temples' bottom about 3-19 mm behind the case's back edge at case-top height. So the readers are physically unsupported, touching only near the left temple tip, and they read as propped behind the case against the base. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/s-k2-group-x4.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/s-k2-readers-x5n.png"
+   },
+   {
+    "id": "K2-4",
+    "agree": true,
+    "reason": "PASS confirmed. The projected drum top spans x -46 to 542, so its left silhouette is out of frame. At x=0 the drum top runs from y about 455 to about 580, with the dark drum side below. The skirting top (z 0.17) on the right wall projects below the frame (y about 742 at x 460) or behind the drum, so no skirting line shows; the drum's right edge meets a smooth wall. Ball (clipped core) centroid (281.3, 323.8): 3.8 px below the centre. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/s-k2-leftedge-x2.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e57/crops/s-k2-drumright-x2.png"
+   },
+   {
+    "id": "K2-5",
+    "agree": true,
+    "reason": "PASS confirmed and reproduced. At -1.4 the wall's maximum is L* 84.8 at (533,201), with 0 px above 85 and 4,482 above 84. The ring (wall only, drum masked by projection, radius 160-221 or 164-227 px around (281.3,323.8)) has a median of 67.7 over all angles and 67.5 over the upper half. -1.6 gives 83.2 / 65.1-65.4; -1.2 gives 86.2 with 8,294 px above 85 / 69.7-70.0. A correction to the verifier's caveat: with my mask the all-angle wall ring is 67.7, not 77.4, so 65-75 holds without restricting to the upper half. The ring is lopsided (sectors 32-36 on the left, 75-81 on the right) because the right wall is nearest the ball on the right, which is physically right. The K1 ladder also reproduces: +0.3 median 35.3, 2.98% above 85; +0.4 3.26%."
+   },
+   {
+    "id": "CROSS",
+    "agree": true,
+    "reason": "PASS on geometry. The K1 shot's case (1.83, 1.355, rot -30, 140x60x32 mm) projects into K2 within a few px: predicted x196-410, observed about 200-404, right end higher. The readers span the case in both frames, and the drum matches. The viewer's read still differs: K1 shows a navy case with the readers on it; K2 shows an olive-black case with the readers standing behind it. Both differences come from K2-2 and K2-3, the same 3D placement that K1's scale hides. No separate fix is needed, but the restage must be judged in both frames together."
+   }
+  ],
+  "new_issue_calls": [
+   {
+    "what": "K2 [186,455,400,535]: the upright readers cover the bottom 17-25 px of the glowing base (hiding the base's bottom edge and felt foot), and the base's bottom-left outline runs into the readers' left hinge at about (210,486), a tangent at the focal point",
+    "agree": true,
+    "reason": "Keep it as major. The rim tops are at y469-479 and the base's projected bottom at y481-495 across x200-340, so the base's bottom and foot are hidden across x about 205-390. The base's dark lower-left edge runs from (188,466) to (208,484) and stops on the left rim (bright at (212,486)). A careful viewer sees this at 1:1 as glasses leaning on the lamp. It has the same root cause as K2-3, so one restage fixes both, and the fix makes the picture no less real. I checked the fix against both shot cameras. A case centred at about (1.760, 1.505) with its long axis along K1's view (rot about 79 deg) lands at K1 x575-603, about 20 px clear of the base's left edge (623) and 45 mm in from the rim. In K2 it lands at x17-174, y454-580, left of the base (187-377) and inside the frame. Two caveats: (1) that end-on pose contradicts the brief's 'long side toward the camera' for K1-2. At 45 deg K1 keeps only about 5 px, and with the long side toward the camera the case overlaps the base by about 3 px. So the brief's wording has to give, and that is the orchestrator's call. (2) Laying the readers flat needs a different 'tilt' than the current 84, to be confirmed in the render. After the restage, re-check K2-1 at the newly exposed base bottom."
+   }
+  ],
+  "missed": [
+   "K1: the readers stand upright on or behind the case's back edge rather than lying on it, the same pose as in K2. The K1 shot has 'tilt': 84.0 at z 0.5508. That is why they rise about 9 px into the base's outline. The verifier described them as simply 'on the case' in K1.",
+   "Both frames, in 3D: back-projection through K2's camera puts the readers' lower edge about 3-19 mm behind the case's back edge at case-top height. They are effectively unsupported (only the left temple tip is near the case) in both frames. K1 hides it, and the 'floating 0' check does not clear it. The fix has to change the 3D placement (readers laid flat on the case), not just K2's framing.",
+   "K2-5 caveat is wrong by my measurement: with the drum masked by projection, the all-angle wall-only ring is L* 67.7, not 77.4. The 65-75 target holds without restricting to the upper half.",
+   "K2-1 passes only because the readers now hide the old line's spot. After the restage, K2 will show the base's front-bottom with the felt foot for the first time, so K2-1 must be re-verified on that render."
+  ],
+  "ready_for_owner": "No for either frame; I agree with the verifier. The one blocker is the readers-and-case group, which fails in both frames. In K1 the navy case's top edge sits on the base's bottom outline (0 px of drum between them), and the upright readers overlap the base by 9-12 px, so the lamp reads as stacked on them (K1-2, K1-3). In K2 the readers stand behind the case over a 5-17 px band of lacquer, unsupported in 3D, and they cover the base's bottom with a tangent at its lower-left corner (K2-3 and the new issue). The case also reads olive-black, not navy (K2-2, minor). Everything else passes on my own measurements: the K1 felt foot and line, the rug, the 17-18 px planter gap, the chair/panel/twigs/ball spacing, the K2 smudge and clipped line, the drum's left edge and the absence of a skirting line, the ball's centring, and both exposures (K1 +0.3: median 35.3, 2.98% above L* 85; K2 -1.4: wall max 84.8 with 0 px above 85, ring 67.5-67.7). Neither wall shows blotches. Before the owner sees them: move the case to the drum's camera-left (centre about (1.760, 1.505), turned so K1 keeps at least 8 px of drum from the base), lay the readers flat on it, and re-render both frames. Then re-check only that group, plus K2-1 at the newly exposed base bottom, the case's colour in K2 and K2's left-edge framing."
+ }
+}
