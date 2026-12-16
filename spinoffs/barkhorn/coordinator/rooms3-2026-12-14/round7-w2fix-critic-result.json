@@ -1,0 +1,288 @@
+{
+ "frame": "W2 (the sofa-and-window room, re-preview after the last critic's fixes)",
+ "critic": {
+  "findings": [
+   {
+    "id": "W2-walls-structure",
+    "box": [
+     0,
+     95,
+     248,
+     385
+    ],
+    "kind": "realism",
+    "severity": "blocker",
+    "what": "(a) Yes. At 960 wide a careful viewer sees it on the frame-left wall: a lavender-blue cloud at about (130,195)-(245,335) (Lab about 53/3/-11) against peach at about (10,150)-(120,260) (56/8/+6), with 30-60 px mottles between them. Band-pass (3 px blur minus 30 px blur): L* std 1.2, a* 0.85, b* 2.0, b* 1-99% spread 10. The upper-wall smudge and the new ceiling patch are covered in W2-plant-shadow-smudges. The back wall left of the photo (250,40)-(345,170) has only faint mottling that is hard to see at 1x. The right wall's salmon colour is a smooth light gradient, not blotching. (b) On the frame-left wall this is mostly not sampling noise. The lane's colour split-half (passes 1+2 against 3+4, each denoised alone, edge-free pixels) repeats b* at r = +0.67, and only 18% of the band-pass b* variance is noise (a* 51%). The lane's regression on the bump tilt explains about half of it (R\u00b2 0.49). The limewash relief (0.8 mm, features about 7 cm) tilts each bump toward a different mix of cool light raking in from the corner (Ice Core, window) and warm room light. That sits on top of the real, smooth Ice gradient. My own check against the older e51 render agrees (b* band-pass r = +0.25 despite 2.4x more noise there, about 60% shared), but a shared seed could inflate that number. The faint mottling on the upper wall and back wall is mostly noise (noise share 40-67%).",
+    "why_it_hurts": "(c) This is exactly what the owner called 'not normal' on 15 Dec. Because most of it is structure, 4096 samples will not bring it down to 0.7x. With an 18% noise share, the frame-left wall's b* falls only to about 0.95x (a* about 0.86x); the upper wall to about 0.82-0.89x; the back wall to about 0.85x. The finals would still look blotchy to this owner. A beige limewash wall breaking into lavender and peach clouds reads as damp, a render or a bad print, and that wall is about a quarter of the frame.",
+    "honest_fix": "Change the material first. Set the limewash relief to 0 on the walls of all four frames (or at most 0.2 mm at scale about 42 if a hint of texture is wanted). Keep the grey limewash cloud, which is albedo only and gives honest tonal variation without hue shifts. The lane's 256-spp crop test (relief 0 / 0.2 / 0.4 mm) is already queued (about 70 min), and the change adds no time to the finals. Then render the planned 4096 for the remaining noise on the upper and back walls. If a cloud survives that test, change the staging: put a large, unique artwork (not a repeat) on the frame-left wall above the sofa, or move the black-and-white photograph there from the back wall, where the pachira half-hides it. That is one placement and one preview. Fallback only if the relief test fails: dim the Ice Core, or move it 15-20 cm off the corner so its light lands less grazing. No clamping, light linking, filter-glossy or painting over."
+   },
+   {
+    "id": "W2-cord-on-rod",
+    "box": [
+     484,
+     0,
+     512,
+     205
+    ],
+    "kind": "product",
+    "severity": "blocker",
+    "what": "New since F1. The Hemisphere's cord (x = 491, 1 px wide) lands exactly on the curtain rod's left end (the rod starts at x = 492, y about 22). From there it runs only 3-8 px left of the sheer's leading edge (x 494-499) all the way down to the dome. F1 itself is fixed: there is no dome image in any pane (the left pane edges read 37-48 out of 255, the same as the facade), and by geometry the mirror image falls just outside the glass, though with only 0-2 cm to spare. In 3D the dome hangs plausibly: rim at 1.55 m, 25 cm in front of the chair's centre, over the front of the seat.",
+    "why_it_hurts": "In the picture the pendant reads as hanging off the end of the curtain rod, or as a curtain pull. It does not read as a dome hung from a ceiling canopy by its cord alone, which is the product's defining detail and what the owner asked for ('a hemisphere hanging in a corner above the chair'). The canopy is out of frame, so nothing in the frame corrects the misreading. This is a classic tangent a photo editor flags at first glance.",
+    "honest_fix": "Leave the dome where it is. Moving it left puts its rim on the pachira's right-most leaf at (465-478, 205-232), only about 8 px away now; moving it right brings its image back into the sash. Move the curtain instead: shift the left sheer's stack and the rod's left end about 10 cm toward the window (rod start y -0.56 to -0.46, bracket -0.52 to -0.42, sheer y0 -0.505 to -0.405, y1 0.045 to 0.145). The rod end and the sheer edge then move about 14 px right (to x about 506-512), so the cord stands alone on plain wall with 15-20 px of clearance. The sheer's window-side edge lands near x 595, still off the glass (which starts at x 599). Cost: one sheer re-sim and the next preview."
+   },
+   {
+    "id": "W2-sofa-not-boucle",
+    "box": [
+     0,
+     340,
+     370,
+     640
+    ],
+    "kind": "realism",
+    "severity": "blocker",
+    "what": "F2 is not fixed, either at viewing size or in 3x crops. The seat tops and back cushions read as smooth, evenly filled foam blocks with crisp welts and satin-smooth shading. Fine detail (L* variation under 2 px) is 0.22 on the left back cushion and 0.66 on the near seat top, against 0.12 on the painted wall and 4.1 on the rug. The loops show only as a faint stipple on the front faces where the Acid Core's light rakes across them, and only at 4x (for example 0-140, 520-640). The silhouettes are hard and clean. The sage cushion (122-243, 340-455) looks like a stiff flat board with sharp piping.",
+    "why_it_hurts": "The largest object in the frame reads as CG upholstery, not boucle (in living-06 the nub reads at web size). This is the 'doing a bad job at looking real' case the owner ranks worst. At 960 px the 3-6 mm loops are only 1.6-3 px across, and the denoiser and pixel filter flatten them.",
+    "honest_fix": "Use a chunkier boucle that survives the resolution: loops of 6-10 mm clustered into 1.5-2.5 cm nubs, as real displacement 3-4 mm high, plus a sheen layer (roughness about 0.5-0.6) for the soft, fuzzy rim. Give the seat cushions uneven crowns and one sitting dent. Make the sage cushion fuller (feather-filled, with soft creases toward the corners). Before the finals, check it in a 1600-px crop at 256-512 spp, denoised; at the finals' size, 3-6 mm loops are 3-5 px. Cost: about 1-2 h of material work and a 30-45 min crop render."
+   },
+   {
+    "id": "W2-throw-reads-as-box",
+    "box": [
+     476,
+     360,
+     530,
+     432
+    ],
+    "kind": "staging",
+    "severity": "major",
+    "what": "The cream throw (#CDBFA4) on the chair's far arm faces away from both lamps. It renders dark brown (L* about 25-30) with a flat top fold and a hard vertical drop, so at 1x it reads as a dark wooden box or cabinet wedged behind the chair.",
+    "why_it_hurts": "An unreadable dark slab sits in the middle of the frame, right under the pendant, and makes viewers ask what it is. It also loses the textile layer it was meant to add. In corner-04 the throw over the chair catches the light and its fringe shows.",
+    "honest_fix": "Move it to the near arm (side +1) or over the back rail, where the dome and the Acid Core light its folds and fringe, or drop it. This is one parameter. If it goes on the near arm, check for new tangents with the radiator."
+   },
+   {
+    "id": "W2-plant-shadow-smudges",
+    "box": [
+     155,
+     45,
+     225,
+     105
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "F3 is not gone. The upper-wall smudge has moved up to just under the cornice at (155,45)-(225,105): L* 49.6 against 56.2 on the wall to its left, b* 4.9 against 10.6, about \u0394E 9. A new dark, cool patch has also appeared on the ceiling at (270,3)-(385,52) (L* about 53 against 67 beside it), with a fairly crisp right edge. Both are structure (they appear in both split halves), and both moved when the dome moved. In the previous preview, with the dome in front of the window at (-1.685, 0.372), the smudge sat lower, at about (115,75)-(225,135), and the ceiling was clean. Lines from the dome's present position through the pachira's canopy land on the wall at about (-1.55, -2.75, 2.6) and on the ceiling at about (288, 36) in the frame. These patches are the canopy's soft shadows, cast by light leaving the Fog dome above its rim.",
+    "why_it_hurts": "The light is honest, but the dome is a large source close to the plant, so the shadows have no leaf shapes. They read as a stain on the ceiling and a smudge under the cornice: more 'blotchy' for this owner, and a flagged item that comes back looking unfixed.",
+    "honest_fix": "First confirm the cause with a 64-spp crop with the pachira's top hidden (for the test only). Then thin the top of the canopy (2-3 leaf clusters on the line from the dome to the corner), or turn the plant 60-90\u00b0 so the shadow breaks into dappled leaves. Or keep it knowingly and tell the owner it is the plant's shadow. Cost: about 20-30 min."
+   },
+   {
+    "id": "W2-sheers-regular",
+    "box": [
+     492,
+     15,
+     582,
+     340
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "F5 is partly fixed. The left sheer (492-582, 15-340), lit by the dome, still reads as a flat pale panel with fine, even, parallel pinstripes. The fan and the heading barely show, and its floor break is hidden behind the chair. The right sheer (745-872, 0-480) has deeper but evenly spaced straight tubes. Lit only by off-frame light, it reads as a dark heavy drape (L* about 29-37, against 61-67 on the left), so the two sheers look like different fabrics.",
+    "why_it_hurts": "These are the two tallest elements in the frame. Even, straight folds are a CG tell, and the left sheer sits in the centre next to the product.",
+    "honest_fix": "Give the left sheer more fullness and irregularity: fold spacing varying by \u00b140%, 2-3 folds tilting toward the stack, and a turn-back at the leading edge, so the dome's side light carves real light and shadow into it. Keep the right sheer, or give it the same irregular seed. This needs a re-sim but no extra render time."
+   },
+   {
+    "id": "W2-sidetable-planter-tangent",
+    "box": [
+     352,
+     360,
+     368,
+     432
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "F13 is partly fixed. There is now a gap, but only a 3-7 px sliver of wall shows between the side table's back-right leg (x about 358) and the planter's left edge (x 363-366), over about 60 px of height.",
+    "why_it_hurts": "At viewing size, two dark verticals that close together still read as touching.",
+    "honest_fix": "Move the side table, with its books and the Ice Core, about 10 cm toward the corner (-y). That opens the gap to about 18-20 px. Do not move the planter toward the window, because its leaves would reach the dome. Alternatively, overlap the two on purpose by 10 px or more. Cost: a nudge and a clash re-run."
+   },
+   {
+    "id": "W2-chairpost-radiator-tangent",
+    "box": [
+     578,
+     338,
+     596,
+     400
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "F15 moved the chair off the window corner, but now the near back post stops just under the glass line, against the reveal (top at about 585, 342), and its right edge (x about 591) lines up with the radiator's left end (x about 592). A smaller case: the radiator's right valve (737-747, 437-463) touches the right sheer's edge at x about 747.",
+    "why_it_hurts": "These edge kisses make the chair look jammed against the radiator.",
+    "honest_fix": "Make the back post either clear the radiator's end by 8 px or more, or overlap it by 8 px or more, without its top touching the window's bottom rail. First try: move the chair about 6 cm toward the plant (-y), which clears the post by about 10 px while the dome stays over the front of the seat. Check that the far arm keeps at least 10 px from the planter; it has 22 px now. Cost: a nudge and a clash re-run."
+   },
+   {
+    "id": "W2-unseen-ember-wash",
+    "box": [
+     855,
+     60,
+     960,
+     480
+    ],
+    "kind": "staging",
+    "severity": "minor",
+    "what": "The Ember Core, off-frame on the console behind the camera, washes the right wall salmon (Lab about 64/17/16), brightest in a band beside the right curtain. It also colours the floor, the window's left reveal and the travertine's right face (397-517, 503-640).",
+    "why_it_hurts": "The light is honest, but nothing in the frame explains it, so at 1x it reads like a red light leak or a grading error at the edge. Together with the lavender left wall and the yellow foreground, the frame splits into three colour zones.",
+    "honest_fix": "Dim the Ember (it is a dimmable Core) to about 50% so the right wall reads warm peach, or bring it into the frame so the colour has a visible source. One parameter."
+   },
+   {
+    "id": "W2-rug-flat",
+    "box": [
+     500,
+     440,
+     930,
+     640
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "F7 is partly fixed. The edge and the fringe now show thickness, but at 1x the field of the rug reads as a dense low pile or flat felt with thin, crisp charcoal lines. No clumps or undulation show (ripple is 0).",
+    "why_it_hurts": "A Beni Ourain is a shaggy, lumpy pile with soft, woolly, wobbly lines. This one reads as printed.",
+    "honest_fix": "Use larger clumps (1.5-3 cm) with 5-10 mm of height variation, broader woolly lines (15-25 mm wide with softer edges), and a slight ripple (2-4 mm). Material change only."
+   },
+   {
+    "id": "W2-travertine-plain",
+    "box": [
+     100,
+     470,
+     520,
+     640
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The coffee-table slab reads as smooth plaster or painted MDF: no pores or pits, and only faint banding on the front face.",
+    "why_it_hurts": "People recognise travertine by its voids and bands. Without them, the foreground block looks CG.",
+    "honest_fix": "Use a vein-cut travertine with open pores (1-4 mm) and banding, plus a light bump. A material swap."
+   },
+   {
+    "id": "W2-bottomleft-sliver",
+    "box": [
+     0,
+     578,
+     18,
+     640
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "A cream fragment of the next seat cushion, a rounded block about 15 px wide, sits in the bottom-left corner, cut by the frame edge.",
+    "why_it_hurts": "An unreadable object clipped at the frame edge, in a corner.",
+    "honest_fix": "Slide the sofa 3-4 cm toward the frame-left wall (-y). The fragment leaves the frame (it moves about 12-15 px), and the seat corner also backs about 10 px away from the Acid Core (see W2-acid-crowded)."
+   },
+   {
+    "id": "W2-acid-crowded",
+    "box": [
+     244,
+     478,
+     262,
+     540
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The Acid Core is round and honest: the clipped area is 53x58 px (ratio 1.09). There is no image of it in any pane or on the bottom rail or sill (its mirror image falls on the opaque rail), and it is about 75 px clear of the planter. But its left rim (x 258) sits only about 8 px from the near seat cushion's rounded corner (x about 250).",
+    "why_it_hurts": "The hero product is crowded against the sofa instead of standing clear on the stone.",
+    "honest_fix": "The sofa nudge in W2-bottomleft-sliver gives about 10 px more clearance. Only if the other frame's caustic check allows, also slide the Acid Core 5-6 cm toward the books (+y), which gives about 20 px."
+   },
+   {
+    "id": "W2-transom-patchwork",
+    "box": [
+     590,
+     45,
+     745,
+     145
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The tinted transom renders as a muddy checkerboard with two bright, cool corner panes (blue and lavender). They are the brightest cool spots in the upper frame.",
+    "why_it_hurts": "At 1x it reads more like a glitch or a patchwork than a period detail, and it pulls the eye away from the dome.",
+    "honest_fix": "Optional: give all the transom panes the same reeded or obscure glass with gentler tints, or keep it as a period detail."
+   }
+  ],
+  "owner_notes_check": "Architectural Digest / editorial, lived in but not intentionally designed: not yet. The arrangement is coherent and lived in enough, but the blotchy bare left wall, the smooth sofa and the dark box behind the chair keep it out of the references' league. | Use different colour Cores: yes. Acid and Ice are in frame; Ember and Haze colour the room from off-frame. | A hemisphere hanging in a corner above the chair: true in 3D (rim at 1.55 m, over the front of the seat, near the plant corner), but in the picture no, until the cord stops landing on the curtain rod's end. | Replace any lamp with a Core: yes, there are no other lamps in frame. | 'The light is behind the chair and not the primary source': satisfied here. The dome hangs in front of the chair and lights its tops; the Acid Core is the main source of the frame, which suits a sofa shot. | Same wall art in multiple places: satisfied in this frame (one piece, the black-and-white photograph). | 'That blotchy isn't normal': NOT satisfied. The frame-left wall's clouds and the two plant-shadow smudges are visible at 1x, and most of it will not fall with more samples. | Fill the shelf spots with records: does not apply (no shelves in W2). | Standing rules: every fix proposed is physical. The 'bad job at looking real' items are the wall, the sofa, the throw and the left sheer.",
+  "products_check": "Acid Core (pale yellow): in frame at (258-315, 478-558), lit (515x the frame median). The ball clips white with a thin gold rim, and the base glows. It reads round (53x58 px clipped), rests on the travertine, shows no image in any pane or on the rail or sill, and is clear of the planter; it is slightly crowded against the seat corner. Ice Core (blue): in frame at (300-325, 323-352) on two pale books on the walnut side table, lit (159x), with a blue base and glow. The gilt book is distinct at 4x; at 1x the two books merge into one pale slab, which is acceptable. Hemisphere (Fog): hangs by its cord alone with the canopy out of frame, is lit, has no image in the sash (F1 fixed, though with only 0-2 cm to spare), and hangs plausibly over the front of the chair. But its cord lands on the curtain rod's end (blocker). Ember and Haze: off-frame behind the camera; the Ember's light tints the right edge. Tropos and Mantle: not in this frame.",
+  "exposure": "Keep 5.6 (median L* 53.8, 1.44% of the frame above L* 85). The walls sit in the midtones, the window still reads as blue hour, and the Acid Core's pool is bright but contained. 5.3 is moodier and hides the wall clouds only slightly, while darkening the sofa and the chair. 5.9 and 6.2 wash out the walls and enlarge the Acid Core's hot spot. Do not use exposure to hide the walls.",
+  "send_to_owner": "No. Fix these first: (1) the walls: the relief test, then dealing with the plant-shadow smudges; (2) move the left sheer and the rod end about 10 cm toward the window so the cord hangs free; (3) a boucle that reads at size, checked in a 1600-px crop; (4) move or drop the throw. The minor items can go into the same re-preview.",
+  "overall": "This preview is a clear step up from the previous one, but it is not ready for the owner. Fixed: F1 (no dome image in the sash), F6 (three distinct books), F8 (the reveal holes), F12, and the Acid Core reads round on the stone. Partly fixed: F5 (sheers), F7 (rug), F13 and F15, where 3-7 px tangents remain. There are three blockers. (1) The frame-left wall still shows lavender and peach clouds at viewing size. The colour split-half shows most of it is structure (the relief bump under coloured raking light), not noise, so 4096 samples will not fix it; remove the relief. (2) Moving the dome created a new tangent: the cord lands on the curtain rod's end and runs alongside the sheer's edge, so the Hemisphere reads as hanging from the rod. Move the curtain, not the dome. (3) The sofa still reads as smooth foam, not boucle. Two more problems: the throw reads as a dark box, and F3's smudge turns out to be the pachira's soft shadow from the dome; it moved when the dome moved, and a new patch appeared on the ceiling. One check for the lane: confirm that the set's 'leaf_glow' (0.06) is leaf transmission, not emission, under the 'real lights only' rule. Key crops, all in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/w2v/: dome4x.png (cord, rod end, sheer edge), throw6x.png, sofaA3x.png, sofaC4x.png, leftwall2x.png, upper_new_vs_e53.png (the smudge moving with the dome, plus the ceiling patch), sat3_full.png (the wall's colour zones, saturation boosted), sidetable4x.png, chairpost8x.png."
+ },
+ "skeptic": {
+  "verdicts": [
+   {
+    "id": "W2-walls-structure",
+    "verdict": "confirmed",
+    "reason": "This holds. At 960 wide, and even at 480 wide on all four exposure steps, the frame-left wall shows a lavender-blue cloud toward the corner at (130,195)-(245,335), Lab 53/4/-8, against peach at (10,150)-(120,260), 55/8/+5, with 20-60 px mottles between them. My band-pass on (10,110)-(235,330) gives the same numbers as the critic: L* 1.21, a* 0.85, b* 1.94, b* 1-99% spread 10. The b* part is mostly a fixed pattern, not noise. Besides the lane's split-half, my own check of the old e51 render against this one gives band-pass r = +0.25 for b* and 0.00 for a*. So 4096 samples will not bring it down to 0.7x, and the finals would still look blotchy to this owner. One caveat on the cause, and it matters for the queued test. About half of the wall's detrended b* variance sits at wavelengths of 32-128 px (roughly 25-170 cm on that wall), and only about 10% below 32 px. A 7 cm relief would draw features 5-10 px across. So either the relief is several times coarser than the lane's 7 cm (then relief 0 fixes it, and 0.2 mm at scale 42 may leave a finer hue grain), or the tilt behind R\u00b2 0.49 comes from a broader bump, such as the set's own wall bump of 0.07. Add a variant with that bump at 0 to the same crop test (about 20-25 min more) and judge the variants by eye at 1x and 2x, not only by band-pass numbers. If nothing clears it, move the Ice Core 15-20 cm off the corner: one placement and one preview. A picture on that wall only if the room needs one anyway, not as a cover. 8192 samples would add about another day and a half and only reduce the noise part. Also, not every light here leaves through acrylic: two 2700 K point uplights put direct warm light on these walls."
+   },
+   {
+    "id": "W2-cord-on-rod",
+    "verdict": "confirmed",
+    "reason": "This holds. The curtain rod's plain end (x 492, y 21-23) touches the 1 px cord at x 491. The 22 px of cord above the rod are faint and leave the frame where the cornice line meets the top edge, so at 1x the dome reads as hanging off the end of the rod. Below the rod, the sheer's leading edge (x 492-497) runs beside the cord and crosses the right half of the dome (clipped area x 476-507, y 187-203). F1 itself is fixed: there is no dome image in any pane. But the proposed 10 cm move is not enough. It puts the sheer's edge at about x 506-511, right on the dome's right rim at 507, which trades one tangent for another. A move of about 20 cm toward the window clears both: the edge goes to about x 520-525 and the rod end to about x 520, 29 px from the cord. The sheer's window-side edge then lands at about x 609, over the first ~10 px of the left pane, which is normal for a sheer. The cost is the same: one sheer re-sim and the next preview."
+   },
+   {
+    "id": "W2-sofa-not-boucle",
+    "verdict": "confirmed",
+    "reason": "This holds. At 1x the seats and back cushions read as smooth foam blocks with crisp welts. The loops show only as a faint stipple on the lit front faces at 3x. I measured fine detail as the std of L* minus a 1 px blur: back cushion 0.13, seat top 0.43, front face 0.75, sage cushion 0.12, against 0.09 on the painted wall and 1.84 on the rug. The boucle in living-06, resampled to 960 wide, gives 1.5 on the far sofa and 3.9 on the near one. So this sofa is 4-30x smoother than real boucle at the same size. The sage cushion is as smooth as the wall and reads as a stiff board. The critic's fix is right: bigger nubs as real displacement, a sheen layer, a fuller cushion, checked in a 1600-px crop."
+   },
+   {
+    "id": "W2-throw-reads-as-box",
+    "verdict": "confirmed",
+    "reason": "This holds. The throw at (480-525, 362-430) measures L* 22-29 (a* 10-12, b* 12-15), against a cream #CDBFA4 base colour. With its flat top fold and straight drop, at 1x it reads as a dark wooden box or side table behind the chair, right under the dome. Moving it to the near arm or dropping it is a one-parameter fix."
+   },
+   {
+    "id": "W2-plant-shadow-smudges",
+    "verdict": "confirmed",
+    "reason": "This holds: the light is honest, but it still reads as dirt. Under the cornice near the corner, (165,55)-(215,95) measures L* 50.0, b* 5.6, against L* 54.7, b* 8.4 just to its left (\u0394E about 5.5); it is visible at 1x. On the ceiling, the corner side is L* 51-57 against 63-69 near the dome, with a fairly sharp boundary at about x 340-370. The geometry agrees with the critic. The smudge's centre is at about (-1.69, -2.75, 2.64), and the line from the dome to it crosses the canopy at about z 1.94. The line to the ceiling boundary grazes the top of the canopy (about 2.3 m). The dome is large and close to the plant, so the shadow has no leaf shapes. Turning or thinning the canopy is the cheap honest fix. Keeping it knowingly is defensible, but F3 would come back looking unfixed."
+   },
+   {
+    "id": "W2-sheers-regular",
+    "verdict": "refuted",
+    "reason": "At viewing size both read as real curtains. The left sheer has soft, slightly fanned folds and a gathered heading. The right one's evenly spaced folds are what a curtain on heading tape does. Its plum and grey-green stripes follow the folds: the Ember lights one face and cool light the other, which is honest light. The left one is brighter because the dome hangs beside it. Nothing reads as CG, and a re-sim would buy little."
+   },
+   {
+    "id": "W2-sidetable-planter-tangent",
+    "verdict": "refuted",
+    "reason": "From y 385 to 430 there are 3-8 px of wall at L* 23-46 between the table leg (L* 12-19) and the planter's edge (L* 11-13). That is a high-contrast gap, clearly visible at 1x, and the two read as separate objects, which was the point of F13."
+   },
+   {
+    "id": "W2-chairpost-radiator-tangent",
+    "verdict": "refuted",
+    "reason": "The geometry is right. The post's right edge (x about 591) runs along the radiator's left end (x 592-593) for about 20 px before the slanted post crosses in front of it, and the valve is 3 px from the sheer. But at 1x this reads as a chair standing in front of a radiator, not as one jammed against it. An optional nudge, not worth a clash re-run on its own."
+   },
+   {
+    "id": "W2-unseen-ember-wash",
+    "verdict": "refuted",
+    "reason": "The wash is a smooth gradient (Lab about 61/19/17 beside the curtain), not a light leak. It reads as a lamp off to the right, which is a normal editorial cue and honest here. Also, the shot has a 2700 K point uplight (1.95 W) at (-1.523, 2.66, 0.1), about 0.7 m from that end of the back wall. So dimming the Ember, which is the product's own light, may not even remove the wash."
+   },
+   {
+    "id": "W2-rug-flat",
+    "verdict": "refuted",
+    "reason": "It reads as a believable low-pile Berber or Beni-style rug. Its fine detail (1.84) is the highest in the frame, the lines have soft, wobbly edges, and the edge shows thickness and a fringe. It is not a shag, but nothing reads as printed or fake at 1x."
+   },
+   {
+    "id": "W2-travertine-plain",
+    "verdict": "refuted",
+    "reason": "It reads as filled, honed pale stone with faint banding on the top and front, which is how most travertine coffee tables look. It is not a CG tell at 1x. Open pores would be a change of taste, not a realism fix."
+   },
+   {
+    "id": "W2-bottomleft-sliver",
+    "verdict": "refuted",
+    "reason": "The 15 px block at (0-15, 583-640) is the sofa's arm in the same cream fabric, cut by the frame edge. It reads as the sofa carrying on out of frame, which is normal."
+   },
+   {
+    "id": "W2-acid-crowded",
+    "verdict": "refuted",
+    "reason": "The ball is round (clipped area 53x58, ratio 1.09) and shows no image in the panes: the bottom rows of the lower-left pane are L* 9-15 with no bright dot. It stands on the stone in front of the far seat. At 1x, the 8 px to the near cushion's corner reads as a lamp at the end of the table beside the sofa, not as crowding."
+   },
+   {
+    "id": "W2-transom-patchwork",
+    "verdict": "refuted",
+    "reason": "It reads as a period tinted-glass transom with the blue-hour sky behind it, not as a glitch, and the critic itself calls the fix optional. If the left sheer moves 20 cm, it will cover the edge of the bright top-left pane anyway."
+   }
+  ],
+  "missed": [
+   "The cord fix as written creates a new tangent. The dome (clipped area x 476-507) already straddles the left sheer's leading edge (x 492-497). Moving the sheer and rod 10 cm puts that edge at about x 506-511, on the dome's right rim. It needs about 20 cm: sheer edge at about x 520-525, rod end at about x 520, the window-side edge at about x 609, just over the edge of the glass.",
+   "The queued wall test may not settle the frame-left wall. The clouds sit at wavelengths of 32-128 px (about 25-170 cm on that wall), while a 7 cm limewash relief would draw features 5-10 px across. Add a variant with the set's own wall bump (set.wall.bump 0.07) at 0 beside the relief variants, and choose by eye at 1x and 2x. Otherwise a second round of about 70 minutes may be needed.",
+   "The brief says every light in this room leaves its lamp only through acrylic. That is not true of this shot. Two 2700 K point uplights (1.95 W each) at the record wall and a 'neighbour' point light outside also light the room. They are off-frame in W2, but they put direct warm light on these walls and probably cause part of the warm wash on the right. If the owner counts uplights as lamps ('replace any lamp with a core'), W1 needs checking."
+  ],
+  "send_to_owner_view": "No, not yet, though it is far cleaner than the e51 preview, and F1, F6, F8, F12, F13, F15 and the Acid move all hold. Fix four things before the finals. (1) The frame-left wall: the lavender and peach clouds show at 1x, even at half size, and they are mostly a fixed pattern, so 4096 samples alone will not clear them. Run the queued relief test now, add a variant with the set's wall bump at 0, and choose by eye at 1x and 2x. If nothing clears the clouds, move the Ice Core 15-20 cm off the corner. (2) The sofa: no boucle reads at size (fine detail 0.13-0.75, against 1.5-3.9 for the boucle in living-06 at the same width), and the sage cushion is a flat board. Use chunkier nubs and a fuller cushion, checked in a 1600-px crop. (3) The cord lands on the rod's end: move the left sheer and the rod about 20 cm toward the window, not 10, or the sheer's edge lands on the dome's rim. (4) The throw reads as a dark box: move it to the near arm or drop it. Then decide on the plant's soft shadow under the cornice and on the ceiling: turn or thin the canopy, or keep it knowingly. Leave the other minor items as they are."
+ }
+}
