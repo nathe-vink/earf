@@ -79,7 +79,8 @@ def main(argv):
     print('DENOISE guides', os.environ.get('DENOISE_GUIDES', 'albedo,normal'))
     go = nt.nodes.new('NodeGroupOutput')
     nt.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
-    for path, src in ([(out[:-4] + '.raw.exr', beauty)] if raw else []) + [(out, dn.outputs['Image'])]:
+    extra = [(out[:-4] + '.albedo.exr', alb)] if os.environ.get('WRITE_ALBEDO') else []   # (16 Dec) the averaged albedo, for texture checks
+    for path, src in ([(out[:-4] + '.raw.exr', beauty)] if raw else []) + extra + [(out, dn.outputs['Image'])]:
         nt.links.new(src, go.inputs[0])
         sc.render.filepath = path
         bpy.ops.render.render(write_still=True)

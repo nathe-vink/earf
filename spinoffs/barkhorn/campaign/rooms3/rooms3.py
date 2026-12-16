@@ -385,8 +385,8 @@ def speakers_room():
         ext('sleeves', count=36, start=[0.215, cy - 0.16, 0.10 + 0.0005], rotate=-90, lean=2, seed=31),   # the open bay's LPs
         # the amp beside Mantle: a plain brushed front, two knobs, no marks
         ext('amp', position=[-0.52, cy + 0.02, top + 0.0005], meters=True),   # (round 7, W1-09) brushed face, lit meters, vents
-        # the playing record's jacket: (round 7b, W1-08) off W1's centre axis, against the front sliding door, on the boards
-        ext('sleeves', count=1, t=0.003, scatter=0, start=[-0.47, yfr - 0.0005 - (0.003 * math.cos(math.radians(14)) + 0.315 * math.sin(math.radians(14))), 0.0005],
+        # the playing record's jacket: (round 7b, W1-08) off W1's centre axis, against the front sliding door, on the boards; (W2 preview) 7 cm right, its edge out of W2's frame
+        ext('sleeves', count=1, t=0.003, scatter=0, start=[-0.40, yfr - 0.0005 - (0.003 * math.cos(math.radians(14)) + 0.315 * math.sin(math.radians(14))), 0.0005],
             rotate=90, lean=14, seed=57),
     ]
     P += CRED
