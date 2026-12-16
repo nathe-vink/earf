@@ -1,0 +1,53 @@
+{
+ "floating": [],
+ "floats": 0,
+ "tol_mm": 1.0,
+ "pairs_tested": 74,
+ "clashes": 0,
+ "worst": [],
+ "joints": [
+  {
+   "a": "prop9-kit",
+   "a_group": "prop9",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 2.0,
+   "at": [
+    -0.38,
+    2.733,
+    0.371
+   ],
+   "crossing_tris": 10
+  },
+  {
+   "a": "prop7-kit",
+   "a_group": "prop7",
+   "b": "prop11-kit",
+   "b_group": "prop11",
+   "depth_mm": 2.0,
+   "at": [
+    1.04,
+    2.443,
+    0.371
+   ],
+   "crossing_tris": 10
+  }
+ ],
+ "contained": [
+  {
+   "a": "prop18-kit",
+   "a_group": "prop18",
+   "b": "prop17-kit-soil",
+   "b_group": "prop17",
+   "depth_mm": 1.7,
+   "at": [
+    0.99,
+    2.663,
+    0.99
+   ],
+   "crossing_tris": 18
+  }
+ ],
+ "soft": [],
+ "shot": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/shots-e29/k1.json"
+}

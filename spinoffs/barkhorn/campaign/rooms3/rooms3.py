@@ -739,9 +739,12 @@ def corner():
     bkw = (CHAIR_K[0] + math.cos(rzc) * bl[0] - math.sin(rzc) * bl[1], CHAIR_K[1] + math.sin(rzc) * bl[0] + math.cos(rzc) * bl[1])
     P += [ext('drum_table', position=[round(sx, 4), round(sy, 4), 0.0], r=0.22, h=DT),
           ext('book_open_down', position=[round(bkw[0], 4), round(bkw[1], 4), rt + 0.5482], rotate=CHAIR_K_RZ + 180.0, tilt=[-4.58, -0.75],
-              rz_local=10.0, angle=11.0, size=[0.15, 0.22, 0.024], color='#3E5F5A', soft=True),   # its two edges on the seat: a pose searched on a 1 cm raycast of the model's seat (rests and clash both clear)
+              rz_local=10.0, angle=11.0, size=[0.15, 0.22, 0.024], color='#3E5F5A', soft=True,
+              readers=(json.loads(os.environ['K_READERS']) if os.environ.get('K_READERS') else
+                       {'slim': True, 'tilt': 40.0, 'lens': [0.048, 0.032], 'side': -1, 'u': 0.08, 'y': 0.0, 'rz': -25.0})),
+              # (the owner 15:32: the case's readers were bulky and hovering) slim gold-wire readers, folded and standing on their rims and temple tips on the book's near half, fronts to K1 (lying flat they read as a pen at K1's grazing angle)   # its two edges on the seat: a pose searched on a 1 cm raycast of the model's seat (rests and clash both clear)
           # (K2 final critic, fix 5) turned 25 deg off K2's axis, their nearest point 5 cm inside the bullnose
-          ext('readers', position=[1.830, 1.355, DT + 0.0005 + 0.0307 - 0.0004], rotate=-30.0, tilt=84.0),   # (K1 critic's set-down) folded, lying lens-up on the case, square with it (front-right they crowded the base in K2)   # (K2 critic, fix 3) folded, standing, leaning back on their temples, 12 deg further turned
+          # (the owner 15:32) the readers are off the case: the case lies closed on the drum alone   # (K1 critic's set-down) folded, lying lens-up on the case, square with it (front-right they crowded the base in K2)   # (K2 critic, fix 3) folded, standing, leaning back on their temples, 12 deg further turned
           # (K2 final critic, fix 3: with the book gone the frame was all peach and rust) the readers' teal hard case on the
           # drum's back-right in the Core's light, tangent to the rim, 3 cm in from the edge, 9 cm clear of the ball's foot
           ext('glasses_case', position=[1.830, 1.355, DT + 0.0005], rotate=-30.0, size=[0.14, 0.06, 0.032],   # (K1+K2 critics) front-left, long side to K1, 10 cm off the base

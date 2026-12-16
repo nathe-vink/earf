@@ -2276,8 +2276,15 @@ def readers(bpy, name, p, kit):
     on the surface, the ear-bend tips on the surface behind. `position` [x, y, z] the surface, `rotate` z (the front faces
     -y before turning)."""
     lw, lh = p.get('lens', [0.050, 0.036]); rim, dep = 0.005, 0.005; gap = 0.017
+    slim = p.get('slim', False)                                                      # (the owner: bulky) fine metal rims
+    if slim:
+        rim, dep = 0.0018, 0.0022
+    bw, eh, ed, hr, tw, tt = (0.0018, 0.0016, 0.006, 0.0011, 0.0019, 0.0013) if slim else (0.0045, 0.004, 0.010, 0.0022, 0.0045, 0.0035)
     tilt = math.radians(p.get('tilt', 25.0))
-    ac = mat(bpy, name + '-acetate', p.get('color', '#16100C'), 0.22, coat=0.6)
+    if slim:
+        ac = mat(bpy, name + '-metal', p.get('color', '#B48C52'), 0.28, metal=1.0)
+    else:
+        ac = mat(bpy, name + '-acetate', p.get('color', '#16100C'), 0.22, coat=0.6)
     gl = mat(bpy, name + '-lens', '#FFFFFF', 0.03, transmission=1.0, ior=1.5)
     fb, lb, tb = bmesh.new(), bmesh.new(), bmesh.new()
     cxs = (-(gap / 2 + lw / 2), gap / 2 + lw / 2); zc = lh / 2                     # built upright: x across, z up, y back
@@ -2300,25 +2307,25 @@ def readers(bpy, name, p, kit):
             q = (k + 1) % n; lb.faces.new([lf[k], lf[q], lbk[q], lbk[k]])
     # the bridge: a low keyhole arch joining the rims' upper inner sides
     br = [(-gap / 2 - 0.002, 0.0, zc + 0.006), (-gap / 4, 0.0, zc + 0.010), (gap / 4, 0.0, zc + 0.010), (gap / 2 + 0.002, 0.0, zc + 0.006)]
-    _bar_path(fb, [(x, dep / 2, z) for x, _, z in br], 0.0045, dep - 0.0004, (0, 1, 0))
+    _bar_path(fb, [(x, dep / 2, z) for x, _, z in br], bw, dep - 0.0004, (0, 1, 0))
     # end-pieces at the rims' outer tops, reaching back to the hinge barrels
-    ex = gap / 2 + lw - 0.001; ze = zc + lh * 0.28
+    ex = gap / 2 + lw - (0.0004 if slim else 0.001); ze = zc + lh * 0.28
     for sg_ in (-1, 1):
-        _hexbox(fb, [(sg_ * ex, -0.0002, ze - 0.004), (sg_ * (ex + 0.004), -0.0002, ze - 0.004), (sg_ * (ex + 0.004), 0.010, ze - 0.004), (sg_ * ex, 0.010, ze - 0.004),
-                     (sg_ * ex, -0.0002, ze + 0.004), (sg_ * (ex + 0.004), -0.0002, ze + 0.004), (sg_ * (ex + 0.004), 0.010, ze + 0.004), (sg_ * ex, 0.010, ze + 0.004)])
-        hb = bmesh.ops.create_cone(fb, cap_ends=True, segments=16, radius1=0.0022, radius2=0.0022, depth=0.009)
-        bmesh.ops.translate(fb, verts=hb['verts'], vec=Vector((sg_ * (ex + 0.0005), 0.0095, ze)))
+        _hexbox(fb, [(sg_ * ex, -0.0002, ze - eh), (sg_ * (ex + eh), -0.0002, ze - eh), (sg_ * (ex + eh), ed, ze - eh), (sg_ * ex, ed, ze - eh),
+                     (sg_ * ex, -0.0002, ze + eh), (sg_ * (ex + eh), -0.0002, ze + eh), (sg_ * (ex + eh), ed, ze + eh), (sg_ * ex, ed, ze + eh)])
+        hb = bmesh.ops.create_cone(fb, cap_ends=True, segments=16, radius1=hr, radius2=hr, depth=0.009 * (0.6 if slim else 1.0))
+        bmesh.ops.translate(fb, verts=hb['verts'], vec=Vector((sg_ * (ex + 0.0005), ed - 0.0005, ze)))
     # the temples folded in behind the front (the left over the right), straight to the ear bend, which turns down
-    for sg_, yb_ in ((-1, 0.0125), (1, 0.0175)):
+    for sg_, yb_ in (((-1, 0.0060), (1, 0.0085)) if slim else ((-1, 0.0125), (1, 0.0175))):
         x0 = sg_ * (ex + 0.0005); x1 = x0 - sg_ * 0.108
         pts = [(x0, yb_, ze), (x0 - sg_ * 0.010, yb_, ze), (x1, yb_, ze - 0.003)]
         th_ = -tilt; zt_ = (dep * math.sin(th_) - yb_ * math.sin(th_)) / math.cos(th_)   # the tip lands level with the rims' feet
         D = ze - 0.003 - zt_ - 0.0018                                               # (less half the bar: its underside on the surface)
         if p.get('tilt', 25.0) > 60:                                                 # lying folded: the ear bends just turned, not legs
-            D = 0.006
+            D = 0.004 if slim else 0.006
         for k in range(1, 7):                                                        # the ear bend, curving down to the surface
             a_ = math.radians(15 * k); pts.append((x1 - sg_ * 0.014 * math.sin(a_), yb_, ze - 0.003 - D * (1 - math.cos(a_))))
-        _bar_path(tb, pts, 0.0045, 0.0035, (0, 1, 0))
+        _bar_path(tb, pts, tw, tt, (0, 1, 0))
     for b_ in (fb, tb, lb):
         bmesh.ops.recalc_face_normals(b_, faces=b_.faces[:])
     objs = [obj(bpy, name + '-front', fb, ac, smooth=True), obj(bpy, name + '-temples', tb, ac, smooth=False),
@@ -2374,6 +2381,14 @@ def book_open_down(bpy, name, p, kit):
     rx, ry = p.get('tilt', [0.0, 0.0])
     M = Matrix.Translation(Vector(p['position'])) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z') @ \
         Matrix.Rotation(math.radians(rx), 4, 'X') @ Matrix.Rotation(math.radians(ry), 4, 'Y') @ Matrix.Rotation(math.radians(p.get('rz_local', 0.0)), 4, 'Z')
+    rd = p.get('readers')                                # (the owner: put down by the reader) folded readers on one half
+    if rd:
+        ro = readers(bpy, name + '-readers', dict(rd, position=[0.0, 0.0, 0.0], rotate=rd.get('rz', 90.0)), kit)
+        s_ = rd.get('side', 1); u0 = rd.get('u', 0.075); y0 = rd.get('y', 0.0)
+        T = Matrix.Translation(Vector((s_ * u0 * math.cos(a), y0, Zr - u0 * math.sin(a)))) @ Matrix.Rotation(s_ * a, 4, 'Y')
+        for q in ro:
+            q.matrix_world = T @ q.matrix_world
+        objs += ro
     for q in objs:
         q.matrix_world = M @ q.matrix_world
     return objs
