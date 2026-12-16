@@ -362,14 +362,18 @@ def _wall(bpy, name, a, b, h, holes, mat, frame_mat, sill_mat, T=0.2):
             lo = Vector((min(c0.x, c1.x), min(c0.y, c1.y), min(c0.z, c1.z))); hi = Vector((max(c0.x, c1.x), max(c0.y, c1.y), max(c0.z, c1.z)))
             return box(bpy, nm, lo.x, lo.y, lo.z, hi.x, hi.y, hi.z, frame_mat, bevel=0.003)
         objs.append(frame_bar(name + '-frame-b', xa, xb, za, za + fw)); objs.append(frame_bar(name + '-frame-t', xa, xb, zb - fw, zb))
-        objs.append(frame_bar(name + '-frame-l', xa, xa + fw, za, zb)); objs.append(frame_bar(name + '-frame-r', xb - fw, xb, za, zb))
+        # (16 Dec) the jambs stop at the head and sill bars: overlapping corner squares shared coplanar faces, which Cycles
+        # renders black (a dark hole at each corner of the frame)
+        objs.append(frame_bar(name + '-frame-l', xa, xa + fw, za + fw, zb - fw)); objs.append(frame_bar(name + '-frame-r', xb - fw, xb, za + fw, zb - fw))
         mw = wi.get('mullion_w', 0.03)
-        for c in range(1, cols):
-            x = xa + (xb - xa) * c / cols
-            objs.append(frame_bar(f'{name}-mullion-v{c}', x - mw / 2, x + mw / 2, za, zb))
-        for r in range(1, rows):
+        vx = [xa + (xb - xa) * c / cols for c in range(1, cols)]
+        for c, x in enumerate(vx, 1):                           # (16 Dec) between the head and sill bars, not through them
+            objs.append(frame_bar(f'{name}-mullion-v{c}', x - mw / 2, x + mw / 2, za + fw, zb - fw))
+        stops = [xa + fw] + [e for x in vx for e in (x - mw / 2, x + mw / 2)] + [xb - fw]
+        for r in range(1, rows):                                # each run between the jambs and the vertical mullions
             z = za + (zb - za) * r / rows
-            objs.append(frame_bar(f'{name}-mullion-h{r}', xa, xb, z - mw / 2, z + mw / 2))
+            for j in range(0, len(stops), 2):
+                objs.append(frame_bar(f'{name}-mullion-h{r}-{j // 2}', stops[j], stops[j + 1], z - mw / 2, z + mw / 2))
         if wi.get('sill_board', True):
             s0 = P(xa - 0.04, za - 0.03, -0.04); s1 = P(xb + 0.04, za, T * 0.6)
             lo = Vector((min(s0.x, s1.x), min(s0.y, s1.y), min(s0.z, s1.z))); hi = Vector((max(s0.x, s1.x), max(s0.y, s1.y), max(s0.z, s1.z)))

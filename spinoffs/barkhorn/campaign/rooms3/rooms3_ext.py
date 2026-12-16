@@ -1478,7 +1478,8 @@ def boucle_sofa(bpy, name, p, kit):
     tex = os.path.join(CACHE, 'textures', 'wool_boucle')
     # the cached set's colour map is a plaid: only its height map (the boucle's loops) is used, on a plain cream
     fab = mat(bpy, name + '-boucle', p.get('color', '#E3D8C6'), 0.95, bump_img=os.path.join(tex, 'wool_boucle_disp_2k.png'), bump=0.7,
-              uv_scale=(4.0, 4.0), sheen=0.6)
+              uv_scale=(4.0, 4.0), sheen=0.45)
+    _boucle_nubs(fab)
     objs = []
     bm = bmesh.new(); _rbox(bm, (W, D, base), (0, 0, base / 2), 0.05, 4); _box_uv(bm, 1.0)
     objs.append(obj(bpy, name + '-plinth', bm, fab))
@@ -1496,6 +1497,18 @@ def boucle_sofa(bpy, name, p, kit):
         bm = bmesh.new()
         _rbox(bm, (mw - g, bd, bt - base), (cx, D / 2 - bd / 2, base + (bt - base) / 2), 0.08, 5)
         _box_uv(bm, 1.0); objs.append(obj(bpy, f'{name}-back{k}', bm, fab))
+        # (W2 final critic, fix 3) a welt along each seat's front and sides and along each back's top, on the bevel's crest
+        bm = bmesh.new(); uvl = bm.loops.layers.uv.verify(); rw = 0.006
+        def crest(r_):                                        # the point of a rounded edge 45 deg round its radius
+            return r_ * (1 - math.sqrt(0.5))
+        hx = (mw - g) / 2; c7 = crest(0.07); y0s = -D / 2; y1s = -D / 2 + sd
+        zt = st - c7 - 0.002
+        _tube_uv(bm, uvl, [(cx - hx + c7, y0s + c7 - 0.001, zt), (cx + hx - c7, y0s + c7 - 0.001, zt)], rw, (0, 0, 1), sides=8)
+        for sx_ in (-1, 1):
+            _tube_uv(bm, uvl, [(cx + sx_ * (hx - c7 + 0.001), y0s + c7, zt), (cx + sx_ * (hx - c7 + 0.001), y1s - 0.02, zt)], rw, (0, 0, 1), sides=8)
+        c8 = crest(0.08)
+        _tube_uv(bm, uvl, [(cx - hx + c8, D / 2 - bd + c8 - 0.001, bt - c8), (cx + hx - c8, D / 2 - bd + c8 - 0.001, bt - c8)], rw, (0, 0, 1), sides=8)
+        objs.append(obj(bpy, f'{name}-welt{k}', bm, fab))
     return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
 
 
@@ -1630,20 +1643,27 @@ def art_books(bpy, name, p, kit):
     for k in range(p.get('count', 3)):
         w, d, t = rnd.uniform(0.25, 0.33), rnd.uniform(0.21, 0.27), rnd.uniform(0.022, 0.042)
         w, d, t = p.get('w', w), p.get('d', d), p.get('t', t)     # (7b) a given format
-        if k:                                               # each a little smaller than the one under it, mostly
+        bk_ = (p.get('books') or [{}] * 99)[k]               # (W2 final critic, fix 6) each book its own: w, d, t, color, pages, band, rz
+        w, d, t = bk_.get('w', w), bk_.get('d', d), bk_.get('t', t)
+        if k and not p.get('books'):                         # each a little smaller than the one under it, mostly
             w, d = min(w, pw + 0.01), min(d, pd + 0.01)
         bt = 0.0025                                          # boards and a spine in cloth, the page block 3 mm inside
         bm = bmesh.new()
         _rbox(bm, (w, d, bt), (0, 0, bt / 2), 0.0008, 1); _rbox(bm, (w, d, bt), (0, 0, t - bt / 2), 0.0008, 1)
         _rbox(bm, (0.004, d, t - 2 * bt + 0.0004), (-w / 2 + 0.002, 0, t / 2), 0.0, 1)
-        cm = mat(bpy, f'{name}-cloth{k}', rnd.choice(cols), 0.8, noise_bump=0.25)
+        cc_ = rnd.choice(cols); cm = mat(bpy, f'{name}-cloth{k}', bk_.get('color', cc_), 0.8, noise_bump=0.25)
         o = obj(bpy, f'{name}-{k}', bm, cm, smooth=False)
         bm2 = bmesh.new(); _rbox(bm2, (w - 0.004 - 0.003, d - 0.006, t - 2 * bt - 0.0004), (-w / 2 + 0.004 + (w - 0.007) / 2, 0.0, t / 2), 0.0, 1)
-        o2 = obj(bpy, f'{name}-pages{k}', bm2, mat(bpy, f'{name}-pages{k}', '#EAE2D2', 0.85), smooth=False)
-        a = math.radians(p.get('rotate', 0.0) + rnd.uniform(-5, 5)); dx, dy = rnd.uniform(-0.01, 0.01), rnd.uniform(-0.01, 0.01)
-        for q in (o, o2):
+        pg_ = bk_.get('pages', '#EAE2D2'); pm_ = mat(bpy, f'{name}-pages{k}', pg_, 0.35 if bk_.get('gilt') else 0.85, metal=0.8 if bk_.get('gilt') else 0.0)
+        o2 = obj(bpy, f'{name}-pages{k}', bm2, pm_, smooth=False)
+        parts_ = [o, o2]
+        if bk_.get('band'):                                  # a printed band round the spine, no words (the house rule)
+            bm3 = bmesh.new(); _rbox(bm3, (0.0006, d * 0.98, t * 0.32), (-w / 2 - 0.0003, 0.0, t * 0.5), 0.0, 1)
+            parts_.append(obj(bpy, f'{name}-band{k}', bm3, mat(bpy, f'{name}-band{k}', bk_['band'], 0.6), smooth=False))
+        a = math.radians(p.get('rotate', 0.0) + bk_.get('rz', 0.0) + rnd.uniform(-5, 5)); dx, dy = rnd.uniform(-0.01, 0.01), rnd.uniform(-0.01, 0.01)
+        for q in parts_:
             q.matrix_world = Matrix.Translation(Vector(p['position']) + Vector((dx, dy, z))) @ Matrix.Rotation(a, 4, 'Z') @ q.matrix_world
-        objs += [o, o2]; z += t + 0.0004; pw, pd = w, d
+        objs += parts_; z += t + 0.0004; pw, pd = w, d
     return objs
 
 
@@ -2078,3 +2098,22 @@ def textile_panel(bpy, name, p, kit):
     for o in objs:
         o.matrix_world = M @ o.matrix_world
     return objs
+
+
+def _boucle_nubs(m):
+    """(W2 final critic, fix 3: the sofa read as smooth foam) boucle loops at a scale the frame resolves: a Voronoi bump
+    (cells ~5 mm, object space) chained over the existing height map, and the roughness broken into nubs."""
+    nt = m.node_tree; bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+    prev = bs.inputs['Normal'].links[0].from_socket if bs.inputs['Normal'].links else None
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = 190.0
+    vo.inputs['Randomness'].default_value = 1.0
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 60.0; nz.inputs['Detail'].default_value = 4.0
+    nt.links.new(tc.outputs['Object'], vo.inputs['Vector']); nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.8; bp.inputs['Distance'].default_value = 0.0018
+    nt.links.new(vo.outputs['Distance'], bp.inputs['Height'])
+    if prev is not None:
+        nt.links.new(prev, bp.inputs['Normal'])
+    nt.links.new(bp.outputs['Normal'], bs.inputs['Normal'])
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.82; mr.inputs['To Max'].default_value = 1.0
+    nt.links.new(nz.outputs['Fac'], mr.inputs['Value']); nt.links.new(mr.outputs['Result'], bs.inputs['Roughness'])

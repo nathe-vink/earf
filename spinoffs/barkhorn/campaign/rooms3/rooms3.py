@@ -138,7 +138,7 @@ RUG_X, RUG_Y, RUG_TOP = (-2.1015, 1.75), (-1.88, 1.536), 0.0005 + 0.008   # (cla
 # (x -2.1065 since it came off the skirting) and its fringe (4.4 cm) 5 mm short of the right Tropos' foot (y 2.0256)
 SOFA_E = dict(w=2.3, d=0.98, base=0.16, seat=0.38, back=0.68, back_d=0.25)   # the boucle sofa (its own builder)
 TABLE_E = (0.45, 0.02, 0.34)                            # the travertine block: centre, height (1.10 x 0.62)
-LAMP_TABLE = (-1.62, -1.55)                             # the first woven lamp's side table, by the window
+LAMP_TABLE = (-1.62, -1.63)                             # the first woven lamp's side table, by the window
 FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp at the sofa's right end (out of W1's frame)
 FRONT_LAMP = (-2.02, 1.25)                              # the critic: a floor lamp left of the left speaker, low light on the fronts
 # (7b, W1-03, the coordinator's (3)) the chair and the Hemisphere serve W2 alone: in front of the window facing the speakers, out of
@@ -185,7 +185,7 @@ def LEAN_AT(deg, h=0.085 - 0.012, t=0.003):
 
 
 SIDE_TOP = 0.5507                                       # side_table_01's top
-BOOKS2_H = 0.0750                                        # the side table's two art_books (seed 12): their height, measured (--inbox)
+BOOKS2_H = 0.0524                                        # the side table's two art_books (seed 12): their height, measured (--inbox)
 MUSH = (-0.62, SHELF_Y + SHELF_D / 2)
 
 
@@ -437,14 +437,17 @@ def speakers_room():
           # (round 7, W2-06/17/10) re-laid: the Acid Core on the far half (about (0.15, 0.10), 20 deg off W2's axis, so the
           # ball draws round and its reflection drops behind the rail); three books of different formats at the near
           # right; the bowl and the cup, its handle to the camera, at the near left; nothing in front of or under the Core
-          ext('art_books', position=[tx + 0.15, ty + 0.03, T + 0.0005], count=3, rotate=12, seed=31,   # (W2 check: the near edge was cut by the frame)
+          ext('art_books', position=[tx + 0.15, ty + 0.03, T + 0.0005], count=3, rotate=12, seed=31,   # (W2 final critic, fix 6) three different books
+              books=[{'w': 0.31, 'd': 0.24, 't': 0.030, 'pages': '#F4F1EA'}, {'w': 0.27, 'd': 0.21, 't': 0.020, 'pages': '#E6D9BE', 'rz': 180.0, 'band': '#B8A06A'},
+                     {'w': 0.22, 'd': 0.15, 't': 0.040, 'pages': '#BFB8AC'}],   # (W2 check: the near edge was cut by the frame)
               colors=['#2B2F38', '#C9B48A', '#6E4B3A']),
           ext('bowl', position=[tx - 0.15, ty - 0.15, T + 0.0005], r=0.11, h=0.07),
           ext('mug', position=[tx + 0.02, ty - 0.20, T + 0.0005], fill=0.06, rotate=120, color='#D6CCBA')]
     # the side table by the window (its Core below; round 5, the owner: every lamp a Core)
     lx, ly = LAMP_TABLE
     P += [asset('side_table_01', lx, ly, 10.0, RUG_TOP + 0.0024),     # (the clash audit) its feet are 2.4 mm below its origin
-          ext('art_books', position=[lx - 0.07, ly - 0.05, SIDE_TOP + RUG_TOP + 0.0005], count=2, rotate=10, seed=12)]   # (rests-on) off the top's rounded edge
+          ext('art_books', position=[lx - 0.07, ly - 0.05, SIDE_TOP + RUG_TOP + 0.0005], count=2, rotate=10, seed=12,
+              books=[{'w': 0.29, 'd': 0.23, 't': 0.030, 'pages': '#EDE6D6'}, {'w': 0.21, 'd': 0.17, 't': 0.022, 'pages': '#C9A85A', 'gilt': True, 'rz': 25.0}])]   # (rests-on) off the top's rounded edge
     # editorial: the oak lounge chair with its cognac sling in the corner under the Hemisphere, on the rug
     # (round 7, K1-01 a blocker, W1-12) the chair rebuilt (oak_lounge2: steam-bent members, oak grain, grained leather)
     P += [ext('oak_lounge2', position=list(CHAIR_W), rotate=CHAIR_RZ, z=RUG_TOP),
