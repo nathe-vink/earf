@@ -1,0 +1,122 @@
+{
+ "verify": {
+  "items": [
+   {
+    "id": "K2-A",
+    "result": "pass",
+    "evidence": "Along the base's front contact (x 188-377), the darkest row in each column has median L* 14.9 (min 8.5). In a band from 4 px above to 14 px below the contact: max L* 64.6, no pixel above L* 80, no untinted bright pixel (L*>70 with C*<12), no bluish pixel (min b* +12.0), and no channel at 255. The lacquer just below is rosy (a* 32-46, b* 31-36). The only extra is a thin red glow at the two ends of the contact, which is tinted and unclipped. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e61/crops/a-base-contact-4x.png (the lane's 4x zoom agrees)."
+   },
+   {
+    "id": "K2-B",
+    "result": "pass",
+    "evidence": "My measurements reproduce the lane's ladder. -1.6: wall max 83.52, 0 px >85, ring median 65.1, frame median 63.7. -1.4: wall max 84.90, 0 px >85, ring median 67.6, frame median 66.2. -1.2: wall max 86.26, 8,859 px >85 (same count as the lane), ring 69.7, median 68.5. -1.4 meets both targets, but the margin is thin: 4,813 wall px sit between L* 84 and 85, so a finals re-render could push a few over. 2.4% of the frame is below L* 5: the drum side in the bottom strip (median 2.3) and the case's shadow faces (median 2.5). The lamp, the drum top and the wall are not crushed (darkest wall L* 10.1, in the drum's shadow at lower right)."
+   },
+   {
+    "id": "K2-C",
+    "result": "fail",
+    "evidence": "The PREVIEW case passes. It is a rounded oblong that lies flat, with a dark contact shadow and a lacquer reflection. The seam only shows at 3-4x zoom (a faint 1 px line on the lit end); at viewing size it is a plain olive pill. It is 36 px clear of the base (row 479: case ends at x 153, base flank at x 189). In the scene it is about 2-3 cm in from the rim, but its black near end (L* 0-3) runs into the dark drum top and rim (L* 1-8), so the gap does not show. It is 26 px from the left edge: crowding, not touching. COLOUR: the top reads median L*/a*/b* 43.6/-2.1/+34.2 (sRGB about 119,102,43). That is a mid-tone olive-khaki, not 'very dark' and not navy. It does not look fake (it passes as olive leather), but it is the only green in the frame and pulls the eye into the bottom-left corner. FINALS crop (it sits at frame x 0-432, y 384-628): it does look matte (top p95 L* 54, against 64 at spec 0.35). But at 40 degrees the long axis points almost straight at K2's camera (camera azimuth 44.7 degrees), so the case is seen end-on. Its olive top shrinks to 88x83 px (114x95 now) with a black end face of about 70x43 px (L* 0-2), whose bottom merges with the contact shadow and the dark front rim (L* 0-4). It reads as a squat olive block or soap bar rather than a glasses case, and you cannot see where it rests. Clearances there are fine: about 63 px from the left edge and about 20 px from the base flank. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e61/crops/c-case-rim-lift-3x.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e61/crops/c-finals-spec020-3x.png"
+   },
+   {
+    "id": "K2-D",
+    "result": "pass",
+    "evidence": "Band-pass (sigma 3 minus sigma 30, mask-normalised) on 390k plain-wall px, 20 px in from all edges: std L* 0.44, a* 0.19, b* 0.46; 1-99% spread of b* 2.9. That is inside the clean range. The worst zone is the drum's shadow edge at lower right (b* std 0.81). The b* variation follows L*. Fitting b* as a function of L* takes the raw wall b* std from 5.96 down to 0.32 (AgX desaturates the hot spot: b* +17 at L* 84, +36 at L* 50). The band-passed b* residual is 0.14 (0.21 at lower right). The hot spot (sigma 15 peak) is at (534,198). The wall point nearest the ball centre projects to (540,247), so the peak sits about 5 cm higher on the wall, which fits the base hiding the ball's lower part. Falloff is smooth and radial, with no blotches when contrast-stretched. The numbers match e57."
+   },
+   {
+    "id": "K2-E",
+    "result": "pass",
+    "evidence": "Ball: the outer silhouette fits a circle of radius 102-105 px (about 205 px across); the camera model predicts 202 px for 160 mm at 1.69 m, and against the base bottom (189 px) the ratio is 1.085 versus 1.067 expected. Radius varies within about \u00b11.5%, so it is round. The clipped core is 177 px wide, centred at (281,323). The tinted rim is about 12 px (a* 22, b* 27; L* 25 on the left, 67 on the right). Base: hue is even (a* 31, b* 25.5, sRGB about 223,126,110); brightness runs from L* about 88 under the ball to about 46 at the foot, brightest in the middle columns, so it reads as an evenly tinted glow. Reflection: cream and unclipped (max RGB 250,242,224), centred at x 277 under the ball's 281, 150x68 px. It is flatter and higher than a flat mirror would give, which suggests a rounded or crowned drum top; K1 shows the same pool, and it reads as a believable lacquer reflection. Speckle: max deviation from a 5x5 median is 0.91 L* on the wall and 2.62 on the drum top, with no outliers. The only small bright spots are 1-7 px glints where the ball sits in the cup, symmetric and smooth."
+   },
+   {
+    "id": "K2-F",
+    "result": "pass",
+    "evidence": "The drum's left silhouette falls at x about -46, outside the frame. Its far rim leaves the left edge at y about 461-465 and its front rim at about 584. No skirting is in frame: the bottom-right corner sees the wall at about 0.42 m, and the skirting top is at 0.17 m. Ball centre is at y 323 (frame centre 320), x 281. Nothing touches an edge: the case is 26 px from the left edge (crowding, fixed by the finals move to about 63 px), and the drum leaving through the bottom is intended. One composition problem is reported separately below: the drum's far rim meets the base's top corners."
+   },
+   {
+    "id": "CROSS",
+    "result": "pass",
+    "evidence": "Both shot files place the drum (r 0.22 at 1.8878,1.4811), the Core (1.9507,1.5205) and the case (1.76,1.505, 30 degrees) at the same coordinates. K1 shows the same layout: the case at the left front of the base near the rim (grey-green, from its glossier finish, against K2's olive), a dark plum-brown drum side with a lit top, the same flattened reflection pool in front of the base, a pink base and a white ball. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e61/crops/x-k1-lamp-drum-3x.png"
+   }
+  ],
+  "new_issues": [
+   {
+    "box": [
+     180,
+     395,
+     380,
+     415
+    ],
+    "severity": "major",
+    "what": "A tangent at the focal point. The drum's far rim runs exactly into the base's top corners on both sides: the rim is at y 406-407 at x 190-196 and x 365-372, and the corners are at about (198,404) and (356,404). So the table's back edge reads as running into the top of the base, where the ball's outline also lands. The rim is low contrast (\u0394L* 1-3, \u0394a* 6-13) but visible at 960 px. It is identical in e57, which the owner saw without comment. Annotated crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e61/crops/n1-rim-tangent-annot-3x.png",
+    "honest_fix": "In the finals, move the Core about 3 cm toward the camera. That drops the base corners about 13 px below the rim, so the rim passes behind the ball. Moving it about 3 cm away instead puts the rim across the base flanks about 13 px below the corners. Moving the camera is inefficient: 6 cm lower gains only about 6 px. Recheck the case clearance afterwards. Or keep it and tell the owner it was a deliberate choice."
+   },
+   {
+    "box": [
+     63,
+     482,
+     175,
+     600
+    ],
+    "severity": "major",
+    "what": "The finals' case turn (40 degrees) points the case almost straight at K2's camera, so it is seen end-on: a squat olive block (top 88x83 px) with a black end face whose bottom disappears into the contact shadow and the dark front rim. It reads as a soap bar or box, not a glasses case, and you cannot see where it rests. Coordinates are frame positions from the e60/cs2 crop.",
+    "honest_fix": "Turn the case to about 0 degrees (\u00b110). Its long axis is then roughly 45-55 degrees off K2's line of sight and 70-80 degrees off K1's, so its length shows in both frames. Recheck the K1 planter tangent and K2's clearances (left edge 60 px or more, base, rim). Keep specular 0.2."
+   }
+  ],
+  "ready_for_owner": "No, not with the finals plan as written. The preview itself passes A, B, D, E, F and CROSS, and could go out if the lane says plainly that the case reads olive, not navy. Before the finals plan goes to the owner, the case's 40 degree turn must change, because it is end-on in K2 (try about 0 degrees, then recheck K1's planter tangent). In the same finals pass, either break the far-rim/base-corner tangent (Core about 3 cm toward the camera) or accept it knowingly, since the owner already saw it in e57. Keep the -1.4 wall-limit margin (84.90) in view when re-rendering."
+ },
+ "skeptic": {
+  "item_calls": [
+   {
+    "id": "K2-A",
+    "agree": true,
+    "reason": "Pass, reproduced. The dark felt contact runs x 193-366: the darkest row in each column has median L* 14.1, min 8.5. In a band from 4 px above to 14 px below it: max L* 64.2, no bright untinted pixel (L*>70 with C*<12), min b* +12.0, no channel at 255. The glows at the two ends are tinted and unclipped (a* 35-41 at L* 30-37). The only near-neutral bright pixels near the base are on the base's own lip under the ball (y 411-439) and in the ball's reflection pool (y 518-589); neither is a line on the lacquer. No pixel outside the ball has a channel at 255. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e61/crops/rc-base-bottom-4x.png (it matches the lane's 4x zoom)."
+   },
+   {
+    "id": "K2-B",
+    "agree": true,
+    "reason": "Pass, reproduced with my own wall mask (456k px, far rim found from the a* jump), and it agrees with the verifier's mask. At -1.4: wall max 84.90 at (522,181), 0 px above 85, 4,813 px between 84 and 85. The 103-115 px band beside the ball that both masks leave out peaks at L* 75.6, so nothing above 85 is hidden there. Ring (167-232 px from the ball centre, wall only): median 67.6. Frame median 66.15. -1.2 has 8,859 px above 85; -1.6 peaks at 83.52. One caveat: the ring meets 65-75 only as a median. Its mean is 60.5 because its left half sits on the far, dim part of the wall (L* 35-50) and its right half at 75-84. That is honest geometry: the wall point nearest the lamp projects about 255 px right of the ball. 2.41% of the frame is below L* 5: the drum's shaded front side (median L* 2.2 in the bottom strip) and the case's near face. Nothing on the product or the wall is crushed (wall minimum 8.8, in the drum's shadow at lower right)."
+   },
+   {
+    "id": "K2-C",
+    "agree": true,
+    "reason": "Fail stands, but only because of the finals case; the proposed fix is wrong. THE PREVIEW CASE passes: a rounded oblong lying flat, with a contact shadow and a lacquer reflection, about 35 px from the base. Its olive top starts at x 40; its black near end starts at x 27 and fades into the dark lower-left of the drum, so it crowds the corner without touching. The seam is a 1-2 px line only 4-6 L* darker than its surroundings: visible at 3x, invisible at 1x. COLOUR: the top reads median L*/a*/b* 42.8/-2.0/+33.8 (sRGB about 117,100,41, hue 93 deg). That is mid olive-khaki, not very dark and not navy. It reads as real olive leather, so it needs a line to the owner, not a fix. THE FINALS CROP (located at frame (0,384) by matching): it does read matte (lid p95 L* 54 against 64 at specular 0.35), and it clears the frame edge (about 61-63 px) and the base (about 16 px). But its visible olive area is 90x87 px with a long-to-short ratio of 1.09 (1.38 in the preview). The long axis is 14 deg off K2's line of sight to the case (54.2 deg; the verifier compared against the 44.7 deg optical axis, but the conclusion holds). The black end face (L* 0) runs into the black drum side, so the case reads as a squat block and you cannot see where it rests. THE FIX DOES NOT WORK: a level-camera projection reproduces the rendered case (40 deg predicts x 61-180, measured 63-173; 30 deg predicts 22-161, measured 27-154). At the finals spot, a 0 deg case spans x 26-214: 26 px from the left edge, about 6 px from the base's outline, and over the pool's left side. At the preview spot it would touch the frame edge. At the finals spot, only turns of about 40-70 deg keep 60 px or more from the edge and 15 px or more from the base, and those are all near end-on. That is why the lane's grid search found only 40-65 deg. Also, the 64-spp crops are 6-9 L* darker than the 1024 frame in indirectly lit areas, so they somewhat exaggerate the black end face. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e61/crops/rc-case-now-vs-finals020-2x.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e61/crops/rc-case-turn-fit-2x.png (cyan: 40 deg, magenta: 0 deg, yellow: base, white: the 60 px margin)."
+   },
+   {
+    "id": "K2-D",
+    "agree": true,
+    "reason": "Pass, reproduced. Band-pass with my own mask (mask-normalised Gaussians, sigma 3 minus sigma 30) on 389k plain-wall px, 20 px in from all edges: std L* 0.45, a* 0.19, b* 0.46; 1-99% spread of b* 2.91. e57 reads 0.44/0.21/0.47, so nothing changed. Raw wall b* std is 5.98 with r(L*, b*) = -0.77; removing a cubic fit of b* against L* leaves 0.57. So the raw spread is the lamp's gradient through AgX, tied to luminance. The one higher zone (lower right, b* std 1.16 in a 160 px cell) is the drum's real shadow edge on the wall, a soft diagonal penumbra. Elsewhere the x25 band-pass maps show only a faint, even relief texture, with no blotches or colour patches (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e61/crops/rc-bp-b-x25.png). The wall maximum sits above and right of the ball, consistent with the nearest wall point projecting to about x 538."
+   },
+   {
+    "id": "K2-E",
+    "agree": true,
+    "reason": "Pass. The shot file sets level: true, so the camera stays level and frames by lens shift. Modelled that way, it predicts the ball at (282,323) and 201.7 px across. A circle fit to the outer silhouette gives centre (282.6,321.7), R 99 px at the a* midpoint edge (residual std 2.35 px; one 8 px outlier where the rim meets the rosy drum), and about 102-104 px at the outermost edge. So the ball is round and true to size within about 2-3%. Clipped core 177 px wide; tinted rim 10-12 px (a* 22, b* 27). Base: the body hue holds at 35-42 deg while L* falls from 72 to 44 top to bottom, under a pale lip band (L* 84-89) where the ball sits. That is a natural glow gradient with no patches. Pool: unclipped (max RGB 250,242,224), centroid x 277 against the ball's 282. Its top (y 518) matches a flat-mirror image of the opal core (516). It stops at y 589, short of the near rim (y 611-623), consistent with a rounded front edge. It reads honest, and matches K1. Speckle: wall max deviation from a 5x5 median is 0.91 L*. The only RGB outliers are the symmetric glints where the ball sits in the cup, at (400,336) and (402-404,225-228). Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e61/crops/rc-ballcup-4x.png"
+   },
+   {
+    "id": "K2-F",
+    "agree": true,
+    "reason": "Pass. The drum's left silhouette projects to x -46.5, out of frame; its far rim leaves the left edge at y about 462 (measured about 464). The right wall's skirting top projects below the frame (y above 920). Ball centre is at y 322-323 against the frame centre's 320. Nothing touches an edge: the case crowds the lower-left at 27 px, and the finals spot gives about 61 px. The far-rim/base-corner tangent is handled separately."
+   },
+   {
+    "id": "CROSS",
+    "agree": true,
+    "reason": "Pass. The K1 and K2 shot files differ only in the camera and the case's finish (K2 adds roughness 0.65, the seam and specular 0.35). The drum (1.8878,1.4811, r 0.22, h 0.52), the Core (1.9507,1.5205) and the case (1.76,1.505, 30 deg) are identical. K1 shows the same arrangement: the case at the base's camera-left front (grey-green from its glossier finish), the same flattened pool, a pink base and a white ball."
+   }
+  ],
+  "new_issue_calls": [
+   {
+    "what": "Tangent at the focal point: the drum's far rim runs into the base's top corners on both sides.",
+    "agree": true,
+    "reason": "Confirmed. a* profiles put the far rim at y about 406 beside both flanks (x 187-205 and x 362-374), and the base's top corners at about (205,409) and (358,405). The camera projection puts the rim at y 401.7-404.2 there. The rim shows at 1x on the left (delta a* 10-12) and faintly on the right (delta a* 5-6, delta L* -3), so a careful viewer can see the table's back edge run into the ball-base junction. It is a soft tangent, not a realism fault, and the owner saw the same alignment in e57. Keep it as a finals decision, not a reason to hold the preview. The verifier's fix numbers hold: moving the Core 3 cm toward the camera lowers the corners about 12 px. But the ball also drops about 12 px (to y about 335), and the Core moves in K1 too, so K1's composition and the case spot (whose gap was tuned to the Core) must be rechecked. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e61/crops/rc-rim-basetop-3x.png"
+   },
+   {
+    "what": "The finals' 40 deg case is seen nearly end-on in K2 and reads as a squat block whose resting point is lost in the black drum front.",
+    "agree": true,
+    "reason": "I keep the issue but reject the fix. The 40 deg case's long axis is 14 deg off K2's line of sight. Its olive area is 90x87 px (ratio 1.09), and its black end face merges with the black drum side, so it reads as a box or soap bar rather than a glasses case. The proposed 0 deg (plus or minus 10) turn fails the verifier's own K2 limits at the finals spot: it projects to about x 22-219, 22-32 px from the left edge, 5-6 px from the base's outline, and over the pool's left side. At this camera, only turns of about 40-70 deg fit that spot, so no turn gives a side-on view. The choice is a different spot checked in both frames, or accepting the compact end-on case knowingly."
+   }
+  ],
+  "missed": [
+   "The verifier's case fix does not fit K2. A 0 deg case at the finals spot (1.756, 1.464) projects to x 26-214: 26 px from the left edge, about 6 px from the base's outline, and onto the pool. At the preview spot it would touch the frame edge. The projection reproduces the rendered case within a few px at 30 and 40 deg. At that spot, only turns of about 40-70 deg clear 60 px from the edge and 15 px from the base, and all of those are end-on. So the real choice is a new spot (rechecked in K1 and K2), accepting the end-on case, or keeping the preview's 30 deg spot and fixing K1's planter tangent another way. Annotated crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e61/crops/rc-case-turn-fit-2x.png",
+   "The e60 64-spp crops render indirectly lit areas 6-9 L* darker than the 1024 frame (drum top left 18-21 against 26.7, drum top middle 56 against 65.5), while the base and pool match. So they overstate how black the finals case's end face will be and how completely its contact is lost. The 1024 preview already has the case's near face at L* 0-3 and the drum side at 0-6, so the merge will probably persist, just less starkly."
+  ],
+  "ready_for_owner": "Yes for this preview; no for the finals plan as written. On my own measurements, the -1.4 frame passes A, B, D, E, F and CROSS, and nothing in it reads fake. Send it with two plain lines: under the Dust light the case reads olive-khaki, not navy (honest), and the case changes for the finals. One decision is needed before the finals: the 40 deg case is nearly end-on in K2, and no turn at that spot fixes it (0 deg sits 26 px from the left edge and about 6 px from the base). So either pick a new spot checked in both frames, or accept the compact end-on case knowingly. Don't promise the owner the 40 deg move for K2 until that is settled. In the same pass, either break the soft far-rim/base-corner tangent (Core about 3 cm toward K2's camera, then recheck K1 and the case) or keep it on purpose. Re-measure the wall after any move: the -1.4 margin is 0.1 L* (max 84.90, with 4,813 px between 84 and 85)."
+ }
+}
