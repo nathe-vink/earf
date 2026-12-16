@@ -629,22 +629,26 @@ _F = (math.sin(math.radians(ARM_RZ)), -math.cos(math.radians(ARM_RZ)))     # the
 STAND = (ARM[0] + 0.80 * _S[0], ARM[1] + 0.80 * _S[1])
 # (7b, K1-03: the wall beside it was a hot slab) the Core nearly centred on the drum, 9 cm further from the right wall (35 cm)
 CORE_K = (STAND[0] + 0.035 * _S[0] - 0.05 * _F[0] + 0.0197, STAND[1] + 0.035 * _S[1] - 0.05 * _F[1] - 0.0037)   # (20:48, F3) 2.5 cm right, 5 cm back; (K1 final, fix 2) 2 cm more to K1's right
-CHAIR_K = (1.01 - 0.055, 1.55)   # (K1 final, fix 3) 5.5 cm camera-left with the rug, off the planter
+# (K1 final, fix 3, measured by pick scans of K1: the post hid the pot's left edge, which is at u 486; the rear-left foot
+# at u 20 already) the chair 7 cm left in all, turned 14 deg back from the drum, the pot 3 cm right: 24-26 px of wall
+# between the post and the pot, the foot 22 px inside the left edge
+_KDX = float(os.environ.get('K_CHAIR_DX', '-0.015'))
+CHAIR_K = (1.01 - 0.055 + _KDX, 1.55)   # (K1 final, fix 3) 5.5 cm camera-left with the rug, off the planter
 # was      # (20:48) the K chair (Poly Haven's CC0 modern_arm_chair_01): back feet 9 cm short of the rug's back edge
-CHAIR_K_RZ = ARM_RZ - 30.0                               # (7b, K1-01) the chair turned 30 deg more, its seat toward the drum
+CHAIR_K_RZ = ARM_RZ - 30.0 + float(os.environ.get('K_CHAIR_DRZ', '14.0'))                               # (7b, K1-01) the chair turned 30 deg more, its seat toward the drum
 # K1-06: the planter changed, not the drum: slimmer and taller, glazed, 15 cm of air behind the drum, off the rug
 DT_K = 0.52                                              # the drum table's height
 K2_CAM_Z, K2_TILT, K2_PAN = 1.15, 17.0, 4.2               # K2's camera height, frame-centre drop and pan (deg)
 BOOKK_H = 0.028                                          # (7b, K2-02) a thinner hardback, 28 mm (art_books' t)
 # (7b, K1-02) off the ball's background; (16:43) 30 cm further left, 50+ px clear of the ball in K1, standing wholly on the
 # rug, 1 cm inside its edge (trimming the rug would leave a chair foot off it)
-PLANTER_K, PLANT_RZ = (1.85, 2.458), 180.0   # (20:48) the plant off the rug's corner; (20:54) its leaves inside both walls, ~80 px clear of the ball in K1
+PLANTER_K, PLANT_RZ = (1.85 + float(os.environ.get('K_POT_DX', '0.03')), 2.458), 180.0   # (20:48) the plant off the rug's corner; (20:54) its leaves inside both walls, ~80 px clear of the ball in K1
 PLANTER_R, PLANTER_H = 0.17, 0.62   # its bore takes the tree's braided trunks
 # the rug under the chair, squared to it, its table-side edge 3 cm short of the drum, its far end clear of the bookcase
 RUG_K = (ARM[0] - 0.20 * _S[0] + 0.39 * _F[0], ARM[1] - 0.20 * _S[1] + 0.39 * _F[1])   # (round 7) the Beni's centre, kept for the K2 camera
 # (20:48, the critic's K round: not a Beni) a flatweave squared to the room, its back edge 21 cm in front of the bookcase,
 # its right edge 4 cm short of the drum, the chair's four feet 6 cm or more inside it
-RUGK_X, RUGK_Y = (0.33 - 0.055, 1.63 - 0.055), (0.85, 2.24)   # (K1 final, fix 3) with the chair
+RUGK_X, RUGK_Y = (0.33 - 0.055 + _KDX, 1.63 - 0.055 + _KDX), (0.85, 2.24)   # (K1 final, fix 3) with the chair
 BOOKCASE = {'x0': -0.40, 'x1': 1.06, 'd': 0.30, 'h': 0.78}
 
 
@@ -709,11 +713,11 @@ def corner():
     # (K1 final critic, fix 2: a Core on books by a young tree repeated W2's back-left) the Core stands straight on the drum;
     # the teal book lies open, face down, on the chair's seat in its light, the reading cue; (fix 1: the open CC0 pair read
     # as a cord) chunky black acetate readers, folded, lens-up on the drum's front-left lacquer, 3 cm inside its edge
-    rzc = math.radians(CHAIR_K_RZ + 180.0); bl = (-0.06, -0.04)            # on the seat, toward the drum (the model's -x)
+    rzc = math.radians(CHAIR_K_RZ + 180.0); bl = (-0.12, -0.07)            # on the seat's drum-side half, the one strip of it K1 sees past the backrest; its tent seen end-on
     bkw = (CHAIR_K[0] + math.cos(rzc) * bl[0] - math.sin(rzc) * bl[1], CHAIR_K[1] + math.sin(rzc) * bl[0] + math.cos(rzc) * bl[1])
     P += [ext('drum_table', position=[round(sx, 4), round(sy, 4), 0.0], r=0.22, h=DT),
-          ext('book_open_down', position=[round(bkw[0], 4), round(bkw[1], 4), rt + 0.5463], rotate=CHAIR_K_RZ + 180.0, tilt=[-4.52, 3.12],
-              rz_local=70.0, size=[0.15, 0.22, 0.024], color='#3E5F5A', soft=True),   # the plane through the seat under its two edges (top-down picks), +2 mm: the domed cushion within 1 mm
+          ext('book_open_down', position=[round(bkw[0], 4), round(bkw[1], 4), rt + 0.55015], rotate=CHAIR_K_RZ + 180.0, tilt=[-4.43, 3.10],
+              rz_local=10.0, angle=11.0, size=[0.15, 0.22, 0.024], color='#3E5F5A', soft=True),   # its two edges on the seat: a pose searched on a 1 cm raycast of the model's seat (rests and clash both clear)
           ext('readers', position=[round(sx - 0.11, 4), round(sy - 0.07, 4), DT + 0.0005], rotate=-35.0),
           ext('lamp_env', env={'CORE_DOCK': '0'}),                    # round 5: off its dock, as in W1 and W2 (no cord)
           shots._family(cores=[('dust', round(CORE_K[0], 4), round(CORE_K[1], 4), DT + 0.0005, 0.0)])]   # Dust

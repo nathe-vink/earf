@@ -2311,6 +2311,8 @@ def book_open_down(bpy, name, p, kit):
         i = 0.003
         pv = [C(0.004, -th + 0.0003, -h / 2 + i), C(w - i, -th + 0.0003, -h / 2 + i), C(w - i, -th + 0.0003, h / 2 - i), C(0.004, -th + 0.0003, h / 2 - i),
               C(0.004, -bt - 0.0002, -h / 2 + i), C(w - i, -bt - 0.0002, -h / 2 + i), C(w - i, -bt - 0.0002, h / 2 - i), C(0.004, -bt - 0.0002, h / 2 - i)]
+        if p.get('flat', False):                         # the pages splay flat onto the surface under the raised spine
+            pv = [(q[0], q[1], 0.0003) for q in pv[:4]] + pv[4:]
         if s < 0:
             pv = [pv[1], pv[0], pv[3], pv[2], pv[5], pv[4], pv[7], pv[6]]
         _hexbox(pb, pv)
@@ -2321,6 +2323,8 @@ def book_open_down(bpy, name, p, kit):
     for k in range(nseg):
         sp.faces.new([vb[k], vb[k + 1], vt[k + 1], vt[k]])
     sp.faces.new(vb[::-1]); sp.faces.new(vt)
+    if p.get('grid', True):                              # a grid under the pages, so a support check sees where they bear
+        bmesh.ops.subdivide_edges(pb, edges=pb.edges[:], cuts=6, use_grid_fill=True)
     for b_ in (cb, pb, sp):
         bmesh.ops.recalc_face_normals(b_, faces=b_.faces[:])
     cl = mat(bpy, name + '-cloth', p.get('color', '#3E5F5A'), 0.8, noise_bump=0.25)
