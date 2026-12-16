@@ -214,9 +214,48 @@ def rug(bpy, name, p, kit):
             if d < curl[2]:
                 z += curl[1] * (1 - d / curl[2]) ** 2
         return z
+    pile = p.get('pile')       # (W2 final critic, fix 7) a thick pile: {cell m, sink m (the dark lines sink), undul m, edge m, low (edge top / t), wobble m}
+    if pile:
+        import numpy as np
+        nx = int(w / pile.get('cell', 0.006)); ny = int(l / pile.get('cell', 0.006))
+        im = bpy.data.images.load(os.path.join(TEX, p['image'] + '.jpg'), check_existing=True)
+        W_, H_ = im.size; px = np.empty(W_ * H_ * 4, np.float32); im.pixels.foreach_get(px); px = px.reshape(H_, W_, 4)
+        lum = 0.3 * px[..., 0] + 0.59 * px[..., 1] + 0.11 * px[..., 2]
+        hi_ = os.path.join(TEX, p['image'] + '_h.png')
+        hm = None
+        if os.path.exists(hi_):
+            ih = bpy.data.images.load(hi_, check_existing=True); ph = np.empty(ih.size[0] * ih.size[1] * 4, np.float32)
+            ih.pixels.foreach_get(ph); hm = ph.reshape(ih.size[1], ih.size[0], 4)[..., 0]
+        ew, low, wob = pile.get('edge', 0.03), pile.get('low', 0.45), pile.get('wobble', 0.005)
+        per = 2 * (w + l); wv = [(rnd.uniform(0.0015, 0.004), rnd.randint(3, 40), rnd.uniform(0, 6.28)) for _ in range(6)]
+        def pile_z(u, v):
+            a_ = lum[min(H_ - 1, int(v * H_)), min(W_ - 1, int(u * W_))]
+            z = -pile.get('sink', 0.006) * min(1.0, max(0.0, (0.55 - a_) / 0.22))           # the grey lines sink into the pile
+            if hm is not None:
+                z += pile.get('undul', 0.0015) * (hm[min(hm.shape[0] - 1, int(v * hm.shape[0])), min(hm.shape[1] - 1, int(u * hm.shape[1]))] - 0.65)
+            x, y = (u - 0.5) * w, (v - 0.5) * l
+            e = min(x + w / 2, w / 2 - x, y + l / 2, l / 2 - y)
+            if e < ew:                                                                 # a rolled, soft edge
+                z -= (t - 0.0005) * (1 - low) * (1 - math.sin(math.pi / 2 * e / ew) ** 0.7)
+            return z
+        def wobble(u, v):                                                              # the outline wanders a few mm
+            x, y = (u - 0.5) * w, (v - 0.5) * l
+            e = min(x + w / 2, w / 2 - x, y + l / 2, l / 2 - y)
+            if e >= ew:
+                return 0.0, 0.0
+            s_ = (x + w / 2) if (y + l / 2) == e else (w + y + l / 2) if (w / 2 - x) == e else (w + l + w / 2 - x) if (l / 2 - y) == e else (2 * w + l + l / 2 - y)
+            d_ = sum(a_ * math.sin(2 * math.pi * k_ * s_ / per + ph_) for a_, k_, ph_ in wv) * min(1.0, wob / 0.006) * (1 - e / ew) ** 2
+            nxv = -1 if (x + w / 2) == e else 1 if (w / 2 - x) == e else 0
+            nyv = (-1 if (y + l / 2) == e else 1 if (l / 2 - y) == e else 0) if nxv == 0 else 0
+            return d_ * nxv, d_ * nyv
+    else:
+        pile_z = lambda u, v: 0.0
+        wobble = lambda u, v: (0.0, 0.0)
     bm = bmesh.new(); uvl = bm.loops.layers.uv.new()
-    top = [[bm.verts.new(((i / nx - 0.5) * w, (j / ny - 0.5) * l, t + hgt(i / nx, j / ny))) for i in range(nx + 1)] for j in range(ny + 1)]
-    bot = [[bm.verts.new(((i / nx - 0.5) * w, (j / ny - 0.5) * l, 0.0005 + hgt(i / nx, j / ny) * 1.0)) for i in range(nx + 1)] for j in range(ny + 1)]
+    def _xy(i, j):
+        dx_, dy_ = wobble(i / nx, j / ny); return (i / nx - 0.5) * w + dx_, (j / ny - 0.5) * l + dy_
+    top = [[bm.verts.new((*_xy(i, j), t + hgt(i / nx, j / ny) + pile_z(i / nx, j / ny))) for i in range(nx + 1)] for j in range(ny + 1)]
+    bot = [[bm.verts.new((*_xy(i, j), 0.0005 + hgt(i / nx, j / ny) * 1.0)) for i in range(nx + 1)] for j in range(ny + 1)]
     for j in range(ny):
         for i in range(nx):
             f = bm.faces.new([top[j][i], top[j][i + 1], top[j + 1][i + 1], top[j + 1][i]])
@@ -1984,16 +2023,32 @@ def sheer(bpy, name, p, kit):
     x0, ya, yb, top = p['x'], p['y0'], p['y1'], p['top']; span = yb - ya
     folds, y = [], 0.0
     while y < span - 0.04:
-        pt = rnd.uniform(0.08, 0.15); folds.append((y, pt, rnd.uniform(0.06, 0.10) * rnd.uniform(0.75, 1.25))); y += pt
+        if p.get('v2'):                                  # (W2 final critic, fix 5) pitch +-30 %, depth +-40 %
+            pt = 0.115 * rnd.uniform(0.7, 1.3); folds.append((y, pt, 0.08 * rnd.uniform(0.6, 1.4))); y += pt
+        else:
+            pt = rnd.uniform(0.08, 0.15); folds.append((y, pt, rnd.uniform(0.06, 0.10) * rnd.uniform(0.75, 1.25))); y += pt
     sc = span / y; folds = [(a * sc, b * sc, d) for a, b, d in folds]
-    brk = p.get('break', 0.015)
+    brk = p.get('break', 0.015); hd = p.get('heading', 0.0); fan = p.get('fan', 0.0)
+    bw = [(rnd.uniform(0.003, 0.008), rnd.uniform(4, 14), rnd.uniform(0, 6.28)) for _ in range(3)]
+    def brk_at(yy):                                      # an uneven break: 2-4 cm, wandering along the hem
+        if not isinstance(brk, (list, tuple)):
+            return brk
+        m_ = (brk[0] + brk[1]) / 2
+        return max(brk[0], min(brk[1], m_ + sum(a_ * math.sin(k_ * yy + ph_) for a_, k_, ph_ in bw)))
     def disp(yy, z):                                     # the fold's offset from the mean plane at (y along, z)
         for a, b, d in folds:
             if a <= yy <= a + b + 1e-9:
                 u = (yy - a) / b
-                taper = 0.45 + 0.55 * min(1.0, (top - z) / 0.6)        # pinched at the heading, full below
+                if hd:                                   # a stiff heading tape: pinch pleats, then the folds open below it
+                    s_ = top - z
+                    taper = 0.22 if s_ < hd else 0.22 + 0.78 * min(1.0, (s_ - hd) / 0.55)
+                else:
+                    taper = 0.45 + 0.55 * min(1.0, (top - z) / 0.6)        # pinched at the heading, full below
                 return sd * d / 2 * math.sin(2 * math.pi * u) * taper
         return 0.0
+    fa_ = p.get('fan_anchor', 0.5) * span               # the folds fan out toward the hem, about this point (0 the y0 edge, 1 the y1)
+    def fy(yy, z):
+        return fa_ + (yy - fa_) * (1 + fan * (top - z) / top)
     nu, nv = 220, 48
     bm = bmesh.new(); uvl = bm.loops.layers.uv.new(); grid = []
     for j in range(nv + 1):
@@ -2001,11 +2056,22 @@ def sheer(bpy, name, p, kit):
         row = []
         for i in range(nu + 1):
             yy = span * i / nu
-            row.append(bm.verts.new((x0 + disp(yy, z), ya + yy, z)))
+            row.append(bm.verts.new((x0 + disp(yy, z), ya + fy(yy, z), z)))
         grid.append(row)
     # the break: the hem turns out onto the boards toward the room by `brk`
-    hem = [bm.verts.new((v.co.x + sd * brk, v.co.y, 0.0006)) for v in grid[-1]]
-    grid.append(hem)
+    if isinstance(brk, (list, tuple)):                   # the cloth's last 4 cm curve onto the boards, unevenly
+        base = grid[-1]; zb_ = 0.0006
+        for f_ in (0.45, 0.8, 1.0):
+            sx_ = p.get('stop_x')                        # the break stops short of a rug's edge (sd 1: x <= stop_x)
+            def bx_(v, i):
+                x_ = v.co.x + sd * brk_at(span * i / nu) * f_
+                return min(x_, max(v.co.x, sx_)) if (sx_ is not None and sd > 0) else x_
+            grid.append([bm.verts.new((bx_(v, i), v.co.y, zb_ + 0.012 * (1 - f_) ** 1.5)) for i, v in enumerate(base)])
+        for v in base:                                   # the last fall row lifts a little: the cloth bends, not folds
+            v.co.z = 0.012
+    else:
+        hem = [bm.verts.new((v.co.x + sd * brk, v.co.y, 0.0006)) for v in grid[-1]]
+        grid.append(hem)
     for j in range(len(grid) - 1):
         for i in range(nu):
             f = bm.faces.new([grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]])
@@ -2019,9 +2085,41 @@ def sheer(bpy, name, p, kit):
     tr = nt.nodes.new('ShaderNodeBsdfTranslucent'); tr.inputs['Color'].default_value = (*_lin(p.get('color', '#ECE4D4')), 1)
     mx = nt.nodes.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = p.get('translucent', 0.45)
     nt.links.new(b.outputs['BSDF'], mx.inputs[1]); nt.links.new(tr.outputs['BSDF'], mx.inputs[2]); nt.links.new(mx.outputs['Shader'], out.inputs['Surface'])
+    if p.get('slub'):                                    # linen slubs: short thick weft runs, a bump chained after the weave's
+        tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (6.0, 160.0, 1.0)
+        nz_ = nt.nodes.new('ShaderNodeTexNoise'); nz_.inputs['Scale'].default_value = 3.0; nz_.inputs['Detail'].default_value = 3.0
+        cr_ = nt.nodes.new('ShaderNodeMapRange'); cr_.inputs['From Min'].default_value = 0.58; cr_.inputs['From Max'].default_value = 0.75
+        bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.6; bp.inputs['Distance'].default_value = 0.0006
+        nt.links.new(tc.outputs['UV'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], nz_.inputs['Vector'])
+        nt.links.new(nz_.outputs['Fac'], cr_.inputs['Value']); nt.links.new(cr_.outputs['Result'], bp.inputs['Height'])
+        old = b.inputs['Normal'].links[0].from_socket if b.inputs['Normal'].is_linked else None
+        if old is not None:
+            nt.links.new(old, bp.inputs['Normal'])
+        nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
     o = obj(bpy, name, bm, m)
     sol = o.modifiers.new('cloth', 'SOLIDIFY'); sol.thickness = 0.0008; sol.offset = 0.0
-    return [o]
+    objs_ = [o]
+    if p.get('rings'):                                   # a ring at each pinch, hanging on the rod above, its foot on the heading
+        rz_ = p['rings']; rb = bmesh.new()
+        for a_, b_, d_ in folds:
+            yy = fy(a_, top)
+            R_, r_ = 0.0135, 0.0018                      # its inside 11.7 mm, clear of the 16 mm rod's corners (11.3)
+            r2 = _torus(rb, R_, r_, 24, 8)
+            zc_ = rz_ + 0.008 + 0.0003 - math.sqrt((R_ - r_) ** 2 - 0.008 ** 2)   # hung on the square rod's two top corners
+            bmesh.ops.transform(rb, matrix=Matrix.Translation(Vector((x0, ya + yy, zc_))) @ Matrix.Rotation(math.pi / 2, 4, 'X'), verts=r2)
+        objs_.append(obj(bpy, name + '-rings', rb, mat(bpy, name + '-rings', '#2A2622', 0.4, metal=0.6)))
+    return objs_
+
+
+def _torus(bm, R, r, nu, nv):
+    """A torus in the xy plane round the origin; returns its verts."""
+    vs = [[bm.verts.new(((R + r * math.cos(2 * math.pi * j / nv)) * math.cos(2 * math.pi * i / nu),
+                         (R + r * math.cos(2 * math.pi * j / nv)) * math.sin(2 * math.pi * i / nu), r * math.sin(2 * math.pi * j / nv)))
+           for j in range(nv)] for i in range(nu)]
+    for i in range(nu):
+        for j in range(nv):
+            bm.faces.new([vs[i][j], vs[(i + 1) % nu][j], vs[(i + 1) % nu][(j + 1) % nv], vs[i][(j + 1) % nv]])
+    return [v for row in vs for v in row]
 
 
 def textile_panel(bpy, name, p, kit):

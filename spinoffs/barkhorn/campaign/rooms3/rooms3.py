@@ -132,7 +132,8 @@ SOFA = (0.55, -1.05)
 TABLE = (0.35, 0.05)
 # editorial: one large cream wool rug under the sofa, the table, the chair and the credenza's front, 8 mm thick and flat;
 # 5 mm short of the radiator's feet (x -2.13), 9 cm short of the Tropos' fronts (y 2.12)
-RUG_X, RUG_Y, RUG_TOP = (-2.1015, 1.75), (-1.88, 1.536), 0.0005 + 0.008   # (clash audit) 5 mm short of the radiator's feet
+RUG_T = float(os.environ.get('RUG_T', '0.022'))     # (W2 final critic, fix 7) a 22 mm pile, was 8 mm
+RUG_X, RUG_Y, RUG_TOP = (-2.0915, 1.75), (-1.88, 1.536), 0.0005 + RUG_T   # (clash audit) 5 mm short of the radiator's feet  (W2 fix 7: 1 cm in, clear of the sheers)
 # (round 7, W1-17) the credenza wholly on the boards; (7b, W1-04) the rug's far edge 25 cm further back, a band of
 # oak between it and the plinth
 # (x -2.1065 since it came off the skirting) and its fringe (4.4 cm) 5 mm short of the right Tropos' foot (y 2.0256)
@@ -143,8 +144,10 @@ FLOOR_LAMP = (1.78, -1.42)                              # the pleated floor lamp
 FRONT_LAMP = (-2.02, 1.25)                              # the critic: a floor lamp left of the left speaker, low light on the fronts
 # (7b, W1-03, the coordinator's (3)) the chair and the Hemisphere serve W2 alone: in front of the window facing the speakers, out of
 # W1's frame; in W2 the dome hangs over the window's glass, 30+ px clear of its edges, the sheers' edges and the tree's crown
-CHAIR_W, CHAIR_RZ = tuple(json.loads(os.environ.get('CHAIR_W', '[-1.72, 0.175]'))), float(os.environ.get('CHAIR_RZ', 170.0))
-HEMI_O = float(os.environ.get('HEMI_O', 0.20))                 # the dome 20 cm along the chair's facing; (7b sheet) centred in the
+# (W2 final critic, fix 1) the chair on the plant side, turned 45: the dome off the glass (its image at u ~570, left of 588);
+# 6 cm further in than the test so its feet stay 5 cm inside the rug's rolled edge
+CHAIR_W, CHAIR_RZ = tuple(json.loads(os.environ.get('CHAIR_W', '[-1.59, -0.10]'))), float(os.environ.get('CHAIR_RZ', 45.0))
+HEMI_O = float(os.environ.get('HEMI_O', 0.25))                 # the dome 20 cm along the chair's facing; (7b sheet) centred in the
 #   left lower pane (the panes are ~85 px wide in W2, so ~22 px clear of the frame and the mullion each side, not 30)   # (round 7, the rests-on audit) 20 cm forward, wholly on the rug (it ends at y 1.786); (14:19) 15 cm
 # toward the room, so the Hemisphere over its front half hangs clear of the room's corner in W1
 #                 # editorial: the oak lounge chair in the window/hero-wall corner (its
@@ -417,7 +420,8 @@ def speakers_room():
     # (10:08, the coordinator: stretched to 3.9 m its lattice read as tape or cables; now drawn at this rug's own size,
     # make_textures.beni_w: lozenges ~42 cm, lines 2-3 cm, wobbling and broken, ragged in a tufted pile, bump raised)
     P += [ext('rug', image='rug-beni-w', size=[RUG_X[1] - RUG_X[0], RUG_Y[1] - RUG_Y[0]], position=[sum(RUG_X) / 2, sum(RUG_Y) / 2],
-              rotate=0, t=0.008, ripple=0.0, seed=5, fringe=0.04, bump=0.8)]
+              rotate=0, t=RUG_T, ripple=0.0, seed=5, fringe=0.04, bump=0.8,
+              pile={'cell': 0.006, 'sink': 0.004, 'undul': 0.0015, 'edge': 0.035, 'low': 0.40, 'wobble': 0.005})]
     # editorial: the low cream boucle sofa (A), three soft modules; three linen cushions leaning on its low back, one
     # crushed; a wool throw over the left back
     sx, sy = SOFA; E_ = SOFA_E
@@ -526,8 +530,10 @@ def speakers_room():
           # editorial: linen sheers to the floor, fuller (12 folds), on a slim rod just above them
           # (round 7b, W2-02: 12 regular 3 cm folds read as a vertical blind) real sheers: irregular 8-15 cm folds, 6-10 cm
           # deep, pinched at the heading, 2.2x fullness, a 1.5 cm break on the boards, sheer
-          ext('sheer', x=X0 + 0.09, y0=WINDOW['along'] - 0.78 - 0.275, y1=WINDOW['along'] - 0.78 + 0.275, top=2.86, seed=21, fullness=2.2),
-          ext('sheer', x=X0 + 0.09, y0=WINDOW['along'] + 0.78 - 0.275, y1=WINDOW['along'] + 0.78 + 0.275, top=2.86, seed=22, fullness=2.2)]
+          ext('sheer', x=X0 + 0.09, y0=WINDOW['along'] - 0.78 - 0.275, y1=WINDOW['along'] - 0.78 + 0.275, top=2.8585, seed=21, fullness=2.2,     # its top 1.5 mm lower: the rings' feet
+                  v2=True, fan=0.20, fan_anchor=1.0, heading=0.07, slub=True, rings=2.86 + 0.015, stop_x=RUG_X[0] - 0.009, **{'break': [0.02, 0.04]}),
+          ext('sheer', x=X0 + 0.09, y0=WINDOW['along'] + 0.78 - 0.275, y1=WINDOW['along'] + 0.78 + 0.275, top=2.8585, seed=22, fullness=2.2,     # its top 1.5 mm lower: the rings' feet
+                  v2=True, fan=0.20, fan_anchor=0.0, heading=0.07, slub=True, rings=2.86 + 0.015, stop_x=RUG_X[0] - 0.009, **{'break': [0.02, 0.04]})]
     P += rod('left', X0 + 0.09, WINDOW['along'] - 0.78 - 0.33, WINDOW['along'] + 0.78 + 0.33, 2.86)
     P.append(ext('floor_finish', match='oak_wood_planks', floor_lin=0.09, coat=0.25, coat_rough=0.4))   # a soft satin
     s['sky'] = dict(SKY_BLUE)
