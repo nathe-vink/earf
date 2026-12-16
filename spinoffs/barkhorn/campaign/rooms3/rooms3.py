@@ -480,7 +480,7 @@ def speakers_room():
                                # stood on the table top inside the two books (their top at z 0.6347), which buried the LED
                                # well. It now stands on the books, centred on the top one's measured extent, 0.5 mm up)
                                ('ice', lx - 0.045, ly - 0.057, SIDE_TOP + RUG_TOP + 0.0005 + BOOKS2_H + 0.0005, 0.0),
-                               ('acid', tx - 0.34, ty - 0.10, T + 0.0005, 0.0)])]          # (06:25) a golden accent; (7b sheet, W1 preview) 18 cm nearer W1's camera in all, 4 cm left of the bowl, its top under W1's bottom edge
+                               ('acid', tx + 0.40, ty - 0.14, T + 0.0005, 0.0)])]          # (06:25) a golden accent; (W1 final critic, fix 1) at the table's right end: from its old place its light, through the turned right cabinet's acrylic, made the white disc inside it (Acid-only tests); nearer W1's camera, its top under W1's bottom edge
     P += cables(cy, top)
     s['set']['props'] = P
     W_ = LM_W
@@ -493,7 +493,7 @@ def speakers_room():
         P.append(ext('uplight', position=[cx_, Y1 - 0.09, 0.0]))
         # (W1 final critic, fix 1: the right can's bare bulb lit the turned cabinet's inside, a white disc through the red
         # acrylic) a real uplight's snoot: a spot, its cone up the wall and tilted toward it, nothing thrown into the cabinet
-        UPL = os.environ.get('UPLIGHT', 'spot')
+        UPL = os.environ.get('UPLIGHT', 'point')   # (fix 1 tests: the hot spot came from the Acid Core, not the can; the snoot darkened the room 17 L*)
         if UPL == 'point':
             s['lights'][f'uplight-{"l" if sx_ < 0 else "r"}'] = {'type': 'point', 'position': [cx_, Y1 - 0.09, 0.10],
                                                                  'power_w': round(300 * W_, 4), 'color': 2700, 'radius_m': 0.03}
