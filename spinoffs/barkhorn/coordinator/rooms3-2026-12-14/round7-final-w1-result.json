@@ -1,0 +1,402 @@
+{
+ "frame": "W1",
+ "critic": {
+  "findings": [
+   {
+    "id": "F1",
+    "box": [
+     768,
+     393,
+     805,
+     430
+    ],
+    "kind": "physics",
+    "severity": "blocker",
+    "what": "Right Tropos: a near-white glowing disc (peak RGB 244,240,221) sits inside the cabinet just above the woofer's top-right edge. You see it through the red acrylic. The left speaker shows nothing in the same zone (max G 81 against 240 on the right), and the previous W1 (e40) had nothing there, so this is a regression. It is the hidden right can's hot spot, now landing on the speaker's insides or on the wall above the woofer instead of behind it.",
+    "why_it_hurts": "It is exactly the 'light-inside-the-speaker look' the critics ruled out. It gives away a hidden fixture (house rule: nothing hidden stands in frame) and makes the pair mismatch on the hero product. It is visible even at 480 px thumbnail size.",
+    "honest_fix": "Re-aim the right can to match the left, so its hot spot lands behind the woofer magnet: tilt it toward the wall or drop the spot about 25-30 cm. A honeycomb louvre or snoot on the can is real hardware and also works. Check with a region render of about x 690-960, y 280-580. The same change probably cures F4 and may cure F7."
+   },
+   {
+    "id": "F2",
+    "box": [
+     493,
+     423,
+     594,
+     470
+    ],
+    "kind": "product",
+    "severity": "major",
+    "what": "The Mantle still reads as a dark lump, and the pale cover the critics asked for behind it never went in. The bay behind it (x 524-590, y 377-437) holds the same dark olive cover as in e40. The deck top is L* 12.8 against that cover's L* 14. The 25 mm deck edge is L* 4.6 and the lower box L* 3.4. Only a thin red rim and the pale record label read.",
+    "why_it_hurts": "One of the four products cannot be read as red acrylic, or even as a distinct object. This earlier ask is still unmet.",
+    "honest_fix": "Replace the olive cover with a pale sleeve (off-white or light grey, L* 60 or more at this exposure) standing straight behind the deck. Make it the 'now playing' sleeve of the record on the platter, which also adds a lived-in touch. Optionally turn the Mantle 5-10 degrees further toward the Ember so its front-left deck edge catches the red light."
+   },
+   {
+    "id": "F3",
+    "box": [
+     346,
+     451,
+     372,
+     461
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "The VU meters glow cold and bright. Both windows measure L* 89, a* -1, b* -3 (bluish white), brighter than the brushed face around them (L* 66). They are the coldest bright thing in a 2700 K room, and no needle or scale is visible.",
+    "why_it_hurts": "They read as two LCD screens, not warm vintage meters. The critics asked for 'warm and dim', and this is the opposite.",
+    "honest_fix": "Make the meter backlight a warm incandescent colour (about 2200-2400 K) at roughly a quarter of its current strength, so the faces sit near L* 55-65 with b* +25 to +35. Add a cream printed scale, a black needle and a slightly glossy glass front."
+   },
+   {
+    "id": "F4",
+    "box": [
+     930,
+     125,
+     960,
+     550
+    ],
+    "kind": "staging",
+    "severity": "major",
+    "what": "The money tree throws enlarged shadows up the right side wall and touches the frame edge. Soft leaf shadows two to three times leaf size climb to the picture rail (x 932-960, y 125-345, about 10-15 L* dark). An enlarged, raised pot shadow sits at x 940-960, y 428-548 (L* 28-48 against 73-80 just above). Leaves cross the right frame edge at x 944-960, y 300-372. The shadows fall above the plant and forward of it, so the source is low and behind: almost certainly the right can's spill (the same can as F1).",
+    "why_it_hurts": "The critics' 'no enlarged pot shadow on the wall' is not met. Dark half-shapes cut by the frame edge are edge intruders and read as a ghost plant at the edge.",
+    "honest_fix": "Use the F1 can fix (re-aim plus honeycomb louvre). Also, or instead, move the tree about 15-20 cm toward the camera, out of the spill, and rotate it so no leaf passes x 950. Keep it at least 25 px clear of the right speaker. Check in the same region render."
+   },
+   {
+    "id": "F5",
+    "box": [
+     421,
+     16,
+     460,
+     33
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "A crisp, leaf-shaped dark smear floats on the clean upper wall about 40 px right of the fern, 8 L* darker than the wall around it. It is not noise: it is the shadow of the fern's tallest right-hand frond tip from the out-of-frame source on the left, with the same offset as the vase's shadow. The thin stem's shadow washes out, so the tip lands as an island. It is the strongest blotch on any wall at viewing size.",
+    "why_it_hurts": "Top centre, right where the eye goes, it reads as a stain or a bug on the wall. That is exactly the owner's 'that blotchy isn't normal'.",
+    "honest_fix": "Turn the fern pot about 45 degrees, or trim or lower that one frond, so its shadow joins the fern's main shadow mass (x 373-393, y 33-83) instead of landing alone on bare wall."
+   },
+   {
+    "id": "F6",
+    "box": [
+     605,
+     296,
+     681,
+     373
+    ],
+    "kind": "staging",
+    "severity": "major",
+    "what": "The row-3 right bay, beside the painting at eye level, now holds only 3-4 records lying flat on its floor and is about 85% bare walnut. It was full of records in e40, and the mirrored left bay is packed. Top bay 4 (x 523-602, y 140-210) also reads empty, holding one tiny dark object.",
+    "why_it_hurts": "The owner asked today to 'fill the shelf spots with records', and a new empty hole has appeared next to the art.",
+    "honest_fix": "Stand 60-80 LPs in the row-3 bay with mixed spines and a slight lean (keep the flat stack on top if wanted). Put a short stack of LPs or books laid flat in top bay 4."
+   },
+   {
+    "id": "F7",
+    "box": [
+     712,
+     412,
+     812,
+     514
+    ],
+    "kind": "product",
+    "severity": "major",
+    "what": "The two Tropos woofers do not match. The right surround reads olive green (about RGB 36,41,26; 160 px with G greater than R, against 8 px on the left) and its dust cap nearly disappears. The left woofer is charcoal with a visible dust cap, as in the product photo. The right pod's driver glint is also greenish, and a few blue specks sit at x 774-784, y 498-513.",
+    "why_it_hurts": "A matched pair that differs reads as an error on the hero product, and the green ring is visible at 1x.",
+    "honest_fix": "First confirm both woofers use the same material or instance. If they do, the green is a reflection of an out-of-frame source in a glossy surround (probably the Acid Core or the right can). Raise the surround roughness to a satin rubber (about 0.45) and re-check after the F1 re-aim. If the blue specks persist at 4096 samples, they are caustic fireflies that the satin surround will also calm."
+   },
+   {
+    "id": "F8",
+    "box": [
+     383,
+     230,
+     579,
+     358
+    ],
+    "kind": "staging",
+    "severity": "major",
+    "what": "The central painting is a 16:10 canvas hung floating dead centre, about 6 cm above the bay floor, with equal margins and a thin dark bezel-like frame. It sits in a recessed bay flanked by speakers, with the amp and turntable below. Its L* 33 matches the walnut around it. At 960 px it reads as a painting; at thumbnail or phone size it reads as a TV in a media wall.",
+    "why_it_hurts": "The critics' 'not reading as a monitor' check is borderline. The classic media-wall layout primes 'TV' before the viewer looks at the content.",
+    "honest_fix": "Stand it on the bay floor, leaning back about 5 degrees so it casts a contact shadow on the shelf, about 10 cm off centre. Show raw linen edges, or use a pale oak float frame instead of the dark frame, like the yellow canvas in living-02. The Ember's light from below will then catch the knife ridges."
+   },
+   {
+    "id": "F9",
+    "box": [
+     290,
+     519,
+     369,
+     600
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The leaning green keyhole sleeve is the loudest thing in frame that is not a product: saturated kelly green (a* -33.5) on cream. It is perfectly flat, with no print texture, ring wear or sheen.",
+    "why_it_hurts": "It pulls the eye to the bottom-left corner, away from the Cores, and reads as a vector graphic pasted in. That will be more obvious at 1600 px.",
+    "honest_fix": "Swap it for a cover with a muted palette or a photograph, and no circle. Give it paper texture, slight ring wear and a soft satin sheen."
+   },
+   {
+    "id": "F10",
+    "box": [
+     533,
+     488,
+     640,
+     562
+    ],
+    "kind": "repetition",
+    "severity": "minor",
+    "what": "Three covers are built on a circle in a square: the white-disc sleeve in the credenza bay (this box), the green keyhole sleeve (290,519,369,600) and the grey square with a ghost circle in top bay 3 (449,157,512,209). They sit next to two glowing balls and two woofers. The white disc (L* 58) reads as a third ball at a glance.",
+    "why_it_hurts": "The owner flagged repeated art today, and the motif feels like the same thing again.",
+    "honest_fix": "Replace the white-disc sleeve, the green one, or both, with covers that have no circle."
+   },
+   {
+    "id": "F11",
+    "box": [
+     295,
+     235,
+     343,
+     284
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "In the Haze bay, a tall pale triangle at the left and a pale 'house' shape behind the ball read as cut-out paper shapes. They are probably the lit, blank faces of the end sleeves of the record stacks.",
+    "why_it_hurts": "They are odd graphic shapes right beside the product, and the viewer asks 'what is that?'.",
+    "honest_fix": "Give the end sleeves printed covers and visible edges, or turn them spine-out so no blank lit face shows."
+   },
+   {
+    "id": "F12",
+    "box": [
+     449,
+     157,
+     512,
+     209
+    ],
+    "kind": "staging",
+    "severity": "minor",
+    "what": "The sage-grey square with a faint circular outline in top bay 3 is ambiguous. It reads as much like a smoked-glass panel or a small screen as a record sleeve.",
+    "why_it_hurts": "It is a second, smaller near-monitor shape directly above the painting.",
+    "honest_fix": "Replace it with something legible: books laid flat with a small object on top, or a sleeve with a clear image."
+   },
+   {
+    "id": "F13",
+    "box": [
+     442,
+     378,
+     521,
+     447
+    ],
+    "kind": "staging",
+    "severity": "minor",
+    "what": "The 'records' that now fill the bay behind the Ember are 7 plain slabs, each 40-80 mm thick, with gaps between them and no spine detail.",
+    "why_it_hurts": "Next to bays of thin LP spines they read as boxes or books, and the owner asked for records in the glowing spots.",
+    "honest_fix": "Use thin LP spines, or mix in at most two box sets with about 30 LPs."
+   },
+   {
+    "id": "F14",
+    "box": [
+     0,
+     556,
+     960,
+     614
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The floor reads terracotta, not oatmeal oak: L* 29-36, a* 21-33, b* 22-28. The rug beside it, under the same light, reads cream (a* 5.5, b* 11), so the cause is the floor material's own colour, not the light.",
+    "why_it_hurts": "The red products (Tropos, Ember pool, Mantle) and the pink walls lose separation in the lower third.",
+    "honest_fix": "Lower the floor material's base saturation by about 35% and raise its value by about 25% so it reads as pale oatmeal oak."
+   },
+   {
+    "id": "F15",
+    "box": [
+     0,
+     380,
+     120,
+     640
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "With the chair gone, the left 120 px is plain wall and floor, and the rug is a bare 27 px strip with nothing on it. The frame reads as a catalogue elevation more than a room. The references get their depth from a foreground layer.",
+    "why_it_hurts": "It keeps the frame below the references' editorial depth and makes it feel less lived in.",
+    "honest_fix": "Add one lived-in cue at the foot of the left wall: a short stack of LPs with an open sleeve on the floor or rug at x 20-110, at least 25 px clear of the left speaker. Or keep it as a deliberate elevation."
+   },
+   {
+    "id": "F16",
+    "box": [
+     688,
+     290,
+     701,
+     570
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The right speaker crowds the built-in: the bright wall slit between them is 10 px wide, against 21 px on the left. The right speaker sits about 6 cm nearer the centre.",
+    "why_it_hurts": "In a symmetric frame it reads as a near-tangent and an imbalance.",
+    "honest_fix": "Move the right speaker about 3 cm outward and the left about 3 cm inward so both gaps read about 15 px. Keep at least 20 px between the right speaker and the tree."
+   },
+   {
+    "id": "F17",
+    "box": [
+     853,
+     283,
+     960,
+     572
+    ],
+    "kind": "repetition",
+    "severity": "minor",
+    "what": "K1 also has a money tree with the same leaf, a cream rug with dark lattice lines and a vase of twigs. W2 was not seen.",
+    "why_it_hurts": "The owner noticed reuse across frames today. The same plant kit in two of four images invites 'that again'.",
+    "honest_fix": "Change W1's species, for example an olive tree or a rubber plant in the same stone planter. Check that W2 does not reuse the green or white-disc sleeves or this plant."
+   },
+   {
+    "id": "F18",
+    "box": [
+     568,
+     38,
+     602,
+     113
+    ],
+    "kind": "staging",
+    "severity": "minor",
+    "what": "The white vase holds a single thin forked twig (e40 had a full bunch).",
+    "why_it_hurts": "It reads unfinished rather than chosen.",
+    "honest_fix": "Use 3-5 branches of varied height."
+   },
+   {
+    "id": "F19",
+    "box": [
+     282,
+     487,
+     313,
+     534
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The bottom-left bay holds a featureless off-white block with no edges, print or texture.",
+    "why_it_hurts": "It reads as a CG placeholder beside the already loud sleeve.",
+    "honest_fix": "Give it a printed side, like a record-store box, or swap it for a wooden crate of LPs."
+   },
+   {
+    "id": "F20",
+    "box": [
+     380,
+     0,
+     700,
+     110
+    ],
+    "kind": "noise",
+    "severity": "minor",
+    "what": "This is the known render noise: soft colour mottling on the upper wall above the built-in. Band-passed lightness swings stay at or under 2.4 L*, well below the F5 shadow and the vase shadow, and it is barely visible at viewing size. Nothing else on the walls is noise; the other blotches are real shadows (F4, F5).",
+    "why_it_hurts": "It is only faintly visible now and falls with more samples.",
+    "honest_fix": "Nothing beyond the 4096-sample finals (about 0.7 times the current amplitude)."
+   }
+  ],
+  "owner_notes_check": "'Architectural Digest / editorial, lived in but designed': partly met. The symmetric elevation is calm and the record wall is believable. But the empty row-3 bay (F6), the bare left and foreground (F15) and the loud green sleeve (F9) read unfinished, not editorial.\n'Use different color cores': met. Ember (red) is on the credenza and Haze (violet) is upper left; the peeking Acid is already being moved.\n'Hemisphere in a corner above the chair; replace any lamp with a core': not applicable here, since the chair and Hemisphere moved to W2. There are no non-Core lamps in frame, and the hidden cans are fixtures the owner knows about.\n'The light ... is not the primary light source, which looks bad': no chair here, but the right Tropos now shows a light inside it (F1), the same kind of light that does not explain itself.\n'Same wall art in multiple places': W1's painting is its own. But the circle-in-square sleeve motif appears 3 times (F10), and the money tree, lattice rug and twig vase also appear in K1 (F17).\n'That blotchy isn't normal': the one blotch visible at viewing size is the detached fern-frond shadow on the upper wall (F5). It is a real shadow, not noise, but it reads as a stain. The noise itself is faint (F20).\n'Fill the shelf spots with records': the Haze bay is done (records both sides). The Ember bay is filled with thick blocks that do not read as records (F13). The row-3 right bay is newly empty and top bay 4 is empty (F6).\n'What's technically possible trumps what looks cool': respected. All light sources are real, and the cans are honest fixtures.\n'Something doing a bad job at looking real is the worst case': failed by the right Tropos hot spot (F1), the cold LCD-looking VU meters (F3) and the Mantle lump (F2).",
+  "products_check": "EMBER Core: good. The ball clips white, it throws a decided red pool on the credenza top and the record spines, and the base reads as dark tinted acrylic with a glowing rim, matching core-ember-live.jpg. At this exposure 29% of the pool's pixels have red at 250 or above.\nHAZE Core: good. The bay glows violet and the ball sits on the front lip with records both sides. The pale triangles beside it are odd (F11).\nTROPOS left: good. Whole and clear, 21 px from the built-in. Woofer, dust cap, ports, terminal plate and pod match the product photo.\nTROPOS right: fails. It is whole, and clear of the tree by 29 px, but shows a hot spot inside the cabinet (F1) and an olive-green surround with a lost dust cap (F7). It is only 10 px from the built-in (F16).\nMANTLE: fails. It still reads as a dark lump (deck L* 12.8 against an L* 14 backdrop), and the pale cover asked for was not added (F2).\nHEMISPHERE: not in frame, moved to W2 on purpose.\nACID: the arc peeking at the bottom edge is known and being moved.\nEarlier critics' checklist: Tropos whole and clear, yes. Cans' hot spots behind the woofers: no on the right (F1). Tangents at top and bottom: OK. The cornice is out of frame; the picture rail lines up with the built-in's top row, which reads as deliberate; the rug's far edge is 25 px below the plinth. Money tree clear of the speaker, yes, but enlarged pot and leaf shadows remain (F4). VU meters warm and dim: no (F3). Bay-3 piece not reading as a monitor: borderline (F8, F12). Vertical walnut grain on the stiles: yes. Mantle deck reads red: no (F2).",
+  "exposure": "Keep +0.9 (absolute 5.6, median L* 46.9). The walls sit mid-tone (L* 47-63, brighter on the left from the out-of-frame source), and only the Core balls and the inner Ember pool clip.\n+0.6 would keep the Ember pool from clipping (3% of pool pixels at red 250 or above, against 29% now). But it sinks the already-dark Mantle and walnut further, and the gain is small.\n+1.2 flattens the walls, clips half the pool (52%) and weakens the Cores as light sources.\nExposure is not the problem in this frame. Fixing F1-F3 matters far more than the rung.",
+  "send_to_owner": "No. First fix the cheap scene problems, then re-preview. Region renders can check each one.\n1. Re-aim the right can, or fit it with a honeycomb louvre, so its hot spot hides behind the woofer like the left one (F1). This probably also removes the enlarged money-tree shadows (F4) and may fix the green surround (F7); if not, give the surround a satin finish.\n2. Put a pale 'now playing' sleeve behind the Mantle (F2).\n3. Make the VU backlight warm (about 2200-2400 K) and dim, and add a needle and scale (F3).\n4. Fill the row-3 right bay with records, and top bay 4 (F6).\n5. Turn or trim the fern so its top frond's shadow does not float on the wall (F5).\n6. If at all possible, stand the painting on the bay floor without the dark frame (F8).\nThe minor items are cheap and worth doing before the 1.5-day finals.",
+  "overall": "Close, but not ready. The frame is a calm, believable frontal elevation. The record wall convinces, the Ember and Haze light is decided and honest, both Tropos are whole and clear, and the wall noise is already faint. What stops it is a set of small, checkable faults the owner or a careful editor will catch:\n- The right Tropos now shows the hidden can's hot spot inside the cabinet. This is a regression from e40, visible even at thumbnail size, and the one blocker.\n- The Mantle is still a dark lump because the pale cover was never added.\n- The VU meters glow cold LCD-white instead of warm and dim.\n- The money tree throws enlarged leaf and pot shadows up the right wall and is cut by the frame edge.\n- A detached fern-frond shadow reads as a stain at the top of the wall. That is the 'blotchy' the owner objects to; it is a real shadow, not noise.\n- The row-3 bay beside the painting is newly empty, against the owner's 'fill the shelf spots'.\n- The two woofers do not match.\n- The centred, floating, dark-framed painting still flirts with a TV reading at small sizes.\nBeyond those, the frame needs a calmer sleeve palette with fewer circles, a paler oak floor so the red products separate, and one lived-in foreground cue on the bare left to reach the references' league. Nearly every fix is a re-aim, a swap or a move, verifiable with region renders before the finals."
+ },
+ "skeptic": {
+  "verdicts": [
+   {
+    "id": "F1",
+    "verdict": "confirmed",
+    "reason": "This holds, and it is the worst thing in the frame. The box peaks at RGB 252,240,221 (L* 95). The same spot on the left speaker peaks at 216,82,81 (L* 53), and the same box in e40 at L* 48. At 1x it reads as a second bulb inside the hero product, and it is still a white dot at 320 px. It was already there in e51 (peak 251,238,220), so it got past one review: check the re-aim with the region render the critic proposes. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/rspk_e51_vs_e53.png"
+   },
+   {
+    "id": "F2",
+    "verdict": "confirmed",
+    "reason": "This holds. The bay behind the deck is L* 17.5 (5-95%: 12-22) and holds the same dark cover as in e40. The deck rows (y 441-465) average L* 4-9. Only the rim glint on the Ember side and the label read, so the Mantle reads as a black turntable, not red acrylic. The earlier ask for a pale cover is unmet. A pale 'now playing' sleeve is an honest, cheap fix. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/mantle.png"
+   },
+   {
+    "id": "F3",
+    "verdict": "confirmed",
+    "reason": "This holds. Both windows are a flat L* 88.8, a* -1.3, b* -3.2 (RGB 217,224,229), with no needle or scale. Every other surface in the room is warm (walls b* +12 to +20). At 1x and 2x they read as two small white screens. The earlier ask was warm and dim; these are cold and bright. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/amp.png"
+   },
+   {
+    "id": "F4",
+    "verdict": "confirmed",
+    "reason": "This holds. On the right side wall the leaf shapes are 8-15 L* darker (x 944-959, y 160-280). Beside the pot the wall drops to L* 27-50, against 78-82 just above, and the dark area starts about 30 px above the pot rim, so it is an enlarged, raised pot shadow. The physics is right for the low spill of the right can, but it misses the earlier 'no enlarged pot shadow' ask. Half-shapes cut by the frame edge read as a ghost plant. The leaves crossing the edge are fine on their own. The owner's last sheet had a large soft leaf shadow on the wall in the lamp close-up, so 'that blotchy' may mean exactly this. Check it in the same region render as F1. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/rightwall_3x.png"
+   },
+   {
+    "id": "F5",
+    "verdict": "confirmed",
+    "reason": "This holds. There is a distinct dark streak at x 422-455, y 22-29: its minimum is L* 41.8 against about 49.6 around it (about 8 L*). That is roughly ten times the wall's mid-scale noise (std about 0.5), so it is a shadow island, not noise. It is visible at 1x at top centre. Turning the fern is cheap and honest. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/fern_shadow.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/topband_stretch.png"
+   },
+   {
+    "id": "F6",
+    "verdict": "confirmed",
+    "reason": "This holds for the row-3 bay. It was full in e51 (this round's earlier W1) as well as in e40. Now it is bare walnut with a flat stack of 3-4 LPs. This is a regression from this round, probably from moving records into the glowing bays. It leaves a hole at eye level beside the painting on the day the owner asked for records. The top bay 4 part does not hold: that bay is unchanged since e51 and matches the brief's 'a few objects in the top bays'. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/bayr3_e51_vs_e53.png"
+   },
+   {
+    "id": "F7",
+    "verdict": "confirmed",
+    "reason": "This holds. In the right woofer box, 298 px have G greater than R, averaging RGB 37,41,26 (olive), against 11 neutral px on the left. e40 had none on either side; e51 already had 193. The ring is visible at 1x, and the dust cap disappears. The blue speck at about (777,503) is only 3 px. Checking the material and instance first, then trying a satin surround, is the right order. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/woofers_L_R_e40R.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/rspk_e51_vs_e53.png"
+   },
+   {
+    "id": "F8",
+    "verdict": "refuted",
+    "reason": "At 960 and 480 px it reads as a framed painting: a visible wood frame, knife texture and earthy blocks. Its mean L* of 33 matches the walnut; a screen would be near-black when off or bright when on. At 320 px it is ambiguous at most. The art is accepted, and leaning it is an optional styling move, not a fix."
+   },
+   {
+    "id": "F9",
+    "verdict": "refuted",
+    "reason": "The green keyhole sleeve is in the 15 Dec sheet the owner commented on (e42/owner/previews-1-3.jpg), and the owner said nothing about it. A bold graphic sleeve leaning on furniture is an ordinary lived-in touch. Flat ink is what a printed sleeve looks like at this size; the green varies by only L* std 0.9, which is the lighting falloff. This is taste, not a defect."
+   },
+   {
+    "id": "F10",
+    "verdict": "refuted",
+    "reason": "These are three different designs. The owner's complaint was about the same artwork used in several places, not about a motif. The white disc is matte (L* 59 at most) and cannot be mistaken for a lit Core next to the clipped Ember, which throws light."
+   },
+   {
+    "id": "F11",
+    "verdict": "confirmed",
+    "reason": "The shapes are odd, but the critic has the cause and the severity wrong. At 6x, e51 and e53 side by side show that the 'house' is the purple sleeve with a pale triangle that stood behind the Haze in e40 and e51. Its apex is at about (331,244) in both. In e53 the new right-hand records cut it off at x 340; in e51 it reached x 351. It is not an end sleeve. So the cubby the owner pointed at still shows its graphic. Rank this major and take the sleeve out. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/haze_e51_vs_e53.png"
+   },
+   {
+    "id": "F12",
+    "verdict": "refuted",
+    "reason": "It is a matte mid-tone square (L* about 26, a* 9, b* 13) with a faint circle and a lit top edge, and it reads as a sleeve or print standing in the bay. A screen would be glossy near-black or emissive. No change needed."
+   },
+   {
+    "id": "F13",
+    "verdict": "confirmed",
+    "reason": "This holds. In e51 this bay held the glowing pink panel. In e53 it holds 7 slabs, each 8-12 px wide (about 4-6 cm), with gaps between them and no spine detail. Next to the 2-3 px LP spines in the neighbouring bays they read as hardbacks or blocks. This is the other cubby the owner pointed at, so it ranks above minor. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/emberbay_e51_vs_e53.png"
+   },
+   {
+    "id": "F14",
+    "verdict": "refuted",
+    "reason": "The measurement holds. At the rug's far edge, under the same light, the floor reads hue about 43 degrees with chroma 31-38, and the rug hue about 61 with chroma 11-21, so the boards are redder than oak. The harm does not hold. The floor reads as a believable warm wood, and the Tropos keep their black frames and glow against it. The owner has seen this same floor (e40: hue about 48, chroma 29-38) and said nothing. Optional."
+   },
+   {
+    "id": "F15",
+    "verdict": "refuted",
+    "reason": "The left 120 px is a clean wall corner with skirting and floor. Nothing there is wrong, the chair was moved on purpose, and the critic itself offers to keep it as an elevation."
+   },
+   {
+    "id": "F16",
+    "verdict": "refuted",
+    "reason": "The gaps are as measured: 21 px on the left, 10 px on the right (about 5 cm in the room). But 10 px of lit wall is a clear separation, not a tangent, and at viewing size the pair reads as symmetric. Optional."
+   },
+   {
+    "id": "F17",
+    "verdict": "refuted",
+    "reason": "The K1 the critic compared is the superseded 20:00 preview (e53/pv/k1-*). The K round has since replaced K1's chair, plant, rug and panel. The rug in W1 is the same rug as in W2 because they are the same room: that is continuity, not reuse. What remains is two pachiras in the living room (braided here, a standard tree in W2's e51 preview), which the K1 review already called a weak repeat. Worth a glance on the 2x2; W1 needs no change."
+   },
+   {
+    "id": "F18",
+    "verdict": "refuted",
+    "reason": "A single forked stem in a bud vase is a common, deliberate editorial styling. At 1x it reads as a sprig, not as unfinished."
+   },
+   {
+    "id": "F19",
+    "verdict": "refuted",
+    "reason": "The box is shaded (lit top, darker front; L* 5-67) and mostly hidden behind the green sleeve. At viewing size it reads as a white storage box."
+   },
+   {
+    "id": "F20",
+    "verdict": "confirmed",
+    "reason": "This is accurate. On clean wall the mid-scale band-pass gives an L* std of 0.3-0.5 (2-4.5 peak to peak) and an a*/b* std of 0.8 or less. It is faint at 1x and is the known noise. The 4096-sample finals cut it to about 0.7x. No action."
+   }
+  ],
+  "missed": [
+   "The owner's ask from today is only half done. In /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e42/owner/glowing-cubbies.jpg the owner pointed at two cubbies. In the Haze cubby the purple triangle sleeve is still behind the ball; it is not an end sleeve, as F11 says. The Ember cubby's fill reads as books (F13). Neither yet reads as 'filled with records'. Take the triangle sleeve out, and put real LP spines behind the Ember (at most a box set or two). Treat both as major.",
+   "The row-3 right bay was emptied this round: it was full in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e51/w1-3000K+0.9.png. Whatever moved records into the glowing bays seems to have taken them from there, so refill it in the same pass (F6).",
+   "F1 and F7 were already in the e51 preview (hot spot peak RGB 251,238,220; 193 olive surround pixels), so they got past one review. Do not sign them off without the region render."
+  ],
+  "send_to_owner_view": "Not yet, but one pass of light and set fixes should make it ready. The light, the exposure (the +0.9 pick) and the walls are fine. The only marks on the walls are the F5 streak and the F4 tree shadows, which are both real shadows, plus faint known noise. Before the owner sees it, in this order:\n1. Re-aim the right can or fit it with a honeycomb louvre, so its hot spot hides behind the woofer like the left one (F1, blocker). Check in a region render that this also removes the tree shadows on the side wall (F4).\n2. Make the two woofers match: same material, satin surround (F7).\n3. Finish the owner's cubby ask: take the triangle sleeve out from behind the Haze, put real LP spines behind the Ember, and refill the row-3 right bay that was emptied this round (F11, F13, F6).\n4. Stand a pale 'now playing' sleeve behind the Mantle (F2).\n5. Make the VU meters warm and dim, with a cream scale and a needle (F3).\n6. Turn the fern so its frond shadow joins the main shadow (F5).\nSkip F8-F10, F12 and F14-F19; F20 needs nothing. Then run one 960 preview, or region renders of the right speaker and the shelf and credenza block, before it goes to the owner and the finals."
+ }
+}
