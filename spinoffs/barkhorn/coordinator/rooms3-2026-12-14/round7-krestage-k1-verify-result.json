@@ -1,0 +1,88 @@
+{
+ "verify": {
+  "items": [
+   {
+    "id": "K1-A",
+    "result": "pass",
+    "evidence": "The readers span x 253-297, y 291-310 (~44 px wide). Two oval lenses (~15x9 and ~17x9 px), gold rims 1-2 px wide, a visible bridge, hinge stubs at both outer ends, and the left temple tip meeting the cover at ~(254,309). No open temples stick out. A 1.8 mm wire is ~0.6 px at ~3.2 mm/px, so 1-2 px is the thinnest a rim can render. They read as slim wire readers at 1x and 4x, not e57's thick frames. Contact: the lower rims meet the cover with no gap. A 1 px contact-shadow line sits directly under the front rim (L* 3-6 against a cover of ~10 at x 258-266, rows 306-307); the same pixels in e57 read 10. No broader cast shadow is resolvable on the dark cover under the near-horizontal lamp light. Nothing passes through the book or the seat (no truncation; clash audit 0). Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e59/crops/k1A_readers_4x.png, k1A_book_6x_stronglift_e59.png (vs _e57), k1A_readers_12x_grid_lifted_e59.png"
+   },
+   {
+    "id": "K1-B",
+    "result": "pass",
+    "evidence": "A rounded oblong of ~40x17 px at x 567-608, rows 318-337, with a domed top, a soft sheen and a rounded right end. It reads as a hard glasses case (no seam in this preview). It lies flat: the top edge is level at row ~320 and the bottom edge rises from 336 to 331 left to right, consistent with its long axis receding. Contact: a dark line along the front-bottom edge (L* 29-47 against the drum top's 53-69), plus a soft cast shadow on the drum top just to its left (-5 to -11 L* against e57 at x 560-567, rows 330-337). Gap: the case's right end is at x~607 and the base's left edge at x~622, so ~15 px (~45 mm) of lit drum top; the outlines do not merge. Rim: ~10 px of drum top to its left (drum silhouette x~556) and ~8 px above the front rim (row ~345). Colour: the top reads OLIVE-KHAKI (L* 57-67, a* +1..+2, b* +30..+35, hue ~88 deg, RGB ~183/161/108), because the sheen picks up the lit wall. The shaded left end is near-black (L* 2.6). It does not read navy. That does not hurt: it is a believable case colour that sits with the olive chair and planter, and nothing reads fake. Minor, not major: the planter's right edge (x~582) drops onto the case's top-left corner with only a 2 px strip of drum rim between them; visible at 2x, slight at 1x. The drier finals finish will cut the sheen, so the case may read darker there. Crops: .../e59/crops/k1B_drumtop_4x.png, k1B_case_10x_grid.png, k1B_case_planter_junction_14x.png, k1BC_lamp_3x_e57_left_e59_right.png"
+   },
+   {
+    "id": "K1-C",
+    "result": "pass",
+    "evidence": "Across x 622-670, the base's bottom is a 2-3 px dark-red seam (rows 331-335, L* 44-62, a* +29..+40, b* +24..+36): the felt foot. The 1-3 px directly below stay warm (b* +14..+24). The near-white begins 4-6 px lower and is the clipped light pool on the glossy drum top (rows 339-352, L* 88-100, b* +2..+14, never negative). There is no blue or untinted line at the edge. The only b*<0 pixels nearby are ~20 px of a faint dark violet line at the drum's front rim (row 355, L* ~6), which e57 also has. Note: the pool is now fully exposed (483 px above L* 95, against 107 in e57, where the old case covered it). It reads as lamp light on the table, and it is what moved the share above L* 85 from 2.98 % to 3.05 %. Crop: .../e59/crops/k1C_base_front_8x_grid_e59.png (vs _e57)"
+   },
+   {
+    "id": "K1-D",
+    "result": "pass",
+    "evidence": "The chair is turned three-quarters, with the seat front facing the camera's lower right (out into the room, toward the lamp). Both arms and the front of the backrest are visible, and it does not face the corner. The open book lies face-down on the front right of the seat: the left half flat on the cushion, the right half tented with a dark gap under it and white page edges showing. The book is unchanged from e57, and the readers sit on its left half. Crops: .../e59/crops/k1D_chair_1x.png, k1D_chair_1x_lifted.png"
+   },
+   {
+    "id": "K1-E",
+    "result": "pass",
+    "evidence": "Rug: no front edge or corner in frame. Its left edge leaves the frame's left side at y~540 and its right edge leaves the bottom at x~535. Planter's right edge x~582 against the corner line x~600: ~18 px. Chair's right front post (right edge x~430) to the planter (x~483): 53 px, and 18 px to the planter's cast shadow on the wall (x~448). Panel fringe ends at y~126, backrest top at y~155: ~29 px of wall. Nearest twig tip (270,41) to the dowel end x~256: ~14 px (~18 px to the fabric). Ball's left edge x~623 to the corner x~600: ~23 px, with plain wall behind it and the nearest leaf at y~240, left of the corner. Light: the ball is the only clipped emitter (2183 of 2622 clipped px; the other 439 are its pool), with the wall hot spot (L* 85-94) beside it, on the drum at the chair's right arm. Crops: .../e59/crops/k1E_bottomleft_2x.png, k1E_corner_strip_2x.png, k1E_chair_planter_gap_3x.png, k1E_panel_twigs_backrest_3x.png, k1E_twigs_panel_gap_10x.png"
+   },
+   {
+    "id": "K1-F",
+    "result": "pass",
+    "evidence": "Masked band-pass (sigma 3 minus sigma 30, normalised inside wall masks, 6 px erosion), std of L* / a* / b*: back wall x345-430, y5-235: 0.65 / 0.31 / 0.23 (b* 1-99 % spread 1.3). Back wall x3-105, y5-85: 0.58 / 0.25 / 0.59 (spread 2.7). Right wall x612-870, y5-210 (80 px around the ball excluded): 2.15 / 0.63 / 1.24 (spread 5.6). Right wall x730-870, y215-360: 1.68 / 0.34 / 1.16 (spread 4.2). The right wall's raw b* is luminance-driven: r(L*, b*) = -0.83 and -1.00, i.e. the lamp's light cone through AgX (brighter means less yellow). With that luminance-coupled part removed, the residual b* std is 0.69 and 0.05 (a* 0.21 and 0.11). At relief scale (sigma 3 minus sigma 12), b* std is 0.20-0.26. A strong chroma stretch and the 1x view show no lavender or peach patches, only the cooler leaf shadows and the lamp's cone. e57 reads the same. Crops: .../e59/crops/k1F_walls_chroma_dev_stretch.png, k1F_bandpass_b_x25.png, k1F_rightwall_1x.png"
+   },
+   {
+    "id": "K1-G",
+    "result": "pass",
+    "evidence": "Median L* 34.97. 3.05 % of the frame is above L* 85 (limit ~3.3 %). 0.42 % is clipped, all of it the ball (2183 px) and its pool (439 px). Bracket from e57 at +0.2 / +0.3 / +0.4: 2.70 / 2.98 / 3.26 % above L* 85, so this frame at +0.4 would reach ~3.33 %, at the limit. Below L* 2: 3.31 % (2.99 % at +0.4, 3.54 % at +0.2), limited to the chair's shadowed left side, the lower left bookshelf, under the seat and the drum's foot line. The leather keeps its highlights, and the readers, book and case are all legible. +0.3 is right. Map: .../e59/crops/k1G_clip_crush_map.png"
+   }
+  ],
+  "new_issues": [],
+  "ready_for_owner": "Yes. No major or new fault: every listed item passes. A whole-frame scan at 2x by quadrant found nothing new, and the plant geometry is unchanged from e57 (the differences there are render noise). Notes that do not block: (1) the case reads olive-khaki on top with a black shaded end, not navy. That is believable and harmless, but the drier finals finish may make it read darker. (2) The clipped light pool in front of the base is now fully visible (483 px against 107 before). It reads as lamp light on the glossy top and is why the share above L* 85 rose to 3.05 %, so do not go to +0.4. (3) A minor near-tangent: the planter's right edge lands 2 px above the case's top-left corner. It shows at 2x and is slight at 1x; moving the case ~1-2 cm forward or right in the finals would clear it. All crops are in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e59/crops/"
+ },
+ "skeptic": {
+  "item_calls": [
+   {
+    "id": "K1-A",
+    "agree": true,
+    "reason": "Pass confirmed. The readers span x 253-297, y 288-310. Two oval lenses of about 15-17 px (48 mm at the book's 3.05 mm/px by projection), 1-2 px gold rims, a bridge, hinge stubs at both ends, no open temples. They read as slim wire readers at 1x and 4x, nothing like e57's thick frames. Contact: under the near lens's bottom rim, row 307 at x 258-264 reads L* 3-7 against the cover's 10 (dL against e57 -4 to -7), a 1 px contact line. One correction that helps the pass: there IS a broader cast shadow. A faint diagonal band (3x4-px block means, dL -3 to -6 against a noise std of 1.27) runs from the readers up and left onto the leather behind the book, as the low raking lamp light should throw it. It is invisible at 1x. Nothing passes through the book or the seat; the shot diff confirms the book itself is unchanged. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e59/crops/skc_A_book_4x_e59.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e59/crops/skc_A_readers_10x_lift_grid_e57top_e59bottom.png"
+   },
+   {
+    "id": "K1-B",
+    "agree": true,
+    "reason": "Pass on every listed point, but I disagree with the verifier rating the planter junction minor (see missed). The case is a rounded oblong at x 567-607, rows about 320-337. It lies flat: the bottom edge rises left to right as its 30-degree turn predicts. Contact: a dark front-bottom line (L* 26-47) and a soft shadow on the drum to its left (dL -3 to -11 against e57). Gap to the base: the case's right end is at x 607 (a* about 0), lit drum runs x 608-621 (a* 20-25), and the base's dark left edge starts at x 622-624 (a* 28-40). That is about 15 px (about 45 mm), so no touching or merging. Rim: about 11 px from the drum's left silhouette (556.4 by projection) and about 8 px above the front rim at x 580; 16-28 mm in 3D. Colour: the lid and front read OLIVE-KHAKI and fairly light (lid L* median 66, range 55-87; a* -0.5, b* +31; hue 90; RGB about 184/164/111). The shaded left end is near-black (L* 1.5). It does not read navy. That does not hurt realism (it is the leather's sheen of the lit wall, and it sits with the olive chair and planter). But it is far from the 'very dark' case the brief describes, and with no seam it reads as a small olive bar. The finals' lower-specular, seamed finish should fix both. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e59/crops/skc_B_drum_4x_e57top_e59bottom.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e59/crops/skc_B_viewsize_1x_e57left_e59right.png"
+   },
+   {
+    "id": "K1-C",
+    "agree": true,
+    "reason": "Pass confirmed. Rows 331-334 under the base (x 625-670) are a warm dark seam: L* 42-62, a* +29..+40, b* +24..+36, the felt foot. Rows 335-338 stay warm (a* up to +29, b* +11..+29); that is the base's own reflection in the glossy top. The near-white below (rows 339-350, L* 94-100, a* -1..-2, b* +2..+5) is the clipped ball's reflection, in the right mirror order under the base. There are zero b*<0 pixels in x 615-685, rows 326-346. No untinted or blue line at the edge. The pool is newly exposed (the old case hid it) and reads as lamp light on a glossy top."
+   },
+   {
+    "id": "K1-D",
+    "agree": true,
+    "reason": "Pass confirmed. The chair (turned 34 degrees in the shot) faces the camera's lower right, out into the room. Both arms and the front of the backrest show; it does not face the corner. The book lies open face-down on the seat's front right: near half flat, far half tented, page edges showing. It reads naturally. The shot diff shows the book unchanged apart from the readers."
+   },
+   {
+    "id": "K1-E",
+    "agree": true,
+    "reason": "Pass confirmed. Rug: its front edge is out of frame; the left edge leaves the left side near y 540 and the right edge leaves the bottom near x 535, neither at a corner. Planter's right edge x 583.5 against the corner line x 601: about 17 px. Chair post (right edge about x 432) to the planter (x 483): about 50 px, with 16 px of lit wall to the planter's wall shadow. Panel fringe y 127 against the backrest top y 155: 28 px. Nearest twig tip (272,42) to the dowel end (about x 260): about 12 px. Ball's left edge about x 621.5: about 20 px off the corner, on plain wall. The only clipping is the ball and its reflection (bbox x 624-673, y 266-351), so the lamp is plainly the light. The shot diff against e57 changes only the book/readers, the case, and the removed drum readers; the plant is identical (its pixel differences are noise). Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e59/crops/skc_E_corner_strip_2x.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e59/crops/skc_E_rug_bottom_1x.png"
+   },
+   {
+    "id": "K1-F",
+    "agree": true,
+    "reason": "Pass confirmed; my band-pass reproduces the verifier's numbers. Back wall x345-428: L*/a*/b* std 0.62/0.31/0.23 (b* spread 1.2). Top-left wall x3-105, y5-85: b* 0.54. Right wall upper (ball halo excluded): 2.12/0.63/1.24, with r(L*,b*) -0.83 and a luminance-free b* residual of 0.69. Right wall lower x730-875, y215-360: b* 1.18, r -1.00, residual 0.06. Right wall far x800-875: residual 0.23. At relief scale (sigma 3 minus 12), b* std is 0.10-0.29. A box reaching to y 140 at top left reads b* 2.37, but that is the chair-back's shadow edge on the wall, not a patch. With chroma stretched 6x: the right wall is a smooth cone (whiter at the hot spot, warmer into the corner and below the drum's top plane), the leaf shadows are cool, and there is no lavender or peach mottling. Crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e59/crops/skc_F_walls_chroma_x6_right.png"
+   },
+   {
+    "id": "K1-G",
+    "agree": true,
+    "reason": "Pass confirmed. Median L* 34.97. 3.05 % above L* 85. 0.42 % clipped, only the ball and its reflection. 3.31 % below L* 2, in the lower shelf, the chair's far side and under the seat front (median L* about 3 there, honest night shadow). e57's bracket checks out (+0.2 / +0.3 / +0.4 = 2.70 / 2.98 / 3.26 %), so this frame at +0.4 would sit at about 3.32 %, at the limit, for only about 0.3 points less crush. +0.3 is right. The readers, book, case and leather highlights are all legible."
+   }
+  ],
+  "new_issue_calls": [],
+  "missed": [
+   "MAJOR, rated minor by the verifier: a tangent at the focal point between the case and the planter. The planter's dark lower-right corner (L* 27) ends at row 318-319, where the drum's back rim hides it. The case's top edge is at rows 320-322 for x 572-590, only 1-3 px below that rim (projected rows 317.9-319.0). That strip reads at the lid's own lightness (L* 46-57), so the planter's vertical right edge (x 582) lands on the case's light lid (L* 55-66), about 15 px from its left end. It shows at 1x in a native-size crop, and it sits 15-55 px from the product's base. In e57 the same spot was clean. The cause is geometric: the case is 32 mm tall, which matches the foreshortened depth between its back edge and the drum's back rim, so its top edge falls on the rim line. Crops: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e59/crops/skc_B_viewsize_1x_e57left_e59right.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e59/crops/skc_B_junction_6x_e57left_e59right.png, /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e59/crops/skc_B_focal_area_2x_nearest.png",
+   "The verifier's suggested fix ('move the case about 1-2 cm forward or right') would not clear it. I projected with the shot camera (level 28 mm, 36 mm sensor, -172 px shift; it reproduces the core at x 649 and the drum top at x 556-714). Each cm toward the camera lowers the case's top edge only about 1 px. Moving 1-2 cm right leaves the planter's edge on the lid (the left end moves only to x 574-575, still left of 582). Moving it forward and right together crowds the base's outline in the image. One workable candidate, from the model (plus or minus 1-2 px): turn it to about 50 degrees and move it about 3-4 cm toward the camera and about 1 cm to the camera's right. That gives a 5-6 px drum band above the case under the planter, 14-15 px of image gap to the base, and 26-30 mm from the rim. Check it in a 64-spp crop first, since the lane found 75 degrees read as a cube. A straight 4-5 cm forward move clears the planter but leaves only about 1 cm to the front rim."
+  ],
+  "ready_for_owner": "Not as it stands; one item is left. Everything the owner asked for is fixed and every listed item passes. The readers are slim and rest on the book with a contact line (and a faint long shadow). The case reads as a case, beside the base with about 15 px of gap. There is no line under the base. The chair faces out. The walls are clean (luminance-free b* residual 0.06-0.69, no patches). +0.3 is the right exposure. But the restaging created a tangent right beside the product: the case's top edge sits on the drum's back rim exactly where the planter's right edge comes down, so the planter appears to stand on the case. It shows at 1x, and the brief counts a tangent at a focal point as major. The verifier's 1-2 cm nudge would not fix it. Move the case (for example about 50 degrees, about 3-4 cm toward the camera and about 1 cm to the camera's right, checked first in a 64-spp crop) and re-render before the owner sees K1. If the schedule cannot take a re-render, make the move part of the finals' case change and show this preview only with a one-line note that the case comes off the planter's edge in the finals. Not blocking: the case lid reads light olive-khaki (L* about 66), not dark navy. The finals' lower-specular, seamed finish should darken it and stop it reading as a small olive bar."
+ }
+}
