@@ -1,0 +1,12 @@
+top left   : structure a 0.00 b 1.70 L 0.85 | noise b 1.88 | corr a -0.11 b +0.32 L +0.61
+top upper  : structure a 0.30 b 1.25 L 0.59 | noise b 0.85 | corr a -0.03 b +0.44 L +0.62
+top back   : structure a 0.25 b 0.00 L 1.10 | noise b 1.28 | corr a -0.09 b -0.12 L +0.63
+top cornice: structure a 0.73 b 0.46 L 0.89 | noise b 1.04 | corr a -0.01 b +0.01 L +0.70 | patch-vs-wall dL 1.1 dE 3.2
+rot75_thin left   : structure a 0.82 b 2.42 L 1.31 | noise b 1.50 | corr a +0.14 b +0.53 L +0.74
+rot75_thin upper  : structure a 0.24 b 1.50 L 1.07 | noise b 1.06 | corr a -0.17 b +0.40 L +0.71
+rot75_thin back   : structure a 1.41 b 1.62 L 1.45 | noise b 1.63 | corr a +0.38 b +0.16 L +0.65
+rot75_thin cornice: structure a 0.38 b 0.00 L 0.58 | noise b 1.38 | corr a -0.22 b -0.08 L +0.65 | patch-vs-wall dL -6.6 dE 8.3
+rot60_thin left   : structure a 0.77 b 2.21 L 0.99 | noise b 1.61 | corr a +0.07 b +0.48 L +0.63
+rot60_thin upper  : structure a 0.00 b 0.00 L 0.50 | noise b 1.48 | corr a -0.19 b -0.31 L +0.41
+rot60_thin back   : structure a 0.86 b 1.00 L 1.19 | noise b 1.15 | corr a +0.11 b +0.21 L +0.85
+rot60_thin cornice: structure a 0.00 b 0.00 L 0.71 | noise b 2.18 | corr a -0.10 b -0.34 L +0.10 | patch-vs-wall dL -5.6 dE 9.5
