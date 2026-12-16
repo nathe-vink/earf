@@ -662,7 +662,7 @@ CHAIR_K_RZ = float(os.environ.get('K_CHAIR_RZ', '-146.0'))   # the model's front
 _unused_ = 0.0                               # (7b, K1-01) the chair turned 30 deg more, its seat toward the drum
 # K1-06: the planter changed, not the drum: slimmer and taller, glazed, 15 cm of air behind the drum, off the rug
 DT_K = 0.52                                              # the drum table's height
-K2_CAM_Z, K2_TILT, K2_PAN = 1.15, 17.0, 4.2 + 1.1     # (K2 final, fix 4) 1.1 deg right: the drum's left edge leaves the frame
+K2_CAM_Z, K2_TILT, K2_PAN = 1.15, 17.0, 4.2 + 1.1 - 0.45   # (K2 final, fix 4) 1.1 deg right: the drum's left edge leaves the frame; (21:06) 0.45 deg back left: the case 45 px off the left edge
 # was               # K2's camera height, frame-centre drop and pan (deg)
 BOOKK_H = 0.028                                          # (7b, K2-02) a thinner hardback, 28 mm (art_books' t)
 # (7b, K1-02) off the ball's background; (16:43) 30 cm further left, 50+ px clear of the ball in K1, standing wholly on the
@@ -752,7 +752,7 @@ def corner():
           # (the owner 15:32) the readers are off the case: the case lies closed on the drum alone   # (K1 critic's set-down) folded, lying lens-up on the case, square with it (front-right they crowded the base in K2)   # (K2 critic, fix 3) folded, standing, leaning back on their temples, 12 deg further turned
           # (K2 final critic, fix 3: with the book gone the frame was all peach and rust) the readers' teal hard case on the
           # drum's back-right in the Core's light, tangent to the rim, 3 cm in from the edge, 9 cm clear of the ball's foot
-          ext('glasses_case', position=[*json.loads(os.environ.get('CASE_XY', '[1.756, 1.464]')), DT + 0.0005], rotate=float(os.environ.get('CASE_RZ', '40')), size=[0.14, 0.06, 0.032], rough=float(os.environ.get('CASE_ROUGH', '0.65')), spec=float(os.environ.get('CASE_SPEC', '0.2')), seam=[0.0015, 0.001], seam_at=0.43,   # (the coordinator 16:16) a 1.5 mm opening line at 43 %; drier leather (spec 0.35, rough 0.65: at 0.8 the lid spread the ball's reflection, L* 44)
+          ext('glasses_case', position=[*json.loads(os.environ.get('CASE_XY', '[1.760, 1.505]')), DT + 0.0005], rotate=float(os.environ.get('CASE_RZ', '30')), size=[0.14, 0.06, 0.032], rough=float(os.environ.get('CASE_ROUGH', '0.65')), spec=float(os.environ.get('CASE_SPEC', '0.2')), seam=[0.0015, 0.001], seam_at=0.43,   # (the coordinator 16:16) a 1.5 mm opening line at 43 %; drier leather (spec 0.35, rough 0.65: at 0.8 the lid spread the ball's reflection, L* 44)
                 # (K1+K2 critics) front-left, long side to K1, 10 cm off the base
               color=os.environ.get('CASE_COL', '#0F1A30')),   # (the coordinator 16:11: at the camera-left spot the ball lights the lid, so any blue came back mint) a very dark navy leather, ~12 % reflectance; (the coordinator 11:23, option a) a deep bottle green under Dust's light (rendered hue ~125); no albedo comes back blue-green
                 # (K2 critic, fix 2) 2 cm+ clear of the base, front-right; a bluer albedo (LCh hue 258) that renders blue-green
