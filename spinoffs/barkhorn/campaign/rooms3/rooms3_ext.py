@@ -1347,6 +1347,13 @@ def amp(bpy, name, p, kit):
         mx_m = nt_.nodes.new('ShaderNodeMix'); mx_m.data_type = 'RGBA'; mx_m.blend_type = 'MULTIPLY'; mx_m.inputs['Factor'].default_value = 1.0
         mx_m.inputs['B'].default_value = tuple(p.get('vu_tint', (1.0, 0.45, 0.12))) + (1.0,)   # (fix 4) the amber in the emission colour; was (1.0, 0.24, 0.03)
         nt_.links.new(ti_.outputs['Color'], mx_m.inputs['A']); nt_.links.new(mx_m.outputs['Result'], bs_.inputs['Emission Color'])
+        if p.get('vu_card'):                                                    # (W1 check, test a) the printed card itself amber
+            mc_ = nt_.nodes.new('ShaderNodeMix'); mc_.data_type = 'RGBA'; mc_.blend_type = 'MULTIPLY'; mc_.inputs['Factor'].default_value = 1.0
+            hx_ = p['vu_card'].lstrip('#'); cl_ = [int(hx_[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+            lin_ = lambda c: (c / 12.92) if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+            cream_ = [lin_(c / 255) for c in (0xE8, 0xDD, 0xC2)]                 # the printed card's ground (make_art.vu_scale)
+            mc_.inputs['B'].default_value = tuple(min(1.0, lin_(c) / g) for c, g in zip(cl_, cream_)) + (1.0,)
+            nt_.links.new(ti_.outputs['Color'], mc_.inputs['A']); nt_.links.new(mc_.outputs['Result'], bs_.inputs['Base Color'])
         vglass = mat(bpy, name + '-vuglass', '#FFFFFF', 0.06, transmission=1.0, ior=1.5)
         ndl = mat(bpy, name + '-needle', '#1A1412', 0.4)
         zc = feet_z + H * 0.55
