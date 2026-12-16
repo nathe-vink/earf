@@ -221,22 +221,21 @@ def _cube_wall():
     out.append(box([cw, cd, 0.06], [x0 + w / 2, Y1 - 0.0005 - cd / 2, BI_TOP + 0.0002 + 0.03], **WALNUT))
     out.append({'kind': 'kit', 'shape': 'ext', 'path': RECWALL, 'fn': 'build', 'x0': x0, 'x1': x1, 'z0': z0, 'z1': z0 + (NCZ - 1) * CELL,
                 'cell': CELL, 'y': yf, 'back': yb, 'eye_z': 1.25, 'seed': 2026,
-                'full': [[2, 1], [4, 2]],   # (W1 final critic, fix 3b/3c) the shuffle drew the Ember bay as boxes and (4, 2) as a flat stack
+                'full': [[2, 1], [3, 1], [4, 2]],   # (W1 final critic, fix 3b/3c) the shuffle drew the Ember bay as boxes and (4, 2) as a flat stack
+                'setback': [[3, 1]],               # (W1 check b) Mantle's bay records too, set back, the 'now playing' sleeve leaning on them
                 # the bays behind the credenza (row 1) all records, whatever stands in front, but the two display bays
                 # behind the Core (2, 1) and Mantle (3, 1): linen-backed (the coordinator, 06:37), a few LPs at a side
-                'fill': [[0, 1], [1, 1], [2, 1], [4, 1]], 'skip':   # (16:43, the coordinator's default) the Ember bay (2, 1) records too
+                'fill': [[0, 1], [1, 1], [4, 1]], 'skip':   # (16 Dec) the bays forced full join after the shuffle ('full')   # (16:43, the coordinator's default) the Ember bay (2, 1) records too
                 [[-0.01, 0.01, 0.69, 0.71], [0.39, 0.41, 0.69, 0.71],
                                                            [x0 + 0.5 * CELL - 0.01, x0 + 0.5 * CELL + 0.01, z0 + 3.5 * CELL - 0.01, z0 + 3.5 * CELL + 0.01]] +
                 [[x0 + (i + 0.5) * CELL - 0.01, x0 + (i + 0.5) * CELL + 0.01, z0 + (k + 0.5) * CELL - 0.01, z0 + (k + 0.5) * CELL + 0.01]
                  for i in WIDE_COLS for k in WIDE_ROWS]})
     LINEN = {'material': 'pbr', 'texture': 'rough_linen', 'tex_res': '2k', 'tint': '#E4DBCA', 'tint_mix': 0.6, 'gain': 1.0}
-    for i in (3,):                                      # a pale linen back, 6 mm, in front of the walnut: Mantle's bay only (16:43)
+    for i in ():                                        # (W1 check b: the linen bay read L* 15-21 behind the Mantle) no linen: records
         out.append(box([CELL - t - 0.002, 0.006, CELL - ts - 0.002], [x0 + (i + 0.5) * CELL, yb - 0.0005 - 0.003, z0 + CELL + (CELL - ts) / 2], **LINEN))
     zc = z0 + CELL + 0.0005 + 0.003 * math.sin(math.radians(8)); lean = math.radians(8)
     reach = 3 * (0.003 / math.cos(lean) + 0.0008) + 0.003 * math.cos(lean) + 0.315 * math.sin(lean)
     # (round 7b, W1-02: the dark face-out jacket behind Mantle killed its silhouette) pale covers
-    out.append(ext('sleeves', count=4, t=0.003, scatter=0, lean=8, stack='x', seed=52, rotate=180.0, covers=['cream-a', 'cream-b', 'cream-a', 'cream-b'],
-                   start=[x0 + 3 * CELL + t / 2 + 0.0003 + reach, yf + 0.02 + 0.315, zc]))
     reach3 = reach - (0.003 / math.cos(lean) + 0.0008)
     # (07:38, the coordinator) bay (0, 3), the left column's second row: the Haze Core stands in it (placed with the
     # lamps), a few LPs leaning on the back behind it, so the walnut bay holds its violet: a lit jewel in the shelving
@@ -246,7 +245,7 @@ def _cube_wall():
     # face out against the linen behind the deck, its foot on the bay's shelf
     l6 = math.radians(6); r6 = (0.003 / math.cos(l6) + 0.0008) + 0.003 * math.cos(l6) + 0.315 * math.sin(l6)
     out.append(ext('sleeves', count=1, t=0.003, scatter=0, lean=6, stack='x', seed=56, rotate=90.0, covers=['cream-b'],
-                   start=[x0 + 3.5 * CELL + 0.1575, yb - 0.0065 - 0.0003 - r6, z0 + CELL + 0.0005 + 0.003 * math.sin(l6)]))
+                   start=[x0 + 3.5 * CELL + 0.1575, yf + 0.09 - 0.0003 - r6, z0 + CELL + 0.0005 + 0.003 * math.sin(l6)]))   # (check b) on the set-back records, in the Ember's light
     # (16:43, the coordinator's default: the bay holds records, not a glowing niche) spine-out LPs either side of the Haze
     # Core, leaning a little onto each stile, their spines 2 cm in from the shelf's front, so its light rakes across them
     zs = z0 + 3 * CELL + 0.0005 + 0.003 * math.sin(math.radians(3)); l3 = math.radians(3); r3 = 14 * (0.0035 / math.cos(l3) + 0.0008) + 0.0035 * math.cos(l3) + 0.315 * math.sin(l3)
@@ -510,8 +509,9 @@ def speakers_room():
     # smaller money tree (not the big one by the window) in a tall matte stone planter, its crown over the cabinet's top
     # (7b, W1-01: jammed against the right Tropos, its pot's shadow from the can a figure on the wall) forward and right, a
     # smaller pot and tree: 30 px clear of the box, its shadow off the visible wall
-    P += [ext('stone_planter', position=[2.04, 2.22, 0.0], r_top=0.16, r_bot=0.13, h=0.42),   # (7b clash) 1 cm wider: the trunk's flare met its rim
-          ext('asset_part', model='pachira_aquatica_01', keep=['bark_a', 'leaves_a'], position=[2.04, 2.22, 0.42 - 0.03 + 0.0105], scale=0.70,
+    # (W1 final critic, fix 6: the can's spill threw its leaves and pot big on the side wall) 18 cm toward the camera
+    P += [ext('stone_planter', position=[2.04, 2.04, 0.0], r_top=0.16, r_bot=0.13, h=0.42),   # (7b clash) 1 cm wider: the trunk's flare met its rim
+          ext('asset_part', model='pachira_aquatica_01', keep=['bark_a', 'leaves_a'], position=[2.04, 2.04, 0.42 - 0.03 + 0.0105], scale=0.70,
               rotate=90, subsurf=2)]
     # W2's view: the house across the street, a few windows lit; sheer curtains drawn back at the window's sides
     wz0, wz1 = WINDOW['sill'], WINDOW['sill'] + WINDOW['size'][1] * 0.68

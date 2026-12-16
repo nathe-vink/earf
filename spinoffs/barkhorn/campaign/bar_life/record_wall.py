@@ -194,6 +194,8 @@ def build(bpy, name, p, kit):
         kinds[c] = 'part'
     for c in order[n_other + n_part:n_other + n_part + n_flat]:
         kinds[c] = 'flat'
+    # (rooms3, 16 Dec) cells forced full join after the shuffle, so the other cells keep the draw they had without them
+    cells |= {tuple(c) for c in p.get('full', [])}
     full_counts, shares = [], {'lp': 0, 'gate': 0, 'thin': 0, 'box': 0}
     eye = p.get('eye_z', 1.6)
     plain = {tuple(c) for c in p.get('plain', [])}      # (the coordinator, 23:14: a cell cut by the hero's edge: plain records)

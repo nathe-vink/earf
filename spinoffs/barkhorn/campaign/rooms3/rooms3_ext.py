@@ -1297,12 +1297,12 @@ def amp(bpy, name, p, kit):
         dark = mat(bpy, name + '-bezel', '#141312', 0.35)
         # (W1 final critic, fix 5: the faces read cold, flat L* 89) a printed scale (make_art.vu_scale), a warm incandescent
         # backlight (~2300 K, so it stays warm under the frame's 3000 K balance) at a quarter of the old strength, a glass front
-        face = mat(bpy, name + '-vu', image=os.path.join(TEX, 'vu-scale.jpg'), rough=0.5, emission='#FF9B45', strength=p.get('vu_strength', 0.045))
+        face = mat(bpy, name + '-vu', image=os.path.join(TEX, 'vu-scale.jpg'), rough=0.5, emission='#FF9B45', strength=p.get('vu_strength', 0.02))   # (W1 check b: 0.045 read L* 78, b* +11)
         # (the coordinator, 01:09) a backlit dial's ink blocks the light: the emission is the printed scale times the warm tint
         nt_ = face.node_tree; bs_ = next(n for n in nt_.nodes if n.type == 'BSDF_PRINCIPLED')
         ti_ = next(n for n in nt_.nodes if n.type == 'TEX_IMAGE')
         mx_m = nt_.nodes.new('ShaderNodeMix'); mx_m.data_type = 'RGBA'; mx_m.blend_type = 'MULTIPLY'; mx_m.inputs['Factor'].default_value = 1.0
-        mx_m.inputs['B'].default_value = (1.0, 0.33, 0.06, 1.0)                 # ~2300 K (linear)
+        mx_m.inputs['B'].default_value = (1.0, 0.24, 0.03, 1.0)                 # ~2200 K (linear)
         nt_.links.new(ti_.outputs['Color'], mx_m.inputs['A']); nt_.links.new(mx_m.outputs['Result'], bs_.inputs['Emission Color'])
         vglass = mat(bpy, name + '-vuglass', '#FFFFFF', 0.06, transmission=1.0, ior=1.5)
         ndl = mat(bpy, name + '-needle', '#1A1412', 0.4)
