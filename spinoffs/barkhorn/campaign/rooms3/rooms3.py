@@ -84,7 +84,7 @@ def shell(window=WINDOW, wall=LIMEWASH):                 # editorial: the putty 
     s.pop('haze', None); s.pop('sun', None); s.pop('finish', None)
     s['materials'] = {k: v for k, v in s.get('materials', {}).items() if k != 'sweep'}
     # (W1 final critic, fix 2: the right woofer's surround read olive, a glossy reflection) a satin rubber finish
-    s['materials']['driver-surround'] = {**s['materials'].get('driver-surround', {}), 'roughness': 0.45}
+    s['materials']['driver-surround'] = {**s['materials'].get('driver-surround', {}), 'roughness': 0.65}   # (W1 critic, fix 2: the right roll mirrored the plant, olive) was 0.45
     s['size'] = list(SIZE)
     s['render'] = {**s['render'], 'caustics_refractive': True, 'caustics_reflective': True, 'samples': 48, 'adaptive': 0.02,
                    'denoise': True, 'clamp': 0, 'view': 'AgX', 'look': 'AgX - Base Contrast', 'exposure': 6.0,
@@ -256,10 +256,10 @@ def _cube_wall():
     # (16:43, the coordinator's default: the bay holds records, not a glowing niche) spine-out LPs either side of the Haze
     # Core, leaning a little onto each stile, their spines 2 cm in from the shelf's front, so its light rakes across them
     zs = z0 + 3 * CELL + 0.0005 + 0.003 * math.sin(math.radians(3)); l3 = math.radians(3); r3 = 14 * (0.0035 / math.cos(l3) + 0.0008) + 0.0035 * math.cos(l3) + 0.315 * math.sin(l3)
-    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=54,
+    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=54, plain={'0': '#BFA47E'},   # (W1 critic, fix 1) the jacket facing the ball: plain kraft
                    spines=['#2B2A28', '#6E5A44', '#1F2A33', '#8A7A62', '#3A2E2A', '#C9BFA9', '#4B5A55', '#2E2B30', '#7A4E3A', '#1C1C1E', '#9A8F7A', '#36404A', '#5A4636', '#232323'], rotate=180.0,
                    start=[x0 + t / 2 + 0.0003 + r3, yf + 0.02 + 0.315, zs]))
-    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=55,
+    out.append(ext('sleeves', count=14, t=0.0035, scatter=0, lean=3, stack='x', seed=55, plain={'0': '#BFA47E'},   # (W1 critic, fix 1) the jacket facing the ball: plain kraft
                    spines=['#3A2E2A', '#9A8F7A', '#1C1C1E', '#5A4636', '#2B2A28', '#36404A', '#7A4E3A', '#C9BFA9', '#1F2A33', '#232323', '#6E5A44', '#4B5A55', '#8A7A62', '#2E2B30'], rotate=0.0,
                    start=[x0 + CELL - t / 2 - 0.0003 - r3, yf + 0.02, zs]))
     # the top row: books. (round 7, W1-09: lived in, not staged) two bays of books laid flat with a thing on top (a small
@@ -275,7 +275,8 @@ def _cube_wall():
         elif i == 2:                                        # two jackets face out, leaning on the back
             lean = math.radians(9); rch = 2 * (0.003 / math.cos(lean) + 0.0008) + 0.003 * math.cos(lean) + 0.315 * math.sin(lean)
             # (7b, W1-09: the two dark face-out jackets read as a small monitor) a matted print and a pale jacket
-            out.append(ext('sleeves', count=2, t=0.003, scatter=0, lean=9, stack='x', seed=61, rotate=90.0, covers=['cream-b', 'mat-print'],
+            out.append(ext('sleeves', count=2, t=0.003, scatter=0, lean=9, stack='x', seed=61, rotate=90.0, covers=['cover-w1a', 'cover-w1b'],   # (W1 re-preview critic, fix 3) two jackets used nowhere else; was cream-b, mat-print
+                          
                            start=[x0 + (i + 0.5) * CELL + 0.1575, yb - 0.0005 - 0.0003 - rch, zt + 0.003 * math.sin(lean)]))
         else:
             out.append(ext('books', mode='row', start=[x0 + i * CELL + 0.012, yf + 0.03, zt],

@@ -175,6 +175,24 @@ def rug_k2(seed=21, mm=0.5):
     save(col, 'rug-k-flat2.jpg'); Image.fromarray((np.clip(hgt, 0, 1) * 255).astype(np.uint8), 'L').save(os.path.join(OUT, 'rug-k-flat2_h.png'), optimize=True)
 
 
+def covers_top(N=700):
+    """(W1 re-preview critic, fix 3: 'cream-b' showed twice) two wordless jackets used only in W1's top-centre bay:
+    an ochre ground with a low black band and a small rust disc; a slate ground with a pale half-disc on a fine rule."""
+    from PIL import ImageDraw, ImageFilter
+    im = Image.new('RGB', (N, N), '#B58B4C'); d = ImageDraw.Draw(im)
+    d.rectangle([0, int(N * 0.70), N, int(N * 0.76)], fill='#1D1A17')
+    d.ellipse([int(N * 0.58), int(N * 0.30), int(N * 0.76), int(N * 0.48)], fill='#8E3B24')
+    im = im.filter(ImageFilter.GaussianBlur(0.6)); a_ = np.asarray(im).astype(float) / 255
+    a_ = np.clip(a_ * (1 + G(np.random.default_rng(3).standard_normal((N, N)), 3.0)[..., None] * 0.3), 0, 1)
+    save(a_, 'cover-w1a.jpg')
+    im = Image.new('RGB', (N, N), '#4A5560'); d = ImageDraw.Draw(im)
+    d.pieslice([int(N * 0.18), int(N * 0.22), int(N * 0.82), int(N * 0.86)], 180, 360, fill='#D9CDB4')
+    d.line([(int(N * 0.10), int(N * 0.54)), (int(N * 0.90), int(N * 0.54))], fill='#D9CDB4', width=3)
+    im = im.filter(ImageFilter.GaussianBlur(0.6)); a_ = np.asarray(im).astype(float) / 255
+    a_ = np.clip(a_ * (1 + G(np.random.default_rng(4).standard_normal((N, N)), 3.0)[..., None] * 0.3), 0, 1)
+    save(a_, 'cover-w1b.jpg')
+
+
 def vu_scale(W=440, H=280):
     """(W1 final critic, fix 5) a VU meter's printed scale, wordless: a cream card, a thin black arc with ticks, the last
     third of the arc and its ticks red, the needle's pivot below the card (the needle is modelled)."""

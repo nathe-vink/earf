@@ -859,6 +859,10 @@ def sleeves(bpy, name, p, kit):
     edge = mat(bpy, name + '-card', '#D8CFBE', 0.8)
     # (16:43) `spines`: hex colours, one per jacket in turn, for its edges (spine-out records read as spines, not card)
     spines = [mat(bpy, f'{name}-sp{j}', h, 0.7, noise_bump=0.05) for j, h in enumerate(p.get('spines', []))]
+    # (W1 re-preview critic, fix 1) `plain`: {jacket index: hex}, a plain card cover (no print) on that jacket's faces
+    plain = {int(k): v for k, v in (p.get('plain') or {}).items()}
+    pmats = [mat(bpy, f'{name}-plain{k}', h, 0.75, noise_bump=0.08) for k, h in sorted(plain.items())]
+    pidx = {k: 17 + len(spines) + j for j, k in enumerate(sorted(plain))}
     bm = bmesh.new(); y = 0.0
     for k in range(p['count']):
         t = rnd.choice([0.003, 0.003, 0.0035, 0.006]); t = p.get('t', t)
@@ -870,7 +874,7 @@ def sleeves(bpy, name, p, kit):
         if pick:
             ci = k % len(pick)
         for f in {f for v in vs for f in v.link_faces}:
-            f.material_index = ci if abs(f.normal.x) > 0.9 else (17 + k % len(spines) if spines else 16)
+            f.material_index = (pidx.get(k, ci)) if abs(f.normal.x) > 0.9 else (17 + k % len(spines) if spines else 16)
             for l in f.loops:
                 l[uv].uv = (l.vert.co.y / 0.315, l.vert.co.z / 0.315)
         sc = p.get('scatter', 1.0)         # 0: every jacket at exactly `lean`, square (placed to touch something)
@@ -879,7 +883,7 @@ def sleeves(bpy, name, p, kit):
         M = Matrix.Translation(step) @ Matrix.Rotation(math.radians(rnd.uniform(-1.5, 1.5) * sc), 4, 'Z') @ Matrix.Rotation(lean, 4, 'Y')
         bmesh.ops.transform(bm, matrix=M, verts=vs)
         y += 0.315 * 0 + t / math.cos(lean) * 1.0 + (rnd.uniform(0, 0.0015) if sc else p.get('gap', 0.0008))
-    o = obj(bpy, name, bm, covers + [edge] + spines, smooth=False)
+    o = obj(bpy, name, bm, covers + [edge] + spines + pmats, smooth=False)
     o.matrix_world = Matrix.Translation(Vector(p['start'])) @ Matrix.Rotation(math.radians(p.get('rotate', 0.0)), 4, 'Z')
     return [o]
 
@@ -1336,12 +1340,12 @@ def amp(bpy, name, p, kit):
         dark = mat(bpy, name + '-bezel', '#141312', 0.35)
         # (W1 final critic, fix 5: the faces read cold, flat L* 89) a printed scale (make_art.vu_scale), a warm incandescent
         # backlight (~2300 K, so it stays warm under the frame's 3000 K balance) at a quarter of the old strength, a glass front
-        face = mat(bpy, name + '-vu', image=os.path.join(TEX, 'vu-scale.jpg'), rough=0.5, emission='#FF9B45', strength=p.get('vu_strength', 0.015))   # (W1 checks: 0.045 read L* 78, b* +11; 0.02 L* 67, b* +17)
+        face = mat(bpy, name + '-vu', image=os.path.join(TEX, 'vu-scale.jpg'), rough=0.5, emission='#FF9B45', strength=p.get('vu_strength', 0.009))   # (W1 re-preview critic, fix 4: L* 68, b* +15 against 55-65, +25-35) 0.015 -> 0.009   # (W1 checks: 0.045 read L* 78, b* +11; 0.02 L* 67, b* +17)
         # (the coordinator, 01:09) a backlit dial's ink blocks the light: the emission is the printed scale times the warm tint
         nt_ = face.node_tree; bs_ = next(n for n in nt_.nodes if n.type == 'BSDF_PRINCIPLED')
         ti_ = next(n for n in nt_.nodes if n.type == 'TEX_IMAGE')
         mx_m = nt_.nodes.new('ShaderNodeMix'); mx_m.data_type = 'RGBA'; mx_m.blend_type = 'MULTIPLY'; mx_m.inputs['Factor'].default_value = 1.0
-        mx_m.inputs['B'].default_value = (1.0, 0.24, 0.03, 1.0)                 # ~2200 K (linear)
+        mx_m.inputs['B'].default_value = tuple(p.get('vu_tint', (1.0, 0.45, 0.12))) + (1.0,)   # (fix 4) the amber in the emission colour; was (1.0, 0.24, 0.03)
         nt_.links.new(ti_.outputs['Color'], mx_m.inputs['A']); nt_.links.new(mx_m.outputs['Result'], bs_.inputs['Emission Color'])
         vglass = mat(bpy, name + '-vuglass', '#FFFFFF', 0.06, transmission=1.0, ior=1.5)
         ndl = mat(bpy, name + '-needle', '#1A1412', 0.4)
