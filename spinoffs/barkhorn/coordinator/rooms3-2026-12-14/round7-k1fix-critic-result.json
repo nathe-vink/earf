@@ -1,0 +1,210 @@
+{
+ "frame": "K1",
+ "critic": {
+  "findings": [
+   {
+    "id": "F1",
+    "box": [
+     430,
+     55,
+     717,
+     552
+    ],
+    "kind": "repetition",
+    "severity": "major",
+    "what": "K1's centre is still W2's back-left vignette: a Core on a small table at the rim of a slim, single-trunk, palmate-leaved young tree in a dark, glossy tapered pot against a wall. Only the books under the lamp are gone, so ask 2 is half met. The same young tree in a dark tapered pot is also in W1 (the money tree at the right edge), so all three rooms carry one plant-and-pot type. Side by side the three read as one prop (crop k1R_xframe_plants.png). This is not about the pot's olive read, which stays refuted; it is about the plant and pot type.",
+    "why_it_hurts": "The owner has just called out repeated wall art. A third young tree in a dark pot, with a Core at its foot in two of the rooms, is exactly the 'that again' he will see when the four frames are shown together. It makes the set look templated rather than styled.",
+    "honest_fix": "Swap K1's plant for a different silhouette in a different container, from the same CC0 library. Options: a bird of paradise, a Kentia palm, a snake-plant clump or an olive tree, in a woven seagrass basket or an unglazed terracotta pot. Keep at least 20 px of wall to the chair and keep its leaves at least 20 px from the ball. The low lamp will still throw a strong leaf shadow on the back wall. If W2's lane is cheaper, change W2's back-left instead, for example by moving its Ice Core off the side table by the pachira. Either way, the two rooms must not both have a Core at the foot of a young tree."
+   },
+   {
+    "id": "F2",
+    "box": [
+     415,
+     235,
+     720,
+     555
+    ],
+    "kind": "staging",
+    "severity": "major",
+    "what": "Judged as asked: the drum does not read as the chair's reading lamp. By the shot positions it stands 0.86 m in front of the chair's centre and 0.74 m to its left, about 40 cm off the arm's front corner. That puts it ahead of a seated reader rather than beside the arm, so the readers and case on it are out of reach. In the frame, 126 px of floor plus the planter separate the chair's left arm post (x\u2248432) from the drum (x\u2248558), and the lamp groups with the plant as 'the corner lamp'. The drum has not moved since the last K1; the gap opened when the chair moved 21 cm left and 23 cm back to face out. The new pose itself reads naturally: three-quarter on, facing out toward the window side, the open book on the seat, nothing creepy or odd.",
+    "why_it_hurts": "Editorial reading corners (corner-04, corner-05) keep the side table within a hand's reach of the arm. Here the reading props are a stand-up-and-walk away, which a careful viewer reads as staged. It also weakens the lamp-and-chair link the owner cared about in his note on the light behind the chair.",
+    "honest_fix": "Cheap but partial: slide the chair about 10 cm right (x\u22480.90). That keeps at least 20 px of wall to the planter (58 to about 25 px) and closes the arm-to-drum gap to about 33 cm. The real fix rides on F1: take the plant out of the chair-to-drum gap, or let the chair's arm overlap the new planter by at least 40 px (never a near-touch). Then slide the chair about 25 cm right, so its left arm's front post ends 10-15 cm from the drum, keeping the 34\u00b0 turn. The drum and ball stay where they are, against plain wall."
+   },
+   {
+    "id": "F4",
+    "box": [
+     662,
+     312,
+     697,
+     344
+    ],
+    "kind": "product",
+    "severity": "major",
+    "what": "The teal glasses case touches the Core's base. By the shot geometry its long side is 74 mm from the lamp's axis against a 75 mm base radius, so they are in contact; the clash test's 1 mm tolerance hides it. In the frame the case's left end (x\u2248671) abuts the base's right flank (x\u2248672) with no drum top between them, and the pink base loses its right contour. The case also sits front-right of the lamp, not back-right as described, and its long axis runs along the rim almost end-on to the camera. It therefore reads as a short mint block, not a glasses case. K2 uses the same placement and shows the same contact.",
+    "why_it_hurts": "A mint block fused to the base of a cordless lamp reads as part of the product: a dock, a battery or a remote. That misinforms about the product, and it muddles the product's silhouette exactly where the eye lands first.",
+    "honest_fix": "Give the case at least 2.5 cm (about 8-10 px) of drum top from the base, and turn it so its long side faces the camera, which makes it read as a glasses case. The 44 cm drum top is tight. The cleanest arrangement is the case at front-left lying left-to-right, with the readers folded on top of it (a natural set-down that also fixes F3), its right end at least 8 px left of the base. Otherwise keep it front-right, at least 2.5 cm off the base and at least 1 cm in from the rim. Mirror the change in K2."
+   },
+   {
+    "id": "F3",
+    "box": [
+     582,
+     328,
+     633,
+     349
+    ],
+    "kind": "product",
+    "severity": "major",
+    "what": "Ask 1 is not met. The readers no longer read as a cord, but they still don't read as glasses. They lie flat on a drum top seen only about 14\u00b0 above its plane, so the lenses foreshorten to 3-4 px slits. At 960 they are a 45x10 px dark bar carrying 12 isolated specular pixels in a row, which reads as keys, a bracelet or a chain (crop k1R_readers10x.png). Their right end stops about 12 px short of the base's foot. At 480 they are a speck.",
+    "why_it_hurts": "An unidentifiable dark squiggle on the product's own table pulls the eye from the Core, and it fails an ask raised in the last round.",
+    "honest_fix": "Set them down the way folded readers usually land: resting on the folded temples and the lower rims, the fronts tilted about 65-75\u00b0 up from the drum, turned 20-30\u00b0 toward the camera. The two rims then show as two rounded shapes about 12-15 px tall joined by a bridge (about 45x15 px), which is unmistakable. Alternatively fold them onto the closed case (see F4). Keep at least 8 px of drum top between them and the base, and make the same change in K2."
+   },
+   {
+    "id": "F5",
+    "box": [
+     415,
+     622,
+     545,
+     640
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The rug's front edge runs 5-11 px above the frame's bottom edge from x\u2248420 to its front-right corner at (537, 629), with the taupe border band just above it. That makes a double line parallel to the frame edge, and the corner kisses the bottom (crop k1R_rugcorner8x.png).",
+    "why_it_hurts": "It is a classic edge tangent: a thin sliver of floor along the bottom that looks like a framing accident.",
+    "honest_fix": "Lengthen the rug 15 cm toward the camera: size 1.30 x 1.54, centre y 1.65, back edge unchanged at 2.42. The front edge then falls about 40 px below the frame and the right edge leaves cleanly at x\u2248540, with all four feet still on the rug. Do not shift the whole rug instead, because its back edge would reach the chair's back-left foot."
+   },
+   {
+    "id": "F8",
+    "box": [
+     586,
+     272,
+     604,
+     318
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The planter's right edge (x\u2248589-590) runs 10-11 px left of the room's corner line (x=600), from the pot rim (y\u2248275) down to the drum top (y\u2248318), leaving a parallel sliver of back wall. The restage moved the pot 3 cm right (x 1.85 to 1.88), which is what narrowed it. Ask 7 is only narrowly met: no object's edge lands on the line, and the ball is 22 px right of it against plain wall.",
+    "why_it_hurts": "Two verticals 10 px apart read as a near-tangent and pinch the space between the pot and the lamp.",
+    "honest_fix": "Put the pot back to x\u22481.85 (plant at x\u22481.90). That gives about 18-20 px of wall to the corner line, and the gap to the chair stays at 45 px or more. If F1 swaps the plant, this is moot; just keep the new pot at least 20 px off the corner line."
+   },
+   {
+    "id": "F6",
+    "box": [
+     252,
+     33,
+     282,
+     50
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The leftmost twig ends in a tip at (271, 41), aimed straight at the panel's rod end-cap at (261, 41): 10 px away, at the same height. Ask 6 is technically met (no overlap), but it reads as a near-kiss, and the twig's shadow passes by the rod end too (crop k1R_rodend_twigs8x.png).",
+    "why_it_hurts": "A point aimed at a corner is the strongest kind of tangent. The eye snaps to that 10 px gap at the top of the frame.",
+    "honest_fix": "Trim or reseed the leftmost stem so it ends at least 25 px from the rod end. Or move the panel about 5-8 cm left (x 0.37-0.40), which moves the rod end 12-20 px left. The panel's fringe stays 27 px above the backrest either way."
+   },
+   {
+    "id": "F7",
+    "box": [
+     306,
+     150,
+     342,
+     216
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The twig vase stands on the very end of the bookcase. Its right edge (x\u2248336) is 3 px inside the bookcase's right end (x\u2248339), so the two read as one vertical line. It is also the same plain glossy cylinder from the same 'stone_planter' generator as the floor pot, and it renders the same olive (L* 26, b* 21), so the frame shows one object at two sizes. W1 also has dry twigs in a vase (the white bottle on top of the record wall).",
+    "why_it_hurts": "The alignment looks snapped-to and precarious. The pot-and-vase echo, plus the twig echo with W1, adds to the 'same props again' feeling.",
+    "honest_fix": "Move the vase about 4 cm inboard (x\u22480.95). That puts it at least 12 px in from the bookcase end and at least 25 px from the backrest; going further left would make a new tangent with the backrest. Move the panel left with it (see F6) so the twigs stay clear. Give the vase a form and finish different from the pot: for example a matte rust or terracotta stoneware bottle with a neck, but not white (W1's vase) and not olive."
+   },
+   {
+    "id": "F9",
+    "box": [
+     875,
+     0,
+     960,
+     640
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The sheer at the right edge hangs in parallel, straight tube folds from top to bottom, with a ruler-straight vertical leading edge at x\u2248880. This is the same curtain generator W2's critic flagged (F5 there). Here it is out of focus (about 1.2 m from the camera against a 2.2 m focus at f/4), which softens it. Its blue-to-warm split is honest dusk spill from the off-frame window and needs no change.",
+    "why_it_hurts": "A dead-straight curtain edge is a CG tell, and it is a bright band right at the frame edge, where the eye leaves the picture.",
+    "honest_fix": "Apply W2's curtain fix here as well: varied fold depths and spacing, a slight fan toward the floor, a gentle sway along the leading edge, and linen slub. Then check at 960 that the leading edge no longer reads as a straight line."
+   },
+   {
+    "id": "F10",
+    "box": [
+     233,
+     292,
+     358,
+     322
+    ],
+    "kind": "staging",
+    "severity": "minor",
+    "what": "The 'teal' open book renders at L* 8, a* -2 on dark green leather (L* 10-18), so its cover disappears; only the white page edge reads. The shallow 11\u00b0 face-down tent reads as a closed book lying askew rather than an open one.",
+    "why_it_hurts": "The open book is the frame's 'someone was just here' cue, and at 960 it is half lost against the seat.",
+    "honest_fix": "Give it a lighter cloth cover that separates from the leather (ochre, rust or bone, not teal on green), and steepen the tent to 15-20\u00b0 so it reads as open. Keep its shadow on the cushion."
+   }
+  ],
+  "owner_notes_check": "- 'More like Architectural Digest or editorial; lived in, but doesn't look intentionally designed': partly met. It reads as a credible, moody evening corner, and the props tell a story (book face down, readers set aside). Staging holds it back, not rendering: the repeated vignette (F1), the side table stranded ahead of the chair (F2) and the muddled product table (F3, F4).\n- 'Use different color cores': met. Dust here; W1 and W2 use other colours.\n- 'Put a hemisphere hanging in a corner above the chair, and replace any lamp with a core': the Core is the only lamp. K1 has no Hemisphere, which is right if that note belongs to W2 (the dome over the window chair). Worth confirming, because K1 is also a chair in a corner.\n- 'The light is behind the chair and it's not the primary light source': fixed. The Core is the only and primary light, and it lights the chair's front and seat. It now sits ahead of the chair rather than behind it; see F2 for the reach.\n- 'Same wall art in multiple places': met. The woven panel appears only in K1. But the plant-and-Core vignette now carries the same 'seen it twice' risk (F1).\n- 'That blotchy isn't normal': met. Nothing blotchy at viewing size. The walls stay smooth even under a 3x contrast stretch. The dim upper-left back wall shows only faint soft mottling when stretched, which is the known through-glass noise and invisible at 960.\n- 'Fill the shelf spots with records': does not apply. K1's shelves are books with no visible gaps; the records are behind the camera.\n- 'Why is that chair facing the corner, creepy' (16 Dec): fixed. The chair faces out, three-quarter on, and the pose reads natural.\n- 'What's technically possible trumps what looks cool' and 'a bad job at looking real is the worst case': no physics violations found. The only not-quite-real reads are the readers (unreadable, F3) and the straight sheer folds (F9).",
+  "products_check": "CORE (Dust):\n- Stands straight on the drum, with no cord.\n- The ball clips white (accepted), with its thin tinted rim; the base glows pink.\n- It throws peach light on the walls, seat and floor. Its reflections in the glazed pot, the vase and the lacquered drum top are where they should be.\n- The drum casts an honest umbra on the floor: about L* 20 at 0.3 m from the ball, rising to about 36 farther out, so the drum top is not hiding a shadow trick.\n- The ball sits 22 px right of the corner line, against plain right wall, at least 25 px from the nearest leaf.\n- Two problems on its table: the glasses case touches the base's right flank and reads as an attached block (F4), and the readers don't read as glasses (F3). Both repeat in K2.\n- No Hemisphere, Tropos or Mantle in this frame, and none expected.",
+  "exposure": "Keep +0.3. I verified the ladder: 3.11% of the frame above L* 85 at a median L* of 35.3. +0.2 gives 2.85% at 33.9; +0.4 gives 3.37% at 36.6, which is over the roughly 3.3% limit. About 12,000 of the 19,100 px above 85 are the honest hot oval the ball throws on the right wall 22 cm away (L* about 91, not clipped). The rest is the clipped ball (accepted), its base, and the lacquer reflection in front of it. Dropping to +0.2 would only sink the chair (L* 10-18) and the books, which are already near black, with nothing gained in the highlights.",
+  "send_to_owner": "No, not yet. Before the owner sees it:\n(1) Break the repeat with W2's back-left. Best: swap K1's young tree and dark tapered pot for a different plant and container (F1). Alternatively change W2's back-left, if that lane is cheaper.\n(2) Take the glasses case off the Core's base and turn it side-on (F4).\n(3) Stand the readers up, or fold them onto the case (F3).\n(4) Lengthen the rug so its front edge leaves the frame (F5).\nF6-F10 and the pot-to-corner sliver (F8) are cheap and can ride in the same re-preview. F2 needs a decision: the chair 10 cm right now, or the full move together with the plant swap.\nIf the plant can't change today, send it with F3-F5 fixed, and name the repeat with W2 to the owner up front.",
+  "overall": "A believable, well-lit evening corner, and a clear step up from the corner-facing version. The chair now faces out naturally, the Core is the only and primary light, and the physics holds:\n- Feet, pot and drum contacts all sit with contact shadows.\n- Every object casts a plausible shadow from a low source on the right, including the plant's soft leaf shadow up the back wall and the drum's floor umbra.\n- Glossy reflections of the ball show in the pot, the vase and the lacquer, and the dusk spill on the sheer is honest.\n- No fireflies: the only isolated bright pixels are real glints on the readers, the pot rim and a page edge.\n- No visible blotches, and 'leaf_glow' is a translucent lobe, not emission.\n\nWhat keeps it short of the references is staging, not rendering:\n- The centre repeats W2's Core beside a young tree in a dark pot, and it is the third such tree across the rooms.\n- The drum is stranded a step ahead of the chair, so the reading props are out of reach.\n- The product's own table is muddled: the case is fused to the base and the readers are an unreadable squiggle.\n\nSmaller points: the rug's front edge grazes the frame bottom, a twig tip points at the rod end, the vase sits on the bookcase's very end and copies the pot, there is a 10 px sliver between the pot and the corner, the sheer's folds are straight, and the book vanishes into the leather. The rug reads dusty mauve rather than oatmeal because its centre is in the drum's penumbra under blue dusk fill; that is honest and needs no action.\n\nLast critic's asks, one by one:\n- (1) Not met: no longer a cord, but not glasses either.\n- (2) Half met: the books are gone, the tree-and-dark-pot vignette remains.\n- (3) Met: 58 px of wall between the chair and the planter; all feet on the rug and in frame, the nearest 28 px from the bottom.\n- (4) Met: the fringe is 27 px above the backrest.\n- (5) Met: heathered texture and a woven border; it reads as a rug, not a plane.\n- (6) Technically met, but a 10 px near-kiss.\n- (7) Narrowly met: a 10 px sliver to the pot; the ball is 22 px clear, against plain wall.\n- (8) Met at +0.3: 3.11% above L* 85.\n\nKey crops, all in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/:\n- k1R_xframe_plants.png (W1, W2 and K1 plants side by side)\n- k1R_case_base10x.png\n- k1R_readers10x.png\n- k1R_drum_1x_nn3.png\n- k1R_rugcorner8x.png\n- k1R_rodend_twigs8x.png\n- k1R_vase_bookend8x.png\n- k1R_cornerline8x.png\n- k1R_above85.png\n- k1R_wallUL_stretch3.png"
+ },
+ "skeptic": {
+  "verdicts": [
+   {
+    "id": "F1",
+    "verdict": "refuted",
+    "reason": "The facts are wrong. K1's plant has round, scalloped single leaves (k1v_leaves_6x.png in e53/crops), not palmate leaflets. W1's braided money tree and W2's tall tree are both pachiras in matte, grained or ribbed dark pots, so they are the matching pair; K1 is the odd one out. K1's pot is a smooth gloss glaze, its table an oxblood drum rather than W2's two-tier wood table, and its Dust Core stands directly on the drum where W2's Ice Core sits on books. 'A Core near a plant' cannot be avoided when every room has both. Ask 2 is met. Swapping the plant would reopen asks 3 and 7 and the leaf shadow, and changing W2 would disturb its running final passes."
+   },
+   {
+    "id": "F2",
+    "verdict": "refuted",
+    "reason": "The numbers are right: 0.86 m ahead of the chair, 0.74 m to its left, about 37-39 cm from the drum's edge to the arm's front foot (which I place at about 1.33, 1.67 from the image). The conclusion is overstated. The readers are about 52 cm from the front post, within a seated lean, so nobody has to stand up and walk. In the frame the lamp is the corner's only light, the chair is turned toward it and sits in its pool, and the readers and the open book link the two. The spacing reads as a normal home and gives the product room. The pose reads naturally and nothing about it is creepy. The 10 cm nudge is optional, and it must not be combined with F8's pot move, which would leave about 19 px between chair and planter."
+   },
+   {
+    "id": "F4",
+    "verdict": "confirmed",
+    "reason": "The geometry checks out: the case's long side is 74 mm from the lamp's axis against a 75 mm base radius. The case is front-right of the lamp, not back-right: 78 mm nearer the camera and 96 mm to its right, with its long axis about 4 degrees off the line of sight, so it is seen end-on. At 10x its left end merges with the base's right flank and no drum top shows between them (k1v_readers_case_10x.png). It reads as a mint block attached to the lamp, like a dock or remote, at the focal point. K2 shows the same contact (k2v_case_base_4x.png), and the K2 critic also read it as mint soap. Fix both frames as proposed."
+   },
+   {
+    "id": "F3",
+    "verdict": "confirmed",
+    "reason": "The readers cover x 584-626, y 331-345: a dark diagonal bar with 6-7 separate glints (L up to 242). At 960 they read as a chain or keys, not clearly as glasses. Ask 1 is only half met: they no longer read as a cord, but they don't yet read as glasses. Standing them on their folded temples, fronts tilted up and turned toward the camera, is realistic and cheap. Make the same change in K2."
+   },
+   {
+    "id": "F5",
+    "verdict": "confirmed",
+    "reason": "Minor. The rug's front edge leaves the frame at about x 445. From there to its corner at (536, 629) it runs 1-11 px above the bottom edge, with the taupe border band parallel just above it (the luminance drops at rows 638, 632 and 629 at x 450, 500 and 530). It is a visible near-tangent along the bottom. Lengthening the rug 15 cm toward the camera puts the corner at about (557, 679), out of frame, and the right edge then leaves the frame at x\u2248541. All feet stay on the rug."
+   },
+   {
+    "id": "F8",
+    "verdict": "confirmed",
+    "reason": "Minor but free. The pot's edge is at x 590 and the corner at 600-601, leaving a 10 px bright strip of back wall (L about 135-140, between the pot at about 60 and the right wall at about 100) from y 275 to 318, right at the focal point (k1v_pot_corner_6x.png). Moving the pot back to x 1.85 widens the strip to about 16-17 px, and the chair gap stays at about 51 px. Do not combine this with F2's nudge."
+   },
+   {
+    "id": "F6",
+    "verdict": "refuted",
+    "reason": "The tip position is right: (271, 41), about 10 px from the end of the rod cap at x 261. But the twig is a hairline only about 10-15 L darker than the wall (about 92 against 105), and its shadow is softer still (k1v_rodend_twig_10x.png). The near-kiss cannot be seen at viewing size. Ask 6 is met."
+   },
+   {
+    "id": "F7",
+    "verdict": "refuted",
+    "reason": "The vase's right edge at x 335-336 is 3-4 px inside the bookcase end at 339, and its base sits 12 mm from the edge. At 960 this reads as an ordinary end-of-shelf placement, not a precarious one. Moving the vase 4 cm inboard would push the twigs onto the rod end unless the panel moves too. The vase is tall and slim (height about 2.2x width) where the floor pot is squat and flared (about 1.2x), so the shared glaze reads as a matched set, not one object at two sizes. The echo with W1 is weak: one stem in a white bottle there, a bundle in a dark vase here."
+   },
+   {
+    "id": "F9",
+    "verdict": "refuted",
+    "reason": "A sheer on a track hangs in regular vertical folds with a straight leading edge; corner-09, a real photo, shows exactly that at its frame edge. Here the sheer is out of focus, its folds wander slightly at 2x (k1v_sheer_2x.png), and its split between window blue and lamp warmth is honest. Adding sway and a fan would make it look more styled, not more real."
+   },
+   {
+    "id": "F10",
+    "verdict": "refuted",
+    "reason": "The cover does blend in: L* 8.9 against leather at 6.6-22. But the white page block shows as a kinked chevron (k1v_book_5x.png), which reads at 960 as a book left open face down on the seat. The 'someone was just here' cue works. A lighter cover would be optional polish, not a fix."
+   }
+  ],
+  "missed": [
+   "The critic missed the base light leak, and it shows in K1 too. Under the pink base's front edge, at about (641-654, 332-336), there is a blue-white line (RGB 252-255, 255, 255). It is not pink, so the light is escaping without passing through the tinted acrylic. It is the same leak the K2 critic found (K2 at about x 240-300, y 495; crops k1v_base_foot_8x.png and k2v_basefoot_3x.png in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/). The queued closed bottom and foot must be in this K round and checked in K1 as well."
+  ],
+  "send_to_owner_view": "Not yet, but one K re-preview gets it there. The restage works: the chair faces out three-quarters, nothing about it reads as creepy or odd, and the Dust lamp is clearly the corner's main light.\n\nIn one re-preview, alongside K2:\n1. The case: at least 2.5 cm off the base and turned side-on (F4).\n2. The readers: standing on their temples, or set on the case (F3).\n3. The base leak: the K2 closed-bottom fix, checked here too.\n4. The rug: 15 cm longer toward the camera (F5).\n5. The pot: back to x 1.85 (F8).\n\nNo plant swap and no W2 change; ask 2 is met. Leave F6, F7, F9 and F10 alone. The F2 chair nudge is optional, and should not be done together with the pot move.\n\nThe last critic's asks:\n- 1 half met (F3).\n- 2 met.\n- 3 met: about 50 px of wall to the planter, all feet in frame.\n- 4 met: the fringe is about 29 px clear of the backrest.\n- 5 met: the rug reads as a heathered flatweave.\n- 6 met.\n- 7 met: the pot edge is 10 px off the corner line, the ball 22 px clear against plain wall.\n- 8 met at +0.3: 3.11% above L* 85, median 35.3. Keep +0.3.\n\nNo blotchiness is visible at viewing size; the walls show only smooth gradients at a 3x stretch."
+ }
+}
