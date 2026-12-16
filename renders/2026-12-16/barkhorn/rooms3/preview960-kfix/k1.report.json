@@ -2,8 +2,8 @@
  "shot": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv3/k1-s1.json",
  "image": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv3/k1-s1.exr",
  "seconds": {
-  "build": 6.1,
-  "render": 2516.6
+  "build": 7.6,
+  "render": 4598.1
  },
  "samples": 512,
  "size": [
@@ -31,7 +31,7 @@
  },
  "clash": {
   "tol_mm": 1.0,
-  "pairs_tested": 73,
+  "pairs_tested": 74,
   "clashes": 0,
   "worst": [],
   "joints": [
@@ -66,15 +66,15 @@
    {
     "a": "prop18-kit",
     "a_group": "prop18",
-    "b": "prop17-kit",
+    "b": "prop17-kit-soil",
     "b_group": "prop17",
-    "depth_mm": 2.2,
+    "depth_mm": 1.7,
     "at": [
-     0.914,
-     2.643,
-     1.02
+     0.99,
+     2.663,
+     0.99
     ],
-    "crossing_tris": 24
+    "crossing_tris": 18
    }
   ],
   "soft": [],
@@ -89,8 +89,8 @@
     649,
     287
    ],
-   "lum": 1.5544,
-   "x_median": 3061.9,
+   "lum": 1.5409,
+   "x_median": 2838.7,
    "lit": true
   }
  ],

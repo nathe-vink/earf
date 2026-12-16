@@ -2,7 +2,7 @@
  "floating": [],
  "floats": 0,
  "tol_mm": 1.0,
- "pairs_tested": 73,
+ "pairs_tested": 74,
  "clashes": 0,
  "worst": [],
  "joints": [
@@ -37,15 +37,15 @@
   {
    "a": "prop18-kit",
    "a_group": "prop18",
-   "b": "prop17-kit",
+   "b": "prop17-kit-soil",
    "b_group": "prop17",
-   "depth_mm": 2.2,
+   "depth_mm": 1.7,
    "at": [
-    0.914,
-    2.643,
-    1.02
+    0.99,
+    2.663,
+    0.99
    ],
-   "crossing_tris": 24
+   "crossing_tris": 18
   }
  ],
  "soft": [],
