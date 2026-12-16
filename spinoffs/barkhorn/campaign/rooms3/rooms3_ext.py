@@ -2336,3 +2336,15 @@ def book_open_down(bpy, name, p, kit):
     for q in objs:
         q.matrix_world = M @ q.matrix_world
     return objs
+
+
+def glasses_case(bpy, name, p, kit):
+    """(K2 final critic, fix 3) a hard case for the readers in teal leatherette: a rounded capsule `size` [l, w, h] with
+    a fine seam where its lid meets its tray. `position` [x, y, z] the surface under it, `rotate` z."""
+    l, w, h = p.get('size', [0.15, 0.06, 0.032]); r = min(w, h) * 0.45
+    bm = bmesh.new(); _rbox(bm, (l, w, h), (0, 0, h / 2), r, 5)
+    m = mat(bpy, name + '-leather', p.get('color', '#2E6A63'), 0.5, noise_bump=0.35, coat=0.15)
+    o = obj(bpy, name, bm, m, smooth=True)
+    sb = bmesh.new(); _rbox(sb, (l + 0.0006, w + 0.0006, 0.0012), (0, 0, h * 0.42), r * 0.98, 5)   # the seam, a dark hairline proud by 0.3 mm
+    s_ = obj(bpy, name + '-seam', sb, mat(bpy, name + '-seam', '#1B3B37', 0.7), smooth=True)
+    return _place([o, s_], tuple(p['position']), p.get('rotate', 0.0))

@@ -638,7 +638,8 @@ CHAIR_K = (1.01 - 0.055 + _KDX, 1.55)   # (K1 final, fix 3) 5.5 cm camera-left w
 CHAIR_K_RZ = ARM_RZ - 30.0 + float(os.environ.get('K_CHAIR_DRZ', '14.0'))                               # (7b, K1-01) the chair turned 30 deg more, its seat toward the drum
 # K1-06: the planter changed, not the drum: slimmer and taller, glazed, 15 cm of air behind the drum, off the rug
 DT_K = 0.52                                              # the drum table's height
-K2_CAM_Z, K2_TILT, K2_PAN = 1.15, 17.0, 4.2               # K2's camera height, frame-centre drop and pan (deg)
+K2_CAM_Z, K2_TILT, K2_PAN = 1.15, 17.0, 4.2 + 1.1     # (K2 final, fix 4) 1.1 deg right: the drum's left edge leaves the frame
+# was               # K2's camera height, frame-centre drop and pan (deg)
 BOOKK_H = 0.028                                          # (7b, K2-02) a thinner hardback, 28 mm (art_books' t)
 # (7b, K1-02) off the ball's background; (16:43) 30 cm further left, 50+ px clear of the ball in K1, standing wholly on the
 # rug, 1 cm inside its edge (trimming the rug would leave a chair foot off it)
@@ -718,7 +719,11 @@ def corner():
     P += [ext('drum_table', position=[round(sx, 4), round(sy, 4), 0.0], r=0.22, h=DT),
           ext('book_open_down', position=[round(bkw[0], 4), round(bkw[1], 4), rt + 0.55015], rotate=CHAIR_K_RZ + 180.0, tilt=[-4.43, 3.10],
               rz_local=10.0, angle=11.0, size=[0.15, 0.22, 0.024], color='#3E5F5A', soft=True),   # its two edges on the seat: a pose searched on a 1 cm raycast of the model's seat (rests and clash both clear)
-          ext('readers', position=[round(sx - 0.11, 4), round(sy - 0.07, 4), DT + 0.0005], rotate=-35.0),
+          # (K2 final critic, fix 5) turned 25 deg off K2's axis, their nearest point 5 cm inside the bullnose
+          ext('readers', position=[round(sx - 0.11, 4), round(sy - 0.07, 4), DT + 0.0005], rotate=-60.0),
+          # (K2 final critic, fix 3: with the book gone the frame was all peach and rust) the readers' teal hard case on the
+          # drum's back-right in the Core's light, tangent to the rim, 3 cm in from the edge, 9 cm clear of the ball's foot
+          ext('glasses_case', position=[round(sx + 0.12, 4), round(sy - 0.07, 4), DT + 0.0005], rotate=60.0, size=[0.15, 0.06, 0.032]),
           ext('lamp_env', env={'CORE_DOCK': '0'}),                    # round 5: off its dock, as in W1 and W2 (no cord)
           shots._family(cores=[('dust', round(CORE_K[0], 4), round(CORE_K[1], 4), DT + 0.0005, 0.0)])]   # Dust
     # the big-leaved tree behind the Core, in a slim tall glazed pot (K1-06), 15 cm of air behind the drum
