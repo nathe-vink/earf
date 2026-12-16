@@ -147,13 +147,13 @@ def rug_k(W=1500, H=1900, seed=21):
     save(col, 'rug-k-flat.jpg'); save(np.repeat(np.clip(hgt, 0, 1)[..., None], 3, -1), 'rug-k-flat_h.png')
 
 
-def rug_k2(seed=21, mm=0.5):
+def rug_k2(seed=21, mm=0.5, size=(1300, 1540), out='rug-k-flat2'):
     """(K1 final critic, fix 5) K's flatweave at its true size (1.30 x 1.39 m, 0.5 mm a pixel): a warmer flax ground
     (b* about +5 on the last), heathered yarn (about 4-6 L* at 0.5-3 cm), a weft-faced rib every 4 mm (the normal), a
     faint abrash along the picks, and a 5.5 cm taupe band 6 cm in from the edge, woven like the field, its inner edge
     wandering a few mm. Square corners; no hairlines."""
     rnd = np.random.default_rng(seed)
-    W, H = int(1300 / mm), int(1390 / mm)
+    W, H = int(size[0] / mm), int(size[1] / mm)            # (K1 critic D) 1.30 x 1.54 m, was 1.39 long
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     ground, band = hexc('#D2BF9B'), hexc('#8F7F68')
     d = np.minimum(np.minimum(x, W - 1 - x), np.minimum(y, H - 1 - y)) * mm        # mm from the nearest edge
@@ -172,7 +172,7 @@ def rug_k2(seed=21, mm=0.5):
     col = np.clip(col * (1 + heat + yarn + abr)[..., None] * (0.94 + 0.06 * ridge)[..., None], 0, 1)
     warp = 0.5 + 0.5 * np.cos(2 * np.pi * x / (2.5 / mm))
     hgt = 0.55 * ridge + 0.12 * warp + 0.33 * (0.5 + yarn * 8)
-    save(col, 'rug-k-flat2.jpg'); Image.fromarray((np.clip(hgt, 0, 1) * 255).astype(np.uint8), 'L').save(os.path.join(OUT, 'rug-k-flat2_h.png'), optimize=True)
+    save(col, out + '.jpg'); Image.fromarray((np.clip(hgt, 0, 1) * 255).astype(np.uint8), 'L').save(os.path.join(OUT, out + '_h.png'), optimize=True)
 
 
 def covers_top(N=700):
