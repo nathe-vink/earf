@@ -168,7 +168,7 @@ MID_SHELF, LOW_SHELF = 0.346, 0.044                     # side_table_01's two lo
 # 0.01-0.46 x 0.01-0.37 (the hinge blocks to 0.3795, a front part to -0.032), its top at 0.0941 (the asset, measured)
 # (round 7, W1-06: its deck read black at every rung) turned 13 degrees back, so its front-left edge faces the Ember Core
 # and the camera; its back corner still 5 mm inside the console's back edge (the rotated plinth and hinge blocks' reach)
-MANTLE_RZ = -8.0                                        # (7b) 3 deg more, the Ember's highlight along the deck's front edge
+MANTLE_RZ = float(os.environ.get('MANTLE_RZ', -8.0))                                       # (7b) 3 deg more, the Ember's highlight along the deck's front edge
 _MB = max(x * math.sin(math.radians(MANTLE_RZ)) + y * math.cos(math.radians(MANTLE_RZ)) for x in (0.01, 0.46) for y in (-0.032, 0.3795))
 MANTLE_O = (0.04, SHELF_Y - CON_GAP - 0.005 - _MB)       # its back 5 mm inside the console's back edge (the coordinator, 04:26: 10 cm
                                                         # nearer the Core still, its left edge 14 cm from the ball)
@@ -510,8 +510,9 @@ def speakers_room():
     # (7b, W1-01: jammed against the right Tropos, its pot's shadow from the can a figure on the wall) forward and right, a
     # smaller pot and tree: 30 px clear of the box, its shadow off the visible wall
     # (W1 final critic, fix 6: the can's spill threw its leaves and pot big on the side wall) 18 cm toward the camera
-    P += [ext('stone_planter', position=[2.04, 2.04, 0.0], r_top=0.16, r_bot=0.13, h=0.42),   # (7b clash) 1 cm wider: the trunk's flare met its rim
-          ext('asset_part', model='pachira_aquatica_01', keep=['bark_a', 'leaves_a'], position=[2.04, 2.04, 0.42 - 0.03 + 0.0105], scale=0.70,
+    TREE_W = tuple(json.loads(os.environ.get('TREE_W', '[2.04, 2.04]')))
+    P += [ext('stone_planter', position=[TREE_W[0], TREE_W[1], 0.0], r_top=0.16, r_bot=0.13, h=0.42),   # (7b clash) 1 cm wider: the trunk's flare met its rim
+          ext('asset_part', model='pachira_aquatica_01', keep=['bark_a', 'leaves_a'], position=[TREE_W[0], TREE_W[1], 0.42 - 0.03 + 0.0105], scale=0.70,
               rotate=90, subsurf=2)]
     # W2's view: the house across the street, a few windows lit; sheer curtains drawn back at the window's sides
     wz0, wz1 = WINDOW['sill'], WINDOW['sill'] + WINDOW['size'][1] * 0.68
