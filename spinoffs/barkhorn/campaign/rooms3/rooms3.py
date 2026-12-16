@@ -747,7 +747,7 @@ def corner():
           # (the owner 15:32) the readers are off the case: the case lies closed on the drum alone   # (K1 critic's set-down) folded, lying lens-up on the case, square with it (front-right they crowded the base in K2)   # (K2 critic, fix 3) folded, standing, leaning back on their temples, 12 deg further turned
           # (K2 final critic, fix 3: with the book gone the frame was all peach and rust) the readers' teal hard case on the
           # drum's back-right in the Core's light, tangent to the rim, 3 cm in from the edge, 9 cm clear of the ball's foot
-          ext('glasses_case', position=[1.830, 1.355, DT + 0.0005], rotate=-30.0, size=[0.14, 0.06, 0.032],   # (K1+K2 critics) front-left, long side to K1, 10 cm off the base
+          ext('glasses_case', position=[*json.loads(os.environ.get('CASE_XY', '[1.760, 1.505]')), DT + 0.0005], rotate=float(os.environ.get('CASE_RZ', '-30')), size=[0.14, 0.06, 0.032],   # (K1+K2 critics) front-left, long side to K1, 10 cm off the base
               color=os.environ.get('CASE_COL', '#1A50D0')),   # (the coordinator 11:23, option a) a deep bottle green under Dust's light (rendered hue ~125); no albedo comes back blue-green
                 # (K2 critic, fix 2) 2 cm+ clear of the base, front-right; a bluer albedo (LCh hue 258) that renders blue-green
           ext('lamp_env', env={'CORE_DOCK': '0'}),                    # round 5: off its dock, as in W1 and W2 (no cord)
