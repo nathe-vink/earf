@@ -1297,7 +1297,7 @@ def amp(bpy, name, p, kit):
         dark = mat(bpy, name + '-bezel', '#141312', 0.35)
         # (W1 final critic, fix 5: the faces read cold, flat L* 89) a printed scale (make_art.vu_scale), a warm incandescent
         # backlight (~2300 K, so it stays warm under the frame's 3000 K balance) at a quarter of the old strength, a glass front
-        face = mat(bpy, name + '-vu', image=os.path.join(TEX, 'vu-scale.jpg'), rough=0.5, emission='#FF9B45', strength=p.get('vu_strength', 0.02))   # (W1 check b: 0.045 read L* 78, b* +11)
+        face = mat(bpy, name + '-vu', image=os.path.join(TEX, 'vu-scale.jpg'), rough=0.5, emission='#FF9B45', strength=p.get('vu_strength', 0.015))   # (W1 checks: 0.045 read L* 78, b* +11; 0.02 L* 67, b* +17)
         # (the coordinator, 01:09) a backlit dial's ink blocks the light: the emission is the printed scale times the warm tint
         nt_ = face.node_tree; bs_ = next(n for n in nt_.nodes if n.type == 'BSDF_PRINCIPLED')
         ti_ = next(n for n in nt_.nodes if n.type == 'TEX_IMAGE')
