@@ -151,7 +151,7 @@ RUG_X, RUG_Y, RUG_TOP = (-2.0915, 1.75), (-1.88, 1.536), 0.0005 + RUG_T   # (cla
 # (x -2.1065 since it came off the skirting) and its fringe (4.4 cm) 5 mm short of the right Tropos' foot (y 2.0256)
 SHEER_L_DY = float(os.environ.get('SHEER_L_DY', '0.20'))   # (W2 final 19:03, blocker 1) the left sheer's stack and the rod's left end 20 cm toward the window
 SOFA_V2 = os.environ.get('SOFA_V2', '1') == '1'
-THROW_SIDE = int(os.environ.get('THROW_SIDE', '-1'))       # (W2 final 19:03, major 3) on test: +1 the other arm
+THROW_SIDE = int(os.environ.get('THROW_SIDE', '1'))        # (W2 final 19:03, major 3) over the near arm, in the dome's and the Acid's light (on the far arm it read as a dark box)
 PACH_RZ = float(os.environ.get('PACH_RZ', '0'))            # (W2 final 19:03, F3) on test
 SOFA_E = dict(w=2.3, d=0.98, base=0.16, seat=0.38, back=0.68, back_d=0.25)   # the boucle sofa (its own builder)
 # (the coordinator, 02:44: at (0.85, -0.12) W2 drew the ball as an egg, 1.18) Acid-alone W1 tests at 32 spp: the disc in the
