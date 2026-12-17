@@ -1,0 +1,248 @@
+{
+ "frame": "W1 (the record wall, re-preview after the last critic's fixes)",
+ "critic": {
+  "findings": [
+   {
+    "id": "W1-01-top-row-not-records",
+    "box": [
+     270,
+     128,
+     690,
+     212
+    ],
+    "kind": "staging",
+    "severity": "blocker",
+    "what": "The owner's 15 Dec request, 'fill the shelf spots with records', is not met anywhere in the top row (5 bays). Bay 1 is a row of books (props[28]). Bay 2 is a 4-book stack plus a small white ceramic vase (props[29], [30]). Bay 3 holds two face-out covers (props[31]). Bay 4 is a 3-book stack plus a wooden bowl (props[32], [33]). Bay 5 has a row of books only 0.187 m long, so its right half is empty (props[34]). The book spines show about 46 px tall with uneven tops, against about 65 px for the LP rows below. At viewing size bays 2 and 4 read as empty.",
+    "why_it_hurts": "This is the first thing the owner will check, two days after he asked. The brief's rule is that every bay except the lamp cubby and the painting bay holds records. The top row is the most visible row of the hero record wall, and books and objects there make it read as styled shelving instead of his record room (compare living-02).",
+    "honest_fix": "Replace props 28-30 and 32-34 with LP rows from the generator used for the rows below: 31.4 cm sleeves, 3.5 mm spines, worn spines, new seeds so no run of spines repeats a lower row. Fill each bay to about 85-90% and let the last 3-5 records lean. The simpler route is to raise record_wall z1 from 1.70 to 2.075 so the same code builds the top row. Its eye_z 1.25 hides the bottom 4-5 cm behind the shelf lip, which is correct from this low viewpoint. Bay 3 can keep a face-out pair only if a full, set-back row stands behind it, as in the cream-b bay; otherwise fill it too. Keep the fern and vase on top of the unit. Re-run clash and rests-on, and check in the re-preview that the darker spines don't read as a black band (the row is lit only from below)."
+   },
+   {
+    "id": "W1-02-four-disc-covers",
+    "box": [
+     309,
+     490,
+     606,
+     600
+    ],
+    "kind": "repetition",
+    "severity": "major",
+    "what": "All four covers that show their faces use the same disc-on-square idea:\n- the top-centre front cover, ochre with a dark-red dot, which at this size reads as the Japanese flag [451,150,509,201];\n- the now-playing cream-b, with a thin circle [523,385,597,450];\n- the front record of the console bay, a big white disc on black [532,491,606,563];\n- the sleeve leaning on the floor, a green disc on a green band [309,520,386,600].\nThe two at the console's foot are also the flattest, highest-contrast and most saturated non-product patches in the frame. The sleeve's white is L* 60 next to an L* 4 bay, and its green is a pure emerald. Both have vector-clean colour fields, razor edges and no board, wear or print texture. Fix (3) removed the cream-b repeat, but its new ochre cover added the fourth disc.",
+    "why_it_hurts": "The owner flagged repetition today ('same wall art in multiple places'). Four discs, on top of two Core balls, two woofers, ports, horn drivers and a platter, read as one graphic repeated: 'that again'. The vector-flat covers are the most render-looking items in the frame, and the bright pair at the console's foot pulls the eye away from the Ember and the Mantle.",
+    "honest_fix": "Keep one disc at most: the quiet cream-b now-playing sleeve. Replace the other three with covers in different graphic languages that appear nowhere else in the room set, for example:\n- a mid-tone photographic cover for the front of the console bay;\n- a typographic or striped cover for the leaning sleeve;\n- LPs in the top-centre bay (finding 1), or a dark photographic cover if a face-out pair stays.\nMake the face-out covers look like printed board: slight sheen and roughness variation, the 3 mm board edge catching light, soft corner wear or ring wear on the leaning one. Keep their whites off-white, around L* 55 or below at this exposure, so they sit under the Core."
+   },
+   {
+    "id": "W1-03-bottom-left-bay-box",
+    "box": [
+     276,
+     458,
+     311,
+     540
+    ],
+    "kind": "staging",
+    "severity": "minor",
+    "what": "The bottom-left bay behind the console's left end holds a black box, not records. Its twin at the bottom right (x 645-680) holds LPs.",
+    "why_it_hurts": "It breaks the same owner instruction. It reads as a dark hole between the left speaker and the console and doesn't match the right side.",
+    "honest_fix": "Swap the box for an LP row like the bottom-right bay's. The left speaker's cord already ends behind the console, so nothing else moves."
+   },
+   {
+    "id": "W1-04-sleeve-console-tangent",
+    "box": [
+     303,
+     518,
+     318,
+     600
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The leaning sleeve's left edge falls on exactly the same line as the console's left edge: x 309.5 for the console (rows 485-512) and x 309.5 for the sleeve (rows 525-545), drifting only to 306.5 at its foot.",
+    "why_it_hurts": "It's a dead tangent on the most foreground object. The sleeve looks pasted onto the console's outline, and the depth between them (the sleeve stands in front of the door) disappears.",
+    "honest_fix": "Slide the sleeve about 9 cm right (props[52] start x -0.40 to about -0.31) so roughly 20 px of console door shows to its left. Alternatively, let it overhang the console edge by a third of its width. Yaw it 4-6 degrees off parallel; it still rests on the door. If finding 2 replaces this sleeve, place the new one the same way."
+   },
+   {
+    "id": "W1-05-toe-in-not-mirrored",
+    "box": [
+     822,
+     376,
+     833,
+     566
+    ],
+    "kind": "staging",
+    "severity": "minor",
+    "what": "The speakers are not a mirrored pair: the left is at rotate_z +11 degrees and the right at -26 degrees, while the camera ray to each is about 22 degrees. As a result:\n- the left speaker shows its inner side and the right its outer side, so both show the mask part 'right' as a pale strip at their right edge (left [247,378,259,566], right [822,376,833,566]);\n- both horn drivers sit right of their horn centres (+10.4 px on the left, +5.0 px on the right), where a mirrored pair would shift them in opposite directions.",
+    "why_it_hurts": "In a straight-on, symmetrical elevation, the pair reads as one speaker pasted twice and turned the same way. The man who designed the speaker will see that one is turned more than the other.",
+    "honest_fix": "Mirror the toe-in by setting the left instance to +26 degrees in both product entries, to match the right's -26 degrees. This leaves the right speaker, and its passed 'no hot spot' state, untouched. Each speaker then shows about a 4 px sliver of its outer side, and the drivers shift symmetrically. Afterwards, re-check the left speaker for a new glint and the left woofer for colour. Setting both to \u00b122 degrees (fronts square to the camera, no slivers) is the alternative, but only if the right speaker stays free of its hot spot."
+   },
+   {
+    "id": "W1-06-woofer-frame-olive",
+    "box": [
+     776,
+     420,
+     806,
+     478
+    ],
+    "kind": "product",
+    "severity": "minor",
+    "what": "Fix (2) worked on the surround: the right surround is now neutral black (L* 4.2, a* +0.9, b* +2.5). The olive cast is still there, on the upper-right arc of the right woofer, but it sits on the mask part 'woofer-frame' (312 of 347 olive pixels; only 25 are on the surround). It measures hue about 100 degrees, L* 12-20, b* +9 to +14, with a peak sRGB of about (53,48,30) at (796,442). The left woofer's frame has 10 such pixels.",
+    "why_it_hurts": "The right woofer reads with a khaki rim, which the owner knows isn't on his speaker. It's the olive cast the last critic called out, still visible at 3x and as a dull rim at 1x.",
+    "honest_fix": "Give the part where the cast actually sits the same treatment as the surround: make the woofer frame satin black (metallic 0, base about #151515, roughness 0.55-0.65), which is truthful for a painted basket. It is most likely a glossy frame reflecting the pachira and the warm wall beside it, so the roughness change alone should neutralise it."
+   },
+   {
+    "id": "W1-07-painting-blobs",
+    "box": [
+     432,
+     286,
+     500,
+     322
+    ],
+    "kind": "noise",
+    "severity": "minor",
+    "what": "The only blotchy texture I can find is on the knife painting, not the walls. The beige planes ([432,286,500,322] and [528,296,572,332]) carry soft round lighter blobs 5-8 px across, with an L* residual SD of 2.7 (-5 to +6) after the gradient is removed, and they break the horizontal knife-drag streaks. The plum plane [392,256,472,292] has a few dark round spots that look like wood knots. At 960 px this passes as paint texture; at 3x it looks like denoised mush. This is not the soft colour mottling on dim walls.",
+    "why_it_hurts": "At 1600 px the painting is about 330 px wide. Round blobs and knots make a knife painting on linen read as marquetry or smeared noise, and 'blotchy' is the word the owner used today.",
+    "honest_fix": "It is probably the same 1/root-N mechanism acting on the bump-mapped canvas under dim, small-source light, so the 4096-sample final should shrink it. Before committing the finals, compare the lane's A and B halves on these boxes. If the blobs differ between halves, it's noise and will be fine at 4096. If they are identical, they are in art-w1 or art-w1_h.png: retouch the albedo and height map so only knife drags remain, and remove the knot-like spots."
+   },
+   {
+    "id": "W1-08-pachira-leaf-edge",
+    "box": [
+     950,
+     326,
+     960,
+     340
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "A pachira leaf tip just touches the right frame edge at y 330-335.",
+    "why_it_hurts": "An edge kiss pulls the eye to the frame edge and looks unconsidered.",
+    "honest_fix": "Rotate the plant 10-15 degrees (props[87] rotate 90 to about 102), or move it 3-4 cm toward the corner, so the leaf either clears the edge by at least 10 px or is cropped decisively. Check the trunk gap (finding 9) after the move."
+   },
+   {
+    "id": "W1-09-trunk-speck",
+    "box": [
+     901,
+     409,
+     908,
+     417
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "A see-through gap in the braided trunk shows the bright wall as a 2x3 px white dot (L* 72-80 on a trunk of L* 10-15) at (903-906, 411-415). It is the strongest isolated bright speck in the frame.",
+    "why_it_hurts": "At viewing size it reads as a dust speck or a firefly, and it will be about 4x5 px at 1600.",
+    "honest_fix": "The rotation in finding 8 will probably close it. If not, rotate or thicken the bark mesh at that point."
+   },
+   {
+    "id": "W1-10-horn-tops-on-shelf-line",
+    "box": [
+     123,
+     286,
+     826,
+     297
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "Both horn pods' top edges sit at y 290, exactly on the line of the shelf under the Haze cubby and the right column (shelf front at y 289-295). One horizontal line runs from horn to horn across the unit.",
+    "why_it_hurts": "Coinciding edges flatten the depth and make the horn pods look as if they hang from the shelf line. It's a mild tangent.",
+    "honest_fix": "The camera can't separate them: the speakers stand at the unit's depth (y 2.316 against 2.318) and the horn tops are at about the shelf's height, 1.29 m. Accept it. The only fix is to put the Tropos on 12-15 cm plinths, which lifts the horn tops to mid-cubby, and only if the uplight cans behind stay hidden through the clear cabinets."
+   },
+   {
+    "id": "W1-11-left-corner-empty",
+    "box": [
+     0,
+     140,
+     120,
+     560
+    ],
+    "kind": "staging",
+    "severity": "minor",
+    "what": "The left 120 px is bare wall and corner, while the right has the pachira. The frame is right-heavy and the left side reads unused.",
+    "why_it_hurts": "The references balance both sides, and a lived-in counterweight would add life where the owner wants it.",
+    "honest_fix": "Optional: a short leaning stack of 6-10 LPs, or a low record crate, on the floor against the back wall at about x -1.95, between the corner and the left speaker. Don't use a second plant, which would mirror the pachira. It would sit in the left can's wash, so check that its shadow reads."
+   },
+   {
+    "id": "W1-12-rug-reads-flat",
+    "box": [
+     0,
+     612,
+     960,
+     640
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The 27 px strip of Beni rug reads like a flat printed mat: smooth cream, a soft lattice, and a dead-straight fringed edge parallel to the frame bottom.",
+    "why_it_hurts": "A Beni Ourain is a 2-3 cm shag. At 1600 the strip is about 45 px and the flatness shows.",
+    "honest_fix": "Raise the pile relief and make the edge a little lumpy and irregular, or accept it at this crop."
+   }
+  ],
+  "owner_notes_check": "- Editorial / Architectural Digest, but lived in: partly. The composition, light and materials are in the league of living-06 and living-09. What still reads as a set-dressed render: the styled top row of books and objects, and the four flat disc covers.\n- 'Use different color cores': yes. Ember (red) is on the console and Haze (violet) is in the cubby.\n- 'Hemisphere above the chair / replace any lamp with a core': does not apply here (no chair in frame). No lamp other than the Cores is visible; the two cans are hidden wall-washers behind the speakers.\n- 'Light behind the chair, not the primary source': does not apply. Here the Ember in front of the wall reads as the primary visible source (306x the frame median).\n- 'Same wall art in multiple places': the knife painting appears once and no wall art repeats in this frame. But the disc-on-square motif repeats on all four visible covers (finding 2), which he will likely read as 'that again'.\n- 'That blotchy isn't normal': the walls are clean at viewing size. What remains is fine-grained \u00b11-2 a*/b* mottle from the limewash cloud plus noise, and there is no leaf-broken coloured light like W2's. The only blotches are the soft round ones in the painting's beige planes, visible at 3x (finding 7).\n- 'Fill the shelf spots with records': not met. The whole top row holds books, two book stacks with a vase and a bowl, two face-out covers and a half-empty bay; the bottom-left bay holds a black box.\n- 'Technically possible trumps cool' / 'a bad job at looking real is the worst case': the light is honest, with no tricks. The weakest realism points are the vector-flat covers, the speakers' unmirrored toe-in, the khaki woofer rim and the trunk speck.",
+  "products_check": "- **Ember Core (console):** the ball clips white and throws a red pool. The dark-red frustum base on its felt foot, glowing only at the rim, matches the live studio photo.\n- **Haze Core (cubby):** clipped white with a violet rim on a navy base, matching the live row photo. The plain kraft end jacket now reads as the cubby's lit side, with no print. It is still the palest plane in the cubby (L* 62) because it is lit from a few cm away, which is physically right.\n- **Tropos x2:** red see-through cabinets with black edges, black cones and surrounds (right cone L* 4, left 7), ports, and horn pods on their posts all match the reference. No hot spot on the right speaker: its maximum is L* 85 at a port glint, against L* 92 at the mirrored port on the left. A 1-2 px blue-violet glint inside the right cabinet at (742,411) is an honest reflection of the Haze. Two issues: the toe-in is not mirrored (+11 / -26 degrees, finding 5), and an olive crescent sits on the right woofer's frame ring (finding 6).\n- **Mantle:** the 25 mm deep-red deck reads red-brown, not black, and stands clear of the cream-b sleeve behind it.\n- **Hemisphere:** not in this frame; its Ice light comes from off-frame left.",
+  "exposure": "Keep 5.6 (+0.9).\n- **At 5.6:** the brightest walls, the lower side walls in the cans' wash, sit at about L* 82 median and 86 p99, just under the AgX shoulder. The upper wall is about 48 and the LP bays about 25, and the Ember stays 306x the median, so the light reads as coming from the lamps and the cans.\n- **At 5.9:** the side walls rise to about 84 / 88 and the wash starts to bleach. That flattens the limewash and makes the hidden cans conspicuous; 6.2 is worse.\n- **At 5.3:** a defensible, moodier rung (median 42), but the top row and bays sink to L* 16-22 and lose the spines the owner wants to see.\n\nNot a finding, since the 3000 K balance is accepted: the indirect fill makes the upper walls salmon (a* +13, b* +18, hue about 55 degrees at L* 48). It also pushes the walnut and the oak toward the same orange-red (hue about 45 degrees, C* about 30). That is honest for a room with a red Core and two red speakers. If the owner says 'pink walls', the honest lever is a small camera tint toward green (-3 to -5), not post-processing.",
+  "send_to_owner": "No. First:\n1. Fill the five top-row bays and the bottom-left bay with LPs.\n2. Replace the three disc covers other than cream-b with non-disc covers that look less vector-clean.\n3. Move the leaning sleeve off its tangent with the console edge.\n\nIn the same re-render, fold in the cheap minors: mirror the toe-in (left speaker to +26 degrees), satin-black woofer frame, rotate the pachira about 12 degrees. Then run a 4x512 re-preview of W1 and a short critic pass before the 1600 x 1067 finals.",
+  "overall": "W1 is physically clean and close to the references' league. It is a strong one-point elevation with honest light: the Ember at 306x the median, the Haze at 90x, and the hidden 2700 K cans behind the speakers. Contacts are believable and the shadows are attached and consistent: the vase and the fern both throw their shadows to the right, which fits the left can. The LP rows are believable, with no copy-pasted bays. The walls are clean at viewing size, and there is no W2-style leaf-broken colour.\n\n**The six fixes:** five landed. The woofer fix neutralised the surround, but the olive sits on the woofer frame ring. Fix 3 removed the cream-b repeat, but its new ochre cover adds a fourth disc.\n\n**Re-confirmed from the last critic:**\n- no hot spot on the right speaker;\n- real LP spines in the Ember bay;\n- the row-3 right bay is full;\n- the Mantle reads dark red against cream-b;\n- no tree or pot shadows on the side wall;\n- the fern's shadow is attached;\n- no stray Core at the bottom edge.\n\n**Why it isn't ready:** the owner's explicit 'fill the shelf spots with records' is visibly unmet across the whole top row and the bottom-left bay. On top of that, the frame's four record covers all repeat a disc-on-square graphic in flat vector colour, right after he complained about repetition. Both are cheap to fix now and expensive after the finals.\n\nDo findings 1-4 with 6, 8 and 9 in one pass, then re-preview. Exposure 5.6 is right. My crops and small measuring scripts are in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/w1f/; nothing else was written or changed."
+ },
+ "skeptic": {
+  "verdicts": [
+   {
+    "id": "W1-01-top-row-not-records",
+    "verdict": "confirmed",
+    "reason": "Holds. The pixels match the shot:\n- bay 1: books (props[28]);\n- bay 2: a thin book stack and a small white vase;\n- bay 3: an ochre face-out cover;\n- bay 4: a 3-book stack and a bowl, which reads as empty;\n- bay 5: books in its left half only (0.187 m row), the right half bare walnut.\nThe books stand about 46 px tall against about 66 px for the LP rows below. The brief allows only two exceptions, the Haze cubby and the painting bay, so four of the five top bays miss the owner's 15 Dec ask. It is the first thing he will check.\n\nTwo caveats:\n- Bay 3 already reads as a record face, so 'not met anywhere' slightly overstates it.\n- Last round's skeptic refuted 'top bay 4 empty' (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/entry-w1-critic.txt). This brief now states the rule outright.\n\nOn the fix:\n- Build the LPs as explicit 'sleeves' rows like props[26]/[27], rather than raising record_wall z1. /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/entry-w1-fix1.txt records that changing record_wall's inputs reshuffled its cell kinds last round: the Ember bay became slabs.\n- If z1 is raised anyway, use 2.1 (z0 plus five 0.4 m cells), not 2.075, or the row count may stay at 4.\n- Check that the new row does not read as a black band."
+   },
+   {
+    "id": "W1-02-four-disc-covers",
+    "verdict": "refuted",
+    "reason": "The facts are right, but the harm is overstated. Four faces carry a circle. A fifth visible face, the striped cover behind the white disc, does not.\n\nAt 1x only two of the four read as discs:\n- The cream-b circle is a hairline only 2-3 L* off its field, invisible at 1x.\n- The top-bay ochre cover measures L* 18-28 with an L* 10 dot, off centre, in a dim bay. It is not a Japanese flag, and it goes if W1-01 refills that bay.\nThat is about the same disc count as last round, where top bay 3 had a ghost circle.\n\nThe two loud ones, the green keyhole and the white disc, were in the 15 Dec sheet the owner saw. The same complaint (F9/F10) was refuted last round (e53/entry-w1-critic.txt).\n\nThe green does sit at the sRGB gamut edge: sRGB (0,72,37), L* 26, C* 33. But board edges and wear cannot resolve on a sleeve about 70 px wide. The owner's repetition complaint was about duplicated art, and nothing here is duplicated.\n\nThe only thing to act on: do not put a disc cover back in top bay 3."
+   },
+   {
+    "id": "W1-03-bottom-left-bay-box",
+    "verdict": "confirmed",
+    "reason": "Holds, minor. The visible 35 px of the bottom-left bay shows a black box (L* 3.8, about 0.2 m tall) with an empty dark back above it. Its twin on the right shows LPs (L* about 22). Under the brief's rule it should hold records, and at 1x it reads as a dark hole beside the green sleeve. In the previous preview (e53/pv/w1-3000K+0.9.png) it was a white box (L* 52), so it changed colour this round but is still not records. Swapping in an LP row is cheap and safe."
+   },
+   {
+    "id": "W1-04-sleeve-console-tangent",
+    "verdict": "confirmed",
+    "reason": "Holds, minor, and it is a regression from this round. Measured edges:\n- the console's left edge at x 309.5 (rows 475-515);\n- the sleeve's left edge at x 309.5 (rows 522-552), 308.5-307.5 at its foot.\nIn the previous preview the sleeve stood at x 290-369 and overlapped the console edge. At 1x the shared edge flattens the sleeve onto the console door. Sliding it about 9 cm right with a 4-6 degree yaw is cheap; re-run the clash check."
+   },
+   {
+    "id": "W1-05-toe-in-not-mirrored",
+    "verdict": "refuted",
+    "reason": "The geometry is right; the visibility and the fix are not.\n\nGeometry: the left speaker is at +11 degrees and the right at -26. By the mask, the drivers sit +9 px and +4 px right of their pods' centres, and the 'right' side panels show 12 px and 9 px.\n\nVisibility: the 'pale strips' are clear acrylic showing the bright wall behind them (strip L* 63-81 against wall L* 75-88), so they do not read as strips at 1x. What remains is a difference of about 5 px in driver offset.\n\nThe fix is also risky. I mirrored the Acid Core (0.5, -0.16, about 0.5 m high) in each front panel, taking the panel centres from parts_2d (0.18 m in front of the base). Where its reflection lands:\n- left at +11 (now): about 1.1 m off the panel;\n- right at -26 (now): just past its outer edge;\n- left at +26 (the proposed fix): on the panel, about 0.17 m inboard and 0.33 m above centre;\n- right at -22 (the alternative): on the panel, about 0.12 m from centre.\nOn the panel it would be a clipped reflection about 18 px wide, the kind of hot spot the last round removed. Leave both angles."
+   },
+   {
+    "id": "W1-06-woofer-frame-olive",
+    "verdict": "confirmed",
+    "reason": "Holds, minor. The right woofer frame carries about 200 px of greenish-yellow hue (85-130 degrees, median Lab 14 / -1.5 / +11) on its right and upper-right arc. The pixel at (796,442) is sRGB (53,48,30), exactly as the critic measured. The left frame has none (hue 20-60 degrees).\n\nFix (2) cut the olive from 605 px to 213 px, comparing the previous and current previews, but what is left sits on the frame. It is visible at 2-3x and as a dull khaki rim at 1x. A satin black finish is honest for a painted basket, and a rougher surface cannot add a glint."
+   },
+   {
+    "id": "W1-07-painting-blobs",
+    "verdict": "refuted",
+    "reason": "The blobs and the knot spots are in the painting's own albedo. /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e50/art-w1.jpg has the same soft round light patches in the beige planes and the same dark round spots in the blue-grey plane, which renders as plum here.\n\nSo they are painted texture, not denoised noise. The critic's 1/root-N reading is wrong: 4096 samples will not change them, and an A/B split would show them identical.\n\nThe critic concedes they pass as paint at 960. Scaled to the 1600 final, they still read as scumbled paint. This is not the owner's 'blotchy'. Retouching the art is optional, not a render fix."
+   },
+   {
+    "id": "W1-08-pachira-leaf-edge",
+    "verdict": "refuted",
+    "reason": "Two leaf tips reach x 958-959 for one to three rows each (y 333-334 and 348-350). At 1x the foliage simply runs to the frame edge, which nobody will read as a fault. Rotating the plant risks bringing back the side-wall leaf and pot shadows that were cleared last round; that wall is clean now at 3x contrast."
+   },
+   {
+    "id": "W1-09-trunk-speck",
+    "verdict": "refuted",
+    "reason": "It is wall seen through a gap in the braided trunk. The speck's Lab (72-80, a* +7 to +10, b* +8 to +11) matches the wall just right of the trunk (82.7, +6, +7.9). That is how braided pachiras look, and at 2x3 px it reads as a gap, not a firefly. The proposed fix relies on the rotation in W1-08, which should not be done."
+   },
+   {
+    "id": "W1-10-horn-tops-on-shelf-line",
+    "verdict": "refuted",
+    "reason": "The horn tops (y 289-290) and the shelf fronts (y 289-295) do coincide. But bare wall separates them and the pod tops are rounded, so it is not noticeable at 1x, and the critic itself says to accept it. Plinths would change the product's staging and the cans' concealment."
+   },
+   {
+    "id": "W1-11-left-corner-empty",
+    "verdict": "refuted",
+    "reason": "The 'empty' left is the side wall and corner. Negative space is normal in editorial elevations (living-06 has a bare wall), and the critic marks this optional. The same point (F15) was refuted last round. A new floor prop would mean new shadow and clash checks right before the finals."
+   },
+   {
+    "id": "W1-12-rug-reads-flat",
+    "verdict": "refuted",
+    "reason": "The rug is a 27 px strip at the bottom edge of the frame. At 4x it shows soft pile fuzz and the lattice reads as a Beni. The far edge is a long side, which would lie straight. Pile relief cannot resolve at this crop, and the critic offers to accept it."
+   }
+  ],
+  "missed": [
+   "New since the previous preview: a saturated blue speck on the right Tropos, box [738,407,747,414], about 3x3 px, b* down to -37 at L* 43-50. It sits on the internal 'caldera' parts, seen through the front panel. In /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/pv/w1-3000K+0.9.png the same spot read b* +9, and the blue specks sat at x 774-784, y 498-513 instead; those are now faint. Specks that move between renders are caustic or firefly noise from the blue lights through acrylic, with no clamping. It is small, but on the owner's product it can read as a stray blue LED. Check it in the re-preview, and look over both speakers in the finals. Before/after crop: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/v/cmp_bluedot.png"
+  ],
+  "send_to_owner_view": "Not yet, but it is one short round away.\n\nMust fix: fill the top row (W1-01) and the bottom-left bay (W1-03) with LPs. It is the owner's explicit 15 Dec ask and the first thing he will check.\n- Build the top row as explicit sleeves rows like props[26]/[27], not by raising record_wall z1, which reshuffled the wall's cells last round. If z1 is raised anyway, use 2.1, not 2.075.\n- Make sure the refilled row does not read as a black band.\n\nIn the same render:\n- Slide the leaning sleeve about 9 cm right with a slight yaw (W1-04, a regression from this round).\n- Make the woofer frame satin black (W1-06).\n\nDo not:\n- Mirror the toe-in. By my estimate, +26 degrees on the left or -22 on the right puts the Acid Core's reflection on a front panel.\n- Rotate the pachira.\n- Swap the covers the owner has already seen. Just do not put a disc cover back in top bay 3.\n\nWatch the new blue speck on the right speaker at [738,407,747,414]. Then run one 4x512 re-preview and a short check of only these points before the finals.\n\nEverything else from this round landed:\n- right speaker: no hot spot;\n- Ember bay: real LP spines;\n- row-3 right bay: full;\n- Mantle: dark red deck, distinct against cream-b;\n- walls: no tree, pot or frond shadows (checked at 3x contrast);\n- VU faces: warm;\n- mug: off the bottom edge;\n- Haze cubby: no printed slab.\n\nAt 4x contrast the walls show only the expected faint mottling (high-pass a*/b* SD 0.4-0.7). Nothing shows at viewing size, and there are no plant-dappled patches like W2's. The painting's mottling is in its own art."
+ }
+}
