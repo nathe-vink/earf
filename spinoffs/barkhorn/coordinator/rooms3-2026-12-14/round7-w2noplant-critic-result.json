@@ -1,0 +1,211 @@
+{
+ "frame": "W2 (the sofa-and-window room, second re-preview: no plant, after the last critic's fixes)",
+ "critic": {
+  "findings": [
+   {
+    "id": "F1",
+    "box": [
+     0,
+     360,
+     372,
+     640
+    ],
+    "kind": "realism",
+    "severity": "major",
+    "what": "The boucle no longer reads as smooth foam, but it doesn't read as boucle either. At 960 the seat and back blocks carry lumps 2-4 px across (about 5-15 mm at 1.5-3 m, coarser than boucle loops). The denoiser has merged them into a crumpled, cottage-cheese mottle, worst on the near seat's front face (0-245 x 520-640). A ragged lime/pink edge also crosses the near seat top (40-230 x 470-520), where the Acid's low-angle light catches the lumps. At 1600 (the 96 spp crop, earlier scene) the loops show as light flecks of equal size and contrast on every face, whichever way the face points to the light. That is a speckle print. The low-frequency purple/green blotches in that crop are sample noise and will go. The flecks are in the albedo, so the denoiser keeps them and they will stay. Verdict: at 960 it reads as lumpy or patterned fabric, at 1600 as print. It does not read as boucle at either size.",
+    "why_it_hurts": "It is the largest object (about 20% of the frame) and the item the owner raised last time. Under his rule, a fabric doing a bad job at looking real is worse than a plain one. It also decides whether the day-and-a-half finals can be used.",
+    "honest_fix": "Let shading carry the boucle, not colour. Use 3-5 mm loops, densely packed and tall enough to cast their own small shadows. Cut the albedo mottle to almost nothing (\u00b12-3% value, no hue shift). Give the cushion silhouettes a nubby, slightly fuzzy edge, which is the strongest boucle cue at a distance. Then render a border crop of the sofa at 1600 from this exact scene at 1024 spp or more (about 16% of the frame, roughly 1.5 h at the finals' rate). Judge it, and show it to the owner, before starting the finals."
+   },
+   {
+    "id": "F2",
+    "box": [
+     523,
+     372,
+     591,
+     468
+    ],
+    "kind": "staging",
+    "severity": "major",
+    "what": "The throw now reads as cloth rather than a box, but as a dark, thin hand towel. It sits at L* about 25 (p5-p95 20-28, almost no modelling) next to leather at L* 56. It is a single 9 mm layer, 34 cm wide with a 36 cm drop. The face the camera sees is the outer face of the near arm, and the pendant is behind that face, so it gets mostly the distant Acid Core plus bounce. The light is physically right; the placement is the problem. It also hides the front of the seat, the chair's best line.",
+    "why_it_hurts": "The chair is the frame's second focal point, and a dark scrap the size of a towel reads as an afterthought (and as 'render') in the corner that is meant to look lived in and designed.",
+    "honest_fix": "Style it as a real throw where the light is. Take a wool throw of about 130x170 cm, folded lengthwise into a 35-40 cm band of 3-4 layers (2-3 cm thick at the fold, stepped edges at the end, a short fringe). Lay it over the back's top rail so the fold sits on the sling's upper face and the end falls onto the seat. The pendant lights those surfaces from above, so the oatmeal colour will read. Alternatively, fold it across the seat with one end spilling over the front rail. If it must stay on the near arm, use that folded band with a 45-50 cm drop so it at least reads as a throw in shade."
+   },
+   {
+    "id": "F3",
+    "box": [
+     955,
+     598,
+     960,
+     616
+    ],
+    "kind": "composition",
+    "severity": "major",
+    "what": "A sliver of saturated dark green (38 px, RGB about 8/66/33, L* 24) pokes 4 px into the right edge just above the bottom, against the orange floor. From the geometry it is almost certainly the green-covered record sleeve leaning on the record console (the single sleeve placed at (-0.31, 1.70)). A point about 15 cm off the floor at (-0.31, 1.60) projects exactly there.",
+    "why_it_hurts": "An unidentifiable object nicked by the frame line is the classic edge intruder a photo editor circles. At 1600 it becomes a green notch of about 7x25 px.",
+    "honest_fix": "In W2, a point near the floor is in frame when x < 1.95 - 3.725*(y - 1.0): that is x < -0.28 at y = 1.6 and x < -0.66 at y = 1.7. Slide or turn the sleeve until its nearest corner sits a few cm outside that line, for example 10-15 cm toward +x along the console, or squared up against it. Then re-check W1's framing. This doesn't need a re-preview."
+   },
+   {
+    "id": "F4",
+    "box": [
+     360,
+     455,
+     524,
+     507
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "There are two near-touches at the coffee table's far end. The mug's left edge (x about 367) sits 2-3 px from the end of the far seat cushion (x about 364-365). The chair's near front foot (about 508,492) lands about 10 px up and to the left of the travertine's far corner (about 515,502), so the chair seems to stand on the table.",
+    "why_it_hurts": "Both sit in the centre of the frame, on the path the eye takes from the Acid Core to the chair, and an editor will see both.",
+    "honest_fix": "Slide the coffee table, with everything on it, about 4-5 cm toward +y (the window side). The mug moves about 11 px right, clear of the cushion, and the corner moves about 11 px right, clear of the foot by 20 px or more. The gap between sofa and table grows from 27 cm to about 31 cm, closer to a normal 35."
+   },
+   {
+    "id": "F5",
+    "box": [
+     576,
+     336,
+     602,
+     356
+    ],
+    "kind": "composition",
+    "severity": "minor",
+    "what": "The top of the chair's rear post (about 590,342) sits 8 px left of and 9 px above the window frame's bottom-left corner (598,351). The earlier fix moved it off the corner, but only to a near-touch, and at 1x the two corners still read as touching.",
+    "why_it_hurts": "Two corners nearly meeting look accidental, and this pair sits right under the window, which is the frame's main light shape.",
+    "honest_fix": "Slide the chair 8-10 cm toward -y (about 15 px left at that depth; the dome stays over the chair and ends up closer to its centre), or turn it 3-4\u00b0, so the post top clears the frame by at least 20 px."
+   },
+   {
+    "id": "F6",
+    "box": [
+     384,
+     476,
+     482,
+     542
+    ],
+    "kind": "staging",
+    "severity": "minor",
+    "what": "All three book covers read dark (L* about 12-33: two near-black, one brown). The sand cover in the shot's palette doesn't show. In the brightest pool of the frame the stack reads as one dark block, so the 'three distinct books' fix only half landed: the sizes differ, the values don't.",
+    "why_it_hurts": "A dark slab right beside the hero Core reads heavy and staged, and it wastes the Acid light.",
+    "honest_fix": "Make one cover pale (sand linen or an off-white jacket), ideally the middle or bottom book, so the stack steps in value and catches the Acid light."
+   },
+   {
+    "id": "F7",
+    "box": [
+     598,
+     150,
+     742,
+     336
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The building across the street is a flat plane (L* 15.7 \u00b10.7: no brick or render texture, no joints, no downpipe) with crisp identical windows and flat blue lintel and sill bars. The one lit window the set defines (column 3, row 1, with the neighbour lamp) projects at about (779, 61), behind the right curtain, so the street shows no sign of life.",
+    "why_it_hurts": "The window is the blue-hour signature of the frame. A backdrop-flat facade looks like a set, next to the references' real exteriors.",
+    "honest_fix": "Give the facade a brick or stucco texture with a slight vertical falloff, and add a downpipe. Move the lit-window flag and the neighbour lamp to a window that shows (for example the left one at 603-660 x 163-243). A warm lit pane across the street is real, honest light and the classic blue-hour cue."
+   },
+   {
+    "id": "F8",
+    "box": [
+     553,
+     364,
+     566,
+     376
+    ],
+    "kind": "noise",
+    "severity": "minor",
+    "what": "A blue-lavender spot of about 6x6 px sits on the salmon leather just above the throw (b* -5 to -7 against +9 around it, no change in L*). It is probably the blurred reflection of the Ice Core or a transom pane in the leather's sheen, but it could be a denoiser blotch.",
+    "why_it_hurts": "At 1600 it will read as a stain on the leather.",
+    "honest_fix": "Check it in the two split halves. If it is in both, it is a reflection: roughen the leather slightly to spread it. If it is in only one, it is noise and the 4096-sample finals will remove it."
+   },
+   {
+    "id": "F9",
+    "box": [
+     836,
+     476,
+     924,
+     640
+    ],
+    "kind": "realism",
+    "severity": "minor",
+    "what": "The rug's fringe is an even comb of short (about 4 cm) parallel strands. Beni fringes are longer, knotted in bunches and lie unevenly. This is separate from the pile, which was settled last round.",
+    "why_it_hurts": "At 1600 the regular sawtooth will read as a CG edge, right where the rug meets bare floor.",
+    "honest_fix": "Make it 6-10 cm long, in knotted groups of strands, with random length and angle, and flip a few strands back onto the pile."
+   },
+   {
+    "id": "F10",
+    "box": [
+     0,
+     60,
+     247,
+     380
+    ],
+    "kind": "noise",
+    "severity": "minor",
+    "what": "This is the blotch check; it passes. At 2x, or with a contrast boost, there is soft lavender/peach cloudiness on the left wall: \u0394E p95 about 1.5 (max 2.8) after removing a smooth gradient. I checked it against the split halves after removing the gradient. On the clean lower wall, the a* and b* structure at 1-30 px does not repeat between halves (r about 0.0-0.06), so it is denoised sampling noise of the soft-colour-mottle kind and will drop by about 30% at 4096. What does repeat is the Ice's smooth gradient (about 13 b* across the wall) and the limewash's own brightness texture (r 0.6-0.9, about 0.2-0.5 L*). The lane's raw +0.49 correlation is that gradient leaking through the sigma-30 filter, so the lane's claim holds. Above the picture rail a faint colour structure at 12-30 px does repeat (r about 0.5), but at about 0.3 b* it is invisible. At 1x the wall reads as clean putty limewash, and the ceiling and cornice are smooth.",
+    "why_it_hurts": "Not visible at viewing size. It is recorded so the owner's 'blotchy' note can be closed with numbers.",
+    "honest_fix": "None needed for the finals: the noise part falls with the 4096 samples."
+   }
+  ],
+  "owner_notes_check": "Editorial / AD, lived in but designed: mostly yes. The frame is calm and composed, with lived-in props (mug, books, cushion, throw). The weak links are the towel-like throw (F2), the mottled sofa (F1) and the all-dark book stack (F6).\nDifferent colour Cores: yes. Acid in the foreground, Ice in the back corner, and the off-frame Ember/Haze wash on the right.\nHemisphere in a corner above the chair, and replace any lamp with a Core: yes. The Fog dome hangs on its cord alone above the chair's front-left, and there is no other lamp in frame.\n'The light is behind the chair and not the primary source': satisfied. The pendant is above and slightly in front of the chair and is the corner's key light (the back wall peaks at about L* 73 around it). The window behind the chair is dim blue hour.\n'Same wall art in multiple places': yes. This frame has one photograph, not repeated in W1 or the reading corner.\n'That blotchy isn't normal': the walls pass at viewing size. The plant's patches, the cornice smudge and the ceiling patch are gone, and the remaining mottling is noise below what shows at 1x (F10). The only thing that now reads blotchy is the sofa fabric, which is texture (F1).\n'Fill the shelf spots with records': not this frame (W1).\n'What's technically possible trumps what looks cool': respected (clipped balls, honest colour washes, no light tricks).\n'Something doing a bad job at looking real is the worst case': the sofa (F1) and the throw (F2) are the two items most at risk, and the flat facade (F7) a lesser one.",
+  "products_check": "Acid Core: round (the rim measures 57x57 px), clipped white with an amber rim, base glowing pale yellow, and it throws its yellow-green light onto the sofa, travertine, mug and bowl. Its shadows agree with its position: the bowl is brighter on the inner right wall (L* 72) than the inner left (55), and the book and bowl shadows fall away from the Core. The small cyan point on its top rim is a reflection, which is fine. Ice Core: lit, clipped ball with a blue base on two books, and a smooth blue wash on the back and left walls and the table top. Hemisphere (Fog): the cord is perfectly vertical at x=491 from the top edge to the cap. The canopy is above the frame, which is consistent with the geometry. The dome spans 476-507 x 187-203 against plain wall, 18 px clear of the sheer; the cord is 29 px from the rod end and 34 px from the sheer. No reflection of the dome in the glass (the lower panes have no pixels above L* 45). Note: the shot file tags the hemisphere tint as 'ice'; confirm that maps to Fog. Tropos and Mantle are off frame. The green sliver at the right edge is not a product (F3).",
+  "exposure": "5.6, the lane's pick. Against the previous W2 at 5.6 (e58/pv), the subjects sit where they were: travertine pool 83.3 vs 83.5 L*, sofa front 69.8 vs 71.2, rug 62.3 vs 61.3, chair leather 55.8 vs 52.7, right curtain 29.2 vs 28.8, facade 15.7 vs 15.5. Only what the plant used to shade got brighter (left wall +5.1, ceiling +4.8), and the plant's dark leaves left the frame. That, not a brighter exposure, is why the median went from 53.8 to 58.2. So 5.3 matches the old median only on paper. It would put every subject about 3-4 L* (about 0.3 stop) under the look that was passed, and it pushes 4.4% of the frame below L* 15 (the facade goes near-black) against 1.3% at 5.6. 5.6 also keeps W1 and W2 at one exposure for one room; W1's lower median (46.6) comes from its dark walnut wall. 5.9 and 6.2 lift the walls toward daytime levels (left wall 62-66) and the travertine pool's p95 to 93-94, losing the evening.",
+  "send_to_owner": "Yes, as a preview at 5.6, with a note that the green edge sliver (F3) and the throw (F2) will change in the finals. Before the day-and-a-half finals start, fix F3, F2 and F4 (cheap; no re-preview needed), and render a 1600 border crop of the sofa from this exact scene at 1024 spp or more. Show that crop to the owner with the preview: he raised the sofa, and the 960 preview cannot show how the boucle will read at 1600 (F1).",
+  "overall": "The fixes have landed, with one exception.\n1. Walls: the plant's lavender/peach patches and the cornice and ceiling smudge are gone, and the ceiling is smooth. The left wall's repeatable structure is the Ice's smooth gradient, and its leftover mottling is non-repeating noise, so the lane's claim checks out (F10). The open wall reads calm, not empty: the pendant now owns that bay against plain wall, and the photo, side table and Ice Core form a column that anchors the corner. The frame has lost its only organic element; a few pears in the empty bowl would be an honest lived-in touch, but that is optional.\n2. Cord: alone on plain wall, perfectly vertical, clear of the rod end and the sheer, and the dome stays out of the glass. Landed.\n3. Sofa: no longer foam, but not yet boucle. It reads as lumpy or patterned at 960 and as print at 1600 (F1). This is the one thing to settle before the finals.\n4. Throw: on the near arm and reads as cloth, but as a dark hand towel (F2).\n5. Earlier fixes held: three books (though all dark, F6), the window's reveal corners closed, no edge cushion, no planter, the chair back off the window corner (only just, F5), and the Acid Core round.\n\nNew this round: the green sleeve sliver at the right edge (F3) and two small near-touches at the table (F4).\n\nPhysics: no clashes, floating objects or fireflies. Shadows, the bowl's shading, the Ice's wash and the pendant's role as the corner's key light all agree with where the lights are. The right side's red wash is the accepted off-frame Ember.\n\nColour: the Acid light makes the cream sofa read lime-cream on its front faces (hue 99\u00b0, C* 23) and the sage cushion khaki. That is honest, but the left third becomes one yellow-green mass; a cushion in a contrasting hue would separate them if the owner wants that.\n\nAt thumbnail and 960 sizes it reads as an editorial evening interior. The sofa fabric and the throw are what stand between it and the references' league.\n\nCrops and measuring scripts are in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/ and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/."
+ },
+ "skeptic": {
+  "verdicts": [
+   {
+    "id": "F1",
+    "verdict": "confirmed",
+    "reason": "The finding holds.\n\n- At 960 the seats carry 2-4 px lumps that the denoiser has merged into a crumpled mottle, worst on the near seat's front face. The silhouettes are crisp. The shot file sets loops of 12 mm, which is coarse for boucle.\n- On the 1600 crop the flecks have almost the same fine-scale contrast on faces lit very differently: log-luminance high-pass sd is 0.025-0.039 across the seat tops, front faces and back cushions. So they come from colour, not shading, and at 2x the back cushions read as a dotted print (/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/v_s1600_backs_2x.png).\n- The ragged lime/pink line on the near seat top is honest grazing light from the low Acid over uneven seat crowns. It is not a defect on its own.\n- The 96-spp crop is from an older scene and cannot show how much nub shading survives at 4096. That makes a 1600 crop of this exact scene at 1024 spp or more the right gate before the finals.\n\nTwo cautions on the fix:\n- Loops of 3-5 mm are about 1 px at 960 and may smooth back toward the foam look the last round rejected. Judge them at 1600, and lean on a fuzzy fibre edge at the silhouettes.\n- The owner's quoted notes never mention the sofa; the smooth-foam note came from the last critic. But his 'that blotchy isn't normal' could easily land on this deliberate colour mottle."
+   },
+   {
+    "id": "F2",
+    "verdict": "confirmed",
+    "reason": "The finding holds.\n\n- The throw measures L* 24.8 (p5-p95 20-28) next to leather at 56.5. At 1x and 3x it reads as a thin, evenly pleated cloth the size of a tea towel (34 x 36 cm, 9 mm thick).\n- It hangs on the outer face of the near arm, which the pendant cannot reach. The shade is physically right, so the fix has to be styling.\n- Option one: a folded, thicker throw over the back's top rail, spilling onto the seat, where the pendant lights the oatmeal (the device used in corner-04).\n- Option two: drop the throw entirely. The chair stands well on its own, and a dark scrap is worse than nothing under the owner's rule.\n- Either way it is new cloth: rerun the clash audit and look at it on a cheap frame before the finals.\n\nI would rank it below F1, but it is real."
+   },
+   {
+    "id": "F3",
+    "verdict": "confirmed",
+    "reason": "The finding holds.\n\n- A saturated green notch about 5 x 18 px sits at 955-960 x 598-616 on the orange floor. It is the only intruder on any of the four edges.\n- The geometry fits the lone leaning sleeve (start (-0.31, 1.705), rotated 95 degrees). Its far bottom corner near (-0.62, 1.68, 0) projects to about (955, 611). Its edge leans out of frame within about 6 cm of height, which matches the sliver's 18 px.\n- The critic's edge-line formula (x < 1.95 - 3.727(y - 1.0)) checks out.\n- Squaring the sleeve to 90 degrees (clears by about 5 cm) or sliding it about 10 cm toward +x removes it. Recheck W1, where that sleeve was placed on purpose.\n\nIt is small but complementary-coloured and on the edge: a must-fix, and a cheap one."
+   },
+   {
+    "id": "F4",
+    "verdict": "confirmed",
+    "reason": "Both near-touches are there; see /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e53/crops/v_mug_grid_10x.png and v_foot_grid_10x.png.\n\n- The mug's rim (left edge x about 367) comes within 2-3 px of the far cushion's end at y 465-470.\n- The chair's near-front foot ends at about (505, 492). That is 6-8 px above the table's far edge and 12-15 px left of its corner (about (517, 500)). At 1x the chair reads as standing on the table.\n\nThe proposed fix is incomplete:\n- By projection, the 4-5 cm +y slide clears the mug by about 12 px and moves the corner about 14 px right.\n- But the table's far edge stays at y about 498 under the foot, so the foot still kisses the edge line, only now mid-edge.\n- The foot also needs vertical separation, for example the table a few cm toward the camera or the chair moved back. Check whatever is chosen on a cheap frame."
+   },
+   {
+    "id": "F5",
+    "verdict": "confirmed",
+    "reason": "The finding holds. The rear post's top sits at about (583-590, 342-344), 8 px left of and about 9 px above the window frame's bottom-left corner (598, 352). At 1x they read as touching.\n\nThe proposed fix would create a new tangency:\n- The left sheer's right edge is at x about 575, so the post is boxed in about 8 px from each edge.\n- The suggested 8-10 cm slide (about 15 px) lands the post on the sheer's edge.\n- A 3-4 degree turn moves the post only about 2-4 cm (4-6 px), which is not enough.\n- About 15 cm toward -y (25 px or more) puts the post well inside the sheer's outline, with the dome still over the chair.\n- That move slides the near-front foot left, but the table's far edge rises to the left, so the foot stays about 8 px above it. Check that on the same cheap frame as F4."
+   },
+   {
+    "id": "F6",
+    "verdict": "refuted",
+    "reason": "The facts are right: the covers measure L* about 32, 25-38 and 35, and none is pale. The shot file even lists a sand cover (#C9B48A) that did not apply.\n\nBut at 1x the stack does not read as one block:\n- The pale page blocks (L* about 70) step between the dark covers.\n- The three sizes and offsets read clearly, so the books are visibly distinct.\n- A dark book stack beside a lamp is ordinary editorial styling, not a staged slab. A careful viewer would not take it as a fault.\n\nOptional: if the lane meant to have a sand cover, check why the colour list was not applied."
+   },
+   {
+    "id": "F7",
+    "verdict": "refuted",
+    "reason": "The facade is flat (L* 15.8 +/- 0.8) and the lit window does not show. Neither reads as wrong at viewing size:\n\n- At this exposure, a real render or brick facade lit only by the blue-hour sky would vary by only about +/-1-2 L*. This one reads as a dark painted terrace front.\n- The white window surrounds catch the sky and read pale blue, which is right. The upper panes reflecting the sky are right. Identical windows are normal on a terrace.\n- A careful viewer at 960 would not flag it.\n\nA faint surface texture for 1600 and a visible warm neighbour window are optional extras, not fixes."
+   },
+   {
+    "id": "F8",
+    "verdict": "refuted",
+    "reason": "The spot is there: about 6 x 6 px at (556-562, 367-374), b* down to -7 against +10 around it, with L* up 2-3. You have to hunt for it at 1x or 2x.\n\n- Most likely cause: the Ice Core's glossy reflection. The leather back faces within about 5-11 degrees of the half-vector between the camera and the Ice, which is the only strong blue source. Salmon plus blue-white gives exactly this lavender.\n- If it is instead a smeared caustic firefly, the 4096-sample finals shrink it.\n- Either way nothing needs changing. Roughening the leather would only smear honest light."
+   },
+   {
+    "id": "F9",
+    "verdict": "refuted",
+    "reason": "The fringe is short (about 4-5 px at 960) and evenly combed, but the regularity only shows at 4x. At 1x it reads as a soft fringed edge on dim floor at the frame's edge.\n\nIt runs only along the two opposite ends of the rug, which is correct; the far edge by the radiator has none. A careful viewer would not notice it. Random lengths and angles for 1600 are optional polish."
+   },
+   {
+    "id": "F10",
+    "verdict": "confirmed",
+    "reason": "I agree the check passes; no action is needed. The walls read as clean putty at 1x.\n\nMy own check on the lane's 2x A/B crop of the lower left wall:\n- Colour correlation between the two halves is +0.01 to +0.08 at 1-6 px, and at most +0.29 for b* at 6-30 px. So it is mostly noise.\n- The merged amplitude is 0.2-0.8 units, which is not visible.\n- The limewash's brightness texture repeats (r about 0.8). That is the real material.\n- A smooth b* gradient of about 13.6 runs across the wall from the Ice.\n\nSo what repeats is the Ice's gradient and the limewash, not patches, and the lane's claim holds. The ceiling and cornice are smooth.\n\nOne caveat: half A in that crop is about 0.8-1 stop darker than B, and B matches the merged frame. Compare structure between the halves, not level."
+   }
+  ],
+  "missed": [
+   "The critic's moves for F4 and F5 would leave or create tangencies: after the +y table slide, the table's far edge still runs about 6 px under the chair's near-front foot, and an 8-10 cm chair shift lands the rear post on the left sheer's right edge (x about 575). Check any re-layout of the table, chair or mug on a cheap low-sample frame before the finals.",
+   "The lane's split-half evidence is not exposure-matched: half A in w2-leftwall-A-vs-B-2x.png is about 0.8-1 stop darker than B (mean sRGB 0.44 against 0.58; B matches the merged frame). The correlations survive this, but the per-half noise figures in w2split2.txt may be biased."
+  ],
+  "send_to_owner_view": "Yes, send it to the owner as a preview with W1 as planned, but at 5.3 rather than 5.6.\n\nOn the exposure, 5.3 now has the look the earlier 5.6 had (median L* 53.9 against 53.8). It keeps the blue-hour mood, with the Acid and the pendant reading as the light sources, and it sits closer to W1's 46.6. At 5.6 the frame looks a little too bright and evenly lit for blue hour; 5.9 and 6.2 lose the evening.\n\nThis round's fixes landed:\n- The walls are clean at 1x. What is left is noise plus the Ice's smooth gradient, not patches.\n- The open corner reads calm.\n- The cord hangs alone with about 28 px to the rod end, and the dome is about 15 px clear of the sheer.\n- The sofa no longer looks smooth, and the earlier fixes held.\n\nTell the owner that the throw and the edge sliver will change in the finals.\n\nBefore the day-and-a-half finals:\n1. Move the leaning sleeve out of frame (square it to 90 degrees or slide it about 10 cm toward +x), then recheck W1.\n2. Restyle the throw over the back rail and onto the seat, where the pendant lights it, or drop it.\n3. Clear the mug/cushion, foot/table and post/window near-touches, and check the new layout on a cheap frame. The critic's moves as written leave the foot on the table's edge and put the post on the sheer's edge.\n4. Hold the finals until a 1600 crop of the sofa from this exact scene, at 1024 samples or more, has been judged. Show that crop to the owner too: the current boucle reads lumpy at 960 and as a speckle print at 1600, and its colour mottle risks reading as the 'blotchy' he objected to."
+ }
+}
