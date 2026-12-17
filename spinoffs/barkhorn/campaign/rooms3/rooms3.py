@@ -485,9 +485,12 @@ def speakers_room():
               drop=0.36, length=0.34, y0=-0.03, color='#CDBFA4', seed=9, gather=0.006, t=0.009, hem=0.006, side=THROW_SIDE,
               weave='poly_wool_herringbone', uv=(1.2, 1.2))]
     # editorial: one tall tree in a matte stone planter by the window (the other pots gone)
-    P += [ext('stone_planter', position=[-1.67, -1.00, RUG_TOP], r_top=0.24, r_bot=0.20, h=0.46),
-          ext('asset_part', model='pachira_aquatica_01', keep=[6, 7], position=[-1.67, -1.00, RUG_TOP + 0.43], scale=1.0, rotate=PACH_RZ, subsurf=2,
-              **({'cull': json.loads(os.environ['PACH_CULL'])} if os.environ.get('PACH_CULL') else {}))]
+    # (W2 final 19:03 F3 and the left wall's clouds, tests T1-T4 16-17 Dec: the canopy broke the dome's and Ice's light into
+    # patches on the left wall and under the cornice; no spot clear of both lines stays out of the photograph and W1) dropped
+    if os.environ.get('W2_PACHIRA', '0') == '1':
+      P += [ext('stone_planter', position=[-1.67, -1.00, RUG_TOP], r_top=0.24, r_bot=0.20, h=0.46),
+            ext('asset_part', model='pachira_aquatica_01', keep=[6, 7], position=[-1.67, -1.00, RUG_TOP + 0.43], scale=1.0, rotate=PACH_RZ, subsurf=2,
+                **({'cull': json.loads(os.environ['PACH_CULL'])} if os.environ.get('PACH_CULL') else {}))]
     # signs of use: the low LP stack on the rug by the credenza, art books on the floor by the built-in
     # (round 7b: the floor stack was cut by W1's bottom edge) out
     # round 5, the owner: the lamps as the family's own. The Hemisphere (Fog, the live build: top A without the lock, the
