@@ -399,7 +399,7 @@ def cushion(bpy, name, p, kit):
             l[uv].uv = (l.vert.co.x / w + 0.5, l.vert.co.y / h + 0.5)
     if p.get('color'):                     # round 5 (the critic): a plain woven cover (linen, boucle) instead of a print
         m = mat(bpy, name + '-cover', p['color'], 0.9, sheen=0.45, noise_bump=p.get('weave', 0.35))
-        if fe:
+        if fe and p.get('loops', True):
             _albedo_loops(m, [0.006, 0.86])
     else:
         m = mat(bpy, name + '-cover', image=os.path.join(TEX, p.get('image', 'kilim') + '.jpg'), rough=0.85, sheen=0.3, noise_bump=0.15,
@@ -1557,8 +1557,12 @@ def boucle_sofa(bpy, name, p, kit):
     # the cached set's colour map is a plaid: only its height map (the boucle's loops) is used, on a plain cream
     fab = mat(bpy, name + '-boucle', p.get('color', '#E3D8C6'), 0.95, bump_img=os.path.join(tex, 'wool_boucle_disp_2k.png'), bump=0.7,
               uv_scale=(4.0, 4.0), sheen=0.45)
-    _boucle_nubs(fab)
-    v2 = p.get('v2', False)                    # (W2 final critic 19:03, blocker 2: still foam) displaced nubs, sheen, crowns, a dent
+    linen = p.get('fabric') == 'linen'
+    if linen:                                  # (W2 critic 17 Dec, fix 1: boucle read as cottage cheese, a speckle print at 1600)
+        fab = _linen(bpy, name + '-linen', p.get('color', '#E3D8C6'))
+    else:
+        _boucle_nubs(fab)
+    v2 = p.get('v2', False) and not linen                    # (W2 final critic 19:03, blocker 2: still foam) displaced nubs, sheen, crowns, a dent
     if v2:
         bs_ = next(n_ for n_ in fab.node_tree.nodes if n_.type == 'BSDF_PRINCIPLED')
         bs_.inputs['Sheen Weight'].default_value = 0.9; bs_.inputs['Sheen Roughness'].default_value = 0.55
@@ -1572,16 +1576,16 @@ def boucle_sofa(bpy, name, p, kit):
         bm = bmesh.new(); sd = D - bd - g
         _rbox(bm, (mw - g, sd, st - base), (cx, -D / 2 + sd / 2, base + (st - base) / 2), 0.07, 5)
         sag = 0.012 + (0.012 if k == p.get('sat', 1) else 0.0) * rnd.uniform(0.8, 1.2)
-        if v2:                                               # rows enough for the crown and the dent
+        if v2 or linen:                                      # rows enough for the crown and the dent
             bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if (e.verts[0].co - e.verts[1].co).length > 0.05], cuts=10, use_grid_fill=True)
-        crown = rnd.uniform(-0.008, 0.010) if v2 else 0.0        # (v2) each module's crown a little different
+        crown = rnd.uniform(-0.008, 0.010) if (v2 or linen) else 0.0   # (v2) each module's crown a little different
         dx_, dy_ = rnd.uniform(-0.12, 0.12), rnd.uniform(-0.05, 0.05)
         for v in bm.verts:                                   # a soft dip in the seat's top, deepest at its middle
             if v.co.z > st - 0.03:
                 u = (v.co.x - cx) / (mw / 2); q = (v.co.y + D / 2 - sd / 2) / (sd / 2)
                 bell = max(0.0, 1 - u * u) * max(0.0, 1 - q * q)
                 v.co.z -= sag * bell - crown * bell
-                if v2 and k == p.get('sat', 1):              # one sitting dent, off centre toward the front
+                if (v2 or linen) and k == p.get('sat', 1):   # one sitting dent, off centre toward the front
                     r2 = ((v.co.x - cx - dx_) ** 2 + (v.co.y - (-D / 2 + sd * 0.42 + dy_)) ** 2) / 0.16 ** 2
                     v.co.z -= 0.022 * math.exp(-r2)
         _box_uv(bm, 1.0); objs.append(obj(bpy, f'{name}-seat{k}', bm, fab))
@@ -1603,6 +1607,35 @@ def boucle_sofa(bpy, name, p, kit):
     if v2 and p.get('nub', True):        # (masks: nub null skips the 6 mm relief, the mask step's memory)
         _boucle_displace(bpy, name, [o for o in objs if '-welt' not in o.name and '-plinth' not in o.name], (p.get('nub') if isinstance(p.get('nub'), list) else [0.018, 0.0035, 0.008, 0.0015]))
     return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
+
+
+def _linen(bpy, name, color):
+    """(W2 critic 17 Dec) natural oatmeal linen: a fine weave as bump only (the cached rough_linen height, fine scale),
+    slub streaks along the weft in the albedo (stretched noise, 2-15 cm long, 1-3 mm wide, +-3.5 %), a soft dry sheen."""
+    tex = os.path.join(CACHE, 'textures', 'rough_linen')
+    disp = next((os.path.join(tex, f_) for f_ in sorted(os.listdir(tex)) if 'disp' in f_ and f_.endswith('.png')), None) if os.path.isdir(tex) else None
+    m = mat(bpy, name, color, 0.86, bump_img=disp, bump=0.35, uv_scale=(9.0, 9.0), sheen=0.3) if disp else mat(bpy, name, color, 0.86, noise_bump=0.2, sheen=0.3)
+    nt = m.node_tree; bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+    bs.inputs['Sheen Roughness'].default_value = 0.5
+    base = tuple(bs.inputs['Base Color'].default_value)
+    tc = nt.nodes.new('ShaderNodeTexCoord'); vm = nt.nodes.new('ShaderNodeVectorMath'); vm.operation = 'MULTIPLY'
+    vm.inputs[1].default_value = (12.0, 450.0, 450.0)                  # weft along the object's x: streaks long in x, thin across
+    nt.links.new(tc.outputs['Object'], vm.inputs[0])
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.0; nz.inputs['Detail'].default_value = 3.0
+    nt.links.new(vm.outputs['Vector'], nz.inputs['Vector'])
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.30; mr.inputs['From Max'].default_value = 0.70
+    mr.inputs['To Min'].default_value = 0.965; mr.inputs['To Max'].default_value = 1.035; mr.clamp = True
+    nt.links.new(nz.outputs['Fac'], mr.inputs['Value'])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
+    ins = [x for x in mx.inputs if x.type == 'RGBA']; ins[0].default_value = base
+    cc = nt.nodes.new('ShaderNodeCombineColor')
+    for ch in ('Red', 'Green', 'Blue'):
+        nt.links.new(mr.outputs['Result'], cc.inputs[ch])
+    nt.links.new(cc.outputs['Color'], ins[1])
+    if bs.inputs['Base Color'].links:
+        nt.links.new(bs.inputs['Base Color'].links[0].from_socket, ins[0])
+    nt.links.new([x for x in mx.outputs if x.type == 'RGBA'][0], bs.inputs['Base Color'])
+    return m
 
 
 def _albedo_loops(m, lp):
@@ -1956,6 +1989,56 @@ def oak_lounge2(bpy, name, p, kit):
     bm.transform(Matrix.Translation(Vector((0, yc - t / 2 - 0.002 - 0.035, zc))) @ Matrix.Rotation(math.radians(-8), 4, 'X'))
     objs.append(obj(bpy, name + '-pad', bm, lth))
     return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
+
+
+def folded_throw(bpy, name, p, kit):
+    """(W2 critic 17 Dec, fix 2: the arm throw read as a dark tea towel) a wool throw folded lengthwise into a band
+    (`w` wide, `t` thick at the fold, its long edges rounded thinner), laid over oak_lounge2's top back rail, down the
+    front of its back pad and onto the seat, where the pendant lights it. Built in the chair's frame along a path in
+    (y, z) clear of the rail, the pad and the sling by `gap`; `xc` its centre across; placed like the chair."""
+    w, t, xc, gap = p.get('w', 0.38), p.get('t', 0.024), p.get('xc', 0.04), p.get('gap', 0.004)
+    off = t / 2 + gap
+    yb = 0.33 - 0.16 * (0.70 / 0.74); rr = 0.022 + 0.006 + 0.002 + off
+    arc = [(yb + rr * math.cos(math.radians(a)), 0.70 + rr * math.sin(math.radians(a))) for a in range(10, 171, 20)]
+    pad_top, pad_bot = 0.124 - 0.035 + 0.021 - off, 0.124 - 0.035 - 0.021 - off
+    path = [(yb + rr + 0.004, 0.58), (yb + rr + 0.002, 0.66)] + arc + [(0.124, 0.67 + off + 0.006), (pad_top, 0.65), (pad_top - 0.016, 0.52),
+            (pad_bot + 0.004, 0.40), (pad_bot - 0.004, 0.31), (0.040, 0.21 + 0.006 + off + 0.016), (-0.01, 0.21 + 0.006 + off + 0.008), (-0.075, 0.226 + off)]
+    P = [Vector((0, a_, b_)) for a_, b_ in path]; pts = []
+    for k in range(len(P) - 1):
+        p0, p1, p2, p3 = P[max(k - 1, 0)], P[k], P[k + 1], P[min(k + 2, len(P) - 1)]
+        for i in range(6):
+            s_ = i / 6
+            pts.append(0.5 * ((2 * p1) + (-p0 + p2) * s_ + (2 * p0 - 5 * p1 + 4 * p2 - p3) * s_ * s_ + (-p0 + 3 * p1 - 3 * p2 + p3) * s_ ** 3))
+    pts.append(P[-1])
+    rnd = random.Random(p.get('seed', 12)); ph = [rnd.uniform(0, 6.28) for _ in range(3)]
+    nx = 24; bm = bmesh.new(); rows = []
+    for j, c in enumerate(pts):
+        a_, b_ = pts[max(j - 1, 0)], pts[min(j + 1, len(pts) - 1)]
+        tg = (b_ - a_); tg.x = 0; tg.normalize(); nrm = Vector((0, -tg.z, tg.y))
+        if nrm.z < -0.2 or (abs(nrm.z) <= 0.2 and nrm.y > 0):
+            nrm = -nrm
+        top, bot = [], []
+        for i in range(nx + 1):
+            u = i / nx; x = xc - w / 2 + w * u
+            e = math.sin(math.pi * u) ** 0.35                              # the folded edges round off, thinner
+            ripple = 0.003 * math.sin(2 * math.pi * (j / 18.0) + ph[0] + 3 * u) * math.sin(math.pi * u)
+            h = t / 2 * (0.35 + 0.65 * e)
+            q = c + nrm * ripple
+            top.append(bm.verts.new((x, (q + nrm * h).y, (q + nrm * h).z))); bot.append(bm.verts.new((x, (q - nrm * h).y, (q - nrm * h).z)))
+        rows.append((top, bot))
+    for (t0, b0), (t1, b1) in zip(rows, rows[1:]):
+        for i in range(nx):
+            bm.faces.new([t0[i], t0[i + 1], t1[i + 1], t1[i]]); bm.faces.new([b0[i + 1], b0[i], b1[i], b1[i + 1]])
+        bm.faces.new([t0[0], t1[0], b1[0], b0[0]]); bm.faces.new([t0[nx], b0[nx], b1[nx], t1[nx]])
+    for (tt, bb) in (rows[0], rows[-1]):
+        for i in range(nx):
+            bm.faces.new([tt[i], bb[i], bb[i + 1], tt[i + 1]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); _box_uv(bm, 1.2)
+    folder = os.path.join(CACHE, 'textures', p.get('weave', 'poly_wool_herringbone'))
+    m = _cmat(bpy, name + '-wool', folder, p.get('weave', 'poly_wool_herringbone') + '_diff_2k.jpg', 0.92, p.get('weave', 'poly_wool_herringbone') + '_disp_2k.png', 0.5,
+              p.get('uv', (1.4, 1.4)), tint=p.get('color', '#D8CBB0'), sheen=0.5)
+    o = obj(bpy, name, bm, m, smooth=True)
+    return _place([o], (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
 
 
 def leaf_glow(bpy, name, p, kit):

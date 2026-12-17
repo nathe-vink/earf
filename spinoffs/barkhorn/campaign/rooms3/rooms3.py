@@ -153,6 +153,8 @@ RUG_X, RUG_Y, RUG_TOP = (-2.0915, 1.75), (-1.88, 1.536), 0.0005 + RUG_T   # (cla
 # (x -2.1065 since it came off the skirting) and its fringe (4.4 cm) 5 mm short of the right Tropos' foot (y 2.0256)
 SHEER_L_DY = float(os.environ.get('SHEER_L_DY', '0.20'))   # (W2 final 19:03, blocker 1) the left sheer's stack and the rod's left end 20 cm toward the window
 SOFA_V2 = os.environ.get('SOFA_V2', '1') == '1'
+THROW = os.environ.get('THROW', 'folded')                  # (W2 critic 17 Dec, fix 2) 'arm' the old one, 'none' drops it
+SOFA_FABRIC = os.environ.get('SOFA_FABRIC', 'linen')        # (W2 critic 17 Dec, fix 1) 'boucle' restores v4
 THROW_SIDE = int(os.environ.get('THROW_SIDE', '1'))        # (W2 final 19:03, major 3) over the near arm, in the dome's and the Acid's light (on the far arm it read as a dark box)
 PACH_RZ = float(os.environ.get('PACH_RZ', '0'))            # (W2 final 19:03, F3) on test
 SOFA_E = dict(w=2.3, d=0.98, base=0.16, seat=0.38, back=0.68, back_d=0.25)   # the boucle sofa (its own builder)
@@ -168,7 +170,7 @@ FRONT_LAMP = (-2.02, 1.25)                              # the critic: a floor la
 # W1's frame; in W2 the dome hangs over the window's glass, 30+ px clear of its edges, the sheers' edges and the tree's crown
 # (W2 final critic, fix 1) the chair on the plant side, turned 45: the dome off the glass (its image at u ~570, left of 588);
 # 6 cm further in than the test so its feet stay 5 cm inside the rug's rolled edge
-CHAIR_W, CHAIR_RZ = tuple(json.loads(os.environ.get('CHAIR_W', '[-1.59, -0.10]'))), float(os.environ.get('CHAIR_RZ', 45.0))
+CHAIR_W, CHAIR_RZ = tuple(json.loads(os.environ.get('CHAIR_W', '[-1.59, -0.25]'))), float(os.environ.get('CHAIR_RZ', 45.0))
 HEMI_O = float(os.environ.get('HEMI_O', 0.25))                 # the dome 20 cm along the chair's facing; (7b sheet) centred in the
 #   left lower pane (the panes are ~85 px wide in W2, so ~22 px clear of the frame and the mullion each side, not 30)   # (round 7, the rests-on audit) 20 cm forward, wholly on the rug (it ends at y 1.786); (14:19) 15 cm
 # toward the room, so the Hemisphere over its front half hangs clear of the room's corner in W1
@@ -442,8 +444,8 @@ def speakers_room():
         # the amp beside Mantle: a plain brushed front, two knobs, no marks
         ext('amp', position=[-0.52, cy + 0.02, top + 0.0005], meters=True, vu_card=os.environ.get('VU_CARD', '') or None),   # (W1 check, test a: an amber card reached only b* +17 of the +25 asked) off   # (round 7, W1-09) brushed face, lit meters, vents
         # the playing record's jacket: (round 7b, W1-08) off W1's centre axis, against the front sliding door, on the boards; (W2 preview) 7 cm right, its edge out of W2's frame
-        # (W1 final critic 17 Dec, fix 3: its left edge sat on the console's left edge, both x 309.5) 9 cm right, turned 5 deg
-        ext('sleeves', count=1, t=0.003, scatter=0, start=[-0.31, yfr - 0.0005 - (0.003 * math.cos(math.radians(14)) + 0.315 * math.sin(math.radians(14))) - 0.012, 0.0005],
+        # (W1 final critic 17 Dec, fix 3: its left edge sat on the console's left edge, both x 309.5) 9 cm right, turned 5 deg; (W2 critic 17 Dec, fix 3: its end showed at W2's right edge) 15 cm more: 5 cm outside W2 (proj.py)
+        ext('sleeves', count=1, t=0.003, scatter=0, start=[-0.16, yfr - 0.0005 - (0.003 * math.cos(math.radians(14)) + 0.315 * math.sin(math.radians(14))) - 0.012, 0.0005],
             rotate=95, lean=14, seed=57),
     ]
     P += CRED
@@ -483,11 +485,12 @@ def speakers_room():
     # (the clash audit, 15 Dec: the cushions press 6-9 mm into the seat and back modules' crowns: upholstery compressing,
     # the coordinator's rule, so sofa, cushions and book are `soft` and listed as soft contacts up to 10 mm)
     seat_z = RUG_TOP + E_['seat'] - 0.012; back_y = sy - (E_['d'] / 2 - E_['back_d']); back_top = RUG_TOP + E_['back'] - 0.08
-    P += [ext('boucle_sofa', position=[sx, sy], rotate=180, z=RUG_TOP, seed=5, sat=1, color='#E3D8C6', soft=True, v2=SOFA_V2, nub=json.loads(os.environ.get('SOFA_NUB', '[0.025, 0.006, 0.010, 0.0025]')), loops=json.loads(os.environ.get('SOFA_LOOPS', '[0.012, 0.80]')), **E_)]   # (W2 final 19:03, blocker 2) v2: displaced nubs, sheen, crowns, a dent
+    P += [ext('boucle_sofa', position=[sx, sy], rotate=180, z=RUG_TOP, seed=5, sat=1, color=os.environ.get('SOFA_COL', '#DDD2BF'), soft=True, v2=SOFA_V2, fabric=SOFA_FABRIC,   # (W2 critic 17 Dec, fix 1) oatmeal linen
+                   nub=json.loads(os.environ.get('SOFA_NUB', '[0.025, 0.006, 0.010, 0.0025]')), loops=json.loads(os.environ.get('SOFA_LOOPS', '[0.012, 0.80]')), **E_)]   # (W2 final 19:03, blocker 2) v2: displaced nubs, sheen, crowns, a dent
     # (W2 final critic, fix 8) the crushed third cushion (sx + 0.18) was cut by W2's left edge (u -166..22): removed; the
     # sofa is behind W1's camera, so only W2 changes
     for (cx_, w_, t_, tilt, rz, col, dy) in ((sx + 0.78, 0.50, 0.16, 74, 7, '#B9AE98', 0.0), (sx - 0.70, 0.46, 0.15, 71, -10, '#8E8A7C', 0.0)):
-        P.append(ext('cushion', color=col, size=[w_, w_, t_], rotate=[tilt, 0, 180 + rz], soft=True, feather=(float(os.environ.get('CUSH_FE', '0.6')) if SOFA_V2 else 0.0), weave=(float(os.environ.get('CUSH_WEAVE', '0.8')) if SOFA_V2 else 0.35), seed=int(abs(rz)),
+        P.append(ext('cushion', color=col, size=[w_, w_, t_], rotate=[tilt, 0, 180 + rz], soft=True, feather=(float(os.environ.get('CUSH_FE', '0.6')) if SOFA_V2 else 0.0), weave=(float(os.environ.get('CUSH_WEAVE', '0.8')) if SOFA_V2 else 0.35), loops=(SOFA_FABRIC != 'linen'), seed=int(abs(rz)),
                      position=lean_cushion(cx_, w_, w_, t_, tilt, rz, back_y + dy, seat_z, back_top, pe=(0.6 if SOFA_V2 else 1.0), gap=(0.012 if SOFA_V2 else 0.002))))   # (v2) the fuller belly; 12 mm over the nominal seat (crowns up to 10 mm, nubs 3 mm)
     # a book left open on the seat's front, where it barely dips
     P += [ext('open_book', position=[sx + 0.767, sy + E_['d'] / 2 - 0.16, RUG_TOP + E_['seat'] - 0.004], rotate=172, color='#5A4636', size=[0.16, 0.23, 0.014], soft=True)]
@@ -504,7 +507,7 @@ def speakers_room():
           # (Acid move) the bowl behind the Core's right in W2, overlapping the books there (no tangents)
           ext('bowl', position=[tx + 0.01, ty + 0.13, T + 0.0005], r=0.11, h=0.07),
           # (W1 re-preview: on the books its rim rose into W1's bottom edge) on the table, behind the books' far corner in W2
-          ext('mug', position=[tx - 0.48, ty - 0.20, T + 0.0005], fill=0.06, rotate=120, color='#D6CCBA')]
+          ext('mug', position=[tx - 0.48 + 0.026, ty - 0.20 + 0.043, T + 0.0005], fill=0.06, rotate=120, color='#D6CCBA')]   # (W2 critic 17 Dec, fix 4) 5 cm toward the books, off the cushion's end
     # the side table by the window (its Core below; round 5, the owner: every lamp a Core)
     lx, ly = LAMP_TABLE
     P += [asset('side_table_01', lx, ly, 10.0, RUG_TOP + 0.0024),     # (the clash audit) its feet are 2.4 mm below its origin
@@ -515,9 +518,12 @@ def speakers_room():
     P += [ext('oak_lounge2', position=list(CHAIR_W), rotate=CHAIR_RZ, z=RUG_TOP),
           # the throw half off its arm (the round member, its top 0.56), hanging outside: (round 7) a heavier herringbone
           # wool with a rolled hem, over the arm away from the left Tropos (clear of its woofer and port)
-          ext('arm_throw', position=[CHAIR_W[0], CHAIR_W[1], RUG_TOP], rotate=CHAIR_RZ, x_in=0.25, x_out=0.33, top=0.56 + 0.0035, r=0.03,
+          *([ext('arm_throw', position=[CHAIR_W[0], CHAIR_W[1], RUG_TOP], rotate=CHAIR_RZ, x_in=0.25, x_out=0.33, top=0.56 + 0.0035, r=0.03,
               drop=0.36, length=0.34, y0=-0.03, color='#CDBFA4', seed=9, gather=0.006, t=0.009, hem=0.006, side=THROW_SIDE,
-              weave='poly_wool_herringbone', uv=(1.2, 1.2))]
+              weave='poly_wool_herringbone', uv=(1.2, 1.2))] if THROW == 'arm' else
+            # (W2 critic 17 Dec, fix 2: a dark tea towel on the arm's outer face) an oatmeal wool throw folded into a band over
+            # the back's top rail, down the pad onto the seat, in the pendant's light
+            [ext('folded_throw', position=[CHAIR_W[0], CHAIR_W[1], RUG_TOP], rotate=CHAIR_RZ, w=0.38, t=0.024, xc=0.05, color='#D8CBB0', seed=12)] if THROW == 'folded' else [])]
     # editorial: one tall tree in a matte stone planter by the window (the other pots gone)
     # (W2 final 19:03 F3 and the left wall's clouds, tests T1-T4 16-17 Dec: the canopy broke the dome's and Ice's light into
     # patches on the left wall and under the cornice; no spot clear of both lines stays out of the photograph and W1) dropped
