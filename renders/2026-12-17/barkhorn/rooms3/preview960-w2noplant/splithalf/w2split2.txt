@@ -1,0 +1,9 @@
+left       (42638 px): full a 0.60 b 1.35 | noise a 0.53 b 0.72 | structure a 0.28 b 1.14 L 0.82 | corr a +0.15 b +0.49
+upper      (14223 px): full a 0.68 b 0.91 | noise a 0.43 b 0.58 | structure a 0.53 b 0.71 L 0.59 | corr a +0.45 b +0.47
+back       (4678 px): full a 0.88 b 1.10 | noise a 0.40 b 0.67 | structure a 0.78 b 0.87 L 0.97 | corr a +0.50 b +0.28
+right wall (6497 px): full a 1.11 b 0.81 | noise a 0.39 b 0.31 | structure a 1.04 b 0.74 L 0.81 | corr a +0.84 b +0.78
+cornice    (4550 px): full a 0.75 b 1.16 | noise a 0.44 b 0.40 | structure a 0.61 b 1.09 L 0.65 | corr a +0.38 b +0.69 | patch-vs-wall dL 0.8 dE 1.8
++0.5: L>85 1.24%  any channel clipped 0.50%
++0.8: L>85 1.43%  any channel clipped 0.50%
++1.1: L>85 1.61%  any channel clipped 0.51%
++1.4: L>85 1.86%  any channel clipped 0.51%

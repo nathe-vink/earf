@@ -1,0 +1,4395 @@
+{
+ "shot": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv3/w2-s1m.json",
+ "image": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv3/w2-s1.exr",
+ "seconds": {
+  "build": 69.7,
+  "render": 0.0
+ },
+ "samples": 512,
+ "size": [
+  960,
+  640
+ ],
+ "applied": [],
+ "pending": [],
+ "sets": [],
+ "glints": [],
+ "sun_aim": null,
+ "flags_crossing_set": [],
+ "model_hash": {
+  "spinoffs/barkhorn/out-cloud/render/barkhorn-cloud.glb": "f80fab61440e5c87",
+  "spinoffs/barkhorn/variants/out/render/barkhorn-variants.glb": "c9409ba32d184d39",
+  "studio/assets/cache/mantle/fa0c3a65/mantle-strata.blend": "b6be569d65b13bc1"
+ },
+ "centre": [
+  0.0139,
+  1.2368,
+  0.6375
+ ],
+ "parts_2d": {
+  "amp-box#0": {
+   "part": "amp-box",
+   "centre_px": [
+    1125.0,
+    427.4
+   ],
+   "box_px": [
+    1100,
+    375,
+    1152,
+    483
+   ],
+   "depth_m": 2.592
+  },
+  "amp-box-gasket#0": {
+   "part": "amp-box-gasket",
+   "centre_px": [
+    1136.1,
+    427.8
+   ],
+   "box_px": [
+    1120,
+    376,
+    1153,
+    483
+   ],
+   "depth_m": 2.585
+  },
+  "amp-plate-gold#0": {
+   "part": "amp-plate-gold",
+   "centre_px": [
+    1141.9,
+    396.9
+   ],
+   "box_px": [
+    1136,
+    389,
+    1148,
+    404
+   ],
+   "depth_m": 2.581
+  },
+  "amp-plate-housings#0": {
+   "part": "amp-plate-housings",
+   "centre_px": [
+    1139.7,
+    428.7
+   ],
+   "box_px": [
+    1127,
+    386,
+    1153,
+    473
+   ],
+   "depth_m": 2.582
+  },
+  "amp-plate-ink#0": {
+   "part": "amp-plate-ink",
+   "centre_px": [
+    1143.6,
+    424.3
+   ],
+   "box_px": [
+    1136,
+    388,
+    1152,
+    462
+   ],
+   "depth_m": 2.576
+  },
+  "amp-plate-labels#0": {
+   "part": "amp-plate-labels",
+   "centre_px": [
+    1143.6,
+    397.1
+   ],
+   "box_px": [
+    1135,
+    394,
+    1152,
+    400
+   ],
+   "depth_m": 2.575
+  },
+  "amp-plate-led-green#0": {
+   "part": "amp-plate-led-green",
+   "centre_px": [
+    1135.3,
+    392.8
+   ],
+   "box_px": [
+    1135,
+    392,
+    1136,
+    394
+   ],
+   "depth_m": 2.614
+  },
+  "amp-plate-led-on#0": {
+   "part": "amp-plate-led-on",
+   "centre_px": [
+    1135.3,
+    390.9
+   ],
+   "box_px": [
+    1135,
+    390,
+    1136,
+    391
+   ],
+   "depth_m": 2.614
+  },
+  "amp-plate-led-red#0": {
+   "part": "amp-plate-led-red",
+   "centre_px": [
+    1135.3,
+    389.7
+   ],
+   "box_px": [
+    1135,
+    389,
+    1136,
+    390
+   ],
+   "depth_m": 2.614
+  },
+  "amp-plate-metal#0": {
+   "part": "amp-plate-metal",
+   "centre_px": [
+    1143.5,
+    428.5
+   ],
+   "box_px": [
+    1133,
+    387,
+    1154,
+    471
+   ],
+   "depth_m": 2.574
+  },
+  "amp-plate-module#0": {
+   "part": "amp-plate-module",
+   "centre_px": [
+    1134.0,
+    427.7
+   ],
+   "box_px": [
+    1118,
+    386,
+    1151,
+    471
+   ],
+   "depth_m": 2.586
+  },
+  "amp-plate-plate#0": {
+   "part": "amp-plate-plate",
+   "centre_px": [
+    1142.0,
+    428.0
+   ],
+   "box_px": [
+    1129,
+    381,
+    1155,
+    477
+   ],
+   "depth_m": 2.581
+  },
+  "amp-plate-print#0": {
+   "part": "amp-plate-print",
+   "centre_px": [
+    1141.2,
+    429.7
+   ],
+   "box_px": [
+    1132,
+    387,
+    1151,
+    474
+   ],
+   "depth_m": 2.588
+  },
+  "amp-plate-rca-orange#0": {
+   "part": "amp-plate-rca-orange",
+   "centre_px": [
+    1140.3,
+    400.9
+   ],
+   "box_px": [
+    1138,
+    398,
+    1142,
+    404
+   ],
+   "depth_m": 2.594
+  },
+  "amp-plate-rca-red#0": {
+   "part": "amp-plate-rca-red",
+   "centre_px": [
+    1140.3,
+    393.2
+   ],
+   "box_px": [
+    1138,
+    392,
+    1142,
+    394
+   ],
+   "depth_m": 2.594
+  },
+  "amp-plate-rca-white#0": {
+   "part": "amp-plate-rca-white",
+   "centre_px": [
+    1140.3,
+    390.1
+   ],
+   "box_px": [
+    1138,
+    389,
+    1142,
+    391
+   ],
+   "depth_m": 2.594
+  },
+  "amp-plate-rings#0": {
+   "part": "amp-plate-rings",
+   "centre_px": [
+    1142.4,
+    428.9
+   ],
+   "box_px": [
+    1134,
+    390,
+    1152,
+    470
+   ],
+   "depth_m": 2.581
+  },
+  "amp-plate-screws#0": {
+   "part": "amp-plate-screws",
+   "centre_px": [
+    1142.8,
+    428.1
+   ],
+   "box_px": [
+    1131,
+    381,
+    1155,
+    477
+   ],
+   "depth_m": 2.58
+  },
+  "amp-plate-sticker#0": {
+   "part": "amp-plate-sticker",
+   "centre_px": [
+    1145.6,
+    459.1
+   ],
+   "box_px": [
+    1143,
+    456,
+    1149,
+    462
+   ],
+   "depth_m": 2.566
+  },
+  "back#0": {
+   "part": "back",
+   "centre_px": [
+    1139.5,
+    442.2
+   ],
+   "box_px": [
+    1089,
+    333,
+    1201,
+    575
+   ],
+   "depth_m": 2.583
+  },
+  "back-boss-1#0": {
+   "part": "back-boss-1",
+   "centre_px": [
+    1096.0,
+    486.0
+   ],
+   "box_px": [
+    1083,
+    480,
+    1109,
+    492
+   ],
+   "depth_m": 2.749
+  },
+  "back-boss-2#0": {
+   "part": "back-boss-2",
+   "centre_px": [
+    1159.9,
+    512.5
+   ],
+   "box_px": [
+    1145,
+    506,
+    1175,
+    520
+   ],
+   "depth_m": 2.434
+  },
+  "back-boss-3#0": {
+   "part": "back-boss-3",
+   "centre_px": [
+    1096.0,
+    369.6
+   ],
+   "box_px": [
+    1083,
+    365,
+    1109,
+    375
+   ],
+   "depth_m": 2.749
+  },
+  "back-boss-4#0": {
+   "part": "back-boss-4",
+   "centre_px": [
+    1159.9,
+    381.0
+   ],
+   "box_px": [
+    1145,
+    375,
+    1175,
+    387
+   ],
+   "depth_m": 2.434
+  },
+  "back-screws#0": {
+   "part": "back-screws",
+   "centre_px": [
+    1138.0,
+    442.1
+   ],
+   "box_px": [
+    1087,
+    334,
+    1200,
+    574
+   ],
+   "depth_m": 2.583
+  },
+  "back-seal#0": {
+   "part": "back-seal",
+   "centre_px": [
+    1136.1,
+    442.1
+   ],
+   "box_px": [
+    1091,
+    338,
+    1190,
+    567
+   ],
+   "depth_m": 2.585
+  },
+  "bottom#0": {
+   "part": "bottom",
+   "centre_px": [
+    1082.0,
+    544.9
+   ],
+   "box_px": [
+    987,
+    516,
+    1202,
+    581
+   ],
+   "depth_m": 2.62
+  },
+  "brace#0": {
+   "part": "brace",
+   "centre_px": [
+    1076.8,
+    495.8
+   ],
+   "box_px": [
+    998,
+    473,
+    1175,
+    524
+   ],
+   "depth_m": 2.624
+  },
+  "brace-2#0": {
+   "part": "brace-2",
+   "centre_px": [
+    1076.8,
+    373.8
+   ],
+   "box_px": [
+    998,
+    363,
+    1175,
+    388
+   ],
+   "depth_m": 2.624
+  },
+  "cable-glands#0": {
+   "part": "cable-glands",
+   "centre_px": [
+    1115.9,
+    404.6
+   ],
+   "box_px": [
+    1099,
+    341,
+    1134,
+    470
+   ],
+   "depth_m": 2.602
+  },
+  "cap-o-ring#0": {
+   "part": "cap-o-ring",
+   "centre_px": [
+    1135.8,
+    278.6
+   ],
+   "box_px": [
+    1117,
+    254,
+    1156,
+    303
+   ],
+   "depth_m": 2.585
+  },
+  "feet-base#0": {
+   "part": "feet-base",
+   "centre_px": [
+    1082.0,
+    549.6
+   ],
+   "box_px": [
+    989,
+    523,
+    1198,
+    583
+   ],
+   "depth_m": 2.62
+  },
+  "feet-stem#0": {
+   "part": "feet-stem",
+   "centre_px": [
+    1082.0,
+    546.4
+   ],
+   "box_px": [
+    994,
+    520,
+    1190,
+    579
+   ],
+   "depth_m": 2.62
+  },
+  "front-panel#0": {
+   "part": "front-panel",
+   "centre_px": [
+    1032.8,
+    437.9
+   ],
+   "box_px": [
+    993,
+    332,
+    1082,
+    567
+   ],
+   "depth_m": 2.653
+  },
+  "grip-left#0": {
+   "part": "grip-left",
+   "centre_px": [
+    1042.5,
+    353.5
+   ],
+   "box_px": [
+    1008,
+    347,
+    1078,
+    360
+   ],
+   "depth_m": 2.856
+  },
+  "grip-right#0": {
+   "part": "grip-right",
+   "centre_px": [
+    1129.4,
+    367.8
+   ],
+   "box_px": [
+    1087,
+    360,
+    1173,
+    376
+   ],
+   "depth_m": 2.384
+  },
+  "hf-adaptor#0": {
+   "part": "hf-adaptor",
+   "centre_px": [
+    1106.8,
+    278.7
+   ],
+   "box_px": [
+    1089,
+    255,
+    1126,
+    302
+   ],
+   "depth_m": 2.604
+  },
+  "hf-band#0": {
+   "part": "hf-band",
+   "centre_px": [
+    1122.0,
+    278.6
+   ],
+   "box_px": [
+    1107,
+    261,
+    1138,
+    296
+   ],
+   "depth_m": 2.594
+  },
+  "hf-exit#0": {
+   "part": "hf-exit",
+   "centre_px": [
+    1110.0,
+    278.7
+   ],
+   "box_px": [
+    1103,
+    272,
+    1117,
+    285
+   ],
+   "depth_m": 2.602
+  },
+  "hf-frame#0": {
+   "part": "hf-frame",
+   "centre_px": [
+    1110.0,
+    278.7
+   ],
+   "box_px": [
+    1094,
+    259,
+    1127,
+    298
+   ],
+   "depth_m": 2.602
+  },
+  "hf-motor#0": {
+   "part": "hf-motor",
+   "centre_px": [
+    1122.4,
+    278.6
+   ],
+   "box_px": [
+    1099,
+    261,
+    1148,
+    296
+   ],
+   "depth_m": 2.594
+  },
+  "hf-plug#0": {
+   "part": "hf-plug",
+   "centre_px": [
+    1111.1,
+    278.7
+   ],
+   "box_px": [
+    1104,
+    273,
+    1118,
+    285
+   ],
+   "depth_m": 2.601
+  },
+  "hf-terminals#0": {
+   "part": "hf-terminals",
+   "centre_px": [
+    1131.1,
+    278.6
+   ],
+   "box_px": [
+    1117,
+    278,
+    1146,
+    280
+   ],
+   "depth_m": 2.588
+  },
+  "horn-pads#0": {
+   "part": "horn-pads",
+   "centre_px": [
+    1077.5,
+    310.8
+   ],
+   "box_px": [
+    1001,
+    298,
+    1169,
+    326
+   ],
+   "depth_m": 2.623
+  },
+  "horn-pod#0": {
+   "part": "horn-pod",
+   "centre_px": [
+    1120.7,
+    278.6
+   ],
+   "box_px": [
+    1084,
+    253,
+    1160,
+    304
+   ],
+   "depth_m": 2.595
+  },
+  "horn-saddle#0": {
+   "part": "horn-saddle",
+   "centre_px": [
+    1130.9,
+    299.4
+   ],
+   "box_px": [
+    1127,
+    298,
+    1135,
+    301
+   ],
+   "depth_m": 2.554
+  },
+  "horn-throat#0": {
+   "part": "horn-throat",
+   "centre_px": [
+    1095.4,
+    278.7
+   ],
+   "box_px": [
+    1068,
+    253,
+    1125,
+    304
+   ],
+   "depth_m": 2.611
+  },
+  "ir-bracket#0": {
+   "part": "ir-bracket",
+   "centre_px": [
+    1031.0,
+    523.4
+   ],
+   "box_px": [
+    1025,
+    517,
+    1037,
+    530
+   ],
+   "depth_m": 2.69
+  },
+  "land-bottom#0": {
+   "part": "land-bottom",
+   "centre_px": [
+    1133.7,
+    542.2
+   ],
+   "box_px": [
+    1088,
+    518,
+    1188,
+    571
+   ],
+   "depth_m": 2.586
+  },
+  "land-left#0": {
+   "part": "land-left",
+   "centre_px": [
+    1088.5,
+    428.3
+   ],
+   "box_px": [
+    1083,
+    333,
+    1094,
+    525
+   ],
+   "depth_m": 2.827
+  },
+  "land-right#0": {
+   "part": "land-right",
+   "centre_px": [
+    1188.1,
+    458.4
+   ],
+   "box_px": [
+    1181,
+    343,
+    1195,
+    575
+   ],
+   "depth_m": 2.346
+  },
+  "land-top#0": {
+   "part": "land-top",
+   "centre_px": [
+    1133.7,
+    341.7
+   ],
+   "box_px": [
+    1088,
+    333,
+    1188,
+    352
+   ],
+   "depth_m": 2.586
+  },
+  "lead-hf#0": {
+   "part": "lead-hf",
+   "centre_px": [
+    1107.7,
+    367.7
+   ],
+   "box_px": [
+    1097,
+    346,
+    1118,
+    389
+   ],
+   "depth_m": 2.633
+  },
+  "lead-ir#0": {
+   "part": "lead-ir",
+   "centre_px": [
+    1074.4,
+    499.7
+   ],
+   "box_px": [
+    1031,
+    457,
+    1120,
+    544
+   ],
+   "depth_m": 2.652
+  },
+  "lead-woofer#0": {
+   "part": "lead-woofer",
+   "centre_px": [
+    1081.4,
+    463.8
+   ],
+   "box_px": [
+    1049,
+    458,
+    1115,
+    470
+   ],
+   "depth_m": 2.605
+  },
+  "left#0": {
+   "part": "left",
+   "centre_px": [
+    1038.0,
+    425.3
+   ],
+   "box_px": [
+    984,
+    327,
+    1094,
+    527
+   ],
+   "depth_m": 2.885
+  },
+  "lining-back-a-web#0": {
+   "part": "lining-back-a-web",
+   "centre_px": [
+    1096.4,
+    505.8
+   ],
+   "box_px": [
+    1084,
+    487,
+    1109,
+    525
+   ],
+   "depth_m": 2.761
+  },
+  "lining-back-b-web#0": {
+   "part": "lining-back-b-web",
+   "centre_px": [
+    1096.4,
+    427.2
+   ],
+   "box_px": [
+    1084,
+    372,
+    1109,
+    484
+   ],
+   "depth_m": 2.761
+  },
+  "lining-back-c-web#0": {
+   "part": "lining-back-c-web",
+   "centre_px": [
+    1096.4,
+    353.2
+   ],
+   "box_px": [
+    1084,
+    341,
+    1109,
+    366
+   ],
+   "depth_m": 2.761
+  },
+  "lining-back-d-web#0": {
+   "part": "lining-back-d-web",
+   "centre_px": [
+    1129.2,
+    509.9
+   ],
+   "box_px": [
+    1099,
+    473,
+    1162,
+    551
+   ],
+   "depth_m": 2.589
+  },
+  "lining-back-e-web#0": {
+   "part": "lining-back-e-web",
+   "centre_px": [
+    1129.2,
+    359.5
+   ],
+   "box_px": [
+    1099,
+    343,
+    1162,
+    378
+   ],
+   "depth_m": 2.589
+  },
+  "lining-back-f-web#0": {
+   "part": "lining-back-f-web",
+   "centre_px": [
+    1166.5,
+    537.6
+   ],
+   "box_px": [
+    1151,
+    515,
+    1182,
+    561
+   ],
+   "depth_m": 2.418
+  },
+  "lining-back-g-web#0": {
+   "part": "lining-back-g-web",
+   "centre_px": [
+    1166.5,
+    447.9
+   ],
+   "box_px": [
+    1151,
+    385,
+    1182,
+    513
+   ],
+   "depth_m": 2.418
+  },
+  "lining-back-h-web#0": {
+   "part": "lining-back-h-web",
+   "centre_px": [
+    1166.5,
+    363.4
+   ],
+   "box_px": [
+    1151,
+    349,
+    1182,
+    378
+   ],
+   "depth_m": 2.418
+  },
+  "lining-bottom-1-web#0": {
+   "part": "lining-bottom-1-web",
+   "centre_px": [
+    1076.9,
+    529.8
+   ],
+   "box_px": [
+    1020,
+    507,
+    1139,
+    555
+   ],
+   "depth_m": 2.624
+  },
+  "lining-left-2a-web#0": {
+   "part": "lining-left-2a-web",
+   "centre_px": [
+    1022.3,
+    421.8
+   ],
+   "box_px": [
+    998,
+    367,
+    1048,
+    478
+   ],
+   "depth_m": 2.866
+  },
+  "lining-left-2b-web#0": {
+   "part": "lining-left-2b-web",
+   "centre_px": [
+    1068.2,
+    423.5
+   ],
+   "box_px": [
+    1045,
+    368,
+    1092,
+    480
+   ],
+   "depth_m": 2.832
+  },
+  "lining-left-3-web#0": {
+   "part": "lining-left-3-web",
+   "centre_px": [
+    1043.8,
+    348.5
+   ],
+   "box_px": [
+    998,
+    332,
+    1092,
+    366
+   ],
+   "depth_m": 2.85
+  },
+  "lining-right-2a-web#0": {
+   "part": "lining-right-2a-web",
+   "centre_px": [
+    1102.6,
+    448.7
+   ],
+   "box_px": [
+    1072,
+    383,
+    1134,
+    516
+   ],
+   "depth_m": 2.405
+  },
+  "lining-right-2b-web#0": {
+   "part": "lining-right-2b-web",
+   "centre_px": [
+    1158.6,
+    451.1
+   ],
+   "box_px": [
+    1130,
+    385,
+    1188,
+    520
+   ],
+   "depth_m": 2.372
+  },
+  "lining-right-3-web#0": {
+   "part": "lining-right-3-web",
+   "centre_px": [
+    1128.8,
+    361.4
+   ],
+   "box_px": [
+    1072,
+    341,
+    1188,
+    382
+   ],
+   "depth_m": 2.389
+  },
+  "lining-top-3-web#0": {
+   "part": "lining-top-3-web",
+   "centre_px": [
+    1076.9,
+    349.5
+   ],
+   "box_px": [
+    1005,
+    333,
+    1163,
+    370
+   ],
+   "depth_m": 2.624
+  },
+  "mark-back#0": {
+   "part": "mark-back",
+   "centre_px": [
+    1142.4,
+    356.4
+   ],
+   "box_px": [
+    1128,
+    349,
+    1157,
+    364
+   ],
+   "depth_m": 2.581
+  },
+  "port-frame-left#0": {
+   "part": "port-frame-left",
+   "centre_px": [
+    1005.1,
+    504.2
+   ],
+   "box_px": [
+    995,
+    483,
+    1016,
+    526
+   ],
+   "depth_m": 2.826
+  },
+  "port-frame-right#0": {
+   "part": "port-frame-right",
+   "centre_px": [
+    1060.8,
+    535.0
+   ],
+   "box_px": [
+    1047,
+    511,
+    1075,
+    561
+   ],
+   "depth_m": 2.483
+  },
+  "port-left#0": {
+   "part": "port-left",
+   "centre_px": [
+    1034.1,
+    505.9
+   ],
+   "box_px": [
+    997,
+    485,
+    1073,
+    528
+   ],
+   "depth_m": 2.805
+  },
+  "port-right#0": {
+   "part": "port-right",
+   "centre_px": [
+    1094.4,
+    537.2
+   ],
+   "box_px": [
+    1051,
+    513,
+    1141,
+    564
+   ],
+   "depth_m": 2.462
+  },
+  "rating-plate-print#0": {
+   "part": "rating-plate-print",
+   "centre_px": [
+    1142.9,
+    475.1
+   ],
+   "box_px": [
+    1128,
+    469,
+    1158,
+    482
+   ],
+   "depth_m": 2.578
+  },
+  "remote-kit-board#0": {
+   "part": "remote-kit-board",
+   "centre_px": [
+    1031.8,
+    523.4
+   ],
+   "box_px": [
+    1029,
+    519,
+    1035,
+    528
+   ],
+   "depth_m": 2.689
+  },
+  "remote-kit-eye#0": {
+   "part": "remote-kit-eye",
+   "centre_px": [
+    1031.2,
+    523.7
+   ],
+   "box_px": [
+    1029,
+    522,
+    1033,
+    525
+   ],
+   "depth_m": 2.686
+  },
+  "rib-back-1#0": {
+   "part": "rib-back-1",
+   "centre_px": [
+    1103.2,
+    434.2
+   ],
+   "box_px": [
+    1093,
+    342,
+    1113,
+    527
+   ],
+   "depth_m": 2.718
+  },
+  "rib-back-2#0": {
+   "part": "rib-back-2",
+   "centre_px": [
+    1155.1,
+    450.0
+   ],
+   "box_px": [
+    1144,
+    348,
+    1167,
+    553
+   ],
+   "depth_m": 2.462
+  },
+  "rib-bottom#0": {
+   "part": "rib-bottom",
+   "centre_px": [
+    1078.2,
+    534.9
+   ],
+   "box_px": [
+    1034,
+    524,
+    1124,
+    546
+   ],
+   "depth_m": 2.623
+  },
+  "rib-left-1#0": {
+   "part": "rib-left-1",
+   "centre_px": [
+    1047.1,
+    422.9
+   ],
+   "box_px": [
+    1040,
+    368,
+    1054,
+    479
+   ],
+   "depth_m": 2.844
+  },
+  "rib-right-1#0": {
+   "part": "rib-right-1",
+   "centre_px": [
+    1131.0,
+    449.6
+   ],
+   "box_px": [
+    1121,
+    384,
+    1141,
+    517
+   ],
+   "depth_m": 2.392
+  },
+  "rib-top#0": {
+   "part": "rib-top",
+   "centre_px": [
+    1076.7,
+    344.5
+   ],
+   "box_px": [
+    1034,
+    336,
+    1121,
+    353
+   ],
+   "depth_m": 2.624
+  },
+  "right#0": {
+   "part": "right",
+   "centre_px": [
+    1136.0,
+    457.7
+   ],
+   "box_px": [
+    1068,
+    337,
+    1207,
+    584
+   ],
+   "depth_m": 2.355
+  },
+  "tie-rod-insert#0": {
+   "part": "tie-rod-insert",
+   "centre_px": [
+    1130.9,
+    342.7
+   ],
+   "box_px": [
+    1127,
+    341,
+    1134,
+    344
+   ],
+   "depth_m": 2.554
+  },
+  "tie-rod-rod#0": {
+   "part": "tie-rod-rod",
+   "centre_px": [
+    1130.9,
+    319.1
+   ],
+   "box_px": [
+    1127,
+    295,
+    1135,
+    344
+   ],
+   "depth_m": 2.554
+  },
+  "top#0": {
+   "part": "top",
+   "centre_px": [
+    1082.0,
+    334.9
+   ],
+   "box_px": [
+    987,
+    327,
+    1202,
+    344
+   ],
+   "depth_m": 2.62
+  },
+  "top-pad#0": {
+   "part": "top-pad",
+   "centre_px": [
+    1122.9,
+    340.3
+   ],
+   "box_px": [
+    1109,
+    337,
+    1138,
+    344
+   ],
+   "depth_m": 2.593
+  },
+  "waveguide#0": {
+   "part": "waveguide",
+   "centre_px": [
+    1056.4,
+    278.7
+   ],
+   "box_px": [
+    984,
+    228,
+    1147,
+    328
+   ],
+   "depth_m": 2.637
+  },
+  "waveguide-cap#0": {
+   "part": "waveguide-cap",
+   "centre_px": [
+    1138.3,
+    278.6
+   ],
+   "box_px": [
+    1115,
+    253,
+    1164,
+    304
+   ],
+   "depth_m": 2.583
+  },
+  "woofer-cap#0": {
+   "part": "woofer-cap",
+   "centre_px": [
+    1048.4,
+    429.3
+   ],
+   "box_px": [
+    1037,
+    414,
+    1060,
+    446
+   ],
+   "depth_m": 2.643
+  },
+  "woofer-coil#0": {
+   "part": "woofer-coil",
+   "centre_px": [
+    1057.7,
+    429.7
+   ],
+   "box_px": [
+    1042,
+    414,
+    1074,
+    446
+   ],
+   "depth_m": 2.636
+  },
+  "woofer-cone#0": {
+   "part": "woofer-cone",
+   "centre_px": [
+    1041.9,
+    429.1
+   ],
+   "box_px": [
+    1010,
+    386,
+    1078,
+    478
+   ],
+   "depth_m": 2.647
+  },
+  "woofer-frame#0": {
+   "part": "woofer-frame",
+   "centre_px": [
+    1052.5,
+    429.5
+   ],
+   "box_px": [
+    1001,
+    375,
+    1113,
+    494
+   ],
+   "depth_m": 2.64
+  },
+  "woofer-gasket#0": {
+   "part": "woofer-gasket",
+   "centre_px": [
+    1033.0,
+    428.7
+   ],
+   "box_px": [
+    1004,
+    375,
+    1067,
+    491
+   ],
+   "depth_m": 2.653
+  },
+  "woofer-magnet#0": {
+   "part": "woofer-magnet",
+   "centre_px": [
+    1068.8,
+    430.1
+   ],
+   "box_px": [
+    1054,
+    412,
+    1084,
+    449
+   ],
+   "depth_m": 2.629
+  },
+  "woofer-motor#0": {
+   "part": "woofer-motor",
+   "centre_px": [
+    1068.8,
+    430.1
+   ],
+   "box_px": [
+    1051,
+    412,
+    1087,
+    450
+   ],
+   "depth_m": 2.629
+  },
+  "woofer-screws#0": {
+   "part": "woofer-screws",
+   "centre_px": [
+    1031.2,
+    428.7
+   ],
+   "box_px": [
+    1003,
+    379,
+    1063,
+    486
+   ],
+   "depth_m": 2.654
+  },
+  "woofer-spider#0": {
+   "part": "woofer-spider",
+   "centre_px": [
+    1059.3,
+    429.7
+   ],
+   "box_px": [
+    1048,
+    411,
+    1071,
+    450
+   ],
+   "depth_m": 2.635
+  },
+  "woofer-surround#0": {
+   "part": "woofer-surround",
+   "centre_px": [
+    1032.6,
+    428.7
+   ],
+   "box_px": [
+    1006,
+    379,
+    1063,
+    485
+   ],
+   "depth_m": 2.653
+  },
+  "woofer-terminals#0": {
+   "part": "woofer-terminals",
+   "centre_px": [
+    1048.9,
+    457.1
+   ],
+   "box_px": [
+    1045,
+    456,
+    1053,
+    458
+   ],
+   "depth_m": 2.642
+  },
+  "amp-box#1": {
+   "part": "amp-box",
+   "centre_px": [
+    -10607.4,
+    -4013.0
+   ],
+   "box_px": [
+    -128386,
+    -65003,
+    -5190,
+    -1208
+   ],
+   "depth_m": -0.088
+  },
+  "amp-box-gasket#1": {
+   "part": "amp-box-gasket",
+   "centre_px": [
+    -8046.3,
+    -2966.3
+   ],
+   "box_px": [
+    -16054,
+    -7837,
+    -5123,
+    -1188
+   ],
+   "depth_m": -0.116
+  },
+  "amp-plate-gold#1": {
+   "part": "amp-plate-gold",
+   "centre_px": [
+    -7153.2,
+    -1988.7
+   ],
+   "box_px": [
+    -8296,
+    -2471,
+    -6268,
+    -1615
+   ],
+   "depth_m": -0.131
+  },
+  "amp-plate-housings#1": {
+   "part": "amp-plate-housings",
+   "centre_px": [
+    -7469.0,
+    -2746.4
+   ],
+   "box_px": [
+    -11234,
+    -5323,
+    -5490,
+    -1392
+   ],
+   "depth_m": -0.125
+  },
+  "amp-plate-ink#1": {
+   "part": "amp-plate-ink",
+   "centre_px": [
+    -6868.2,
+    -2419.9
+   ],
+   "box_px": [
+    -8757,
+    -3877,
+    -5584,
+    -1430
+   ],
+   "depth_m": -0.136
+  },
+  "amp-plate-labels#1": {
+   "part": "amp-plate-labels",
+   "centre_px": [
+    -6845.4,
+    -1900.7
+   ],
+   "box_px": [
+    -8900,
+    -2484,
+    -5486,
+    -1515
+   ],
+   "depth_m": -0.136
+  },
+  "amp-plate-led-green#1": {
+   "part": "amp-plate-led-green",
+   "centre_px": [
+    -8861.3,
+    -2388.2
+   ],
+   "box_px": [
+    -9041,
+    -2463,
+    -8688,
+    -2316
+   ],
+   "depth_m": -0.109
+  },
+  "amp-plate-led-on#1": {
+   "part": "amp-plate-led-on",
+   "centre_px": [
+    -8861.3,
+    -2342.3
+   ],
+   "box_px": [
+    -9041,
+    -2402,
+    -8688,
+    -2285
+   ],
+   "depth_m": -0.109
+  },
+  "amp-plate-led-red#1": {
+   "part": "amp-plate-led-red",
+   "centre_px": [
+    -8861.3,
+    -2313.0
+   ],
+   "box_px": [
+    -9041,
+    -2372,
+    -8688,
+    -2257
+   ],
+   "depth_m": -0.109
+  },
+  "amp-plate-metal#1": {
+   "part": "amp-plate-metal",
+   "centre_px": [
+    -6846.7,
+    -2495.1
+   ],
+   "box_px": [
+    -9174,
+    -4300,
+    -5391,
+    -1367
+   ],
+   "depth_m": -0.136
+  },
+  "amp-plate-module#1": {
+   "part": "amp-plate-module",
+   "centre_px": [
+    -8445.2,
+    -3129.3
+   ],
+   "box_px": [
+    -15628,
+    -7487,
+    -5655,
+    -1437
+   ],
+   "depth_m": -0.111
+  },
+  "amp-plate-plate#1": {
+   "part": "amp-plate-plate",
+   "centre_px": [
+    -7148.0,
+    -2599.2
+   ],
+   "box_px": [
+    -10972,
+    -5209,
+    -5158,
+    -1241
+   ],
+   "depth_m": -0.131
+  },
+  "amp-plate-print#1": {
+   "part": "amp-plate-print",
+   "centre_px": [
+    -7373.0,
+    -2709.8
+   ],
+   "box_px": [
+    -9953,
+    -4709,
+    -5767,
+    -1466
+   ],
+   "depth_m": -0.128
+  },
+  "amp-plate-rca-orange#1": {
+   "part": "amp-plate-rca-orange",
+   "centre_px": [
+    -7596.6,
+    -2194.7
+   ],
+   "box_px": [
+    -7977,
+    -2368,
+    -7250,
+    -2036
+   ],
+   "depth_m": -0.125
+  },
+  "amp-plate-rca-red#1": {
+   "part": "amp-plate-rca-red",
+   "centre_px": [
+    -7596.6,
+    -2034.9
+   ],
+   "box_px": [
+    -7977,
+    -2163,
+    -7250,
+    -1918
+   ],
+   "depth_m": -0.125
+  },
+  "amp-plate-rca-white#1": {
+   "part": "amp-plate-rca-white",
+   "centre_px": [
+    -7596.6,
+    -1970.4
+   ],
+   "box_px": [
+    -7977,
+    -2095,
+    -7250,
+    -1856
+   ],
+   "depth_m": -0.125
+  },
+  "amp-plate-rings#1": {
+   "part": "amp-plate-rings",
+   "centre_px": [
+    -7091.8,
+    -2593.6
+   ],
+   "box_px": [
+    -9453,
+    -4355,
+    -5589,
+    -1472
+   ],
+   "depth_m": -0.132
+  },
+  "amp-plate-screws#1": {
+   "part": "amp-plate-screws",
+   "centre_px": [
+    -7041.5,
+    -2555.6
+   ],
+   "box_px": [
+    -10606,
+    -5022,
+    -5135,
+    -1237
+   ],
+   "depth_m": -0.133
+  },
+  "amp-plate-sticker#1": {
+   "part": "amp-plate-sticker",
+   "centre_px": [
+    -6494.4,
+    -2913.4
+   ],
+   "box_px": [
+    -7039,
+    -3173,
+    -6018,
+    -2686
+   ],
+   "depth_m": -0.143
+  },
+  "back#1": {
+   "part": "back",
+   "centre_px": [
+    -7503.7,
+    -3039.2
+   ],
+   "box_px": [
+    -2506,
+    -2063,
+    27568,
+    16735
+   ],
+   "depth_m": -0.125
+  },
+  "back-boss-1#1": {
+   "part": "back-boss-1",
+   "centre_px": [
+    61380.8,
+    32773.3
+   ],
+   "box_px": [
+    -48058,
+    -25967,
+    466581,
+    248349
+   ],
+   "depth_m": 0.017
+  },
+  "back-boss-2#1": {
+   "part": "back-boss-2",
+   "centre_px": [
+    -4067.5,
+    -2554.8
+   ],
+   "box_px": [
+    -5142,
+    -3326,
+    -3347,
+    -2038
+   ],
+   "depth_m": -0.198
+  },
+  "back-boss-3#1": {
+   "part": "back-boss-3",
+   "centre_px": [
+    61380.9,
+    14270.1
+   ],
+   "box_px": [
+    -48058,
+    -11319,
+    466588,
+    109920
+   ],
+   "depth_m": 0.017
+  },
+  "back-boss-4#1": {
+   "part": "back-boss-4",
+   "centre_px": [
+    -4067.5,
+    -939.5
+   ],
+   "box_px": [
+    -5142,
+    -1313,
+    -3347,
+    -690
+   ],
+   "depth_m": -0.198
+  },
+  "back-screws#1": {
+   "part": "back-screws",
+   "centre_px": [
+    -7732.6,
+    -3141.9
+   ],
+   "box_px": [
+    -2605,
+    -2138,
+    29336,
+    17774
+   ],
+   "depth_m": -0.121
+  },
+  "back-seal#1": {
+   "part": "back-seal",
+   "centre_px": [
+    -8045.0,
+    -3282.0
+   ],
+   "box_px": [
+    -2692,
+    -2144,
+    25700,
+    15570
+   ],
+   "depth_m": -0.116
+  },
+  "bottom#1": {
+   "part": "bottom",
+   "centre_px": [
+    39421.6,
+    29768.0
+   ],
+   "box_px": [
+    -2382,
+    -1988,
+    151407,
+    150934
+   ],
+   "depth_m": 0.023
+  },
+  "brace#1": {
+   "part": "brace",
+   "centre_px": [
+    24815.9,
+    15421.9
+   ],
+   "box_px": [
+    -25109,
+    -20015,
+    11142,
+    5841
+   ],
+   "depth_m": 0.037
+  },
+  "brace-2#1": {
+   "part": "brace-2",
+   "centre_px": [
+    24815.9,
+    6799.9
+   ],
+   "box_px": [
+    -25108,
+    -8587,
+    11142,
+    2711
+   ],
+   "depth_m": 0.037
+  },
+  "cable-glands#1": {
+   "part": "cable-glands",
+   "centre_px": [
+    -14683.9,
+    -4744.5
+   ],
+   "box_px": [
+    -86288,
+    -42624,
+    -7766,
+    -1085
+   ],
+   "depth_m": -0.064
+  },
+  "cap-o-ring#1": {
+   "part": "cap-o-ring",
+   "centre_px": [
+    -8105.0,
+    348.1
+   ],
+   "box_px": [
+    -19588,
+    -734,
+    -4802,
+    1595
+   ],
+   "depth_m": -0.116
+  },
+  "feet-base#1": {
+   "part": "feet-base",
+   "centre_px": [
+    39421.8,
+    30287.8
+   ],
+   "box_px": [
+    -2491,
+    -2094,
+    92902,
+    92640
+   ],
+   "depth_m": 0.023
+  },
+  "feet-stem#1": {
+   "part": "feet-stem",
+   "centre_px": [
+    39421.6,
+    29938.9
+   ],
+   "box_px": [
+    -2691,
+    -2238,
+    96997,
+    94673
+   ],
+   "depth_m": 0.023
+  },
+  "front-panel#1": {
+   "part": "front-panel",
+   "centre_px": [
+    5909.8,
+    2976.6
+   ],
+   "box_px": [
+    -53263,
+    -51610,
+    3481,
+    2411
+   ],
+   "depth_m": 0.154
+  },
+  "grip-left#1": {
+   "part": "grip-left",
+   "centre_px": [
+    6037.3,
+    1395.4
+   ],
+   "box_px": [
+    3876,
+    939,
+    13862,
+    3047
+   ],
+   "depth_m": 0.184
+  },
+  "grip-right#1": {
+   "part": "grip-right",
+   "centre_px": [
+    -5311.9,
+    -1210.8
+   ],
+   "box_px": [
+    -22340,
+    -6401,
+    -2990,
+    -503
+   ],
+   "depth_m": -0.138
+  },
+  "hf-adaptor#1": {
+   "part": "hf-adaptor",
+   "centre_px": [
+    -22595.3,
+    468.4
+   ],
+   "box_px": [
+    -8626,
+    -3651,
+    59231,
+    3306
+   ],
+   "depth_m": -0.041
+  },
+  "hf-band#1": {
+   "part": "hf-band",
+   "centre_px": [
+    -11612.3,
+    377.2
+   ],
+   "box_px": [
+    -33101,
+    -961,
+    -6708,
+    2038
+   ],
+   "depth_m": -0.08
+  },
+  "hf-exit#1": {
+   "part": "hf-exit",
+   "centre_px": [
+    -18870.9,
+    437.5
+   ],
+   "box_px": [
+    -35799,
+    -85,
+    -12623,
+    1226
+   ],
+   "depth_m": -0.049
+  },
+  "hf-frame#1": {
+   "part": "hf-frame",
+   "centre_px": [
+    -18870.9,
+    437.5
+   ],
+   "box_px": [
+    -486313,
+    -20120,
+    144418,
+    28218
+   ],
+   "depth_m": -0.049
+  },
+  "hf-motor#1": {
+   "part": "hf-motor",
+   "centre_px": [
+    -11495.5,
+    376.3
+   ],
+   "box_px": [
+    -146354,
+    -5228,
+    -5656,
+    8072
+   ],
+   "depth_m": -0.081
+  },
+  "hf-plug#1": {
+   "part": "hf-plug",
+   "centre_px": [
+    -17801.5,
+    428.6
+   ],
+   "box_px": [
+    -31581,
+    21,
+    -12241,
+    1054
+   ],
+   "depth_m": -0.052
+  },
+  "hf-terminals#1": {
+   "part": "hf-terminals",
+   "centre_px": [
+    -9027.6,
+    355.8
+   ],
+   "box_px": [
+    -17551,
+    316,
+    -5855,
+    462
+   ],
+   "depth_m": -0.104
+  },
+  "horn-pads#1": {
+   "part": "horn-pads",
+   "centre_px": [
+    26125.9,
+    2452.9
+   ],
+   "box_px": [
+    -3475,
+    -194,
+    27761,
+    3685
+   ],
+   "depth_m": 0.035
+  },
+  "horn-pod#1": {
+   "part": "horn-pod",
+   "centre_px": [
+    -12144.9,
+    381.6
+   ],
+   "box_px": [
+    -18058,
+    -1657,
+    27246,
+    1805
+   ],
+   "depth_m": -0.077
+  },
+  "horn-saddle#1": {
+   "part": "horn-saddle",
+   "centre_px": [
+    -8231.2,
+    -134.0
+   ],
+   "box_px": [
+    -9238,
+    -215,
+    -7413,
+    -68
+   ],
+   "depth_m": -0.109
+  },
+  "horn-throat#1": {
+   "part": "horn-throat",
+   "centre_px": [
+    -80624.3,
+    950.4
+   ],
+   "box_px": [
+    -16016,
+    -2131,
+    33934,
+    2177
+   ],
+   "depth_m": -0.011
+  },
+  "ir-bracket#1": {
+   "part": "ir-bracket",
+   "centre_px": [
+    5588.7,
+    4137.3
+   ],
+   "box_px": [
+    5026,
+    3610,
+    6331,
+    4833
+   ],
+   "depth_m": 0.169
+  },
+  "land-bottom#1": {
+   "part": "land-bottom",
+   "centre_px": [
+    -8501.4,
+    -5841.8
+   ],
+   "box_px": [
+    -2925,
+    -2378,
+    30365,
+    18820
+   ],
+   "depth_m": -0.11
+  },
+  "land-left#1": {
+   "part": "land-left",
+   "centre_px": [
+    20805.7,
+    7912.1
+   ],
+   "box_px": [
+    15899,
+    2313,
+    30365,
+    18820
+   ],
+   "depth_m": 0.054
+  },
+  "land-right#1": {
+   "part": "land-right",
+   "centre_px": [
+    -2697.9,
+    -1229.4
+   ],
+   "box_px": [
+    -2925,
+    -2378,
+    -2498,
+    -218
+   ],
+   "depth_m": -0.274
+  },
+  "land-top#1": {
+   "part": "land-top",
+   "centre_px": [
+    -8501.4,
+    -1131.5
+   ],
+   "box_px": [
+    -2925,
+    -361,
+    30365,
+    4760
+   ],
+   "depth_m": -0.11
+  },
+  "lead-hf#1": {
+   "part": "lead-hf",
+   "centre_px": [
+    -25820.8,
+    -5825.1
+   ],
+   "box_px": [
+    -117792,
+    -34224,
+    -14446,
+    -2313
+   ],
+   "depth_m": -0.037
+  },
+  "lead-ir#1": {
+   "part": "lead-ir",
+   "centre_px": [
+    18993.0,
+    11887.9
+   ],
+   "box_px": [
+    -23447,
+    -16119,
+    6487,
+    5114
+   ],
+   "depth_m": 0.05
+  },
+  "lead-woofer#1": {
+   "part": "lead-woofer",
+   "centre_px": [
+    42200.3,
+    22361.5
+   ],
+   "box_px": [
+    -20330,
+    -10310,
+    9998,
+    5736
+   ],
+   "depth_m": 0.022
+  },
+  "left#1": {
+   "part": "left",
+   "centre_px": [
+    5560.0,
+    2308.8
+   ],
+   "box_px": [
+    3079,
+    644,
+    27149,
+    16792
+   ],
+   "depth_m": 0.205
+  },
+  "lining-back-a-web#1": {
+   "part": "lining-back-a-web",
+   "centre_px": [
+    57412.9,
+    33374.5
+   ],
+   "box_px": [
+    -45941,
+    -28819,
+    73288,
+    46868
+   ],
+   "depth_m": 0.019
+  },
+  "lining-back-b-web#1": {
+   "part": "lining-back-b-web",
+   "centre_px": [
+    57413.0,
+    21773.2
+   ],
+   "box_px": [
+    -45941,
+    -23826,
+    73288,
+    38875
+   ],
+   "depth_m": 0.019
+  },
+  "lining-back-c-web#1": {
+   "part": "lining-back-c-web",
+   "centre_px": [
+    57413.1,
+    10856.3
+   ],
+   "box_px": [
+    -45941,
+    -9802,
+    73288,
+    16424
+   ],
+   "depth_m": 0.019
+  },
+  "lining-back-d-web#1": {
+   "part": "lining-back-d-web",
+   "centre_px": [
+    -9481.0,
+    -5714.9
+   ],
+   "box_px": [
+    -27947,
+    -17708,
+    6378225,
+    4120251
+   ],
+   "depth_m": -0.099
+  },
+  "lining-back-e-web#1": {
+   "part": "lining-back-e-web",
+   "centre_px": [
+    -9481.0,
+    -1763.8
+   ],
+   "box_px": [
+    -27947,
+    -6160,
+    6379871,
+    1475988
+   ],
+   "depth_m": -0.099
+  },
+  "lining-back-f-web#1": {
+   "part": "lining-back-f-web",
+   "centre_px": [
+    -3684.8,
+    -2585.8
+   ],
+   "box_px": [
+    -4708,
+    -3528,
+    -2991,
+    -1948
+   ],
+   "depth_m": -0.216
+  },
+  "lining-back-g-web#1": {
+   "part": "lining-back-g-web",
+   "centre_px": [
+    -3684.8,
+    -1580.6
+   ],
+   "box_px": [
+    -4708,
+    -2874,
+    -2991,
+    -704
+   ],
+   "depth_m": -0.216
+  },
+  "lining-back-h-web#1": {
+   "part": "lining-back-h-web",
+   "centre_px": [
+    -3684.8,
+    -634.7
+   ],
+   "box_px": [
+    -4708,
+    -1038,
+    -2991,
+    -361
+   ],
+   "depth_m": -0.216
+  },
+  "lining-bottom-1-web#1": {
+   "part": "lining-bottom-1-web",
+   "centre_px": [
+    25067.3,
+    18004.5
+   ],
+   "box_px": [
+    -195562,
+    -131745,
+    10553,
+    8967
+   ],
+   "depth_m": 0.037
+  },
+  "lining-left-2a-web#1": {
+   "part": "lining-left-2a-web",
+   "centre_px": [
+    4566.9,
+    1945.5
+   ],
+   "box_px": [
+    3488,
+    1058,
+    6689,
+    3690
+   ],
+   "depth_m": 0.242
+  },
+  "lining-left-2b-web#1": {
+   "part": "lining-left-2b-web",
+   "centre_px": [
+    10186.4,
+    3949.3
+   ],
+   "box_px": [
+    6252,
+    1656,
+    28757,
+    14773
+   ],
+   "depth_m": 0.11
+  },
+  "lining-left-3-web#1": {
+   "part": "lining-left-3-web",
+   "centre_px": [
+    6187.9,
+    1345.4
+   ],
+   "box_px": [
+    3488,
+    738,
+    28757,
+    6421
+   ],
+   "depth_m": 0.179
+  },
+  "lining-right-2a-web#1": {
+   "part": "lining-right-2a-web",
+   "centre_px": [
+    -9970.9,
+    -5211.6
+   ],
+   "box_px": [
+    -25093,
+    -19522,
+    134731,
+    100915
+   ],
+   "depth_m": -0.073
+  },
+  "lining-right-2b-web#1": {
+   "part": "lining-right-2b-web",
+   "centre_px": [
+    -3620.2,
+    -1677.7
+   ],
+   "box_px": [
+    -5656,
+    -3866,
+    -2634,
+    -618
+   ],
+   "depth_m": -0.205
+  },
+  "lining-right-3-web#1": {
+   "part": "lining-right-3-web",
+   "centre_px": [
+    -5431.9,
+    -1126.5
+   ],
+   "box_px": [
+    -25093,
+    -8108,
+    134732,
+    42913
+   ],
+   "depth_m": -0.135
+  },
+  "lining-top-3-web#1": {
+   "part": "lining-top-3-web",
+   "centre_px": [
+    25067.5,
+    5132.6
+   ],
+   "box_px": [
+    -3596,
+    -706,
+    127077,
+    36205
+   ],
+   "depth_m": 0.037
+  },
+  "mark-back#1": {
+   "part": "mark-back",
+   "centre_px": [
+    -7086.8,
+    -1176.2
+   ],
+   "box_px": [
+    -11645,
+    -2140,
+    -4918,
+    -718
+   ],
+   "depth_m": -0.132
+  },
+  "port-frame-left#1": {
+   "part": "port-frame-left",
+   "centre_px": [
+    3801.7,
+    2562.9
+   ],
+   "box_px": [
+    3389,
+    2076,
+    4397,
+    3266
+   ],
+   "depth_m": 0.276
+  },
+  "port-frame-right#1": {
+   "part": "port-frame-right",
+   "centre_px": [
+    18815.5,
+    15662.9
+   ],
+   "box_px": [
+    -229712,
+    -216677,
+    9724,
+    8218
+   ],
+   "depth_m": 0.041
+  },
+  "port-left#1": {
+   "part": "port-left",
+   "centre_px": [
+    5479.3,
+    3544.0
+   ],
+   "box_px": [
+    3480,
+    2141,
+    14558,
+    9914
+   ],
+   "depth_m": 0.193
+  },
+  "port-right#1": {
+   "part": "port-right",
+   "centre_px": [
+    -18508.1,
+    -14688.3
+   ],
+   "box_px": [
+    -134379,
+    -125101,
+    10112,
+    8536
+   ],
+   "depth_m": -0.042
+  },
+  "rating-plate-print#1": {
+   "part": "rating-plate-print",
+   "centre_px": [
+    -6992.3,
+    -3446.3
+   ],
+   "box_px": [
+    -11684,
+    -5628,
+    -4807,
+    -2430
+   ],
+   "depth_m": -0.134
+  },
+  "remote-kit-board#1": {
+   "part": "remote-kit-board",
+   "centre_px": [
+    5669.8,
+    4192.3
+   ],
+   "box_px": [
+    5317,
+    3849,
+    6087,
+    4599
+   ],
+   "depth_m": 0.166
+  },
+  "remote-kit-eye#1": {
+   "part": "remote-kit-eye",
+   "centre_px": [
+    5624.7,
+    4176.6
+   ],
+   "box_px": [
+    5405,
+    3992,
+    5866,
+    4379
+   ],
+   "depth_m": 0.167
+  },
+  "rib-back-1#1": {
+   "part": "rib-back-1",
+   "centre_px": [
+    -129845.4,
+    -51610.6
+   ],
+   "box_px": [
+    -44546,
+    -27945,
+    136277,
+    88343
+   ],
+   "depth_m": -0.008
+  },
+  "rib-back-2#1": {
+   "part": "rib-back-2",
+   "centre_px": [
+    -4552.1,
+    -1991.3
+   ],
+   "box_px": [
+    -5448,
+    -4044,
+    -3901,
+    -501
+   ],
+   "depth_m": -0.182
+  },
+  "rib-bottom#1": {
+   "part": "rib-bottom",
+   "centre_px": [
+    27580.8,
+    20167.3
+   ],
+   "box_px": [
+    -12894,
+    -9088,
+    6455,
+    5172
+   ],
+   "depth_m": 0.033
+  },
+  "rib-left-1#1": {
+   "part": "rib-left-1",
+   "centre_px": [
+    6553.4,
+    2662.1
+   ],
+   "box_px": [
+    5752,
+    1546,
+    7667,
+    4213
+   ],
+   "depth_m": 0.169
+  },
+  "rib-right-1#1": {
+   "part": "rib-right-1",
+   "centre_px": [
+    -5292.1,
+    -2592.5
+   ],
+   "box_px": [
+    -6796,
+    -4665,
+    -4283,
+    -1202
+   ],
+   "depth_m": -0.14
+  },
+  "rib-top#1": {
+   "part": "rib-top",
+   "centre_px": [
+    24569.6,
+    4686.6
+   ],
+   "box_px": [
+    -14504,
+    -2563,
+    6455,
+    1600
+   ],
+   "depth_m": 0.037
+  },
+  "right#1": {
+   "part": "right",
+   "centre_px": [
+    -4482.7,
+    -2346.8
+   ],
+   "box_px": [
+    -77723,
+    -78855,
+    151410,
+    150934
+   ],
+   "depth_m": -0.158
+  },
+  "tie-rod-insert#1": {
+   "part": "tie-rod-insert",
+   "centre_px": [
+    -8231.2,
+    -1143.5
+   ],
+   "box_px": [
+    -9099,
+    -1322,
+    -7507,
+    -995
+   ],
+   "depth_m": -0.109
+  },
+  "tie-rod-rod#1": {
+   "part": "tie-rod-rod",
+   "centre_px": [
+    -8231.2,
+    -592.5
+   ],
+   "box_px": [
+    -9238,
+    -1329,
+    -7413,
+    6
+   ],
+   "depth_m": -0.109
+  },
+  "top#1": {
+   "part": "top",
+   "centre_px": [
+    39421.8,
+    6244.6
+   ],
+   "box_px": [
+    -2382,
+    -194,
+    151413,
+    31853
+   ],
+   "depth_m": 0.023
+  },
+  "top-pad#1": {
+   "part": "top-pad",
+   "centre_px": [
+    -11290.9,
+    -1561.9
+   ],
+   "box_px": [
+    -27075,
+    -4126,
+    -6894,
+    -847
+   ],
+   "depth_m": -0.083
+  },
+  "waveguide#1": {
+   "part": "waveguide",
+   "centre_px": [
+    10075.1,
+    197.1
+   ],
+   "box_px": [
+    -91180,
+    -14287,
+    6054,
+    16893
+   ],
+   "depth_m": 0.091
+  },
+  "waveguide-cap#1": {
+   "part": "waveguide-cap",
+   "centre_px": [
+    -7683.8,
+    344.6
+   ],
+   "box_px": [
+    -22719,
+    -973,
+    -4311,
+    1881
+   ],
+   "depth_m": -0.122
+  },
+  "woofer-cap#1": {
+   "part": "woofer-cap",
+   "centre_px": [
+    8147.9,
+    3763.5
+   ],
+   "box_px": [
+    6196,
+    2588,
+    12453,
+    6356
+   ],
+   "depth_m": 0.112
+  },
+  "woofer-coil#1": {
+   "part": "woofer-coil",
+   "centre_px": [
+    10475.4,
+    4746.1
+   ],
+   "box_px": [
+    6720,
+    2780,
+    26951,
+    13373
+   ],
+   "depth_m": 0.087
+  },
+  "woofer-cone#1": {
+   "part": "woofer-cone",
+   "centre_px": [
+    7036.1,
+    3294.1
+   ],
+   "box_px": [
+    4019,
+    1421,
+    314117,
+    193928
+   ],
+   "depth_m": 0.13
+  },
+  "woofer-frame#1": {
+   "part": "woofer-frame",
+   "centre_px": [
+    9034.0,
+    4137.5
+   ],
+   "box_px": [
+    -8427,
+    -5411,
+    25549,
+    17814
+   ],
+   "depth_m": 0.101
+  },
+  "woofer-gasket#1": {
+   "part": "woofer-gasket",
+   "centre_px": [
+    5924.3,
+    2824.7
+   ],
+   "box_px": [
+    3736,
+    1211,
+    34477,
+    23871
+   ],
+   "depth_m": 0.154
+  },
+  "woofer-magnet#1": {
+   "part": "woofer-magnet",
+   "centre_px": [
+    15777.1,
+    6984.4
+   ],
+   "box_px": [
+    8658,
+    3417,
+    183696,
+    91127
+   ],
+   "depth_m": 0.058
+  },
+  "woofer-motor#1": {
+   "part": "woofer-motor",
+   "centre_px": [
+    15777.1,
+    6984.4
+   ],
+   "box_px": [
+    -292976,
+    -144480,
+    24374,
+    12378
+   ],
+   "depth_m": 0.058
+  },
+  "woofer-screws#1": {
+   "part": "woofer-screws",
+   "centre_px": [
+    5744.4,
+    2748.7
+   ],
+   "box_px": [
+    3717,
+    1256,
+    22807,
+    15309
+   ],
+   "depth_m": 0.158
+  },
+  "woofer-spider#1": {
+   "part": "woofer-spider",
+   "centre_px": [
+    11001.1,
+    4968.0
+   ],
+   "box_px": [
+    7529,
+    2988,
+    22777,
+    11683
+   ],
+   "depth_m": 0.083
+  },
+  "woofer-surround#1": {
+   "part": "woofer-surround",
+   "centre_px": [
+    5884.1,
+    2807.7
+   ],
+   "box_px": [
+    3818,
+    1286,
+    22712,
+    15207
+   ],
+   "depth_m": 0.155
+  },
+  "woofer-terminals#1": {
+   "part": "woofer-terminals",
+   "centre_px": [
+    8240.1,
+    4464.7
+   ],
+   "box_px": [
+    7428,
+    4031,
+    9255,
+    5007
+   ],
+   "depth_m": 0.111
+  },
+  "caldera-1#0": {
+   "part": "caldera-1",
+   "centre_px": [
+    1028.3,
+    428.6
+   ],
+   "box_px": [
+    991,
+    361,
+    1074,
+    510
+   ],
+   "depth_m": 2.656
+  },
+  "caldera-2#0": {
+   "part": "caldera-2",
+   "centre_px": [
+    1024.8,
+    428.4
+   ],
+   "box_px": [
+    988,
+    361,
+    1070,
+    510
+   ],
+   "depth_m": 2.659
+  },
+  "caldera-3#0": {
+   "part": "caldera-3",
+   "centre_px": [
+    1021.3,
+    428.3
+   ],
+   "box_px": [
+    984,
+    361,
+    1066,
+    510
+   ],
+   "depth_m": 2.661
+  },
+  "lead-hf-pod#0": {
+   "part": "lead-hf-pod",
+   "centre_px": [
+    1119.6,
+    294.4
+   ],
+   "box_px": [
+    1114,
+    280,
+    1125,
+    309
+   ],
+   "depth_m": 2.628
+  },
+  "strata-collars#0": {
+   "part": "strata-collars",
+   "centre_px": [
+    1077.5,
+    319.1
+   ],
+   "box_px": [
+    1000,
+    304,
+    1169,
+    337
+   ],
+   "depth_m": 2.623
+  },
+  "strata-posts#0": {
+   "part": "strata-posts",
+   "centre_px": [
+    1077.5,
+    319.5
+   ],
+   "box_px": [
+    1003,
+    302,
+    1166,
+    340
+   ],
+   "depth_m": 2.623
+  },
+  "caldera-1#1": {
+   "part": "caldera-1",
+   "centre_px": [
+    5471.0,
+    2633.3
+   ],
+   "box_px": [
+    -111083,
+    -85883,
+    246029,
+    191365
+   ],
+   "depth_m": 0.166
+  },
+  "caldera-2#1": {
+   "part": "caldera-2",
+   "centre_px": [
+    5172.0,
+    2507.1
+   ],
+   "box_px": [
+    3180,
+    944,
+    233972,
+    182005
+   ],
+   "depth_m": 0.175
+  },
+  "caldera-3#1": {
+   "part": "caldera-3",
+   "centre_px": [
+    4903.5,
+    2393.7
+   ],
+   "box_px": [
+    3093,
+    927,
+    56866,
+    44508
+   ],
+   "depth_m": 0.185
+  },
+  "lead-hf-pod#1": {
+   "part": "lead-hf-pod",
+   "centre_px": [
+    -14268.1,
+    -216.7
+   ],
+   "box_px": [
+    -18759,
+    -1125,
+    -11499,
+    382
+   ],
+   "depth_m": -0.068
+  },
+  "strata-collars#1": {
+   "part": "strata-collars",
+   "centre_px": [
+    26125.9,
+    3070.5
+   ],
+   "box_px": [
+    -3450,
+    -309,
+    27832,
+    4529
+   ],
+   "depth_m": 0.035
+  },
+  "strata-posts#1": {
+   "part": "strata-posts",
+   "centre_px": [
+    26125.8,
+    3097.7
+   ],
+   "box_px": [
+    -3605,
+    -371,
+    27404,
+    4858
+   ],
+   "depth_m": 0.035
+  },
+  "arm-axle.001.ember": {
+   "part": "arm-axle.001",
+   "centre_px": [
+    1578.9,
+    597.4
+   ],
+   "box_px": [
+    1573,
+    593,
+    1585,
+    602
+   ],
+   "depth_m": 0.93
+  },
+  "arm-axle.ember": {
+   "part": "arm-axle",
+   "centre_px": [
+    1572.3,
+    591.9
+   ],
+   "box_px": [
+    1566,
+    588,
+    1578,
+    596
+   ],
+   "depth_m": 0.947
+  },
+  "arm-base.ember": {
+   "part": "arm-base",
+   "centre_px": [
+    1575.6,
+    612.8
+   ],
+   "box_px": [
+    1535,
+    590,
+    1618,
+    637
+   ],
+   "depth_m": 0.939
+  },
+  "arm-bias.ember": {
+   "part": "arm-bias",
+   "centre_px": [
+    1589.5,
+    593.4
+   ],
+   "box_px": [
+    1585,
+    590,
+    1594,
+    597
+   ],
+   "depth_m": 0.925
+  },
+  "arm-collar.ember": {
+   "part": "arm-collar",
+   "centre_px": [
+    1354.3,
+    550.6
+   ],
+   "box_px": [
+    1351,
+    546,
+    1358,
+    555
+   ],
+   "depth_m": 1.083
+  },
+  "arm-cw-ring.ember": {
+   "part": "arm-cw-ring",
+   "centre_px": [
+    1622.6,
+    600.7
+   ],
+   "box_px": [
+    1618,
+    591,
+    1627,
+    611
+   ],
+   "depth_m": 0.913
+  },
+  "arm-cw.ember": {
+   "part": "arm-cw",
+   "centre_px": [
+    1638.1,
+    603.6
+   ],
+   "box_px": [
+    1617,
+    586,
+    1660,
+    622
+   ],
+   "depth_m": 0.905
+  },
+  "arm-head.ember": {
+   "part": "arm-head",
+   "centre_px": [
+    1340.5,
+    550.5
+   ],
+   "box_px": [
+    1319,
+    544,
+    1362,
+    557
+   ],
+   "depth_m": 1.093
+  },
+  "arm-lift-tab.ember": {
+   "part": "arm-lift-tab",
+   "centre_px": [
+    1340.9,
+    546.4
+   ],
+   "box_px": [
+    1333,
+    543,
+    1349,
+    550
+   ],
+   "depth_m": 1.104
+  },
+  "arm-puck.ember": {
+   "part": "arm-puck",
+   "centre_px": [
+    1575.6,
+    629.9
+   ],
+   "box_px": [
+    1503,
+    606,
+    1658,
+    657
+   ],
+   "depth_m": 0.939
+  },
+  "arm-stub.ember": {
+   "part": "arm-stub",
+   "centre_px": [
+    1610.7,
+    598.4
+   ],
+   "box_px": [
+    1582,
+    589,
+    1640,
+    608
+   ],
+   "depth_m": 0.919
+  },
+  "arm-tube.ember": {
+   "part": "arm-tube",
+   "centre_px": [
+    1455.9,
+    569.6
+   ],
+   "box_px": [
+    1352,
+    544,
+    1578,
+    599
+   ],
+   "depth_m": 1.012
+  },
+  "arm-yoke.ember": {
+   "part": "arm-yoke",
+   "centre_px": [
+    1575.6,
+    594.6
+   ],
+   "box_px": [
+    1546,
+    583,
+    1606,
+    607
+   ],
+   "depth_m": 0.939
+  },
+  "ball.ember": {
+   "part": "ball",
+   "centre_px": [
+    1368.8,
+    580.1
+   ],
+   "box_px": [
+    1365,
+    577,
+    1373,
+    583
+   ],
+   "depth_m": 1.161
+  },
+  "base-L1-stack.ember": {
+   "part": "base-L1-stack",
+   "centre_px": [
+    1389.4,
+    607.3
+   ],
+   "box_px": [
+    1218,
+    548,
+    1652,
+    698
+   ],
+   "depth_m": 1.133
+  },
+  "bearing-housing.ember": {
+   "part": "bearing-housing",
+   "centre_px": [
+    1368.8,
+    572.5
+   ],
+   "box_px": [
+    1339,
+    552,
+    1401,
+    594
+   ],
+   "depth_m": 1.161
+  },
+  "bearing-nut.ember": {
+   "part": "bearing-nut",
+   "centre_px": [
+    1368.8,
+    579.4
+   ],
+   "box_px": [
+    1341,
+    570,
+    1398,
+    590
+   ],
+   "depth_m": 1.161
+  },
+  "bearing-spring.ember": {
+   "part": "bearing-spring",
+   "centre_px": [
+    1368.8,
+    576.5
+   ],
+   "box_px": [
+    1331,
+    565,
+    1410,
+    589
+   ],
+   "depth_m": 1.161
+  },
+  "bearing-washer.ember": {
+   "part": "bearing-washer",
+   "centre_px": [
+    1368.8,
+    574.8
+   ],
+   "box_px": [
+    1330,
+    563,
+    1410,
+    587
+   ],
+   "depth_m": 1.161
+  },
+  "belt.ember": {
+   "part": "belt",
+   "centre_px": [
+    1368.4,
+    551.5
+   ],
+   "box_px": [
+    1208,
+    510,
+    1598,
+    612
+   ],
+   "depth_m": 1.162
+  },
+  "bushes.ember": {
+   "part": "bushes",
+   "centre_px": [
+    1368.8,
+    570.9
+   ],
+   "box_px": [
+    1360,
+    561,
+    1378,
+    581
+   ],
+   "depth_m": 1.161
+  },
+  "cart-body.ember": {
+   "part": "cart-body",
+   "centre_px": [
+    1342.6,
+    556.3
+   ],
+   "box_px": [
+    1331,
+    549,
+    1354,
+    564
+   ],
+   "depth_m": 1.091
+  },
+  "cart-cantilever.ember": {
+   "part": "cart-cantilever",
+   "centre_px": [
+    1329.8,
+    559.4
+   ],
+   "box_px": [
+    1327,
+    559,
+    1332,
+    560
+   ],
+   "depth_m": 1.104
+  },
+  "cart-diamond.ember": {
+   "part": "cart-diamond",
+   "centre_px": [
+    1327.7,
+    559.5
+   ],
+   "box_px": [
+    1327,
+    559,
+    1328,
+    560
+   ],
+   "depth_m": 1.106
+  },
+  "cart-pin.001.ember": {
+   "part": "cart-pin.001",
+   "centre_px": [
+    1352.0,
+    558.2
+   ],
+   "box_px": [
+    1351,
+    558,
+    1353,
+    559
+   ],
+   "depth_m": 1.08
+  },
+  "cart-pin.002.ember": {
+   "part": "cart-pin.002",
+   "centre_px": [
+    1353.4,
+    560.1
+   ],
+   "box_px": [
+    1352,
+    559,
+    1355,
+    561
+   ],
+   "depth_m": 1.082
+  },
+  "cart-pin.003.ember": {
+   "part": "cart-pin.003",
+   "centre_px": [
+    1352.0,
+    560.6
+   ],
+   "box_px": [
+    1351,
+    560,
+    1353,
+    561
+   ],
+   "depth_m": 1.08
+  },
+  "cart-pin.ember": {
+   "part": "cart-pin",
+   "centre_px": [
+    1353.4,
+    557.7
+   ],
+   "box_px": [
+    1352,
+    557,
+    1355,
+    558
+   ],
+   "depth_m": 1.082
+  },
+  "cart-screw.001.ember": {
+   "part": "cart-screw.001",
+   "centre_px": [
+    1340.6,
+    550.3
+   ],
+   "box_px": [
+    1338,
+    549,
+    1343,
+    551
+   ],
+   "depth_m": 1.089
+  },
+  "cart-screw.ember": {
+   "part": "cart-screw",
+   "centre_px": [
+    1344.2,
+    549.2
+   ],
+   "box_px": [
+    1342,
+    548,
+    1347,
+    550
+   ],
+   "depth_m": 1.094
+  },
+  "cart-stylus.ember": {
+   "part": "cart-stylus",
+   "centre_px": [
+    1335.4,
+    559.9
+   ],
+   "box_px": [
+    1330,
+    557,
+    1341,
+    563
+   ],
+   "depth_m": 1.098
+  },
+  "cue-bar.ember": {
+   "part": "cue-bar",
+   "centre_px": [
+    1510.1,
+    585.2
+   ],
+   "box_px": [
+    1494,
+    579,
+    1526,
+    591
+   ],
+   "depth_m": 0.981
+  },
+  "cue-knob.ember": {
+   "part": "cue-knob",
+   "centre_px": [
+    1488.8,
+    587.2
+   ],
+   "box_px": [
+    1483,
+    584,
+    1494,
+    591
+   ],
+   "depth_m": 1.018
+  },
+  "cue-lever.ember": {
+   "part": "cue-lever",
+   "centre_px": [
+    1498.1,
+    593.4
+   ],
+   "box_px": [
+    1487,
+    586,
+    1509,
+    601
+   ],
+   "depth_m": 1.003
+  },
+  "cue-post.ember": {
+   "part": "cue-post",
+   "centre_px": [
+    1507.7,
+    596.1
+   ],
+   "box_px": [
+    1497,
+    581,
+    1519,
+    611
+   ],
+   "depth_m": 0.989
+  },
+  "feet.ember": {
+   "part": "feet",
+   "centre_px": [
+    1389.4,
+    614.4
+   ],
+   "box_px": [
+    1256,
+    574,
+    1562,
+    667
+   ],
+   "depth_m": 1.133
+  },
+  "foot-pads.ember": {
+   "part": "foot-pads",
+   "centre_px": [
+    1389.4,
+    618.8
+   ],
+   "box_px": [
+    1256,
+    579,
+    1562,
+    670
+   ],
+   "depth_m": 1.133
+  },
+  "foot-studs.ember": {
+   "part": "foot-studs",
+   "centre_px": [
+    1389.4,
+    603.2
+   ],
+   "box_px": [
+    1271,
+    564,
+    1538,
+    653
+   ],
+   "depth_m": 1.133
+  },
+  "hinge-blocks.ember": {
+   "part": "hinge-blocks",
+   "centre_px": [
+    1568.2,
+    599.8
+   ],
+   "box_px": [
+    1477,
+    555,
+    1689,
+    659
+   ],
+   "depth_m": 1.041
+  },
+  "hs-screw.001.ember": {
+   "part": "hs-screw.001",
+   "centre_px": [
+    1340.6,
+    549.7
+   ],
+   "box_px": [
+    1338,
+    549,
+    1343,
+    551
+   ],
+   "depth_m": 1.089
+  },
+  "hs-screw.ember": {
+   "part": "hs-screw",
+   "centre_px": [
+    1344.2,
+    548.6
+   ],
+   "box_px": [
+    1342,
+    548,
+    1347,
+    550
+   ],
+   "depth_m": 1.094
+  },
+  "hs-socket.001.ember": {
+   "part": "hs-socket.001",
+   "centre_px": [
+    1340.6,
+    549.2
+   ],
+   "box_px": [
+    1340,
+    549,
+    1342,
+    550
+   ],
+   "depth_m": 1.089
+  },
+  "hs-socket.ember": {
+   "part": "hs-socket",
+   "centre_px": [
+    1344.2,
+    548.2
+   ],
+   "box_px": [
+    1343,
+    548,
+    1345,
+    549
+   ],
+   "depth_m": 1.094
+  },
+  "hs-washer.001.ember": {
+   "part": "hs-washer.001",
+   "centre_px": [
+    1340.6,
+    550.3
+   ],
+   "box_px": [
+    1337,
+    549,
+    1344,
+    551
+   ],
+   "depth_m": 1.089
+  },
+  "hs-washer.ember": {
+   "part": "hs-washer",
+   "centre_px": [
+    1344.2,
+    549.2
+   ],
+   "box_px": [
+    1341,
+    548,
+    1348,
+    550
+   ],
+   "depth_m": 1.094
+  },
+  "mark.ember": {
+   "part": "mark",
+   "centre_px": [
+    1467.9,
+    560.5
+   ],
+   "box_px": [
+    1464,
+    557,
+    1472,
+    564
+   ],
+   "depth_m": 1.204
+  },
+  "motor-plate.ember": {
+   "part": "motor-plate",
+   "centre_px": [
+    1420.7,
+    549.6
+   ],
+   "box_px": [
+    1367,
+    536,
+    1480,
+    565
+   ],
+   "depth_m": 1.216
+  },
+  "motor-screws.ember": {
+   "part": "motor-screws",
+   "centre_px": [
+    1412.0,
+    549.9
+   ],
+   "box_px": [
+    1371,
+    537,
+    1456,
+    564
+   ],
+   "depth_m": 1.222
+  },
+  "motor.ember": {
+   "part": "motor",
+   "centre_px": [
+    1420.7,
+    550.4
+   ],
+   "box_px": [
+    1390,
+    528,
+    1453,
+    574
+   ],
+   "depth_m": 1.216
+  },
+  "phono-pads.ember": {
+   "part": "phono-pads",
+   "centre_px": [
+    1460.7,
+    614.6
+   ],
+   "box_px": [
+    1395,
+    596,
+    1535,
+    636
+   ],
+   "depth_m": 1.094
+  },
+  "phono-stage.ember": {
+   "part": "phono-stage",
+   "centre_px": [
+    1460.7,
+    603.7
+   ],
+   "box_px": [
+    1386,
+    574,
+    1546,
+    638
+   ],
+   "depth_m": 1.094
+  },
+  "platter-disc.ember": {
+   "part": "platter-disc",
+   "centre_px": [
+    1368.8,
+    550.9
+   ],
+   "box_px": [
+    1210,
+    506,
+    1596,
+    616
+   ],
+   "depth_m": 1.161
+  },
+  "platter-hub.ember": {
+   "part": "platter-hub",
+   "centre_px": [
+    1368.8,
+    554.8
+   ],
+   "box_px": [
+    1327,
+    539,
+    1414,
+    571
+   ],
+   "depth_m": 1.161
+  },
+  "platter-inserts.ember": {
+   "part": "platter-inserts",
+   "centre_px": [
+    1368.8,
+    554.5
+   ],
+   "box_px": [
+    1333,
+    544,
+    1407,
+    566
+   ],
+   "depth_m": 1.161
+  },
+  "platter-screws.ember": {
+   "part": "platter-screws",
+   "centre_px": [
+    1368.8,
+    556.1
+   ],
+   "box_px": [
+    1332,
+    544,
+    1408,
+    569
+   ],
+   "depth_m": 1.161
+  },
+  "plinth-L1-stack.ember": {
+   "part": "plinth-L1-stack",
+   "centre_px": [
+    1389.4,
+    574.0
+   ],
+   "box_px": [
+    1187,
+    510,
+    1728,
+    682
+   ],
+   "depth_m": 1.133
+  },
+  "post-1.ember": {
+   "part": "post-1",
+   "centre_px": [
+    1275.1,
+    561.8
+   ],
+   "box_px": [
+    1260,
+    547,
+    1291,
+    577
+   ],
+   "depth_m": 1.255
+  },
+  "post-2.ember": {
+   "part": "post-2",
+   "centre_px": [
+    1328.3,
+    596.6
+   ],
+   "box_px": [
+    1310,
+    579,
+    1347,
+    615
+   ],
+   "depth_m": 1.116
+  },
+  "post-3.ember": {
+   "part": "post-3",
+   "centre_px": [
+    1448.7,
+    587.3
+   ],
+   "box_px": [
+    1429,
+    570,
+    1469,
+    605
+   ],
+   "depth_m": 1.15
+  },
+  "post-4.ember": {
+   "part": "post-4",
+   "centre_px": [
+    1531.2,
+    629.2
+   ],
+   "box_px": [
+    1507,
+    609,
+    1556,
+    650
+   ],
+   "depth_m": 1.011
+  },
+  "puck-screw-0.ember": {
+   "part": "puck-screw-0",
+   "centre_px": [
+    1617.4,
+    633.2
+   ],
+   "box_px": [
+    1608,
+    630,
+    1627,
+    637
+   ],
+   "depth_m": 0.921
+  },
+  "puck-screw-1.ember": {
+   "part": "puck-screw-1",
+   "centre_px": [
+    1536.1,
+    614.3
+   ],
+   "box_px": [
+    1528,
+    611,
+    1545,
+    617
+   ],
+   "depth_m": 0.974
+  },
+  "puck-screw-2.ember": {
+   "part": "puck-screw-2",
+   "centre_px": [
+    1575.4,
+    633.3
+   ],
+   "box_px": [
+    1566,
+    630,
+    1585,
+    637
+   ],
+   "depth_m": 0.921
+  },
+  "pulley.ember": {
+   "part": "pulley",
+   "centre_px": [
+    1420.7,
+    538.8
+   ],
+   "box_px": [
+    1397,
+    530,
+    1446,
+    548
+   ],
+   "depth_m": 1.216
+  },
+  "rear-hardware.ember": {
+   "part": "rear-hardware",
+   "centre_px": [
+    1607.8,
+    659.1
+   ],
+   "box_px": [
+    1557,
+    628,
+    1664,
+    694
+   ],
+   "depth_m": 0.949
+  },
+  "rear-plate.ember": {
+   "part": "rear-plate",
+   "centre_px": [
+    1607.8,
+    657.9
+   ],
+   "box_px": [
+    1570,
+    624,
+    1649,
+    695
+   ],
+   "depth_m": 0.949
+  },
+  "record.ember": {
+   "part": "record",
+   "centre_px": [
+    1368.8,
+    544.6
+   ],
+   "box_px": [
+    1195,
+    512,
+    1589,
+    588
+   ],
+   "depth_m": 1.161
+  },
+  "spindle.ember": {
+   "part": "spindle",
+   "centre_px": [
+    1368.8,
+    557.6
+   ],
+   "box_px": [
+    1363,
+    535,
+    1375,
+    580
+   ],
+   "depth_m": 1.161
+  },
+  "thrust-plate.ember": {
+   "part": "thrust-plate",
+   "centre_px": [
+    1368.8,
+    582.3
+   ],
+   "box_px": [
+    1360,
+    579,
+    1378,
+    585
+   ],
+   "depth_m": 1.161
+  }
+ },
+ "mirrors": {
+  "image": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv3/w2-s1.mirror.png",
+  "step": 2,
+  "parts": {}
+ },
+ "masks": {
+  "image": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv3/w2-s1.mask.png",
+  "parts": 179,
+  "swatch": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/pv3/w2-s1.swatch.png",
+  "paints": 2
+ },
+ "clash": {
+  "tol_mm": 1.0,
+  "pairs_tested": 255,
+  "clashes": 0,
+  "worst": [],
+  "joints": [
+   {
+    "a": "prop6-kit",
+    "a_group": "prop6",
+    "b": "prop22-kit",
+    "b_group": "prop22",
+    "depth_mm": 11.0,
+    "at": [
+     -1.0,
+     2.358,
+     0.075
+    ],
+    "crossing_tris": 18
+   },
+   {
+    "a": "prop22-kit",
+    "a_group": "prop22",
+    "b": "prop7-kit",
+    "b_group": "prop7",
+    "depth_mm": 11.0,
+    "at": [
+     1.0,
+     2.358,
+     0.075
+    ],
+    "crossing_tris": 17
+   },
+   {
+    "a": "prop6-kit",
+    "a_group": "prop6",
+    "b": "prop14-kit",
+    "b_group": "prop14",
+    "depth_mm": 2.0,
+    "at": [
+     -1.011,
+     2.318,
+     0.075
+    ],
+    "crossing_tris": 13
+   },
+   {
+    "a": "prop6-kit",
+    "a_group": "prop6",
+    "b": "prop15-kit",
+    "b_group": "prop15",
+    "depth_mm": 2.0,
+    "at": [
+     -1.011,
+     2.318,
+     0.475
+    ],
+    "crossing_tris": 13
+   },
+   {
+    "a": "prop6-kit",
+    "a_group": "prop6",
+    "b": "prop16-kit",
+    "b_group": "prop16",
+    "depth_mm": 2.0,
+    "at": [
+     -1.011,
+     2.318,
+     0.875
+    ],
+    "crossing_tris": 13
+   },
+   {
+    "a": "prop6-kit",
+    "a_group": "prop6",
+    "b": "prop17-kit",
+    "b_group": "prop17",
+    "depth_mm": 2.0,
+    "at": [
+     -1.011,
+     2.318,
+     1.275
+    ],
+    "crossing_tris": 15
+   },
+   {
+    "a": "prop6-kit",
+    "a_group": "prop6",
+    "b": "prop19-kit",
+    "b_group": "prop19",
+    "depth_mm": 2.0,
+    "at": [
+     -1.011,
+     2.318,
+     1.675
+    ],
+    "crossing_tris": 15
+   },
+   {
+    "a": "prop6-kit",
+    "a_group": "prop6",
+    "b": "prop20-kit",
+    "b_group": "prop20",
+    "depth_mm": 2.0,
+    "at": [
+     -1.011,
+     2.318,
+     2.075
+    ],
+    "crossing_tris": 15
+   },
+   {
+    "a": "prop14-kit",
+    "a_group": "prop14",
+    "b": "prop7-kit",
+    "b_group": "prop7",
+    "depth_mm": 2.0,
+    "at": [
+     1.011,
+     2.318,
+     0.075
+    ],
+    "crossing_tris": 15
+   },
+   {
+    "a": "prop15-kit",
+    "a_group": "prop15",
+    "b": "prop7-kit",
+    "b_group": "prop7",
+    "depth_mm": 2.0,
+    "at": [
+     1.011,
+     2.318,
+     0.475
+    ],
+    "crossing_tris": 15
+   },
+   {
+    "a": "prop16-kit",
+    "a_group": "prop16",
+    "b": "prop7-kit",
+    "b_group": "prop7",
+    "depth_mm": 2.0,
+    "at": [
+     1.011,
+     2.318,
+     0.875
+    ],
+    "crossing_tris": 15
+   },
+   {
+    "a": "prop19-kit",
+    "a_group": "prop19",
+    "b": "prop7-kit",
+    "b_group": "prop7",
+    "depth_mm": 2.0,
+    "at": [
+     1.011,
+     2.318,
+     1.675
+    ],
+    "crossing_tris": 13
+   },
+   {
+    "a": "prop20-kit",
+    "a_group": "prop20",
+    "b": "prop7-kit",
+    "b_group": "prop7",
+    "depth_mm": 2.0,
+    "at": [
+     1.011,
+     2.318,
+     2.075
+    ],
+    "crossing_tris": 13
+   },
+   {
+    "a": "prop18-kit",
+    "a_group": "prop18",
+    "b": "prop7-kit",
+    "b_group": "prop7",
+    "depth_mm": 2.0,
+    "at": [
+     1.011,
+     2.318,
+     1.275
+    ],
+    "crossing_tris": 13
+   }
+  ],
+  "contained": [],
+  "soft": [
+   {
+    "a": "prop65-kit-seat2",
+    "a_group": "prop65",
+    "b": "prop67-kit",
+    "b_group": "prop67",
+    "depth_mm": 4.9,
+    "at": [
+     -0.37,
+     -1.124,
+     0.395
+    ],
+    "crossing_tris": 66
+   },
+   {
+    "a": "prop65-kit-seat0",
+    "a_group": "prop65",
+    "b": "prop66-kit",
+    "b_group": "prop66",
+    "depth_mm": 3.6,
+    "at": [
+     1.076,
+     -1.22,
+     0.399
+    ],
+    "crossing_tris": 218
+   },
+   {
+    "a": "prop65-kit-seat0",
+    "a_group": "prop65",
+    "b": "prop68-kit-cover",
+    "b_group": "prop68",
+    "depth_mm": 1.7,
+    "at": [
+     1.497,
+     -0.626,
+     0.398
+    ],
+    "crossing_tris": 3662
+   },
+   {
+    "a": "prop65-kit-seat0",
+    "a_group": "prop65",
+    "b": "prop68-kit-block1",
+    "b_group": "prop68",
+    "depth_mm": 1.8,
+    "at": [
+     1.166,
+     -0.63,
+     0.402
+    ],
+    "crossing_tris": 634
+   },
+   {
+    "a": "prop65-kit-seat0",
+    "a_group": "prop65",
+    "b": "prop68-kit-block-1",
+    "b_group": "prop68",
+    "depth_mm": 1.4,
+    "at": [
+     1.488,
+     -0.663,
+     0.402
+    ],
+    "crossing_tris": 568
+   },
+   {
+    "a": "prop65-kit-back0",
+    "a_group": "prop65",
+    "b": "prop66-kit",
+    "b_group": "prop66",
+    "depth_mm": 5.0,
+    "at": [
+     1.315,
+     -1.3,
+     0.651
+    ],
+    "crossing_tris": 740
+   }
+  ],
+  "floats": 0,
+  "floating": []
+ },
+ "cores_lit": [
+  {
+   "tint": "ember",
+   "in_frame": false
+  },
+  {
+   "tint": "haze",
+   "in_frame": false
+  },
+  {
+   "tint": "ice",
+   "in_frame": true,
+   "px": [
+    311,
+    333
+   ],
+   "lum": 0.8322,
+   "x_median": 142.7,
+   "lit": true
+  },
+  {
+   "tint": "acid",
+   "in_frame": true,
+   "px": [
+    287,
+    503
+   ],
+   "lum": 2.3894,
+   "x_median": 409.8,
+   "lit": true
+  }
+ ],
+ "lamps_commit": "654afbd7a32871a16c28de659a83ee6e17d8dd7a",
+ "lamps_root": "/home/user/lamps-654a"
+}
