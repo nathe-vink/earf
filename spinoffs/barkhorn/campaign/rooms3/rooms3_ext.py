@@ -399,6 +399,8 @@ def cushion(bpy, name, p, kit):
             l[uv].uv = (l.vert.co.x / w + 0.5, l.vert.co.y / h + 0.5)
     if p.get('color'):                     # round 5 (the critic): a plain woven cover (linen, boucle) instead of a print
         m = mat(bpy, name + '-cover', p['color'], 0.9, sheen=0.45, noise_bump=p.get('weave', 0.35))
+        if fe:
+            _albedo_loops(m, [0.006, 0.86])
     else:
         m = mat(bpy, name + '-cover', image=os.path.join(TEX, p.get('image', 'kilim') + '.jpg'), rough=0.85, sheen=0.3, noise_bump=0.15,
                 uv_scale=p.get('uv_scale', (0.5, 0.5)))
@@ -1560,6 +1562,7 @@ def boucle_sofa(bpy, name, p, kit):
     if v2:
         bs_ = next(n_ for n_ in fab.node_tree.nodes if n_.type == 'BSDF_PRINCIPLED')
         bs_.inputs['Sheen Weight'].default_value = 0.9; bs_.inputs['Sheen Roughness'].default_value = 0.55
+        _albedo_loops(fab, p.get('loops', [0.012, 0.80]))     # the loops' shaded crevices in the albedo, which the denoiser keeps
     objs = []
     bm = bmesh.new(); _rbox(bm, (W, D, base), (0, 0, base / 2), 0.05, 4); _box_uv(bm, 1.0)
     objs.append(obj(bpy, name + '-plinth', bm, fab))
@@ -1600,6 +1603,31 @@ def boucle_sofa(bpy, name, p, kit):
     if v2:
         _boucle_displace(bpy, name, [o for o in objs if '-welt' not in o.name], p.get('nub', [0.018, 0.0035, 0.008, 0.0015]))
     return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
+
+
+def _albedo_loops(m, lp):
+    """(v3) boucle reads at 960 only if its loops survive the denoiser, which keeps albedo detail: the base colour darkened
+    in the crevices between `lp`[0]-sized loops (Voronoi, distance to edge, global coords) down to `lp`[1] of itself."""
+    nt = m.node_tree; bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+    base = tuple(bs.inputs['Base Color'].default_value)
+    tc = nt.nodes.new('ShaderNodeTexCoord'); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'
+    vo.inputs['Scale'].default_value = 1.0 / lp[0]; nt.links.new(tc.outputs['Object'], vo.inputs['Vector'])
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.5 / lp[0]; nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = 0.25
+    mr.inputs['To Min'].default_value = lp[1]; mr.inputs['To Max'].default_value = 1.0
+    nt.links.new(vo.outputs['Distance'], mr.inputs['Value'])
+    m2 = nt.nodes.new('ShaderNodeMapRange'); m2.inputs['To Min'].default_value = 0.93; m2.inputs['To Max'].default_value = 1.04
+    nt.links.new(nz.outputs['Fac'], m2.inputs['Value'])
+    mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; nt.links.new(mr.outputs['Result'], mul.inputs[0]); nt.links.new(m2.outputs['Result'], mul.inputs[1])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
+    ins = [x for x in mx.inputs if x.type == 'RGBA']; ins[0].default_value = base
+    cc = nt.nodes.new('ShaderNodeCombineColor')
+    for ch in ('Red', 'Green', 'Blue'):
+        nt.links.new(mul.outputs[0], cc.inputs[ch])
+    nt.links.new(cc.outputs['Color'], ins[1])
+    if bs.inputs['Base Color'].links:
+        nt.links.new(bs.inputs['Base Color'].links[0].from_socket, ins[0])
+    nt.links.new([x for x in mx.outputs if x.type == 'RGBA'][0], bs.inputs['Base Color'])
 
 
 def _boucle_displace(bpy, name, objs, nub):
