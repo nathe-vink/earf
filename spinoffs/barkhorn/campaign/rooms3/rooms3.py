@@ -358,7 +358,7 @@ def gallery():
             ext('framed', image='print-ink.jpg', size=[0.40, 0.50], moulding=0.02, color='#E9E4DA', mount=0.04, position=[-0.42, Y0, 1.25], rotate=180)]
 
 
-def lean_cushion(x, w, h, t, tilt, rz, back_y, seat_z, back_top, front=1):
+def lean_cushion(x, w, h, t, tilt, rz, back_y, seat_z, back_top, front=1, pe=1.0, gap=0.002):
     """Where a cushion (the cushion builder's puffy box, `w` x `h` x `t`, turned [tilt, 0, 180 + rz]) stands on a seat
     at `seat_z` leaning on a back whose face is the plane y = `back_y` up to `back_top` (the room's sofa faces +y, so the
     seat is at y > back_y): its lowest point 2 mm over the seat, its nearest point below the back's top 2 mm off it."""
@@ -368,11 +368,11 @@ def lean_cushion(x, w, h, t, tilt, rz, back_y, seat_z, back_top, front=1):
         for j in range(9):
             for kz in (-1, 1):
                 X, Y = i / 4 - 1, j / 4 - 1
-                v = (X * w / 2 * (1 - 0.08 * (1 - Y * Y)), Y * h / 2 * (1 - 0.08 * (1 - X * X)), kz * t / 2 * (0.25 + 0.75 * (1 - X * X) * (1 - Y * Y)))
+                v = (X * w / 2 * (1 - 0.08 * (1 - Y * Y)), Y * h / 2 * (1 - 0.08 * (1 - X * X)), kz * t / 2 * (0.25 + 0.75 * ((1 - X * X) * (1 - Y * Y)) ** pe))
                 y1, z1 = v[1] * math.cos(a) - v[2] * math.sin(a), v[1] * math.sin(a) + v[2] * math.cos(a)   # about x
                 pts.append((v[0] * math.cos(c) - y1 * math.sin(c), v[0] * math.sin(c) + y1 * math.cos(c), z1))  # about z
-    zc = seat_z + 0.002 - min(q[2] for q in pts)
-    yc = back_y + 0.002 - min(q[1] for q in pts if q[2] + zc <= back_top)
+    zc = seat_z + gap - min(q[2] for q in pts)
+    yc = back_y + gap - min(q[1] for q in pts if q[2] + zc <= back_top)
     return [round(x, 4), round(yc, 4), round(zc, 4)]
 
 
@@ -454,7 +454,7 @@ def speakers_room():
     # sofa is behind W1's camera, so only W2 changes
     for (cx_, w_, t_, tilt, rz, col, dy) in ((sx + 0.78, 0.50, 0.16, 74, 7, '#B9AE98', 0.0), (sx - 0.70, 0.46, 0.15, 71, -10, '#8E8A7C', 0.0)):
         P.append(ext('cushion', color=col, size=[w_, w_, t_], rotate=[tilt, 0, 180 + rz], soft=True, feather=(float(os.environ.get('CUSH_FE', '0.6')) if SOFA_V2 else 0.0), weave=(float(os.environ.get('CUSH_WEAVE', '0.8')) if SOFA_V2 else 0.35), seed=int(abs(rz)),
-                     position=lean_cushion(cx_, w_, w_, t_, tilt, rz, back_y + dy, seat_z, back_top)))
+                     position=lean_cushion(cx_, w_, w_, t_, tilt, rz, back_y + dy, seat_z, back_top, pe=(0.6 if SOFA_V2 else 1.0), gap=(0.005 if SOFA_V2 else 0.002))))   # (v2) the fuller belly; 5 mm off the nubs
     # a book left open on the seat's front, where it barely dips
     P += [ext('open_book', position=[sx + 0.767, sy + E_['d'] / 2 - 0.16, RUG_TOP + E_['seat'] - 0.004], rotate=172, color='#5A4636', size=[0.16, 0.23, 0.014], soft=True)]
     # editorial: the travertine block, styled and used: two art books, a stoneware bowl, a cup, a record out of its sleeve
@@ -558,7 +558,8 @@ def speakers_room():
           # editorial: linen sheers to the floor, fuller (12 folds), on a slim rod just above them
           # (round 7b, W2-02: 12 regular 3 cm folds read as a vertical blind) real sheers: irregular 8-15 cm folds, 6-10 cm
           # deep, pinched at the heading, 2.2x fullness, a 1.5 cm break on the boards, sheer
-          ext('sheer', x=X0 + 0.09, y0=WINDOW['along'] - 0.78 - 0.275 + SHEER_L_DY, y1=WINDOW['along'] - 0.78 + 0.275 + SHEER_L_DY, top=2.8585, seed=21, fullness=2.2,     # its top 1.5 mm lower: the rings' feet
+          ext('sheer', x=X0 + 0.09, y0=WINDOW['along'] - 0.78 - 0.275 + SHEER_L_DY, y1=min(WINDOW['along'] - 0.78 + 0.275 + SHEER_L_DY, 0.08),   # (clash audit 17 Dec) its window-side edge 3 cm short of the radiator's valve
+                  top=2.8585, seed=21, fullness=2.2,     # its top 1.5 mm lower: the rings' feet
                   v2=True, fan=0.20, fan_anchor=1.0, heading=0.07, slub=True, rings=2.86 + 0.015, stop_x=RUG_X[0] - 0.009, **{'break': [0.02, 0.04]}),
           ext('sheer', x=X0 + 0.09, y0=WINDOW['along'] + 0.78 - 0.275, y1=WINDOW['along'] + 0.78 + 0.275, top=2.8585, seed=22, fullness=2.2,     # its top 1.5 mm lower: the rings' feet
                   v2=True, fan=0.20, fan_anchor=0.0, heading=0.07, slub=True, rings=2.86 + 0.015, stop_x=RUG_X[0] - 0.009, **{'break': [0.02, 0.04]})]

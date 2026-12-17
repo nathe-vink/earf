@@ -1601,7 +1601,7 @@ def boucle_sofa(bpy, name, p, kit):
         _tube_uv(bm, uvl, [(cx - hx + c8, D / 2 - bd + c8 - 0.001, bt - c8), (cx + hx - c8, D / 2 - bd + c8 - 0.001, bt - c8)], rw, (0, 0, 1), sides=8)
         objs.append(obj(bpy, f'{name}-welt{k}', bm, fab))
     if v2:
-        _boucle_displace(bpy, name, [o for o in objs if '-welt' not in o.name], p.get('nub', [0.018, 0.0035, 0.008, 0.0015]))
+        _boucle_displace(bpy, name, [o for o in objs if '-welt' not in o.name and '-plinth' not in o.name], p.get('nub', [0.018, 0.0035, 0.008, 0.0015]))
     return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
 
 

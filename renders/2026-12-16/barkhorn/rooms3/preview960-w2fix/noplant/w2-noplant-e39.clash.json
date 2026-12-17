@@ -1,0 +1,340 @@
+{
+ "floating": [],
+ "floats": 0,
+ "tol_mm": 1.0,
+ "pairs_tested": 255,
+ "clashes": 6,
+ "worst": [
+  {
+   "a": "prop60-kit",
+   "a_group": "prop60",
+   "b": "prop87-kit",
+   "b_group": "prop87",
+   "depth_mm": 19.0,
+   "at": [
+    -2.138,
+    0.161,
+    0.06
+   ],
+   "crossing_tris": 1322
+  },
+  {
+   "a": "prop62-kit-seat2",
+   "a_group": "prop62",
+   "b": "prop64-kit",
+   "b_group": "prop64",
+   "depth_mm": 13.8,
+   "at": [
+    -0.37,
+    -1.138,
+    0.385
+   ],
+   "crossing_tris": 349
+  },
+  {
+   "a": "prop62-kit-seat0",
+   "a_group": "prop62",
+   "b": "prop63-kit",
+   "b_group": "prop63",
+   "depth_mm": 13.3,
+   "at": [
+    1.574,
+    -1.143,
+    0.388
+   ],
+   "crossing_tris": 372
+  },
+  {
+   "a": "prop62-kit-back2",
+   "a_group": "prop62",
+   "b": "prop64-kit",
+   "b_group": "prop64",
+   "depth_mm": 10.4,
+   "at": [
+    -0.095,
+    -1.311,
+    0.661
+   ],
+   "crossing_tris": 948
+  },
+  {
+   "a": "prop61-kit",
+   "a_group": "prop61",
+   "b": "prop62-kit-plinth",
+   "b_group": "prop62",
+   "depth_mm": 3.1,
+   "at": [
+    0.653,
+    -1.49,
+    0.019
+   ],
+   "crossing_tris": 40912
+  },
+  {
+   "a": "prop60-kit-valves",
+   "a_group": "prop60",
+   "b": "prop87-kit",
+   "b_group": "prop87",
+   "depth_mm": 2.3,
+   "at": [
+    -2.165,
+    0.108,
+    0.12
+   ],
+   "crossing_tris": 252
+  }
+ ],
+ "joints": [
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop22-kit",
+   "b_group": "prop22",
+   "depth_mm": 11.0,
+   "at": [
+    -1.0,
+    2.358,
+    0.075
+   ],
+   "crossing_tris": 18
+  },
+  {
+   "a": "prop22-kit",
+   "a_group": "prop22",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 11.0,
+   "at": [
+    1.0,
+    2.358,
+    0.075
+   ],
+   "crossing_tris": 17
+  },
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop14-kit",
+   "b_group": "prop14",
+   "depth_mm": 2.0,
+   "at": [
+    -1.011,
+    2.318,
+    0.075
+   ],
+   "crossing_tris": 13
+  },
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop15-kit",
+   "b_group": "prop15",
+   "depth_mm": 2.0,
+   "at": [
+    -1.011,
+    2.318,
+    0.475
+   ],
+   "crossing_tris": 13
+  },
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop16-kit",
+   "b_group": "prop16",
+   "depth_mm": 2.0,
+   "at": [
+    -1.011,
+    2.318,
+    0.875
+   ],
+   "crossing_tris": 13
+  },
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop17-kit",
+   "b_group": "prop17",
+   "depth_mm": 2.0,
+   "at": [
+    -1.011,
+    2.318,
+    1.275
+   ],
+   "crossing_tris": 15
+  },
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop19-kit",
+   "b_group": "prop19",
+   "depth_mm": 2.0,
+   "at": [
+    -1.011,
+    2.318,
+    1.675
+   ],
+   "crossing_tris": 15
+  },
+  {
+   "a": "prop6-kit",
+   "a_group": "prop6",
+   "b": "prop20-kit",
+   "b_group": "prop20",
+   "depth_mm": 2.0,
+   "at": [
+    -1.011,
+    2.318,
+    2.075
+   ],
+   "crossing_tris": 15
+  },
+  {
+   "a": "prop14-kit",
+   "a_group": "prop14",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 2.0,
+   "at": [
+    1.011,
+    2.318,
+    0.075
+   ],
+   "crossing_tris": 15
+  },
+  {
+   "a": "prop15-kit",
+   "a_group": "prop15",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 2.0,
+   "at": [
+    1.011,
+    2.318,
+    0.475
+   ],
+   "crossing_tris": 15
+  },
+  {
+   "a": "prop16-kit",
+   "a_group": "prop16",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 2.0,
+   "at": [
+    1.011,
+    2.318,
+    0.875
+   ],
+   "crossing_tris": 15
+  },
+  {
+   "a": "prop19-kit",
+   "a_group": "prop19",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 2.0,
+   "at": [
+    1.011,
+    2.318,
+    1.675
+   ],
+   "crossing_tris": 13
+  },
+  {
+   "a": "prop20-kit",
+   "a_group": "prop20",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 2.0,
+   "at": [
+    1.011,
+    2.318,
+    2.075
+   ],
+   "crossing_tris": 13
+  },
+  {
+   "a": "prop18-kit",
+   "a_group": "prop18",
+   "b": "prop7-kit",
+   "b_group": "prop7",
+   "depth_mm": 2.0,
+   "at": [
+    1.011,
+    2.318,
+    1.275
+   ],
+   "crossing_tris": 13
+  }
+ ],
+ "contained": [],
+ "soft": [
+  {
+   "a": "prop62-kit-welt2",
+   "a_group": "prop62",
+   "b": "prop64-kit",
+   "b_group": "prop64",
+   "depth_mm": 3.3,
+   "at": [
+    -0.095,
+    -1.314,
+    0.677
+   ],
+   "crossing_tris": 82
+  },
+  {
+   "a": "prop62-kit-seat0",
+   "a_group": "prop62",
+   "b": "prop65-kit-cover",
+   "b_group": "prop65",
+   "depth_mm": 1.7,
+   "at": [
+    1.497,
+    -0.626,
+    0.398
+   ],
+   "crossing_tris": 3662
+  },
+  {
+   "a": "prop62-kit-seat0",
+   "a_group": "prop62",
+   "b": "prop65-kit-block1",
+   "b_group": "prop65",
+   "depth_mm": 1.8,
+   "at": [
+    1.166,
+    -0.63,
+    0.402
+   ],
+   "crossing_tris": 634
+  },
+  {
+   "a": "prop62-kit-seat0",
+   "a_group": "prop62",
+   "b": "prop65-kit-block-1",
+   "b_group": "prop65",
+   "depth_mm": 1.4,
+   "at": [
+    1.488,
+    -0.663,
+    0.402
+   ],
+   "crossing_tris": 568
+  },
+  {
+   "a": "prop62-kit-back0",
+   "a_group": "prop62",
+   "b": "prop63-kit",
+   "b_group": "prop63",
+   "depth_mm": 4.3,
+   "at": [
+    1.264,
+    -1.297,
+    0.642
+   ],
+   "crossing_tris": 1174
+  }
+ ],
+ "shot": "/tmp/claude-0/-home-user-earf/e9eacb03-86e9-502d-ab9f-ed75453cbf0d/scratchpad/rooms3/shots-e39/w2.json"
+}
