@@ -15,7 +15,7 @@ main light). The owner: "Mix the references together". References are named by I
 
     python3 spinoffs/barkhorn/campaign/rooms3/rooms3.py OUTDIR   ->  OUTDIR/<shot>.json  (w1 w2 k1 k2 test)
 """
-import copy, json, math, os, sys
+import copy, json, math, os, random, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -96,7 +96,9 @@ def shell(window=WINDOW, wall=LIMEWASH):                 # editorial: the putty 
     s.pop('haze', None); s.pop('sun', None); s.pop('finish', None)
     s['materials'] = {k: v for k, v in s.get('materials', {}).items() if k != 'sweep'}
     # (W1 final critic, fix 2: the right woofer's surround read olive, a glossy reflection) a satin rubber finish
-    s['materials']['driver-surround'] = {**s['materials'].get('driver-surround', {}), 'roughness': 0.65}   # (W1 critic, fix 2: the right roll mirrored the plant, olive) was 0.45
+    s['materials']['driver-surround'] = {**s['materials'].get('driver-surround', {}), 'roughness': 0.65}
+    # (W1 final critic 17 Dec, fix 4: 312 of 347 olive px on the woofer frame, its e-coat's clear coat mirroring the plant) satin black
+    s['materials']['driver-frame'] = {**s['materials'].get('driver-frame', {}), 'color': '#151515', 'roughness': 0.6, 'coat': 0.0}   # (W1 critic, fix 2: the right roll mirrored the plant, olive) was 0.45
     s['size'] = list(SIZE)
     s['render'] = {**s['render'], 'caustics_refractive': True, 'caustics_reflective': True, 'samples': 48, 'adaptive': 0.02,
                    'denoise': True, 'clamp': 0, 'view': 'AgX', 'look': 'AgX - Base Contrast', 'exposure': 6.0,
@@ -244,7 +246,8 @@ def _cube_wall():
     out.append(box([cw, cd, 0.06], [x0 + w / 2, Y1 - 0.0005 - cd / 2, BI_TOP + 0.0002 + 0.03], **WALNUT))
     out.append({'kind': 'kit', 'shape': 'ext', 'path': RECWALL, 'fn': 'build', 'x0': x0, 'x1': x1, 'z0': z0, 'z1': z0 + (NCZ - 1) * CELL,
                 'cell': CELL, 'y': yf, 'back': yb, 'eye_z': 1.25, 'seed': 2026,
-                'full': [[2, 1], [3, 1], [4, 2]],   # (W1 final critic, fix 3b/3c) the shuffle drew the Ember bay as boxes and (4, 2) as a flat stack
+                'full': [[2, 1], [3, 1], [4, 2], [0, 0]],   # (W1 final critic 17 Dec, fix 2) the bay behind the console's left end: LPs, not the black box
+                   # (W1 final critic, fix 3b/3c) the shuffle drew the Ember bay as boxes and (4, 2) as a flat stack
                 'setback': [[3, 1]],               # (W1 check b) Mantle's bay records too, set back, the 'now playing' sleeve leaning on them
                 # the bays behind the credenza (row 1) all records, whatever stands in front, but the two display bays
                 # behind the Core (2, 1) and Mantle (3, 1): linen-backed (the coordinator, 06:37), a few LPs at a side
@@ -281,6 +284,26 @@ def _cube_wall():
     # the top row: books. (round 7, W1-09: lived in, not staged) two bays of books laid flat with a thing on top (a small
     # stoneware bottle, a turned bowl), two LPs face out against the back, one bay half empty
     zt = z0 + (NCZ - 1) * CELL + 0.0005
+    if os.environ.get('W1_TOP', 'records') == 'records':
+        # (W1 final critic 17 Dec, fix 1: the top row read sparse, books and a bowl, two bays empty at 1x) records in every
+        # top bay: an upright row from the left stile to about 88 % of the bay, the last four leaning onto the right
+        # stile; its own seeds and spines (worn pale ones mixed in, so the row lit from below is no black band)
+        pal = ['#2B2A28', '#D8CFBC', '#6E5A44', '#C4B79E', '#1F2A33', '#9A8F7A', '#E2DAC8', '#3A2E2A', '#8A7A62', '#B9AD95',
+               '#4B5A55', '#CFC3AA', '#7A4E3A', '#A89C84', '#36404A', '#DDD3BF', '#5A4636', '#232323', '#BFB29A', '#6A6458']
+        inner = CELL - t - 0.0006
+        for i in range(NCX):
+            xl = x0 + i * CELL + t / 2 + 0.0003; xr = x0 + (i + 1) * CELL - t / 2 - 0.0003
+            rnd_ = random.Random(700 + i); sp = pal[:]; rnd_.shuffle(sp)
+            lk = math.radians(12); nl = 4
+            rL = nl * (0.0035 / math.cos(lk) + 0.0008) + 0.0035 * math.cos(lk) + 0.315 * math.sin(lk)
+            l2 = math.radians(1.5); per = 0.0035 / math.cos(l2) + 0.0008
+            n = int((inner * rnd_.uniform(0.86, 0.90) - rL - 0.0035 * math.cos(l2) - 0.315 * math.sin(l2)) / per)
+            r2 = n * per + 0.0035 * math.cos(l2) + 0.315 * math.sin(l2)
+            out.append(ext('sleeves', count=n, t=0.0035, scatter=0, lean=1.5, stack='x', seed=710 + i, spines=sp, rotate=180.0,
+                           start=[xl + r2, yf + 0.02 + 0.315, zt + 0.0035 * math.sin(l2)]))
+            out.append(ext('sleeves', count=nl, t=0.0035, scatter=0, lean=12, stack='x', seed=720 + i, spines=sp[::-1][:nl], rotate=0.0,
+                           start=[xr - rL, yf + 0.02, zt + 0.0035 * math.sin(lk)]))
+        return out
     for i in range(NCX):
         if i in (1, 3):
             bx = x0 + (i + 0.5) * CELL
@@ -409,8 +432,9 @@ def speakers_room():
         # the amp beside Mantle: a plain brushed front, two knobs, no marks
         ext('amp', position=[-0.52, cy + 0.02, top + 0.0005], meters=True, vu_card=os.environ.get('VU_CARD', '') or None),   # (W1 check, test a: an amber card reached only b* +17 of the +25 asked) off   # (round 7, W1-09) brushed face, lit meters, vents
         # the playing record's jacket: (round 7b, W1-08) off W1's centre axis, against the front sliding door, on the boards; (W2 preview) 7 cm right, its edge out of W2's frame
-        ext('sleeves', count=1, t=0.003, scatter=0, start=[-0.40, yfr - 0.0005 - (0.003 * math.cos(math.radians(14)) + 0.315 * math.sin(math.radians(14))), 0.0005],
-            rotate=90, lean=14, seed=57),
+        # (W1 final critic 17 Dec, fix 3: its left edge sat on the console's left edge, both x 309.5) 9 cm right, turned 5 deg
+        ext('sleeves', count=1, t=0.003, scatter=0, start=[-0.31, yfr - 0.0005 - (0.003 * math.cos(math.radians(14)) + 0.315 * math.sin(math.radians(14))) - 0.012, 0.0005],
+            rotate=95, lean=14, seed=57),
     ]
     P += CRED
     # on the cube wall's top: the mushroom lamp, ceramics, plants
