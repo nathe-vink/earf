@@ -473,7 +473,7 @@ def speakers_room():
     # (the clash audit, 15 Dec: the cushions press 6-9 mm into the seat and back modules' crowns: upholstery compressing,
     # the coordinator's rule, so sofa, cushions and book are `soft` and listed as soft contacts up to 10 mm)
     seat_z = RUG_TOP + E_['seat'] - 0.012; back_y = sy - (E_['d'] / 2 - E_['back_d']); back_top = RUG_TOP + E_['back'] - 0.08
-    P += [ext('boucle_sofa', position=[sx, sy], rotate=180, z=RUG_TOP, seed=5, sat=1, color='#E3D8C6', soft=True, v2=SOFA_V2, nub=json.loads(os.environ.get('SOFA_NUB', '[0.025, 0.006, 0.010, 0.0025]')), loops=json.loads(os.environ.get('SOFA_LOOPS', '[0.02, 0.70]')), **E_)]   # (W2 final 19:03, blocker 2) v2: displaced nubs, sheen, crowns, a dent
+    P += [ext('boucle_sofa', position=[sx, sy], rotate=180, z=RUG_TOP, seed=5, sat=1, color='#E3D8C6', soft=True, v2=SOFA_V2, nub=json.loads(os.environ.get('SOFA_NUB', '[0.025, 0.006, 0.010, 0.0025]')), loops=json.loads(os.environ.get('SOFA_LOOPS', '[0.012, 0.80]')), **E_)]   # (W2 final 19:03, blocker 2) v2: displaced nubs, sheen, crowns, a dent
     # (W2 final critic, fix 8) the crushed third cushion (sx + 0.18) was cut by W2's left edge (u -166..22): removed; the
     # sofa is behind W1's camera, so only W2 changes
     for (cx_, w_, t_, tilt, rz, col, dy) in ((sx + 0.78, 0.50, 0.16, 74, 7, '#B9AE98', 0.0), (sx - 0.70, 0.46, 0.15, 71, -10, '#8E8A7C', 0.0)):
