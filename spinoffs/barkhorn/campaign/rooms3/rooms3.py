@@ -291,18 +291,28 @@ def _cube_wall():
         pal = ['#2B2A28', '#D8CFBC', '#6E5A44', '#C4B79E', '#1F2A33', '#9A8F7A', '#E2DAC8', '#3A2E2A', '#8A7A62', '#B9AD95',
                '#4B5A55', '#CFC3AA', '#7A4E3A', '#A89C84', '#36404A', '#DDD3BF', '#5A4636', '#232323', '#BFB29A', '#6A6458']
         inner = CELL - t - 0.0006
+        # (the coordinator 03:08: one arrangement repeated bay to bay) each bay its own: (mode, leaners, fill)
+        PLAN = {0: ('right', 3, 0.88), 1: ('packed', 0, 0.97), 2: ('left', 4, 0.87), 3: ('right', 6, 0.84), 4: ('right', 2, 0.92)}
         for i in range(NCX):
             xl = x0 + i * CELL + t / 2 + 0.0003; xr = x0 + (i + 1) * CELL - t / 2 - 0.0003
             rnd_ = random.Random(700 + i); sp = pal[:]; rnd_.shuffle(sp)
-            lk = math.radians(12); nl = 4
-            rL = nl * (0.0035 / math.cos(lk) + 0.0008) + 0.0035 * math.cos(lk) + 0.315 * math.sin(lk)
-            l2 = math.radians(1.5); per = 0.0035 / math.cos(l2) + 0.0008
-            n = int((inner * rnd_.uniform(0.86, 0.90) - rL - 0.0035 * math.cos(l2) - 0.315 * math.sin(l2)) / per)
+            mode, nl, fill = PLAN[i]
+            lk = math.radians(12)
+            rL = (nl * (0.0035 / math.cos(lk) + 0.0008) + 0.0035 * math.cos(lk) + 0.315 * math.sin(lk)) if nl else 0.0
+            l2 = math.radians(0.5 if mode == 'packed' else 1.5); per = 0.0035 / math.cos(l2) + 0.0008
+            n = int((inner * fill - rL - 0.0035 * math.cos(l2) - 0.315 * math.sin(l2)) / per)
             r2 = n * per + 0.0035 * math.cos(l2) + 0.315 * math.sin(l2)
-            out.append(ext('sleeves', count=n, t=0.0035, scatter=0, lean=1.5, stack='x', seed=710 + i, spines=sp, rotate=180.0,
+            if mode == 'left':                              # the row against the right stile, its last few leaning onto the left one
+                out.append(ext('sleeves', count=n, t=0.0035, scatter=0, lean=1.5, stack='x', seed=710 + i, spines=sp, rotate=0.0,
+                               start=[xr - r2, yf + 0.02, zt + 0.0035 * math.sin(l2)]))
+                out.append(ext('sleeves', count=nl, t=0.0035, scatter=0, lean=12, stack='x', seed=720 + i, spines=sp[::-1][:nl], rotate=180.0,
+                               start=[xl + rL, yf + 0.02 + 0.315, zt + 0.0035 * math.sin(lk)]))
+                continue
+            out.append(ext('sleeves', count=n, t=0.0035, scatter=0, lean=math.degrees(l2), stack='x', seed=710 + i, spines=sp, rotate=180.0,
                            start=[xl + r2, yf + 0.02 + 0.315, zt + 0.0035 * math.sin(l2)]))
-            out.append(ext('sleeves', count=nl, t=0.0035, scatter=0, lean=12, stack='x', seed=720 + i, spines=sp[::-1][:nl], rotate=0.0,
-                           start=[xr - rL, yf + 0.02, zt + 0.0035 * math.sin(lk)]))
+            if nl:
+                out.append(ext('sleeves', count=nl, t=0.0035, scatter=0, lean=12, stack='x', seed=720 + i, spines=sp[::-1][:nl], rotate=0.0,
+                               start=[xr - rL, yf + 0.02, zt + 0.0035 * math.sin(lk)]))
         return out
     for i in range(NCX):
         if i in (1, 3):
