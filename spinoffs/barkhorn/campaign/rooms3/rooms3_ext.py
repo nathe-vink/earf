@@ -1600,8 +1600,8 @@ def boucle_sofa(bpy, name, p, kit):
         c8 = crest(0.08)
         _tube_uv(bm, uvl, [(cx - hx + c8, D / 2 - bd + c8 - 0.001, bt - c8), (cx + hx - c8, D / 2 - bd + c8 - 0.001, bt - c8)], rw, (0, 0, 1), sides=8)
         objs.append(obj(bpy, f'{name}-welt{k}', bm, fab))
-    if v2:
-        _boucle_displace(bpy, name, [o for o in objs if '-welt' not in o.name and '-plinth' not in o.name], p.get('nub', [0.018, 0.0035, 0.008, 0.0015]))
+    if v2 and p.get('nub', True):        # (masks: nub null skips the 6 mm relief, the mask step's memory)
+        _boucle_displace(bpy, name, [o for o in objs if '-welt' not in o.name and '-plinth' not in o.name], (p.get('nub') if isinstance(p.get('nub'), list) else [0.018, 0.0035, 0.008, 0.0015]))
     return _place(objs, (p['position'][0], p['position'][1], p.get('z', 0.0)), p.get('rotate', 0.0))
 
 
