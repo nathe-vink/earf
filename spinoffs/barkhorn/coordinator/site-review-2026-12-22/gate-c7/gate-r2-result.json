@@ -1,0 +1,900 @@
+{
+  "summary": "Gate the EARF C7 site build: four critics (desktop, phone, copy, technical), each checked by a skeptic",
+  "agentCount": 8,
+  "logs": [],
+  "result": [
+    {
+      "key": "desktop",
+      "findings": [
+        {
+          "id": "D1",
+          "where": "Every product page's \"Eight colors\" lead, plus index.html: \"All four pieces come in all eight, in the same cast acrylic, tinted through.\" (tropos-ember-desk-s01 y≈393; hemisphere-ice-desk-s02 y≈1353). Also About Tropos on all 8 color pages, which on tropos/fog reads: \"The cabinet's walls are 0.8 in (20 mm) thick and tinted all the way through, so the white lining shows.\" (tropos-fog-desk-s01 y≈43). Source: site_next.py colors() and ABOUT['tropos'].",
+          "what": "This contradicts the site's own spec (site_fix.SPEC), sometimes on the same screen. The Hemisphere shade is \"Cast acrylic in three layers: its color on the outside, over a clear shell\", and the About cutaway label says \"clear shell, tinted outside\". Fog is clear, not tinted: on the same Fog page, Materials shows Acrylic \"Water-clear\" and Cabinet \"Cast acrylic, 0.8 in (20 mm), clear\" (tropos-fog-desk-s01 y≈960–1006). Mantle's base is smoked acrylic in every color.",
+          "why": "It is an untrue material claim on 33 pages. On the Fog and Hemisphere pages the spec just below disproves it.",
+          "fix": "Lead: \"All four pieces come in all eight colors.\" (or \"...in cast acrylic.\"). About Tropos sentence 2: give it the spec's {a|b} Fog switch and run it through the same fill() as the spec: \"...0.8 in (20 mm) thick and {tinted all the way through|water-clear}, so the white lining shows.\"",
+          "severity": "high"
+        },
+        {
+          "id": "D2",
+          "where": "The buy-box color dots on all 32 product pages: e72/shots/tropos-ember-desk-fold.png vs e70/shots/tropos-ember-desktop-fold.png, and e.g. hemisphere/ice.html style=\"--c:#E9B320\". Source: site_next.py product() builds the dots from self.C[x]['col'].",
+          "what": "The brief says the dot hex values are the same as live's. That is true of live's data (D.clouds col), but live never showed those colors. site_v2.rc_globe overrides .coin-dot with !important to CHIPS, described as \"flat chips in the logo's colors\" (#B50404 #D35D17 #C5BC1E #027614 #1169C1 #500CB4). Pixel samples, live then new: Ember #B50404→#9B0000, Dust #D35D17→#E5732A, Acid #C5BC1E (chartreuse)→#E9B320 (mustard gold), Poison #027614→#376621 (olive), Ice #1169C1→#4A90C8, Haze #500CB4→#543287. Fog and Smoke are unchanged.",
+          "why": "This is a visible change from live that drops the logo palette. The dots no longer match the renders next to them: the Acid tile's acrylic samples about #C6BE2E and Poison about #017411, which match live's chips, not the new dots.",
+          "fix": "In site_next.py (site_v2 is already imported in Site.__init__) set self.DOT = {**site_v2.CHIPS, 'ice': '#F6F8F8', 'black': '#34323A'} and use style=\"--c:{self.DOT[x]}\" for the dots. Rebuild, then compare one product fold with live.",
+          "severity": "high"
+        },
+        {
+          "id": "D3",
+          "where": "site.css `.g-1 .tall { width: min(100%, calc(88vh * .8)); justify-self: center }`. Mantle, 8 pages (mantle-ember-desk-fold and -s00 y 687–1478; mantle-acid-desk-s00): the house shot sits at x 199–833, right under the spot shot at x 116–916. Core, 8 pages (core-ember-desk-fold, core-dust-desk-s00): the only gallery picture sits at x 199–833.",
+          "what": "A lone 4:5 picture is sized to 88vh and centered. It starts 83 px in from the column edge that the breadcrumb and everything else use (118 px at 1280×800, from the CSS). On Mantle this makes a visible jog on the first screen, and the house shot is about three-quarters empty white backdrop at 634×792 (the deck is about 500×230). On Core it is the whole first screen and runs 29 px past the 900 px fold.",
+          "why": "The review (QW4) asked to remove this \"picture floating in a wider frame\". It breaks the one-column layout and makes Mantle and Core look less finished than Tropos and Hemisphere.",
+          "fix": "Replace the rule with a full-width crop on desktop only: `@media (min-width: 761px) { .g-1 .tall img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 55% } }`. At 1440 the picture is then 800×640, on the column edge, inside the first screen, with the deck or lamp about 25% larger (deck at 38–68% and Core at 31–76% of frame height both stay in view). For Mantle you could instead pair the house and cover shots as a g-2 row.",
+          "severity": "high"
+        },
+        {
+          "id": "D4",
+          "where": "Hemisphere pages other than Ember (hemisphere-ice-desk-s00 to s02); views() in site_next.py.",
+          "what": "After the Ice pair, the table room, the off and cap frames, the cutaway and the rim are all Ember. The page shows \"Shown in Ember.\" five times plus \"Shown in Ember, Dust and Acid.\" Only 2 of the 9 pictures are Ice. The gallery is 7 pictures, about 3,250 px against about 960 on Tropos, so About starts near y 3,540. It ends with two 800×800 squares back to back, and the cluster is about half cords and empty backdrop (hemisphere-ice-desk-s02 y 360–595 is empty).",
+          "why": "An Ice page that reads mostly red undercuts the color story. The Tropos, Mantle and Core color pages carry at most one Shown-in picture each.",
+          "fix": "In views(), add the Ember-only off/cap row only when k == 'red'. Crop the cluster on desktop (a class with `aspect-ratio: 4/3; object-fit: cover; object-position: 50% 45%` at ≥761 px). Optionally, pair bar-pendants with the table shot in one g-2 row.",
+          "severity": "medium"
+        },
+        {
+          "id": "D5",
+          "where": "About Hemisphere on all 8 pages (hemisphere-ember-desk-s02 y 660–1025; hemisphere-ice-desk-s02 y 740–1105): hemisphere-ember-cutaway.webp, 1200 px wide, shown at 367 px.",
+          "what": "The labels baked into the picture (\"white diffuser\", \"clear shell, tinted outside\", \"LEDs on a ring, facing up\", \"warm white light, down\") come out about 8 px tall on desktop, and the shell label runs into the shell's edge. Phones get hemisphere-ember-cutaway-phone.webp, whose labels read at about 14 px at this same 367 px size (checked by scaling both files).",
+          "why": "The diagram exists to explain the lamp, and at 8 px it looks unfinished and can't be read.",
+          "fix": "Use the phone file at every width: in views() make hemisphere-ember-cutaway-phone.webp the img src and drop the <source media=\"(max-width: 760px)\"> split. Or give the cutaway the whole 7fr column.",
+          "severity": "medium"
+        },
+        {
+          "id": "D6",
+          "where": "Home first screen: home-desk-fold (1440×900) and home-fold-1024x768.",
+          "what": "At 1440×900 the 16:9 hero ends at y 875, so the names line and \"Pictures are renders. Nothing is built yet.\" are cut in half by the bottom edge (y≈893–900). At 1024 to 1099 px (below the 1100 px overlay breakpoint) the headline sits on paper and the room starts at y 424. The fold then cuts through the pendants, and the turntable and Cores fall below it. 1100, 1280 and 1920 look right, and the white headline is legible at every width shown.",
+          "why": "1440×900 is a common laptop size, and a half-cut line looks accidental. iPad landscape loses the room picture that carries the brand.",
+          "fix": "In the min-width hero query: `.hero-pic img { aspect-ratio: auto; height: min(56.25vw, calc(100svh - 112px)); object-fit: cover; object-position: 50% 0 }`. This trims only the bar front, keeps the headline clear of the horns, and puts the caption whole on the first screen. Then move the query from 1100 to 1000 px and check the buttons at 1000 and 1024 (at 1024 they span about x 356–668, with the horns at about 200–330 and 690–820).",
+          "severity": "low"
+        },
+        {
+          "id": "D7",
+          "where": "index.html About EARF (home-desk-s01 y 778–1088) vs /tropos/ember About Tropos (tropos-ember-desk-s00 y 1264 to s01 y 173).",
+          "what": "Both use red-horn-back.webp and plate-red.webp in the same pair layout. The nav's \"Tropos\" link and the home page's Tropos family tile both open /tropos/ember, so the most common next click shows the same two close-ups again.",
+          "why": "The repeated picture is noticeable on the main path from the home page into Tropos.",
+          "fix": "Keep the brief's horn-back and amp-plate subject on the home page, but in a color no home link opens first, e.g. blue-horn-back.webp + plate-blue.webp (Ice). Both files exist.",
+          "severity": "low"
+        },
+        {
+          "id": "D8",
+          "where": "Footer on every page (home-desk-s02), header nav, and the buy-box ask note on core-ember and core-dust folds, tropos-fog and mantle-acid.",
+          "what": "The footer links (x 436–807, center about 621) sit about 99 px left of the page center because the grid is auto/1fr/auto. The header's last link text ends at x 1312 while everything else ends at 1324 (12 px link padding). The ask note leaves \"in.\" alone on its second line: \"...with Core in Ember filled / in.\"",
+          "why": "Small misalignments make the page look less finished.",
+          "fix": "`.foot-row { grid-template-columns: 1fr auto 1fr } .foot-line { justify-self: end; text-align: right }`. At >760 px: `.nav ul { margin-inline-end: -12px }`. In the generator, write \"filled&nbsp;in.\" in the ask note.",
+          "severity": "low"
+        },
+        {
+          "id": "D9",
+          "where": "Tropos pages. The live site had a \"360\" turn tile in the Tropos gallery (e70/shots/tropos-ember-desktop-fold.png, 4th thumbnail); the new tree has none.",
+          "what": "The spin view was dropped without being mentioned. Its 24 files (turn-<color>.webp, -0, -th; 1.9 MB) still deploy, but no page references them.",
+          "why": "This is a removal from live that the owner may ask about.",
+          "fix": "Owner's call. Either add the spin back as the last Tropos gallery item (the sprites exist; it needs a small drag handler in site.js), or remove the 24 files from the deploy and mention the cut in the preview note.",
+          "severity": "low"
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "D1",
+          "keep": true,
+          "severity": "high",
+          "reason": "Confirmed. The lead is on all 32 product pages and index.html (33 files in e72/text). The spec contradicts it. The Hemisphere shade is 'its color on the outside, over a clear shell', and the cutaway on the same page says 'clear shell, tinted outside'. On Fog, the Tropos cabinet, Mantle plinth and Core ball are all clear (Tropos: 'Water-clear'). Mantle's base is smoked in every color. On tropos/fog, About Tropos says 'tinted all the way through' (tropos-fog-desk-s01 y 43), and the spec on the same screen says 'Cast acrylic, 0.8 in (20 mm), clear' (y 1006). The wording came from review QW2, but it is untrue, so it breaks the honesty rule.",
+          "fix": "In colors(), make the lead 'All four pieces come in all eight colors.' In ABOUT['tropos'], change sentence 2 to '...0.8 in (20 mm) thick and {tinted all the way through|water-clear}, so the white lining shows.', and run the ABOUT strings through the same {a|b} substitution that spec()'s fill() uses (k == 'ice' picks b) before writing them."
+        },
+        {
+          "id": "D2",
+          "keep": true,
+          "severity": "high",
+          "reason": "Confirmed. The brief's 'same hex as live' is true only of live's data (D.clouds col), which live never shows. Live's CSS (tree4 index.html and every live product page) redefines --c-* and forces `.coin-dot[style*=\"--i:N\"] { background-color: ... !important }` to site_v2.CHIPS ('flat chips in the logo's colors'). Pixel samples, e70 tropos-ember-desktop-fold vs e72 tropos-ember-desk-fold: Ember #B50404 to #9B0000, Dust #D35D17 to #E5732A, Acid #C5BC1E to #E9B320, Poison #027614 to #376621, Ice #1169C1 to #4A90C8, Haze #500CB4 to #543287. Fog and Smoke are unchanged. The renders match the chips: the Acid tile's saturated pixels sit at hue 58 degrees (chip 57, new dot 44) and Poison's at 128 (chip 129, new 101). On mantle-acid-desk-s00 the selected Acid dot is mustard gold beside a chartreuse deck. This is on the first screen of all 32 product pages.",
+          "fix": "In Site.__init__ (site_v2 is already imported there), set self.DOT = {**site_v2.CHIPS, 'ice': '#F6F8F8', 'black': '#34323A'}. In product(), build the dots with style=\"--c:{self.DOT[x]}\" instead of self.C[x]['col']. Rebuild, then pixel-sample one product fold against live."
+        },
+        {
+          "id": "D3",
+          "keep": true,
+          "severity": "medium",
+          "reason": "Confirmed. site.css line 155 sizes a lone 4:5 picture to 88vh x 0.8 and centers it. On mantle-ember-desk-fold, mantle-ember-desk-s00 and mantle-acid-desk-s00, the 1200x1500 house shot sits at x 199-833, right under the spot shot at 116-916. That is a visible jog on the first screen, and the deck (about 500x230) fills less than a quarter of a 634x792 white frame. On core-ember-desk-fold and core-dust-desk-s00, the only picture starts 83 px in from the breadcrumb's edge. Review QW4 asked for one left edge, and BM2 suggested a 5:4 crop for Mantle. The centering (18:42) came before the 18:44 commit that put a wide shot above the tall one. Medium rather than high, because nothing is broken or untrue.",
+          "fix": "Delete the `.g-1 .tall {...}` rule and add `@media (min-width: 761px) { .g-1 .tall img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 55% } }`. The picture then fills the column (800x640 at 1440). The crop keeps 20-84% of the frame's height, which holds the deck (about 38-68%) and the Core (about 30-76%). Phones are unaffected."
+        },
+        {
+          "id": "D5",
+          "keep": true,
+          "severity": "medium",
+          "reason": "Confirmed. At 1440 the About pair gives the cutaway 367 px (7/12 of 1160, split 1 : 0.8). The labels baked into hemisphere-ember-cutaway.webp come out about 7-8 px tall (hemisphere-ice-desk-s02, x 647-1014, y 840-1070). I scaled both 1200x1200 files to 367 px. The -phone file's labels come out about twice as large, with leader dots, and read easily. The two files have the same size and framing, so the phone file works at every width.",
+          "fix": "In views(), make 'img/rc/hemisphere-ember-cutaway-phone.webp' the cutaway's src and drop its 4th tuple element. figure() then writes a plain <img> without the <source media=\"(max-width: 760px)\"> split."
+        },
+        {
+          "id": "D4",
+          "keep": true,
+          "severity": "medium",
+          "reason": "Confirmed (hemisphere__ice text; hemisphere-ice-desk-s00 to s02). After the Ice pair, the table, off and cap frames and About's cutaway and rim are all Ember, and bar-pendants is Ember, Dust and Acid. So each of the 7 non-Ember pages carries five 'Shown in Ember.' captions plus 'Shown in Ember, Dust and Acid.' The Tropos, Mantle and Core pages carry one such caption each. The gallery runs about 3,250 px and ends on two 800x800 squares, and the bottom 30% of the cluster is empty backdrop (s02 y 360-595).",
+          "fix": "In views(), add the hemisphere-ember-off / -cap row only when k == 'red'. Optionally, give the cluster figure a class that sets `aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%` at 761 px and up. That keeps all eight lamps (about 25-71% of the frame's height) and trims the empty floor."
+        },
+        {
+          "id": "D8",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed. On home-desk-s02 the footer links span x 436-807 (center 621, 99 px left of the page center), because .foot-row is `auto 1fr auto` with side items of unequal width. In the header, the 'Contact' text ends at x 1312 while the column edge is at 1324, because of the links' 12 px padding. The ask note leaves 'in.' alone on its second line on core-ember and core-dust (fold) and on mantle-acid (s00).",
+          "fix": "Inside @media (min-width: 761px): `.foot-row { grid-template-columns: 1fr auto 1fr } .foot-row .brand { justify-self: start } .foot-line { justify-self: end; text-align: right } .nav ul { margin-inline-end: -12px }`. The media query keeps them out of the phone layout, and justify-self: start stops the logo link from stretching across the 1fr track. In product(), write 'filled&nbsp;in.' in the ask note."
+        },
+        {
+          "id": "D7",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed. The About EARF block on index.html (home-desk-s01 y 778-1088) and About Tropos on tropos/ember (tropos-ember-desk-s00 to s01) both show red-horn-back.webp and plate-red.webp in the same pair. The nav, footer and family-tile Tropos links all open /tropos/ember. The coordinator's brief asks only for 'the horn-back and amp-plate close-ups', with no color. blue-horn-back.webp and plate-blue.webp exist at the same sizes (1200x900, 1000x1250), and I checked that they are as clean as the Ember pair.",
+          "fix": "In home(), use img/rc/blue-horn-back.webp and img/rc/plate-blue.webp, and change both alts from 'in Ember' to 'in Ice'."
+        },
+        {
+          "id": "D9",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed. Live's Tropos gallery had a '360' turn view (4th thumbnail in e70 tropos-ember-desktop-fold). No new page, script or stylesheet references turn-*, and neither the C7 commits nor the brief mention dropping it. The 24 turn files (1.9 MB) still deploy, among 184 unreferenced image files (4.2 MB) left in the tree. Visitors never load them, so the cost is deploy weight plus the owner possibly asking where the 360 view went.",
+          "fix": "Say in the owner's preview note that the Tropos 360 view is gone. If they want it back, add it as the last Tropos gallery figure, with a small pointer-drag handler in site.js over the existing turn-<color>.webp sprites. If not, prune the unreferenced images in one pass."
+        },
+        {
+          "id": "D6",
+          "keep": false,
+          "severity": "low",
+          "reason": "The half-cut caption only happens at a viewport about 890-905 px tall. On a real 1440x900 laptop the browser viewport is about 760-790 px, so the caption sits entirely below the fold, which is normal. At 790 px the proposed `height: min(56.25vw, calc(100svh - 112px))` gives 678 of the picture's 810 px and cuts off the Cores and Mantle's plinth (about 86-90% down the frame), so the fix is unsound. Below 1100 px, the headline above the picture is the coordinator's deliberate C7 choice ('narrow windows keep the headline above the picture'), and home-fold-1024x768 shows a clean layout, not a broken one.",
+          "fix": "None."
+        }
+      ],
+      "checked": "Looked at every desktop slice: home s00–s02; tropos-ember, tropos-fog and tropos-smoke s00–s03; mantle-ember and mantle-acid s00–s03; hemisphere-ember and hemisphere-ice s00–s04; core-ember and core-dust s00–s02; contact s00; notfound s00. Also every *-desk-fold, home-fold-1024x768, 1100x700, 1280x800, 1920x1080 and 768x1024, plus a scaled side-by-side of five full desktop pages. Compared with the live desktop folds and slices in e70 (home, tropos-ember, mantle-ember, core-ember, contact).\n\nRead site.css in full, and the image lists and captions in index.html, tropos/ember, tropos/fog, mantle/ember, core/ember and hemisphere/ice. Read site_next.py in full, plus site_fix.SPEC and site_v2.CHIPS/rc_globe at 07df459ad, and the .coin-dot overrides in live tree4 index.html.\n\nSampled pixels for the live and new dots and for the render colors of the eight Tropos tiles. Zoomed in on the cutaway (desktop and phone files at 367 px), the Fog About pair, the buy box and the bottom edge of the home fold. Read the text files for tropos__fog, hemisphere__ember and index; review-synthesis.txt; the e70 entry notes; and listed which img/rc files no page references.\n\nPassed: the white hero headline is legible at 1100, 1280, 1440 and 1920. Fog and Smoke read clearly in every studio shot, swatch, family tile and close-up. The contact and 404 pages are clean, and the heading and section gaps are consistent.\n\nDisclosure: `git log -S'#C5BC1E' --all` and a follow-on `git grep` at 07df459ad in /home/user/earmilk-site, a blob-less partial clone, triggered on-demand blob fetches from origin before I killed both. No refs or working-tree files changed: git status is clean and HEAD is still 4659115b5. Git also ran a background `gc --auto` repack, which I left alone. Another agent's similar `git log -S` was running at the same time. After that I ran only git commands on blobs I first confirmed were local. Crops I made are in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gatecrops/."
+    },
+    {
+      "key": "phone",
+      "findings": [
+        {
+          "id": "P1",
+          "where": "assets/site.css, phone block (max-width: 760px): .gallery is a flex row with the default align-items: stretch, and every .gallery figure is flex: 0 0 100%. Seen in mantle-ember-phone-fold.png, mantle-acid-phone-fold.png and mantle-*-phone-s00 (all 8 Mantle pages); also Tropos slide 3/3, Hemisphere slides 3/7, 6/7 and 7/7, and hemisphere-ice-phone-s00.",
+          "what": "Every slide takes the height of the tallest slide, and each picture sits at the top of its slide. On every Mantle page the first screen is the 3:2 turntable (390x260, y≈205-465) followed by about 228 px of empty paper. The '1 / 2' count only starts at y≈703, below the 664 px fold. Swiping shows the same gap in three more places. Tropos 3/3 (16:9 bar scene plus 'Shown in Acid.'): about 240-270 px blank. Hemisphere 3/7 (3:2 table): about 228 px. Hemisphere 6/7 and 7/7 (squares): about 97 px. On the seven non-Ember Hemisphere pages, the captioned Ember slides make the row 27 px taller, so a strip of paper also shows under the first picture ('1 / 7' at y≈739 against 713 on Ember). Live opened Mantle on its 4:5 picture (e70 mantle-ember-phone-fold).",
+          "why": "On a phone, one product's first screen looks broken: a picture, then a blank block. That is the 'bad job' look the owner dislikes most. The plan asked for phone pictures that fill their space.",
+          "fix": "In the phone block, frame every slide at 4:5 and center the picture inside it: .gallery figure{position:relative;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:center;background:var(--soft)}. Lay the 'Shown in X.' captions over the bottom of the frame so they stop adding height: .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 16px;background:rgb(244 241 236/.9)}. On Mantle, put the 4:5 mantle-<color>-house picture first on phones: give that figure a class and add .gallery .phone-first{order:-1}. order works there because .g-row is display:contents in that block. All four products would then open on a full 4:5 picture.",
+          "severity": "high"
+        },
+        {
+          "id": "P2",
+          "where": "site_next.py ABOUT['tropos'][1] on tropos/fog.html, and the 'Eight colors' line (site_next.py, section_head 'Eight colors') on index.html and all 32 product pages. The spec rows on the same pages say otherwise: tropos/fog 'Acrylic: Water-clear' and 'Cabinet: Cast acrylic, 0.8 in (20 mm), clear'; core/fog 'Ball: Clear cast acrylic'; mantle/fog 'Plinth: Clear cast acrylic'; hemisphere/* 'Shade: ... its color on the outside, over a clear shell', with the cutaway labeled 'clear shell, tinted outside'.",
+          "what": "The Fog page says 'The cabinet's walls are 0.8 in (20 mm) thick and tinted all the way through, so the white lining shows.' above a spec that calls the cabinet clear. 'All four pieces come in all eight, in the same cast acrylic, tinted through.' is untrue for Fog on all four pieces. It also contradicts the Hemisphere's own spec row and cutaway further down the same page. (This is outside my phone lens; I saw it while reading the pages.)",
+          "why": "Untrue claims that the same page contradicts a scroll later. The owner's rule is no claim that isn't true.",
+          "fix": "Make the Tropos sentence depend on the color. For Fog: 'The cabinet's walls are 0.8 in (20 mm) of water-clear cast acrylic, so the white lining shows.' Reword the Eight colors line to something true of every piece and color, for example 'All four pieces come in all eight, in cast acrylic.'",
+          "severity": "high"
+        },
+        {
+          "id": "P3",
+          "where": "site.js gallery block (adds p.g-count after .gallery); site.css .g-count (13px, muted). tropos-ember/-fog/-smoke-phone-s00, hemisphere-ember/-ice-phone-s00, mantle-*-phone-fold. Compare live e70/slices/tropos-ember-phone-s00.",
+          "what": "Nothing on the first screen says the picture swipes. Each slide is exactly 100% wide, so the next one doesn't peek in. The scrollbar is hidden, and there are no arrows or dots. The only cue is '1 / 3' in 13px gray at y≈703-722, below the 664 px fold. Live showed '1 / 6' with two 44 px arrow buttons and a thumbnail strip right under the picture.",
+          "why": "On phones, the per-color Tropos landscape (the owner's decision), the bar scene and the other six Hemisphere pictures can only be reached by a sideways swipe nobody is told about. This is a step back from live.",
+          "fix": "Let the next picture peek in about 24 px: .gallery figure{flex:0 0 calc(100% - 24px)} and .gallery{gap:4px}. In site.js, divide scrollLeft by the slide spacing (figs[1].offsetLeft - figs[0].offsetLeft) instead of clientWidth. Put the count on the picture: have site.js wrap .gallery and the count in a position:relative div (order:1), then style .g-count{position:absolute;top:12px;right:12px;padding:2px 10px;border-radius:999px;background:rgb(28 26 24/.55);color:#fff}. Optionally add two 44 px prev/next buttons, as live had.",
+          "severity": "medium"
+        },
+        {
+          "id": "P4",
+          "where": "Every content page has <meta name=viewport ... viewport-fit=cover>, but site.css only uses env(safe-area-inset-bottom). .col{width:min(100% - 32px, var(--col))}; .buy{position:sticky;top:88px}. Compare live gate/tree4 index.html .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}.",
+          "what": "On an iPhone turned sideways (844x390, which gets the layout for screens wider than 760 px), viewport-fit=cover lets the page run under the notch. Its 47 px inset hides the first letters of every line that passes it, because text sits only 16 px from the edge, and the logo sits in the rounded corner. Live padded for this. In the same view, the sticky buy box is about 390 px tall and starts 88 px down, so 'Make first contact' (about 375-423 px from the top) stays cut off at the bottom edge. It only comes into view once the gallery column ends, about 1,500 px of scrolling on Hemisphere, and the ask bar is turned off above 760 px.",
+          "why": "A step back from live. Clipped letters look broken, and the only call to action is out of view.",
+          "fix": ".col{width:min(100% - 2 * max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)), var(--col))}, with the same max() in the .ask-bar padding. Add @media (max-height: 560px){.buy{position:static}}.",
+          "severity": "medium"
+        },
+        {
+          "id": "P5",
+          "where": "index.html p.hero-cap > span.names-tall; site.css .hero-cap{font-size:var(--t6)} (13px). home-phone-s00 y≈835-870: 'Tropos in Acid · Hemisphere in Ember and Acid · Core in' / 'Ember · Mantle in Ember'.",
+          "what": "Under the phone hero, the only links to each piece are single color words in 13px. Each tap area is about 27-40 x 19 px, and the 'Ember' and 'Acid' in 'Ember and Acid' are about 28 px apart. 'Core in' ends line 1 and its 'Ember' starts line 2, so line 2 reads 'Ember · Mantle in Ember'. Live had four separate links spaced 48 px apart under the phone hero (e70 home-phone-fold).",
+          "why": "Hard to hit with a thumb, and a step back from live on the home page's first scroll.",
+          "fix": "In the generator's tall names, make each product-color pair one link: 'Tropos in Acid · Hemisphere in Ember · Hemisphere in Acid · Core in Ember · Mantle in Ember', with the whole phrase inside the <a>. Keep each pair on one line with .hero-cap .hn{white-space:nowrap}, and in the phone block set .hero-cap{font-size:15px;line-height:2}. Each target is then about 30 px tall and 100-160 px wide.",
+          "severity": "medium"
+        },
+        {
+          "id": "P6",
+          "where": "site.css .foot-links{gap:4px 20px} and body.has-bar .site-foot{padding-bottom:calc(96px + env(...))}; site.js toggles has-bar. Every *-phone-s02, contact-phone-full, notfound-phone-full.",
+          "what": "'Tropos Mantle Hemisphere Core' fill the first row and 'Contact' drops alone to a second row on every page. Product pages also end with 96 px of blank paper under the copyright line (40 px on home). That space is held for the ask bar, but site.js hides the bar whenever #write is on screen, and #write is always on screen once the footer shows, so the space is never used.",
+          "why": "Every page ends on a wrap that looks accidental and an empty band.",
+          "fix": "In the phone block set .foot-links{gap:4px 12px}: the five names (about 290 px plus 48 px of gaps) fit on one row from 375 px up. Delete the body.has-bar .site-foot rule and the has-bar toggle in site.js.",
+          "severity": "low"
+        },
+        {
+          "id": "P7",
+          "where": "site.css .btn-line:hover{background:var(--ink);color:var(--paper)}, .btn:hover, .tile:hover, .swatches a:hover, .foot-links a:hover. home-phone-fold 'See the colors'.",
+          "what": "On touch screens, :hover stays on after a tap. Tapping 'See the colors' jumps to #colors; when the visitor scrolls back up, the outline button is still filled black until they tap somewhere else.",
+          "why": "The hero button looks like it changed state for no reason.",
+          "fix": "Wrap the hover rules in @media (hover: hover) { ... }.",
+          "severity": "low"
+        },
+        {
+          "id": "P8",
+          "where": ".ask-note and .line in the buy box: tropos-fog-phone-s00 ('...with Tropos in Fog filled' / 'in.'), core-ember and core-dust-phone-s00 ('filled' / 'in.'), mantle-acid-phone-s00 (the note and 'A belt-drive turntable with its phono stage built' / 'in.'), mantle-ember-phone-s00 ('built' / 'in.').",
+          "what": "Under the main button and in the product line, the text often wraps with one word alone on the last line.",
+          "why": "Polish: the type looks unset.",
+          "fix": "Add text-wrap: pretty to .line and .ask-note. Also use the review's shorter note, 'Opens an email with Tropos in Fog filled in.', which fits on one line at 390 px even for 'Hemisphere in Poison'.",
+          "severity": "low"
+        },
+        {
+          "id": "P9",
+          "where": "site.css .crumbs li{display:flex;align-items:center;min-height:44px}; the breadcrumb on all 32 product pages (tropos-ember-phone-s00, y≈72-95).",
+          "what": "The 44 px height is on the li. The link inside is a centered flex item, so the tappable 'Home' and 'Tropos' areas are only about 19 px tall at 13px.",
+          "why": "The rule is meant to give a 44 px tap target, but the links don't get it.",
+          "fix": ".crumbs a{display:inline-flex;align-items:center;min-height:44px}",
+          "severity": "low"
+        },
+        {
+          "id": "P10",
+          "where": "site.css .dots{display:flex;flex-wrap:wrap;margin:-4px 0 0 -9px} and .dots a{width:44px}; the buy box on all 32 product pages.",
+          "what": "The eight 44 px color dots need 352 px. The row has exactly 352 px at a 375 px screen and 337 px at 360 px, a common Android width, so there Smoke drops alone to a second row. (The coordinator's sweep started at 390 px.)",
+          "why": "A lone dot on its own row looks broken on smaller phones.",
+          "fix": ".dots{display:grid;grid-template-columns:repeat(8,minmax(0,44px))} with .dots a{width:auto;height:44px}. At 360 px each cell is 42 px and still holds the 26 px dot.",
+          "severity": "low"
+        },
+        {
+          "id": "P11",
+          "where": "home-fold-1024x768.png; site.css @media (min-width: 1100px) (the overlay hero).",
+          "what": "From 761 to 1099 px the headline sits above a 16:9 picture that starts at y≈424. At 1024x768 the first screen cuts the room through the Tropos woofers, so the turntable and Cores are below the fold. At 1100x700 the overlay shows the whole room. The 768x1024 fold is fine.",
+          "why": "A landscape iPad opens on half the room.",
+          "fix": "Start the overlay at 1000 px. At 1024 its text block ends about 173 px down. The horn tops sit about 155 px down, but at x≈205-328 and 696-819, clear of the centered buttons at x≈356-668. Alternatively, keep the stacked layout and cut .hero-text padding-top and the .hero-pic margin between 761 and 1099 px.",
+          "severity": "low"
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "P1",
+          "keep": true,
+          "severity": "high",
+          "reason": "Confirmed. mantle-ember-phone-fold.png and mantle-acid-phone-s00 show the 390x260 deck, then about 228 px of empty paper. '1 / 2' sits at y≈713, below the 664 px fold. All 8 mantle/*.html have the same gallery: the 3:2 mantle-<c>.webp, then the 4:5 mantle-<c>-house.webp. In the ≤760 px block, .gallery is a stretched flex row with figures at flex:0 0 100%, so every slide takes the 487.5 px height of the tall one. The same math from the markup gives 241-268 px of paper under Tropos 3/3, 228 px under Hemisphere 3/7 and 97 px under the squares. hemisphere-ice-phone-s00 shows '1 / 7' at y≈739 against 713 on Ember, because of the captioned slides. Live opened Mantle on a 4:5 picture (e70 mantle-ember-phone-fold). The generator puts Mantle's wide picture first on purpose ('the deck large on the first screen'), which only works on desktop. A phone-only reorder keeps that.",
+          "fix": "In the ≤760 px block, frame every slide at 4:5 with the picture centered: .gallery figure{position:relative;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:center;background:var(--soft)}. Lay the 'Shown in X.' captions over the bottom of the frame so they stop adding height: .gallery figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:8px 16px;background:rgb(244 241 236 / .9)}. Have the generator add a class (e.g. phone-first) to Mantle's 4:5 house figure, and in the same block add .gallery .phone-first{order:-1}. order works there because .g-row is display:contents. Desktop order stays as it is."
+        },
+        {
+          "id": "P2",
+          "keep": true,
+          "severity": "high",
+          "reason": "Confirmed in e72/text/tropos__fog.html.txt. The About says 'The cabinet's walls are 0.8 in (20 mm) thick and tinted all the way through', but the spec rows on the same page read 'Acrylic: Water-clear' and 'Cabinet: Cast acrylic, 0.8 in (20 mm), clear'. README line 1503: 'Fog is water-clear'. The 'Eight colors' lead (site_next.py line 246) says 'All four pieces come in all eight, in the same cast acrylic, tinted through.' It appears on index.html and all 32 product pages. It is false for Fog (core/fog 'Ball: Clear cast acrylic', mantle/fog 'Plinth: Clear cast acrylic'). It is also false for every Hemisphere color: the spec row says 'its color on the outside, over a clear shell', and the cutaway on the same page is labeled 'clear shell, tinted outside'. This is not the owner's About EARF text. The exemption for the About drafts still asks for untrue claims to be reported.",
+          "fix": "Pass ABOUT['tropos'] through the same {tinted|clear} switch that fill() already applies to Fog's spec rows. tropos/fog would then read: 'The cabinet's walls are 0.8 in (20 mm) of water-clear cast acrylic, so the white lining shows.' Change the Eight colors lead to a line that is true of every piece and color, e.g. 'All four pieces come in all eight, in cast acrylic.'"
+        },
+        {
+          "id": "P3",
+          "keep": true,
+          "severity": "medium",
+          "reason": "Confirmed. In the phone block, slides are flex:0 0 100%, both scrollbar styles are hidden, and the gallery markup has no buttons or dots. The only cue is the 13 px muted '1 / 3' that site.js inserts after .gallery. In tropos-fog-phone-s00 it sits at y≈713, below the 664 px fold, and none of the fold shots show anything that says the picture swipes. On Tropos the per-color landscape (the owner's decision) is slide 2, so on a phone the only way to it is a swipe nobody is told about. Live (e70 tropos-ember-phone-s00) showed '1 / 6', two arrow buttons and a thumbnail strip under the picture. The review's QW4 also asked for the counter in the picture's corner.",
+          "fix": "Let the next slide peek in: in the phone block set .gallery{gap:4px} and .gallery figure{flex:0 0 calc(100% - 24px)}. In site.js, compute the index from the slide spacing, Math.abs(figs[1].offsetLeft - figs[0].offsetLeft), instead of clientWidth. The abs() keeps the count right if Mantle's figures are reordered (P1). Put the count on the picture: emit (or have site.js add) a position:relative wrapper around .gallery and the count, with order:1 on phones. Then style .g-count{position:absolute;top:12px;right:12px;margin:0;width:auto;padding:2px 10px;border-radius:999px;background:rgb(28 26 24 / .55);color:#fff}."
+        },
+        {
+          "id": "P4",
+          "keep": true,
+          "severity": "medium",
+          "reason": "Confirmed in the files. All 35 content pages set viewport-fit=cover. The new site.css uses only env(safe-area-inset-bottom). Live (tree4 index.html) padded with max(16px, env(safe-area-inset-left/right)). A notched iPhone turned sideways (812-932 px wide) gets the >760 px layout. There .col leaves 16 px at each edge, so the logo, crumbs and every text line run under the roughly 47 px safe-area inset. Same view: the ≤960 px block makes the buy column 300 px, which wraps the dots to two rows. That makes the buy box about 450 px tall, with the button about 355 px below its top. While the box is stuck at top:88px, the button sits at y≈443-491, below a viewport of 390 px or less, until the gallery column ends. The ask bar is display:none above 760 px. I estimate the box taller than the finding does, but the conclusion holds.",
+          "fix": "Set .col{width:min(100% - 2 * max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)), var(--col))}, which covers the header, crumbs, product layout, sections and footer. Add @media (max-height: 560px){.buy{position:static}} so the button scrolls into view normally on short screens. The .ask-bar change isn't needed: the bar is hidden above 760 px, which is where every notched phone lands when turned sideways."
+        },
+        {
+          "id": "P5",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed in home-phone-s00 (y≈843-863). Only the color words are links, set in 13 px with about 19 px line boxes. 'Core in' ends line 1 and its 'Ember' starts line 2, because .hn has no nowrap. Live had four phrase links 48 px apart (e70 home-phone-fold). Two points lower the severity. The review asked to replace live's 2 x 2 grid of names, and the large family tiles directly below already link each piece, so this is polish, not medium. Also, the suggested 15 px would add a seventh type size to the six-size scale the plan set.",
+          "fix": "In the generator's tall names, make each 'Product in Color' phrase the link ('Tropos in Acid', 'Core in Ember', 'Mantle in Ember'). Split the Hemisphere pair into two phrase links, or link the whole 'Hemisphere in Ember and Acid' phrase to the Ember page. Add .hero-cap .hn{white-space:nowrap} so a phrase never splits across lines. In the phone block, set .hero-cap{line-height:2} and keep --t6 (or use --t5), so each link is about 26 px tall."
+        },
+        {
+          "id": "P6",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed in tropos-ember-phone-s02 and home-phone-s02: 'Contact' wraps alone. The five names measure about 290 px, and with 20 px gaps they need 370 px against 358 px available. Product pages end with about 96 px of paper under the copyright line (the body.has-bar rule). Home ends with 40 px because it has no ask bar. #write is the section directly above the footer, only the 88 px section gap away. So whenever any of the footer is on screen, #write is too, and site.js keeps the bar off. The reserved space is never used.",
+          "fix": "In the phone block, set .foot-links{justify-content:space-between;column-gap:8px}. The five names then sit evenly on one row from 360 px up; a plain 12 px gap only fits from 375 px. Delete the body.has-bar .site-foot rule and the has-bar toggle in site.js."
+        },
+        {
+          "id": "P7",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed in site.css. .btn-line:hover (fills with ink), .btn:hover, .nav a:hover, .tile:hover, .swatches a:hover and .foot-links a:hover have no hover-capability guard. iOS Safari and Chrome on Android keep :hover on the last element tapped. 'See the colors' links to #colors on the same page, so the visitor stays on the page and the button stays filled black until they tap somewhere else. Small, and a two-line fix.",
+          "fix": "Wrap all the :hover rules, including the ≥1100 px hero button hovers, in @media (hover: hover) { ... }."
+        },
+        {
+          "id": "P8",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed. mantle-acid-phone-s00 ends lines on 'built' / 'in.' and 'filled' / 'in.'; tropos-fog-phone-s00 and core-ember-phone-s00 end on 'filled' / 'in.'. The review's QW6 wording was 'Opens an email with Tropos in Ember filled in.' At 13 px, 'Opens an email with Hemisphere in Poison filled in.' is about 315 px, so it fits the 358 px line.",
+          "fix": "Add text-wrap:pretty to .line and .ask-note; browsers that don't support it ignore it. Optionally use the review's shorter note, 'Opens an email with Tropos in Fog filled in.'. The address is already set large in the Write to us block."
+        },
+        {
+          "id": "P9",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed in site.css. min-height:44px is on .crumbs li, and the li centers its child. The <a> stays at its line box, 13 px × 1.45 ≈ 19 px tall. A tap above or below the text lands on the li, not the link.",
+          "fix": ".crumbs a{display:inline-flex;align-items:center;min-height:44px}"
+        },
+        {
+          "id": "P10",
+          "keep": true,
+          "severity": "medium",
+          "reason": "Confirmed from the CSS, and it reaches further than the finding says. .dots needs 8 × 44 = 352 px and gets the buy-body width plus its 9 px negative margin. At 375 px that is exactly 352; at 360 it is 337, so Smoke wraps alone. The ≤960 px block also sets the buy column to 300 px, so at every width from 761 to 960 px the row is 309 px and Smoke drops alone. That covers iPads in portrait (768-834) and every notched iPhone turned sideways (812-932). The 390 px phone shots and 1440 px desk shots can't show it, and the coordinator's sweep only checked for sideways scroll and broken images.",
+          "fix": "Set .dots{display:grid;grid-template-columns:repeat(8,minmax(0,44px))} and .dots a{width:auto}. The eight cells then shrink to fit (42 px at 360, 38.6 px at 300) and still hold the 26 px dot. Optionally also widen the ≤960 px buy column from 300 px to 344 px to keep full 44 px cells there."
+        },
+        {
+          "id": "P11",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed in home-fold-1024x768.png. The stacked hero puts the picture at y≈424, so the first screen cuts through the Tropos woofers, and the bar, turntable and Cores fall below the fold. home-fold-1100x700.png shows the whole room under the overlay. I checked the overlay at 1000 px. The clamps are at their minimums there (48 px headline, 16 px lead), so the text block ends about 172 px down. The horn tops sit about 152 px down, at x≈200-320 and 680-800, clear of the centered buttons at x≈344-656. The headline and lead end above 152 px.",
+          "fix": "Change the overlay hero's @media (min-width: 1100px) to (min-width: 1000px), then check 1000x700 and 1024x768 screenshots."
+        }
+      ],
+      "checked": "Screenshots of the new site at phone width (390 px), read as images: the phone folds of home, tropos-ember, mantle-ember, mantle-acid, hemisphere-ember and contact, plus the contact and notfound full pages. The first screens of tropos-fog, tropos-smoke, hemisphere-ice, core-ember and core-dust were read from their s00 slices. All 31 *-phone-sNN slices: home s00-s02, tropos-ember/fog/smoke s00-s02, mantle-ember s00-s02, mantle-acid s00-s02, hemisphere-ember s00-s02, hemisphere-ice s00-s02, core-ember s00-s02, core-dust s00-s02, contact s00, notfound s00 (as the full page). Home folds at 768x1024 and 1024x768, with 1100x700 as a reference. I made enlarged crops of the phone hero caption, the breadcrumb and the Mantle and Hemisphere eight-color grids.\n\nLive, for comparison: e70 phone folds of home, mantle-ember and tropos-ember, and the live home-phone-s00/s01 and tropos-ember-phone-s00/s01 slices.\n\nCode: tree5 assets/site.css and assets/site.js in full; index.html and tropos/ember.html in full. The gallery and About picture markup of tropos/ember, mantle/ember, mantle/acid, hemisphere/ember, hemisphere/ice, core/ember and core/dust. The viewport meta and safe-area use, compared with live gate/tree4 index.html. Visible text of the hemisphere, core and mantle Ember pages, and the material rows of the four Fog pages and tropos/smoke. Image sizes and previews of mantle-ember-house, hemisphere-ember-rim and home-bar-tall-1200.\n\nContext: the coordinator's capture and slice scripts (cap2.js, slice.py); site_next.py lines 1-120 at 07df459ad (PRODUCTS, ABOUT, HERO_NAMES) and grep of site_v2.py, site_fix.py and web.py for the shade and cabinet wording; e70 review-synthesis.txt and the coordinator entries (plan, go, review, about).\n\nNot done: I did not run a browser. The menu's open state, the ask bar in view, iPhone landscape and 360 px widths were judged from the CSS and JS, not seen. I made enlarged crops only, in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e72p/. Nothing in the site trees or the repository was changed."
+    },
+    {
+      "key": "copy",
+      "findings": [
+        {
+          "id": "eight-colors-tinted-through",
+          "where": "The 'Eight colors' lead line on 33 pages: site/index.html and every site/<product>/<color>.html. Generator: site_next.py line 246, in colors(). Slices: hemisphere-ice-desk-s02 (the line sits directly under the cutaway, whose picture label reads 'clear shell, tinted outside'), tropos-fog-desk-s01, core-ember-desk-s01, home-desk-s01.",
+          "what": "'All four pieces come in all eight, in the same cast acrylic, tinted through.' is false for Hemisphere and for Fog. The Hemisphere spec on the same page says 'Shade: Cast acrylic in three layers: its color on the outside, over a clear shell and an opal diffuser within'. The sources agree: site_v2 LIGHTS_WORDS has 'the clear shell and the tinted outer layer', and the README has 'Hemisphere's shade with its color outside, over clear'. Fog is water-clear, and every Fog page's spec says so ('Cabinet: Cast acrylic, 0.8 in (20 mm), clear'; 'Clear cast acrylic' for Mantle's plinth and Core's ball). Mantle's base is also smoked acrylic in every color.",
+          "why": "It is an untrue claim on 33 pages. On the same screen, the page's own labeled cutaway and spec rows contradict it. The wording came from the design review's quick win 2, written before anyone checked how the shade is made. The owner's rule is no claim that isn't true.",
+          "fix": "In colors(), change the lead to 'All four pieces come in all eight, in the same cast acrylic.' That is true for every product and color. The per-product spec rows already say 'tinted through' or 'in its color', with the generator's {..|..} switch handling Fog, so the material point stays where it is accurate.",
+          "severity": "high"
+        },
+        {
+          "id": "about-tropos-fog-smoke",
+          "where": "About Tropos, second sentence, on all 8 site/tropos/<color>.html (site_next.py line 45, ABOUT['tropos']). Also the first gallery picture's alt (line 316). Slices: tropos-fog-desk-s01 (the sentence and the spec rows 'Water-clear' / 'Cast acrylic, 0.8 in (20 mm), clear' on one screen); tropos-smoke-desk-s00 and img/rc/black-tall.webp.",
+          "what": "'The cabinet's walls are 0.8 in (20 mm) thick and tinted all the way through, so the white lining shows.' is the same on every color page. On tropos/fog.html it contradicts the spec right below it, which says clear. On tropos/smoke.html the smoked cabinet in black-tall.webp reads solid black and no white lining shows. The fixed alt text ('...and the lining showing through the walls') is wrong on that page too. The 'so' is also a false cause: the lining shows because the acrylic is translucent, not because the tint goes all the way through. And the clause restates what the first gallery picture plainly shows; its alt says exactly that.",
+          "why": "It is untrue on 2 of the 8 Tropos pages, and on Fog the contradiction is visible on the same screen. It also breaks the owner's copy rule.",
+          "fix": "Run the ABOUT strings through the same Fog switch that spec() uses (fill()'s re.sub on {a|b}, choosing b when k == 'ice'). Then write: 'The cabinet&rsquo;s walls are 0.8 in (20 mm) of cast acrylic, {tinted all the way through|water-clear}.' and drop the lining clause. Make the 'off' view's alt depend on the color, leaving out 'and the lining showing through the walls' when k == 'black'.",
+          "severity": "high"
+        },
+        {
+          "id": "mail-bodies",
+          "where": "site/contact.html, the 'Write about' links (site_next.py lines 415 and 422). The 'Make first contact' button, phone ask bar and Write to us address on all 32 product pages (ask_href, line 159). Slice: contact-desk-s00.",
+          "what": "All three Contact links fill in 'Product: / Color: / Quantity: / Country:', including Press, where a writer has no quantity or destination country. The Trade link leaves out the studio or shop, which the page's own 'Tell us' list asks trade to give. The product email body is 'Tropos in Ember. Quantity: ' followed by a new line and 'Country: ', so the Quantity prompt runs on after the product name. Tropos is sold in pairs, so 'Quantity' is unclear: speakers or pairs? The heading 'Write about' over 'A quote / Trade and dealers / Press' reads as 'Write about press'. A smaller point: 'Designers, dealers and press: the same address.' is a fragment.",
+          "why": "These emails are the site's only call to action, and two of the three Contact emails ask for the wrong information.",
+          "fix": "Press body: 'Publication: \\nDeadline: '. Trade body: 'Studio or shop: \\nProduct: \\nColor: \\nQuantity: \\nCountry: '. In ask_href, use f'{t}\\n' + ('Pairs' if p['route']=='tropos' else 'Quantity') + ': \\nCountry: '. RFC 6068 asks for %0D%0A line breaks; optional, since most mail apps accept %0A. Retitle the column 'Email us' with the links 'Ask for a quote', 'Trade and dealers' and 'Press inquiries' (American 'inquiries', per the README's rule). Change the fragment to 'Designers, dealers and press can use the same address.'",
+          "severity": "medium"
+        },
+        {
+          "id": "hemisphere-dims-promise",
+          "where": "About Hemisphere, second sentence, on all 8 site/hemisphere/<color>.html (site_next.py line 50). Slice: hemisphere-ice-desk-s02.",
+          "what": "'It dims on a standard phase-cut dimmer, leading or trailing edge.' The spec says only 'Dimming: Phase-cut (leading or trailing edge)'. The word 'standard' was added, and the sentence states as fact that it works with other makers' dimmers, which only testing a built lamp can show. Core's About already uses the honest form: 'designed to meet IP44'.",
+          "why": "It promises something that isn't earned yet. LED and dimmer pairings often flicker, so this is exactly the kind of claim the owner's honesty rule is about.",
+          "fix": "'It's designed to dim on phase-cut dimmers, leading or trailing edge.' (no 'standard').",
+          "severity": "medium"
+        },
+        {
+          "id": "home-says-it-three-times",
+          "where": "site/index.html: the Eight colors lead, then About EARF, then the Write to us lead. Slices: home-desk-s01 and s02.",
+          "what": "Read top to bottom, the home page says 'tinted through' twice, 'all eight' / 'the same eight colors' twice, and 'made to order' twice in a row. The owner's paragraph ends '...and is made to order.' and the very next line starts 'Everything is made to order, so we quote...'.",
+          "why": "The repetition shows on the page that has to carry the editorial voice, right after the owner's own words.",
+          "fix": "Leave the owner's text as it is and change the generator's lines. Give colors() and enquiry() an optional lead parameter. On the home page only, drop the Eight colors lead (the heading, the color names and the owner's paragraph already say it), and start the home's Write to us lead with 'We quote each piece instead of listing prices.' Keep WRITE_LINE on every other page.",
+          "severity": "medium"
+        },
+        {
+          "id": "mantle-about-plain",
+          "where": "About Mantle, both sentences, on all 8 site/mantle/<color>.html (site_next.py lines 47-48). Slice: mantle-acid-desk-s01.",
+          "what": "In '...Rega's RB330 arm carries an Ortofon 2M Black, fitted.', the word 'cartridge' never appears and 'fitted' dangles at the end. 'It plays at 33 and 45, picked by a button on the Neo PSU, and the dust cover comes with it.' leaves out 'rpm', uses 'Neo PSU' without explaining it, and joins three unrelated facts. The spec's 'Speeds' row also uses 'the Neo PSU' before the 'Power' row introduces 'Rega's Neo PSU'.",
+          "why": "The owner wants plain American English, and this is front-of-page copy the owner is about to review.",
+          "fix": "'Rega's 24 V motor sits under the plinth, and Rega's RB330 tonearm comes fitted with an Ortofon 2M Black cartridge.' Then: 'A button on Rega's Neo power supply switches it between 33 and 45 rpm. The dust cover is included.' In the spec's Speeds row: 'by a button on Rega's Neo PSU'.",
+          "severity": "medium"
+        },
+        {
+          "id": "typography-units-widows",
+          "where": "tropos-ember-phone-s00: About Tropos breaks '(10' / 'mm)' across lines. mantle-acid-desk-s00: the line ends '...built' / 'in.' and the ask-note '...filled' / 'in.'. core-ember-desk-s00: the ask-note ends 'filled' / 'in.'. Hemisphere spec row 'Canopy' (site_fix.py line 570). Ask-note in site_next.py line 395.",
+          "what": "Numbers and units split across lines on phones because the strings use ordinary spaces. One-word last lines appear on the first screen at 1440 px. The ask-note repeats the address, which quick win 6 had dropped ('Opens an email with Tropos in Ember filled in.'), and that causes the wrap. The Canopy row '5.9 in across, 2.0 in deep (150 x 50 mm)' breaks the inches-first, mm-in-brackets pattern every other row follows.",
+          "why": "It's polish, but the owner would see it on the first screen of every Mantle page.",
+          "fix": "In the generator, run one pass over all visible strings: re.sub(r'(\\d) (in|mm|ft|m|lb|kg|W|V|Hz|kHz|dB|lm|lux|K|Wh|rpm)\\b', r'\\1&nbsp;\\2', s). Add text-wrap: pretty to .line, .ask-note, .lead and .about-text p in site.css. As a fallback, put &nbsp; before the last word of the line and the ask-note. Ask-note: 'Opens an email with {name} in {color} filled in.' Canopy: '5.9 in (150 mm) across, 2.0 in (50 mm) deep'.",
+          "severity": "low"
+        },
+        {
+          "id": "404-no-render-note",
+          "where": "site/404.html (site_next.py not_found(), line 436). Slice: notfound-desk-s00.",
+          "what": "The 404 page shows the four product renders under 'The family'. It is the only page with product pictures that lacks 'Pictures are renders. Nothing is built yet.'",
+          "why": "The site promises to say on every picture page that the pictures are renders.",
+          "fix": "In not_found(), add RENDER_NOTE to the lead, or add <p class=\"col render-note\">{RENDER_NOTE}</p> after self.family('red').",
+          "severity": "low"
+        },
+        {
+          "id": "kicker-line-repeat",
+          "where": "Buy box on site/tropos/* and site/mantle/* (PRODUCTS, site_next.py lines 32 and 34). Slices: tropos-ember-desk-s00, mantle-acid-desk-s00.",
+          "what": "The kicker 'Horn speaker' is followed by the line 'A powered horn speaker, sold in pairs.' The kicker 'Turntable' is followed by 'A belt-drive turntable with its phono stage built in.' Each line repeats the noun from the kicker about 200 px above, and that noun is the one thing the picture beside it plainly shows. Core's line already has the cleaner pattern: 'Cordless, with about five hours a charge.'",
+          "why": "The owner's copy rule, and the four product lines are inconsistent with each other.",
+          "fix": "Tropos: 'Powered, and sold in pairs.' Mantle: 'Belt drive, with its phono stage built in.' This also fixes the Mantle one-word last line.",
+          "severity": "low"
+        },
+        {
+          "id": "share-meta-stale",
+          "where": "site/contact.html: meta description, og:description and twitter:description. site/index.html: og:image:alt and description. Both are copied from the old pages' heads in site_next.py (contact() line 416, home() line 289).",
+          "what": "Contact's share text still has the old wording: 'Write to us: hello@earf.world. Everything is made to order, so we quote rather than list.' The visible line was changed in this commit to '...so we quote each piece instead of listing prices.', and 'quote rather than list' is unclear. The home page's og:image:alt is empty, while the same og-home.jpg (eight Tropos) has 'Tropos in eight colors' on Contact. The home description says 'In development at EARF.' on EARF's own site.",
+          "why": "Share previews show text the visible page no longer uses.",
+          "fix": "Pass explicit strings instead of the copied heads. Contact description: 'Write to us at hello@earf.world. Everything is made to order, so we quote each piece instead of listing prices.' Home og:image:alt: 'Tropos in all eight colors'. Home description: '...in eight colors. In development. Made to order.'",
+          "severity": "low"
+        },
+        {
+          "id": "spec-wording-deferred",
+          "where": "Core spec (site_fix.py SPEC['orb'], lines 575 and 584). What comes with each piece, across all four products (lines 555, 582, 591 and Hemisphere's Cord row). Slice: core-ember-desk-s01.",
+          "what": "The design review set aside one item for 'the spec restyle', and this rebuild is that restyle, but it is unchanged. 'Base: Its own color, satin' reads as a different color, but it means the lamp's color (site_v2 fee3b161; the picture's alt says 'its satin base of the same color'). The row is labeled 'Cleaning' under the heading 'Balls, rating and care', while Tropos, Mantle and Hemisphere label it 'Care'. What comes with each piece is filed four ways: Tropos 'With a pair' under Sound and connections, Mantle 'Cover: Included: ...' under Materials, Hemisphere 'Cord ... 10 ft (3 m) supplied' under Size and hanging, and Core its own 'In the box' group.",
+          "why": "The same thing is named two ways, and the review asked for it to be fixed in this pass.",
+          "fix": "'Base: In the ball's color, satin'. Rename Core's row 'Care'. Give every product an 'In the box' group built only from rows already in the spec: Tropos, two power cords and the 16 ft (5 m) link cable; Mantle, the dust cover (and the two power supplies, once checked against the parts list); Hemisphere, 10 ft (3 m) of cord and the canopy. Optionally rename the 'Balls' row 'Spare balls'.",
+          "severity": "low"
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "eight-colors-tinted-through",
+          "keep": true,
+          "severity": "high",
+          "reason": "Confirmed. colors() (site_next.py:246) prints 'All four pieces come in all eight, in the same cast acrylic, tinted through.' on 33 pages: grep finds index.html and all 32 product pages. It is false for Hemisphere. The spec row says 'its color on the outside, over a clear shell', and the README says 'Hemisphere's shade with its color outside, over clear'. On hemisphere-ice-desk-s02 the cutaway label 'clear shell, tinted outside' sits in the same slice, about 500 px above the line. It is also false for Fog. tropos-fog-desk-s01 shows the line and the rows 'Acrylic: Water-clear' and 'Cabinet: ... clear' in one slice. The wording came from review QW2.",
+          "fix": "In colors(), change the lead to 'All four pieces come in all eight, in the same cast acrylic.' (or simply 'All four pieces come in all eight.'). The per-product spec rows already state the tint, and the {..|..} switch handles Fog."
+        },
+        {
+          "id": "about-tropos-fog-smoke",
+          "keep": true,
+          "severity": "high",
+          "reason": "Confirmed. ABOUT['tropos'][1] (site_next.py:45) is the same on all 8 Tropos pages. On tropos/fog.html it says 'tinted all the way through', but the spec rows below say 'Water-clear' and 'Cast acrylic, 0.8 in (20 mm), clear' (tropos-fog-desk-s01). On tropos/smoke.html the first picture, black-tall.webp, shows a near-black cabinet with no white lining visible. So 'so the white lining shows' doesn't hold there, and neither does the shared alt '...and the lining showing through the walls' (line 316; live already used this alt). The copy-rule point is weak: the About text sits beside the horn-back and amp pictures, not the gallery shot. Because ABOUT is shared by all eight colors, the owner's review of the draft on one color will not catch this.",
+          "fix": "Move fill()'s {a|b} regex out of spec() into a helper and run the ABOUT strings through it in product(): '...0.8 in (20 mm) thick and {tinted all the way through|water-clear}'. Then either drop the lining clause or leave it off for k == 'black', and in views() drop 'and the lining showing through the walls' from the first picture's alt when k == 'black'."
+        },
+        {
+          "id": "home-says-it-three-times",
+          "keep": true,
+          "severity": "medium",
+          "reason": "Confirmed on home-desk-s01. The Eight colors lead ('all eight ... tinted through') is followed by the owner's paragraph ('tinted all the way through ... Every piece comes in the same eight colors and is made to order.'). The Write to us lead then opens with 'Everything is made to order...', so 'made to order' appears twice in a row right after the owner's words. The owner's text is fixed, so the two generator lines are where to fix it. section_head() already renders nothing for an empty lead, so the change is small.",
+          "fix": "Add a lead parameter to colors() and enquiry(). On the home page only, pass an empty lead to colors() and give enquiry() 'We quote each piece instead of listing prices. Designers, dealers and press: the same address.'; keep WRITE_LINE and the colors lead on every other page."
+        },
+        {
+          "id": "mail-bodies",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed in the built HTML. All three Contact links send 'Product:/Color:/Quantity:/Country:', Press included. Trade has no 'studio or shop' line, though the Tell us list asks trade for it. Every product button sends 'Tropos in Ember. Quantity: ', so Quantity sits on the product's line, and for a speaker sold in pairs it doesn't say whether it counts speakers or pairs. Two caveats: review QW6 itself asked for the same four lines on all three links, and nothing is broken. This is polish on the only call to action. Retitling the heading and fixing the fragment are matters of taste, and %0A line breaks work in mainstream mail apps.",
+          "fix": "In contact(), give Press the body 'Publication: \\nDeadline: ' and Trade 'Studio or shop: \\nProduct: \\nColor: \\nQuantity: \\nCountry: '. In ask_href, put the product on its own line and ask for 'Pairs' on Tropos: f'{t}\\n' + ('Pairs' if p['route'] == 'tropos' else 'Quantity') + ': \\nCountry: '."
+        },
+        {
+          "id": "hemisphere-dims-promise",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed on all 8 Hemisphere pages (site_next.py:50). The spec row says only 'Phase-cut (leading or trailing edge)', and the companion design notes pick a phase-cut driver, so 'phase-cut' is grounded. 'Standard' adds a promise that it works with ordinary dimmers. LED and dimmer pairings vary, which is why makers publish compatibility lists, and only a built lamp can be tested. Core's About already uses the honest 'designed to'. It is one word, but it falls under the owner's 'no claim that isn't true yet' rule.",
+          "fix": "Change the sentence to 'It's designed to dim on phase-cut dimmers, leading or trailing edge.'"
+        },
+        {
+          "id": "typography-units-widows",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed. On tropos-ember-phone-s00, About Tropos breaks '(10' / 'mm)'. On mantle-acid-desk-s00, both the line and the ask-note end with 'in.' alone on the last line, and core-ember-desk-s00's ask-note does the same. The product pages contain no &nbsp; and site.css has no text-wrap rule. The Canopy row (site_fix.py:570) is the only row that groups the millimeters at the end. The address in the ask-note is a useful fallback to copy when mailto doesn't open, so dropping it shouldn't be required.",
+          "fix": "In site_next.py, run the visible text strings (PRODUCTS size and line, ABOUT, spec values; not the whole page, which holds SVG paths) through re.sub(r'(\\d) (in|mm|ft|m|lb|kg|W|V|Hz|kHz|dB|lm|lux|K|Wh|rpm)\\b', r'\\1&nbsp;\\2', s). Add text-wrap: pretty to .line, .ask-note, .lead and .about-text p in site_next.css, with &nbsp; before the last word of the line and ask-note as a fallback. Change Canopy to '5.9 in (150 mm) across, 2.0 in (50 mm) deep'."
+        },
+        {
+          "id": "share-meta-stale",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed. contact.html's description, og:description and twitter:description still read '...so we quote rather than list.', copied from the old head through self.heads (live has the same text). This commit changed the visible line to '...so we quote each piece instead of listing prices.', so the page and its share text now disagree. index.html has an empty og:image:alt, though og-home.jpg plainly shows eight Tropos (live had no alt tag at all). This only shows in link previews while the site is unlisted. 'In development at EARF' is redundant but not wrong.",
+          "fix": "In contact(), pass an explicit description: 'Write to us at hello@earf.world. Everything is made to order, so we quote each piece instead of listing prices.' In home(), use the alt 'Tropos in all eight colors' when the old head's alt is empty."
+        },
+        {
+          "id": "404-no-render-note",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed. 404.html (notfound-desk-s00) shows the four product renders under 'The family' with no render note. grep finds the note only on index.html and the 32 product pages, and Contact has no pictures, so the 404 is the only page with pictures that lacks it. Few visitors see a 404, but the 'renders, nothing built' line should go wherever the pictures go.",
+          "fix": "In not_found(), add RENDER_NOTE to the lead, or add <p class=\"col render-note\">{RENDER_NOTE}</p> after self.family('red')."
+        },
+        {
+          "id": "spec-wording-deferred",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed in SPEC (site_fix.py) and on core-ember-desk-s01. Core's row reads 'Base: Its own color, satin', while its picture alt says 'of the same color'. Core labels its care row 'Cleaning' where the other three products say 'Care'. What comes with each piece is filed four different ways. The review's DROPPED list sent exactly this item to 'the spec restyle in quick win 1', this rebuild is that restyle, and the wording is unchanged. The review also said the box lists must be checked against the parts list first.",
+          "fix": "Change Core's Base row to 'Same color as the ball, satin' and rename its 'Cleaning' row 'Care' now. Gather each product's included items into one 'In the box' group only after checking them against the parts list."
+        },
+        {
+          "id": "mantle-about-plain",
+          "keep": false,
+          "severity": "low",
+          "reason": "Every claim in About Mantle matches the spec: the motor, the RB330, the 2M Black fitted, 33 and 45 via the Neo PSU, the cover included. Nothing is untrue. The finding is a style rewrite of a draft the owner will review, and the brief limits About-block reports to untrue or spec-inconsistent text. The Speeds row naming the Neo PSU before the Power row introduces it is trivial. The owner's review can add 'cartridge' and 'rpm'.",
+          "fix": "No change from the gate; leave it to the owner's review of the About drafts."
+        },
+        {
+          "id": "kicker-line-repeat",
+          "keep": false,
+          "severity": "low",
+          "reason": "The lines carry facts the pictures can't show: powered, sold in pairs, belt drive, phono stage built in. 'Horn speaker' and 'turntable' are just the head of the phrase, not a restatement of the picture, so the owner's copy rule isn't broken. The coordinator chose the Mantle line in this very commit (07df459ad, item 3). The proposed 'Powered, and sold in pairs.' reads less plainly. The Mantle 'in.' widow is already covered by typography-units-widows.",
+          "fix": "No change."
+        }
+      ],
+      "checked": "Visible text of all 35 content pages in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e72/text/: index, contact and 404 read in full; the four Ember product pages read in full; every other color page diffed against its Ember page. HTML in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree5/spinoffs/barkhorn/site/: tropos/ember.html in full; the main content and head of index.html, contact.html and 404.html; figure alts and captions on mantle/ember, mantle/fog, hemisphere/ember, hemisphere/ice, core/ember, core/dust, tropos/fog and tropos/smoke; title, description, og:image and og:image:alt for all 35 content pages; title, description, JSON-LD category and forward target for all 40 s/*.html pages (speaker-ember, color-fog and hemisphere-ice read in full); the stubs colors/ember, tropos, mantle and lighting; robots.txt, vercel.json, site.js, and site.css text rules. A search for 'recycled', certification, shipping and puffery words: 'recycled' appears only in the owner's text, and none of the others appear. Generator at 07df459ad: site_next.py in full (ABOUT, PRODUCTS, SPEC_NOTE, mailto, contact, not_found, share pages); site_fix.py SPEC, TROPOS_SPEC, KELVIN, BAR_NAMES; site_v2.py CORE_LM, HEMI_LM, LIGHTS_WORDS, the FA123 change and the Core base change; web.py amplifier lines; README status, rounds 47-48, and the drivers/amplifier table. Every inch/mm, lb/kg and ft/m pair on all four spec sets checked by arithmetic: all correct. Lumens and Kelvin match HEMI_LM, CORE_LM and KELVIN. Spec rows, size lines and About facts match SPEC, except the items reported. Screenshots: e72 slices tropos-ember desk s00/s01 and phone s00/s01 plus phone fold, tropos-fog desk s01/s02, tropos-smoke desk s00, hemisphere-ice desk s00-s03, mantle-acid desk s00/s01, core-ember desk s00-s02, home desk s00/s01 and phone s00, contact desk s00, notfound desk s00. Images opened directly: og-home.jpg, card-hemisphere-ice.jpg, core-bar-table.webp, black-tall.webp. Live site (tree4): searched for the old cabinet line and the contact meta; read the e70 review synthesis. Not done: I did not compare the live-site e70 screenshots in detail, and I did not check third-party part ratings (Hypex FA123 bridging, B&C, Faital) against maker data, since there was no network access; those match the generator's spec."
+    },
+    {
+      "key": "tech",
+      "findings": [
+        {
+          "id": "T1-legacy-hash-gaps",
+          "where": "assets/site.js lines 8-18, legacy() (generated from site_next.js), running on / (index.html). The coordinator's list in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e72/addr.json has none of the forms below.",
+          "what": "The old-address redirect only knows speaker|color|colour|hemisphere|core|mantle-<color>, #lighting, #speakers, #turntable, #contact and #top. Several addresses that the live SPA's route() still answers now fall through. The old product names /#dome-ember, /#orb-acid and /#turntable-smoke (live rewrites them through OLD = {dome:'hemisphere', orb:'core', turntable:'mantle'}), the bare /#hemisphere, /#core and /#mantle, the speakers' band anchors /#tropos, /#atmosphere, /#turn, /#spec and /#closer, and /#record, /#lamps and the British /#colours all leave the visitor at the top of the home page. The internal color keys that live's keyOf() accepts (/#speaker-red, /#core-amber, /#mantle-black) and any unknown suffix (/#color-xyz) are sent to /tropos/red and the like, which is the 404 page. I checked this by running site.js's legacy() in node against these hashes. On the parts that do work: no loop (#lighting goes to /#family, which is then a no-op; #top uses replaceState, which fires no hashchange), and #colors, #family, #about, #main, #write and #hero-h are left alone.",
+          "why": "It breaks the owner's condition 'EVERY OLD ADDRESS KEEPS WORKING'. Live's own comment lists these forms as still answered ('#orb- and #turntable- addresses are rewritten'), and Dome and Orb were the lamps' public names when they first went live (README, round 32f). The gate note's claim that every hash route was tested is not true for these.",
+          "fix": "Replace the match with lookup tables and check the color: const P={speaker:'tropos',color:'tropos',colour:'tropos',hemisphere:'hemisphere',dome:'hemisphere',core:'core',orb:'core',mantle:'mantle',turntable:'mantle'}; const K={red:'ember',orange:'dust',amber:'acid',green:'poison',blue:'ice',violet:'haze',black:'smoke'}; /* ice stays Ice, as on live */ const C=['ember','dust','acid','poison','ice','haze','fog','smoke']; const L={tropos:'/tropos/ember',atmosphere:'/tropos/ember',turn:'/tropos/ember',spec:'/tropos/ember',closer:'/tropos/ember',hemisphere:'/hemisphere/ember',core:'/core/ember',mantle:'/mantle/ember',turntable:'/mantle/ember',record:'/mantle/ember',speakers:'/#family',lighting:'/#family',lamps:'/#family',colours:'/#colors',contact:'/contact'}; const m=/^([a-z]+)-([a-z]+)/.exec(h), c=m&&(K[m[2]]||m[2]); if(m&&P[m[1]]&&C.includes(c)) location.replace(`/${P[m[1]]}/${c}`); else if(L[h]) location.replace(L[h]); else if(h==='top') history.replaceState(null,'','/'); Add these forms to addr.json and re-run the test. Optional: put this check in a small inline script in index.html's <head>, so an old link redirects before the home page paints and fetches the 139 KB hero.",
+          "severity": "high"
+        },
+        {
+          "id": "T2-hero-no-dark-fallback",
+          "where": "assets/site.css, @media (min-width: 1100px): .hero-text is white, but .hero-stage, .hero-pic and .hero-pic img have no background. Seen in e72/shots/home-desk-fold.png, home-fold-1100x700.png and home-fold-1920x1080.png.",
+          "what": "From 1100 px up, the h1, the lead and the 'See the colors' outline button are white and sit over the picture. Nothing dark sits behind them until home-ice-wide-1600/2400.webp (77/139 KB) paints. While it loads, or if it fails, they are white on paper #F4F1EC, which is 1.13:1, with only the h1's soft 14 px shadow. The outline button has text-shadow: none, so it disappears. Once the picture is in, contrast is excellent. I measured the source picture behind each text box at 1100, 1440 and 1920 px: at least 15:1 for the h1, 14.9:1 for the lead at 88% white, and 16.8:1 for the outline button. Phones and 761-1099 px are fine, because the headline sits above the picture in ink.",
+          "why": "On every cold desktop load the first-screen headline flashes invisible, and it stays invisible if the image is blocked. That is a 'bad job at looking real' moment, and a WCAG 1.4.3 failure during that window.",
+          "fix": "Inside the 1100 px query, add .hero-pic { background: #1B140E }. That is the picture's average color; its top 27% averages #060301. It can go on .hero-pic img instead. Optional: a blurred placeholder of about 1 KB as the background-image.",
+          "severity": "medium"
+        },
+        {
+          "id": "T3-globe-sheet-every-page",
+          "where": "assets/site.css: .brand .globe { background: url(/img/globe-spin-light.webp) 0 0 / 1000% 1200% }. assets/site.js lines 44-52. Affects the header on all 35 content pages.",
+          "what": "Every page, on every device, now downloads the 347 KB, 840x1008 sprite sheet for a 36 px header icon. It then runs a requestAnimationFrame loop forever that rewrites backgroundPosition every frame. Live shows a 7,092-byte still (inlined in its .brand .globe rule) everywhere except a first desktop visit to the home page, with the comment 'no opening: the still globe, not the 339 kB sheet (fix list 2026-11-20, 20)'. The sheet is 2.3 to 3.3 times everything else the first screen needs: HTML, CSS, JS, font and first picture come to about 104 KB on tropos/ember and 148 KB on the home page. With reduced motion on, it still downloads just to show frame 0. On a slow phone the globe is an empty 36 px square until it arrives.",
+          "why": "It reverses a fix-list decision and makes the first screen heavier on phones. Phone visitors who follow a shared /s/ link land straight on a product page.",
+          "fix": "Put live's 7 KB still back as the CSS background, saved as /img/globe-still.webp. In site.js, only if !reduce and !navigator.connection?.saveData, wait for window 'load', preload the sheet, then swap background-image and start the loop. Write backgroundPosition only when the frame number k changes. Or drop the spin and keep the still.",
+          "severity": "medium"
+        },
+        {
+          "id": "T4-forced-colors-focus",
+          "where": "assets/site.css: :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 2px } and .dots a::before (the color comes from background: var(--c), the ring from box-shadow).",
+          "what": "The only focus indicator is a box-shadow, and the outline is removed. In Windows High Contrast (forced-colors) mode, browsers drop box-shadow, so links, buttons, the Menu button, the color dots and the spec summaries show no focus at all. The color dots also disappear: their background color is forced to Canvas and their ring is a box-shadow.",
+          "why": "Keyboard users in high-contrast mode get no focus indicator (fails WCAG 2.4.7), and the color picker becomes invisible links.",
+          "fix": "Use :focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus) }. The transparent outline is invisible normally and is drawn in the system color under forced colors. Add @media (forced-colors: active) { .dots a::before { forced-color-adjust: none } .dots a[aria-current=\"page\"]::before { outline: 2px solid CanvasText; outline-offset: 2px } }.",
+          "severity": "medium"
+        },
+        {
+          "id": "T5-safe-area-landscape",
+          "where": "The viewport meta on all content pages (viewport-fit=cover) and assets/site.css .col { width: min(100% - 32px, var(--col)) }, which the header row, headings and text all use.",
+          "what": "The pages keep viewport-fit=cover, which draws content under the notch or Dynamic Island and the rounded corners. The new stylesheet only handles safe-area-inset-bottom. Live padded its .wrap, header and menu with max(16px, env(safe-area-inset-left/right)) (7 left and 6 right uses), and the rebuild dropped them. On an iPhone held sideways (insets of about 47 px on each side), the logo, nav, headings and body text start 16 px from the edge, under the sensor housing.",
+          "why": "It is a regression from live: text is clipped by the notch as it scrolls past, and the logo is partly hidden. The Chromium screenshots and the width sweep don't emulate safe areas, so the coordinator's checks would not catch it.",
+          "fix": ".col { width: min(100% - 2 * max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)), var(--col)) }. iOS reports equal left and right insets in landscape, so the auto margins keep the column centered, and full-bleed pictures stay full-bleed. Alternatively, drop viewport-fit=cover, since nothing else needs edge-to-edge.",
+          "severity": "medium"
+        },
+        {
+          "id": "T6-trailing-slash",
+          "where": "vercel.json, which has no trailingSlash setting.",
+          "what": "/tropos/ember/, /contact/ and /tropos/ are not normalized. Without trailingSlash, Vercel neither adds nor strips the slash, there is no tropos/ember/index.html, and the /tropos redirect source doesn't match /tropos/. serve.py 404s them too, and addr.json has no trailing-slash form. Live behaves the same, so this is not a regression.",
+          "why": "Links with a trailing slash, which some apps and CMSs add, land on the 404 page.",
+          "fix": "Add \"trailingSlash\": false, so a trailing slash 308s to the clean path (then /tropos goes on to /tropos/ember as now). Check /tropos/ember/ and /contact/ on the preview.",
+          "severity": "low"
+        },
+        {
+          "id": "T7-share-cards-robots",
+          "where": "robots.txt (User-agent: * / Disallow: /), s/*.html, and index.html og:image:alt.",
+          "what": "The /s/ pages exist to make link cards. All the images they name exist at the 1200x630 they declare. But X's and LinkedIn's crawlers obey robots.txt, so with Disallow: / for every agent they won't fetch the page or its image, and no card appears there. Live behaves the same. Separately, index.html sets og:image:alt to empty, while contact.html calls the same og-home.jpg 'Tropos in eight colors', which is what it shows.",
+          "why": "Shared links show bare URLs on X and LinkedIn, which defeats the point of the share pages.",
+          "fix": "Only if cards on those sites matter before listing: put a group above the * group: 'User-agent: Twitterbot', 'User-agent: LinkedInBot', 'Allow: /s/', 'Allow: /img/rc/', 'Disallow: /'. Search crawlers stay blocked, and the X-Robots-Tag and meta noindex stay as they are. Set index.html's og:image:alt to 'Tropos in eight colors'.",
+          "severity": "low"
+        },
+        {
+          "id": "T8-cache-hashed-assets",
+          "where": "vercel.json headers, which only have the /img/(.*) Cache-Control rule.",
+          "what": "/assets/site.css and site.js are referenced as ?v=<the file's SHA-1, first 10 characters> (checked against the files and site_next.py asset()). They and /fonts/*.woff2 get Vercel's default 'public, max-age=0, must-revalidate'. So every page view re-checks the render-blocking stylesheet and the preloaded font with the server. The SPA paid that once; the 35 separate pages pay a round trip on every navigation.",
+          "why": "It slows page-to-page navigation on phones, and the fix carries no risk because the URLs change with the content.",
+          "fix": "Add { \"source\": \"/assets/(.*)\", \"headers\": [{ \"key\": \"Cache-Control\", \"value\": \"public, max-age=31536000, immutable\" }] } and a /fonts/(.*) rule with 'public, max-age=2592000' (rename a font file if it ever changes). Keep /img/ at one hour, since renders are replaced under the same names.",
+          "severity": "low"
+        },
+        {
+          "id": "T9-product-page-semantics",
+          "where": "Every product page, for example tropos/ember.html: <div class=\"gallery\" aria-label=\"Pictures\"> and <aside class=\"buy\" aria-label=\"Tropos in Ember\">, which holds the <h1>. The header nav on non-Ember colors, for example tropos/dust.html: <a href=\"/tropos/ember\" aria-current=\"page\">.",
+          "what": "(a) The page's h1 and its only call to action sit inside an <aside>, which screen readers announce as side content. (b) In the HTML the pictures come before the name, but on phones the CSS order puts the name first, so screen readers read the page in a different order than it appears. (c) aria-label on a div with no role is not allowed in ARIA 1.2 (axe rule aria-prohibited-attr) and screen readers ignore it. (d) On /tropos/dust and the other non-Ember colors, the nav marks the Tropos link, which goes to /tropos/ember, as the current page.",
+          "why": "Screen readers get a wrong picture of the page's structure, reading order and current page.",
+          "fix": "(a) Change the <aside> to <div class=\"buy\">, or to <section aria-labelledby>. (b) In site_next.py product(), write .buy-head before .gallery, and place it on desktop with grid-column/grid-row. (c) Use <section class=\"gallery\" aria-label=\"Pictures\">, or add role=\"group\". (d) Use aria-current=\"page\" only on the exact URL; for the product's link on its other color pages, use aria-current=\"true\".",
+          "severity": "low"
+        },
+        {
+          "id": "T10-accessible-names",
+          "where": "The .tile and .swatches links on every page, .specs summary::after, and index.html's hero data-alt-tall (HERO_TALL_ALT in site_next.py).",
+          "what": "Link names repeat themselves: a family tile reads 'Tropos in Ember Horn speaker Tropos' and a swatch 'Tropos in Ember Ember'. The spec summaries' +/− signs come from CSS content and are read aloud ('Materials plus'). The phone hero's alt text leaves out the two Hemispheres that the phone crop shows and that its caption names ('Hemisphere in Ember and Acid').",
+          "why": "Screen-reader users hear noisy link names and get an incomplete picture description.",
+          "fix": "Use alt=\"\" on the tile and swatch images, since the visible name already labels the link. For the summaries, write content: '+'; content: '+' / ''; (and the same for '\\2212'), so browsers without alt-text support for generated content fall back to the first line. Add 'two Hemispheres in Ember and Acid overhead' to HERO_TALL_ALT.",
+          "severity": "low"
+        },
+        {
+          "id": "T11-dot-contrast",
+          "where": "The color dots on product pages: .dots a::before, ring 'inset 0 0 0 1px rgb(0 0 0 / .18)'. Seen in e72/shots/tropos-fog-desk-fold.png and tropos-ember-desk-fold.png.",
+          "what": "Against the paper, Fog's dot (#F6F8F8) is 1.06:1 and its 18% ring 1.44:1. Acid (#E9B320) is 1.70:1 and Dust 2.73:1. All are below the 3:1 minimum for non-text elements. Unselected, Fog reads as a gap in the row.",
+          "why": "Fog is hard to see as a choice, especially on lower-quality screens.",
+          "fix": "Use 'inset 0 0 0 1px rgb(0 0 0 / .45)' (about 3.2:1 on Fog), at least on the light swatches, for example with a class set for Fog, Acid and Dust in the generator.",
+          "severity": "low"
+        },
+        {
+          "id": "T12-mailto-crlf",
+          "where": "The 'Make first contact' button, the ask bar and the enquiry address on every product page, and contact.html's three mail links (site_next.py mailto()).",
+          "what": "Line breaks in the prefilled email body are encoded as %0A, but RFC 6068 requires %0D%0A. Everything else in the encoding is right (%20 for spaces, %3A, &amp; in the HTML). The Press link asks for the same Product / Color / Quantity / Country fields as a quote.",
+          "why": "It follows the spec for all mail clients, and gives press a body that makes sense for them.",
+          "fix": "In mailto(), use quote(body.replace('\\n', '\\r\\n')). Give Press its own body, for example 'Publication: \\r\\nDeadline: '.",
+          "severity": "low"
+        },
+        {
+          "id": "T13-lazy-first-row",
+          "where": "Product pages with two pictures in the first gallery row: tropos/* (red-habitat.webp etc.) and hemisphere/* (hemisphere-<color>-under.webp). Seen in e72/shots/tropos-ember-desk-fold.png. site_next.py product(): lazy=not first.",
+          "what": "On desktop the second picture of the first row is on the first screen beside the first one, but it has loading=\"lazy\", so it waits for layout before loading. The first picture is eager everywhere (the 404 page's top tiles are lazy, which is harmless) but has no fetchpriority.",
+          "why": "The first screen fills in slightly later on desktop.",
+          "fix": "Make every figure in row 0 eager (lazy = row_index > 0) and add fetchpriority=\"high\" to the first. On phones the second picture is the next swipe, so loading it eagerly is acceptable.",
+          "severity": "low"
+        },
+        {
+          "id": "T14-preview-builds",
+          "where": "vercel.json git.deploymentEnabled.",
+          "what": "Previews are turned off for r31-*, r32-*, r33-*, r46-* to r48-* and claude/*, but not for r49-*. So every push to r49-site-rc builds a Vercel preview deployment. This block is identical to live's.",
+          "why": "Each push to the release-candidate branch creates a deployment on a public preview URL, which may not be intended.",
+          "fix": "If the owner's preview is meant to stay local or be a single chosen URL, add \"r49-*\": false. If the Vercel preview is the owner's preview, leave it as is.",
+          "severity": "low"
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "T1-legacy-hash-gaps",
+          "keep": true,
+          "severity": "high",
+          "reason": "Reproduced by running site.js's legacy() in node. These hashes stay at the top of the home page: #dome-ember, #orb-acid, #turntable-smoke, bare #hemisphere/#core/#mantle, #tropos, #atmosphere, #turn, #spec, #closer, #record, #lamps and #colours. #speaker-red, #core-amber and #mantle-black go to /tropos/red, /core/amber and /mantle/black, which don't exist (404). Live's route() answers every one of them (tree4 index.html line 2335 onward: the OLD dome/orb/turntable map, LINE_OF, the bare-name rule, keyOf() accepting the color keys, the British alias). These were real public addresses. README line 501: '#speaker-red to #speaker-black'. Line 266: 'the colour keys still answer'. Line 237: Dome and Orb live in round 32f. Line 249: '#atmosphere still answering'. The plan (e70/entry-plan.txt) says 'EVERY OLD ADDRESS KEEPS WORKING', yet addr.json's 63 hash entries cover none of these forms. The home page has no other hash handling, only the deferred site.js. I ran the proposed tables in node. Every form above lands on the right page, and the 33 already-tested forms (#speaker-ember/out, #colour-ice, #color-fog, #top, #colors, #family, #about) behave as before.",
+          "fix": "Replace the regex in legacy() with the finding's lookup tables (verified in node). P maps speaker/color/colour to tropos, hemisphere/dome to hemisphere, core/orb to core, mantle/turntable to mantle. K maps red, orange, amber, green, blue, violet, black to ember, dust, acid, poison, ice, haze, smoke. Redirect only when the color is one of the eight names; otherwise look up the bare words (tropos/atmosphere/turn/spec/closer go to /tropos/ember, hemisphere/core/mantle to /<x>/ember, turntable/record to /mantle/ember, speakers/lighting/lamps to /#family, colours to /#colors, contact to /contact). Run it as a small inline script in index.html's <head> so old links redirect before the home page paints, and add these forms to addr.json and re-run the test."
+        },
+        {
+          "id": "T2-hero-no-dark-fallback",
+          "keep": true,
+          "severity": "medium",
+          "reason": "Confirmed in site.css. Inside @media (min-width: 1100px), .hero-text is #fff over the picture, and neither .hero-stage, .hero-pic nor the img has a background. White on paper #F4F1EC is 1.13:1. .hero-text .btn-line is white with text-shadow: none, so the outline button disappears entirely. index.html preloads only the font, so a cold load paints the text before home-ice-wide-1600/2400.webp (76,918 / 138,878 bytes) arrives. The overlay itself is seen in home-desk-fold.png and home-fold-1100x700.png. .hero-pic wraps only the <picture> (the caption is a separate p.hero-cap), so a background there sits only behind the image. Measured with ImageMagick: the picture averages #1E1710 and its top 27%, where the text sits, #060301.",
+          "fix": "In the overlay media query (1100 px now, or 1000 px if the phone lens's P11 lands), add .hero-pic img { background: linear-gradient(#060301 30%, #1E1710) }. The headline then sits on dark while the picture loads or if it fails."
+        },
+        {
+          "id": "T3-globe-sheet-every-page",
+          "keep": true,
+          "severity": "medium",
+          "reason": "Confirmed. The .brand .globe rule uses url(/img/globe-spin-light.webp) (347,210 bytes, 840x1008), and all 35 content pages carry the header globe. Reduced motion stops only the JS, so the sheet downloads anyway to show frame 0. site.js's tick() (lines 48-50) sets backgroundPosition on every animation frame with no check for a changed frame. Live inlines a 7,092-byte WebP still in its .brand .globe rule (line 140). Its script has 'const own = false; // no opening: the still globe, not the 339 kB sheet (fix list 2026-11-20, 20)'. /img/ is cached for an hour, so this is a first-visit cost, but it hits every entry page, including product pages opened from /s/ links on phones.",
+          "fix": "Put live's 7 KB still back as the CSS background, saved as /img/globe-still.webp at background-size 100% 100%. In site.js, only when !reduce and !navigator.connection?.saveData, after window 'load', decode the sheet, set backgroundImage and backgroundSize: 1000% 1200% together, start the loop, and write backgroundPosition only when k changes. Or keep the still and drop the spin."
+        },
+        {
+          "id": "T4-forced-colors-focus",
+          "keep": true,
+          "severity": "medium",
+          "reason": "Confirmed. site.css's only focus style is ':focus-visible { outline: none; box-shadow: var(--focus); border-radius: 2px }', and there is no forced-colors rule anywhere. Forced-colors mode sets box-shadow to none, so no link, button, dot or summary shows focus. The dots are a ::before whose color is a background, which is forced to Canvas, and whose ring is a box-shadow, so they vanish too. This is a regression: live used 'a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px }' (tree4 index.html line 131), which survives forced colors.",
+          "fix": "Use :focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus) }. Add @media (forced-colors: active) { .dots a::before { forced-color-adjust: none } .dots a[aria-current=\"page\"]::before { outline: 2px solid CanvasText; outline-offset: 2px } }."
+        },
+        {
+          "id": "T5-safe-area-landscape",
+          "keep": true,
+          "severity": "medium",
+          "reason": "Confirmed. All 35 content pages set viewport-fit=cover. site.css uses only env(safe-area-inset-bottom), 3 times, and .col (the header row, crumbs, product layout, sections and footer) is min(100% - 32px, var(--col)). Live's .wrap had padding-left/right: max(16px, env(safe-area-inset-left/right, 0px)) (tree4 index.html lines 125-126, plus 11 more uses). Notched iPhones held sideways are 812-932 px wide and get the >760 px layout, so text and the logo sit 16 px from an edge with a 47 px inset. This is the same finding as the phone lens's P4, which its skeptic already confirmed; merge the two.",
+          "fix": ".col { width: min(100% - 2 * max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)), var(--col)) }. iOS reports equal side insets in landscape, so the column stays centered and full-bleed pictures stay full-bleed. P4's extra short-screen .buy { position: static } can come along."
+        },
+        {
+          "id": "T6-trailing-slash",
+          "keep": false,
+          "severity": "low",
+          "reason": "I can't confirm it. The 404 comes from serve.py, not Vercel. As I understand Vercel's documented behavior, with trailingSlash left unset /about and /about/ serve the same content without a redirect, which is the opposite of what the finding says. Every URL in the 86 pages is root-relative (no relative src/href found), so serving a page at a slash path breaks nothing. The finding itself says live behaves the same, so it is not a regression.",
+          "fix": "None now. If wanted, request /tropos/ember/ and /contact/ on the r49 preview, and add \"trailingSlash\": false only if they return 404."
+        },
+        {
+          "id": "T7-share-cards-robots",
+          "keep": false,
+          "severity": "low",
+          "reason": "The robots.txt change would relax the deliberate noindex lock (robots.txt Disallow: /), which is on the already-known list and is to be revisited at listing time. The finding notes live behaves the same. The other half is true: index.html has og:image:alt=\"\" while contact.html gives the same og-home.jpg 'Tropos in eight colors', and the image does show eight Tropos. But the copy lens's share-meta-stale item already reports that with the same fix, and its skeptic kept it.",
+          "fix": "None separately; the og:image:alt line goes with share-meta-stale."
+        },
+        {
+          "id": "T8-cache-hashed-assets",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed. vercel.json sets Cache-Control only for /img/(.*). site.css and site.js are referenced as ?v=8e34adeb6c and ?v=0ac0cbf518, which match the first 10 hex digits of each file's SHA-1 (sha1sum; asset() in site_next.py). All 35 content pages use exactly those versioned URLs, and none of the 51 stubs references /assets/, so long caching can't serve stale code. Without a rule, Vercel's default for static files has the browser revalidate the render-blocking CSS and the preloaded font on every navigation.",
+          "fix": "Add a headers entry { \"source\": \"/assets/(.*)\", \"headers\": [{ \"key\": \"Cache-Control\", \"value\": \"public, max-age=31536000, immutable\" }] } and a /fonts/(.*) entry with \"public, max-age=2592000\" (rename a font file if it ever changes). Leave /img/ at one hour, since renders are replaced under the same names."
+        },
+        {
+          "id": "T9-product-page-semantics",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed in tropos/dust.html (from site_next.py lines 388 and 404). (a) <aside class=\"buy\" aria-label=\"Tropos in Dust\"> inside <main> holds the <h1> and the only button, so they land in a complementary landmark. (b) .gallery comes before .buy in the DOM, while the phone CSS (.buy-head order 0, .gallery order 1) shows the name first. (c) <div class=\"gallery\" aria-label=\"Pictures\"> puts a name on a role-less div, which ARIA 1.2 prohibits. (d) is true (the nav's /tropos/ember link has aria-current=\"page\" on /tropos/dust), but it is already batch-1 item (10), sent to the lane at 19:25. The finding's fix for (b) moves only .buy-head out of .buy, which would split the sticky buy box on desktop, so I changed it.",
+          "fix": "Make the aside <div class=\"buy\"> with no aria-label, and give the gallery role=\"group\" or drop its aria-label. In product(), write the whole .buy block before .gallery and pin both on desktop with .gallery { grid-column: 1; grid-row: 1 } .buy { grid-column: 2; grid-row: 1 }; the phone order rules stay. If (d) uses aria-current=\"true\", change the nav underline selector to [aria-current]."
+        },
+        {
+          "id": "T10-accessible-names",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed in index.html. A family tile link reads 'Tropos in Ember Horn speaker Tropos' and a swatch link 'Tropos in Ember Ember' (img alt plus visible text). .specs summary::after supplies '+' and '\\2212' as generated content, which goes into the summary's accessible name. HERO_TALL_ALT (site_next.py line 62) leaves out the two Hemispheres at the top of the phone crop (home-phone-fold.png, home-bar-tall-800.webp), which the tall caption names as 'Hemisphere in Ember and Acid'. The tile-alt part overlaps batch-1 item (10).",
+          "fix": "Use alt=\"\" on tile and swatch images, since the visible name labels the link. Write content: '+'; content: '+' / ''; and the same for '\\2212', and add 'two Hemispheres in Ember and Acid overhead' to HERO_TALL_ALT."
+        },
+        {
+          "id": "T11-dot-contrast",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed in site.css (.dots a::before ring 'inset 0 0 0 1px rgb(0 0 0 / .18)'). On a 3x crop of tropos-ember-desk-fold.png, the unselected Fog dot is a faint near-white disc. My numbers: Fog #F6F8F8 on #F4F1EC is about 1.04:1 and its ring about 1.46:1 (the finding says 1.06 and 1.44). Acid #E9B320 is 1.70:1 and Dust #E5732A 2.73:1, all under 3:1. This is about the ring style, not the hex values on the already-known list. Fog stays #F6F8F8 even under the desktop lens's D2 chip fix.",
+          "fix": "Have the generator add a class to the light dots (Fog at least; Acid and Dust optional) that sets box-shadow: inset 0 0 0 1px rgb(0 0 0 / .45) (about 3.1:1 on Fog), and keep the selected-state ring rule after it."
+        },
+        {
+          "id": "T12-mailto-crlf",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed. mailto() (site_next.py line 153) uses quote(body), so line breaks go out as %0A: product pages send 'Quantity%3A%20%0ACountry%3A%20', and contact.html's three subject links send four %0A-separated lines. RFC 6068 says body line breaks MUST be %0D%0A. Mainstream clients accept %0A, so this is spec polish only. The Press body point is already covered by the copy lens's mail-bodies item and batch-1 item (8).",
+          "fix": "In mailto(), use quote(body.replace('\\n', '\\r\\n')) so line breaks are sent as %0D%0A."
+        },
+        {
+          "id": "T13-lazy-first-row",
+          "keep": true,
+          "severity": "low",
+          "reason": "Confirmed. product() passes lazy=not first (site_next.py line 381), so row 0's second picture has loading=\"lazy\" (for example orange-habitat.webp on tropos/dust.html). At 1440x900 it sits on the first screen beside the first picture (tropos-fog-desk-fold.png shows both). The first gallery image is eager but has no fetchpriority; only the home hero has one.",
+          "fix": "Add fetchpriority=\"high\" to the first gallery image, and make both row-0 figures eager (lazy = row index > 0). That costs phones one extra download (the next swipe); if that matters, do only the fetchpriority part."
+        },
+        {
+          "id": "T14-preview-builds",
+          "keep": false,
+          "severity": "low",
+          "reason": "Intended. r49-site-rc is the release-candidate preview branch. Its commits are labeled '(r49 preview)' (e1179066c, fd510de22, 6f8552222). Commit 3f39e2385 ('builds off for r33-*, r46-*, r47-*, r48-* again (the coordinator's decision, 2026-11-13)') turned builds off for the other branches and left r49 on. The README's concern (line 387) was round 31's twenty-odd branches exhausting the daily deployment allowance, which one branch won't do. The finding itself says to leave it if the Vercel preview is the owner's preview.",
+          "fix": "None."
+        }
+      ],
+      "checked": "Read in full, with the inline logo SVGs collapsed: index.html, tropos/ember.html, mantle/acid.html, hemisphere/ember.html, core/ember.html, contact.html, 404.html, colors/ember.html, tropos.html, mantle.html, lighting.html, s/speaker-ember.html, s/core-dust.html, s/color-fog.html, s/mantle-acid.html, assets/site.css, assets/site.js and robots.txt. Diffed vercel.json against tree4 (live): the only change is the added /lighting -> /#family 307 redirect. robots.txt is unchanged. The noindex locks all hold: 'noindex, nofollow' robots meta on 86 of 86 pages, the X-Robots-Tag rule on /(.*) unchanged, and robots.txt Disallow: / unchanged. Hash script: ran legacy() in node against 29 hashes and compared it with live's route(), OLD, LINE_OF, keyOf() and clean(), and with e72/addr.json (224 entries). It doesn't loop and leaves the in-page anchors alone, but it misses old forms (T1). Images: a script checked all 531 img and source tags on the 35 content pages. Every file exists, width/height match each file's shape, srcset widths match the files, and the first image is eager on every page except 404. The og/twitter image on all 86 pages exists at 1200x630 as declared; I viewed og-home.jpg. Contrast: computed from the color tokens (muted #5E5953 on paper 6.15:1, on #EAE5DD 5.53:1; ink 15.4:1; all 8 dots). Hero text measured against the source picture's pixels behind each text box at 1100, 1440 and 1920 px. Screenshots viewed: e72 home-desk-fold, home-fold-1100x700, -1920x1080, -1024x768, -768x1024, home-phone-fold, tropos-ember desk and phone fold, tropos-fog-desk-fold, tropos-ember-phone-s01, hemisphere-ember-phone-s00. Live comparisons: the globe (7,092-byte inline still, fix-list comment, opening rules), the safe-area rules and the viewport meta. Generator at 07df459ad: site_next.py (mailto, product, redirect, share_pages, asset hash), site_fix.py for the LED line; also scratchpad serve.py, which emulates redirects, cleanUrls, headers and the 404. Fine as built: skip link (z-index 50 over the header's 20, targets main); menu (aria-expanded/aria-controls, links display:none when closed, Escape closes and returns focus); specs use native details/summary; reduced motion (CSS turns off transitions, the JS skips the spin); ask bar (hidden, aria-hidden and tabindex -1 when off, bottom safe-area padding, footer padding while shown); the 404 page's assets and links are root-absolute, so it works at /tropos/nope; the font preload URL matches @font-face, with crossorigin and swap; the stubs are shadowed by vercel.json redirects on Vercel. Not done: no real Safari, VoiceOver or Windows High Contrast run (T4 and T5 are reasoned from the CSS), and no live Vercel requests (no network), so T6's Vercel behavior is from the docs and still needs a check on a preview."
+    }
+  ],
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Review"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "critic:desktop",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a3f5bd52eb4cf0fbc",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797966231875,
+      "queuedAt": 1797966231863,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Looked at every desktop slice: home s00–s02; tropos-ember, …",
+      "promptPreview": "You are gating a rebuilt static website for EARF, a small design brand: tinted cast-acrylic horn speakers \"Tropos\" (sold in pairs), a turntable \"Mantle\", a pendant lamp \"Hemisphere\", a table lamp \"Core\"; eight colors: Ember, Dust, Acid, Poison, Ice, Haze, Fog, Smoke. All pictures are 3D renders; nothing is built yet, and the site says so. The rebuild answers a design review that found the old site…",
+      "promptFramed": true,
+      "lastProgressAt": 1797967433743,
+      "tokens": 376530,
+      "toolCalls": 112,
+      "durationMs": 1201866,
+      "resultPreview": "{\"findings\":[{\"id\":\"D1\",\"where\":\"Every product page's \\\"Eight colors\\\" lead, plus index.html: \\\"All four pieces come in all eight, in the same cast acrylic, tinted through.\\\" (tropos-ember-desk-s01 y≈393; hemisphere-ice-desk-s02 y≈1353). Also About Tropos on all 8 color pages, which on tropos/fog reads: \\\"The cabinet's walls are 0.8 in (20 mm) thick and tinted all the way through, so the white lin…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "critic:phone",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a20b95ca00306fdd7",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797966231876,
+      "queuedAt": 1797966231864,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Screenshots of the new site at phone width (390 px), read a…",
+      "promptPreview": "You are gating a rebuilt static website for EARF, a small design brand: tinted cast-acrylic horn speakers \"Tropos\" (sold in pairs), a turntable \"Mantle\", a pendant lamp \"Hemisphere\", a table lamp \"Core\"; eight colors: Ember, Dust, Acid, Poison, Ice, Haze, Fog, Smoke. All pictures are 3D renders; nothing is built yet, and the site says so. The rebuild answers a design review that found the old site…",
+      "promptFramed": true,
+      "lastProgressAt": 1797967348581,
+      "tokens": 274064,
+      "toolCalls": 86,
+      "durationMs": 1114947,
+      "resultPreview": "{\"findings\":[{\"id\":\"P1\",\"where\":\"assets/site.css, phone block (max-width: 760px): .gallery is a flex row with the default align-items: stretch, and every .gallery figure is flex: 0 0 100%. Seen in mantle-ember-phone-fold.png, mantle-acid-phone-fold.png and mantle-*-phone-s00 (all 8 Mantle pages); also Tropos slide 3/3, Hemisphere slides 3/7, 6/7 and 7/7, and hemisphere-ice-phone-s00.\",\"what\":\"Ever…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "critic:copy",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "aebce03d0e0aa1de5",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797966231876,
+      "queuedAt": 1797966231864,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Visible text of all 35 content pages in /tmp/claude-0/-home…",
+      "promptPreview": "You are gating a rebuilt static website for EARF, a small design brand: tinted cast-acrylic horn speakers \"Tropos\" (sold in pairs), a turntable \"Mantle\", a pendant lamp \"Hemisphere\", a table lamp \"Core\"; eight colors: Ember, Dust, Acid, Poison, Ice, Haze, Fog, Smoke. All pictures are 3D renders; nothing is built yet, and the site says so. The rebuild answers a design review that found the old site…",
+      "promptFramed": true,
+      "lastProgressAt": 1797967173831,
+      "tokens": 322899,
+      "toolCalls": 60,
+      "durationMs": 940195,
+      "resultPreview": "{\"findings\":[{\"id\":\"eight-colors-tinted-through\",\"where\":\"The 'Eight colors' lead line on 33 pages: site/index.html and every site/<product>/<color>.html. Generator: site_next.py line 246, in colors(). Slices: hemisphere-ice-desk-s02 (the line sits directly under the cutaway, whose picture label reads 'clear shell, tinted outside'), tropos-fog-desk-s01, core-ember-desk-s01, home-desk-s01.\",\"what\":…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "critic:tech",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a846ed17f93076627",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797966231877,
+      "queuedAt": 1797966231864,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Read in full, with the inline logo SVGs collapsed: index.ht…",
+      "promptPreview": "You are gating a rebuilt static website for EARF, a small design brand: tinted cast-acrylic horn speakers \"Tropos\" (sold in pairs), a turntable \"Mantle\", a pendant lamp \"Hemisphere\", a table lamp \"Core\"; eight colors: Ember, Dust, Acid, Poison, Ice, Haze, Fog, Smoke. All pictures are 3D renders; nothing is built yet, and the site says so. The rebuild answers a design review that found the old site…",
+      "promptFramed": true,
+      "lastProgressAt": 1797967675773,
+      "tokens": 350046,
+      "toolCalls": 64,
+      "durationMs": 1442133,
+      "resultPreview": "{\"findings\":[{\"id\":\"T1-legacy-hash-gaps\",\"where\":\"assets/site.js lines 8-18, legacy() (generated from site_next.js), running on / (index.html). The coordinator's list in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e72/addr.json has none of the forms below.\",\"what\":\"The old-address redirect only knows speaker|color|colour|hemisphere|core|mantle-<color>, #light…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "skeptic:copy",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a928d76869ad02068",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797967173840,
+      "queuedAt": 1797967173836,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are gating a rebuilt static website for EARF, a small design brand: tinted cast-acrylic horn speakers \"Tropos\" (sold in pairs), a turntable \"Mantle\", a pendant lamp \"Hemisphere\", a table lamp \"Core\"; eight colors: Ember, Dust, Acid, Poison, Ice, Haze, Fog, Smoke. All pictures are 3D renders; nothing is built yet, and the site says so. The rebuild answers a design review that found the old site…",
+      "promptFramed": true,
+      "lastProgressAt": 1797967745891,
+      "tokens": 221748,
+      "toolCalls": 44,
+      "durationMs": 572050,
+      "resultPreview": "{\"verdicts\":[{\"id\":\"eight-colors-tinted-through\",\"keep\":true,\"severity\":\"high\",\"reason\":\"Confirmed. colors() (site_next.py:246) prints 'All four pieces come in all eight, in the same cast acrylic, tinted through.' on 33 pages: grep finds index.html and all 32 product pages. It is false for Hemisphere. The spec row says 'its color on the outside, over a clear shell', and the README says 'Hemisphere…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "skeptic:phone",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "aaa93198ea8a0ff98",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797967348588,
+      "queuedAt": 1797967348586,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are gating a rebuilt static website for EARF, a small design brand: tinted cast-acrylic horn speakers \"Tropos\" (sold in pairs), a turntable \"Mantle\", a pendant lamp \"Hemisphere\", a table lamp \"Core\"; eight colors: Ember, Dust, Acid, Poison, Ice, Haze, Fog, Smoke. All pictures are 3D renders; nothing is built yet, and the site says so. The rebuild answers a design review that found the old site…",
+      "promptFramed": true,
+      "lastProgressAt": 1797968041616,
+      "tokens": 202094,
+      "toolCalls": 46,
+      "durationMs": 693027,
+      "resultPreview": "{\"verdicts\":[{\"id\":\"P1\",\"keep\":true,\"severity\":\"high\",\"reason\":\"Confirmed. mantle-ember-phone-fold.png and mantle-acid-phone-s00 show the 390x260 deck, then about 228 px of empty paper. '1 / 2' sits at y≈713, below the 664 px fold. All 8 mantle/*.html have the same gallery: the 3:2 mantle-<c>.webp, then the 4:5 mantle-<c>-house.webp. In the ≤760 px block, .gallery is a stretched flex row with figu…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "skeptic:desktop",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a012ccd822094fcfa",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797967433754,
+      "queuedAt": 1797967433749,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are gating a rebuilt static website for EARF, a small design brand: tinted cast-acrylic horn speakers \"Tropos\" (sold in pairs), a turntable \"Mantle\", a pendant lamp \"Hemisphere\", a table lamp \"Core\"; eight colors: Ember, Dust, Acid, Poison, Ice, Haze, Fog, Smoke. All pictures are 3D renders; nothing is built yet, and the site says so. The rebuild answers a design review that found the old site…",
+      "promptFramed": true,
+      "lastProgressAt": 1797968161421,
+      "tokens": 254529,
+      "toolCalls": 65,
+      "durationMs": 727667,
+      "resultPreview": "{\"verdicts\":[{\"id\":\"D1\",\"keep\":true,\"severity\":\"high\",\"reason\":\"Confirmed. The lead is on all 32 product pages and index.html (33 files in e72/text). The spec contradicts it. The Hemisphere shade is 'its color on the outside, over a clear shell', and the cutaway on the same page says 'clear shell, tinted outside'. On Fog, the Tropos cabinet, Mantle plinth and Core ball are all clear (Tropos: 'Wate…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "skeptic:tech",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "ae4ecfe4354da66d6",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797967675781,
+      "queuedAt": 1797967675778,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are gating a rebuilt static website for EARF, a small design brand: tinted cast-acrylic horn speakers \"Tropos\" (sold in pairs), a turntable \"Mantle\", a pendant lamp \"Hemisphere\", a table lamp \"Core\"; eight colors: Ember, Dust, Acid, Poison, Ice, Haze, Fog, Smoke. All pictures are 3D renders; nothing is built yet, and the site says so. The rebuild answers a design review that found the old site…",
+      "promptFramed": true,
+      "lastProgressAt": 1797968563752,
+      "tokens": 239865,
+      "toolCalls": 57,
+      "durationMs": 887970,
+      "resultPreview": "{\"verdicts\":[{\"id\":\"T1-legacy-hash-gaps\",\"keep\":true,\"severity\":\"high\",\"reason\":\"Reproduced by running site.js's legacy() in node. These hashes stay at the top of the home page: #dome-ember, #orb-acid, #turntable-smoke, bare #hemisphere/#core/#mantle, #tropos, #atmosphere, #turn, #spec, #closer, #record, #lamps and #colours. #speaker-red, #core-amber and #mantle-black go to /tropos/red, /core/ambe…"
+    }
+  ],
+  "totalTokens": 2241775,
+  "totalToolCalls": 534
+}
