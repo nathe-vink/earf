@@ -2738,6 +2738,8 @@ def rc_finish(web):
     site_fix.finish_12(web)
     site_fix.finish_13(web)
     site_fix.finish_14(web)
+    import site_next                    # C7 (the coordinator 22 Dec, the owner's 'Go for it'): every page rebuilt from one product list
+    site_next.build(web)
 
 
 BANNED_RC = r'seven colors|Ember to Fog|Smoke as current|still to come|on hold|polished black' if EIGHT else r'eight colors|to Smoke|Smoke as current'
