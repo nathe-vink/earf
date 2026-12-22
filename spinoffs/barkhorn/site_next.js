@@ -65,15 +65,19 @@
     // specifications: the first group open on a wide screen, all closed on a phone
     if (phone.matches) document.querySelectorAll('.specs details[open]').forEach(d => d.removeAttribute('open'));
 
-    // the ask bar, on a phone only: shown once the in-page button has scrolled away, and not over the enquiry block
+    // the ask bar, on a phone only: shown once the in-page button has scrolled away above, and not over the enquiry block.
+    // Read from the positions on every scroll (an observer misses a jump from far below straight back to the top)
     const bar = document.querySelector('.ask-bar'), ask = document.getElementById('ask'), write = document.getElementById('write');
-    if (bar && ask && 'IntersectionObserver' in window) {
-      let askGone = false, writeIn = false;
-      const show = () => { const on = phone.matches && askGone && !writeIn; bar.classList.toggle('on', on); bar.hidden = false;
-        bar.setAttribute('aria-hidden', String(!on)); bar.querySelector('a').tabIndex = on ? 0 : -1; document.body.classList.toggle('has-bar', phone.matches); };
-      new IntersectionObserver(([e]) => { askGone = !e.isIntersecting && e.boundingClientRect.top < 0; show(); }).observe(ask);
-      if (write) new IntersectionObserver(([e]) => { writeIn = e.isIntersecting; show(); }).observe(write);
-      phone.addEventListener && phone.addEventListener('change', show);
+    if (bar && ask) {
+      let queued = false;
+      const show = () => { queued = false;
+        const a = ask.getBoundingClientRect(), w = write ? write.getBoundingClientRect() : null;
+        const on = phone.matches && a.bottom < 0 && !(w && w.top < innerHeight && w.bottom > 0);
+        bar.classList.toggle('on', on); bar.hidden = false; bar.setAttribute('aria-hidden', String(!on));
+        bar.querySelector('a').tabIndex = on ? 0 : -1; document.body.classList.toggle('has-bar', phone.matches); };
+      const q = () => { if (!queued) { queued = true; requestAnimationFrame(show); } };
+      addEventListener('scroll', q, { passive: true }); addEventListener('resize', q);
+      phone.addEventListener && phone.addEventListener('change', q);
       show();
     }
   });
