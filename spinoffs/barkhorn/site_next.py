@@ -25,13 +25,15 @@ ASK = 'Make first contact'              # the owner's label (24 Nov)
 WRITE_LINE = 'Everything is made to order, so we quote each piece instead of listing prices. Designers, dealers and press: the same address.'
 
 KEYS = ['red', 'orange', 'amber', 'green', 'blue', 'violet', 'ice', 'black']        # spectrum order, as everywhere
+# the color dots as live shows them (its later :root block; the coordinator 22 Dec 19:25)
+DOT = {'red': '#B50404', 'orange': '#D35D17', 'amber': '#C5BC1E', 'green': '#027614', 'blue': '#1169C1', 'violet': '#500CB4', 'ice': '#F6F8F8', 'black': '#34323A'}
 
 # the one product list: nav, footer, tiles and breadcrumbs all read it
 PRODUCTS = [
     dict(id='speaker', route='tropos', name='Tropos', kind='Horn speaker', size='51 in (1295 mm) tall',
          line='A powered horn speaker, sold in pairs.', tile=lambda k, n: f'{k}-tall.webp'),
     dict(id='turntable', route='mantle', name='Mantle', kind='Turntable', size='17.7 in (450 mm) wide',
-         line='A belt-drive turntable with its phono stage built in.', tile=lambda k, n: f'tile-mantle-{n}.webp'),
+         line='A belt-drive turntable with its phono stage built&nbsp;in.', tile=lambda k, n: f'tile-mantle-{n}.webp'),
     dict(id='dome', route='hemisphere', name='Hemisphere', kind='Pendant', size='7.9 in (200 mm) across',
          line='The shade comes off by hand; shades in all eight colors are sold separately.', tile=lambda k, n: f'tile-hemisphere-{n}.webp'),
     dict(id='orb', route='core', name='Core', kind='Table lamp', size='7.4 in (187 mm) tall',
@@ -42,12 +44,12 @@ BYROUTE = {p['route']: p for p in PRODUCTS}
 # About <name>: two or three plain sentences, drawn only from the spec (drafts for the owner's approval)
 ABOUT = {
     'tropos': ['The horn is thermoformed from 0.4 in (10 mm) cast acrylic and polished inside and out.',
-               'The cabinet&rsquo;s walls are 0.8 in (20 mm) thick and tinted all the way through, so the white lining shows.',
-               'A Hypex amplifier with its own DSP is built in, so it needs no separate amp.'],
-    'mantle': ['Rega&rsquo;s 24 V motor sits under the plinth, and Rega&rsquo;s RB330 arm carries an Ortofon 2M Black, fitted.',
-               'It plays at 33 and 45, picked by a button on the Neo PSU, and the dust cover comes with it.'],
+               'The cabinet&rsquo;s walls are 0.8 in (20 mm) of {see-through acrylic, tinted all the way through|clear acrylic}, so the white lining inside shows.',
+               'A Hypex amplifier, set up for its horn and woofer, is built in, so it needs no separate amp.'],
+    'mantle': ['A Rega motor sits under the plinth, and the Rega RB330 arm comes with an Ortofon 2M Black cartridge installed.',
+               'It plays 33 and 45 rpm records, switched by a button on its power supply, and the dust cover is included.'],
     'hemisphere': ['Twenty-four LEDs face away from you, so there&rsquo;s no bright point to look into.',
-                   'It dims on a standard phase-cut dimmer, leading or trailing edge.'],
+                   'It dims on a standard wall dimmer.'],
     'core': ['It charges on its dock in two to three hours, and its three cells are replaceable, behind a hatch under the base.',
              'The ball comes off by hand, and the lamp is designed to meet IP44, for terraces and spilled drinks.'],
 }
@@ -192,8 +194,9 @@ class Site:
 </head>
 '''
 
-    def header(self, here=''):
-        items = ''.join(f'<li><a href="/{p["route"]}/ember"{" aria-current=\"page\"" if here == p["route"] else ""}>'
+    def header(self, here='', exact=True):
+        cur = ' aria-current="page"' if exact else ' aria-current="true"'      # a product's other colors: its nav link is 'true', not 'page'
+        items = ''.join(f'<li><a href="/{p["route"]}/ember"{cur if here == p["route"] else ""}>'
                         f'<span class="nav-name">{p["name"]}</span><span class="nav-kind">{p["kind"]}</span></a></li>' for p in PRODUCTS)
         items += f'<li><a href="/contact"{" aria-current=\"page\"" if here == "contact" else ""}><span class="nav-name">Contact</span></a></li>'
         return f'''<body>
@@ -225,7 +228,7 @@ class Site:
     def tile(self, p, k, h='h3', current=False):
         n = self.slug[k]
         alt = f'{p["name"]} in {self.name[k]}'
-        return (f'<a class="tile" href="/{p["route"]}/{n}">{self.img("img/rc/" + p["tile"](k, n), alt, sizes="(max-width: 760px) 50vw, 25vw")}'
+        return (f'<a class="tile" href="/{p["route"]}/{n}">{self.img("img/rc/" + p["tile"](k, n), "", sizes="(max-width: 760px) 50vw, 25vw")}'
                 f'<span class="kicker">{p["kind"]}</span><{h} class="tile-name">{p["name"]}</{h}></a>')
 
     def family(self, k='red', skip=None, heading='The family'):
@@ -240,10 +243,10 @@ class Site:
         for k in KEYS:
             n = self.slug[k]
             cur = ' aria-current="page"' if k == current else ''
-            out.append(f'<li><a href="/{p["route"]}/{n}"{cur}>{self.img("img/rc/" + p["tile"](k, n), f"{p['name']} in {self.name[k]}", sizes="(max-width: 760px) 25vw, 12vw")}'
+            out.append(f'<li><a href="/{p["route"]}/{n}"{cur}>{self.img("img/rc/" + p["tile"](k, n), "", sizes="(max-width: 760px) 25vw, 12vw")}'
                        f'<span class="swatch-name">{self.name[k]}</span></a></li>')
         return (f'<section class="sec col" id="colors" aria-labelledby="colors-h">'
-                f'{self.section_head("Eight colors", "colors", "All four pieces come in all eight, in the same cast acrylic, tinted through.")}'
+                f'{self.section_head("Eight colors", "colors", "All four pieces come in all eight colors, in cast acrylic.")}'
                 f'<ul class="swatches">{"".join(out)}</ul></section>')
 
     def enquiry(self, href=None, k=None, p=None):
@@ -291,6 +294,11 @@ class Site:
                 + self.header() + hero + self.family('red') + self.colors(tr) + about + self.enquiry() + self.footer())
         self.write('index.html', page)
 
+    @staticmethod
+    def alt_fog(s, k):
+        """{a|b}: a, or b on Fog (water-clear)."""
+        return re.sub(r'\{([^{}|]*)\|([^{}]*)\}', lambda m: m.group(2) if k == 'ice' else m.group(1), s)
+
     def cols(self, srcs):
         """Columns in proportion to the pictures' widths at one height, so a pair stands level."""
         if len(srcs) < 2:
@@ -320,12 +328,18 @@ class Site:
             a = [(f'img/rc/{k}-horn-back.webp', 'The horn from behind: its compression driver, on four black posts.', ''),
                  (f'img/rc/plate-{k}.webp', 'The built-in amplifier, from behind.', '')]
         elif R == 'mantle':
-            g = [[(f'img/rc/mantle-{n}.webp', f'Mantle in {N}, under a spot.', '')],      # the wide one first: the deck large on the first screen
-                 [(f'img/rc/mantle-{n}-house.webp', f'Mantle in {N}.', '')]]
+            g = [[(f'img/rc/mantle-{n}.webp', f'Mantle in {N}, under a spot.', '')]]      # (the house picture is its tile, not repeated here)
             a = [(f'img/rc/mantle-{n}-cover.webp', f'Mantle in {N}, its dust cover on.', ''),
                  ('img/rc/mantle-bar.webp', 'Mantle in Ember on the bar with a record on, a Core in Ember beside it, a Tropos and record shelves behind.', self.shown(['red'], k))]
         elif R == 'hemisphere':
             e = self.shown(['red'], k)
+            cut = ('img/rc/hemisphere-ember-cutaway-phone.webp', 'Hemisphere in Ember, cut in half: the white diffuser, the clear shell tinted outside, the black center, the LEDs on a ring facing up, and warm white light going down', e)
+            if k != 'red':      # another color: its own two pictures, the bar and the cluster; the Ember details stay on Ember's page
+                g = [[(f'img/rc/hemisphere-{n}.webp', f'Hemisphere lit, its {N} shade glowing beneath a satin black cap.', ''),
+                      (f'img/rc/hemisphere-{n}-under.webp', f'Hemisphere from below, lit: the opal diffuser inside its {N} shade.', '')],
+                     [('img/rc/bar-pendants.webp', 'Five Hemispheres over a bar in Acid, Ember and Dust, two Cores on the counter below.', self.shown(['red', 'orange', 'amber'], k))],
+                     [('img/rc/hemisphere-cluster.webp', 'Eight Hemispheres hung at different heights, one in each color.', '')]]
+                return g, [cut]
             g = [[(f'img/rc/hemisphere-{n}.webp', f'Hemisphere lit, its {N} shade glowing beneath a satin black cap.', ''),
                   (f'img/rc/hemisphere-{n}-under.webp', f'Hemisphere from below, lit: the opal diffuser inside its {N} shade.', '')],
                  [('img/rc/hemisphere-ember-table.webp', 'Hemisphere in Ember, lit, its rim 20 in (0.5 m) over an oak table.', e)],
@@ -333,24 +347,24 @@ class Site:
                   ('img/rc/hemisphere-ember-cap.webp', 'Its cap, satin black anodized aluminum.', e)],
                  [('img/rc/bar-pendants.webp', 'Five Hemispheres over a bar in Acid, Ember and Dust, two Cores on the counter below.', self.shown(['red', 'orange', 'amber'], k))],
                  [('img/rc/hemisphere-cluster.webp', 'Eight Hemispheres hung at different heights, one in each color.', '')]]
-            a = [('img/rc/hemisphere-ember-cutaway.webp', 'Hemisphere in Ember, cut in half: the white diffuser, the clear shell tinted outside, the black center, the LEDs on a ring facing up, and warm white light going down', e,
-                  'img/rc/hemisphere-ember-cutaway-phone.webp'),
+            a = [cut,
                  ('img/rc/hemisphere-ember-rim.webp', 'The rim of the Ember shade, lit, with the opal diffuser within.', e)]
         else:
-            g = [[(f'img/rc/core-{n}.webp', f'Core lit in {N}, sitting low in its satin base of the same color.', '')]]
+            g = [[(f'img/rc/core-{n}.webp', f'Core lit in {N}, sitting low in its satin base of the same color.', '', None, 'crop54')]]      # across the column, 5:4
             a = [('img/rc/core-bar-table.webp', 'Core in Ember on a bar table, a wall of records behind.', self.shown(['red'], k))]
         return g, a
 
     def figure(self, f, sizes, lazy=True, cls='pic'):
         src, alt, cap = f[0], f[1], f[2]
         phone = f[3] if len(f) > 3 else None
+        extra = f' {f[4]}' if len(f) > 4 else ''
         im = self.img(src, alt, lazy=lazy, sizes=sizes, srcset=self.srcset600(src))
         if phone:
             w, h = self.size(phone)
             im = f'<picture><source media="(max-width: 760px)" srcset="/{phone}" width="{w}" height="{h}">{im}</picture>'
         w, h = self.size(src)
         shape = 'tall' if h > w * 1.05 else 'wide' if w > h * 1.05 else 'square'
-        return f'<figure class="{cls} {shape}">{im}{f"<figcaption>{cap}</figcaption>" if cap else ""}</figure>'
+        return f'<figure class="{cls} {shape}{extra}">{im}{f"<figcaption>{cap}</figcaption>" if cap else ""}</figure>'
 
     def spec(self, p, k):
         c = self.C[k]
@@ -359,7 +373,7 @@ class Site:
         def fill(s):
             s = re.sub(r'\{([^{}|]*)\|([^{}]*)\}', lambda m: m.group(2) if k == 'ice' else m.group(1), s)
             lm = (self.LM.get(p['id']) or {}).get(k, '')
-            return (s.replace('{tint}', c['tint']).replace('{lm}', str(lm)).replace('{K}', str(self.KELVIN.get(k, ''))).replace('{care}', care))
+            return (s.replace('{tint}', c['tint']).replace('{lm}', str(lm)).replace('{K}', str(self.KELVIN.get(k, ''))).replace('{care}', care)).replace('they craze acrylic', 'they leave fine cracks in acrylic')
         groups = []
         for i, (h, rows) in enumerate(self.SPEC[p['id']]):
             body = (f'<p>{fill(rows[0][1])}</p>' if len(rows) == 1 else
@@ -382,7 +396,7 @@ class Site:
                 first = False
             style = f' style="{self.cols([f[0] for f in row])}"' if len(row) == 2 else ''
             rows.append(f'<div class="g-row g-{len(row)}"{style}>{"".join(figs)}</div>')
-        dots = ''.join(f'<li><a href="/{p["route"]}/{self.slug[x]}" style="--c:{self.C[x]["col"]}" aria-label="{self.name[x]}"'
+        dots = ''.join(f'<li><a href="/{p["route"]}/{self.slug[x]}" style="--c:{DOT[x]}" aria-label="{self.name[x]}"'
                        f'{" aria-current=\"page\"" if x == k else ""}></a></li>' for x in KEYS)
         ask = self.ask_href(p, k)
         buy = f'''<aside class="buy" aria-label="{p["name"]} in {N}">
@@ -397,29 +411,29 @@ class Site:
   </aside>'''
         about_figs = ''.join(self.figure(f, '(max-width: 760px) 100vw, 40vw') for f in a)
         about = (f'<section class="sec col about about-product" id="about" aria-labelledby="about-h">'
-                 f'<div class="about-text">{self.section_head("About " + p["name"], "about")}{"".join(f"<p>{s}</p>" for s in ABOUT[p["route"]])}</div>'
+                 f'<div class="about-text">{self.section_head("About " + p["name"], "about")}{"".join(f"<p>{self.alt_fog(s, k)}</p>" for s in ABOUT[p["route"]])}</div>'
                  f'<div class="pair pair-{len(a)}" style="{self.cols([f[0] for f in a])}">{about_figs}</div></section>')
         crumbs = (f'<nav class="col crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>'
                   f'<li><a href="/{p["route"]}/ember">{p["name"]}</a></li><li aria-current="page">{N}</li></ol></nav>')
-        pdp = f'<div class="col pdp"><div class="gallery" aria-label="Pictures">{"".join(rows)}</div>{buy}</div>'
+        pdp = f'<div class="col pdp"><div class="gallery-wrap"><div class="gallery" aria-label="Pictures">{"".join(rows)}</div></div>{buy}</div>'
         bar = f'<div class="ask-bar" hidden><a class="btn btn-wide" href="{esc(ask)}">{ASK}</a></div>'
         h = self.heads.get(rel, {})
         title = h.get('title') or f'{p["name"]} in {N} · EARF'
         page = (self.head(rel, title, h.get('desc') or '', h.get('image', ''), h.get('alt', ''), f'/{p["route"]}/{n}')
-                + self.header(p['route']) + crumbs + pdp + about + self.colors(p, k) + self.spec(p, k)
+                + self.header(p['route'], exact=(k == 'red')) + crumbs + pdp + about + self.colors(p, k) + self.spec(p, k)
                 + self.family(k, skip=p['route'], heading=f'The family in {N}') + self.enquiry(ask) + bar + self.footer())
         self.write(rel, page)
 
     def contact(self):
-        def link(label, subject):
-            return f'<li><a href="{esc(self.mailto(subject, "Product: " + chr(10) + "Color: " + chr(10) + "Quantity: " + chr(10) + "Country: "))}">{label}</a></li>'
+        def link(label, subject, fields=('Product', 'Color', 'Quantity', 'Country')):
+            return f'<li><a href="{esc(self.mailto(subject, chr(10).join(x + ": " for x in fields)))}">{label}</a></li>'
         h = self.heads.get('contact.html', {})
         body = f'''<section class="sec col contact" aria-labelledby="contact-h">
   <h1 id="contact-h">Contact</h1>
   <p class="lead">{WRITE_LINE}</p>
   <p class="address"><a href="mailto:{MAIL}">{MAIL}</a></p>
   <div class="contact-cols">
-    <div><h2>Write about</h2><ul class="mail-links">{link("A quote", "A quote")}{link("Trade and dealers", "Trade and dealers")}{link("Press", "Press")}</ul></div>
+    <div><h2>Email us about</h2><ul class="mail-links">{link("A quote", "A quote")}{link("Trade and dealers", "Trade and dealers")}{link("Press", "Press", ("Publication", "Deadline"))}</ul></div>
     <div><h2>Tell us</h2><ul class="tell"><li>Which piece, and in which color</li><li>How many</li><li>The country it&rsquo;s going to</li><li>For trade: your studio or shop</li></ul></div>
   </div>
 </section>'''
