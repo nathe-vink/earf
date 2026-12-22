@@ -1,0 +1,765 @@
+{
+  "summary": "Four reviewers look at the live EARF site from different angles, one synthesizer ranks the improvements, one skeptic challenges them",
+  "agentCount": 6,
+  "logs": [
+    "4 of 4 reviews returned"
+  ],
+  "result": {
+    "reviews": [
+      {
+        "lens": "organization",
+        "result": {
+          "summary": "The site is a catalog with no backbone. The home page goes hero, four tiles, an unheaded wall of eight landscape renders, then an email address. Every product page goes picture, one sentence, then a data sheet. So nothing tells a visitor who EARF is, what the acrylic and the eight colors are about, or why these four objects belong together. On top of that, the same jobs are done differently from place to place: nav words that don't match the product names, five color pickers, four different color strips, three card designs at two widths, and breadcrumbs with and without a category. That is what reads as disorganized. The only path to enquire ends on a contact page thinner than the home page, above a footer with one link.",
+          "findings": [
+            {
+              "id": "home-has-no-story",
+              "where": "Home: home-desktop-s00, s01, s02; home-phone-s00, s01. Source: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree4/spinoffs/barkhorn/site/index.html, main#home (#top, #family, #places, #contact). The copy that isn't used sits in main#line.",
+              "problem": "The home page is four blocks under three headings: (1) the hero; (2) 'The family.' (eight color chips, four tiles, a renders note); (3) an unheaded wall of eight Tropos renders standing in lava, desert, rain, forest, snow, dry grass, fog and a meteor strike, captioned only with color names (home-desktop-s01, the largest block on the page); (4) 'Write to us.' Nothing says who makes these things, what tinted-through cast acrylic is or how made to order works. Outside the hero, the family never appears together in a room. On a phone the home page (2,719 px) is shorter than every product page (4,188 to 5,099 px), and the landscape wall becomes an unlabeled sideways strip (home-phone-s01).",
+              "why_it_hurts": "Visitors get an index and a mood wall, but no reason to care and no sense of the maker. A big block with no heading reads as filler, and a front door this thin reads as unfinished. This is the main source of 'lackluster.'",
+              "fix": "Have the generator build #home as a fixed run of named sections. Each gets a heading, a sentence or two that adds what the picture can't show, and one picture style. (1) Hero. (2) The family (the four tiles). (3) One spread per product, using room renders that already exist (tropos-bar, bar-pendants, hemisphere-ember-table, core-bar-table, mantle-bar): a full-width picture, the name, two lines of fact, a link. (4) Eight colors (see the color finding). (5) The material and made to order: two short paragraphs in the owner's words, with the cutaway and horn-back renders. (6) Write to us. Copy for two of the spreads already sits unused in the retired #line views: 'Each cabinet is 20 mm cast acrylic, tinted through. The lining shows through the walls.' and 'Its tinted plinth is raised 40 mm on four black posts over a smoked base. The motor is fixed under the plinth, and the phono stage is built in.' If the landscape wall stays, give it a heading and a job. Otherwise move it to the Tropos page, where each color's landscape is already the sixth picture.",
+              "impact": "high",
+              "effort": "large"
+            },
+            {
+              "id": "product-pages-lead-with-a-data-sheet",
+              "where": "Every product page: tropos-ember-desktop-s00/s01, tropos-ice-desktop-s00/s01, hemisphere-ember-desktop-s00 to s02, core-ember-desktop-s00/s01, mantle-ember-desktop-s00/s01, and phone s00 to s02 of each. Source: index.html main#pdp. const PARA = {} is empty; #p-lights is shown only for hemisphere; VORDER puts the room renders last.",
+              "problem": "Every product page runs in the same order: gallery and buy box with one sentence of description; 'Specifications', a monospace table in four to six groups; an unheaded color strip; 'How it lights' (Hemisphere only); a button; unheaded related tiles. The specs take about 1,250 px on desktop and 1,700 to 1,950 px on a phone: 42 percent of the Tropos phone page and 47 percent of Mantle's. The generator has a paragraph slot under the description, but PARA is empty for all four products. The only explanatory block on any product page, the Hemisphere cutaway, comes after the specs and the color strip. Tropos, Core and Mantle have nothing like it. The lived-in room renders sit at or near the end of each carousel as small thumbnails.",
+              "why_it_hurts": "The page hands over a data sheet before it has said anything about the object, so it reads as a catalog listing, not a design brand. On a phone the specs are close to half the page.",
+              "fix": "Have the generator use one module order on all four pages. (1) Gallery and buy box. (2) A full-width room render as a break. (3) 'About <name>': two or three picture-and-text modules built from facts already in the specs. Tropos: the horn thermoformed from 10 mm acrylic on four posts, the 20 mm walls tinted through with the white lining showing, the built-in amplifier. Hemisphere: How it lights, moved up, and the shade that comes off by hand. Core: cordless, about five hours a charge, the ball comes off by hand, designed to meet IP44. Mantle: the plinth raised over a smoked base, the Rega arm and Ortofon 2M Black fitted, the phono stage built in. (4) Eight colors. (5) Specifications as collapsible groups, the first one open. (6) The enquiry. (7) Related. Fill PARA with a short paragraph for each product.",
+              "impact": "high",
+              "effort": "medium"
+            },
+            {
+              "id": "nav-words-differ-from-product-names",
+              "where": "Header and breadcrumbs on every page: tropos-ember-desktop-s00 ('Home / Tropos in Ember'), hemisphere-ember-desktop-s00 and core-ember-desktop-s00 ('Home / Lighting / ...'), mantle-ember-desktop-s00 ('Home / Mantle in Ember'), lighting-desktop-s00. Source: index.html nav#nav (data-carry links); route(), which rewrites the old /tropos and /mantle pages to product pages; renderProduct, which shows the middle crumb only for lighting.",
+              "problem": "The nav says Speakers, Lighting, Turntable, Contact. Every card, heading, page title and URL says Tropos, Hemisphere, Core, Mantle. 'Speakers' (plural, for one speaker) and 'Turntable' drop you straight onto a product page in whatever color you last picked, while 'Lighting' opens a category page. The breadcrumbs follow suit. The lamps get 'Home / Lighting / Hemisphere in Ember'. The other two get 'Home / Tropos in Ember' and 'Home / Mantle in Ember', because the Speakers and Turntable landing pages were retired.",
+              "why_it_hurts": "The two vocabularies never meet. The header doesn't show that there are four products or which name is which, and nav items that behave two different ways feel unplanned.",
+              "fix": "Generate the nav from the product list: Tropos, Mantle, Hemisphere, Core (the two sound pieces, then the two lamps), then Colors, then Contact. In the phone menu, show the kind under each name (Horn speaker, Turntable, Pendant, Table lamp). Make every breadcrumb 'Home / <Product> / <Color>'. Keep the color carry-over. Drop the Lighting level unless that page is rebuilt (see the Lighting finding).",
+              "impact": "high",
+              "effort": "small"
+            },
+            {
+              "id": "colors-have-no-home",
+              "where": "Home: home-desktop-s00 (the 'See the colors' button and the chips) and s01 (the landscape wall). Product buy boxes: tropos-ember-desktop-s00 (eight unnamed dots). Lighting: lighting-desktop-s00 (small named dots). Source: index.html. The #colors anchor sits inside section#family. The color pages are retired: route() sends #color-* to Tropos, and vercel.json redirects /colors/:name to /tropos/:name. D.clouds already holds each color's plain description.",
+              "problem": "The tagline is 'A world of sound, in color.' and the hero's second button says 'See the colors', but it scrolls to 'The family.' The eight colors are shown five different ways: (1) named chips that swap the home tiles; (2) a landscape wall that links only to Tropos; (3) unnamed dots on product pages, with the name only in 'Color: Ember'; (4) small named dots on Lighting; (5) photo strips under the specs. Nowhere does the site say what the names mean (Fog is water-clear, Smoke smoked gray, Acid golden yellow, Poison bottle green), or that the same eight run across all four products.",
+              "why_it_hurts": "The brand's organizing idea has no home and no explanation. The colors read as decoration, and five pickers read as clutter.",
+              "fix": "Give color one section and one component. Have the generator add an 'Eight colors' section to the home page: a heading, one sentence (cast acrylic tinted through; the same eight across the family), then eight entries. Each entry has its name, its plain description from D.clouds (Translucent red ... Water-clear, Smoked gray) and the four products in that color, each a link; tile renders exist for every product and color. Point 'See the colors' and a Colors nav item at it. Use one swatch everywhere, a dot with its name, including in the product buy box.",
+              "impact": "high",
+              "effort": "medium"
+            },
+            {
+              "id": "enquiry-ends-in-a-dead-end",
+              "where": "Contact: contact-desktop-s00, contact-phone-s00. The footer on every page (home-desktop-s02, tropos-ember-desktop-s02). The product buy box (tropos-ember-desktop-s00). Source: index.html #contact (the contact page is the home page with every other section hidden by .only-contact), footer .foot-nav, renderAsk.",
+              "problem": "The Contact page is just the home page's last block shown alone: 'Write to us.' (an H2; the page has no H1), one sentence and the address. It fills the top left of the screen, and the footer floats up at about 740 px. It names designers, dealers and press but gives none of them anything: nothing on what to include, nothing on what happens after you write, and no studio beyond 'Designed in San Francisco' in the footer. The product button quietly fills in the subject ('Tropos in Ember') plus 'Quantity' and 'Country' lines, but nobody is told, and the Contact page's link is a bare address. Every page's footer has one link, 'Contact'. The buy box stacks three contact actions: the button, an unlabeled chain-link icon that copies the page link, and the address with 'Copy address'. Not checked here: the open-items list notes that earf.world has no MX record. If that still holds, every one of these leads nowhere.",
+              "why_it_hurts": "The site's only call to action ends on a page with less to say than the home page, and no footer leads back into the products, so a visit ends at a dead end.",
+              "fix": "Have the generator build a real Contact page: an H1; three email links with filled-in subjects (A quote / Trade and dealers / Press), carrying the same product, color, quantity and country lines as the product button; two or three lines in the owner's words on what writing gets you today (made to order, quoted, nothing built yet); the studio's city; one picture. Under each product's button, add one line: 'Opens an email with Tropos in Ember filled in. Everything is made to order, so we quote.' Move the copy-link icon out of the button row. Give the footer the four product names, Colors, Contact and the address.",
+              "impact": "high",
+              "effort": "small"
+            },
+            {
+              "id": "color-strips-differ-on-every-product-page",
+              "where": "Under the specs: tropos-ember-desktop-s01 (eight separate light-studio tiles), hemisphere-ember-desktop-s01 (one dark panorama with a white box on Ember), core-ember-desktop-s01 and s02 (two panoramas stacked, lit on black, then unlit on gray), mantle-ember-desktop-s01 (none). On phones, core-ember-phone-s01 and s02 become four bands of four. Source: index.html const ROWS (speaker 'fronts', dome one row, orb two rows, turntable none); section#p-rows has the aria-label 'In each color' but no visible heading.",
+              "problem": "Each of the four sibling pages has a different color strip, and none has a heading or color names. Core shows two strips in a row, with nothing saying one is lit and one is off. Mantle has none. Every strip repeats the dots already in the buy box.",
+              "why_it_hurts": "The same job done four ways on four sibling pages is the clearest 'disorganized' signal on the product pages. Unlabeled bands of images look like stray pictures.",
+              "fix": "Use one 'Eight colors' module on all four pages, after the story and before the specs: a visible heading, each color's name under its picture, the current color marked, one picture style. For Core, use a 'Lit / Off' switch over a single strip instead of two stacked strips. Generate Mantle's strip from the existing tile-mantle-<color> renders so all four pages match.",
+              "impact": "medium",
+              "effort": "medium"
+            },
+            {
+              "id": "three-cards-two-widths-mixed-grounds",
+              "where": "Home: home-desktop-s00 and s01 ('The family.' and the chips start at x = 116; the tiles, the renders note and the landscape wall run from x = 16 to 1424; 'Write to us.' is back at 116). Related rows: tropos-ember-desktop-s02, hemisphere-ember-desktop-s02/s03, core-ember-desktop-s02, mantle-ember-desktop-s02, and their phone versions. Lighting: lighting-desktop-s00. Source: index.html .mk-wide (min(100% - 32px, 1440px)) against .wrap (max-width 1240px); the OTHERS ground colors (#E9E5DC for Tropos and Mantle, #231F1F and #242121 for the lamps).",
+              "problem": "The same four products appear as three different cards at two widths: home tiles with an outlined 'See Tropos' pill and arrow; Lighting's gray panel with a small thumbnail, named dots and a solid black button; and, on phones, related tiles turned into side-by-side rows. As a result the home page zigzags between two left edges. Tile rows mix light-ground pictures (Tropos, Mantle) with near-black ones (the lamps), and on the lamp pages the related row alternates light, dark, light. The related row carries the chosen color over to the other three products, but it has no visible heading, so nobody notices. Headings also switch style: 'The family.' and 'Write to us.' end in periods, 'Specifications', 'How it lights' and 'Lighting' don't.",
+              "why_it_hurts": "Edges that don't line up, cards that change from page to page and alternating light and dark pictures are what the eye reads as 'disorganized', even when each piece is fine.",
+              "fix": "Use one tile, one column and one heading style. Put the home tiles and the landscape wall on the same 1240 px wrap as the headings (or move every heading to the wide edge). Use the standard tile on Lighting. Pick periods or no periods for all headings. Order every tile row the same way, the two sound pieces then the two lamps (Tropos, Mantle, Hemisphere, Core); the grounds then pair up light, light, dark, dark without new renders. Give the related row a visible heading that names the color it carries: 'The family in Ember'.",
+              "impact": "medium",
+              "effort": "small"
+            },
+            {
+              "id": "product-first-screen",
+              "where": "First screen of every product page: tropos-ember-desktop-fold and s00 (the picture at x = 271 to 734 inside a 116 to 889 column; the thumbnails flush left at 113; the counter and arrows flush right at 752 to 889). Phones: tropos-ember-phone-fold, core-ember-phone-fold (the picture 280 px wide in a 358 px column; a fixed 'Make first contact' bar under the thumbnails; the name below the fold). Source: index.html #pdp .gallery (a 3:2 stage holding 4:5 pictures), .ask-bar.",
+              "problem": "On desktop the gallery uses three alignments at once: the picture floats in the middle of a wider stage with about 155 px of blank space on each side, the thumbnails sit flush left and the controls flush right. On a phone the first screen shows the breadcrumb, the picture, the arrows, the thumbnails and a black 'Make first contact' bar, but not the product's name. 'Tropos' first appears below the fold, followed by a second 'Make first contact'.",
+              "why_it_hurts": "The most important screen looks unresolved, and on a phone the page asks for contact before it has said what the thing is.",
+              "fix": "Size the stage to the pictures' own 4:5 shape and line up the picture, thumbnails and controls on one left edge. Alternatively, swap the carousel for a column of full-width pictures beside the buy box, which is already sticky. On phones, put the eyebrow and name above the picture, and keep the fixed bar hidden until the buy box's own button has scrolled up out of view.",
+              "impact": "medium",
+              "effort": "medium"
+            },
+            {
+              "id": "lighting-page-is-scaffolding",
+              "where": "Lighting: lighting-desktop-s00, s01; lighting-phone-s00, s01. Source: index.html .lineview[data-line=lighting].",
+              "problem": "The page is H1 'Lighting', a room render with a five-link caption, two gray cards with named dots and 'See' buttons, then the same two unheaded color strips the product pages show. Not one sentence says how the two lamps differ: a pendant that hangs from its cord versus a cordless lamp the specs call 'a glow, not a reading light'. The cutaway isn't here either. On a phone the room render drops below the cards, and the five links wrap onto three lines. It is the site's only category page.",
+              "why_it_hurts": "A page that re-lists two products without comparing them reads as scaffolding, and as the only category page it makes the nav uneven.",
+              "fix": "Either drop the page (the nav names the products, and the lamp breadcrumbs become 'Home / Hemisphere / Ember') or have the generator make it earn its place: a one-line intro; a 'Which lamp' comparison built from the spec data (hanging vs. cordless; light for a table vs. a glow; both 2200 K; size; the shade or ball comes off by hand); the cutaway; the room render; then the two lamps in the standard tile.",
+              "impact": "medium",
+              "effort": "small"
+            },
+            {
+              "id": "hero-carries-a-third-menu",
+              "where": "Home hero: home-desktop-s00 (four underlined names along the foot of the picture); home-phone-s00 and home-phone-fold (the same four as a 2 x 2 grid between the picture and the subhead, with the picture shrunk to 246 px wide in a 358 px column). Source: index.html nav.hero-names and 41 CSS rules for this one row.",
+              "problem": "The hero carries nine links on one screen: four nav items, two buttons and four 'in the picture' names (Tropos in Acid, Hemisphere in Ember, Core in Ember, Mantle in Ember). To fit them all into a phone's first screen, the picture is shrunk and centered, so the headline, picture, names, subhead and buttons stack as five separate pieces. The row has 41 CSS rules for particular screen sizes, a sign it has been forced into place.",
+              "why_it_hurts": "The front door offers no single next step, and on a phone the hero looks assembled rather than composed.",
+              "fix": "Drop the names row from the hero (keep the alt text). Let the phone picture run full width and keep one primary button. Put the 'in this room' links on the room spread lower on the home page, where a list of names belongs.",
+              "impact": "low",
+              "effort": "small"
+            }
+          ]
+        }
+      },
+      {
+        "lens": "visual",
+        "result": {
+          "summary": "The base is sound: a paper-and-ink palette, a strong lived-in bar render and a clean Tropos studio set. The site looks disorganized for three reasons: products appear in five different photographic styles, often inside one row; the home page grid switches between two widths; and the same ideas (eight colors, how to enquire) use a different component on every page. It looks lackluster because every section after the hero is a grid of equal tiles with no change of scale, and the type is upside down (the hero line is 47 px while section labels are 64 px, all in one heavy sans). On top of that, product pages run into a 1,250 px monospace spec sheet, while the best room and detail renders show only as 64 px thumbnails.",
+          "findings": [
+            {
+              "id": "F1-photo-language",
+              "where": "home (home-desktop-s00, home-desktop-s01, home-phone-s00); related rows on every product page (tropos-ember-desktop-s02, tropos-ice-desktop-s02, hemisphere-ember-desktop-s02, core-ember-desktop-s02, mantle-ember-desktop-s01/s02, *-phone-s02); gallery thumbnails (tropos/hemisphere/core/mantle-ember-desktop-s00); Core color strips (core-ember-desktop-s01, core-ember-desktop-s02, core-ember-phone-s02)",
+              "problem": "Products appear on five different backgrounds, often in the same row: warm-white seamless (Tropos, Mantle), charcoal seamless (Hemisphere, Core), flat neutral gray #707070 to #767676 (Core's unlit strip, the Hemisphere 'off' and 'cap' frames, Mantle frames 2-3), the dark library bar, and fantasy landscapes. The home family row reads light/dark/dark/light (a checkerboard on a phone), and every related row repeats it. One Hemisphere gallery mixes black, dark gray, mid gray, a brown table scene, the library and a gray cluster. Scale and camera height also change from tile to tile: Tropos fills about 70% of its tile's height, Core about 45%, Hemisphere a third, Mantle a quarter. Mantle is shot from well above, Hemisphere at eye level. On the Core page a glowing strip on black sits directly above the same row unlit on flat gray.",
+              "why_it_hurts": "Each picture reads as if it came from a different shoot. This is the biggest single reason the site feels disorganized. The flat-gray frames look like an unlit 3D viewport, the 'bad job at looking real' case the owner ranks worst, and neutral gray looks even colder on the warm paper page.",
+              "fix": "Now, without new renders: (1) list products in the order Tropos, Mantle, Hemisphere, Core in the family tiles and every related row, so a row splits into a light pair (sound) and a dark pair (light) instead of alternating. Put a small label over each pair. (2) Drop core-row-day.webp (the gray strip) from the Core page. Drop the gray 'off', 'cap' and 'cover' frames from the galleries, or move them to the end. (3) Order every gallery as studio shots, then details, then the room. Next: write one catalog spec and re-render the 16 lamp tiles to it, lamps lit. The spec: one seamless background, ideally graded to the page color #F4F1EC so the product stands on the page; camera about 15 degrees above; one focal length; product at about 70% of frame height; key light from the left.",
+              "impact": "high",
+              "effort": "medium"
+            },
+            {
+              "id": "F2-equal-tiles",
+              "where": "home (home-desktop-s00 to s02); every product page (tropos-ember-desktop-s00 to s02, hemisphere-ember-desktop-s00 to s03, core-ember-desktop-s00 to s02, mantle-ember-desktop-s00 to s02); lighting (lighting-desktop-s00/s01)",
+              "problem": "After the hero, every section is a row of equal tiles: 4 x 340 px family tiles, 8 x 340 px landscapes, 6 x 64 px thumbnails, 8 x 144 px color tiles, 3 x 392 px related tiles, and two panoramas of the same size. There is no single large image, no big/small pair and no text-led spread. The best pictures on the site appear only as 64 px thumbnails at the end of a carousel: the lived-in bar renders (tropos-bar, mantle-bar, core-bar-table, hemisphere-ember-table, bar-pendants) and the detail renders (red-horn-back with the engraved EARF, plate-red, hemisphere-ember-rim, mantle-ember-cover). Product pages go straight from the buy box into the spec sheet. Only Hemisphere has a story section ('How it lights'), and that is one sentence beside a 575 px image.",
+              "why_it_hurts": "Equal-tile grids from top to bottom are the rhythm of a catalog template. Without any change of scale nothing looks chosen, and that is what reads as lackluster. Editorial, Architectural Digest-style layouts get their energy from one large image, then a smaller pair, then a short block of text, and from showing the material up close.",
+              "fix": "Add two layout pieces to the generator and fill them with renders that already exist. 'Spread': one image at the container width (1208 px) with a one-line caption that adds a fact the picture can't show, taken from the spec (e.g. 'Horn: thermoformed cast acrylic, 0.4 in, polished inside and out'). 'Pair': two images side by side, split 7:5 and at different heights. On each product page, between the buy box and the specs, add the room render as a spread and then a detail pair (Tropos: horn-back + plate; Hemisphere: rim + under; Mantle: cover + house; Core: core-bar-table + the lit row). On the home page, add one spread of the bar between the family and the colors. The room files are 1600 px wide, so keep spreads within the container or re-export them at 2400 px for retina screens.",
+              "impact": "high",
+              "effort": "medium"
+            },
+            {
+              "id": "F3-type-hierarchy",
+              "where": "home hero (home-desktop-fold, home-desktop-s00) vs 'The family.' (home-desktop-s00) and 'Write to us.' (home-desktop-s02, contact-desktop-s00); product pages (tropos-ember-desktop-s00, hemisphere-ember-desktop-s02); lighting-desktop-s00",
+              "problem": "The brand line 'A world of sound, in color.' is the smallest headline on the home page. Its rule (.hs-hero .hero-title h1) is clamp(28px, 3.3vw, 52px), so 47.5 px at 1440, set in a column a third as wide as the photo. The section labels 'The family.' and 'Write to us.' are 64 px, the same as each product name and 'Lighting'. Lower levels are too close to tell apart: Specifications 36 px, How it lights 40 px, tile names 30 px. The stylesheet holds 51 different font sizes and 318 !important flags in its last block, stacked in dated 'fix list' layers. Every heading is Instrument Sans 600 with tight letter spacing.",
+              "why_it_hurts": "When the hero whispers and section labels shout, nothing reads as the main statement. One heavy sans for every heading, plus pill buttons everywhere, is a large part of why the site reads as a generic online store instead of an editorial design brand.",
+              "fix": "Generate type from six fixed sizes and map every element to one: display (hero) about 88 px, h1 (product or page title) 64, h2 (section) 40, h3 (tile name) 24, body 17, small 13. Make the hero line the largest type on the site and widen its column. For an editorial voice, set display, h1 and h2 in Instrument Serif at regular weight. It was drawn to pair with Instrument Sans, is free to use (OFL) and can be self-hosted like the current fonts. Keep Instrument Sans for text and controls. Generate one clean stylesheet from these sizes instead of adding more overrides.",
+              "impact": "high",
+              "effort": "medium"
+            },
+            {
+              "id": "F4-colors-six-ways",
+              "where": "home chips and landscapes (home-desktop-s00, home-desktop-s01); buy-box swatches (all *-desktop-fold); tropos-ember-desktop-s01 and tropos-ice-desktop-s01 (8 white tiles, black box); hemisphere-ember-desktop-s01 (black panorama, white box); core-ember-desktop-s01/s02 (black panorama over gray panorama); mantle-ember-desktop-s01 (none); lighting-desktop-s00/s01 (dot grids, two panoramas)",
+              "problem": "The same fact, eight colors, is shown in six different ways: pill chips on the home page; an untitled landscape grid; flat swatch disks in the buy box; a row of eight white-studio tiles on Tropos with a heavy black box on the current color; one panorama on Hemisphere and two on Core; and nothing at all on Mantle. The lamp panoramas mark the current color with thin white boxes that don't line up with the products: Hemisphere's box is 166 px wide, Core's is 204 px with the ball against its right edge. None of the product-page color rows shows a heading or the color names. The section has only a screen-reader label.",
+              "why_it_hurts": "Visitors have to relearn the color picker on every page, and the unlabeled strips read as leftover pictures rather than a section. One idea shown six ways is exactly what 'disorganized' looks like.",
+              "fix": "Generate one 'Eight colors' section and use it on all four product pages and on Lighting. It has a visible heading and eight equal 4:5 tiles on one background, with the color name under each. Mark the current color with a short underline under its name instead of a box over the picture. Pictures already exist for every product: the Tropos studio set, and hemisphere-, core- and mantle-<color>-800.webp. If the panoramas stay, show each only as one captioned spread, with no click boxes.",
+              "impact": "high",
+              "effort": "small"
+            },
+            {
+              "id": "F5-two-grid-widths",
+              "where": "home (home-desktop-s00, home-desktop-s01, home-desktop-s02); compare tropos-ember-desktop-s02",
+              "problem": "The home page uses two content widths. Headings, color chips, 'Write to us.' and the footer sit in .wrap: 1208 px of content, left edge at x=116 on a 1440 screen. The family tiles, the render note and the landscape grid sit in .mk-wide, which is min(100% - 32px, 1440px) with its left edge at x=16. So the chips start 100 px to the right of the tile directly below them, and the tiles run 100 px past the header's Contact button. On product pages the same family tiles sit in the 1208 px container and are 392 px wide instead of 340.",
+              "why_it_hurts": "A 100 px jog between a heading and its own grid is the most visible alignment error on the first scroll. It makes the page look assembled from parts rather than laid out on one grid.",
+              "fix": "Use one content width everywhere. Give .mk-wide the same width as .wrap (max 1240 px with 16 px gutters), or move the heading and chips into .mk-wide too. Save full-bleed width for deliberate spreads.",
+              "impact": "high",
+              "effort": "small"
+            },
+            {
+              "id": "F6-gallery-floats",
+              "where": "every product page, first screen (tropos-ember-desktop-fold, tropos-ice-desktop-fold, hemisphere-ember-desktop-s00, core-ember-desktop-s00, mantle-ember-desktop-s00); phones (tropos-ember-phone-fold, mantle-ember-phone-s00)",
+              "problem": "The 4:5 main picture (463 x 578 px) is centered in a 773 px frame, leaving about 155 px of empty page on each side. The arrows and the '1 / 6' counter are pinned to the frame's right edge (x of about 750 to 890), outside the picture, while the thumbnails are left-aligned at x=112. That is three alignments in one gallery. The studio background darkens to #C5C0B6 at the corners, so the picture shows as a pale, vignetted rectangle on the #F4F1EC page. Mantle, a wide object, fills less than a third of its frame's height. Core has only two thumbnails, so its strip is nearly empty. On a phone the frame's height is capped so the thumbnails stay on the first screen, which shrinks the picture to 280 px in a 358 px column.",
+              "why_it_hurts": "This is the first thing on every product page. A smallish picture floating in space, with its controls out in the empty margin, looks unfinished and makes a 51 in speaker feel small.",
+              "fix": "Size the frame to the picture and left-align it with the thumbnails, or let 4:5 pictures fill the column. Put the arrows and counter together in the picture's lower right corner, or drop the arrows, since the thumbnails already navigate. Grade studio frames so their background matches the page and the edge disappears. Crop Mantle frames to 5:4 or 1:1. On phones, show the picture full width at 4:5 and let the thumbnails fall below the first screen.",
+              "impact": "high",
+              "effort": "small"
+            },
+            {
+              "id": "F7-landscapes",
+              "where": "home landscape grid (home-desktop-s01 lower half, home-desktop-s02 top; home-phone-s01 scroller); Tropos gallery frame 6 (tropos-ember-desktop-s00, tropos-ice-desktop-s00)",
+              "problem": "Eight concept-art scenes make up the tallest section on the home page (about 940 px), with no heading or introduction: a lava field, desert, rain, forest, snow, hills, fog, and a meteor strike with fire and a column of smoke. They share a framing (the speaker small and centered) but their light and palette match nothing else on the site: not the warm, lived-in bar in the hero, nor the studio tiles just above. The Smoke frame breaks even that framing: an explosion upstages the speaker.",
+              "why_it_hurts": "They pull the art direction toward a 3D showreel and away from the Architectural Digest interiors the owner likes. Lava, fire and smoke are also where renders most easily look fake.",
+              "fix": "This is the owner's call. One option: make them one titled chapter with an intro line, shown larger and fewer at a time (two per row). The other: replace the grid with the bar room rendered in each color, which matches the hero and shows true scale. At minimum, give the section a heading and replace the Smoke frame with a quiet scene like the other seven.",
+              "impact": "medium",
+              "effort": "medium"
+            },
+            {
+              "id": "F8-home-rhythm",
+              "where": "home (home-desktop-s00 to s02, home-phone-s00/s01); contact (contact-desktop-s00, contact-phone-s00)",
+              "problem": "Gaps measured on home-desktop-full: hero to 'The family.' 181 px; family to landscapes 129 px; landscapes to 'Write to us.' 83 px. Then 'Write to us.' to its own paragraph is 91 px, more than the gap between sections, followed by paragraph to email 55 px and email to footer 118 px. The 91 px comes from stacked margins: the heading's 40 px bottom margin, the .contact grid's 18 px gap and the paragraph's own margin. The hero button 'See the colors' lands on 'The family.' and its chips, not on the colors. On the Contact page, 288 px of blank page sits under the email.",
+              "why_it_hurts": "Spacing that shrinks as you scroll and then opens up inside one block reads as accidental. A heading that floats away from its text no longer reads as that text's heading.",
+              "fix": "Set the space between sections from one value (about 144 px on desktop, 88 px on phones) and the space from a heading to its content from another (24 to 32 px). Remove the stacked margins in .contact. Give each home section a small label and a title in one style (The family / Eight colors / In the room / Write to us), and point 'See the colors' at the colors section.",
+              "impact": "medium",
+              "effort": "small"
+            },
+            {
+              "id": "F9-template-ui",
+              "where": "hero (home-desktop-fold); family tiles (home-desktop-s01); buy box (tropos-ember-desktop-fold, tropos-ice-desktop-fold, all product pages); lighting (lighting-desktop-s00, lighting-phone-s00); header (contact-desktop-s00)",
+              "problem": "There are about nine button and control styles: cream-filled and cream-outline pills in the hero; outline pills with arrows on tiles; solid black pills ('See Hemisphere', 'Make first contact'); an outline pill for Contact in the header that also gets an underline inside it when active; a thin-ring icon button for copying the link; round arrow buttons; underlined text buttons; dot chips; and 44 px swatch disks. The swatches are flat web colors (green #027614, blue #1169C1, violet #500CB4) in a 4 x 2 block that outweighs the product name. 'Color: Ember' ends in a 16 px clip-art icon (a flame; icicles for Ice). Lighting puts each lamp in a gray box with eight labeled dots and a black pill, like a store product picker, and the boxes stop 133 px short of the picture beside them.",
+              "why_it_hurts": "Pills on everything, flat primary-color dots and emoji-like icons are the look of a generic online store. Next to a render of translucent red acrylic, a flat red disk looks cheap, and the interface competes with the products for color.",
+              "fix": "Use two button styles only: one solid button for the single enquiry action, and a text link with an arrow for navigation. Make the whole tile the link and drop the tile pills. For swatches, use one row of eight 28 to 32 px photographic acrylic chips (a backlit disc rendered in each color, or a crop from each studio render), with the current one ringed. Remove the small color icons (.pick-ic). Remove the gray boxes (.lt-tile) on Lighting and reuse the family tiles. Mark the active nav link with an underline only.",
+              "impact": "medium",
+              "effort": "small"
+            },
+            {
+              "id": "F10-spec-mono",
+              "where": "every product page (tropos-ember-desktop-s00/s01, hemisphere-ember-desktop-s00/s01, core-ember-desktop-s00/s01, mantle-ember-desktop-s00/s01; phone s00/s01)",
+              "problem": "The specifications run about 1,250 px in one 773 px column: about a third of each desktop page, and more than two screens on a phone. Every value, including whole phrases such as 'Polyester batts in white voile, 3.9 in (100 mm) at the top and the bottom', is set in IBM Plex Mono at 15 px (.facts dd uses --spec-mono).",
+              "why_it_hurts": "Typewriter-style text in full phrases reads like a terminal printout. As the largest block on the page, it makes a design object feel like a datasheet, the opposite of the editorial tone the owner wants.",
+              "fix": "Set the values in Instrument Sans at 15 to 16 px with tabular figures, and keep the small uppercase labels. On desktop, lay the groups out in two columns (Materials beside Drivers, Sound beside Size, Care across the bottom) to halve the height. Optionally lead with three or four key figures (size, weight, output) and fold the rest under 'Full specifications'.",
+              "impact": "medium",
+              "effort": "small"
+            },
+            {
+              "id": "F11-enquiry-endings",
+              "where": "product pages: lone button (tropos-ember-desktop-s01, tropos-ice-desktop-s01, hemisphere-ember-desktop-s02, core-ember-desktop-s02, mantle-ember-desktop-s01); buy box (all *-desktop-fold); contact (contact-desktop-s00, contact-phone-s00); footer (every page, e.g. home-desktop-s02)",
+              "problem": "The one call to action is repeated but never designed. It appears as the buy-box button with the email address repeated under it, as a sticky bar on phones, and as a lone 'Make first contact' pill floating at the left between the color row and the related tiles, with no heading or text. The related tiles after it have no heading either. The Contact page is a heading, one sentence and an email on an otherwise empty screen. The footer nav holds one link, 'Contact', alone in the middle column.",
+              "why_it_hurts": "Repetition without design reads as filler, and the floating pill looks like a forgotten component. Strong small brands end every page with one composed enquiry block and use the footer as a quiet index.",
+              "fix": "Generate one enquiry band and end every page with it, in place of the floating button (.foot-ask). It holds a heading, one line (made to order, quoted on request), the email set large, and a room picture or a tinted background beside it. Keep one button in the buy box and drop the repeated email line there. Give the related row a title ('The family'). Give Contact two columns, with a room render beside the text. Make the footer three columns: the four products, the email, and the renders note. A plain label such as 'Email us' would also read more clearly than 'Make first contact'.",
+              "impact": "medium",
+              "effort": "small"
+            },
+            {
+              "id": "F12-phone-first-screen",
+              "where": "home-phone-fold, home-phone-s00, home-phone-s01; tropos-ember-phone-fold; hemisphere-ember-phone-s00, core-ember-phone-s00, mantle-ember-phone-s00; lighting-phone-s00",
+              "problem": "To keep the buttons on the first screen, the phone hero picture is sized to the screen's height and shrinks to 246 px wide. It sits centered under a left-aligned headline, with 72 px of empty paper on each side. Under it, a 2 x 2 grid of underlined caption links takes about 100 px. The caption alone needs rules tuned to exact screen widths (412-413 px, 463-473 px and others). The color chips then wrap to three rows, and the family tiles form a light/dark checkerboard. Product pages shrink their main picture to 280 px for the same reason.",
+              "why_it_hurts": "Phones are where most people will first see the site, and a postage-stamp hero over a cluster of links is its least premium screen.",
+              "fix": "Show the phone hero full width at 4:5 (390 px wide), with the headline above or over it. Use one quiet caption line or none, and let the buttons fall below the first screen. Show product pictures full width at 4:5. Put the chips in one row that scrolls sideways. Then delete the rules that size things to the screen's height and to exact widths.",
+              "impact": "medium",
+              "effort": "small"
+            },
+            {
+              "id": "F13-notes-captions",
+              "where": "home-desktop-s01 (render note under the Tropos tile); every product page, under the thumbnails and under the specs; footers; hero captions (home-desktop-fold, home-phone-fold); lighting-desktop-s00 caption",
+              "problem": "'Pictures are renders. Nothing is built yet.' sits as 13 px gray text under the first family tile only, so it reads as if it applied to Tropos alone. It repeats under each gallery and in the footer, and 'All figures come from the design; none is measured yet.' floats under the specs. Captions are rows of underlined links: four on the hero (a 2 x 2 grid on phones) and five run together on Lighting. The hero caption names one color each for Hemisphere and Core, but the picture shows Hemisphere in two colors and Core in three.",
+              "why_it_hurts": "Small lines with nothing to anchor them look like leftovers, and rows of underlined links read as tags rather than captions. The honest note is a feature, so it deserves one deliberate treatment.",
+              "fix": "Keep the statement and design it once. Either set one consistent line in the same place on every page (under the product name or the hero) plus the footer, or have the image component add a small 'Render' mark in the same corner of every picture. Give captions one style: small, muted, not underlined, with real space around the separators, and name every color shown.",
+              "impact": "low",
+              "effort": "small"
+            }
+          ]
+        }
+      },
+      {
+        "lens": "story",
+        "result": {
+          "summary": "Through a content lens, the site is a catalog with no narrator. It shows four objects and lists their parts, but it never says who EARF is, why everything is one material in eight tints, why a horn-speaker maker also makes lamps (every room picture is the same listening bar, and the bar is never named), or what happens after you write, so the sections read as unrelated pieces instead of one story. The copy people see most is the flattest (one-liners that repeat the picture, four 'not built yet' notes per product page, image bands with no heading), while the best, wry lines and even finished paragraphs are buried in spec tables or in template views no visitor can reach. And the one thing the site asks people to do, write to hello@earf.world, may go nowhere: the project's own records still say earf.world has no mail records.",
+          "findings": [
+            {
+              "id": "story-01-inbox",
+              "where": "Every page: the 'Make first contact' buttons, 'Write to us.' and every printed hello@earf.world (tropos-ember-desktop-s00.png buy box, home-desktop-s02.png, contact-desktop-s00.png, contact-phone-s00.png). Source: the mailto links in index.html and every <product>/<colour>.html.",
+              "problem": "The site's only call to action is hello@earf.world, and the project's own records say that address can't receive mail. The coordinator's log (scratchpad/cs/research/approved.md, 24 Nov) recorded 'earf.world has NO MX and NO TXT record, so hello@earf.world on every page cannot receive mail'. The owner replied '8 I'll work on soon', and today's open-items list still includes 'email forwarder (no MX on earf.world)'. I couldn't check DNS from here because I had no web access, so this needs one live check.",
+              "why_it_hurts": "Every other fix on this list exists to get a designer, dealer, journalist or buyer to write. If the mail bounces or disappears, the site has no way to enquire at all, and a bounce from a brand's own domain makes the business look dead. It also answers the owner's 'is it live and listed?' question: the site shouldn't be listed or shared until a test message arrives.",
+              "fix": "The owner finishes the forwarder sign-up (ImprovMX, per the log). Then add the MX and SPF records in Vercel DNS, send a test from an outside account to hello@earf.world, and confirm it arrives before anyone is pointed at the site. No generator change is needed. If the forwarder will take a while, have the generator temporarily print and link a working inbox instead.",
+              "impact": "high",
+              "effort": "small"
+            },
+            {
+              "id": "story-02-no-narrator",
+              "where": "Home (home-desktop-s00.png to s02.png, home-phone-s00.png and s01.png) and the footer on every page, where 'Designed in San Francisco.' is the only fact about the company. The unnamed bar is the home hero (home-desktop-fold.png), the Lighting picture (lighting-desktop-s00.png) and an 'At the bar' view in all four product galleries.",
+              "problem": "Nowhere does the site say who EARF is, who designs and will make the pieces, why they're cast acrylic, or why a horn-speaker maker also makes a pendant and a table lamp. The idea that ties it together is in the pictures but never in words. Every room shot is the same listening bar (the site's own phone-hero alt text calls it 'The EARF bar'), and all four objects share one material and eight tints. The owner's EARF case study already tells the listening-bar origin ('The Idea'), but earf.world doesn't. In order, a first-time visitor learns a tagline, a list of product types, four names, eight landscapes and an email address.",
+              "why_it_hurts": "With no one telling the story, the sections read as unrelated: speakers, then lamps, then a turntable, then a speaker standing in lava. That's the 'disorganized' feeling. Small brands that sell by enquiry lead with a short point of view and a face (who, where, why this material), because someone buying a made-to-order object is buying the maker as much as the thing. Press and designers need that same paragraph to write about the work or specify it.",
+              "fix": "Add one short section to the home template between 'The family.' and 'Write to us.'. Use the wide bar picture already on the site (img/rc/tropos-bar.webp) and no more than about 80 words in the owner's voice, in four beats. 1) What EARF is: a San Francisco studio making sound and light in tinted cast acrylic. 2) Where it started: the listening bar the pictures show, with the case study's 'The Idea' as the source. 3) Why cast acrylic, using facts already in the specs: tinted through, so fine scratches polish out; clear enough that the woofer, lining and motor show through; and the horn is thermoformed from the same material. 4) Who designs it and who will make it, saying so plainly if no fabricator is chosen yet. Link it from the footer as 'About' and reuse the text as the press paragraph (story-08). No mood lines, and nothing a picture already shows.",
+              "impact": "high",
+              "effort": "medium"
+            },
+            {
+              "id": "story-03-obvious-lines",
+              "where": "The product buy box on all four products, in every color: tropos-ember-desktop-s00.png, tropos-ice-desktop-s00.png, hemisphere-ember-desktop-s00.png, core-ember-desktop-s00.png, mantle-ember-desktop-s00.png, and the same on phone s00. Source: P.copy and the lamp and turntable equivalents, plus the empty 'const PARA = {}' in every page.",
+              "problem": "The only prose on each product page is a generated line that repeats the swatch and the picture. 'A powered horn speaker in translucent red cast acrylic. Sold in pairs.' sits under 'Color: Ember', next to a picture of a translucent red horn speaker. Mantle's entire introduction is 'A turntable in translucent red cast acrylic.' This is the kind of line the owner rejected on 18 Oct ('stating the obvious like \"eight horned speakers in colored acrylic\"'). What a buyer actually wants is in mono spec rows far down the page: Tropos has its amplifier and crossover built in; Mantle runs on Rega's motor and RB330 arm, with an Ortofon 2M Black fitted and a built-in phono stage; Hemisphere's 24 LEDs face up into the shade, so there's no bright point, and the shade lifts off by hand; Core is cordless, runs about five hours a charge and is designed to meet IP44. The generator already renders a per-product paragraph under the size line (<p id='p-para'>, hidden when empty), but PARA is empty for every product. A better Mantle line is already written but unreachable, in the template's retired turntable view: 'The motor is fixed under the plinth, and the phono stage is built in.'",
+              "why_it_hurts": "The first words next to the picture tell visitors nothing they can't already see, so the page feels thin and generic. The reasons to want each piece never reach most visitors, who stop before the spec table. It also breaks the owner's standing rule that a line next to a picture never says what the picture plainly shows.",
+              "fix": "In the generator, drop the tint word from P.copy and its lamp and turntable equivalents, since the swatch label already names the color. The line becomes, for example, 'A powered horn speaker, sold in pairs.' Then fill PARA with two plain sentences per product, taken from the spec. Tropos: 'A 15-inch woofer and a 2-inch compression driver on a thermoformed acrylic horn. The amplifier and crossover are built in, so there's no separate amp.' Mantle: 'Rega's motor and RB330 arm, with an Ortofon 2M Black fitted and a phono stage inside, so it needs no separate phono preamp.' Hemisphere: 'Its LEDs face up into the shade, so there's no bright point to look into. The shade lifts off by hand to wash or swap.' Core: 'Cordless, about five hours a charge, and designed to meet IP44: a glow for a table, indoors or on the terrace, not a reading light.' If a pair of Tropos can set the volume on their own, Mantle can honestly say 'plugs straight into a pair of Tropos', which tells the family story; confirm that first. Reuse the first clause under each name on the home family tiles. The owner approves every line, and every figure stays exactly as in the spec.",
+              "impact": "high",
+              "effort": "small"
+            },
+            {
+              "id": "story-04-ordering-status",
+              "where": "Product pages: the 'IN DEVELOPMENT' eyebrow, the render note and 'All figures come from the design; none is measured yet.' (tropos-ember-desktop-s00.png and s01.png, same on every product), plus the footer on every page. Also the home 'Write to us.' block (home-desktop-s02.png) and the contact page (contact-desktop-s00.png, contact-phone-s00.png).",
+              "problem": "Each product page has four status notes, all saying what isn't done yet ('in development', 'pictures are renders', 'nothing is built yet', 'none is measured yet'), and nothing about ordering, because 'Price on request. Each pair is made to order.' came off on 24 Nov. The only ordering information is one sentence on home and Contact: 'Everything is made to order, so we quote rather than list.' Read together, they leave a buyer unable to tell whether they can order today, what a quote commits them to, whether there's a deposit, how long the wait is, where it ships, or who replies and when. The contact page repeats the home block's two sentences and adds nothing. A better line is already written but unreachable, in the template's retired speaker view: 'Design figures, from the drawings and their simulation; measured ones follow with the first pair.'",
+              "why_it_hurts": "The honesty is right. But four repetitions with no next step read as apologetic, and they raise the one question the site never answers: what happens if I write? Brands that sell by enquiry answer that next to the button or one click away, because a made-to-order buyer is deciding whether to wait. 'The ordering line' is still on the owner's open list, so this is the place to settle it.",
+              "fix": "Leave the button exactly as the owner chose it ('Make first contact'). On the Contact view, add a short 'How ordering works' block: what to send (the piece, the color, how many, where it's going); what comes back (a quote and a place in the first run, or whatever the owner decides); the wait, once known; who replies and roughly how fast; and that trade and press use the same address. Link it from the footer and, if the owner agrees given his 24 Nov 'just Make first contact' ruling, from the address line under the button. Add one 'Where things stand' line in his words, for example: 'Drawn, engineered and rendered. Tropos and Mantle run on named, off-the-shelf parts (FaitalPRO, B&C, Hypex, Rega, Ortofon). The first pair is next.' Then cut the status notes to two per page: keep the eyebrow and the render note under the gallery, replace the figures note with the hidden 'measured ones follow with the first pair' line, and drop the footer repeat. On home, carry the meta description's own words into the visible subhead: '...in eight colors. In development; made to order.' The owner supplies every fact: the wait, any deposit and the shipping regions.",
+              "impact": "high",
+              "effort": "small"
+            },
+            {
+              "id": "story-05-colors-band",
+              "where": "Home, the band of eight Tropos landscapes after 'The family.' (home-desktop-s01.png lower half into home-desktop-s02.png; home-phone-s01.png, a side-scroller showing 'Ember' and half of 'Dust'). Source: section#places in the home template.",
+              "problem": "The band has no heading and no line, only a color name under each picture, and it sits between the product tiles and the contact block. Nothing says these are all Tropos, that these are the eight colors every piece comes in, or that each picture opens that color's page. On 24 Nov the mood lines and 'Each color is a place.' came off, and 'Eight colors' was kept as the heading. But that heading now exists only in the template's retired /tropos view, which no visitor can reach, so the band lost its framing entirely. Color is also split across two places: the chips that switch the four product tiles sit in 'The family.', while the eight colors themselves come a screen later.",
+              "why_it_hurts": "An unexplained second gallery between the products and the contact block is the clearest 'disorganized' moment on the home page. A visitor goes from four product cards to a speaker standing in lava with no signpost, and on a phone the band looks like a stray carousel. The eight colors are the brand's most distinctive idea, and they arrive without a word.",
+              "fix": "In the home template, give section#places the heading the owner already approved, 'Eight colors', and one plain line the pictures don't show, for example 'All four pieces come in all eight, in the same cast acrylic.' Keep the color names alone under the pictures (the owner's 17 Nov rule). Put the band directly under the family tiles, and either move the chips into it or make the chips scroll to it, so color is one section. No mood lines.",
+              "impact": "medium",
+              "effort": "small"
+            },
+            {
+              "id": "story-06-product-order",
+              "where": "Product pages below the buy box: tropos-ember-desktop-s01.png and s02.png, hemisphere-ember-desktop-s01.png to s03.png, core-ember-desktop-s01.png and s02.png, mantle-ember-desktop-s01.png and s02.png; phone s01 to s03.",
+              "problem": "After the one-line intro, every page runs the same way. First comes a long mono spec table. Then a band of the product in eight colors with no heading (two bands on Core, lit and by day; none on Mantle). Then, on Hemisphere only, 'How it lights', the cutaway diagram with 'Twenty-four LEDs face away from you, so there's no bright point to look into.' Then a second 'Make first contact', then three cards for the other products with no heading. The only block on the site that explains how a product works is Hemisphere's, and it sits after the reference material, where few readers get to; Tropos, Core and Mantle have none. Meanwhile the best lines on the site are inside the spec table in small mono type: 'A glow, not a reading light', 'Designed to meet IP44, for terraces and spilled drinks', 'before the room adds its own', 'Fine scratches polish out.'",
+              "why_it_hurts": "Putting the reference material first and the story last (or never) makes the pages feel like data sheets, and bands of images with no heading look like leftovers rather than sections. Editorial product pages go from why, to how, to what: the idea, how it works, the colors, then the numbers for whoever wants them. The owner asked for a voice that's 'sophisticated, but witty' (18 Oct), and the Brand Book says 'Wry, but reserved.' That voice already exists here, but in the least-read part of the page.",
+              "fix": "In the product template, order the sections like this: intro paragraph (story-03), then 'How it works', then 'In all eight colors', then Specifications, then 'The rest of the family'. Move the Hemisphere cutaway section (#p-lights) above #p-spec. Give each other product one such block built from pictures already on the site and facts already in its spec: Tropos from its horn-back and amplifier views, Core from its bar view plus the battery, dock and IP44 facts, and Mantle from its cover and bar views plus the Rega parts. Give the color band a visible heading (its section already carries aria-label 'In each color') and give the cross-sell cards a heading (their aria-label is already 'The family'). Keep the second 'Make first contact' after the specs.",
+              "impact": "medium",
+              "effort": "medium"
+            },
+            {
+              "id": "story-07-lighting-silent",
+              "where": "Lighting page (lighting-desktop-s00.png and s01.png, lighting-phone-s00.png and s01.png). Source: the lighting line view in the template.",
+              "problem": "The page is a title, the bar picture with five product credits, two cards with color dots, and two bands of eight lamps with no heading. There isn't a single sentence on it. It never says why a company known for a horn speaker makes lamps, or what makes these two worth buying: warm light (2200 K in Ember), LEDs you never look into, a shade and a ball that lift off and come in all eight colors, and a cordless lamp designed for a terrace.",
+              "why_it_hurts": "It's the only category page on the site, and it reads as an index rather than a story, so the lamps look like an add-on to a speaker brand. A designer looking for pendants gets no reason to stay and none of the facts that would get the lamps specified.",
+              "fix": "Add a new intro field to the generator's lighting view and put one short paragraph under the H1, for example: 'Two lamps for the room the speakers play in, in the same eight colors. Both are warm and low: the pendant hides its LEDs, and the table lamp runs about five hours without a cord.' Give each card one fact the picture doesn't show (Hemisphere: 'The shade lifts off by hand; about 200 lux on the table'; Core: 'Cordless, about five hours; designed to meet IP44'). Head the two bands 'Hemisphere in all eight' and 'Core in all eight', or drop them, since the cards' dots already reach every color.",
+              "impact": "medium",
+              "effort": "small"
+            },
+            {
+              "id": "story-08-press-trade",
+              "where": "Header and footer on every page: the nav reads 'Speakers / Lighting / Turntable / Contact', and the footer has only 'Contact'. Contact page (contact-desktop-s00.png). Source: the template's optional 'press', 'journal' and 'privacy' views.",
+              "problem": "The contact copy invites 'Designers, dealers and press', but there's nothing for any of them: no About, no fact sheet or press images, no trade terms, no listing or certification status for the lamps ('designed to meet IP44' is the only rating given), no downloadable spec sheet and no social link. The footer offers one link, 'Contact'. The nav reads like a store with product ranges ('Speakers', plural), but 'Speakers' and 'Turntable' each open a single product page while 'Lighting' opens an index, and the breadcrumbs differ to match. The site's script already looks for 'press', 'journal' and 'privacy' views and wires up copy buttons for a press page's paragraphs, but none of those views is built.",
+              "why_it_hurts": "A journalist or interior designer who lands here can't do their job without writing first, and with the inbox in doubt (story-01) they may never get an answer. Strong small brands keep a press and trade page with a one-paragraph description, a fact list, labeled images and a contact, because that page is what gets them written about and specified. The mismatched nav adds to the sense that the site was assembled rather than planned.",
+              "fix": "Turn on two of the views the template already supports. 1) A Press page: the About paragraph (story-02), a short fact list (the pieces, the material, eight colors, status, San Francisco, contact) and a download of the approved renders, labeled as renders. 2) A Journal with one entry on the material and the making (why cast acrylic, how the horn is formed, what the first pair needs). That gives the site the story of materials and making it currently lacks. Footer links: About, How ordering works, Press, Contact. In the nav, either name the four pieces (Tropos, Hemisphere, Core, Mantle) or use 'Sound' and 'Light'; either way, stop implying a range of speakers. For the lamps, say whether a UL or ETL listing is planned once that's decided, because designers specifying for a bar or restaurant ask that first.",
+              "impact": "medium",
+              "effort": "medium"
+            },
+            {
+              "id": "story-09-hero-credits",
+              "where": "Home hero credits row: home-desktop-fold.png (bottom edge) and home-phone-fold.png (the four links in two rows under the picture).",
+              "problem": "The row under the first picture reads 'Tropos in Acid · Hemisphere in Ember · Core in Ember · Mantle in Ember', but the picture shows five Hemispheres in Acid, Ember and Dust and three Cores in Acid, Ember and Dust. The site's own alt text for the bar view names all three colors, and the Lighting page credits its crop of the same bar by every color shown. On phone, the four links sit between the picture and the only sentence that says what EARF makes, so the first thing a visitor reads after the tagline is a list of names.",
+              "why_it_hurts": "It's the first line of text a visitor reads, and it miscounts the picture above it, on a site whose whole stance is honesty. It's a small slip, but exactly the kind a careful buyer or editor notices.",
+              "fix": "Change the row to 'Tropos in Acid · Hemisphere and Core in Ember, Dust and Acid · Mantle in Ember', with each color a link, as on /lighting. On phone, put the subhead directly under the H1 and the credits under the picture.",
+              "impact": "low",
+              "effort": "small"
+            },
+            {
+              "id": "story-10-spec-wording",
+              "where": "Spec tables: core-ember-desktop-s00.png ('BASE Its own color, satin'), tropos-ember-desktop-s01.png ('WITH A PAIR'), core-ember-desktop-s01.png ('IN THE BOX'), mantle-ember-desktop-s01.png (the cover listed under Materials).",
+              "problem": "'Its own color, satin' reads as if the base is a different color, but it's the ball's tint (the site's own alt text says 'its satin base of the same color'). What ships in the box is filed three different ways: Tropos uses 'With a pair', Core uses 'In the box', and Mantle lists its cover as a Materials row starting 'Included:'. Tropos and Mantle have no 'In the box' section for cables, power supplies or the cartridge.",
+              "why_it_hurts": "Designers compare specs side by side. Inconsistent headings and an ambiguous material line make the table harder to trust, and for the trade it's the most-read part of the page.",
+              "fix": "In the generator's spec data, change Core's base to 'The ball's color, satin'. Use one 'In the box' group on every product: Tropos 'Two speakers, two power cords and a 16 ft (5 m) link cable'; Mantle 'The turntable, its dust cover, Rega's Neo PSU and an 18 V adapter, with the cartridge fitted'; Core as it is now; Hemisphere 'The lamp, 10 ft (3 m) of cord and the canopy'. Check each list against the bill of materials before publishing.",
+              "impact": "low",
+              "effort": "small"
+            }
+          ]
+        }
+      },
+      {
+        "lens": "phone",
+        "result": {
+          "summary": "On a phone, each page is built to fit its whole opening into the first screen, and the pictures pay for it. The home hero, the product gallery and the Lighting room picture are all sized from the screen height minus a fixed number (100svh − 356, 313 and 330 px). On a 390 px iPhone that leaves a 246 px hero, a 280 px product shot and uneven cream margins, and a product page's first screen never shows the product's name. Below the first screen the pages lose their structure: a 1,700–1,960 px monospace spec list sits between the product and its colors, most sections have no visible heading, the lamp color grids are split panoramas whose rows and selection frames don't line up, and light and dark tiles alternate like a checkerboard. Most of this can be fixed in the generator without new renders: size pictures by width, give every product page the same labeled order (colors, how it works, specs collapsed, the family), and group tiles by background.",
+          "findings": [
+            {
+              "id": "P1-home-first-screen",
+              "where": "Home. shots/home-phone-fold.png; slices/home-phone-s00.png (top 660 px). The CSS is inline in every page: `@media (max-aspect-ratio: 1/1) and (max-width: 559px) { .hs-hero .hero-pic > .hero-photo { width: min(100%, max(calc((100svh - 356px) * 0.8), …)) } }`; `.hs-hero .hero-title h1 { font-size: clamp(18px, min(9.4vw, calc((100vw - 32px) / 12.69)), 44px) }`; `.hero-names` 2-column grid at max-width 559px.",
+              "problem": "The hero picture is 246 x 308 px (63% of the 390 px width), with 72 px cream bands on each side. The products in it are tiny: the Tropos in Acid is about 50 px wide. Its width comes from the screen height minus 356 px, so on a shorter phone (an iPhone SE, with about 550 px of Safari height) it drops to about 155 px. The headline is shrunk to 28 px so it fits on one line, which makes it smaller than the H2s further down ('The family.' and 'Write to us.' are 34 px). Under the picture, the four 'in the picture' names become a 2 x 2 grid of underlined, 44 px tall links (about 90 px) that look like a second menu. Then come the tagline and two buttons: six elements of similar weight, none leading.",
+              "why_it_hurts": "On desktop the site opens on a full-bleed bar scene with the headline over it, its strongest moment. On the phone, where shared links are usually opened, that becomes a postage stamp under a caption-sized title. That is the 'lackluster' first impression. The headline being smaller than its subheads, and names that look like navigation, add to the disorganized feel.",
+              "fix": "On phones in portrait, size the hero by width, not height: full-bleed (100vw, no side gutters) at 4:5 (390 x 488). Set the H1 above it at about 40 px on two lines ('A world of sound, / in color.', the desktop line break), or over the picture's dark top in white as desktop does. Let the tagline and the two buttons follow below the picture, even if they fall under the fold. Replace the 2 x 2 names grid with one muted 13–14 px caption line under the picture ('In the picture: Tropos in Acid, Hemisphere in Ember, Core in Ember, Mantle in Ember'), with the links kept inline. Delete the 100svh-based width rules and their per-pixel variants (the 359/412/463/474/505 px media queries). If a tighter tall crop exists, use one where the Tropos fills more of the frame.",
+              "impact": "high",
+              "effort": "small"
+            },
+            {
+              "id": "P2-product-first-screen",
+              "where": "Every product page. shots/tropos-ember-phone-fold.png, tropos-ice-phone-fold.png, hemisphere-ember-phone-fold.png, core-ember-phone-fold.png, mantle-ember-phone-fold.png; the tops of the matching *-phone-s00.png slices. The CSS: `@media (max-width: 700px) and (max-aspect-ratio: 999/1000) { :root { --cap: max(260px, calc(100svh - 313px)) } }`; `.thumb { width: 52px; height: 52px }`; the fixed `.ask-bar`; sticky `header.top`.",
+              "problem": "The first screen of every product page holds: the 64 px sticky header; a breadcrumb row (about 67 px with its spacing); the picture at 280 x 351 px (72% of the width, 55 px of cream on each side); a '1 / 6' counter with two arrow buttons; a strip of 52 px thumbnails; and the fixed 'Make first contact' bar (64 px). The product's name never appears. The H1 'Tropos' starts at about y=675, just below the 664 px fold, and the 'HORN SPEAKER · IN DEVELOPMENT' kicker and the 'Pictures are renders' note both sit under the fixed bar on first load. The only label is the 15 px gray breadcrumb 'Home / Tropos in Ember'. About 310 of the 664 px are controls and chrome.",
+              "why_it_hurts": "Someone who opens a shared link sees a small object on a beige page, gallery controls and a button: no name, no color, no sentence, and no visible 'render' label on a photoreal picture. The picture is sized to make room for controls rather than to show the acrylic, so the page feels like a catalog tool. Desktop shows the name, color, description and button next to a large image; the phone loses all of that.",
+              "fix": "In the generator's phone CSS (max-width 700px): (1) make the gallery a full-bleed swipe row (scroll-snap) at a width-based 1:1 crop (390 x 390; the studio renders have room above and below the object), or 4:5 if the owner prefers a bigger picture. (2) Drop the thumbnail strip and the arrow row on phones and put '1 / 6' as a small pill on a corner of the picture, with a small 'Render' tag on the opposite corner so the honesty note is always visible. (3) Hide the breadcrumb on phones (the logo already goes home) and trim the header to about 52 px. (4) Put the kicker, the H1 and 'Color: Ember' directly under the picture. Budget: 52 + 390 + about 110 for the name block + the 64 px bar comes to about 616 px, so the name is on the first screen and the swatches follow right below.",
+              "impact": "high",
+              "effort": "medium"
+            },
+            {
+              "id": "P3-spec-wall-before-colors",
+              "where": "slices tropos-ember-phone-s00/s01, tropos-ice-phone-s00/s01, hemisphere-ember-phone-s00/s01, core-ember-phone-s00/s01, mantle-ember-phone-s00/s01. The CSS: `@media (max-width: 860px) { .pcol { display: contents } .pcol > .spec2 { order: 3 } }`; `.facts, .facts dt, .facts dd { font-family: var(--spec-mono) }`.",
+              "problem": "On phones the full specification list comes right after the name and button and runs 1,700–1,960 px: Tropos is about 1,816 px of a 4,316 px page, Mantle about 1,960 of 4,188 (47%), Hemisphere and Core about 1,700–1,760 (34%). Every group is open. The values are IBM Plex Mono at 15 px under 13 px letterspaced mono labels, wrapping at about 38 characters a line; Hemisphere's 'Care' and Mantle's 'Cover' run 7 lines each. Everything visual that follows (the eight colors, 'How it lights', the other products) starts about 4.5 screens down.",
+              "why_it_hurts": "On desktop the list sits in a side column next to a sticky buy box, so it reads as reference. On the phone it becomes the middle of the page: about three screens of gray monospace between the product and its colors. That is the biggest reason the product pages feel long, flat and technical, and it buries the colorways, the brand's whole idea.",
+              "fix": "Have the generator wrap each spec group in <details> with the group name as its <summary> (Materials, Drivers and amplifier, Sound and connections, Size and weight, Care). Keep them closed on phones and open on desktop (set `open` from a matchMedia check in the existing renderer). On phones, move the spec section after the colors and 'How it lights' by giving `.pcol > .spec2` a later order than #p-rows and #p-lights. Set the values in the body sans (Instrument Sans, 16 px) and keep mono only for the small labels. Keep 'All figures come from the design; none is measured yet.' right under the heading so it stays visible when the groups are closed.",
+              "impact": "high",
+              "effort": "small"
+            },
+            {
+              "id": "P4-lamp-color-grids-misaligned",
+              "where": "Hemisphere and Core pages, and Lighting. slices hemisphere-ember-phone-s01/s02, core-ember-phone-s01/s02, lighting-phone-s00/s01. The JS: ROWS (with its `cuts` arrays) and renderRows(), which build `.row8.split`; the CSS: `.row8.split .half img { width: 200%; margin-left: -100% }` with `gap: 0`.",
+              "problem": "For Hemisphere and Core, 'the eight colors' is one wide render of eight lamps, cut at 50% into two halves on phones. The halves have no gutters, so each row reads as one dark band (Tropos's tiles have 8 px gaps and rounded corners). The render has empty space at both ends, so row 1's lamps sit shifted right and row 2's shifted left. On Core the columns are about 45 px out of line (lamps at x≈100/178/256/334 above, 55/133/212/289 below); on Hemisphere about 15 px. The tap boxes come from the cuts arrays, so the white 'selected' frame on Ember is 122 px wide on Core (lamps are about 78 px apart), with the lamp at its right edge; on Hemisphere it is 100 px against about 86 px. No lamp is named. Core stacks two of these grids (lit, then unlit on gray): four bands, about 990 px. Lighting repeats the four bands with no heading. Mantle has no color grid at all.",
+              "why_it_hurts": "Columns that don't line up and frames that don't frame anything look broken, right where a visitor is choosing a color. Each product page also handles color differently (studio tiles, panorama, two panoramas, nothing), which makes the four pages feel unrelated.",
+              "fix": "Build one 'colors' grid for every product from the single-color tiles already in img/rc: tile-hemisphere-<color>.webp, tile-core-<color>.webp and tile-mantle-<color>.webp (800x1000), and <color>-tall.webp for Tropos (1000x1250). All are 4:5 with the object centered. Use the same 8 px gaps and corner radius as Tropos's grid, the color name under each tile and the current one outlined; 4 x 2 on phones, 8 across on desktop. If the panoramas stay, show each one once as a single unsplit picture with no tap boxes. For Core, show the lit tiles with a two-button 'Lit / By day' toggle instead of a second grid.",
+              "impact": "high",
+              "effort": "medium"
+            },
+            {
+              "id": "P5-sections-without-headings",
+              "where": "Home: slices/home-phone-s01.png (the #places carousel). All product pages: phone s01–s03 (#p-rows has only aria-label 'In each color', #p-others only aria-label 'The family'). Lighting: lighting-phone-s00/s01 (.lt-rows). The 'How it lights' heading comes after its picture on phones (hemisphere-ember-phone-s02).",
+              "problem": "On Tropos, Core and Mantle the only visible section heading on a phone is 'Specifications'; Hemisphere adds 'How it lights', and only after its picture. The color tiles, the closing button and the three other products appear without a title, and the color tiles and the product swatches carry no names (the Lighting page's dots do). On home, the eight Tropos landscapes become a sideways carousel showing one 272 px card and a sliver, labeled only 'Ember' and 'Dust'. There is no heading, no '1 / 8', no dots and no arrows, so nobody can tell there are eight or what they are.",
+              "why_it_hurts": "A phone shows one block at a time. Without a label each block is a puzzle ('what is this row of speakers?'), and a long scroll of unexplained blocks is what reads as disorganized. Strong small brands label every block briefly and keep the same order on every page.",
+              "fix": "Have the generator emit a visible heading for every section in one style (a small letterspaced kicker plus a 28 px H2): short labels such as 'Colors', 'How it lights', 'Specifications' and 'The family' on product pages, always in the same order. Over the home carousel, use a line that adds meaning rather than describing the pictures. One example, if true to how the colors were named: 'Where the names come from'. The owner should choose the words. Add a '1 / 8' counter or eight dots under the carousel, updated on scroll. Show the color name under each tile and swatch on phones. On phones, put the 'How it lights' heading and its sentence above the cutaway, not after it.",
+              "impact": "high",
+              "effort": "small"
+            },
+            {
+              "id": "P6-lighting-page-phone",
+              "where": "Lighting. shots/lighting-phone-fold.png; slices/lighting-phone-s00.png, lighting-phone-s01.png. The CSS: `.lt-room img { width: auto !important; max-height: max(260px, calc(100svh - 330px)) !important; object-fit: contain !important }`; `.lt-tiles { order: -1 }`; `.lt-tile { background: #EAE6E0 }`.",
+              "problem": "On phones the page opens with two gray boxes, each holding a 99 px thumbnail, eight flat 30 px color dots and a black button, so it reads like a settings panel. The lit room picture comes next at 334 px wide, while the boxes above and the strips below are 358 px, leaving a ragged 24 px gap on the right. On a shorter phone the picture shrinks to 260 px in a 343 px column, an 83 px gap, because its height is capped from the screen height. Its caption is five underlined links wrapping onto three lines. Then come four dark strips of lamps in every color, with no heading.",
+              "why_it_hurts": "This is the one page about light, and on the phone its best picture is demoted below two utility boxes and doesn't line up with anything around it. Ragged edges and unlabeled strips make the page look unfinished.",
+              "fix": "On phones, lead with the room picture at full column width or full-bleed: drop `width: auto` and the max-height cap. Follow it with the H1 and one sentence, then each lamp as a full-width block: a large picture, kicker, name, the eight named colors and one link. Turn the five links under the room picture into one muted caption line. Give the four strips a heading or drop them from this page (they repeat the product pages' grids).",
+              "impact": "medium",
+              "effort": "small"
+            },
+            {
+              "id": "P7-checkerboard-tiles",
+              "where": "Home: slices/home-phone-s00.png (the 'The family.' 2 x 2 grid). The 'other products' list at the bottom of each product page: tropos-ember-phone-s02, hemisphere-ember-phone-s02, core-ember-phone-s02, mantle-ember-phone-s02. The family tiles' inline backgrounds: #E9E5DC for Tropos and Mantle, #231F1F and #242121 for Hemisphere and Core.",
+              "problem": "The four family tiles alternate backgrounds: Tropos on warm white, Hemisphere and Core on near-black, Mantle on warm white. A phone's 2 x 2 grid turns that into a checkerboard (light/dark, dark/light). The stacked 'other products' list alternates the same way; on Mantle it runs white, black, black.",
+              "why_it_hurts": "Alternating backgrounds read as pictures from different shoots dropped into a template. Keeping one background per row is a big part of what makes small-brand catalogs look composed.",
+              "fix": "Cheapest: reorder in the generator so like backgrounds sit together. Tropos and Mantle (the sound pieces, light background) go in the first row, Hemisphere and Core (the lamps, dark background, shown lit) in the second. Use the same order for the 'other products' list and the menu. The checkerboard becomes two deliberate bands, and the range reads as sound and light. Later, a set of lamp tiles on the warm background would let a row mix them.",
+              "impact": "medium",
+              "effort": "small"
+            },
+            {
+              "id": "P8-repeated-buttons",
+              "where": "Home: slices/home-phone-s00.png and s01. Product pages: phone s00 (the buy block) and s02/s03 (the closing button and the other products).",
+              "problem": "Every tile carries its own outlined pill ('See Tropos →', 'See Hemisphere →', and so on): four on the home grid and three stacked on every product page, though each whole tile is already a link. A product page asks for contact up to four ways: the fixed bar, the in-page 'Make first contact' next to an unlabeled chain-link icon button, 'hello@earf.world  Copy address', and a second 'Make first contact' near the end.",
+              "why_it_hurts": "When everything is a button, nothing stands out. Repeated same-weight pills make the phone pages feel like a template rather than an edited presentation.",
+              "fix": "Remove the pill from family and 'other products' tiles; keep the kicker and name and make the whole tile the tap target. Keep one ask at a time: the in-page button under the name, plus the fixed bar once that button has scrolled away. Drop the second in-page 'Make first contact' near the end, since the fixed bar covers it there. Give the chain-link button a visible 'Copy link' label, or hide it on phones.",
+              "impact": "medium",
+              "effort": "small"
+            },
+            {
+              "id": "P9-contact-page-bare",
+              "where": "Contact. shots/contact-phone-fold.png; slices/contact-phone-s00.png. Also the 'Write to us.' block at the bottom of home (home-phone-s01.png).",
+              "problem": "The phone contact page is a heading, two sentences, the address as a 22 px underlined text link with a small 'Copy address' text button, then about 140 px of empty beige before the footer. It has no picture and no prompt for what to write. The product pages' email links already pre-fill the subject and 'Quantity:' and 'Country:', but this page's link is a bare mailto with nothing pre-filled. There is no word on who answers or roughly when.",
+              "why_it_hurts": "The business is made to order and email is its only call to action, so this is the page that matters most. On a phone it looks like a placeholder.",
+              "fix": "Make the address a full-width, 48 px button ('Email hello@earf.world') whose mailto carries a subject and the same 'Piece / Color / Quantity / Country' body as the product pages. Put 'Copy address' under it as a secondary 44 px button. Add a short 'Tell us' list (which piece and color, how many, where it's going) and one picture, such as the bar scene. Separately, I didn't check this, but an open item says earf.world has no MX record yet. Make sure the address actually receives mail before the site is listed.",
+              "impact": "medium",
+              "effort": "small"
+            },
+            {
+              "id": "P10-menu-and-footer",
+              "where": "The header on every phone page (all *-phone-fold.png) with #nav and the `.menu` button (`@media (max-width: 460px)`); the footer in every page's last phone slice.",
+              "problem": "Behind 'Menu' (an underlined 16 px word, 36 px tall to tap) are four links: Speakers, Lighting, Turntable, Contact. 'Speakers' opens the single Tropos page and 'Turntable' opens Mantle, but 'Lighting' opens an index page, so the three category links behave differently. The product names never appear in the menu. The footer offers only 'Contact', so a 4,000–5,000 px scroll ends with no way onward.",
+              "why_it_hurts": "With four products, their names are the clearest map. Category labels add a step (Lighting) and hide the names, and a footer with nowhere to go feels unfinished.",
+              "fix": "On phones, make the menu list the four products by name with their kind ('Tropos, horn speaker', 'Mantle, turntable', 'Hemisphere, pendant', 'Core, table lamp'), each linking to the current color, then Contact. Make 'Menu' a 44 px tap target. Repeat the four product links and the email address in the footer.",
+              "impact": "low",
+              "effort": "small"
+            }
+          ]
+        }
+      }
+    ],
+    "synthesis": {
+      "diagnosis": "The parts are good: the lived-in bar renders, the Tropos studio set, the close-ups and the warm paper palette. What lets them down is how they're put together. There are four root causes.\n\n1. A catalog with nobody telling the story. Nothing says who EARF is, what tinted cast acrylic and the eight colors are about, or why a horn speaker, two lamps and a turntable belong together. The home page is a hero, four tiles, an untitled wall of eight landscapes and an email address. Every product page is a picture, then one line that repeats the picture (\"A turntable in translucent red cast acrylic.\", which breaks the owner's own rule), then a 1,250 px spec sheet in typewriter-style type. On a phone that sheet runs about 1,800 px, 42 to 47 percent of the page. The best pictures sit as 64 px thumbnails at the end of each gallery: the bar scenes, the engraved horn back, the amp plate inside the tinted cabinet and the lit rim. The best facts are buried in spec rows.\n\n2. The same job is done a different way on every page. The eight colors show up five or six ways: named chips, untitled landscapes, unnamed dots, a different strip under the specs on each product, and nothing on Mantle. The nav says Speakers / Lighting / Turntable while everything else says Tropos / Hemisphere / Core / Mantle, and the breadcrumbs gain and lose a level. The same four products appear as three different cards, tile rows alternate warm white and near black, and the home page runs on two left edges 100 px apart. This is what reads as disorganized.\n\n3. Nothing changes size, and the type order is upside down. After the hero, every section is a row of equal tiles: no large picture, no pair, no block led by text. The brand line \"A world of sound, in color.\" (47 px) is smaller than the label \"The family.\" (64 px). Every heading uses the same heavy sans, and every link is a rounded pill button. This is what reads as lackluster.\n\n4. Sections without titles, and pages that lead nowhere. The landscape wall, the color strips, the related products and a lone \"Make first contact\" button have no heading. The Contact page is just the home page's last block on its own, and the footer has one link. On phones, pictures are shrunk to fit the first screen: a 246 px hero, and a 280 px product picture with no product name in view.\n\nSeparate from the look: the open-items list says earf.world still has no MX record, so hello@earf.world, the site's only call to action, may not receive mail. One live check is needed before the site is listed or shared.",
+      "quick_wins": [
+        {
+          "title": "Product pages: show the object before the data sheet",
+          "what": "Have the generator use one module order on all four product templates. (1) Gallery and buy box. (2) A full-width room render as a break, at the 1208 px column (the files are 1600 px wide): tropos-bar, bar-pendants, core-bar-table, mantle-bar. (3) 'About <name>': a pair of close-ups and two or three sentences that add what the pictures can't show. Tropos: red-horn-back + plate-red (horn thermoformed from 0.4 in acrylic on four posts; 0.8 in walls tinted through, with the white lining showing; Hypex amplifier and DSP built in, so no separate amp). Hemisphere: move 'How it lights' (the cutaway) up here and add hemisphere-ember-rim. Mantle: mantle-ember-cover + mantle-bar (Rega motor and RB330 arm, Ortofon 2M Black fitted, phono stage built in). Core: core-bar-table (cordless, about five hours a charge, the ball lifts off by hand, designed to meet IP44). (4) Eight colors (quick win 2). (5) Specifications: values in Instrument Sans, with the typewriter font kept only for the small labels; each group collapsible, the first one open on desktop and all closed on phones. (6) The enquiry block (quick win 6). (7) Related products under a heading. In the buy box, drop the tint word from the one-line description, since 'Color: Ember' already names it ('A powered horn speaker, sold in pairs.'). Fill the empty paragraph slot with two plain sentences per product taken from the spec. The owner approves every line. Captions add facts and never describe the picture.",
+          "why": "Every product page runs: picture, one line that repeats it, a 1,250 px typewriter-style spec sheet, an untitled color strip, a lone button. The pictures that make the work look lived in and well made sit at thumbnail size at the end of the gallery. One large picture and a short 'how it's made' block ahead of the numbers is the single change that most turns these 32 pages from a data sheet into an editorial page.",
+          "where": "tropos-ember-desktop-s00/s01, tropos-ice-desktop-s00/s01, hemisphere-ember-desktop-s00 to s02, core-ember-desktop-s00/s01, mantle-ember-desktop-s00/s01; phone s00 to s02 of each. Source: index.html main#pdp. const PARA = {} is empty; VORDER puts the room views last; #p-lights is shown only for hemisphere; .facts dd uses --spec-mono. Unused lines in the retired views (e.g. 'The motor is fixed under the plinth, and the phono stage is built in.') can be reused with inches first.",
+          "from": "product-pages-lead-with-a-data-sheet, F2-equal-tiles, story-03-obvious-lines, story-06-product-order, P3-spec-wall-before-colors, F10-spec-mono"
+        },
+        {
+          "title": "One 'Eight colors' section, the same everywhere",
+          "what": "Build one component: the visible heading the owner already approved ('Eight colors'), one line the pictures can't show ('All four pieces come in all eight, in the same cast acrylic, tinted through'), then eight equal 4:5 tiles on one background with the color name alone under each (the owner's 17 Nov rule). Mark the current color with an underline under its name, not a box over the picture. Use it on all four product pages, built from tiles that already exist: <color>-tall for Tropos, tile-hemisphere-<color>, tile-core-<color> (lit) and tile-mantle-<color>, so Mantle finally gets one. Remove core-row-day.webp. If the lamp panoramas stay anywhere, show each once as a single uncut picture with no click boxes. On the home page, make color one section: give the landscape band that heading and line, put it directly under the family tiles, move the chips into it (they already switch all four tiles to one color), and point 'See the colors' at it. Name the buy-box swatches, as the Lighting page already does.",
+          "why": "The brand's central idea is shown six different ways. Tropos has eight light tiles with a heavy black box, Hemisphere one dark panorama, Core two stacked panoramas (lit, then flat gray) and Mantle nothing. None of the product-page versions has a heading or names. On phones the lamp panoramas are cut in half, so Core's columns sit about 45 px apart and the 'selected' frame misses its lamp. The flat-gray Core strip, with glossy balls on mid gray, is the one picture on the site that reads as an unlit 3D render: the 'bad job at looking real' case. One labeled section is the clearest single fix for 'disorganized'.",
+          "where": "home-desktop-s00/s01, home-phone-s01; tropos-ember-desktop-s01, hemisphere-ember-desktop-s01, core-ember-desktop-s01/s02, mantle-ember-desktop-s01 (none); core-ember-phone-s01/s02; lighting-desktop-s00/s01. Source: index.html const ROWS (dome one row, orb two rows, turntable none), section#p-rows (aria-label only, no visible heading), section#places, renderRows().",
+          "from": "colors-have-no-home, color-strips-differ-on-every-product-page, F4-colors-six-ways, P4-lamp-color-grids-misaligned, story-05-colors-band, F1-photo-language"
+        },
+        {
+          "title": "One column, one type scale, a heading on every section",
+          "what": "Put the home tiles and the landscape band on the same 1208 px column as the headings (give .mk-wide the .wrap width), and keep full width only for deliberate spreads. Generate type from six fixed sizes, and make the hero line the largest type on the site: about 88 px on desktop and about 40 px on two lines on phones. Use one gap between sections (about 144 px desktop, 88 px phone) and one from heading to content (24 to 32 px), and remove the stacked margins in .contact. Give every section a visible heading in one style (a small label plus a heading), either all with periods or all without: the color section, 'The family in Ember' over the related tiles, the enquiry block. Put 'Pictures are renders. Nothing is built yet.' once in a fixed place on each page (under the hero line or the product name) and in the footer, instead of under the first home tile only, where it reads as if it applied to Tropos alone.",
+          "why": "On the first scroll of the home page, 'The family.' and its chips start at x=116 while the tiles directly below start at x=16, a 100 px jog. The brand line (47 px) is smaller than 'The family.' and 'Write to us.' (64 px); on phones it's 28 px against 34 px. Gaps shrink from about 180 px to 83 px as you scroll, then open to about 90 px inside 'Write to us.'. Sections without titles read as leftovers. Together these are what make the page look assembled from parts.",
+          "where": "home-desktop-s00/s01/s02, home-phone-fold/s00/s01, contact-desktop-s00, the related rows on every product page (s01 to s03). Source: index.html .mk-wide (min(100% - 32px, 1440px)) vs .wrap (1240 px); .hs-hero .hero-title h1 has five stacked !important rules, and clamp(28px, 3.3vw, 52px) wins at 1440 px; about 325 !important flags in the stylesheet.",
+          "from": "F5-two-grid-widths, F3-type-hierarchy, F8-home-rhythm, three-cards-two-widths-mixed-grounds, P5-sections-without-headings, F13-notes-captions"
+        },
+        {
+          "title": "First screens: let the pictures fill their space",
+          "what": "Desktop gallery: size the frame to the pictures' 4:5 shape, or let them fill the column. Line up the picture, thumbnails and controls on one left edge, with the '1 / 6' counter in the picture's corner. Phones: size pictures by screen width, not screen height. The hero runs edge to edge at 4:5 with the headline above it on two lines, and product pictures run full width. Put the kicker and product name directly under the product picture so they show on the first screen. Keep the fixed 'Make first contact' bar hidden until the in-page button has scrolled away; on load it currently covers the kicker and the 'Pictures are renders' note. Replace the 2 x 2 grid of underlined names under the phone hero, and the underlined row on desktop, with one muted caption that names every color the picture shows. Today it says Hemisphere and Core 'in Ember', but the picture shows them in Ember, Dust and Acid, as the Lighting caption and the alt text already say. Delete the rules that size things from the screen height and their pixel-specific media queries.",
+          "why": "On desktop every product page opens on a picture floating in a wider frame, with about 155 px of blank space on each side, thumbnails flush left and controls out in the right margin. On a phone the hero shrinks to 246 px wide and product pictures to 280 px. The product's name never appears on the first screen: a photoreal render with no name and no render label, above a black button. Phones are where shared links get opened. The caption miscount matters on a site whose whole stance is honesty.",
+          "where": "tropos-ember-desktop-fold, tropos-ice-desktop-fold, hemisphere/core/mantle-ember-desktop-s00; home-phone-fold, tropos-ember-phone-fold and -s00 (the fixed bar sits where the kicker and render note are), core-ember-phone-s00, mantle-ember-phone-s00; home-desktop-fold (the caption row). Source: #pdp .gallery (a 3:2 frame holding 4:5 pictures); --cap: max(260px, calc(100svh - 313px)); .hero-photo width from 100svh - 356px; .hero-names; .ask-bar.",
+          "from": "product-first-screen, F6-gallery-floats, P1-home-first-screen, P2-product-first-screen, F12-phone-first-screen, hero-carries-a-third-menu, story-09-hero-credits"
+        },
+        {
+          "title": "Same names, same order, same tile everywhere",
+          "what": "Generate the nav, phone menu, footer and every row of tiles from one product list in one order: Tropos, Mantle, Hemisphere, Core (the two sound pieces, then the two lamps). Use the product names in the nav instead of Speakers / Lighting / Turntable, with the kind under each name in the phone menu (Horn speaker, Turntable, Pendant, Table lamp). Make every breadcrumb Home / Tropos / Ember, and drop the Lighting level unless the owner keeps that page. This order pairs the backgrounds (light, light, dark, dark) instead of alternating them, with no new renders. Use one tile everywhere: picture, kicker, name, with the whole tile as the link. Drop the outlined 'See X ->' pills, the gray boxes on the Lighting page (.lt-tile) and the small clip-art color icons after 'Color: Ember' (.pick-ic). Keep two button styles: one solid button for the enquiry, and text links for everything else.",
+          "why": "The header says Speakers, Lighting, Turntable, but every card, title and URL says Tropos, Hemisphere, Core, Mantle. 'Speakers' (plural, for one speaker) and 'Turntable' open a product page while 'Lighting' opens a category page, so the breadcrumbs come with or without a middle level. Tile rows alternate warm white and near black, which becomes a checkerboard on phones, and the same four products appear as three different cards. About nine button styles, pills on every tile and emoji-like icons are the look of a generic online store.",
+          "where": "Header and breadcrumbs on every page: tropos-ember-desktop-s00 'Home / Tropos in Ember' vs hemisphere-ember-desktop-s00 'Home / Lighting / Hemisphere in Ember'. home-desktop-s01 and home-phone-s00 (light/dark tiles); related rows in tropos-ember-desktop-s02, hemisphere-ember-desktop-s02/s03, core-ember-desktop-s02, mantle-ember-desktop-s02 and their phone versions; lighting-desktop-s00. Source: nav#nav, renderProduct (the middle crumb only for lighting), the OTHERS background colors, .lt-tile, .pick-ic.",
+          "from": "nav-words-differ-from-product-names, three-cards-two-widths-mixed-grounds, F1-photo-language, P7-checkerboard-tiles, P8-repeated-buttons, F9-template-ui, P10-menu-and-footer"
+        },
+        {
+          "title": "End every page with one enquiry block, and give Contact a real page",
+          "what": "Replace the lone floating 'Make first contact' button (.foot-ask) with one enquiry block at the end of every page: a heading, one line in the owner's existing words ('Everything is made to order, so we quote.'), the address set large, and a room picture beside it. Under the buy-box button, add one line saying what it does ('Opens an email with Tropos in Ember filled in.'). Drop the repeated address line and the unlabeled copy-link icon from that row. Build Contact as its own page: a real H1; three email links with filled-in subjects (A quote / Trade and dealers / Press) carrying the same product, color, quantity and country lines as the product button; a short 'Tell us' list (which piece and color, how many, where it's going); the city; and one room picture. Make the footer an index: the four products, Contact, the address and the render note. Keep the owner's label 'Make first contact'.",
+          "why": "The site's only call to action ends on a Contact page that is the home page's last block on its own: a heading, one sentence, an address, then an empty screen and a footer with one link. On a product page the ask appears up to four times (the fixed bar on phones, the button with an icon, the address with 'Copy address', a second button) without ever being designed. A visit ends at a dead end.",
+          "where": "contact-desktop-s00, contact-phone-s00; the footer on every page (home-desktop-s02, tropos-ember-desktop-s02); the buy box on tropos-ember-desktop-s00; the lone button on tropos-ember-desktop-s01, hemisphere-ember-desktop-s02, core-ember-desktop-s02, mantle-ember-desktop-s01. Source: #contact (.only-contact; its heading is an H2), footer .foot-nav, renderAsk, .foot-ask.",
+          "from": "enquiry-ends-in-a-dead-end, F11-enquiry-endings, P9-contact-page-bare, P10-menu-and-footer, story-04-ordering-status"
+        }
+      ],
+      "bigger_moves": [
+        {
+          "title": "Give the home page a structure and a voice",
+          "what": "Build the home page as a fixed run of named sections: (1) the hero; (2) The family, the four tiles; (3) Eight colors (quick win 2); (4) In the room: one large picture per product from existing room renders (tropos-bar, bar-pendants, core-bar-table, mantle-bar), each with the name, one fact and a link; (5) About EARF and the material: about 80 words in the owner's voice, with red-horn-back and plate-red beside it; (6) Write to us. The 80 words cover what EARF is (a San Francisco studio making sound and light in tinted cast acrylic); where it started (the listening bar every room picture shows, which the case study's 'The Idea' already tells); why cast acrylic (tinted through, so fine scratches polish out; clear enough that the woofer, lining and amp plate show through; the horn is formed from the same material); and who designs the pieces and who will make them. Link it from the footer as About, and reuse the paragraph for press.",
+          "why": "Nothing on the site says who makes these things or why a horn-speaker maker also makes lamps and a turntable. The idea is in the pictures (every room shot is the same listening bar) but never in words. The front door is a tagline, four tiles, an untitled wall of eight landscapes and an address. On a phone the home page (2,719 px) is shorter than every product page (4,188 to 5,099 px). Small made-to-order brands lead with a short point of view because buyers are buying the maker. This is the main source of 'lackluster'.",
+          "where": "home-desktop-s00 to s02, home-phone-s00/s01. The footer's 'Designed in San Francisco.' is the only fact about the company. Source: index.html main#home (#top, #family, #places, #contact).",
+          "needs": "The owner's 80 words (who, where, why acrylic, who will make it, saying so plainly if no maker is chosen yet), approval of the section order, and the landscape decision. The pictures exist.",
+          "from": "home-has-no-story, story-02-no-narrator, F2-equal-tiles, F8-home-rhythm, story-08-press-trade"
+        },
+        {
+          "title": "One photographic style for the product tiles",
+          "what": "Write one catalog spec and re-render to it: one seamless background (ideally graded to the page color #F4F1EC so products stand on the page), the camera about 15 degrees above, one focal length, the product at about 70 percent of frame height, key light from the left, lamps lit. Start with the 16 lamp tiles and Core's studio set: the open-items list says the live Core pictures predate the owner's 21 Nov pours, and Core's gallery has only two pictures. Crop Mantle frames to 5:4 or 1:1 so the turntable fills more than a quarter of the frame. Render eight small backlit acrylic discs to replace the flat web-color swatch dots.",
+          "why": "Products sit on five backgrounds (warm-white seamless for Tropos and Mantle, charcoal for the lamps, flat mid gray, the dark bar, fantasy landscapes) at different scales (Tropos fills about 70 percent of its tile, Mantle about a quarter) and camera heights. Every row looks like pictures from different shoots. Reordering (quick win 5) hides the checkerboard; only a shared spec removes it. Flat green, blue and violet dots (#027614, #1169C1, #500CB4) next to translucent acrylic look cheap.",
+          "where": "home-desktop-s01 (family tiles); every related row; hemisphere-ember-desktop-s00 (thumbnails go black, mid gray, brown table, bar, gray cluster); core-ember-desktop-s00 (two pictures); mantle-ember-desktop-s00; the buy-box swatches on every product page.",
+          "needs": "New renders (the owner paused render work on 17 Dec); owner sign-off on the spec; the open lamp light-color decision (4 warm / 4 neutral) first.",
+          "from": "F1-photo-language, F9-template-ui, F6-gallery-floats"
+        },
+        {
+          "title": "Decide what the landscape wall is for",
+          "what": "Pick one. (a) Make it one titled section with a short intro, shown larger and two per row, with the Smoke frame (a meteor strike, fire and a column of smoke) replaced by a quiet scene like the other seven. (b) Replace it with the bar room rendered in each color, which matches the hero and shows true scale. (c) Move it to the Tropos pages, where each color's landscape is already the sixth gallery picture, and drop it from the home page.",
+          "why": "It's the tallest block on the home page (about 940 px), with no heading, captioned only with color names, and it links only to Tropos. Lava, a meteor strike and snow pull the look toward a 3D showreel and away from the lived-in, Architectural Digest-style rooms the owner likes. Fire and smoke are also where renders most easily look fake. On phones it becomes an untitled sideways strip.",
+          "where": "home-desktop-s01 (lower half) and s02 (top); home-phone-s01; Tropos gallery frame 6 (tropos-ember-desktop-s00).",
+          "needs": "An owner decision. Option (b) needs new renders; (a) needs one new render; (c) needs none.",
+          "from": "F7-landscapes, home-has-no-story, story-05-colors-band"
+        },
+        {
+          "title": "An editorial typeface for headings",
+          "what": "Set the hero, page titles and section headings in a serif drawn to pair with the current sans: Instrument Serif, free to use (OFL) and self-hosted like the current fonts, at regular weight. Keep Instrument Sans for body text and controls. Generate one clean stylesheet from the six-size scale in quick win 3, instead of adding more overrides. Proof two or three pages before rolling it out.",
+          "why": "Every heading is Instrument Sans in a heavy weight with tight spacing, with rounded pill buttons on everything. That is a large part of why the site reads as a generic online store rather than an editorial design brand. A serif display face is the cheapest way to get the Architectural Digest feel the owner likes.",
+          "where": "home-desktop-fold (hero line), home-desktop-s00 ('The family.'), the product name in every buy box, 'Specifications', 'How it lights', 'Lighting', 'Write to us.' (home-desktop-s02, contact-desktop-s00).",
+          "needs": "An owner decision, since it changes the brand voice (check it against the Brand Book), plus a short proof.",
+          "from": "F3-type-hierarchy, F9-template-ui"
+        },
+        {
+          "title": "Say how ordering works, and say less about what isn't done",
+          "what": "Add a short 'How ordering works' block on Contact, linked from the footer: what to send; what comes back (a quote, a place in the first run, or whatever the owner decides); the wait once known; any deposit; where it ships; who replies and roughly how fast; and that trade and press use the same address. Add one 'Where things stand' line in the owner's words, for example: drawn, engineered and rendered; named off-the-shelf parts; the first pair is next. Then cut each product page's four status notes to two. Keep the 'In development' kicker and the render note. Replace 'All figures come from the design; none is measured yet.' with the line already written in the retired view: 'Design figures, from the drawings and their simulation; measured ones follow with the first pair.'",
+          "why": "Each product page says what isn't done four times ('in development', 'pictures are renders', 'nothing is built yet', 'none is measured yet') and says nothing about ordering, since 'Price on request. Each pair is made to order.' came off on 24 Nov. Read together, the notes sound apologetic and leave a buyer unsure what writing gets them.",
+          "where": "tropos-ember-desktop-s00/s01 and the same spots on every product page; the footer on every page; home-desktop-s02; contact-desktop-s00, contact-phone-s00.",
+          "needs": "Owner facts: the wait, any deposit, shipping regions, who replies. The ordering line is already on the open-items list.",
+          "from": "story-04-ordering-status, enquiry-ends-in-a-dead-end, F13-notes-captions"
+        }
+      ],
+      "owner_questions": [
+        "Email before anything else: the open-items list says earf.world still has no MX record, so hello@earf.world, the site's only call to action, may not receive mail. This could not be checked from here. Will you finish the forwarder, add the MX and SPF records in Vercel DNS, and send a test from an outside account before the site is listed or shared?",
+        "When to list: the live source keeps the site out of search (robots.txt is 'Disallow: /' and every response sends 'noindex, nofollow'). Lift both only after the email test passes and the quick wins are live?",
+        "About text: will you write about 80 words in your own voice? It should cover who EARF is (you alone, or a studio), where it started (the listening bar), why cast acrylic, and who will make the pieces (saying so plainly if no maker is chosen yet).",
+        "Ordering: what happens after someone writes? A quote, a place in the first run, a deposit or not, the wait once known, where you ship, and who replies and how fast.",
+        "Product paragraphs: will you approve two plain sentences per product, drawn only from the spec? Can Mantle honestly say it plugs straight into a pair of Tropos?",
+        "The landscape wall: a titled section (fewer, larger, with the Smoke explosion replaced), the bar room in each color, or move it to the Tropos pages?",
+        "Navigation: name the four products (Tropos, Mantle, Hemisphere, Core) or use 'Sound' and 'Light'? And keep the Lighting page, rebuilt as a short comparison of the two lamps with the cutaway, or retire it so the lamp breadcrumbs become Home / Hemisphere / Ember?",
+        "Type and renders: try a serif for headings on two or three pages before deciding? And restart render work (paused 17 Dec) for one catalog style: the 16 lamp tiles and Core's studio set first, plus eight acrylic swatch discs, once the lamp light color (4 warm / 4 neutral) is settled?"
+      ],
+      "dropped": [
+        "story-10-spec-wording (Core's 'Its own color, satin'; 'In the box' filed three different ways): correct but small, and the box lists need checking against the parts list. Do it during the spec restyle in quick win 1.",
+        "story-08-press-trade (a Press page, a Journal, UL/ETL plans): it adds pages rather than fixing the look. The About paragraph moves into bigger move 1. Revisit once the email works.",
+        "lighting-page-is-scaffolding, story-07-lighting-silent, P6-lighting-page-phone: fixing the current layout is moot until the owner decides to keep and rebuild the page or retire it, so this moved to the owner questions.",
+        "F1's call to drop Hemisphere's gray 'off' and 'cap' frames and Mantle's 'cover' frame: on inspection these are graded studio grays that read as product shots. Only core-row-day looks like an unlit 3D render, so only it goes (quick win 2).",
+        "P4's 'Lit / By day' switch for Core: dropped along with the flat-gray daytime strip it would have used.",
+        "F11's rename of 'Make first contact' to 'Email us': the owner chose that label on 24 Nov, so it stays.",
+        "P2's phone gallery mechanics (a 1:1 swipe gallery without thumbnails, hiding the breadcrumb, a 52 px header): one way to do it. Quick win 4 keeps the goal (a picture sized to the screen width and the name on the first screen) and leaves the method open.",
+        "P5's carousel line 'Where the names come from': it needs the owner's words, and the owner already approved the heading 'Eight colors', which quick win 2 uses.",
+        "colors-have-no-home's 'Colors' nav item and per-color entries listing all four products: optional once the home page has one 'Eight colors' section. Left to the nav decision.",
+        "F2's re-export of the room renders at 2400 px: only needed for edge-to-edge pictures on high-resolution screens. The 1600 px files hold up at the 1208 px column that quick win 1 uses.",
+        "story-01-inbox as a site finding: it isn't a design issue and couldn't be checked without web access, so it moved to the first owner question as a blocker for listing.",
+        "Stylesheet counts (51 sizes and 318 !important flags in one block; 41 rules for the hero names row): the source shows about 65 font-size declarations and 325 !important flags in total. The point stands, but these are used as evidence for quick win 3, not as separate findings.",
+        "Contact has no H1 (organization): true in the source, where the only H1 belongs to the hidden hero, but visitors can't see it. Folded into quick win 6."
+      ]
+    },
+    "skeptic": {
+      "calls": [
+        {
+          "title": "Product pages: show the object before the data sheet",
+          "keep": true,
+          "reason": "Real at viewing size. Every product page runs picture, then one line that repeats it ('A turntable in translucent red cast acrylic.', mantle-ember-desktop-s00), then a spec sheet in monospace that takes about 1,800 px of the 4,316 px tropos-ember phone page (s00 to s01). The horn back, amp plate, rim and bar scenes sit as 64 px thumbnails. The pieces already exist (VORDER, the empty PARA, #p-lights, the retired 'Mantle.' copy), so it can be built. Trim it in three ways. (1) Fill either the About block or the buy-box paragraph, not both, and keep the buy box to its one line. (2) The room renders and Hemisphere's cutaway and rim exist in one color only (tropos-bar shows Acid; core-bar-table and mantle-bar show Ember). On 28 of 32 pages they need the generator's existing 'Shown in X.' caption or name row. (3) The desktop gallery-as-a-column idea under 'missed' may make the separate room break unnecessary. Spec values in Instrument Sans, in collapsible groups, is right. Every claim comes from the spec and gets the owner's approval."
+        },
+        {
+          "title": "One 'Eight colors' section, the same everywhere",
+          "keep": true,
+          "reason": "Verified. Tropos shows eight light tiles with a heavy black box (tropos-ember-desktop-s01). Hemisphere shows one dark panorama with a white box (hemisphere-ember-desktop-s01). Core shows a lit panorama plus a flat-gray one (core-ember-desktop-s01/s02). Mantle shows nothing, and none of them has a heading or names. The gray Core strip is the one picture on the site that plainly looks CG (glossy balls on flat gray), and its Haze ball reads as navy, not violet. 4:5 tiles exist for all four products (<color>-tall and tile-hemisphere/core/mantle-<color>), so this can be built today. Drop two sub-parts. Moving the home chips into the landscape band would separate them from the four tiles they switch, and the band already sits directly under those tiles. Naming all eight buy-box dots adds eight labels to the buy box, when 'Color: Ember' already names the chosen one and the new section names them all."
+        },
+        {
+          "title": "One column, one type scale, a heading on every section",
+          "keep": true,
+          "reason": "Verified on home-desktop-s00. 'The family.' and its chips start at x=116 while the tiles below start at x=16. The brand line is about 47 px against 64 px for 'The family.' and 'Write to us.' (28 px against 34 px on a phone). The gaps shrink from about 175 px to 136 to 88 down the page. The render note sits under the Tropos tile only (under Core on a phone), so it reads as if it applied to that product alone. These are the clearest 'disorganized' signals, and CSS can fix them. One condition: do it as a rebuild on a few tokens, not another override layer. The hero H1 already has 12 competing font-size rules, and the stylesheet has 324 !important flags (see 'missed')."
+        },
+        {
+          "title": "First screens: let the pictures fill their space",
+          "keep": true,
+          "reason": "Keep the phone half and change the desktop half. The phone half is strong and verified. The hero shrinks to 246 px (home-phone-fold), and product pictures shrink to 280 px with no product name on the first screen. On load, the fixed 'Make first contact' bar covers the kicker and the 'Pictures are renders' note (tropos-ember-phone-s00). The hero names row says Hemisphere and Core 'in Ember' while the picture shows Ember, Dust and Acid, so fixing it is an honesty fix. The phone uses a different crop, so the caption must be generated per crop. The desktop half misreads the cause. The picture floats because each gallery mixes 4:5 with 4:3, 16:9 and 3:2 frames (three of Mantle's four pictures are landscape). A 4:5 frame would letterbox the room shots. Use the scrolling column under 'missed', or one aspect per gallery."
+        },
+        {
+          "title": "Same names, same order, same tile everywhere",
+          "keep": true,
+          "reason": "Keep with two sub-parts dropped. Verified: the header says Speakers / Lighting / Turntable, while everything else says Tropos / Hemisphere / Core / Mantle. Breadcrumbs read 'Home / Tropos in Ember' on one page and 'Home / Lighting / Hemisphere in Ember' on another. home-phone-s00 shows a light/dark checkerboard. Every tile carries an outlined 'See X ->' pill, although renderOthers already wraps the whole tile in the link. Phones show a fourth card style, and the Lighting page has gray boxes. Driving the nav, footer and every tile row from one product list, in sound-then-light order, is cheap and removes a lot of noise. Drop removing the .pick-ic icons: they are custom color marks (a flame for Ember, icicles for Ice), not emoji, so that is the owner's brand call. Drop changing the nav words too; that is already an owner question."
+        },
+        {
+          "title": "End every page with one enquiry block, and give Contact a real page",
+          "keep": true,
+          "reason": "Verified. contact-desktop-s00 is a heading, one sentence and an address, then an empty screen. The footer has one link. A product page asks up to four times: the phone bar, the button with an unlabeled copy-link icon, the address with 'Copy address', and a lone button after the colors. One designed ending plus a real Contact page gives a clear path to enquire. Keep the address visible next to the buy-box button for visitors without a mail app. Fold it into the line under the button ('Opens an email to hello@earf.world with Tropos in Ember filled in.') instead of dropping it. None of this matters until the inbox receives mail."
+        },
+        {
+          "title": "Give the home page a structure and a voice",
+          "keep": true,
+          "reason": "This is the main source of 'lackluster', and it's verified. The home page is a hero, four tiles, an untitled landscape wall about 940 px tall and an address. On a phone it is 2,719 px, shorter than every product page (4,188 to 5,099 px). The only fact about the company is 'Designed in San Francisco.' The 80 or so words must be the owner's own: who EARF is, why acrylic, and who will make the pieces. Trim 'In the room': four more dark bar pictures right after a bar hero repeat it, so use one spread or none. The About block with the horn-back and amp-plate close-ups is the part that adds something new."
+        },
+        {
+          "title": "One photographic style for the product tiles",
+          "keep": false,
+          "reason": "The mixed backgrounds are real, but this fix is costly and partly wrong. Lit lamps on a page-colored seamless would lose the glow that sells them. Render work is paused. The sound-then-light order from quick win 5 already makes the two backgrounds look deliberate: light for Tropos and Mantle, dark for the lamps. Acrylic swatch discs are a matter of taste. Keep only the accuracy part, as its own task: re-render the Core studio set, which the open-items list says still shows the color mix from before the owner's 21 Nov pours."
+        },
+        {
+          "title": "Decide what the landscape wall is for",
+          "keep": true,
+          "reason": "Real. It is the tallest block on the home page, it has no heading, and it links only to Tropos. The Smoke frame (fire, black smoke and meteors, home-desktop-s01) looks like a showreel, not a lived-in room, and effects like that are where renders most easily look fake. I recommend option (c) now. Every landscape is already the sixth picture in its Tropos gallery, so taking the wall off the home page costs nothing. The chips and the family tiles then become the home page's color section. Option (b) can follow if render work resumes."
+        },
+        {
+          "title": "An editorial typeface for headings",
+          "keep": false,
+          "reason": "This is taste and a Brand Book decision. The real defect is the hierarchy: the hero line at 47 px sits under 64 px section labels, and every heading uses the same heavy weight. Quick win 3's type scale fixes that within Instrument Sans, and plenty of editorial design brands use a sans. The part worth keeping, one clean stylesheet instead of more overrides, should not wait on a typeface decision (see 'missed')."
+        },
+        {
+          "title": "Say how ordering works, and say less about what isn't done",
+          "keep": true,
+          "reason": "Verified. Every product page carries four status notes: the 'IN DEVELOPMENT' kicker, the render note under the gallery, the footer note and 'none is measured yet'. Nothing says what writing gets you since the price line came off. Cutting to two notes and using the retired line 'Design figures, from the drawings and their simulation; measured ones follow with the first pair' reads confident and stays honest. Keep the render note next to the pictures. 'How ordering works' and 'Where things stand' need the owner's facts: no 'engineered', lead times or deposits unless they are true."
+        }
+      ],
+      "missed": [
+        "Desktop gallery: replace the carousel (a wide stage, 64 px thumbnails, arrows and a counter) with a scrolling column of full-size pictures, each at its own shape and two-up for 4:5 pairs. The buy box is already position: sticky inside .pdp, so it would stay beside the column. Keep the swipe carousel on phones. The galleries mix 4:5, 4:3, 16:9 and 3:2 frames: three of Mantle's four pictures are landscape, and Tropos has a 16:9 bar scene and a 4:3 horn back. That mix is why the 4:5 picture floats in a wide frame on tropos-ember-desktop-fold. The column puts the bar scenes, horn back, amp plate and rim at full size with no new copy, and may make the separate room break in quick win 1 unnecessary.",
+        "Listing is held by three locks, not two: robots.txt 'Disallow: /', the X-Robots-Tag header in vercel.json, and a <meta name=\"robots\" content=\"noindex, nofollow\"> that the generator writes into all 46 HTML files. Lift all three together, after the mail test passes. There is also no sitemap.xml, and the home page has no canonical tag in its HTML (the script adds one only on product views). The 40 old share pages under /s/ point their canonical tags at themselves and refresh to hash addresses such as /#core-acid. Redirect them permanently to the clean addresses (such as /core/acid) in vercel.json, or keep them noindex, so search engines don't list them as thin duplicates.",
+        "Do the quick wins as a rebuild of the stylesheet on a few tokens (one column, six type sizes, one spacing scale, two button styles), not as another round of overrides. The inline CSS is 154 KB, with 324 !important flags, 167 font-size declarations in 65 different values, 120 @media blocks and about 63 comment blocks from earlier fix rounds (C2 to C14, C5 to C6i). The hero H1 alone has 12 competing font-size rules, the hero names row has 41 rules, and --cap is defined 16 times. That layering is why sizes and spacing drift from section to section. Keep the accessibility work (44 px tap targets, focus rings, reduced motion) in the rebuild. The synthesis mentions this only inside the serif move, which waits on an owner decision.",
+        "Pictures that exist in one color will show the wrong color on 28 of 32 pages if they are promoted. tropos-bar shows a Tropos in Acid; core-bar-table and mantle-bar show Ember; bar-pendants shows Ember, Dust and Acid; Hemisphere's cutaway, rim, cap, off and table views are Ember only. Wherever quick win 1 or the home page's 'In the room' uses them, reuse the generator's existing 'Shown in X.' caption or name row (NAMEROWS). Prefer the per-color files that do exist: <color>-horn-back, plate-<color>, mantle-<color>-cover and hemisphere-<color>-under.",
+        "Re-render the Core studio pictures for accuracy, separately from any style re-shoot. The open-items list says the live Core pictures still show the 17 Nov color mix, from before the owner's 21 Nov pours. On a site that sells color, that is a wrong picture, not a style choice. The synthesis folded it into the catalog re-render (bigger move 2), and render work is paused."
+      ],
+      "top_three": [
+        "Make sure hello@earf.world receives mail before anything is shared or listed: add the MX and SPF records and the forwarder, then send a test from an outside account. After that, lift all three noindex locks together (robots.txt, the vercel.json header and the meta tag in every page) and add a sitemap.",
+        "Rebuild the product template around the pictures, as a clean stylesheet rather than another round of overrides. On desktop, show a scrolling column of full-size renders beside the sticky buy box. On phones, show a full-width picture with the name and the render note on the first screen, and hold the fixed bar back until the in-page button has scrolled away. Then add one titled 'Eight colors' row of 4:5 tiles on all four products (core-row-day removed), then the specs in Instrument Sans in collapsible groups, then one enquiry block.",
+        "Rebuild the home page on one column and one type scale: the brand line as the largest type, a visible heading on every section, and the render note in one place. Add the owner's 80 or so words on who EARF is and why tinted cast acrylic, beside the horn-back and amp-plate close-ups, and move the landscape wall to the Tropos pages."
+      ]
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Review"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Synthesize"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Skeptic"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "review:organization",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "adf83f0abdf563650",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797954553749,
+      "queuedAt": 1797954553730,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The site is a catalog with no backbone. The home page goes …",
+      "promptPreview": "You are reviewing the website of EARF (www.earf.world), a small design company run by one owner. Its products, all in tinted cast acrylic and offered in the same eight colours (Ember red, Dust orange, Acid yellow, Poison green, Ice blue, Haze violet, Fog clear, Smoke grey-black): TROPOS, a horn speaker; HEMISPHERE, a pendant lamp; CORE, a table lamp; MANTLE, a turntable. Nothing is built yet: ever…",
+      "promptFramed": true,
+      "lastProgressAt": 1797955395366,
+      "tokens": 301641,
+      "toolCalls": 78,
+      "durationMs": 841610,
+      "resultPreview": "{\"summary\":\"The site is a catalog with no backbone. The home page goes hero, four tiles, an unheaded wall of eight landscape renders, then an email address. Every product page goes picture, one sentence, then a data sheet. So nothing tells a visitor who EARF is, what the acrylic and the eight colors are about, or why these four objects belong together. On top of that, the same jobs are done differ…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "review:visual",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "aede0936fea917c42",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797954553751,
+      "queuedAt": 1797954553731,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The base is sound: a paper-and-ink palette, a strong lived-…",
+      "promptPreview": "You are reviewing the website of EARF (www.earf.world), a small design company run by one owner. Its products, all in tinted cast acrylic and offered in the same eight colours (Ember red, Dust orange, Acid yellow, Poison green, Ice blue, Haze violet, Fog clear, Smoke grey-black): TROPOS, a horn speaker; HEMISPHERE, a pendant lamp; CORE, a table lamp; MANTLE, a turntable. Nothing is built yet: ever…",
+      "promptFramed": true,
+      "lastProgressAt": 1797955474656,
+      "tokens": 306149,
+      "toolCalls": 92,
+      "durationMs": 918658,
+      "resultPreview": "{\"summary\":\"The base is sound: a paper-and-ink palette, a strong lived-in bar render and a clean Tropos studio set. The site looks disorganized for three reasons: products appear in five different photographic styles, often inside one row; the home page grid switches between two widths; and the same ideas (eight colors, how to enquire) use a different component on every page. It looks lackluster b…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "review:story",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a75e7f9a5fd58c283",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797954553753,
+      "queuedAt": 1797954553731,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Through a content lens, the site is a catalog with no narra…",
+      "promptPreview": "You are reviewing the website of EARF (www.earf.world), a small design company run by one owner. Its products, all in tinted cast acrylic and offered in the same eight colours (Ember red, Dust orange, Acid yellow, Poison green, Ice blue, Haze violet, Fog clear, Smoke grey-black): TROPOS, a horn speaker; HEMISPHERE, a pendant lamp; CORE, a table lamp; MANTLE, a turntable. Nothing is built yet: ever…",
+      "promptFramed": true,
+      "lastProgressAt": 1797955503665,
+      "tokens": 292585,
+      "toolCalls": 89,
+      "durationMs": 947666,
+      "resultPreview": "{\"summary\":\"Through a content lens, the site is a catalog with no narrator. It shows four objects and lists their parts, but it never says who EARF is, why everything is one material in eight tints, why a horn-speaker maker also makes lamps (every room picture is the same listening bar, and the bar is never named), or what happens after you write, so the sections read as unrelated pieces instead o…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "review:phone",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a98078ddf931185f8",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797954553755,
+      "queuedAt": 1797954553731,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "On a phone, each page is built to fit its whole opening int…",
+      "promptPreview": "You are reviewing the website of EARF (www.earf.world), a small design company run by one owner. Its products, all in tinted cast acrylic and offered in the same eight colours (Ember red, Dust orange, Acid yellow, Poison green, Ice blue, Haze violet, Fog clear, Smoke grey-black): TROPOS, a horn speaker; HEMISPHERE, a pendant lamp; CORE, a table lamp; MANTLE, a turntable. Nothing is built yet: ever…",
+      "promptFramed": true,
+      "lastProgressAt": 1797955417979,
+      "tokens": 269110,
+      "toolCalls": 91,
+      "durationMs": 861979,
+      "resultPreview": "{\"summary\":\"On a phone, each page is built to fit its whole opening into the first screen, and the pictures pay for it. The home hero, the product gallery and the Lighting room picture are all sized from the screen height minus a fixed number (100svh − 356, 313 and 330 px). On a 390 px iPhone that leaves a 246 px hero, a 280 px product shot and uneven cream margins, and a product page's first scre…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "synthesize",
+      "phaseIndex": 2,
+      "phaseTitle": "Synthesize",
+      "agentId": "a667451d05300649f",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797955503677,
+      "queuedAt": 1797955503671,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The parts are good: the lived-in bar renders, the Tropos st…",
+      "promptPreview": "You are reviewing the website of EARF (www.earf.world), a small design company run by one owner. Its products, all in tinted cast acrylic and offered in the same eight colours (Ember red, Dust orange, Acid yellow, Poison green, Ice blue, Haze violet, Fog clear, Smoke grey-black): TROPOS, a horn speaker; HEMISPHERE, a pendant lamp; CORE, a table lamp; MANTLE, a turntable. Nothing is built yet: ever…",
+      "promptFramed": true,
+      "lastProgressAt": 1797956108799,
+      "tokens": 267691,
+      "toolCalls": 68,
+      "durationMs": 605122,
+      "resultPreview": "{\"diagnosis\":\"The parts are good: the lived-in bar renders, the Tropos studio set, the close-ups and the warm paper palette. What lets them down is how they're put together. There are four root causes.\\n\\n1. A catalog with nobody telling the story. Nothing says who EARF is, what tinted cast acrylic and the eight colors are about, or why a horn speaker, two lamps and a turntable belong together. Th…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "skeptic",
+      "phaseIndex": 3,
+      "phaseTitle": "Skeptic",
+      "agentId": "a69d25759ae497ee0",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797956108813,
+      "queuedAt": 1797956108806,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are reviewing the website of EARF (www.earf.world), a small design company run by one owner. Its products, all in tinted cast acrylic and offered in the same eight colours (Ember red, Dust orange, Acid yellow, Poison green, Ice blue, Haze violet, Fog clear, Smoke grey-black): TROPOS, a horn speaker; HEMISPHERE, a pendant lamp; CORE, a table lamp; MANTLE, a turntable. Nothing is built yet: ever…",
+      "promptFramed": true,
+      "lastProgressAt": 1797956891963,
+      "tokens": 296711,
+      "toolCalls": 85,
+      "durationMs": 783149,
+      "resultPreview": "{\"calls\":[{\"title\":\"Product pages: show the object before the data sheet\",\"keep\":true,\"reason\":\"Real at viewing size. Every product page runs picture, then one line that repeats it ('A turntable in translucent red cast acrylic.', mantle-ember-desktop-s00), then a spec sheet in monospace that takes about 1,800 px of the 4,316 px tropos-ember phone page (s00 to s01). The horn back, amp plate, rim an…"
+    }
+  ],
+  "totalTokens": 1733887,
+  "totalToolCalls": 503
+}
