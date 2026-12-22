@@ -94,6 +94,23 @@ h3, .tile-name { font-size: var(--t3); letter-spacing: -.015em }
 .hero-cap .dot { margin: 0 4px }
 .names-tall { display: none }
 
+/* the hero on a wide screen: the room on the first screen, the words centered over the picture's dark top, clear of
+   the horns (their tops at 27 % of the picture's height; everything here scales with the width, so it holds at any size) */
+@media (min-width: 1100px) {
+  .hero-stage { position: relative }
+  .hero-text { position: absolute; z-index: 1; inset: 0 0 auto; padding-top: 3vw; justify-items: center; text-align: center; gap: .9vw; color: #fff;
+    text-shadow: 0 1px 14px rgb(0 0 0 / .55) }
+  .hero-text .display { font-size: clamp(48px, 4.3vw, 72px) }
+  .hero-text .lead { color: rgb(255 255 255 / .88); font-size: clamp(16px, 1.25vw, 20px) }
+  .hero-text .actions { margin-top: .4vw; justify-content: center }
+  .hero-text .btn { background: #fff; border-color: #fff; color: var(--ink); text-shadow: none }
+  .hero-text .btn:hover { background: var(--paper) }
+  .hero-text .btn-line { background: transparent; color: #fff; border-color: rgb(255 255 255 / .85) }
+  .hero-text .btn-line:hover { background: #fff; color: var(--ink) }
+  .hero-pic { margin-top: 0 }
+  .br-narrow { display: none }
+}
+
 /* tiles: picture, kicker, name; the whole tile the link */
 .tiles { display: grid; gap: 24px }
 .tiles-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) }
@@ -203,7 +220,10 @@ h3, .tile-name { font-size: var(--t3); letter-spacing: -.015em }
   .hero-pic { margin-top: 28px }
   .hero-pic img { aspect-ratio: 4 / 5 }
   .names-wide { display: none } .names-tall { display: inline }
-  .tiles-4, .tiles-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px }
+  .tiles-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px }
+  .tiles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }      /* the family in a color: three across */
+  .tiles-3 .tile-name { font-size: var(--t5) }
+  .tiles-3 .kicker { display: none }
   .swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 8px }
   .swatch-name { font-size: var(--t6) }
   .crumbs { margin-top: 4px }
