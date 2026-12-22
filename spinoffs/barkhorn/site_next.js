@@ -4,9 +4,10 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const phone = matchMedia('(max-width: 760px)');
 
-  // the old single-page addresses (/#speaker-ember, /#lighting, ...) go to the real pages
-  const h = location.hash.slice(1);
-  if (location.pathname === '/' && h) {
+  // the old single-page addresses (/#speaker-ember, /#lighting, ...) go to the real pages, on load or on a hash change
+  const legacy = () => {
+    const h = location.hash.slice(1);
+    if (location.pathname !== '/' || !h) return;
     const m = /^(speaker|color|colour|hemisphere|core|mantle)-([a-z]+)/.exec(h);
     const route = m && { speaker: 'tropos', color: 'tropos', colour: 'tropos', hemisphere: 'hemisphere', core: 'core', mantle: 'mantle' }[m[1]];
     if (route) location.replace(`/${route}/${m[2]}`);
@@ -14,7 +15,8 @@
     else if (h === 'turntable') location.replace('/mantle/ember');
     else if (h === 'contact') location.replace('/contact');
     else if (h === 'top') history.replaceState(null, '', '/');
-  }
+  };
+  legacy(); addEventListener('hashchange', legacy);
 
   const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
   ready(() => {

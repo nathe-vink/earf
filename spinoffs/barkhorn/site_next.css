@@ -70,7 +70,8 @@ h3, .tile-name { font-size: var(--t3); letter-spacing: -.015em }
 .nav ul { display: flex; gap: 4px }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-weight: 500; text-decoration: none; border-radius: 999px }
 .nav a:hover { background: var(--soft) }
-.nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px }
+.nav a { text-decoration: none }
+.nav a[aria-current="page"] .nav-name { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px }
 .nav .nav-kind { display: none }
 .menu { display: none }
 
@@ -133,8 +134,8 @@ h3, .tile-name { font-size: var(--t3); letter-spacing: -.015em }
 .pdp { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; margin-top: 8px }
 .gallery { display: grid; gap: 16px }
 .g-row { display: grid; gap: 16px; align-items: start }
-.g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-.g-1 .tall { max-width: calc(88vh * .8) }
+.g-2 { grid-template-columns: var(--cols, repeat(2, minmax(0, 1fr))) }      /* a pair stands level */
+.g-1 .tall { width: min(100%, calc(88vh * .8)); justify-self: center }      /* a lone upright picture: the screen's height, centered */
 .gallery img { width: 100%; border-radius: var(--radius); background: var(--soft) }
 .gallery figcaption { margin-top: 8px }
 .buy { position: sticky; top: 88px; display: grid; gap: 24px }
