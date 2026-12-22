@@ -400,6 +400,7 @@ class Site:
             lm = (self.LM.get(p['id']) or {}).get(k, '')
             return (s.replace('{tint}', c['tint']).replace('{lm}', str(lm)).replace('{K}', str(self.KELVIN.get(k, ''))).replace('{care}', care)).replace('they craze acrylic', 'they leave fine cracks in acrylic')
         fix = {('orb', 'Base'): ('Base', 'Same color as the ball, satin'), ('orb', 'Cleaning'): ('Care', '{care}'),
+               ('turntable', 'Cartridge'): ('Cartridge', 'Ortofon 2M Black, installed'),
                ('dome', 'Canopy'): ('Canopy', 'Satin black anodized aluminum, 5.9 in (150 mm) across, 2.0 in (50 mm) deep')}
         groups = []
         for i, (h, rows) in enumerate(self.SPEC[p['id']]):
