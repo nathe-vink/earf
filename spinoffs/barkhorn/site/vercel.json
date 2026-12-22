@@ -35,6 +35,11 @@
       "source": "/core",
       "destination": "/core/ember",
       "permanent": true
+    },
+    {
+      "source": "/lighting",
+      "destination": "/#family",
+      "permanent": false
     }
   ],
   "headers": [
