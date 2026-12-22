@@ -4,17 +4,25 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const phone = matchMedia('(max-width: 760px)');
 
-  // the old single-page addresses (/#speaker-ember, /#lighting, ...) go to the real pages, on load or on a hash change
+  // the old single-page addresses go to the real pages, on load or on a hash change: every form live's route() answered
+  // (product-color, its old product words, the color keys, a view after a slash, the bare words of the old sections)
+  const PROD = { speaker: 'tropos', color: 'tropos', colour: 'tropos', tropos: 'tropos', hemisphere: 'hemisphere', dome: 'hemisphere',
+    core: 'core', orb: 'core', mantle: 'mantle', turntable: 'mantle' };
+  const NAMES = ['ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke'];
+  const KEY = { red: 'ember', orange: 'dust', amber: 'acid', green: 'poison', blue: 'ice', violet: 'haze', black: 'smoke' };   // ('ice' is both Fog's key and Ice's name: the name wins, as on live)
+  const BARE = { tropos: '/tropos/ember', speaker: '/tropos/ember', atmosphere: '/tropos/ember', turn: '/tropos/ember', spec: '/tropos/ember',
+    closer: '/tropos/ember', hemisphere: '/hemisphere/ember', dome: '/hemisphere/ember', core: '/core/ember', orb: '/core/ember',
+    mantle: '/mantle/ember', turntable: '/mantle/ember', record: '/mantle/ember', speakers: '/#family', lighting: '/#family', lamps: '/#family',
+    colours: '/#colors', contact: '/contact', top: '/' };
   const legacy = () => {
-    const h = location.hash.slice(1);
-    if (location.pathname !== '/' || !h) return;
-    const m = /^(speaker|color|colour|hemisphere|core|mantle)-([a-z]+)/.exec(h);
-    const route = m && { speaker: 'tropos', color: 'tropos', colour: 'tropos', hemisphere: 'hemisphere', core: 'core', mantle: 'mantle' }[m[1]];
-    if (route) location.replace(`/${route}/${m[2]}`);
-    else if (h === 'lighting' || h === 'speakers') location.replace('/#family');
-    else if (h === 'turntable') location.replace('/mantle/ember');
-    else if (h === 'contact') location.replace('/contact');
-    else if (h === 'top') history.replaceState(null, '', '/');
+    const h = location.hash.slice(1).toLowerCase().split('/')[0];
+    if (location.pathname !== '/' || !h || h === 'colors' || h === 'family') return;
+    const m = /^([a-z]+)-([a-z]+)$/.exec(h);
+    if (m && PROD[m[1]]) { const c = NAMES.includes(m[2]) ? m[2] : KEY[m[2]];
+      location.replace(c ? `/${PROD[m[1]]}/${c}` : `/${PROD[m[1]]}/ember`); return; }
+    const to = BARE[h];
+    if (to === '/') history.replaceState(null, '', '/');
+    else if (to) location.replace(to);
   };
   legacy(); addEventListener('hashchange', legacy);
 
@@ -41,14 +49,20 @@
       f(); phone.addEventListener && phone.addEventListener('change', f);
     }
 
-    // the header's globe turns: 120 frames on a 10 x 12 sheet, a turn every 4 s; still under reduced motion
+    // the header's globe: live's still; the 120-frame sheet only when motion is allowed and data isn't saved, after the
+    // page has loaded, the frame written only when it changes
     const globes = [...document.querySelectorAll('.brand .globe')];
-    if (globes.length && !reduce) {
-      const t0 = performance.now();
-      const tick = now => { const k = Math.floor((now - t0) * 120 / 4000) % 120;
-        const pos = `${(k % 10) * 100 / 9}% ${Math.floor(k / 10) * 100 / 11}%`;
-        globes.forEach(g => { g.style.backgroundPosition = pos; }); requestAnimationFrame(tick); };
-      const im = new Image(); im.onload = () => requestAnimationFrame(tick); im.src = '/img/globe-spin-light.webp';
+    const save = navigator.connection && navigator.connection.saveData;
+    if (globes.length && !reduce && !save) {
+      const start = () => { const im = new Image(); im.onload = () => {
+          globes.forEach(g => { g.style.backgroundImage = `url(${im.src})`; g.style.backgroundSize = '1000% 1200%'; });
+          const t0 = performance.now(); let last = -1;
+          const tick = now => { const k = Math.floor((now - t0) * 120 / 4000) % 120;
+            if (k !== last) { last = k; const pos = `${(k % 10) * 100 / 9}% ${Math.floor(k / 10) * 100 / 11}%`; globes.forEach(g => { g.style.backgroundPosition = pos; }); }
+            requestAnimationFrame(tick); };
+          requestAnimationFrame(tick); };
+        im.src = '/img/globe-spin-light.webp'; };
+      if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
     }
 
     // the gallery on a phone: a swipe, with its count
@@ -77,7 +91,7 @@
         const a = ask.getBoundingClientRect(), w = write ? write.getBoundingClientRect() : null;
         const on = phone.matches && a.bottom < 0 && !(w && w.top < innerHeight && w.bottom > 0);
         bar.classList.toggle('on', on); bar.hidden = false; bar.setAttribute('aria-hidden', String(!on));
-        bar.querySelector('a').tabIndex = on ? 0 : -1; document.body.classList.toggle('has-bar', phone.matches); };
+        bar.querySelector('a').tabIndex = on ? 0 : -1; };
       const q = () => { if (!queued) { queued = true; requestAnimationFrame(show); } };
       addEventListener('scroll', q, { passive: true }); addEventListener('resize', q);
       phone.addEventListener && phone.addEventListener('change', q);
