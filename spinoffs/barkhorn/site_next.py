@@ -15,8 +15,14 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAIL = 'hello@earf.world'
 RENDER_NOTE = 'Pictures are renders. Nothing is built yet.'
-SPEC_NOTE = 'Design figures, from the drawings and their simulation; measured ones follow with the first pair.'
+# the specs' footnote (the coordinator 22 Dec 18:46): 'and their simulation' only where a figure came from one (Tropos's
+# acoustics; the lamps' lumens and lux, from the photometry renders); Mantle's figures are the drawings' alone
+SPEC_NOTE = {'tropos': 'Design figures, from the drawings and their simulation; measured ones follow with the first pair.',
+             'mantle': 'Design figures, from the drawings; measured ones follow once the first one is built.',
+             'hemisphere': 'Design figures, from the drawings and their simulation; measured ones follow once the first one is built.',
+             'core': 'Design figures, from the drawings and their simulation; measured ones follow once the first one is built.'}
 ASK = 'Make first contact'              # the owner's label (24 Nov)
+WRITE_LINE = 'Everything is made to order, so we quote each piece instead of listing prices. Designers, dealers and press: the same address.'
 
 KEYS = ['red', 'orange', 'amber', 'green', 'blue', 'violet', 'ice', 'black']        # spectrum order, as everywhere
 
@@ -25,24 +31,24 @@ PRODUCTS = [
     dict(id='speaker', route='tropos', name='Tropos', kind='Horn speaker', size='51 in (1295 mm) tall',
          line='A powered horn speaker, sold in pairs.', tile=lambda k, n: f'{k}-tall.webp'),
     dict(id='turntable', route='mantle', name='Mantle', kind='Turntable', size='17.7 in (450 mm) wide',
-         line='A turntable in cast acrylic.', tile=lambda k, n: f'tile-mantle-{n}.webp'),
+         line='A belt-drive turntable with its phono stage built in.', tile=lambda k, n: f'tile-mantle-{n}.webp'),
     dict(id='dome', route='hemisphere', name='Hemisphere', kind='Pendant', size='7.9 in (200 mm) across',
-         line='A pendant in cast acrylic. The shade comes off by hand.', tile=lambda k, n: f'tile-hemisphere-{n}.webp'),
+         line='The shade comes off by hand; shades in all eight colors are sold separately.', tile=lambda k, n: f'tile-hemisphere-{n}.webp'),
     dict(id='orb', route='core', name='Core', kind='Table lamp', size='7.4 in (187 mm) tall',
-         line='A table lamp in cast acrylic. Cordless. About five hours a charge.', tile=lambda k, n: f'tile-core-{n}.webp'),
+         line='Cordless, with about five hours a charge.', tile=lambda k, n: f'tile-core-{n}.webp'),
 ]
 BYROUTE = {p['route']: p for p in PRODUCTS}
 
 # About <name>: two or three plain sentences, drawn only from the spec (drafts for the owner's approval)
 ABOUT = {
-    'tropos': ['The horn is thermoformed from 0.4 in (10 mm) cast acrylic, polished inside and out, and stands on four black posts.',
+    'tropos': ['The horn is thermoformed from 0.4 in (10 mm) cast acrylic and polished inside and out.',
                'The cabinet&rsquo;s walls are 0.8 in (20 mm) thick and tinted all the way through, so the white lining shows.',
                'A Hypex amplifier with its own DSP is built in, so it needs no separate amp.'],
-    'mantle': ['Rega&rsquo;s 24 V motor drives the platter by belt, and Rega&rsquo;s RB330 arm carries an Ortofon 2M Black, fitted.',
-               'The phono stage is built in, and a dust cover in the deck&rsquo;s own color comes with it.'],
+    'mantle': ['Rega&rsquo;s 24 V motor sits under the plinth, and Rega&rsquo;s RB330 arm carries an Ortofon 2M Black, fitted.',
+               'It plays at 33 and 45, picked by a button on the Neo PSU, and the dust cover comes with it.'],
     'hemisphere': ['Twenty-four LEDs face away from you, so there&rsquo;s no bright point to look into.',
-                   'The shade is cast in three layers: its color on the outside, over a clear shell and an opal diffuser within.'],
-    'core': ['It&rsquo;s cordless: about five hours a charge at full brightness, longer dimmed, and two to three hours back on its dock.',
+                   'It dims on a standard phase-cut dimmer, leading or trailing edge.'],
+    'core': ['It charges on its dock in two to three hours, and its three cells are replaceable, behind a hatch under the base.',
              'The ball comes off by hand, and the lamp is designed to meet IP44, for terraces and spilled drinks.'],
 }
 # About EARF: the owner's own words (the coordinator 22 Dec 18:19), exactly; 'recycled' is the aim and appears nowhere else
@@ -244,7 +250,7 @@ class Site:
         href = href or f'mailto:{MAIL}'
         return (f'<section class="sec col enquiry" id="write" aria-labelledby="write-h">'
                 f'{self.section_head("Write to us", "write")}'
-                f'<p class="lead">Everything is made to order, so we quote. Designers, dealers and press: the same address.</p>'
+                f'<p class="lead">{WRITE_LINE}</p>'
                 f'<p class="address"><a href="{esc(href)}">{MAIL}</a></p></section>')
 
     # -- pages ---------------------------------------------------------------------------------------------------------
@@ -260,17 +266,19 @@ class Site:
             names[crop] = ' <span aria-hidden="true" class="dot">&middot;</span> '.join(parts)
         wide, tall = 'img/rc/home-ice-wide-1600.webp', 'img/rc/home-bar-tall-800.webp'
         hero = f'''<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-stage">
   <div class="col hero-text">
-    <h1 id="hero-h" class="display">A world of sound,<br> in color.</h1>
+    <h1 id="hero-h" class="display">A world of sound,<br class="br-narrow"> in color.</h1>
     <p class="lead">Horn speakers, lamps and a turntable in tinted cast acrylic.</p>
     <p class="actions"><a class="btn" href="/tropos/acid">Meet Tropos</a> <a class="btn btn-line" href="#colors">See the colors</a></p>
   </div>
   <figure class="hero-pic">
     <picture><source media="(max-width: 760px)" srcset="/img/rc/home-bar-tall-800.webp 800w, /img/rc/home-bar-tall-1200.webp 1200w" sizes="100vw" width="1200" height="1500">
     {self.img(wide, HERO_WIDE_ALT, lazy=False, srcset="/img/rc/home-ice-wide-1600.webp 1600w, /img/rc/home-ice-wide-2400.webp 2400w", sizes="100vw", extra=f' fetchpriority="high" data-alt-tall="{esc(HERO_TALL_ALT)}"')}</picture>
-    <figcaption class="col hero-cap"><span class="names names-wide">{names["wide"]}</span><span class="names names-tall">{names["tall"]}</span>
-    <span class="render-note">{RENDER_NOTE}</span></figcaption>
   </figure>
+  </div>
+  <p class="col hero-cap"><span class="names names-wide">{names["wide"]}</span><span class="names names-tall">{names["tall"]}</span>
+    <span class="render-note">{RENDER_NOTE}</span></p>
 </section>'''
         tr = BYROUTE['tropos']
         about = f'''<section class="sec col about" id="about" aria-labelledby="about-h">
@@ -358,7 +366,7 @@ class Site:
                     '<dl>' + ''.join(f'<div><dt>{a}</dt><dd>{fill(b)}</dd></div>' for a, b in rows) + '</dl>')
             groups.append(f'<details{" open" if i == 0 else ""}><summary>{h}</summary>{body}</details>')
         return (f'<section class="sec col specs" id="specs" aria-labelledby="specs-h">{self.section_head("Specifications", "specs")}'
-                f'<div class="spec-groups">{"".join(groups)}</div><p class="note">{SPEC_NOTE}</p></section>')
+                f'<div class="spec-groups">{"".join(groups)}</div><p class="note">{SPEC_NOTE[p['route']]}</p></section>')
 
     def product(self, p, k):
         n, N = self.slug[k], self.name[k]
@@ -378,7 +386,7 @@ class Site:
                        f'{" aria-current=\"page\"" if x == k else ""}></a></li>' for x in KEYS)
         ask = self.ask_href(p, k)
         buy = f'''<aside class="buy" aria-label="{p["name"]} in {N}">
-    <div class="buy-head"><p class="kicker">{p["kind"]} &middot; In development</p><h1>{p["name"]}</h1><p class="render-note">{RENDER_NOTE}</p></div>
+    <div class="buy-head"><p class="kicker">{p["kind"]}</p><h1>{p["name"]}</h1><p class="render-note">{RENDER_NOTE}</p></div>
     <div class="buy-body">
       <p class="color-line"><span class="label">Color</span> {N}</p><ul class="dots" aria-label="Colors">{dots}</ul>
       <p class="line">{p["line"]}</p>
@@ -408,7 +416,7 @@ class Site:
         h = self.heads.get('contact.html', {})
         body = f'''<section class="sec col contact" aria-labelledby="contact-h">
   <h1 id="contact-h">Contact</h1>
-  <p class="lead">Everything is made to order, so we quote. Designers, dealers and press: the same address.</p>
+  <p class="lead">{WRITE_LINE}</p>
   <p class="address"><a href="mailto:{MAIL}">{MAIL}</a></p>
   <div class="contact-cols">
     <div><h2>Write about</h2><ul class="mail-links">{link("A quote", "A quote")}{link("Trade and dealers", "Trade and dealers")}{link("Press", "Press")}</ul></div>
