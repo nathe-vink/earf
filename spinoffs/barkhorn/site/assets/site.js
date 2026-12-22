@@ -57,9 +57,10 @@
       const figs = [...gal.querySelectorAll('figure')];
       if (figs.length > 1) {
         const c = document.createElement('p'); c.className = 'g-count'; c.setAttribute('aria-live', 'polite');
-        gal.after(c);
+        gal.after(c);      // in .gallery-wrap: the picture's corner on a phone
         const upd = () => { if (!phone.matches) { c.hidden = true; return; } c.hidden = false;
-          const i = Math.round(gal.scrollLeft / Math.max(1, gal.clientWidth)); c.textContent = `${Math.min(i + 1, figs.length)} / ${figs.length}`; };
+          const step = Math.max(1, figs[1].offsetLeft - figs[0].offsetLeft);      // one slide and its gap
+          const i = Math.round(gal.scrollLeft / step); c.textContent = `${Math.min(i + 1, figs.length)} / ${figs.length}`; };
         gal.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
       }
     }
