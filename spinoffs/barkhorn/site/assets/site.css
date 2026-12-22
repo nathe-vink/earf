@@ -32,9 +32,9 @@ h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0 }
 ul, ol { padding: 0; list-style: none }
 h1, h2, h3 { font-weight: 600; letter-spacing: -.025em; line-height: 1.08 }
 [hidden] { display: none }
-:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 2px }
+:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus); border-radius: 2px }      /* the transparent outline shows under forced colors */
 
-.col { width: min(100% - 32px, var(--col)); margin-inline: auto }
+.col { width: min(100% - 2 * max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)), var(--col)); margin-inline: auto }
 .skip { position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--ink); color: var(--paper); border-radius: var(--radius) }
 .skip:focus { top: 12px }
 
@@ -55,9 +55,7 @@ h3, .tile-name { font-size: var(--t4); letter-spacing: -.01em }
 /* buttons: one solid, one outline; 44 px targets */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 1.5px solid var(--ink);
   border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; transition: background .15s, color .15s }
-.btn:hover { background: #3A3632; border-color: #3A3632 }
 .btn-line { background: transparent; color: var(--ink) }
-.btn-line:hover { background: var(--ink); color: var(--paper) }
 .btn-wide { width: 100% }
 
 /* header */
@@ -67,29 +65,28 @@ h3, .tile-name { font-size: var(--t4); letter-spacing: -.01em }
 .head-row { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 24px }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; min-height: 44px }
 .brand svg { height: 18px; width: auto }
-.brand .globe { width: 36px; height: 36px; flex: none; background: url(/img/globe-spin-light.webp) 0 0 / 1000% 1200% no-repeat }
-.nav ul { display: flex; gap: 4px }
+.brand .globe { width: 36px; height: 36px; flex: none; background: url(/img/globe-still.webp) center / 100% 100% no-repeat }
+.nav ul { display: flex; gap: 4px; margin-right: -12px }      /* the last link's text on the column edge */
 .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-weight: 500; text-decoration: none; border-radius: 999px }
-.nav a:hover { background: var(--soft) }
 .nav a { text-decoration: none }
-.nav a[aria-current="page"] .nav-name { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px }
+.nav a[aria-current] .nav-name { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px }
 .nav .nav-kind { display: none }
 .menu { display: none }
 
 /* footer */
 .site-foot { margin-top: var(--gap); border-top: 1px solid var(--line); padding: 40px 0 calc(40px + env(safe-area-inset-bottom, 0px)) }
-.foot-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px }
+.foot-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px }
+.foot-row .brand { justify-self: start } .foot-line { justify-self: end }
 .brand-small svg { height: 14px }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: center }
 .foot-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500 }
-.foot-links a:hover { text-decoration: underline }
 .foot-line { color: var(--muted) }
 
 /* home: the hero */
 .hero-text { padding-top: clamp(40px, 6vw, 88px); display: grid; gap: 20px; justify-items: start }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px }
 .hero-pic { margin-top: clamp(40px, 5vw, 64px) }
-.hero-pic img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover }
+.hero-pic img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: linear-gradient(#060301 30%, #1E1710) }
 .hero-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 14px; font-size: var(--t6); color: var(--muted) }
 .hero-cap .names a { color: var(--ink) }
 .hero-cap .dot { margin: 0 4px }
@@ -97,17 +94,15 @@ h3, .tile-name { font-size: var(--t4); letter-spacing: -.01em }
 
 /* the hero on a wide screen: the room on the first screen, the words centered over the picture's dark top, clear of
    the horns (their tops at 27 % of the picture's height; everything here scales with the width, so it holds at any size) */
-@media (min-width: 1100px) {
+@media (min-width: 1000px) {
   .hero-stage { position: relative }
   .hero-text { position: absolute; z-index: 1; inset: 0 0 auto; padding-top: 3vw; justify-items: center; text-align: center; gap: .9vw; color: #fff;
     text-shadow: 0 1px 14px rgb(0 0 0 / .55) }
-  .hero-text .display { font-size: clamp(48px, 4.3vw, 72px) }
+  .hero-text .display { font-size: clamp(52px, 4.3vw, 72px) }      /* above the 48 px h1 and address at every width */
   .hero-text .lead { color: rgb(255 255 255 / .88); font-size: clamp(16px, 1.25vw, 20px) }
   .hero-text .actions { margin-top: .4vw; justify-content: center }
   .hero-text .btn { background: #fff; border-color: #fff; color: var(--ink); text-shadow: none }
-  .hero-text .btn:hover { background: var(--paper) }
   .hero-text .btn-line { background: transparent; color: #fff; border-color: rgb(255 255 255 / .85) }
-  .hero-text .btn-line:hover { background: #fff; color: var(--ink) }
   .hero-pic { margin-top: 0 }
   .br-narrow { display: none }
 }
@@ -118,14 +113,12 @@ h3, .tile-name { font-size: var(--t4); letter-spacing: -.01em }
 .tiles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .tile { display: grid; gap: 6px; text-decoration: none }
 .tile img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); margin-bottom: 10px; background: var(--soft) }
-.tile:hover .tile-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em }
 
 /* the one 'Eight colors' component */
 .swatches { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px }
 .swatches a { display: grid; gap: 10px; text-decoration: none; padding-bottom: 4px }
 .swatches img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--soft) }
 .swatch-name { font-size: var(--t5); font-weight: 500; justify-self: start; padding-bottom: 2px; border-bottom: 2px solid transparent }
-.swatches a:hover .swatch-name { border-bottom-color: var(--line) }
 .swatches a[aria-current="page"] .swatch-name { border-bottom-color: var(--ink) }
 
 /* About: text beside a pair of close-ups */
@@ -148,7 +141,7 @@ h3, .tile-name { font-size: var(--t4); letter-spacing: -.01em }
 .crumbs ol { display: flex; flex-wrap: wrap }
 .crumbs li { display: flex; align-items: center; min-height: 44px }
 .crumbs li + li::before { content: '/'; margin: 0 8px; color: var(--line) }
-.crumbs a { color: var(--muted) }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted) }
 .pdp { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; margin-top: 8px }
 .gallery-wrap { position: relative; min-width: 0 }
 .gallery { display: grid; gap: 16px }
@@ -165,9 +158,10 @@ h3, .tile-name { font-size: var(--t4); letter-spacing: -.01em }
 .buy-body { display: grid; gap: 14px }
 .color-line { font-weight: 500 }
 .label { text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 6px }
-.dots { display: flex; flex-wrap: wrap; gap: 0; margin: -4px 0 0 -9px }
-.dots a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50% }
+.dots { display: grid; grid-template-columns: repeat(8, minmax(0, 44px)); gap: 0; margin: -4px 0 0 -9px }      /* the cells shrink before a dot wraps */
+.dots a { display: grid; place-items: center; height: 44px; border-radius: 50% }
 .dots a::before { content: ''; width: 26px; height: 26px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18) }
+.dots a.light::before { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .45) }      /* Fog and Acid on the paper */
 .dots a[aria-current="page"]::before { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18), 0 0 0 2px var(--paper), 0 0 0 4px var(--ink) }
 .line { color: var(--ink); text-wrap: balance }
 .size { color: var(--muted) }
@@ -179,8 +173,8 @@ h3, .tile-name { font-size: var(--t4); letter-spacing: -.01em }
 .specs summary { display: flex; align-items: center; justify-content: space-between; min-height: 60px; cursor: pointer; list-style: none;
   font-size: var(--t4); font-weight: 600; letter-spacing: -.01em }
 .specs summary::-webkit-details-marker { display: none }
-.specs summary::after { content: '+'; font-weight: 400; font-size: 28px; line-height: 1; color: var(--muted) }
-.specs details[open] summary::after { content: '\2212' }
+.specs summary::after { content: '+' / ''; font-weight: 400; font-size: 28px; line-height: 1; color: var(--muted) }
+.specs details[open] summary::after { content: '\2212' / '' }
 .specs dl { display: grid; padding-bottom: 20px }
 .specs dl div { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(0, 3fr); gap: 4px 32px; padding: 10px 0; border-top: 1px solid var(--soft) }
 .specs dl div:first-child { border-top: 0 }
@@ -218,7 +212,6 @@ h3, .tile-name { font-size: var(--t4); letter-spacing: -.01em }
     background: var(--paper); border-bottom: 1px solid var(--line) }
   .nav.open ul { display: flex }
   .nav a { display: grid; gap: 0; padding: 10px 0; border-radius: 0; min-height: 56px; align-content: center }
-  .nav a:hover { background: none }
   .nav .nav-name { font-size: var(--t3); font-weight: 600 }
   .nav .nav-kind { display: block; color: var(--muted) }
   .hero-text { padding-top: 28px; gap: 14px }
@@ -252,7 +245,33 @@ h3, .tile-name { font-size: var(--t4); letter-spacing: -.01em }
   .contact-cols { grid-template-columns: minmax(0, 1fr); gap: 40px }
   .foot-row { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 12px }
   .foot-links { display: grid; grid-template-columns: repeat(3, auto); gap: 0 28px; justify-content: start }      /* the five links in a laid-out grid */
-  body.has-bar .site-foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) }
 }
 @media (min-width: 761px) { .ask-bar { display: none } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none; animation: none; scroll-behavior: auto } }
+/* 28: hover styles only where there is a pointer that hovers, so a tapped button doesn't stay filled */
+@media (hover: hover) {
+  .btn:hover { background: #3A3632; border-color: #3A3632 }
+  .btn-line:hover { background: var(--ink); color: var(--paper) }
+  .foot-links a:hover { text-decoration: underline }
+  .tile:hover .tile-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em }
+  .swatches a:hover .swatch-name { border-bottom-color: var(--line) }
+}
+@media (hover: hover) and (min-width: 761px) {
+  .nav a:hover { background: var(--soft) }
+}
+@media (hover: hover) and (min-width: 1000px) {
+  .hero-text .btn:hover { background: var(--paper) }
+  .hero-text .btn-line:hover { background: #fff; color: var(--ink) }
+}
+/* 26: short screens (phones sideways): the buy box scrolls with the page, so its button is never cut off */
+@media (max-height: 560px) { .buy { position: static } }
+/* 30: the phone names row: each phrase a link, never broken */
+.names-tall .hn { white-space: nowrap }
+@media (max-width: 760px) { .hero-cap { line-height: 2 } }
+/* 18: the 404's render note */
+.nf-note { margin-top: 20px }
+/* 33: forced colors: the chosen dot keeps a visible ring */
+@media (forced-colors: active) {
+  .dots a::before { forced-color-adjust: none }
+  .dots a[aria-current="page"]::before { outline: 2px solid CanvasText; outline-offset: 2px }
+}
