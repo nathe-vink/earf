@@ -1,0 +1,264 @@
+{
+  "summary": "Fresh-eyes critic plus skeptic on the C7 early-look screenshots of the EARF site",
+  "agentCount": 2,
+  "logs": [
+    "critic: 13 findings"
+  ],
+  "result": {
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "high",
+        "where": "The 'Eight colors' intro line (p.lead under h2#colors-h) on index.html and on all 32 product pages (early-home-desk-s01, early-tropos-ember-desk-s01, shots-c7/r2-hemisphere-ember-desk-full): 'All four pieces come in all eight, in the same cast acrylic, tinted through.'",
+        "what": "The line says every piece is tinted through in every color, and that isn't true. Hemisphere's color is an outer layer over a clear shell: its own cutaway label reads 'clear shell, tinted outside' and its Materials row says 'its color on the outside, over a clear shell'. Fog is clear, not tinted: Tropos 'Cabinet: Cast acrylic, 0.8 in (20 mm), clear', Mantle 'Plinth: Clear cast acrylic', Core 'Ball: Clear cast acrylic'. So the line contradicts the page's own specs on 11 of the 32 product pages, and it's a blanket claim on the home page.",
+        "why": "It's an untrue material claim, and on the Hemisphere pages it sits about 250 px from a picture label that says the opposite. That breaks the owner's honesty rule. Note: the branch moved to r49-site-rc fd510de22 (round 2) while I was reviewing. I re-checked every finding below on fd510de22, and I left out what round 2 fixed: the hero overlay, the kickers, the product lines, the footnotes and the phone family row.",
+        "fix": "Make the shared line true for all 32 pages: 'All four pieces come in all eight colors of cast acrylic.' Keep 'tinted all the way through' only where it's true: About EARF, About Tropos and the Tropos cabinet row."
+      },
+      {
+        "id": "F2",
+        "severity": "high",
+        "where": "The color dots in the buy box, ul.dots li a style='--c:...', on every product page (early-tropos-ember-desk-s00 at y≈322, early-tropos-ember-phone-s00, every r2 product first screen). site_next.py writes them (around line 385) from self.C[x]['col'].",
+        "what": "The dots use the old values from live's first :root block: Ember #9B0000, Dust #E5732A, Acid #E9B320, Poison #376621, Ice #4A90C8, Haze #543287. Live overrides that block further down (--c-red #B50404, --c-orange #D35D17, --c-amber #C5BC1E, --c-green #027614, --c-blue #1169C1, --c-violet #500CB4), and the override is what visitors actually see. Pixel samples from the screenshots: live dots B50404/D35D17/C5BC1E/027614/1169C1/500CB4. New dots 970200/E4742A/EDAF26/376622/4990C4/543288. The acrylic in the Tropos tiles is about C71B18/BE651C/B0A31A/167B21/176AAE/591BB5, which matches live, not the new dots.",
+        "why": "This is a step back from live, on the first screen of all 32 product pages, right under the product name. Acid now reads mustard-gold next to a lime-yellow speaker, Poison reads army-olive next to a bright green one, Ice looks washed out and Haze looks dull. The 18:46 note's check that the dots 'use live's hex values' read the block that live overrides.",
+        "fix": "Feed the dots live's effective values: Ember #B50404, Dust #D35D17, Acid #C5BC1E, Poison #027614, Ice #1169C1, Haze #500CB4, Fog #F6F8F8, Smoke #34323A. Then compare them side by side with the Eight colors tiles."
+      },
+      {
+        "id": "F3",
+        "severity": "high",
+        "where": "hemisphere/{dust,acid,poison,ice,haze,fog,smoke}.html, gallery and About. Source: site_next.py views(), the hemisphere branch (hemisphere-ember-table, -off, -cap, -cutaway and -rim, each captioned through shown(['red'], k)).",
+        "what": "On the seven Hemisphere pages that aren't Ember, five of the nine product pictures show the Ember shade. Each carries the caption 'Shown in Ember.', and the bar picture adds 'Shown in Ember, Dust and Acid.', so there are six such captions per page. The big Ember table scene is the third picture, and its top already shows on the first screen at 1440x900, right under the two pictures in the page's own color.",
+        "why": "Click Ice and you get a page of red lamps. That reads as broken and disorganized, and six identical captions read as an apology. Tropos and Mantle have one picture per page in another color; Hemisphere has five.",
+        "fix": "On the non-Ember pages, build the gallery from the two pictures in that color, the eight-color cluster and the bar picture. Drop table, off and cap there, or put them in one row below the first screen with a single caption ('Details shown in Ember'). Keep the cutaway in About; it's a diagram, so one caption is enough."
+      },
+      {
+        "id": "F4",
+        "severity": "high",
+        "where": "tropos/*.html, the first gallery row (.g-row.g-2: <color>-tall next to <color>-habitat). Seen in early-tropos-ember-desk-s00 and shots-c7/r2-tropos-ember-desk-fold. Source: site_next.py views(), the Tropos branch. On tropos/smoke the second picture is black-habitat.webp, whose alt reads 'a meteor just come down behind it: a small crater on fire, a black column of smoke...'.",
+        "what": "Every Tropos page now opens with the fantasy landscape as the second of two large pictures: an acrylic speaker in a lava field on Ember, a meteor strike and fire on Smoke. On live, this picture was the last of six thumbnails. The third picture, the bar room, shows Acid speakers on seven of the eight pages, and its 'Shown in Acid.' caption falls below the first screen (y≈1110).",
+        "why": "Half of the most-seen screen goes to the look the review said pulls toward a 3D showreel and away from the AD-style rooms the owner likes. It also settles the open landscape question (BM3) in the most visible spot, without the owner. And an acrylic cabinet can't stand in lava or next to a fire (acrylic softens at about 100 °C), which goes against 'what's technically possible trumps what looks cool'.",
+        "fix": "Lead with the studio picture and a real detail next to it: the horn-back or amp-plate close-up, which already exist in every color. Put the landscape last, or hold it back until the owner decides BM3, and never open on the Smoke meteor picture. Move the Acid room picture below the first screen, or into About, so its caption is seen with it."
+      },
+      {
+        "id": "F5",
+        "severity": "medium",
+        "where": "site.css '.g-1 .tall { width: min(100%, calc(88vh * .8)); justify-self: center }'. In shots-c7/r2-core-ember-desk-fold the picture runs from x 199 to 833, while the breadcrumbs and the column start at 116. In r2-mantle-ember-desk (first slice) the wide picture runs 116–916 and the upright one under it 199–833.",
+        "what": "A single upright picture is shrunk to the screen's height and centered, so it pulls away from the column's left edge. On Mantle it sits under a wider picture, and both edges jog by about 83 px. Mantle's upright picture (mantle-<color>-house) is mostly empty backdrop, with the deck filling about a quarter of the frame, and it's the same render as Mantle's tile and its Ember swatch.",
+        "why": "It brings back the 'picture floating in a wider frame' look that QW4 removed, on the two thinnest product pages.",
+        "fix": "Mantle: drop the house picture from the gallery (the swatch row already shows it), or crop it to 5:4 and run it full width. Core: crop core-<color> to 5:4 (1200x960 still holds the ball and base) and run it at the full 800 px column. That way every gallery starts on the 116 px edge."
+      },
+      {
+        "id": "F6",
+        "severity": "medium",
+        "where": "index.html #about .pair (red-horn-back.webp + plate-red.webp) is the same pair as in tropos/ember.html #about. Compare early-home-desk-s01/s02 with early-tropos-ember-desk-s00/s01. The home sections at fd510de22: hero, The family, Eight colors, About EARF, Write to us.",
+        "what": "After the hero, the home page is four equal tiles, eight equal tiles, a text block with two close-ups about 310 px tall, and the email address. None of the room pictures appear. The two close-ups are exactly the pair the Tropos Ember page shows under About Tropos, so a visitor sees them twice in two clicks.",
+        "why": "The review's third diagnosis, 'nothing changes size', still describes the front door. The owner's About text talks about listening bars and 'finishing the room', but it sits next to speaker parts.",
+        "fix": "Give About EARF one large room picture across the full 1208 px column (mantle-bar or bar-pendants, the room the owner's words describe), or add an 'In the room' band between Eight colors and About. Leave the horn and amplifier close-ups to the Tropos pages."
+      },
+      {
+        "id": "F7",
+        "severity": "medium",
+        "where": "site.css 'h1, h2 { font-size: var(--t2) }' and '.buy-head h1 { font-size: var(--t2) }'. In early-tropos-ember-desk-s00 to s02 the H1 'Tropos' is 48 px, the same as 'About Tropos', 'Eight colors', 'Specifications', 'The family in Ember' and 'Write to us'. Same on the r2 Mantle, Core and Hemisphere pages.",
+        "what": "On every product page, the product name is no bigger than any section heading.",
+        "why": "A flat hierarchy is the 'lackluster' complaint again. The name should lead its page, and 'Specifications' shouldn't be the same size.",
+        "fix": "Bring the section H2s down a step (about 34–36 px on desktop, 26 px on phones) and keep the product H1 and the email address at 48 px. Or raise the H1 to about 60 px ('Hemisphere' still fits the 360 px buy column)."
+      },
+      {
+        "id": "F8",
+        "severity": "medium",
+        "where": "site_next.py ABOUT and WRITE_LINE, contact.html, and the Care rows. Mantle About: 'It plays at 33 and 45, picked by a button on the Neo PSU' and 'an Ortofon 2M Black, fitted'. Hemisphere About: 'It dims on a standard phase-cut dimmer, leading or trailing edge.' Tropos About: 'its own DSP' and 'tinted all the way through, so the white lining shows'. Care: 'they craze acrylic'. Write to us: 'Designers, dealers and press: the same address.' Contact heading: 'Write about'.",
+        "what": "Trade jargon (PSU, DSP, phase-cut, leading or trailing edge, craze), a British usage ('fitted'), a missing unit ('33 and 45'), a cause that doesn't follow (tint doesn't make the lining show; being see-through does), a sentence with no verb, and an odd heading.",
+        "why": "The owner asked for plain American English, and these About lines are the first real sentences on each product page.",
+        "fix": "Mantle: 'It plays 33 and 45 rpm records; a button on its power supply switches speed. An Ortofon 2M Black cartridge comes installed.' Hemisphere: 'It works with most standard wall dimmers.' Tropos: 'A Hypex amplifier with its own digital crossover is built in, so it needs no separate amp.' and 'The cabinet's walls are 0.8 in (20 mm) of see-through tinted acrylic, so the white lining inside shows.' Care: 'they leave fine cracks in acrylic.' Write to us: 'Designers, dealers and press can write to the same address.' Contact: 'Email us about'."
+      },
+      {
+        "id": "F9",
+        "severity": "medium",
+        "where": "The About pair on hemisphere/*.html: hemisphere-ember-cutaway.webp (1200x1200) is shown about 367 px wide on desktop (shots-c7/r2-hemisphere-ember-desk-full, third slice). Its built-in labels ('white diffuser', 'clear shell, tinted outside', 'LEDs on a ring, facing up', 'warm white light, down') come out about 7 px tall, and 'clear shell...' runs into the cap. The phone version, hemisphere-ember-cutaway-phone.webp, has large labels you can read.",
+        "what": "On desktop, the one picture that explains how the lamp works can't be read.",
+        "why": "It's the picture that answers how the lamp works, and the copy now relies on it to show the three layers. At 7 px the labels look like smudges.",
+        "fix": "Use the phone cutaway at every width, or give the cutaway its own full-width row (800 px) and keep the rim close-up next to the text. Or set the labels as HTML text over the picture."
+      },
+      {
+        "id": "F10",
+        "severity": "medium",
+        "where": "The .enquiry block on every page (early-home-desk-s02, early-tropos-ember-desk-s02) and contact.html (shots-c7/r2-contact-desk-full). On Contact, the first section.sec puts 144 px of space above the H1, and .contact-cols adds another margin-top: var(--gap). The Press email link reuses the 'Product: / Color: / Quantity: / Country:' template.",
+        "what": "'Write to us' fills the left half of its row and leaves the rest empty, on every page. Contact opens with a 144 px empty band under the header (product pages start about 40 px down), is all text, and has another 144 px gap before 'Write about' and 'Tell us'. The Press link fills in Quantity and Country, which don't apply.",
+        "why": "The site's only call to action ends every page on its plainest block, and Contact is still the weakest page. QW6 asked for a room picture beside the address.",
+        "fix": "Put a room picture next to the address in .enquiry, in the same 5/7 split as About (core-bar-table or mantle-bar). On Contact, start the H1 at the breadcrumbs' height (about 40 px), cut the gap before the two columns to about 64 px, and give Press its own email template ('Publication: / Deadline:')."
+      },
+      {
+        "id": "F11",
+        "severity": "medium",
+        "where": "site.css @media (max-width: 760px): '.gallery figure { flex: 0 0 100% }' with the default align-items: stretch, and the .g-count label from site.js. Seen in early-tropos-ember-phone-s00 ('1 / 3') and shots-c7/r2-hemisphere-ember-phone-full ('1 / 7').",
+        "what": "On phones, the only sign that there are more pictures is a small gray '1 / 7' in 13 px type. Nothing peeks in from the side, and there are no dots or arrows. All slides take the height of the tallest one, so the 16:9 bar picture sits at the top of a 488 px slot with about 270 px of empty paper under it.",
+        "why": "Live showed arrows and a row of thumbnails, so this is a step back from live. Phone visitors will miss the room and detail pictures.",
+        "fix": "Make each slide about 88% wide with an 8 px gap so the next one peeks in, and add a row of dots. Center the shorter slides vertically (align-items: center), or crop the phone slides to 4:5 with object-fit: cover."
+      },
+      {
+        "id": "F12",
+        "severity": "low",
+        "where": "Every product page: the only <h1> sits inside <aside class='buy' aria-label='Tropos in Ember'>, after the gallery in the page source (CSS order moves it above the pictures on phones). On all eight Tropos pages the first picture's alt is 'The 15-inch woofer, the two ports, and the lining showing through the walls.' tropos/smoke.html marks the nav link <a href='/tropos/ember' aria-current='page'>. The breadcrumb 'Tropos' links to /tropos/ember from every color. Tile links are announced as 'Tropos in Ember, Horn speaker, Tropos'.",
+        "what": "The page structure and some labels tell screen-reader and keyboard users the wrong thing.",
+        "why": "These are accessibility basics. The breadcrumb also switches color without saying so, and on the Ember page it links to itself.",
+        "fix": "Put .buy-head before .gallery in the page source (place it in the right column with grid-area) and make the buy box a <section aria-labelledby>. Start the first picture's alt with 'Tropos in <color>'. On non-Ember pages, use aria-current='true' for the product's nav link. Make the middle breadcrumb plain text or point it to /#family. Give tile images alt='', since the name follows."
+      },
+      {
+        "id": "F13",
+        "severity": "low",
+        "where": "shots-c7/r2-mantle-ember-desk-fold: the buy-box line breaks as 'A belt-drive turntable with its phono stage built / in.' The phone footer on every page (early-home-phone-s02, early-tropos-ember-phone-s02) drops 'Contact' onto a second row by itself.",
+        "what": "A single word and a single link left alone on their own lines.",
+        "why": "Small, but in an editorial layout it reads as unfinished.",
+        "fix": "Add text-wrap: pretty to .line, .lead and .about-text p. On phones, set the .foot-links column gap to about 14 px so all five names fit in 358 px, or lay them out on purpose as a two-column list."
+      }
+    ],
+    "verdicts": [
+      {
+        "id": "F1",
+        "keep": true,
+        "duplicate_of_sent": false,
+        "reason": "Confirmed in the fd510de22 source and the hemisphere-ice desk slice. The shared lead in colors() says 'tinted through' on the home page and all 32 product pages. Every Hemisphere spec says 'its color on the outside, over a clear shell', and the cutaway label 'clear shell, tinted outside' sits about 250 px above the line. The three Fog pages' specs say clear: Tropos 'Water-clear' and 'clear', Mantle and Core 'Clear cast acrylic'. That makes 11 product pages plus home. The wording comes from the review's own QW2 line, and no sent note covers it. One correction to the reviewer's fix: on tropos/fog, About Tropos also says 'tinted all the way through' while the spec there says clear, so that sentence isn't true on that page either.",
+        "fix": "Change the shared line in site_next.py colors() to 'All four pieces come in all eight colors of cast acrylic.' On tropos/fog, have About Tropos say the cabinet walls are clear instead of 'tinted all the way through', to match its own spec."
+      },
+      {
+        "id": "F2",
+        "keep": true,
+        "duplicate_of_sent": false,
+        "reason": "Confirmed. The generator fills --c from self.C[x]['col'] (#9B0000 #E5732A #E9B320 #376621 #4A90C8 #543287). Those are the values in live's first :root block. Live later redefines --c-* and forces .coin-dot to #B50404 #D35D17 #C5BC1E #027614 #1169C1 #500CB4 with !important rules. Pixel samples from the PNG first screens match exactly: new dots 9B0000/E5732A/E9B320/376621/4A90C8/543287, live dots B50404/D35D17/C5BC1E/027614/1169C1/500CB4. The Eight colors tiles show a lime Acid and a bright green Poison next to a gold dot and an olive dot. This overturns the 18:46 'already checked' note; it doesn't repeat a sent change.",
+        "fix": "Write the dots from live's effective values instead of self.C[x]['col']: Ember #B50404, Dust #D35D17, Acid #C5BC1E, Poison #027614, Ice #1169C1, Haze #500CB4, Fog #F6F8F8, Smoke #34323A. Then check them next to the Eight colors tiles."
+      },
+      {
+        "id": "F3",
+        "keep": true,
+        "duplicate_of_sent": false,
+        "reason": "Confirmed in views() and the hemisphere-ice desk shots. After the two Ice pictures come the Ember table (its top is on the 1440x900 first screen), Ember off, Ember cap, the bar picture (Ember, Dust and Acid) and the cluster. About then shows the Ember cutaway and the Ember rim. So 5 of 9 pictures are Ember, with 6 'Shown in...' captions per page (5 on Dust and Acid, where the bar picture needs none). Live used the same pictures, but as thumbnails behind one large picture; stacking them is what lets them take over the page. Hemisphere wasn't in the early look, and no sent note covers it.",
+        "fix": "On the seven non-Ember Hemisphere pages, build the gallery from that color's two pictures, the bar picture and the eight-color cluster. Drop the Ember table, off and cap pictures there, or put them in one lower row under a single 'Details shown in Ember.' caption; in About, keep the cutaway with one caption and leave out the Ember rim."
+      },
+      {
+        "id": "F4",
+        "keep": false,
+        "duplicate_of_sent": false,
+        "reason": "The facts hold: every Tropos first screen pairs the studio picture with the habitat, live had the habitat as the sixth thumbnail, and the Acid bar caption falls at about y 1110. But the coordinator saw this exact first screen in the early look (early-tropos-ember-desk-fold, with the lava habitat second) and let it through. The owner art-directed every habitat, including Smoke's meteor, which was put back as the eighth place, and once asked for 'the landscape photos to be the hero for each speaker'. Pairing studio and landscape is a middle ground, not a breach. 'What's technically possible' is a rule about the product, not about staged scenes, and BM3 is already on the coordinator's list of owner questions. A caption that sits right under its own picture, below the first screen, is not a defect.",
+        "fix": ""
+      },
+      {
+        "id": "F5",
+        "keep": true,
+        "duplicate_of_sent": false,
+        "reason": "Confirmed in site.css and the core and mantle desk first screens. '.g-1 .tall' limits a lone upright picture to 88vh x 0.8 (634 px at 1440x900) and centers it. Core's only gallery picture runs from x 199 to 833 while the column edge is at 116, and Mantle's upright picture sits 83 px inside the wide picture above it. mantle-ember-house is the same render as tile-mantle-ember, with the deck taking about a third of the frame. QW4 asked for one left edge, and neither page was in the early look. The 5:4 crop works: Core's ball and base sit in rows 459 to 1150 of 1500, which a centered 960-row crop keeps.",
+        "fix": "Core: show core-<color> across the full 800 px column, cropped to 5:4 with aspect-ratio and object-fit: cover. Mantle: drop mantle-<color>-house from the gallery (its swatch tile is the same render), or crop it to 5:4 at full width, so every gallery starts on the column's left edge."
+      },
+      {
+        "id": "F6",
+        "keep": false,
+        "duplicate_of_sent": false,
+        "reason": "The facts are right, but the review's own BM1 put red-horn-back and plate-red beside the About EARF text, and QW1 put the same pair in About Tropos, so the builder did what the plan said. The coordinator saw this home page in the early look and let it through. The close-ups also fit the owner's words about see-through landline phones and Game Boys. The missing 'In the room' band is item 4 of BM1, which waits on the owner approving the section order.",
+        "fix": ""
+      },
+      {
+        "id": "F7",
+        "keep": true,
+        "duplicate_of_sent": false,
+        "reason": "Confirmed. h1, h2 and '.buy-head h1' all use --t2, so at 1440 'Tropos' is 48 px, the same as 'About Tropos', 'Eight colors', 'Specifications', 'The family in Ember' and 'Write to us' (all 30 px on phones). That's six headings of one size on a product page, which echoes the review's 'nothing changes size' diagnosis. It's polish rather than a defect, and it adds one step to the six-size scale, but it's cheap and helps the editorial feel the owner wants.",
+        "fix": "Bring the section H2s down a step (about 36 px on desktop, 26 px on phones) and keep the product H1 and the email address at 48 px. Or raise the product H1 to about 60 px, which still fits 'Hemisphere' in the 360 px buy column."
+      },
+      {
+        "id": "F8",
+        "keep": true,
+        "duplicate_of_sent": false,
+        "reason": "Confirmed in the round-2 ABOUT strings and contact(): 'Neo PSU', 'DSP', 'phase-cut ... leading or trailing edge', 'fitted', '33 and 45' with no rpm, and the Contact heading 'Write about'. These are the first sentences on each product page, the code marks them as drafts for the owner, and the owner asked for plain American English. The same terms already appear in live's spec rows, where they can stay. Note 3 was about the picture rule, so it doesn't cover this. Two parts of the reviewer's fix should go: the 'Designers, dealers and press' rewrite (the coordinator kept that sentence in note 4) and 'most standard wall dimmers' (it waters down a claim the spec makes plainly). Also keep 'the dust cover comes with it', which the reviewer's Mantle rewrite dropped.",
+        "fix": "Rewrite the About sentences without trade terms. Mantle: 'Rega's 24 V motor sits under the plinth, and its RB330 arm comes with an Ortofon 2M Black cartridge installed. It plays 33 and 45 rpm records, switched by a button on its power supply, and the dust cover is included.' Hemisphere: 'It dims on a standard wall dimmer.' Tropos: say 'digital crossover' instead of 'DSP' and 'see-through tinted acrylic (clear on Fog), so the white lining inside shows'. Rename Contact's 'Write about' to 'Email us about'."
+      },
+      {
+        "id": "F9",
+        "keep": true,
+        "duplicate_of_sent": false,
+        "reason": "Confirmed. The desktop About pair shows the 1200x1200 cutaway about 367 px wide, so its labels come out about 6 px tall (roughly 8 px type), measured from the slice and the source file. Round 2 cut the three-layers sentence because 'the cutaway labels them' (commit 07df459ad), so outside the spec row this diagram now carries that information. The phone version of the same frame has labels twice as tall, about 11 px tall at that width. The fix is a one-line change.",
+        "fix": "Use hemisphere-ember-cutaway-phone.webp at every width by dropping the <source media> switch, or give the cutaway its own full-width row."
+      },
+      {
+        "id": "F10",
+        "keep": true,
+        "duplicate_of_sent": false,
+        "reason": "Confirmed on contact.html and the contact desk shot. '.sec' gives the first section a 144 px top margin, so the H1 starts about 144 px below the header, while product pages start about 40 px down. '.contact-cols' adds another 144 px before the two columns. The Press link carries Quantity and Country, which don't apply to press, even though QW6 asked for those lines on all three links. Contact wasn't in the early look. The empty right half of 'Write to us' is QW6's room picture, still unbuilt, but the coordinator saw that block twice in the early look and only changed its words, so the fix leaves it out.",
+        "fix": "On Contact, remove the first section's top margin so the H1 starts about 40 px under the header like the product pages, and cut the gap before the two columns to about 64 px. Give the Press link its own email body ('Publication: / Deadline:') instead of Product, Color, Quantity and Country."
+      },
+      {
+        "id": "F11",
+        "keep": true,
+        "duplicate_of_sent": false,
+        "reason": "Confirmed. On phones the gallery is a full-width scroll-snap strip with its scrollbar hidden. The only sign of more pictures is the 13 px gray '1 / 3' that site.js puts under the gallery at about y 713, below the 664 px first screen. Live's phone first screen showed '1 / 6', arrows and six thumbnails. Slides stretch to the tallest one, so the 16:9 bar picture sits above roughly 240 to 270 px of blank space. The coordinator let this through in the early look, but it hides the room and detail pictures from phone visitors. If the slides get narrower than 100%, the count also needs a fix, because site.js divides scrollLeft by the gallery's clientWidth.",
+        "fix": "On phones, make each slide about 88% wide with an 8 px gap so the next picture peeks in, and place the count in the picture's corner so it shows on the first screen. Have site.js count by slide width instead of gallery width, and center shorter slides vertically with align-items: center."
+      },
+      {
+        "id": "F12",
+        "keep": true,
+        "duplicate_of_sent": false,
+        "reason": "True in the source. The only H1 sits inside <aside class=buy>, after the gallery. On tropos/smoke and every other non-Ember page, the nav link to /tropos/ember carries aria-current='page'. Tile links are announced as 'Tropos in Ember, Horn speaker, Tropos'. Each of these matters little on its own, but the aria-current one is plainly wrong, and all of them are cheap to fix. The reviewer's idea of moving only .buy-head would split the sticky buy box, so move the whole box instead.",
+        "fix": "Make the buy box a <section aria-labelledby> placed before the gallery in the source, pinned to the right column with grid-column and grid-row (the phone order rules already stack it). Use aria-current='true' instead of 'page' on the product's nav link on non-Ember pages, and give tile images alt='' since the kicker and name follow."
+      },
+      {
+        "id": "F13",
+        "keep": true,
+        "duplicate_of_sent": false,
+        "reason": "Visible. At 1440, Mantle's buy-box line leaves 'in.' alone on its second line (mantle desk first screen), and at 390 px the phone footer puts 'Contact' on a row by itself. Both are small, but the first one is on a first screen. The reviewer's 14 px gap gives 347 px of links in a 358 px row, so it fits at 390 but wraps again at 375 (343 px) and 360 (328 px). text-wrap: pretty isn't supported in Firefox, so the sturdier fixes below are better.",
+        "fix": "Join 'built&nbsp;in' in Mantle's line, or add text-wrap: balance to .line. On phones, lay the five footer links out on purpose, for example in a three-column grid, instead of just shrinking the gap."
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Critic"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Skeptic"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "critic",
+      "phaseIndex": 1,
+      "phaseTitle": "Critic",
+      "agentId": "ab43989380a08b8fe",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797965252402,
+      "queuedAt": 1797965252397,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are reviewing an EARLY LOOK of a rebuilt product website for EARF, a small design brand (tinted cast-acrylic horn speakers \"Tropos\", a turntable \"Mantle\", a pendant lamp \"Hemisphere\", a table lamp \"Core\"; eight colors: Ember, Dust, Acid, Poison, Ice, Haze, Fog, Smoke). All pictures are 3D renders; nothing is built yet, and the site says so.\n\nLOOK ONLY. Change nothing: no edits, no commits, no …",
+      "promptFramed": true,
+      "lastProgressAt": 1797966412068,
+      "tokens": 337261,
+      "toolCalls": 97,
+      "durationMs": 1159665,
+      "resultPreview": "{\"findings\":[{\"id\":\"F1\",\"severity\":\"high\",\"where\":\"The 'Eight colors' intro line (p.lead under h2#colors-h) on index.html and on all 32 product pages (early-home-desk-s01, early-tropos-ember-desk-s01, shots-c7/r2-hemisphere-ember-desk-full): 'All four pieces come in all eight, in the same cast acrylic, tinted through.'\",\"what\":\"The line says every piece is tinted through in every color, and that i…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "skeptic",
+      "phaseIndex": 2,
+      "phaseTitle": "Skeptic",
+      "agentId": "a05afa55082e5740b",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797966412082,
+      "queuedAt": 1797966412077,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are reviewing an EARLY LOOK of a rebuilt product website for EARF, a small design brand (tinted cast-acrylic horn speakers \"Tropos\", a turntable \"Mantle\", a pendant lamp \"Hemisphere\", a table lamp \"Core\"; eight colors: Ember, Dust, Acid, Poison, Ice, Haze, Fog, Smoke). All pictures are 3D renders; nothing is built yet, and the site says so.\n\nLOOK ONLY. Change nothing: no edits, no commits, no …",
+      "promptFramed": true,
+      "lastProgressAt": 1797967425863,
+      "tokens": 309562,
+      "toolCalls": 76,
+      "durationMs": 1013781,
+      "resultPreview": "{\"verdicts\":[{\"id\":\"F1\",\"keep\":true,\"duplicate_of_sent\":false,\"reason\":\"Confirmed in the fd510de22 source and the hemisphere-ice desk slice. The shared lead in colors() says 'tinted through' on the home page and all 32 product pages. Every Hemisphere spec says 'its color on the outside, over a clear shell', and the cutaway label 'clear shell, tinted outside' sits about 250 px above the line. The t…"
+    }
+  ],
+  "totalTokens": 646823,
+  "totalToolCalls": 173
+}
