@@ -312,8 +312,8 @@ class Site:
             a = [(f'img/rc/{k}-horn-back.webp', 'The horn from behind: its compression driver, on four black posts.', ''),
                  (f'img/rc/plate-{k}.webp', 'The built-in amplifier, from behind.', '')]
         elif R == 'mantle':
-            g = [[(f'img/rc/mantle-{n}-house.webp', f'Mantle in {N}.', '')],
-                 [(f'img/rc/mantle-{n}.webp', f'Mantle in {N}, under a spot.', '')]]
+            g = [[(f'img/rc/mantle-{n}-house.webp', f'Mantle in {N}.', ''),
+                  (f'img/rc/mantle-{n}.webp', f'Mantle in {N}, under a spot.', '')]]
             a = [(f'img/rc/mantle-{n}-cover.webp', f'Mantle in {N}, its dust cover on.', ''),
                  ('img/rc/mantle-bar.webp', 'Mantle in Ember on the bar with a record on, a Core in Ember beside it, a Tropos and record shelves behind.', self.shown(['red'], k))]
         elif R == 'hemisphere':
@@ -372,7 +372,8 @@ class Site:
                 w, h = self.size(f[0])
                 figs.append(self.figure(f, '(max-width: 760px) 100vw, ' + ('30vw' if len(row) == 2 else '60vw'), lazy=not first))
                 first = False
-            rows.append(f'<div class="g-row g-{len(row)}">{"".join(figs)}</div>')
+            style = f' style="{self.cols([f[0] for f in row])}"' if len(row) == 2 else ''
+            rows.append(f'<div class="g-row g-{len(row)}"{style}>{"".join(figs)}</div>')
         dots = ''.join(f'<li><a href="/{p["route"]}/{self.slug[x]}" style="--c:{self.C[x]["col"]}" aria-label="{self.name[x]}"'
                        f'{" aria-current=\"page\"" if x == k else ""}></a></li>' for x in KEYS)
         ask = self.ask_href(p, k)
