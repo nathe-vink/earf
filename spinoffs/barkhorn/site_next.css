@@ -178,6 +178,7 @@ h3, .tile-name { font-size: var(--t3); letter-spacing: -.015em }
 /* the phone's ask bar: shown only once the in-page button has scrolled away */
 .ask-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
   background: rgb(244 241 236 / .96); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .2s }
+.ask-bar:not(.on) { visibility: hidden; transition: transform .2s, visibility 0s .2s }
 .ask-bar.on { transform: none }
 
 /* tablets and phones */
