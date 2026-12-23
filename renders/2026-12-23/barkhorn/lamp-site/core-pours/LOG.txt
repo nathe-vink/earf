@@ -20,3 +20,5 @@ core-fog 810 s; against live: (1600, 2000) mean 1.59 p99 44 max 176 level shift 
 core-fog-unlit 500 s; core-fog-unlit: shift whole (0, 0), top half (0, 0); unchanged (<2 levels) 37.9 %; mean |diff| 18.59; lit mean 52.6, unlit mean 34.0; unlit max 166
   off-check (L*): tiles rising >1 L* 0.000 %, max rise +0.15; corners (TL TR BL BR) -0.23 -0.38 -2.27 -2.33 PASS; hidden [] no-shadow []; HIDDENCAST orb-ice: 2 hidden, 0 in frame CASTCHECK orb-ice {'fill': 0.0, 'kicker': 0.0} ; LEDs:  1 0.0) 
 core-smoke 339 s; against live: (1600, 2000) mean 5.33 p99 52 max 76 level shift -5.24 pixel shift (0,0); hidden [] no-shadow []; HIDDENCAST orb-black: 2 hidden, 0 in frame CASTCHECK orb-black {'fill': 0.0, 'kicker': 0.0} ; LEDs:  1 1.836) 
+core-smoke-unlit 280 s; core-smoke-unlit: shift whole (0, 0), top half (0, 0); unchanged (<2 levels) 85.1 %; mean |diff| 7.36; lit mean 33.6, unlit mean 26.2; unlit max 117
+  off-check (L*): tiles rising >1 L* 0.000 %, max rise +0.16; corners (TL TR BL BR) -0.03 -0.04 -0.10 -0.10 PASS; hidden [] no-shadow []; HIDDENCAST orb-black: 2 hidden, 0 in frame CASTCHECK orb-black {'fill': 0.0, 'kicker': 0.0} ; LEDs:  1 0.0) 
