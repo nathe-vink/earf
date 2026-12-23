@@ -1,101 +1,170 @@
-// earf.world (C7): the phone menu, the gallery's count, the ask bar, the hero's alt per crop, the old hash addresses
-(function () {
-  'use strict';
+// The header's globe, as live does it. With the opening (the home page, first visit of a session, its inline scripts):
+// the colour globe turns large on its ground, flies and shrinks onto the header's globe while the ground closes in
+// behind it, and the header's globe takes over at the same pose on the same clock (one clock, 30 frames a second from
+// the first drawn frame), turning on without a break. On a colour wash the header's globe is the brand's one-colour
+// spin in the header's ink: frame k of the colour turn and frame k mod 40 of the one-colour spin are the same pose.
+// Live is one page: after its opening the header turned on through the whole visit, and only the visit's first page
+// could open. Here every link loads a page, so (ONE_VISIT) the pages after the opening turn on the same clock, and only
+// the visit's first page can open. Without the opening (phones, reduced motion, a visit that started elsewhere, after a
+// reload): the still small cut, as live shows its still globe. Nothing turns on hover or on load, and nothing under
+// reduced motion.
+(() => {
+  const S = {"frames": 40, "cols": 10, "rows": 4, "cell": 96, "degrees": 60, "step": 1.5}, L = 4000;                    // the colour turn: 120 frames in 4 s (30 a second), 1.5 degrees each
+  const ONE_VISIT = true;                          // false: every page but the home after its opening shows the still cut
+  const KEY = 'earf-turn';                         // the clock's zero, in ms since 1970, for the pages after the opening
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const phone = matchMedia('(max-width: 760px)');
+  const root = document.documentElement, G = window.__globe;
+  const target = document.querySelector('body > header.top .brand .mark');
+  const spin = target && target.querySelector('.spin'), brand = target && target.closest('.brand');
+  const ink = brand && brand.classList.contains('ink-white') ? 'white' : 'black';
+  const sheet = k => `/brand/spin/earf-globe-${k}-spin.webp`;
+  const origin = performance.timeOrigin || (Date.now() - performance.now());
+  const pos = j => `${(j % S.cols) * 100 / (S.cols - 1)}% ${Math.floor(j / S.cols) * 100 / (S.rows - 1)}%`;
+  const opened = root.classList.contains('intro');
+  const store = (k, v) => { try { if (v === null) sessionStorage.removeItem(k); else if (v !== undefined) sessionStorage.setItem(k, v); return sessionStorage.getItem(k); } catch (e) { return null; } };
+  if (ONE_VISIT) store('earf-opened', '1');      // only the visit's first page can open (on live, links never reload it)
+  // where the opening's clock stands, as the clock's zero in ms since 1970 (it holds while a frame is missing, so it is
+  // read again as the page is left)
+  const keep = () => { if (ONE_VISIT && G && G.t !== null && opened) { G.at(performance.now()); store(KEY, String(origin + G.t - G.f * L / 120)); } };
 
-  // the old single-page addresses go to the real pages, on load or on a hash change: every form live's route() answered
-  // (product-color, its old product words, the color keys, a view after a slash, the bare words of the old sections)
-  const PROD = { speaker: 'tropos', color: 'tropos', colour: 'tropos', tropos: 'tropos', hemisphere: 'hemisphere', dome: 'hemisphere',
-    core: 'core', orb: 'core', mantle: 'mantle', turntable: 'mantle' };
-  const NAMES = ['ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke'];
-  const KEY = { red: 'ember', orange: 'dust', amber: 'acid', green: 'poison', blue: 'ice', violet: 'haze', black: 'smoke' };   // ('ice' is both Fog's key and Ice's name: the name wins, as on live)
-  const BARE = { tropos: '/tropos/ember', speaker: '/tropos/ember', atmosphere: '/tropos/ember', turn: '/tropos/ember', spec: '/tropos/ember',
-    closer: '/tropos/ember', hemisphere: '/hemisphere/ember', dome: '/hemisphere/ember', core: '/core/ember', orb: '/core/ember',
-    mantle: '/mantle/ember', turntable: '/mantle/ember', record: '/mantle/ember', speakers: '/#family', lighting: '/#family', lamps: '/#family',
-    colours: '/#colors', contact: '/contact', top: '/' };
-  const legacy = () => {
-    const h = location.hash.slice(1).toLowerCase().split('/')[0];
-    if (location.pathname !== '/' || !h || h === 'colors' || h === 'family') return;
-    const m = /^([a-z]+)-([a-z]+)$/.exec(h);
-    if (m && PROD[m[1]]) { const c = NAMES.includes(m[2]) ? m[2] : KEY[m[2]];
-      location.replace(c ? `/${PROD[m[1]]}/${c}` : `/${PROD[m[1]]}/ember`); return; }
-    const to = BARE[h];
-    if (to === '/') history.replaceState(null, '', '/');
-    else if (to) location.replace(to);
-  };
-  legacy(); addEventListener('hashchange', legacy);
-
-  const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn();
-  ready(() => {
-    // the header: a line under it once the page moves
-    const head = document.querySelector('.site-head');
-    const onScroll = () => head && head.classList.toggle('scrolled', scrollY > 4);
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-    // the phone menu
-    const nav = document.querySelector('.nav'), menu = nav && nav.querySelector('.menu');
-    if (menu) {
-      const set = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); menu.textContent = open ? 'Close' : 'Menu'; };
-      menu.addEventListener('click', () => set(!nav.classList.contains('open')));
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); menu.focus(); } });
-      phone.addEventListener && phone.addEventListener('change', () => set(false));
-    }
-
-    // the hero's picture: its alt names what each crop shows
-    const hero = document.querySelector('.hero-pic img');
-    if (hero && hero.dataset.altTall) {
-      const wide = hero.alt, f = () => { hero.alt = phone.matches ? hero.dataset.altTall : wide; };
-      f(); phone.addEventListener && phone.addEventListener('change', f);
-    }
-
-    // the header's globe: live's still; the 120-frame sheet only when motion is allowed and data isn't saved, after the
-    // page has loaded, the frame written only when it changes
-    const globes = [...document.querySelectorAll('.brand .globe')];
-    const save = navigator.connection && navigator.connection.saveData;
-    if (globes.length && !reduce && !save) {
-      const start = () => { const im = new Image(); im.onload = () => {
-          globes.forEach(g => { g.style.backgroundImage = `url(${im.src})`; g.style.backgroundSize = '1000% 1200%'; });
-          const t0 = performance.now(); let last = -1;
-          const tick = now => { const k = Math.floor((now - t0) * 120 / 4000) % 120;
-            if (k !== last) { last = k; const pos = `${(k % 10) * 100 / 9}% ${Math.floor(k / 10) * 100 / 11}%`; globes.forEach(g => { g.style.backgroundPosition = pos; }); }
-            requestAnimationFrame(tick); };
-          requestAnimationFrame(tick); };
-        im.src = '/img/globe-spin-light.webp'; };
-      if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
-    }
-
-    // the gallery on a phone: a swipe, with its count
-    const gal = document.querySelector('.gallery');
-    if (gal) {
-      const figs = [...gal.querySelectorAll('figure')];
-      if (figs.length > 1) {
-        const c = document.createElement('p'); c.className = 'g-count'; c.setAttribute('aria-live', 'polite');
-        gal.after(c);      // in .gallery-wrap: the picture's corner on a phone
-        const upd = () => { if (!phone.matches) { c.hidden = true; return; } c.hidden = false;
-          const step = Math.max(1, figs[1].offsetLeft - figs[0].offsetLeft);      // one slide and its gap
-          const i = Math.round(gal.scrollLeft / step); c.textContent = `${Math.min(i + 1, figs.length)} / ${figs.length}`; };
-        gal.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  // the header on the opening's clock, from its own frames once they are in; on and on, as live's header turns. They
+  // show from the landing on (the spin is its own layer: hidden under the flight's ground it was still there)
+  let handed = false, show = () => {};
+  if (!reduce && G && spin && opened) {
+    let on = false, hj = -1;
+    show = () => { if (on || !G.mono) return; on = true; hj = G.at(performance.now()) % S.frames;
+      spin.style.backgroundPosition = pos(hj); spin.style.backgroundImage = `url("${G.mono}")`; brand.classList.add('spinning'); };
+    (function globeTurn(now) {
+      if (G.mono) {
+        const j = G.at(now) % S.frames;
+        if (j !== hj) { hj = j; spin.style.backgroundPosition = pos(j); }
+        if (handed) show();
       }
+      requestAnimationFrame(globeTurn);
+    })(performance.now());
+    addEventListener('pagehide', keep);
+  } else if (ONE_VISIT && spin) {
+    // a later page of a visit that had the opening: the same clock from its zero, in this header's ink, from the moment
+    // the frames are in (until then the still cut). A reload ends it, as a reload of live's page shows the still globe
+    const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    if (nav && nav.type === 'reload') store(KEY, null);
+    const zero = +store(KEY) || 0;
+    if (zero && !reduce) {
+      const im = new Image(); im.fetchPriority = 'low'; im.src = sheet(ink);
+      (im.decode ? im.decode() : new Promise((r, j) => { im.onload = r; im.onerror = j; })).then(() => {
+        let on = false, hj = -1;
+        (function globeTurn(now) {
+          const j = ((Math.floor((origin + now - zero) * 120 / L) % S.frames) + S.frames) % S.frames;
+          if (j !== hj) { hj = j; spin.style.backgroundPosition = pos(j); }
+          if (!on) { on = true; spin.style.backgroundImage = `url("${im.src}")`; brand.classList.add('spinning'); }
+          requestAnimationFrame(globeTurn);
+        })(performance.now());
+      }, () => {});
     }
+  }
 
-    // specifications: the first group open on a wide screen, all closed on a phone
-    if (phone.matches) document.querySelectorAll('.specs details[open]').forEach(d => d.removeAttribute('open'));
+  // the opening (live's): the globe turns large in the middle of its ground until the first picture is decoded (at least
+  // 0.9 s, so it is seen, and never more than 4.5 s), then flies and shrinks onto the header's globe while the ground, a
+  // circle centred on it, closes in behind it; the picture fades up beneath as it goes, and the header's globe takes over
+  // at the flyer's pose, the flyer fading off it. The page is held at the top while it plays: the header it lands on
+  // scrolls with the page.
+  (function opening() {
+    const splash = document.querySelector('.splash'), flyer = document.querySelector('.flyer');
+    const hero = document.querySelector('.cover-fig > img'), night = root.classList.contains('night');
+    // live fades the flyer off the header's globe in 120 ms by day (the same render beneath: unseen) and in 300 ms when
+    // one render gives way to another (its night globe to its day globe). Here the colour globe always gives way to the
+    // one-colour globe, so it takes live's 300 ms; swapped in one frame (or nearly, in 120 ms) the white globe flashes in
+    const FADE = 300;
+    // live's ground closes into a header of its own colour, so its last part is never seen (by day it is gone into the
+    // header before the landing). On a coloured header the same circle would close round the landed globe as a ring of
+    // the ground's colour, so here the ground fades out while the circle is still well clear of the globe (0.3 s to
+    // 0.15 s before the landing, when 93% to 99% of its closing is done), and the circle, its path and its pace are live's
+    const GONE = [0.7, 0.85];
+    let finished = false, landed = false;
+    const KEYS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
+    const hold = e => { if (e.type !== 'keydown' || KEYS.includes(e.key)) e.preventDefault(); };
+    const done = () => { if (finished) return; finished = true;
+      if (splash) splash.remove(); if (flyer) flyer.remove();
+      if (night) { const tc = document.querySelector('meta[name="theme-color"][data-intro]'); if (tc) tc.remove(); }
+      root.classList.remove('intro', 'night'); if (target) target.style.visibility = '';
+      ['wheel', 'touchmove', 'keydown'].forEach(e => removeEventListener(e, hold));
+      requestAnimationFrame(() => root.classList.remove('opening'));
+      handed = true; show(); keep();
+      // the other ink's frames, for the next pages' headers (the home's are already in)
+      if (ONE_VISIT && opened && !reduce) { const im = new Image(); im.fetchPriority = 'low'; im.src = sheet(ink === 'white' ? 'black' : 'white'); } };
+    const land = () => { if (finished || landed) return; landed = true;   // the ground is behind the globe now, all of it
+      handed = true; show(); target.style.visibility = 'visible'; splash.remove();
+      const off = () => { show(); flyer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE, easing: 'ease-out', fill: 'forwards' }).finished.then(done, done); };
+      if (!G || G.mono) off(); else (G.monoWait = G.monoWait || []).push(off); };   // (on a slow line, the colour globe waits on the header for its frames)
+    if (!opened || !splash || !flyer || !target || !hero || reduce) { done(); return; }
+    ['wheel', 'touchmove', 'keydown'].forEach(e => addEventListener(e, hold, { passive: false }));
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const ready = (hero.decode ? hero.decode() : Promise.resolve()).catch(() => {});
+    // (and once the globe is turning: on a slow line this lighter page has its picture before the first frames, and the
+    // globe would fly still; live's heavier page never got there first. Within the same 4.5 s)
+    const turning = (G && G.first) || Promise.resolve();
+    Promise.race([Promise.all([ready, wait(900), turning]), wait(4500)]).then(() => {
+      if (finished) return;
+      if (scrollY) scrollTo(0, 0);
+      const a = flyer.getBoundingClientRect(), b = target.getBoundingClientRect();
+      const ax = a.left + a.width / 2, ay = a.top + a.height / 2, bx = b.left + b.width / 2, by = b.top + b.height / 2;
+      const R = Math.hypot(Math.max(ax, innerWidth - ax), Math.max(ay, innerHeight - ay)) + 2, T = 1000;
+      const easing = 'cubic-bezier(.7, 0, .2, 1)';
+      root.classList.remove('opening');                                 // the picture fades up as the ground goes
+      if (!flyer.animate || !b.width) { done(); return; }
+      flyer.animate([{ transform: 'none' }, { transform: `translate(${bx - ax}px, ${by - ay}px) scale(${b.width / a.width})` }],
+        { duration: T, easing, fill: 'forwards' });
+      // the circle ends a hair inside the globe (live: on its edge), so not even a 1 px outline is left at the landing
+      splash.animate([{ clipPath: `circle(${R}px at ${ax}px ${ay}px)` }, { clipPath: `circle(${b.width * 0.46}px at ${bx}px ${by}px)` }],
+        { duration: T, easing, fill: 'forwards' }).finished.then(land, done);
+      splash.animate([{ opacity: 1 }, { opacity: 1, offset: GONE[0] }, { opacity: 0, offset: GONE[1] }, { opacity: 0 }],
+        { duration: T, fill: 'forwards' });
+      setTimeout(done, T + 800);                                        // in case an animation never reports
+    });
+    setTimeout(done, 7000);                                             // never longer than this
+  })();
+})();
 
-    // the ask bar, on a phone only: shown once the in-page button has scrolled away above, and not over the enquiry block.
-    // Read from the positions on every scroll (an observer misses a jump from far below straight back to the top)
-    const bar = document.querySelector('.ask-bar'), ask = document.getElementById('ask'), write = document.getElementById('write');
-    if (bar && ask) {
-      let queued = false;
-      const show = () => { queued = false;
-        const a = ask.getBoundingClientRect(), w = write ? write.getBoundingClientRect() : null;
-        const on = phone.matches && a.bottom < 0 && !(w && w.top < innerHeight && w.bottom > 0);
-        bar.classList.toggle('on', on); bar.hidden = false; bar.setAttribute('aria-hidden', String(!on));
-        bar.querySelector('a').tabIndex = on ? 0 : -1; };
-      const q = () => { if (!queued) { queued = true; requestAnimationFrame(show); } };
-      addEventListener('scroll', q, { passive: true }); addEventListener('resize', q);
-      phone.addEventListener && phone.addEventListener('change', q);
-      show();
-    }
+// The light switch on a lamp picture: two renders of the same lamp from one camera, lit and unlit. The figure names
+// its twin render (data-twin); its file is fetched after the page has loaded, or at the first press if that comes
+// sooner, and laid over the first picture once it has decoded (invisible until pressed; a 300 ms fade, by the
+// stylesheet). Only the picture on show is read out; the button carries the state (aria-pressed: the light is on).
+(() => {
+  // when the browser is next idle, or after 1.5 s at the latest (an idle callback alone may never come)
+  const idle = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 800));
+  document.querySelectorAll('.fig.sw[data-twin]').forEach(fig => {
+    const btn = fig.querySelector('.light');
+    const first = fig.querySelector('img');
+    if (!btn || !first) return;
+    let ready = null, twin = null;
+    const fetchTwin = () => ready || (ready = new Promise(ok => {
+      const im = new Image();
+      im.className = 'sw-alt'; im.alt = fig.dataset.twinAlt || ''; im.decoding = 'async';
+      ['width', 'height'].forEach(k => { if (first.hasAttribute(k)) im.setAttribute(k, first.getAttribute(k)); });
+      im.setAttribute('aria-hidden', 'true');
+      im.dataset.light = first.dataset.light === 'on' ? 'off' : 'on';
+      im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { first.after(im); twin = im; ok(true); });
+      im.onerror = () => ok(false);
+      im.src = fig.dataset.twin;
+    }));
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(on));
+      fetchTwin().then(good => {
+        if (btn.getAttribute('aria-pressed') !== String(on)) return;      // pressed again while the file came
+        if (!good) { btn.setAttribute('aria-pressed', String(!on)); btn.hidden = true; return; }
+        // one frame with the twin in place before the class flips, so the fade runs even on the first press
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (btn.getAttribute('aria-pressed') !== String(on)) return;
+          const showTwin = twin.dataset.light === (on ? 'on' : 'off');
+          fig.classList.toggle('alt', showTwin);
+          twin.setAttribute('aria-hidden', String(!showTwin));
+          first.setAttribute('aria-hidden', String(showTwin));
+        }));
+      });
+    });
+    if (document.readyState === 'complete') idle(fetchTwin);
+    else addEventListener('load', () => idle(fetchTwin), { once: true });
   });
 })();
