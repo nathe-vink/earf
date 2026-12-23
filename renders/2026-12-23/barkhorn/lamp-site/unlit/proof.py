@@ -20,6 +20,12 @@ EA, EB = edges(A), edges(B); h = A.shape[0] // 2
 d = np.abs(A - B)
 print(f'{name}: shift whole {shift(EA, EB)}, top half {shift(EA[:h], EB[:h])}; unchanged (<2 levels) {100 * (d.max(2) < 2).mean():.1f} %; '
       f'mean |diff| {d.mean():.2f}; lit mean {A.mean():.1f}, unlit mean {B.mean():.1f}; unlit max {B.max():.0f}')
+# the off-check (the coordinator, 18:01): pixels brighter unlit than lit by more than 3 levels (any channel), and each corner's
+# 100 px patch mean, unlit minus lit (a corner must not be brighter)
+up = (B - A).max(2)
+cs = [(slice(0, 100), slice(0, 100)), (slice(0, 100), slice(-100, None)), (slice(-100, None), slice(0, 100)), (slice(-100, None), slice(-100, None))]
+print(f'  off-check: brighter >3 levels {100 * (up > 3).mean():.3f} % (max {up.max():.0f}); corners unlit-lit '
+      + ', '.join(f'{B[c].mean() - A[c].mean():+.2f}' for c in cs))
 os.makedirs(out, exist_ok=True)
 D = Image.fromarray(np.clip(d * 4, 0, 255).astype(np.uint8))
 D.resize((D.width // 2, D.height // 2), Image.LANCZOS).save(os.path.join(out, f'{name}-diff.png'), optimize=True)

@@ -2,3 +2,8 @@ hemisphere-ember-direct-unlit 17:11:03-17:24:56 13.9 min (384 spp, 10 strips); p
 hemisphere-dust-direct-unlit 9.8 min; hemisphere-dust: shift whole (0, 0), top half (0, 0); unchanged (<2 levels) 4.2 %; mean |diff| 14.56; lit mean 42.1, unlit mean 27.6; unlit max 206; joins worst mean 0.42, max ; HIDDENCAST dome-orange: 2 hidden, 0 in frame CASTCHECK dome-orange {'fill': 0.0, 'kicker': 0.0} ; ('led-orange-0', 'AREA', 0.0)
 hemisphere-acid-direct-unlit 9.1 min; hemisphere-acid: shift whole (0, 0), top half (0, 0); unchanged (<2 levels) 5.2 %; mean |diff| 14.74; lit mean 42.4, unlit mean 27.7; unlit max 168; joins worst mean 0.42, max 16; HIDDENCAST dome-amber: 2 hidden, 0 in frame CASTCHECK dome-amber {'fill': 0.0, 'kicker': 0.0} ; ('led-amber-0', 'AREA', 0.0)
 hemisphere-poison-direct-unlit 7.4 min; hemisphere-poison: shift whole (0, 0), top half (0, 0); unchanged (<2 levels) 74.9 %; mean |diff| 6.37; lit mean 32.3, unlit mean 26.0; unlit max 134; joins worst mean 0.42, max 13; HIDDENCAST dome-green: 2 hidden, 0 in frame CASTCHECK dome-green {'fill': 0.0, 'kicker': 0.0} ; ('led-green-0', 'AREA', 0.0)
+# off-check added 18:05 (the coordinator, 18:01), run on the four above:
+hemisphere-ember-direct-unlit off-check: brighter >3 levels 0.006 % (max 11); corners unlit-lit -1.59, -1.52, -2.28, -2.08
+hemisphere-dust-direct-unlit off-check: brighter >3 levels 0.003 % (max 17); corners unlit-lit -1.53, -1.41, -2.41, -2.29
+hemisphere-acid-direct-unlit off-check: brighter >3 levels 0.003 % (max 10); corners unlit-lit -1.50, -1.44, -2.47, -2.13
+hemisphere-poison-direct-unlit off-check: brighter >3 levels 0.044 % (max 14); corners unlit-lit -0.36, -0.36, -1.59, -1.33
