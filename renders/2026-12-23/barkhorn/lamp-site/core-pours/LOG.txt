@@ -11,3 +11,5 @@ core-poison 396 s; against live: (1600, 2000) mean 1.47 p99 27 max 113 level shi
 core-poison-unlit 331 s; core-poison-unlit: shift whole (0, 0), top half (0, 0); unchanged (<2 levels) 78.0 %; mean |diff| 5.38; lit mean 31.5, unlit mean 26.2; unlit max 117
   off-check (L*): tiles rising >1 L* 0.000 %, max rise +0.21; corners (TL TR BL BR) -0.04 -0.06 -0.20 -0.19 PASS; hidden [] no-shadow []; HIDDENCAST orb-green: 2 hidden, 0 in frame CASTCHECK orb-green {'fill': 0.0, 'kicker': 0.0} ; LEDs:  1 0.0) 
 core-ice 575 s; against live: (1600, 2000) mean 1.26 p99 33 max 129 level shift -0.88 pixel shift (0,0); hidden [] no-shadow []; HIDDENCAST orb-blue: 2 hidden, 0 in frame CASTCHECK orb-blue {'fill': 0.0, 'kicker': 0.0} ; LEDs:  1 1.836) 
+core-ice-unlit 416 s; core-ice-unlit: shift whole (0, 0), top half (0, 0); unchanged (<2 levels) 53.0 %; mean |diff| 10.48; lit mean 37.7, unlit mean 27.3; unlit max 145
+  off-check (L*): tiles rising >1 L* 0.000 %, max rise +0.15; corners (TL TR BL BR) -0.05 -0.09 -0.41 -0.40 PASS; hidden [] no-shadow []; HIDDENCAST orb-blue: 2 hidden, 0 in frame CASTCHECK orb-blue {'fill': 0.0, 'kicker': 0.0} ; LEDs:  1 0.0) 
