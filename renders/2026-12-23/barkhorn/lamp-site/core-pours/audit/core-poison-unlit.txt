@@ -1,0 +1,36 @@
+BASEFIX inner [(68.51, -6.3), (55.91, 24.16), (50.48, 31.46), (49.53, 31.51)]
+Timer 'STL Import' took 0.37 ms
+Timer 'STL Import' took 0.20 ms
+Timer 'STL Import' took 0.56 ms
+Timer 'STL Import' took 0.30 ms
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:784: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  wm_ = bpy.data.materials.new(f'window-{tint}'); wm_.use_nodes = True; nt_ = wm_.node_tree; nt_.nodes.clear()
+Timer 'STL Import' took 0.19 ms
+/home/user/earf/spinoffs/barkhorn/companions/lamp_site.py:283: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+00:04.637  cycles           | WARNING CUEW initialization failed: Error opening the library
+FRAMESIZE 1600 2000
+AUDIT orb-green hidden [] no-shadow [] lights [('fill', 'AREA', 2.5), ('kicker', 'AREA', 3.0), ('led-green', 'AREA', 0.0)]
+HIDDENCAST orb-green: 2 hidden, 0 in frame
+   out         0.0 %  area lamp (ellipse) fill
+   out         0.0 %  area lamp (rectangle) kicker
+RAYVIS MESH sweep camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT fill camera=0 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT kicker camera=0 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH base-skin-B-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH base-foot-B-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH base-lipend-B-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH base-liner-B-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH seat camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH dock-cable camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH grommet camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH well camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH window camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH ball-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH ball-in-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH core-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS MESH grommet-bore-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+RAYVIS LIGHT led-green camera=1 diffuse=1 glossy=1 transmission=1 volume_scatter=1 shadow=1
+00:05.329  render           | Saved: '/home/user/earf/renders/2026-12-23/barkhorn/lamp-site/core-pours/masks/core-poison-unlit-fill.png'
+00:06.729  render           | Saved: '/home/user/earf/renders/2026-12-23/barkhorn/lamp-site/core-pours/masks/core-poison-unlit-kicker.png'
+CASTCHECK orb-green {'fill': 0.0, 'kicker': 0.0}
