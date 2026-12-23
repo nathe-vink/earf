@@ -1,0 +1,39 @@
+/* ======================= THE COLOR PICKER: Swatches (23 Dec) =======================
+   The owner, of Hemisphere in Ice: every box in the picker took the page's wash, so only the small squares told the
+   colors apart. Of the three ways built in e78/b-chips the owner chose the third, Swatches ("swatches is cool"). These
+   are its rules as built there (build.py --chips 3), under the product pages' body class chips-swatches, in the same
+   order; the rules of the two ways not chosen are left out.
+   A solid swatch of each color with its icon, the name under it on the page; one row of eight where the picker is wide
+   enough, two rows of four where it is not. The page's color is ringed in the page's ink and its name underlined.
+   Keyboard focus: a ring in the page's ink, outside the chip, so it sits on the wash (at least 4.5:1 on every wash)
+   whatever the swatch's own color.
+   Windows high-contrast mode drops fills and shadows: every swatch keeps a border (transparent, so it is unseen
+   otherwise) that it draws as a line, and every ring is a border, not a shadow. */
+.chips-swatches .picker { container: picker / inline-size; }
+.chips-swatches .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.chips-swatches .chips a, .chips-swatches .chips a[aria-current] { position: relative; min-width: 0; }
+.chips-swatches .chips a, .chips-swatches .chips a[aria-current] { border: 0; }
+.chips-swatches .chips a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.chips-swatches .chips .nm { min-width: 0; white-space: nowrap; }
+
+/* ---------- the swatches ---------- */
+.chips-swatches .chips { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px 10px; }
+.chips-swatches .chips a, .chips-swatches .chips a[aria-current] { flex-direction: column; align-items: stretch; gap: 9px; min-height: 0; padding: 0 0 3px; font: 400 13px/16px var(--mono); text-align: center; }
+.chips-swatches .chips a[aria-current] { font-weight: 500; }
+.chips-swatches .chips i, .chips-swatches .chips a[aria-current] i { width: auto; height: 52px; background: var(--wash); border: 1px solid transparent; box-shadow: none; }
+.chips-swatches .chips a[aria-current] i { border: 2px solid var(--fg); }
+.chips-swatches .chips .ic { width: 22px; height: 22px; }
+.chips-swatches .chips a:hover .nm { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .32em; }
+.chips-swatches .chips a[aria-current] .nm { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .32em; }
+.chips-swatches .chips a:focus-visible { outline-offset: 4px; }
+@media (max-width: 900px) {
+  .chips-swatches .chips a, .chips-swatches .chips a[aria-current] { font-size: 12.5px; }
+}
+/* two rows of four where eight names do not fit across (phones, and screens under about 1120 px), with shorter
+   swatches: the picker is 110 px tall, 16 px more than today's on phones */
+@container picker (width < 480px) {
+  .chips-swatches .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .chips-swatches .chips a, .chips-swatches .chips a[aria-current] { gap: 5px; line-height: 15px; }
+  .chips-swatches .chips i, .chips-swatches .chips a[aria-current] i { height: 28px; }
+  .chips-swatches .chips .ic { width: 18px; height: 18px; }
+}
