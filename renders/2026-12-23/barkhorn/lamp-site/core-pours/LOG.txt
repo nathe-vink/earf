@@ -5,3 +5,5 @@ core-dust 652 s; against live: (1600, 2000) mean 2.63 p99 26 max 182 level shift
 core-dust-unlit 405 s; core-dust-unlit: shift whole (0, 0), top half (0, 0); unchanged (<2 levels) 52.5 %; mean |diff| 11.60; lit mean 39.2, unlit mean 27.6; unlit max 153
   off-check (L*): tiles rising >1 L* 0.000 %, max rise +0.16; corners (TL TR BL BR) -0.08 -0.13 -0.51 -0.51 PASS; hidden [] no-shadow []; HIDDENCAST orb-orange: 2 hidden, 0 in frame CASTCHECK orb-orange {'fill': 0.0, 'kicker': 0.0} ; LEDs:  1 0.0) 
 core-acid 632 s; against live: (1600, 2000) mean 1.65 p99 15 max 149 level shift -1.31 pixel shift (0,0); hidden [] no-shadow []; HIDDENCAST orb-amber: 2 hidden, 0 in frame CASTCHECK orb-amber {'fill': 0.0, 'kicker': 0.0} ; LEDs:  1 1.836) 
+core-acid-unlit 374 s; core-acid-unlit: shift whole (0, 0), top half (0, 0); unchanged (<2 levels) 53.6 %; mean |diff| 13.84; lit mean 41.4, unlit mean 27.6; unlit max 135
+  off-check (L*): tiles rising >1 L* 0.000 %, max rise +0.14; corners (TL TR BL BR) -0.12 -0.18 -0.89 -0.91 PASS; hidden [] no-shadow []; HIDDENCAST orb-amber: 2 hidden, 0 in frame CASTCHECK orb-amber {'fill': 0.0, 'kicker': 0.0} ; LEDs:  1 0.0) 
