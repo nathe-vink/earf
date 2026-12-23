@@ -9,3 +9,9 @@ hemisphere-acid-direct-unlit off-check: brighter >3 levels 0.003 % (max 10); cor
 hemisphere-poison-direct-unlit off-check: brighter >3 levels 0.044 % (max 14); corners unlit-lit -0.36, -0.36, -1.59, -1.33
 hemisphere-ice-direct-unlit 8.4 min; hemisphere-ice: shift whole (0, 0), top half (0, 0); unchanged (<2 levels) 6.2 %; mean |diff| 13.01; lit mean 40.1, unlit mean 27.1; unlit max 180
   off-check: brighter >3 levels 0.055 % (max 16); corners unlit-lit -1.30, -1.20, -2.24, -2.05; joins worst mean 0.42, max 14; HIDDENCAST dome-blue: 2 hidden, 0 in frame CASTCHECK dome-blue {'fill': 0.0, 'kicker': 0.0} ; ('led-blue-0', 'AREA', 0.0)
+# off-check (L*, the coordinator 18:06) on the five above:
+hemisphere-ember-direct-unlit off-check (L*): tiles rising >1 L* 0.000 %, max rise +0.06; corners (TL TR BL BR) -0.63 -0.61 -0.99 -0.85 PASS
+hemisphere-dust-direct-unlit off-check (L*): tiles rising >1 L* 0.000 %, max rise +0.14; corners (TL TR BL BR) -0.78 -0.74 -1.09 -0.95 PASS
+hemisphere-acid-direct-unlit off-check (L*): tiles rising >1 L* 0.000 %, max rise +0.13; corners (TL TR BL BR) -0.95 -0.89 -1.25 -1.07 PASS
+hemisphere-poison-direct-unlit off-check (L*): tiles rising >1 L* 0.000 %, max rise +0.20; corners (TL TR BL BR) -0.26 -0.26 -0.74 -0.60 PASS
+hemisphere-ice-direct-unlit off-check (L*): tiles rising >1 L* 0.000 %, max rise +0.16; corners (TL TR BL BR) -0.53 -0.53 -0.95 -0.80 PASS

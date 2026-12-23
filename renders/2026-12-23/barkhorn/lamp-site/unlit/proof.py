@@ -20,12 +20,24 @@ EA, EB = edges(A), edges(B); h = A.shape[0] // 2
 d = np.abs(A - B)
 print(f'{name}: shift whole {shift(EA, EB)}, top half {shift(EA[:h], EB[:h])}; unchanged (<2 levels) {100 * (d.max(2) < 2).mean():.1f} %; '
       f'mean |diff| {d.mean():.2f}; lit mean {A.mean():.1f}, unlit mean {B.mean():.1f}; unlit max {B.max():.0f}')
-# the off-check (the coordinator, 18:01): pixels brighter unlit than lit by more than 3 levels (any channel), and each corner's
-# 100 px patch mean, unlit minus lit (a corner must not be brighter)
-up = (B - A).max(2)
-cs = [(slice(0, 100), slice(0, 100)), (slice(0, 100), slice(-100, None)), (slice(-100, None), slice(0, 100)), (slice(-100, None), slice(-100, None))]
-print(f'  off-check: brighter >3 levels {100 * (up > 3).mean():.3f} % (max {up.max():.0f}); corners unlit-lit '
-      + ', '.join(f'{B[c].mean() - A[c].mean():+.2f}' for c in cs))
+# the off-check (the coordinator, 18:06; replaces the per-channel test of 18:01): relative luminance Y (linear sRGB,
+# 0.2126 R + 0.7152 G + 0.0722 B) averaged over 8 x 8 px tiles, as L*; no tile may rise more than 1 L* from lit to unlit, and
+# no 1/8 corner (W/8 x H/8) more than 0.5 L*
+def Ylin(X):
+    c = X / 255.0; c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * c[..., 0] + 0.7152 * c[..., 1] + 0.0722 * c[..., 2]
+def Lstar(Y):
+    return np.where(Y > 216 / 24389, 116 * np.cbrt(Y) - 16, Y * 24389 / 27)
+def tiles(Y):
+    h_, w_ = Y.shape[0] // 8 * 8, Y.shape[1] // 8 * 8
+    return Y[:h_, :w_].reshape(h_ // 8, 8, w_ // 8, 8).mean((1, 3))
+YA, YB = Ylin(A), Ylin(B); rise = Lstar(tiles(YB)) - Lstar(tiles(YA))
+hh, ww = A.shape[0] // 8, A.shape[1] // 8
+cs = [(slice(0, hh), slice(0, ww)), (slice(0, hh), slice(-ww, None)), (slice(-hh, None), slice(0, ww)), (slice(-hh, None), slice(-ww, None))]
+cr = [float(Lstar(YB[c].mean()) - Lstar(YA[c].mean())) for c in cs]
+ok = (rise > 1).mean() == 0 and max(cr) <= 0.5
+print(f'  off-check (L*): tiles rising >1 L* {100 * (rise > 1).mean():.3f} %, max rise {rise.max():+.2f}; corners (TL TR BL BR) '
+      + ' '.join(f'{x:+.2f}' for x in cr) + (' PASS' if ok else ' FAIL'))
 os.makedirs(out, exist_ok=True)
 D = Image.fromarray(np.clip(d * 4, 0, 255).astype(np.uint8))
 D.resize((D.width // 2, D.height // 2), Image.LANCZOS).save(os.path.join(out, f'{name}-diff.png'), optimize=True)
