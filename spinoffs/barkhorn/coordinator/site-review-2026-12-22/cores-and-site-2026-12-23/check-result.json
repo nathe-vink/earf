@@ -1,0 +1,403 @@
+{
+ "run": "wf_b2fe015f-bde",
+ "result": {
+  "cores": {
+   "check": {
+    "ready": true,
+    "summary": "Yes. The 19 new Core pictures are right, and nothing stops them going to the owner. I measured everything myself.\n\n- **Recipe:** it is the live recipe: mix.sh G3 (installed at 5fa6ef946) for the singles, the 17 Nov step2.sh for core-row, and mix.sh's day rig for core-row-day. Only three things differ: the code at 654afbd7a3, LIGHTS_OFF=1 on the unlit frames, and the file names. There is also a lossless PNG re-save that only strips the text tags.\n- **Framing:** every lit frame sits on its live master's pixels (0 px; at most 0.12 px in the frame-wide measure, 0.02 px edge by edge), and every unlit frame sits on its lit frame. The render grain matches pixel for pixel, which proves it.\n- **Post step:** the site's post step reproduces today's live core-<color>.webp and core-row.webp byte for byte. All 50 site files made from Core masters also rebuild byte for byte.\n- **Off-check:** switching off only removes light, in all 8 single pairs and in the row, on the masters and on the site WebPs.\n- **No fakes:** no fireflies, strip seams or banding, nothing hidden in frame, no light linking, and nothing glowing in any unlit frame.\n- **Picks:** in all eight colors the Core's pour and dye in the code match the owner's settled 21 Nov picks. Every visible change follows from those picks or from the 20-21 Nov base work:\n  - Dust is a warmer orange.\n  - Haze is a saturated magenta-purple.\n  - Smoke has a darker gray glow.\n  - Ice leans a little more cyan.\n  - Poison and Acid are a bit deeper.\n  - Fog's base is now frosted and glowing. This comes from the base work, not a pick. It also removes the black band at the foot of the live base.\n\nTwo things to settle before anything goes live:\n1. **Light figures:** the site's Core light figures must change together with the pictures (Smoke goes from 35 to 17 lm).\n2. **\"As long as they look the same off\":** the owner should hear that in these studio pictures the Ember, Dust and Acid Cores look deeper than their pendants when switched off. The hue is the same and they read as the same color family. They look different because the two lamps are lit by different studio setups, and under one light on 21 Nov they read the same. Ice and Haze are close, and Poison, Fog and Smoke look the same.\n\nThe dark unlit rows are honest but nearly black at 2000 px, so use them only as the off half of a light switch, if at all.\n\nOwner sheets are in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/owner/.",
+    "picks": [
+     {
+      "tint": "Ember",
+      "match": true,
+      "record_pick": "21 Nov: pendant 0.7x (lighter than the 17 Nov 1.8x), Core 0.5 unchanged; the 22:00 by-eye check found them the same off.",
+      "code": "654afbd7a3 lamp_site.py 99-102: POURS_HEMI red 0.7, POURS_CORE red 0.5 (live Core also 0.5), no CORE_ABS_TINT; LED 2200 K",
+      "same_off": "Same hue (OKLab h 25.6 vs 28.6; upper half +0.6 deg). The Core is deeper: OKLab L 13.1 vs 15.6, CIE L* 1.8 vs 2.9, body/paper luminance 0.14 vs 0.27. dE00 5.1 (upper half 4.2), against own paper 6.3. Reads as the same red, the Core a deeper shade.",
+      "note": "The glow is unchanged (OKLab L 61.4 -> 61.2, h 28.7 -> 28.7; mean |diff| 0.29). The only visible change is at the base: a soft glow and a thin lit line at the lip where the ball sits (base front L -0.9). Follows from the 20-21 Nov base work."
+     },
+     {
+      "tint": "Dust",
+      "match": true,
+      "record_pick": "19:08: 'Dust stays for now'. Then settled by the dye rounds (21:28-21:29): pendant 2.1x, Core a re-mixed dye (1.0, 0.35, 2.5) with a touch of black (16/m) at pour 2.6. The 22:00 check found them the same off.",
+      "code": "POURS_HEMI orange 2.1, POURS_CORE orange 2.6 (live 1.5), CORE_ABS_TINT orange ((1.0,0.35,2.5),16.0), logged as CORE_ABS in every Dust and row audit; LED 4000 K",
+      "same_off": "Same hue (OKLab h 36.1 vs 36.1). The Core is clearly deeper: OKLab L 16.4 vs 20.4, L* 3.5 vs 6.8, body/paper 0.28 vs 0.63. dE00 6.7 (upper half 5.5), against own paper 7.9. The same orange-red, the Core clearly deeper in these frames.",
+      "note": "Warmer orange: glow hue +21.9 deg (OKLab 43.5 -> 65.3; CIE h 49 -> 69), L -1.5, C -1.5; base L -3.9; floor pool hue +16. Follows: the re-mix was made to move the Core off Ember's scarlet hue onto the pendant's orange. Day row: ball h 35.2 -> 46.0."
+     },
+     {
+      "tint": "Acid",
+      "match": true,
+      "record_pick": "21 Nov: pendant 3x (the original pour; lighter than the 17 Nov 5x) with Core 2.0 (deeper than 1.5). The 22:00 check: close, reads as one color.",
+      "code": "POURS_HEMI amber 3.0, POURS_CORE amber 2.0 (live 1.5), no CORE_ABS_TINT; LED 4000 K",
+      "same_off": "Hue -3.7 deg (upper half -2.5). The Core is clearly deeper: OKLab L 18.3 vs 22.1, L* 5.5 vs 9.7, body/paper 0.45 vs 0.90. dE00 5.1 (upper half 4.5), against own paper 5.8. The same olive, the Core clearly deeper.",
+      "note": "Not on the brief's list, but visible: glow L -2.2, C +0.7, hue unchanged; base L -4.7, hue -6.2 deg (a darker olive). Follows from Core 2.0."
+     },
+     {
+      "tint": "Poison",
+      "match": true,
+      "record_pick": "The deep route: pendant 1x unchanged, Core 0.45 (from 0.3). At 19:32 a dye re-mix gained nothing. The 22:00 check: close, keep the deep pair. The lighter way (0.55x with Core 0.3) was offered to the owner in one line; no change is recorded.",
+      "code": "POURS_HEMI green 1.0, POURS_CORE green 0.45 (live 0.3), no CORE_ABS_TINT; LED 2700 K",
+      "same_off": "The same: dE00 0.47 (upper half 0.36), hue -3.5 deg, OKLab L 8.5 vs 9.3. Both are near-black green glass (body/paper 0.05 vs 0.08).",
+      "note": "Not on the brief's list: a deeper green glow, L -7.3 (57.3 -> 50.0; L* 52.5 -> 43.8), C -2.3, hue +0.7. Follows from the deep route. The near-black off frame is honest: its pendant reads the same. The thin lit line at the lip reads yellow-green (RGB 87/97/38 against the glow's 0/127/56), the LED light through a short dye path."
+     },
+     {
+      "tint": "Ice",
+      "match": true,
+      "record_pick": "21 Nov: pendant 3x (the original pour; lighter than the 17 Nov 6x). Core settled by dye round 4: (3.2, 0.85, 1.19) at pour 1.72 ('Ice stays at round 4'). The 22:00 check: close (the Core a touch richer and more violet).",
+      "code": "POURS_HEMI blue 3.0, POURS_CORE blue 1.72 (live 1.5), CORE_ABS_TINT blue ((3.2,0.85,1.19),0.0), logged; LED 4000 K",
+      "same_off": "Close, reads as one blue: dE00 2.3 (upper half 1.8), hue +1.6 deg. The Core is a little deeper: OKLab L 12.9 vs 14.6, body/paper 0.15 vs 0.25; against own paper 3.6.",
+      "note": "A little more cyan: glow hue -5.8 deg (OKLab 237.3 -> 231.6; CIE 254.6 -> 247.6), L -0.6. Follows: the re-mix adds red absorption to remove the Core's violet lean."
+     },
+     {
+      "tint": "Haze",
+      "match": true,
+      "record_pick": "21 Nov: pendant 1x (the original pour; lighter than 1.8x). The Core's round-5 pick (0.6; 0.89, 2.2, 1.09) was switched at 21:59 back to round 2: (0.89, 2.5, 1.09) at the 0.5 pour, after the by-eye check read round 5 as indigo.",
+      "code": "POURS_HEMI violet 1.0, POURS_CORE violet 0.5 (the live pour), CORE_ABS_TINT violet ((0.89,2.5,1.09),0.0), logged; the code comment cites round 2; LED 3000 K",
+      "same_off": "Close: dE00 3.3 (upper half 1.7), hue +0.9 deg. The Core is a little deeper: OKLab L 9.9 vs 11.5, body/paper 0.06 vs 0.11; against own paper 4.5. Reads as one deep violet-blue.",
+      "note": "Saturated magenta-purple: glow hue +7.1 deg (324.1 -> 331.2), chroma +4.5 (CIE C* 48.8 -> 63.1), L -1.6. Follows: the round-2 dye removes green, and through the 3000 K LED it glows magenta, as in the 21 Nov check set the owner saw. The live pendant already glows pink-lilac (told to the owner on 8 Dec)."
+     },
+     {
+      "tint": "Fog",
+      "match": true,
+      "record_pick": "No pour change (pendant 1x, Core 0.5). Its off mismatch (the Core whiter, L* 95.8 vs 88.2) was to be fixed by light, not pour. The key test (22 Nov 00:44) found no honest light reaching L* 88-90, and camera-side cards changed nothing, so Fog stays as rendered. A frosted ball or a dimmer opal was left as a later product question for the owner; it is still open.",
+      "code": "POURS_HEMI ice 1.0, POURS_CORE ice 0.5 (the live pour), no CORE_ABS_TINT; LED 2700 K",
+      "same_off": "The same in these frames: dE00 0.28. Both are clear glass over white (C 0.1-0.2), OKLab L 32.1 vs 32.4; against own paper 2.2, lightness only.",
+      "note": "The glow is unchanged (OKLab 80.5/3.9/67.7 both). The base is frosted and glowing: base front OKLab L 32.9 -> 40.3 (L* 22.1 -> 30.6). The live base's black band at the foot was a render fault (the foot sat flush with the floor), cured by BASE_LIFT 0.2 mm on 20 Nov. The white liner is now bonded under the satin skin (BASE_CONTACT, BASE_FIX), and the polished lip and foot carry the lamp's light through the clear skin. Follows from the base work, not a pick. The owner has never seen a Fog base like this: see fog-base-live-and-new.jpg."
+     },
+     {
+      "tint": "Smoke",
+      "match": true,
+      "record_pick": "21 Nov: pendant 1.2x unchanged, Core 0.5 (1.0x the chart loading; deeper than any Smoke Core before; about half the light, 35 -> 17 lm). The 22:00 check found them the same off.",
+      "code": "POURS_HEMI black 1.2, POURS_CORE black 0.5 (live 0.3), no CORE_ABS_TINT; LED 4000 K",
+      "same_off": "The same: dE00 0.16. Both are black glass (body/paper 0.02 vs 0.05), with only their highlights showing.",
+      "note": "Darker gray glow: L -16.1 (60.7 -> 44.7; L* 54.5 -> 35.9); mean |diff| 5.33, level -5.24. Follows from the Core 0.5 pour. The near-black off frame is honest. Day row: ball L 27.9 -> 18.7."
+     }
+    ],
+    "issues": [
+     {
+      "where": "gate/tree9 core/<color>.html Light line; site_v2.CORE_LM on c7-merge ca37605fb4",
+      "what": "The Core pages state the 17 Nov light figures: About 45/51/63/38/39/33/95/35 lm for Ember to Smoke. The new pictures carry the 21 Nov pours and the base work, whose photometry (22 Nov; 654a's model) is 39/33/52/26/33/27/98/17 lm. Smoke's Core gives about half the light. On 22 Nov the record planned to tell the owner that in plain words, and it records no such message.",
+      "severity": "fix",
+      "fix": "Change CORE_LM in the same swap as the pictures. Tell the owner in one plain line that Smoke now gives about half the light."
+     },
+     {
+      "where": "core-<color>-unlit.png against unlit/hemisphere-<color>-direct-unlit.png (the owner's 21 Nov condition)",
+      "what": "Switched off, the Ember, Dust and Acid Cores read about half as light as their pendants, with the same hue. Body/paper luminance is 0.14 vs 0.27, 0.28 vs 0.63 and 0.45 vs 0.90. dE00 is 5.1, 6.7 and 5.1 (upper half 4.2, 5.5, 4.5; against own paper 6.3, 7.9, 5.8). Ice (2.3) and Haze (3.3) are close; Poison (0.47), Fog (0.28) and Smoke (0.16) are the same. The cause is mostly light, not pour: the Core is lit by the NC setup and the pendant by NH (fill, and ambient light at 0.38 against 0.82). Under one shared light on 21 Nov these pairs read the same.",
+      "severity": "fix",
+      "fix": "Before a Core light switch goes on the site, show the owner one Core-off picture beside its pendant-off picture, as rendered, and explain that the two lamps are lit differently. Nothing needs re-rendering for the owner's first look."
+     },
+     {
+      "where": "core-row-unlit.png (and unlit/hemisphere-row-unlit.png)",
+      "what": "Both rows are honest: the same recipe with only the LEDs at 0, the off-check passes, and the audits differ only in LED power. But they are near black at the site's 2000 px. The brightest pixel is 52, the paper sits at 22-29 levels, and the Poison and Smoke bodies are 0-3 levels. Share of Core body pixels whose brightest channel is under 16: Ember 44 %, Acid 47 %, Ice 35 %, Haze 43 %, Poison and Smoke 100 %. The hemisphere row is somewhat more legible (Ember 5 %, Dust 1 %, Acid 8 %, Ice 8 %, Haze 13 %; Poison and Smoke 100 %). On their own, the rows show little color and could look like a picture that failed to load.",
+      "severity": "low",
+      "fix": "Use them only as the off half of a switch over the lit row, if at all. Let the owner see them at page size first; they were already offered as optional."
+     },
+     {
+      "where": "core-fog.png base",
+      "what": "The biggest change in Fog comes from the 20-21 Nov base work, not a pick. The black band at the foot of the live base is gone, and the base now reads as frosted acrylic over white, glowing from the lamp. The owner has not seen a Fog base like this. The 22 Nov Fog question (a frosted ball or a dimmer opal) is still open.",
+      "severity": "low",
+      "fix": "Send fog-base-live-and-new.jpg with the other two sheets."
+     },
+     {
+      "where": "lit ball glow of core-haze, -poison, -dust, -ice",
+      "what": "The denser new glows carry more grain than live. Blotches of 4-32 px in the ball, on the masters, live vs new: Haze 0.28 vs 0.54 levels, Poison 0.38 vs 0.56, Dust 0.34 vs 0.48, Ice 0.33 vs 0.44. At the site's 1200 px, after its grain: 0.69 vs 0.85, 0.57 vs 0.69, 0.71 vs 0.78, 0.63 vs 0.68. All stay below live Ember's 1.14, which is unchanged in the new Ember (1.15). The paper's noise is the same as live (0.39-0.42).",
+      "severity": "low",
+      "fix": "None needed. It is not visible at page size."
+     },
+     {
+      "where": "the lip of every tinted Core's base",
+      "what": "The polished lip end (base work) shows as a thin lit line where the ball sits, with sparkle. Isolated bright pixels counted per frame: 30/21/31/49/36/32/4/22 new against 15/16/18/15/14/14/4/18 live, all on the ball or this line, none on the paper. In Poison the line reads yellow-green and in Haze a muted mauve: light reaching it through a short dye path. The coordinator judged Ember's version natural at 19:07.",
+      "severity": "low",
+      "fix": "None. Mention it if the owner asks."
+     },
+     {
+      "where": "run.sh fit() and the new PNGs",
+      "what": "Every master was re-saved by PIL with optimize=True. This is lossless: re-saving the live Ember master the same way shrinks it from 3,268,882 to 2,221,582 bytes, against the new file's 2,224,127. But it strips the PNG text tags (render time, 256 samples), so the sample count rests on LOG.txt and times.txt.",
+      "severity": "low",
+      "fix": "None for these files; keep the tags next time."
+     },
+     {
+      "where": "the later site swap (site_v2.LAMP_FINAL and _lamp_src)",
+      "what": "The site build reads the Core masters from renders/2026-11-10/barkhorn/lamp-site/final/ in its own tree. Unlike the Hemisphere (HEMI_GIT), they have no git pin. home-core-* is cut from all eight masters at once, and its crop box moves from (103,380,1488,1765) to (104,383,1486,1765). The bar pictures core-bar-table and mantle-bar show older Cores and are not made from these masters; Ember's pour there is unchanged.",
+      "severity": "low",
+      "fix": "Point core-<color>, core-row and core-row-day at ee39690c8d together, and rebuild all 50 files in core_files in one build."
+     }
+    ],
+    "owner_files": [
+     "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/owner/cores-live-and-new.jpg",
+     "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/owner/cores-on-and-off.jpg",
+     "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/owner/fog-base-live-and-new.jpg"
+    ],
+    "core_files": "Every Core picture in gate/tree9. All 50 files are byte-identical to live (tree4). My sitestep.py rebuilds all 50 byte for byte from the live masters (e79/dl-masters; blob shas equal the build tree's renders/2026-11-10/barkhorn/lamp-site/final/core-*.png). Code is c7-merge ca37605fb4.\n\n1. img/rc/core-<color>.webp x8 (1200x1500). Made by site_v2.rc_products views() at q82, then re-saved by site_fix.fix_3 \u00a722: LANCZOS to 1200, then _grain_save (mono grain sigma 2.0, default_rng(7), WebP q90 method 6). Source: final/core-<color>.png. Used on core/<color>.html (hero) and on index.html (core-ice.webp, 'Shown in Ice').\n2. img/rc/core-<color>-800.webp x8 (800x1000, q82). Made by site_v2.rc_products views(). Same source. Built and shipped, but no tree9 page references them.\n3. img/rc/core-<color>-th.webp x8 (168x210, q80). Made by site_v2.rc_products views(). Same source. Not referenced.\n4. img/rc/tile-core-<color>.webp x8 (800x1000). Made by site_fix.fix_5: LANCZOS to 800x1000, then _grain_save. fix_1a first writes them via _tile_4x5 from home-core, and fix_5 overwrites. Source: core-<color>.png. Used on hemisphere/, mantle/ and tropos/<color>.html (24 pages).\n5. img/rc/home-core-<color>.webp x8 (800x800, q80). Made by site_v2.lamp_crops: one square box from the union of all eight masters' outlines x1.55. Live box (103,380,1488,1765); new (104,383,1486,1765). The same function sets the Core card ground from Ember's crop (#221F1F, unchanged). Source: all eight core-<color>.png. Not referenced by tree9 pages, but fix_1a asserts they exist.\n6. img/rc/card-core-<color>.jpg x8 (1200x630, JPEG q86). Made by site_fix.finish_3 _og_card from img/rc/core-<color>.webp. Source: the master, through item 1. Used as og:image and twitter:image on core/<color>.html and s/core-<color>.html.\n7. img/rc/core-row.webp (2000x667). Made by site_v2.rc_products save() at q82, then site_fix.fix_3 (_grain_save). Source: final/core-row.png. Used 3x on each of the 8 core/<color>.html.\n8. img/rc/core-row-day.webp (2000x667, q82, no grain). Made by site_v2.rc_products (CORE_ROW_DAY). Source: final/core-row-day.png. Used on each core/<color>.html.\n9. core-row-th.webp and core-row-day-th.webp (168 px, q80) are written by site_v2 but are absent from live and from tree9, and nothing references them.\n\nNot from a Core master, so outside the swap: core-bar-table.webp (+ -th) on core/ember.html, and mantle-bar.webp on mantle/ember.html.\n\nWith the swap, also change site_v2.CORE_LM. tree9 has no Core light switch. A Core switch would need core-<color>-unlit.webp made by site_merge.unlit's step (LANCZOS 1200 plus _grain_save) and a new sha list next to merge/unlit-webps.sha256.",
+    "notes": "DOWNLOADS. All 72 files fetched from ee39690c8d matched their blob shas: core-pours 27, audit 19, proof 9, unlit 16, unlit/audit/hemisphere-row-unlit.txt 1. They are in e82/dl-core and were read only with /usr/bin/python3 -I. Scripts are in e82/core-tools; working images are in core-tools/work and core-tools/view. In those views, off-pairs-x1.jpg shows the Core-off and pendant-off pairs as rendered; the x4 views are brightened for analysis only and must not go to the owner. lamp_site.py is unchanged between 654afbd7a3 and ee39690c8d (no diff under spinoffs/). The audit's warning lines 283 and 784, and the LIGHTS_OFF lines 847/849, match 654afbd7a3.\n\n1 RECIPE. run.sh singles against mix.sh G3 at 5fa6ef946:\n- Settings: LIT (WB 4000, STUDIO_K 4000, PAPER #9A9A9A, WORLD #BDBDBD, overridden by NC), EXR 0. NC: key off, fill at (0,0.55,1.3) aimed at (0,1,1.3), FILL_W 0.25, world #FFD4A5 at 0.38. STUDIO 0.5, EV -1, ORBCAM ((0.09,-0.86,0.21),(0,0,0.10),70), 256 spp, scale 1.0, no denoiser, default seed. All identical.\n- core-row: step2.sh's LIT with DENOISE=1, plus NC, STUDIO 0.5, EV -1, 256 spp, saved as RGB. Identical.\n- core-row-day: the mix.sh DAY array, identical. lamps-orbs has a fixed camera in both commits, so the dropped ORBCAM has no effect. LOAD_MIX is a no-op in both commits.\n- GUIDE_ORB is off by default in both. Lights are identical to the live audits: fill 2.5, kicker 3.0, LED 2.978/1.836/1.836/2.5/1.836/2.292/2.5/1.836 W.\n- Each unlit audit differs from its lit audit only in the LED line (0.0).\n- The only other difference is the PIL optimize re-save (lossless; text tags lost).\n\n2 GEOMETRY. All lit frames are 1600x2000 RGBA, as live. core-row is 2400x800 RGB and core-row-day 2400x800 RGBA, as live. Method check: synthetic shifts of (0.4,-1.3) and (0,0.25) were recovered within about 0.1 px. Order below: Ember, Dust, Acid, Poison, Ice, Haze, Fog, Smoke.\n- Lit vs live, whole-frame phase shift (dy,dx in px): (-0.01,0.00), (-0.01,+0.01), (+0.01,0.00), (+0.04,+0.01), (+0.01,0.00), (+0.02,0.00), (0.00,0.00), (+0.12,+0.01).\n- Lit vs live, silhouette edge medians (px): 0.000, -0.006, +0.022, +0.016, +0.003, +0.005, +0.003, +0.009.\n- Lit vs live, grain correlation at (0,0), top-left patch: 0.987, 0.913, 0.915, 0.876, 0.965, 0.948, 0.950, 0.872; neighbors at most 0.042.\n- Unlit vs lit, whole-frame phase: (+0.06,0), (+0.09,+0.01), (+0.16,+0.02), (0,-0.01), (+0.06,0), (0,0), (+0.12,+0.09), (0,-0.01). The regional values (up to 0.69) have opposite signs from side to side: the glow changing, not the camera.\n- Unlit vs lit, edge medians: -0.004, +0.001, +0.004, +0.001, -0.004, -0.013, n/a (Fog's lit glow hides its rim), 0.000.\n- Unlit vs lit, grain peak at (0,0): 0.862, 0.772, 0.713, 0.784, 0.752, 0.897, 0.607, 0.900; neighbors at most 0.009.\n- core-row vs live: phase (+0.02,-0.01), edge median -0.004, grain 0.852/0.681/0.645.\n- core-row-day vs live: phase (+0.02,0), edge 0.000, grain 0.973/0.975/0.958.\n- core-row-unlit vs core-row: phase (+0.05,-0.02), edge -0.013, grain 0.687/0.711/0.758.\n- New vs live, mean |d|, p99, max, level, in the same order: 0.29/6/153/+0.09; 2.63/26/182/-1.57; 1.65/15/149/-1.31; 1.47/27/113/-1.33; 1.26/33/129/-0.88; 1.58/26/127/-0.37; 1.59/44/176/+1.49; 5.33/52/76/-5.24. core-row 2.26/47/142/-1.44; core-row-day 1.55/27/136/-0.17. These equal the lane's LOG.\n\n3 POST STEP AND OFF-CHECK.\n- post.py on the live masters reproduced the live files byte for byte. md5: core-ember 80af6b66, dust dff0b6ad, acid 996fd8cc, poison 0b51d3a5, ice 77d52ece, haze 9f430e23, fog d9ac54a6, smoke 8ff37fcf, core-row 05c4ec5d, hemisphere-row identical too.\n- core-row-day is made by site_v2 save() instead (q82, no grain), and that step reproduces it byte for byte. post.py gives 0e4b9b20 against live eb729359.\n- offcheck3 on the masters: tiles over 1 L* 0.000 % in all 9 pairs. Max tile rise +0.16, +0.16, +0.14, +0.21, +0.15, +0.21, +0.15, +0.16; row +0.00. Corner changes (TL TR BL BR) all at or below 0: Ember 0/-0.1/-0.4/-0.5, Dust -0.1/-0.1/-0.5/-0.5, Acid -0.1/-0.2/-0.9/-0.9, Poison 0/0/-0.2/-0.2, Ice 0/-0.1/-0.4/-0.4, Haze 0/0/-0.2/-0.2, Fog -0.2/-0.4/-2.3/-2.3, Smoke 0/0/-0.1/-0.1, row -0.4/-0.4/-0.4/-0.5. All PASS.\n- On the site WebPs (1200 wide; row 2000): 0.000 % in all 9. Max rise +0.60, +0.69, +0.49, +0.70, +0.87, +0.77, +0.44, +0.89; row +0.26. Corners at or below 0. All PASS.\n- Hemisphere row pair: masters 0.000 %, +0.02; WebPs +0.31; corners -2.8 to -4.4. PASS.\n- Unlit vs lit, mean |d|, % unchanged (under 2 levels), lit mean, unlit mean, unlit max: Ember 11.76/47.7/38.7/27.0/142; Dust 11.60/52.5/39.2/27.6/153; Acid 13.84/53.6/41.4/27.6/135; Poison 5.38/78.0/31.5/26.2/117; Ice 10.48/53.0/37.7/27.3/145; Haze 10.53/64.8/37.5/27.0/136; Fog 18.59/37.9/52.6/34.0/166; Smoke 7.36/85.1/33.6/26.2/117; row 13.36/12.3/35.6/22.3/52.\n\n4 FAKES.\n- Paper noise: 0.39-0.42 levels, live and new alike.\n- Isolated bright pixels: 4-49 per new lit frame, all on the ball or the lip line; the worst (+57 to +61) are the same glints live has at (1066,772) and (1121,920). Unlit frames 6-16. core-row 13 against live 106; row-day 14 against 11; core-row-unlit 0.\n- Strip seams: the Core frames are single-pass. At the tenth-height rows, the largest step relative to the 99.9th percentile elsewhere is 0.82 (core-ember-unlit), 0.31 (core-fog) and 1.19 (core-row-unlit at row 480, content edges). The Hemisphere rows have a line at row 400, at the shade rims (lit 29.8 -> 34.8, unlit 21.5 -> 25.1). It is also in the live lit row and is a narrow dark band just above the rims' plane that varies by column (missing between Haze and Fog). It looks physical, not a join.\n- Banding at 4-6x brightness: none. Paper levels are contiguous and the floor's column ripple is at most 0.03 levels.\n- Hidden objects: all 19 audits show hidden [] and no-shadow []. Fill and kicker are hidden from the camera and 0.0 % in frame; the row fill and the day key are 0.0 %. All meshes are visible to every ray type. There are no LINK lines (no light linking). The only emitter is the LED area light (0.0 when off); Core B has no emissive material.\n\n5 COLORS. Code at 654afbd7a3 lines 99-102:\n- POURS_HEMI {red 0.7, orange 2.1, amber 3.0, green 1.0, blue 3.0, violet 1.0, ice 1.0, black 1.2}\n- POURS_CORE {red 0.5, orange 2.6, amber 2.0, green 0.45, blue 1.72, violet 0.5, ice 0.5, black 0.5}\n- CORE_ABS_TINT {orange ((1.0,0.35,2.5),16.0), blue ((3.2,0.85,1.19),0.0), violet ((0.89,2.5,1.09),0.0)}\n- The live 17 Nov Core pours (5fa6ef946 tables) were Ember 0.5, Dust 1.5, Acid 1.5, Poison 0.3, Ice 1.5, Haze 0.5, Fog 0.5, Smoke 0.3.\n- Lit glow, OKLab x100 L/C/h, live -> new: Ember 61.4/18.4/28.7 -> 61.2/18.4/28.7; Dust 65.7/13.1/43.5 -> 64.2/11.6/65.3; Acid 73.7/9.7/101.3 -> 71.5/10.5/101.2; Poison 57.3/16.1/149.3 -> 50.0/13.8/149.9; Ice 59.3/12.0/237.3 -> 58.7/11.8/231.6; Haze 51.3/13.4/324.1 -> 49.7/17.8/331.2; Fog 80.5/3.9/67.7 unchanged; Smoke 60.7/0.4 -> 44.7/0.7.\n- Base front OKLab L, live -> new: 11.2 -> 10.3, 16.9 -> 13.0, 18.3 -> 13.6, 9.2 -> 6.7, 11.7 -> 10.3, 8.6 -> 8.1, 32.9 -> 40.3, 6.7 -> 6.7.\n\n6 OFF MATCH. Method: the ball is a circle fitted on the unlit Ember frame (center 799.3,968.5, R 357.9), kept inside 0.80 R and above the base. The shade mask is the lit pendant's glow, eroded 14 px. The brightest 8 % of each mask is dropped. Values are median OKLab x100 for the Core, its upper half, and the pendant; the paper's OKLab L is 23.9 for the Core and 22.6-22.9 for the pendant, both neutral.\n- Ember: L/C/h 13.1/5.1/25.6, 13.4/5.5/29.2, 15.6/6.4/28.6.\n- Dust: 16.4/5.5/36.1, 17.1/5.7/36.4, 20.4/7.0/36.1.\n- Acid: 18.3/3.7/96.0, 18.7/3.9/97.3, 22.1/4.6/99.8.\n- Poison: 8.5/1.6/150.1, 8.9/1.6/150.1, 9.3/1.8/153.7.\n- Ice: 12.9/4.9/259.3, 13.0/5.1/259.1, 14.6/5.3/257.8.\n- Haze: 9.9/5.0/273.5, 10.9/5.2/273.7, 11.5/5.8/272.7.\n- Fog: 32.1/0.2, 32.9/0.2, 32.4/0.1.\n- Smoke: 6.7/0.0, 6.7/0.0, 8.5/0.0.\n- dE00 whole/upper, then against own paper (von Kries to a neutral gray of the two papers' mean): Ember 5.11/4.20, 6.34; Dust 6.70/5.48, 7.89; Acid 5.06/4.45, 5.84; Poison 0.47/0.36, 0.72; Ice 2.33/1.83, 3.57; Haze 3.27/1.73, 4.49; Fog 0.28/0.43, 2.23; Smoke 0.16/0.16, 0.20.\n- CIE L* Core/pendant: 1.8/2.9, 3.5/6.8, 5.5/9.7, 0.6/0.8, 1.8/2.7, 0.8/1.2, 21.2/21.6, 0.3/0.5.\n- Paper luminance Y: Core 0.0137, pendant 0.0116-0.0121.\n\n7 ROWS.\n- Day row ball, OKLab L/C/h live -> new: Dust 43.2/14.8/35.2 -> 41.5/11.3/46.0; Acid L 50.3 -> 46.2; Poison 33.0/10.1 -> 25.0/6.6; Ice h 255.7 -> 254.2; Haze h 274.2 -> 280.6; Smoke L 27.9 -> 18.7; Ember and Fog unchanged.\n- Lit row: Dust h 42.9 -> 65.7; Ice 236.7 -> 229.9; Haze 324.4 -> 330.9 (C 13.3 -> 18.1); Poison L 61.6 -> 54.5; Smoke L 66.1 -> 49.7.\n- core-row-unlit body median RGB: Ember 18,0,0; Dust 26,2,0; Acid 16,12,0; Poison 0,2,1; Ice 0,3,19; Haze 1,1,19; Fog 42,42,42; Smoke 1,1,1. Body/paper luminance 0.15, 0.30, 0.47, 0.06, 0.14, 0.10, 3.09, 0.04.\n- hemisphere-row-unlit: Ember 30,0,0; Dust 44,5,0; Acid 29,24,0; Poison 1,3,1; Ice 0,7,29; Haze 2,2,23; Fog 47,48,47; Smoke 1,1,1.\n\nOWNER FILES. Made with /usr/bin/python3 and PIL from the masters as rendered, with no level change. The crop is (300,470,1300,1720) on every frame, with cells at 380x475. cores-live-and-new.jpg is 3478x1062, 353 KB; cores-on-and-off.jpg is 3478x1062, 286 KB. fog-base-live-and-new.jpg crops (440,1180,1160,1600) at 2x (LANCZOS) and is 2944x934, 218 KB.\n\nHOUSEKEEPING.\n- I started no servers. Port 8830 (PID 620) and its node client belong to another session and were left alone.\n- Changes to the clone: none to any ref, branch, remote or file. Two read-only git status runs refreshed its index stat cache (.git/index at 23:01:09). git show added the lazily fetched blobs. The clone's HEAD moved to c2d72879b at 22:38 through the coordinator's own commit."
+   },
+   "verify": {
+    "verdicts": [
+     {
+      "id": "Ember",
+      "verdict": "confirmed",
+      "reason": "Code at 654afbd7a3 (lamp_site.py 99-102) has POURS_CORE red 0.5 and no CORE_ABS_TINT for Ember, with the LED at 2200 K. The 17 Nov code (5fa6ef946) also gives 0.5. The record says 'Core 0.5 unchanged' (18:48, 19:08, 21:29), and the 22:00 by-eye check found the pair the same off. The audit has no CORE_ABS line, and the LED is 2.978 W, as live. The lit glow is unchanged: OKLab 62.1/18.3/28.6 live, 61.8/18.3/28.6 new."
+     },
+     {
+      "id": "Dust",
+      "verdict": "confirmed",
+      "reason": "The code has orange 2.6 with ((1.0,0.35,2.5),16.0). That is the 21:29 pick (pour 2.6, ABS 1.0/0.35/2.5, black 16, decided 21:28), and the audit prints 'CORE_ABS orange [1.0, 0.35, 2.5] add 16.0'. The match holds. Two corrections. (1) The quote 'Dust stays for now' comes from the 18:48 message ('Dust stays as it is for now'), not from 19:08. (2) 'Warmer orange' is the wrong word. The glow hue moved from 42.9 to 64.6 (OKLab; CIE 49 to 68), so it is more golden and less coral-red. Lit, the Core now sits 16.5 degrees of hue from the lit Dust pendant (48.1); live, the gap was 5 degrees."
+     },
+     {
+      "id": "Acid",
+      "verdict": "confirmed",
+      "reason": "The code has amber 2.0, no dye re-mix, and the LED at 4000 K. The record says 'Acid pendant 3x with Core 2.0' (yes at 19:08), and the 22:00 check rated the pair close. The lit glow is a little deeper: L 74.4 to 72.2, C 9.6 to 10.4, hue unchanged."
+     },
+     {
+      "id": "Poison",
+      "verdict": "confirmed",
+      "reason": "The code has green 0.45 and no re-mix. The record: yes to Core 0.45 at 19:08; at 19:32 a re-mix gained nothing; at 22:00 'keep the deep pair', with the lighter way offered to the owner in one line. No change is recorded after that. The glow is deeper: L 57.9 to 50.3, hue unchanged."
+     },
+     {
+      "id": "Ice",
+      "verdict": "confirmed",
+      "reason": "The code has blue 1.72 with ((3.2,0.85,1.19),0.0). This is round 4 ('Ice stays at round 4', 18:54) and the 21:29 pick. The audit prints CORE_ABS blue [3.2, 0.85, 1.19]. The glow hue moved from 237.6 to 232.0, which is a little more cyan."
+     },
+     {
+      "id": "Haze",
+      "verdict": "confirmed",
+      "reason": "The code has violet 0.5 with ((0.89,2.5,1.09),0.0). This is round 2 at the existing pour, per the 21:59 switch; the dye README says rounds 1-2 ran at the existing pour, which for Haze is 0.5. The audit prints CORE_ABS violet. One small point: the lit round-2 Core was not in the 21 Nov check set the owner saw. The owner first saw it in the 24 Nov references (house set). The glow went from 323.5 to 330.6 and C from 13.5 to 17.8."
+     },
+     {
+      "id": "Fog",
+      "verdict": "confirmed",
+      "reason": "The code has ice 0.5 (the 17 Nov value) and no re-mix. Per the record at 22 Nov 00:44 and 00:54, no honest light reached L* 88-90 and the camera-side cards were not adopted, so Fog stays as rendered. The frosted-ball or dimmer-opal question was never raised with the owner later; no entry mentions it. The glow is unchanged (81.0/3.8/67)."
+     },
+     {
+      "id": "Smoke",
+      "verdict": "confirmed",
+      "reason": "The code has black 0.5, which is 1.0x the chart loading. That matches the 19:08 reading, settled on 22 Nov at 02:44. The photometry README at 654afbd7a3 shows 16.8 lm against 35.1 before. The glow is darker: L 61.2 to 44.7, near neutral."
+     },
+     {
+      "id": "measure-offcheck",
+      "verdict": "confirmed",
+      "reason": "I ran offcheck3.py on my own verified masters. Haze: 0.000 %, max +0.21, corners 0/0/-0.2/-0.2. Dust: 0.000 %, +0.16, -0.1/-0.1/-0.5/-0.5. Fog: 0.000 %, +0.15, -0.2/-0.4/-2.3/-2.3. Smoke: 0.000 %, +0.16, 0/0/-0.1/-0.1. Row: 0.000 %, +0.00, -0.4/-0.4/-0.4/-0.5. My own post step, written from site_fix.fix_3 and site_merge.unlit, rebuilds the live core-haze, -dust, -fog, -smoke, -ember and core-row WebPs byte for byte; core-row-day rebuilds with site_v2 save at q82. On the new WebPs every pair is 0.000 %, with max rise +0.77, +0.69, +0.44, +0.89 and row +0.26, and corners at or below 0. At pixel level, all 9 pairs: the largest rise is one 3-pixel glint in Smoke (dL* 5) and nothing glows when off."
+     },
+     {
+      "id": "measure-off-match",
+      "verdict": "confirmed",
+      "reason": "My own masks: the Core disc from the lit-minus-unlit glow, centre (799.5, 968.2), r 313; the pendant's lit glow region eroded 14 px; the brightest 8 % dropped. Haze: OKLab 10.1/5.1/273.5 against 11.5/5.6/272.7, dE00 2.2 (1.7-2.8 across three masks and two methods; the checker had 3.27), Y/paper 0.05 against 0.12. Ice: 12.9/4.9/258.8 against 14.6/5.3/257.8, dE00 2.33 (2.2-2.35), 0.13 against 0.26. Poison: 8.5/1.5/147.5 against 9.3/1.8/153.7, dE00 0.6 (0.4-1.0). Fog: 32.4/0.2 against 32.4/0.1, dE00 0.15 (0.0-0.8), but against its own paper the Core is about 30 % darker (Y/paper 2.11 against 2.99). These match the checker's readings: Haze and Ice close, Poison and Fog the same."
+     },
+     {
+      "id": "issue-1",
+      "verdict": "confirmed",
+      "reason": "The tree9 Core pages state 'About 45/51/63/38/39/33/95/35 lm'. site_v2.CORE_LM at ca37605fb4 has the same figures (from photometry.txt 3205c545). pass/photometry.md at 654afbd7a3 has 39.2/33.0/51.7/25.6/32.9/26.5/98.1/16.8. Between that photometry (68fc8241c6) and 654afbd7a3, lamp_site.py changed only in Hemisphere, cord and room code, so the figures still apply. The record has no message to the owner after 22 Nov 02:44 about Smoke giving half the light; the lane wrote that the unit was 'the owner's to confirm'."
+     },
+     {
+      "id": "issue-2",
+      "verdict": "confirmed",
+      "reason": "My numbers: Core against pendant Y/paper is Ember 0.12/0.29, Dust 0.26/0.67, Acid 0.38/0.96; dE00 4.7/6.5/5.0 (upper half 4.2/5.6/4.5). I also back the stated cause: the ratio of Core to pendant lightness is 0.4-0.5 in every tint, Poison and Smoke included. A common factor like that points to the two studio setups (NC world 0.38 against NH 0.82), not the pours. One overstatement: on 21 Nov the Acid pair was rated 'close, Core a touch more olive', not 'the same'."
+     },
+     {
+      "id": "issue-3",
+      "verdict": "confirmed",
+      "reason": "In core-row-unlit the brightest pixel is 52 (55 in the WebP) and the paper's brightest channel sits at 23-31. Body medians: Poison 1,3,1 and Smoke 1,1,1. With a whole-ball mask (0.8 of the outer radius), the share of body pixels whose brightest channel is under 16 is Ember 41 %, Acid 44 %, Ice 26-30 %, Haze 46-48 %, Poison and Smoke 100 %. That is close to the checker's 44/47/35/43/100/100. By eye the row is near black."
+     },
+     {
+      "id": "issue-4",
+      "verdict": "confirmed",
+      "reason": "The base front goes from RGB 60,56,52 to 89,75,60. In a full-size crop, the black band at the foot is gone and the base reads as frosted acrylic lit from inside. The product question was never raised later. One nuance: the owner has seen new-model Fog Cores, small, in the 15 Dec room previews (W1 and W2, round 5b). They have not seen this studio close-up."
+     },
+     {
+      "id": "issue-5",
+      "verdict": "confirmed",
+      "reason": "With my own band-pass (Gaussian 1.5 px minus 8 px, inside 0.65 r), ball texture goes from live to new: Haze 0.21 to 0.41, Poison 0.30 to 0.45, Dust 0.25 to 0.37, Ice 0.24 to 0.34. All stay below live Ember's 0.83, which is 0.82 in the new Ember. The paper is equal. At site size after grain: Haze 0.53 to 0.63, Dust 0.54 to 0.59, Ember 0.89 in both."
+     },
+     {
+      "id": "issue-6",
+      "verdict": "confirmed",
+      "reason": "Isolated bright pixels (luma more than 25 levels over the median of the 8 neighbours), new against live: 17/27/31/38/43/17/5/19 against 8/10/12/8/9/8/8/10. All fall on the ball or lip; none are on the paper. At full size the lip line is 1-2 px: yellow-green in Poison, pale peach-mauve in Haze."
+     },
+     {
+      "id": "issue-7",
+      "verdict": "confirmed",
+      "reason": "Re-saving the live Ember master with PIL optimize=True gives 3,268,882 to 2,221,582 bytes, pixel-identical, and drops all tags (live has cycles samples 256 and RenderTime). The new file is 2,224,127 bytes with no tags. run.sh's fit() always re-saves, while mix.sh re-saves only over 5 MB. Small point: LOG.txt does not record the sample count; run.sh does (256)."
+     },
+     {
+      "id": "issue-8",
+      "verdict": "partly",
+      "reason": "Confirmed: site_v2 reads the Core masters from LAMP_FINAL in its own tree, and LAMP_GIT pins only the bar-fix frames. Re-running lamp_crops myself moves the box from (103,380,1488,1765) to (104,383,1486,1765), and the ground stays #221F1F. Missed: tree9's home page uses home-ice-wide-2400.webp, made from bar-fix/bar-hero.png. That picture was rendered with LAMPS_ROOT ecb1650c24, before the pours became the code default at 3b180d8c72. It shows lit Acid, Ember and Dust Cores in the 17 Nov pours. After the swap, the home page's Dust and Acid Cores will be the old ones, and the 18:48 message told the owner a yes meant redoing 'the bar pictures included'."
+     },
+     {
+      "id": "owner-files",
+      "verdict": "confirmed",
+      "reason": "I located every cell and compared it with a crop of my own verified master. All 32 grid cells match their own file (mean difference 0.31-0.67 levels, level shift at most 0.5), and the best fit at each position is always the expected file, so nothing is swapped. The fog sheet matches the live and new Fog crops at 2x with no level change (0.53-0.54). Labels are plain and right. Sizes: 353 KB, 286 KB, 218 KB. Notes: in 'Light off', Poison and Smoke are nearly identical (fit 0.43 against 0.47); that is honest, but expect a question. The fog sheet is a 2x enlargement and does not say so. No pendant appears, so the 'same off' condition rests on the message text."
+     }
+    ],
+    "ready_holds": true,
+    "overall": "Ready holds: the 19 new Core pictures are right and can go to the owner. I measured on my own downloads (87 files, every blob sha matches GitHub) and the checker's picks, recipe, framing, off-check, post step and sheets all hold up. Lamp_site.py is unchanged from 654afbd7a3 to ee39690c8d (all 97 changed files are under renders/2026-12-23/). The audit warning lines 283 and 784 match 654afbd7a3. Lit frames sit within 0.03 px of their live masters, with grain correlation 0.87-0.97 at (0,0). All eight tints' Core pours and dyes match the 21 Nov record.\n\nWhat the checker missed, which could embarrass us with the owner:\n\n1. **The front light the owner chose.** On 21 Nov at 23:43 the owner was told that one small front spotlight (LIT-g) shows the base as deep red, 'where the site's picture shows it almost black', and that it 'now goes into every colour's lit Core picture'. On 24 Nov they answered 'New'. These pictures use the site's studio light, so the spot is not in them. The lit bases are as dark as before or darker: Ember's base front is RGB 16,0,0, against 20,0,0 live and 49,2,1 with LIT-g. The message should say in one line that the front light they picked is not in these pictures and can come in a later pass. It should not describe what the picture shows.\n\n2. **The home bar picture.** tree9's home page uses home-ice-wide-2400.webp, which shows lit Dust and Acid Cores in the 17 Nov pours (rendered from lamps ecb1650c24). After the swap they will differ from the product pages, and the owner was told on 21 Nov that a yes meant redoing the bar pictures too.\n\n3. **'Dust is a warmer orange' is wrong.** It went more golden: hue 42.9 to 64.6. Lit, the three re-mixed Cores now sit 7-17 degrees of hue from their lit pendants; live, the gap was 1-5. The owner's condition covered the lamps switched off only.\n\n4. **A faint line across the glow (low).** A thin dark curve runs across the glow at the ball's equator (y about 999): 2-5 levels in the new Haze, Dust, Ice, Poison and Acid. It is already in live Ember at the same strength. It reads like a seam in the glass.\n\n5. **Small errors in the checker's notes.**\n   - The 'Dust stays for now' quote is from 18:48, not 19:08.\n   - The checker's download folder holds 71 files, not 72.\n   - Haze's whole-ball dE00 reads 2.2-2.8 on my measures, not 3.3. It is still 'close'.\n\nStill to do before going live, as the checker listed: change CORE_LM, tell the owner Smoke gives about half the light, and send the Fog base sheet.\n\n**Housekeeping:**\n- I started no servers.\n- My first 'git status' in the clone briefly took the index lock: the .git folder's time changed to 23:03:56, but .git/index stayed at 23:01:09. Nothing else changed: refs, working tree and objects are untouched, and the newest pack is from 22:54.\n- Everything I wrote is in /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/core-skeptic/: tools/ for scripts, dl/gh/ for the verified downloads, work/ for WebPs and my views (not for the owner)."
+   }
+  },
+  "site": {
+   "check": {
+    "ready": true,
+    "summary": "Nothing blocks showing the owner a preview. Three things should change before the site goes live (S1-S3). The rest are optional.\n\n1. Same as the mockup: yes. All 13 pages at 1440x900 and 390x844 have 0 px of difference (26 pairs), every picture loaded and no script errors. I also checked 360x740, 844x390 (a phone held sideways), 1024x768 and dark mode: 15 more pairs, all 0 px. The two CSS lines the lane added after its compare only affect /contact and the 404.\n\n2. /contact and the 404 look like part of the design. They use the design's own header, wash and type, and each has one h1. Focus order is logical with a visible ring at every stop. Contrast is at least 5.68 on /contact and 5.51 on the 404. Nothing is cut off and there is no sideways scroll at any of the four sizes. Every mailto uses CRLF line breaks and the right fields, the same as C7. The new email links are small tap targets (S3).\n\n3. The opening's late ground comes from this machine, not from r50. In 18 real-time captures in light mode at 1440x900, all three sites showed counted pixels around -133 ms:\n   - r50 (36-103 px) and the mockup (10-2634 px) behave the same. Their code is identical except for asset paths. Close-ups show the small counts are slivers along the flying globe's own edge, not ground.\n   - Live shows a real paper-colored ring until about -83 to -100 ms.\n   - With the page clock slowed 4x, r50 is clean from -158 ms and the mockup from -154 ms. Live still shows its ring until -108 ms.\n   A viewer would not see a ring on r50. Live has one today.\n\n4. Fine for visitors and for old links. /#contact now lands on the home's Write to us section: no opening, and the section stays in place after the pictures load, at 1440 and 390. Two side notes are S9 and S11.\n\n5. Heads:\n   - noindex is on all 86 pages.\n   - The page with the empty canonical is the 404, and that is right for a 404. C7 pointed it at /404.\n   - The 11 pages with no description are the redirect stubs (lighting, tropos and mantle .html, and colors/*). vercel.json redirects them before they are ever served, so they need none.\n   - Every og:image and twitter:image file exists, at 1200x630, and shows the right piece and color.\n   - The titles are plain.\n   The lane did not report three head changes: the product descriptions (S2), viewport-fit (S5) and the 404's icons (S4).\n\n6. The light switch passes 16 of 16 runs. Click or tap, Enter, Enter and Space each flip aria-pressed and swap the picture. The button is 148x44 on a laptop and 136x44 on a phone. None of the other 27 pages has a switch.\n\n7. Phones: no sideways scroll on any of the five pages at 360x740, 390x844 or 844x390, and nothing is cut off or overlapping. Tap targets match the mockup's exactly. The only small ones that are new are on /contact (S3).\n\n8. Copy:\n   - 'Pictures are renders. Nothing is built yet.' is on all 35 content pages.\n   - No British spellings.\n   - The specs back every claim except the About's 'recycled materials' line (S1).",
+    "findings": [
+     {
+      "id": "S1",
+      "where": "Home, About EARF paragraph (gate/tree9/spinoffs/barkhorn/site/index.html, section#about). Waits on the owner's sign-off.",
+      "what": "The About says 'I wanted to make something from recycled materials instead of traditional ones like plywood.' No spec says any part is recycled: the cabinets, horns, plinths, shades and balls are cast acrylic, and the lining is plain 'polyester batts'. The owner's own rule of 25 Oct (launch/held-back.md) keeps recycled-content claims off the site until a caster supplies recycled sheet in the eight colors, because an implied claim counts under the FTC Green Guides. The line is the owner's own words from 22 Dec, so it is theirs to keep or change, but they should see the conflict when they sign off. A smaller point: 'Tropos came first: a horn speaker in cast acrylic, tinted all the way through' is not true of Fog, whose spec says water-clear.",
+      "severity": "fix",
+      "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/view/r50-home-1440-part3.jpg ; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/logs/text/index.html.txt ; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/logs/text/tropos__fog.html.txt ; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/logs/held-back-from-git.txt (a copy of git HEAD:spinoffs/barkhorn/launch/held-back.md in /home/user/earmilk-site)",
+      "fix": "Don't rewrite it. Put both points to the owner with the About sign-off and change only what they decide."
+     },
+     {
+      "id": "S2",
+      "where": "The head of all 32 product pages: meta description, og:description and twitter:description.",
+      "what": "C7's descriptions, for example 'A table lamp in translucent orange cast acrylic. In development. Made to order.', were replaced by the mockup's machine-joined ones, for example 'Core: Cordless, with about five hours a charge. Shown in Dust.' and 'Hemisphere: The shade comes off by hand; shades in all eight colors are sold separately. Shown in Ice.' The new ones read oddly (a capital after a colon, before a fragment). A shared product link's preview no longer says the piece is in development, while the matching /s/ share pages still carry C7's text. The lane's list of head changes doesn't mention this.",
+      "severity": "fix",
+      "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/logs/heads-c7-vs-r50.txt ; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/logs/heads-r50.json",
+      "fix": "Restore C7's description for each page in all three tags. This is head only: nothing on screen changes, so the pixel compare still holds."
+     },
+     {
+      "id": "S3",
+      "where": "/contact, the 'Email us about' list (A quote, Trade and dealers, Press), at every width",
+      "what": "Each link is only as big as its words: 61x19, 148x19 and 44x19 px inside 40 px rows, so a tap on the row beside the words does nothing. The design's own lists of links make the whole row the link; the home's 'All four, in Haze' rows are 350x56 on a phone. The links themselves are correct: subjects 'A quote', 'Trade and dealers' and 'Press'; CRLF line breaks; Product, Color, Quantity and Country (Studio or shop first for trade; Publication and Deadline for press). They are the same as C7's.",
+      "severity": "fix",
+      "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/view/c2-tap-compare.png ; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/shots/c2-contact-links-390-boxes.png ; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/logs/tap/tap.json",
+      "fix": "Make each link fill its row, at least 44 px tall: display: block, with the row's padding moved onto the link, as the world-list rows do."
+     },
+     {
+      "id": "S4",
+      "where": "The 404's head",
+      "what": "It has only favicon.svg. C7's 404 also had favicon-32.png and the apple-touch icon, which every other page still has. A browser that can't show SVG favicons shows a blank tab icon on any missing address.",
+      "severity": "nit",
+      "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/logs/heads-c7-vs-r50.txt (the '404 icons' lines)",
+      "fix": "Add the same two icon lines the other pages carry."
+     },
+     {
+      "id": "S5",
+      "where": "The viewport meta on every page",
+      "what": "C7 and live use viewport-fit=cover, and C7's CSS adds safe-area gutters (4 rules). r50 has neither, like the mockup. On an iPhone with a notch held sideways, Safari then insets the page and fills the side strips with the body's dark color, so the orange /contact or the red cover gets dark bands on both sides. Chromium can't show this; it is how iOS Safari treats a page without viewport-fit=cover.",
+      "severity": "nit",
+      "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/logs/heads-c7-vs-r50.txt (the viewport lines)",
+      "fix": "Optional. Bring back viewport-fit=cover together with C7's env(safe-area-inset-left/right) gutters. Both are needed, or text can slip under the notch. Or accept the bands."
+     },
+     {
+      "id": "S6",
+      "where": "The home, and every page, on a first visit over a slow phone line",
+      "what": "No font is preloaded (C7 preloaded Instrument Sans), and every face uses font-display: swap. At 1.6 Mbps and 150 ms latency on a 390x844 phone, the headline 'A world of sound, in color.' paints in a wider fallback serif at 1165 ms and snaps to Instrument Serif at about 1850 ms. The layout barely moves (CLS 0.0025), and on a laptop the opening hides it.",
+      "severity": "nit",
+      "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/view/c9-slowcast-home.png ; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/shots/c9-slowcast-home/frames.json ; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/shots/c9-slow-home-390/slowline.json",
+      "fix": "Preload /fonts/instrument-serif-400-latin.woff2 and the italic in the home's head (as=font, type=font/woff2, crossorigin). Head only."
+     },
+     {
+      "id": "S7",
+      "where": "The home on a phone held sideways (844x390)",
+      "what": "The cover stacks: one screen of text, then the Tropos in Ember render at about 2.7 screens tall, then the bar render at about 3 screens. Nothing is cut off, nothing overlaps and there is no sideways scroll. This is the mockup's layout (0 px difference). C7 had a rule for short, wide screens (761-999 px wide and at most 500 px tall): two columns, with the picture capped to the screen height. The merged design doesn't carry it.",
+      "severity": "nit",
+      "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/view/c7-home-844-top.png ; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/shots/c7/r50-home-844x390.png",
+      "fix": "Optional; show the owner. If they want it, cap the cover picture to the screen height on short, wide screens."
+     },
+     {
+      "id": "S8",
+      "where": "The 404's strip head, and the footer on every page at 360 px",
+      "what": "The 404 shows 'Pictures are renders. Nothing is built yet.' twice, in the strip head and in the footer. The home's strip head says 'Each one opens Tropos in that color.' instead. At 360 px the line wraps and leaves 'yet.' alone on the second line, in the footer of every page (inherited from the mockup) and in the 404's strip head.",
+      "severity": "nit",
+      "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/shots/c2/404-1440x900-full.png ; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/view/c2-phones.png ; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/shots/c2/404-360x740-full.png",
+      "fix": "On the 404, use the home's strip line. Optional: a no-break space between 'built' and 'yet.'."
+     },
+     {
+      "id": "S9",
+      "where": "/contact, and the Contact links on the other pages",
+      "what": "Side note on the /#contact change. Every page's Contact link goes to its own Write to us section, and only the 404's header and footer link to /contact, so the three email templates are effectively hidden. The template bodies also say 'Product:' where the rest of the site says 'piece' ('Which piece, and in which color').",
+      "severity": "nit",
+      "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/logs/heads-r50.json (mailto lists per page) ; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/shots/c2/contact-1440x900-full.png",
+      "fix": "Optional. Decide whether the Write to us sections should offer the three templates, and use 'Piece:' for 'Product:'."
+     },
+     {
+      "id": "S10",
+      "where": "The Tropos strip tiles on the home and the 404, under keyboard focus",
+      "what": "The 2 px dark focus outline shows only along the top and left edges. The next tile and the row below cover the rest, and on dark renders it barely shows. The mockup is the same. Only keyboard users see it.",
+      "severity": "nit",
+      "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/view/c9-focus-strip.png ; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/shots/c2-states/404-1440-focus-ember.png",
+      "fix": "Draw the ring inside the tile (negative outline-offset), or lift the focused tile (position: relative; z-index: 1)."
+     },
+     {
+      "id": "S11",
+      "where": "The home, at the old address /#top",
+      "what": "Side effect of inlining the old-address table ahead of the opening. It turns /#top into / before the opening decides whether to play, so /#top now plays the opening on a laptop. Live never plays the opening when the address has any fragment. Every other old fragment either keeps a fragment or leaves the home, so nothing else changes. Harmless.",
+      "severity": "nit",
+      "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/shots/c4/anchors.json (the #top row at 1440x900: opening true)",
+      "fix": "None needed. Or have the opening read the fragment the address arrived with."
+     }
+    ],
+    "notes": "Base folder for every path below: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-critic/\n\nMethod:\n- Servers: 8832 r50, 8833 the mockup's site/, 8834 live. All three are stopped by PID (15898, 15899, 15900). The coordinator's server on 8830 (PID 620) was not touched.\n- The mockup's site/ has no vercel.json, which serve.py needs, so I served it with tools/serve_any.py. It is a copy of serve.py whose only change is to use an empty config when vercel.json is missing.\n- Nothing was written outside this folder. No git, branch or remote was changed, and no GitHub download was needed.\n\nEvidence by check:\n- 1, mockup compare: logs/c1-result.json (26 pairs), logs/c7-result.json (9 pairs at 360, 844x390 and 1024), logs/c9dark-result.json (6 pairs in dark mode). Shots are in shots/c1, shots/c7 and shots/c9-dark. No difference to show.\n- 2, /contact and 404: shots/c2/*-full.png, view/c2-phones.png, view/c2-menu.png, view/c2-focus.png, logs/a11y-c2/a11y.json.\n- 3, opening: view/ring-day-all.png and logs/ring-day-all.json (18 real-time runs); view/ringzoom-r50.png and view/ringzoom-mock-live.png (4x close-ups, counted pixels in cyan); view/ring-day-slow4.png and logs/ring-day-slow4.json (clock slowed 4x). The capture and measure tools are copies of the merge's cast.js and ring.py. Frames are kept for runs 1-3 and the slowed runs; runs 4-6 keep cast.json only.\n- 4, /#contact: shots/c4/anchors.json and view/c4-contact.png.\n- 5, heads: logs/heads-r50.json and logs/heads-c7-vs-r50.txt.\n- 6, light switch: shots/c6/switch.json and view/c6-switch-sheet.png.\n- 7, phones: logs/tap/tap.json, plus view/c7-*.png.\n\nLane claims checked beyond the list:\n- Opening pace is 29.56-29.94 fps in my captures, with no backward steps and 0 handover disagreements (tools/anim.py). The landing is also clean at 1512x982 and 1280x800 with the clock slowed.\n- The lane's '43 px at -133 ms, 13 px at -117 ms' pattern shows up on the mockup too. The close-ups put it on the globe's own edge, which matches a capture-timing mismatch on this machine rather than ground.\n- The ?v= values are the sha1 of the current site.css and site.js, and all 35 pages use the same pair.\n- The 4 !important rules are the mockup's own.\n- A laptop visit (home, then Meet Tropos, then a color chip, then a nav link, then the logo) keeps the header globe turning in the right ink, does not replay the opening and has no failed request. Hovering the brand and links on 8 pages, including a nested 404, also has no failed request.\n- The /s/ share pages, redirect stubs, robots.txt, vercel.json, favicons and every C7 picture are byte-identical to C7. The only new pictures are the eight unlit WebPs.\n\nKnown open items, not counted as findings:\n- Every contact path on the site is hello@earf.world, which depends on the email forwarder (no MX on earf.world, already on the coordinator's open list).\n- The Core pictures and cards are still the old mix, pending the planned swap."
+   },
+   "verify": {
+    "verdicts": [
+     {
+      "id": "S1",
+      "verdict": "confirmed",
+      "reason": "Holds. The About in gate/tree9/.../index.html (line 219) has the 'recycled materials' line, and 'recycled' appears on no other page. git HEAD:spinoffs/barkhorn/launch/held-back.md quotes the owner's 2026-10-25 rule and the FTC Green Guides note. tropos/fog lists its acrylic as 'Water-clear' and its cabinet as 'clear', so 'tinted all the way through' is not true of Fog. One addition the critic left out: the record (coordinator/approved-renders.md, 22 Dec 18:19) shows the coordinator kept 'recycled' on purpose 'as the aim', for the owner to confirm on the preview. So this is a point to raise when the owner signs off, not a slip by the lane."
+     },
+     {
+      "id": "S2",
+      "verdict": "confirmed",
+      "reason": "Holds. All 32 product pages changed in all three tags, and the three tags match each other. None of the 32 still says 'In development', and all 32 follow the 'Name: Capital\u2026' pattern. The mockup has the same text. All 40 /s/ share pages still carry C7's 'In development. Made to order.' text. The lane's commit message says 'C7's share cards in every head', but the descriptions are not C7's. Evidence: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/logs/heads-r50.json, heads-c7.json, heads-mock.json."
+     },
+     {
+      "id": "S3",
+      "verdict": "confirmed",
+      "reason": "Holds exactly. At 390, 360 and 1440 the three links are inline boxes of 61x19, 148x19 and 44x19 px, inside 40 px rows that are 350, 320 and 318 px wide. A tap 10 px from the right end of a row lands on the li, not the link. The home's world-list rows are flex, 350x56 at 390. The bodies use %0D%0A line breaks with the fields as stated. Evidence: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/logs/measure/measure.json; shot /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/shots/first/r50-contact-390-full.png"
+     },
+     {
+      "id": "S4",
+      "verdict": "confirmed",
+      "reason": "Holds as a nit. The r50 404 head has only favicon.svg; C7's also had favicon-32.png and apple-touch-icon. Two qualifiers. First, live's 404 also has only the SVG, so nothing changes from what is live today. Second, 'every other page' is true of the 34 other content pages but not of the 40 /s/ share pages, which carry only the SVG, as they did in C7."
+     },
+     {
+      "id": "S5",
+      "verdict": "partly",
+      "reason": "The code facts hold. No r50 page has viewport-fit=cover (75 pages have the plain tag and the 11 stubs have none). C7 had it on its 35 content pages and live has it on 45. C7's site.css had 4 env(safe-area-*) rules (lines 37, 77, 195, 290) and r50's has none. r50's body background is var(--night), which is dark. What I could not reproduce is the dark bands on a notched iPhone held sideways: Chromium cannot show iOS Safari's safe-area inset. That part fits how WebKit is documented to fill the insets, but nothing here can show it."
+     },
+     {
+      "id": "S6",
+      "verdict": "confirmed",
+      "reason": "Holds. Test: 390x844, 1.6 Mbps, 150 ms, cache off. First paint was at 1124 ms and FCP at 1176 ms, with the headline in a wider fallback serif. Instrument Serif regular arrived at 1835 ms: the 1857 ms frame shows the upright lines swapped while 'in color.' is still the fallback. The italic arrived at 2008 ms. The h1 box stayed 352x187 throughout. The home's head preloads only the hero picture; C7 preloaded Instrument Sans. Shot: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/view/s6-slowline-home-390.png"
+     },
+     {
+      "id": "S7",
+      "verdict": "partly",
+      "reason": "The layout claim holds. The cover stacks, the mockup has the same geometry, and C7's (min-width:761px) and (max-width:999px) and (max-height:500px) rule is gone; r50's only short-screen rule is (min-width:901px) and (max-height:619.98px). The sizes are wrong, though. At 844x390 the Tropos in Ember picture is 844 px tall, about 2.2 screens, not 2.7. The bar picture is 1055 px, about 2.7 screens (2.9 with its caption). At 932x430, the size of the largest iPhones, the cover is in two columns and the problem does not occur. Shot: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/shots/sideways/r50-home-844x390-full.png"
+     },
+     {
+      "id": "S8",
+      "verdict": "confirmed",
+      "reason": "Holds, and it covers more widths than stated. The 404 has the renders line in both its strip head and its footer. 'yet.' sits alone on its own line at 360 px and also at 375 px (iPhone SE, mini and 8), in the footer of every page and in the 404's strip head. From 390 up it fits on one line. The mockup is the same (0 px difference at 375). Shots: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/shots/footer/footer-375.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/view/nf360-part0.jpg"
+     },
+     {
+      "id": "S9",
+      "verdict": "confirmed",
+      "reason": "Holds. On 34 pages the Contact link points to that page's own #contact section. Only 404.html links to /contact, in its header and footer. Two of the three templates (A quote, and Trade and dealers) use 'Product:', while the page itself says 'Which piece, and in which color'."
+     },
+     {
+      "id": "S10",
+      "verdict": "confirmed",
+      "reason": "Holds. With keyboard focus on the Dust tile at 1440 (focus-visible matches; 2 px rgb(28,26,24) outline, offset 3px, position static), the ring shows only on the top and left. The right edge sits under the next tile and the bottom under the row below. A tile in the bottom row (Fog) also shows its bottom edge. The mockup is identical. Shot: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/view/s10-focus-1440.png"
+     },
+     {
+      "id": "S11",
+      "verdict": "confirmed",
+      "reason": "Holds. In a fresh session at 1440x900, r50's /#top gets the html classes 'opening intro' and the address becomes /, so the opening plays. Live's /#top shows no opening, and neither does the mockup's. #contact and #about show no opening on any of the three. Evidence: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/logs/measure/measure.json (the S11 rows)"
+     },
+     {
+      "id": "NEW-1",
+      "verdict": "confirmed",
+      "reason": "The phone menu stays open after Contact. At 390, tapping Menu and then Contact on the home or a product page scrolls down to Write to us, but the menu stays open (details open=true). Scroll back up and the menu panel still covers the headline. Only the Menu button closes it: no script handles the menu, so a tap outside or Escape does nothing. The mockup does the same. Live's menu closes (aria-expanded=false) and opens /contact, so this behaves worse than live does today. Shot: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/shots/interact/r50-menu-after-contact-back-top.png (live for comparison: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/shots/interact/live-menu-after-contact-back-top.png)."
+     },
+     {
+      "id": "NEW-2",
+      "verdict": "confirmed",
+      "reason": "The footer menu leaves 'Contact' alone on a second line from 360 to 414 px wide (every iPhone width except 430), on every page. At 320 it splits three and two, and from 430 up it fits on one line. The mockup is the same, and /contact is short enough that the footer shows almost at once. Shot: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/shots/footer/footer-375.png (it also shows the lone 'yet.' from S8)."
+     }
+    ],
+    "ready_holds": true,
+    "overall": "I confirmed S1-S4, S6 and S8-S11. S5 and S7 are partly right: S5's iOS bands can't be shown in Chromium, and S7's picture heights are off (2.2 and 2.7 screens, not 2.7 and 3). 'Ready' for a preview holds.\n\nWhat I checked:\n- **Mockup match:** 18 more r50-vs-mockup pairs are 0 px (home and five product pages at 1440, 390 and 375), with no script errors or missing pictures.\n- **Phones:** no sideways scroll or text off-screen at 320, 360 and 375 on 7 pages.\n- **Light switch:** click, tap, Enter and Space each flip it on all 8 Hemisphere pages, and it is 148x44 and 136x44 as stated.\n- **Old anchors:** they land on their sections, stay put after 3.5 s and play no opening.\n- **Contrast:** 5.68 on /contact and 5.51 on the 404, as claimed.\n- **Share images:** all 33 exist at 1200x630, and the 32 product images show the right piece and color.\n- **Copy:** 35 of 35 content pages carry 'Pictures are renders. Nothing is built yet.', and no British spellings show on screen.\n- **Opening:** I ran 4 real-time captures of r50 and 2 of the mockup. None had any new ground-colored pixels around the header globe from 230 ms before the landing to the landing. A faint fading disc shows only near -170 ms, as the code fades the ground between 300 and 150 ms before the landing. Live shows a paper-colored bulge until about -100 ms (294 px at -100 ms). So the critic's conclusion holds, and my stricter measure found nothing at all on r50.\n\nTwo new nits, both also in the mockup:\n- **NEW-1:** the phone menu stays open after Contact. Live's closes.\n- **NEW-2:** 'Contact' sits alone on its own line in the footer menu from 360 to 414 px.\n\nS8 also reaches 375 px, not just 360.\n\nHousekeeping: my servers on 8835-8837 (PIDs 453, 454 and 455, plus a short second run of live as 14652) are stopped by PID. The coordinator's 8830 server (PID 620) was not touched. Git was read only. Nothing was written outside /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/. The mockup needed a copy of serve.py that runs without vercel.json: tools/serve_mock.py, whose only change is that one line.\n\nKey evidence:\n- Mockup compare: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/shots/cmp/_cmp.json\n- Opening: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/view/ring2-r50-live-close.png and /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/view/ring2-all.json\n- Measurements: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/logs/measure/measure.json\n- Heads: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e82/site-skeptic/logs/heads-r50.json"
+   }
+  }
+ }
+}
