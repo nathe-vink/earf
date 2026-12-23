@@ -2738,8 +2738,10 @@ def rc_finish(web):
     site_fix.finish_12(web)
     site_fix.finish_13(web)
     site_fix.finish_14(web)
-    import site_next                    # C7 (the coordinator 22 Dec, the owner's 'Go for it'): every page rebuilt from one product list
+    import site_next, site_merge        # C7 (the coordinator 22 Dec, the owner's 'Go for it'): every page rebuilt from one product list
+    first = site_merge.first_frame(web)  # live's opening still, read before C7 replaces live's home page
     site_next.build(web)
+    site_merge.build(web, first)        # the merged design (the owner, 23 Dec), over C7's pages, from C7's copy
 
 
 BANNED_RC = r'seven colors|Ember to Fog|Smoke as current|still to come|on hold|polished black' if EIGHT else r'eight colors|to Smoke|Smoke as current'
