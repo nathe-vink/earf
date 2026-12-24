@@ -858,10 +858,10 @@ def lqip_of(src, w=12, h=15):
     return 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 
-# (M7c) the alt text's ink when the first picture fails: drawn over --ground and the blur, not the wash, so it takes the
-# site's night ink or its white, whichever keeps the higher least contrast against the ground and the blur's cells in the
-# top half of the box (where the browser draws the broken-picture mark and the alt text)
-INKS = ('#121114', '#F6F5F2')      # the night ground's ink (--night) and the one-ink white (--white)
+# (M7c) the alt text's ink when the first picture fails: drawn over the blur (on --ground), not the wash, so it takes
+# the site's night ink or white, whichever has the higher contrast against the blur's top third, where the browser draws
+# the broken-picture mark and the alt text's lines (its median cell: the lines run across many cells)
+INKS = ('#121114', '#FFFFFF')      # the night ground (--night) and white (#fff, the stylesheet's own)
 
 
 def _cr(a, b):
@@ -877,9 +877,9 @@ def ground_ink(ground, lqip):
     import io, base64
     rgb = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
     cells = np.asarray(Image.open(io.BytesIO(base64.b64decode(lqip.split(',', 1)[1]))).convert('RGB'))
-    behind = [rgb(ground)] + [list(px) for px in cells[:cells.shape[0] // 2].reshape(-1, 3)]
-    best = max(INKS, key=lambda ink: min(_cr(rgb(ink), c) for c in behind))
-    INK_LOG.append((ground, best, round(min(_cr(rgb(best), c) for c in behind), 2)))
+    behind = np.median(cells[:cells.shape[0] // 3].reshape(-1, 3), 0)
+    best = max(INKS, key=lambda ink: _cr(rgb(ink), behind))
+    INK_LOG.append((ground, best, round(_cr(rgb(best), behind), 2)))
     return best
 
 
