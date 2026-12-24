@@ -382,10 +382,12 @@ def rc_url(f):
     return (RA if f in ADDED else R) + f
 
 
-def fig(src, alt_text, cap=None, cls='', w=None, h=None, lazy=True, ar=None, pos=None, pos_m=None, ar_m=None, srcset=None, sizes=None, sw=None):
+def fig(src, alt_text, cap=None, cls='', w=None, h=None, lazy=True, ar=None, pos=None, pos_m=None, ar_m=None, srcset=None, sizes=None, sw=None, extra=None):
     a = f' width="{w}" height="{h}"' if w else ''
     ld = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
     st = ';'.join(f'{k}:{v}' for k, v in (('--ar', ar), ('--pos', pos), ('--pos-m', pos_m), ('--ar-m', ar_m)) if v)
+    if extra:      # (M7) appended custom properties (the first picture's ground and blur)
+        st = f'{st};{extra}' if st else extra
     st = f' style="{st}"' if st else ''
     ss = f' srcset="{srcset}" sizes="{sizes}"' if srcset else ''
     fn = f'<figcaption class="fn">{cap}</figcaption>' if cap else ''
@@ -529,16 +531,19 @@ HAB_POS = {'red': '50% 60%', 'orange': '50% 52%', 'amber': '50% 55%', 'green': '
            'violet': '50% 62%', 'ice': '50% 72%', 'black': '50% 60%'}
 
 
-def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/'):
+def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/', wash=None):
     """pre_head goes in <head> before the stylesheet (the opening's choice and its rules); pre_body first in <body>,
     before the skip link (the opening's ground, its globe and their clock), in live's order."""
     desc = CFG['desc'](path, desc)                  # (M2) a product page's share text is C7's
+    # (M7) a product page's own wash on the canvas from the first bytes, and its first paint held until the opener is parsed
+    cv = (f'\n<style>html{{background:#121114 linear-gradient({wash},{wash}) 0 0/100% 100vh no-repeat}}</style>'
+          '\n<link rel="expect" href="#about-h" blocking="render">') if wash else ''
     nx = '\n' + CFG['head'](path, title, desc)          # noindex, the icons, the canonical address, the share card
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">{nx}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">{cv}{nx}
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {pre_head}<link rel="stylesheet" href="{CSS_HREF}">
@@ -818,6 +823,41 @@ def family(prod, d):
     return '\n    '.join(out)
 
 
+# (M7) THE COLOR SWITCH WITHOUT A FLASH (the coordinator's flash-fix-2026-12-24, mkfix-reference.py): the first picture's
+# own ground and a 12 x 15 px blur of it, under the picture while it comes in, computed from the very file the page shows
+def _lin(c):
+    c = c / 255.0
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def _srgb(l):
+    l = np.clip(l, 0, 1)
+    return np.where(l <= 0.0031308, l * 12.92, 1.055 * l ** (1 / 2.4) - 0.055) * 255
+
+
+def _hexc(v):
+    return '#%02X%02X%02X' % tuple(int(round(x)) for x in v)
+
+
+def ground_of(product, src):
+    im = np.asarray(Image.open(rc_file(src)).convert('RGB')).astype(float)
+    if product == 'tropos':                       # a scene: its average, in light
+        return _hexc(_srgb(_lin(im).reshape(-1, 3).mean(0)))
+    b = np.concatenate([im[:12].reshape(-1, 3), im[-12:].reshape(-1, 3), im[:, :12].reshape(-1, 3), im[:, -12:].reshape(-1, 3)])
+    return _hexc(np.median(b, 0))                 # a studio render: its backdrop
+
+
+def lqip_of(src, w=12, h=15):
+    import io, base64
+    arr = _lin(np.asarray(Image.open(rc_file(src)).convert('RGB')).astype(float))     # averaged in light, then back
+    H, W = arr.shape[:2]
+    bh, bw = H // h, W // w
+    blocks = arr[:bh * h, :bw * w].reshape(h, bh, w, bw, 3).mean((1, 3))
+    buf = io.BytesIO()
+    Image.fromarray(np.uint8(np.round(_srgb(blocks))), 'RGB').save(buf, 'WEBP', quality=70, method=6)
+    return 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
+
+
 HERO = {  # the first picture: file, alt, desktop and phone focal points
     'tropos': lambda d: (f'{d["key"]}-habitat.webp', alt(f'{d["key"]}-habitat.webp', f'Tropos in {d["name"]}'), '50% 60%', HAB_POS[d['key']]),
     'mantle': lambda d: (f'mantle-{d["c"]}-house.webp', f'Mantle in {d["name"]}, its cover off.', '50% 50%', '50% 70%'),
@@ -872,7 +912,7 @@ def product(prod, d):
     </div>
     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
   </div>
-  {fig(src, a, hero_cap, cls='op-fig t-wash', w=1200, h=1500, lazy=False, pos=pos, pos_m=pos_m, sw=src in SWITCH)}
+  {fig(src, a, hero_cap, cls='op-fig t-wash', w=1200, h=1500, lazy=False, pos=pos, pos_m=pos_m, sw=src in SWITCH, extra=f'--ground:{ground_of(prod, src)};--lqip:url({lqip_of(src)})')}
 </section>
 
 <section class="p-about t-wash" data-c="{c}" aria-labelledby="about-h">
@@ -907,7 +947,7 @@ def product(prod, d):
 </main>
 {footer(c)}'''
     return page(f'{NAME[prod]} in {n} · EARF', f'{NAME[prod]}: {html.unescape(re.sub("<[^>]+>", "", cp["line"]))} Shown in {n}.', body, f'product {prod} chips-swatches',
-                head=header(c, NAME[prod], c, cls='over-opener'), path=U(prod, c))
+                head=header(c, NAME[prod], c, cls='over-opener'), path=U(prod, c), wash=d['wash'])
 
 
 # ---------------------------------------------------------------- CONTACT and 404 (C7 has them, the mockup did not):
@@ -989,6 +1029,7 @@ def build_site(dest):
     # the picker's rules (chips.css), after the rest, as e78/b-chips --chips 3 built them
     css += '\n' + open(os.path.join(HERE, 'chips.css'), encoding='utf-8').read()
     css += open(os.path.join(HERE, 'm2.css'), encoding='utf-8').read()      # batch M2
+    css += open(os.path.join(HERE, 'm7.css'), encoding='utf-8').read()      # batch M7, last
     # the contact page's heading sits in its section label, as the home's "Write to us" does: the same reset
     css += '\n.sec-label h1 { font: inherit; letter-spacing: inherit; text-transform: inherit; }\n'
     # their header stands above the page instead of over a picture: the side margins of the header over a picture
