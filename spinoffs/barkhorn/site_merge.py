@@ -13,6 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MERGE = os.path.join(HERE, 'merge')
 # the lamps lane's unlit masters (23 Dec, Ember 1cca3a5c9e to Smoke 0b50fd736d): one commit that holds all eight
 UNLIT_GIT = ('0b50fd736d0a55eb2f8e8c9c7b1e5168c91ef004', 'renders/2026-12-23/barkhorn/lamp-site/unlit/hemisphere-{t}-direct-unlit.png')
+# (M3) Core's unlit twins, beside its lit pours (the owner, 24 Dec): the same commit as site_v2.CORE_GIT
+CORE_UNLIT_GIT = ('ee39690c8df1035137911697d6dbb0420c9221b6', 'renders/2026-12-23/barkhorn/lamp-site/core-pours/core-{t}-unlit.png')
 TINTS = ['ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke']
 ORIGIN = 'https://www.earf.world'
 
@@ -25,13 +27,17 @@ def first_frame(web):
     return m.group(1)
 
 
+def sums(f):
+    return dict(reversed(l.split()) for l in open(os.path.join(MERGE, f)) if l.strip())
+
+
 def unlit(add_rc):
     import site_v2, site_fix
     from PIL import Image
-    want = dict(reversed(l.split()) for l in open(os.path.join(MERGE, 'unlit-webps.sha256')) if l.strip())
-    for t in TINTS:
-        name = f'hemisphere-{t}-unlit.webp'
-        im = Image.open(site_v2._git_src(UNLIT_GIT[0], UNLIT_GIT[1].format(t=t))).convert('RGB')
+    want = sums('unlit-webps.sha256') | sums('core-unlit-webps.sha256')
+    for name, (sha, path) in [(f'hemisphere-{t}-unlit.webp', (UNLIT_GIT[0], UNLIT_GIT[1].format(t=t))) for t in TINTS] + \
+                             [(f'core-{t}-unlit.webp', (CORE_UNLIT_GIT[0], CORE_UNLIT_GIT[1].format(t=t))) for t in TINTS]:
+        im = Image.open(site_v2._git_src(sha, path)).convert('RGB')
         im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
         out = os.path.join(add_rc, name)
         site_fix._grain_save(im, out)
@@ -88,8 +94,17 @@ def head_for(site):
     return head
 
 
+def core_swap(site):
+    """(M3) The 50 files made from the Core masters, by the site's own steps, each as recorded."""
+    for name, want in sums('core-swap.sha256').items():
+        got = hashlib.sha256(open(os.path.join(site, 'img', 'rc', name), 'rb').read()).hexdigest()
+        assert got == want, f'site_merge: {name} is {got[:12]}, not the recorded {want[:12]}'
+    return len(sums('core-swap.sha256'))
+
+
 def build(web, first):
     site = os.path.join(web.SITE, '')
+    n_core = core_swap(site)
     tmp = tempfile.mkdtemp(prefix='earf-merge-')
     add_rc = os.path.join(tmp, 'rc', '')
     os.makedirs(add_rc)
@@ -113,4 +128,4 @@ def build(web, first):
     for line in g['SWITCH_LOG']:
         print('site_merge:', line)
     print(f'site_merge: home, {g["COUNT"]} product pages, contact and 404; {len(g["CHECKED"])} captions and figures checked; '
-          f'switches: {len(g["SWITCH_CHECKED"])}')
+          f'switches: {len(g["SWITCH_CHECKED"])}; Core files as recorded: {n_core}')
