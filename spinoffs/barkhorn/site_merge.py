@@ -39,20 +39,40 @@ def unlit(add_rc):
         assert got == want[name], f'site_merge: {name} is {got[:12]}, not the recorded {want[name][:12]}'
 
 
+def c7_page(site, path):
+    f = {'/': 'index.html', '/contact': 'contact.html', '/404': '404.html'}.get(path, path.lstrip('/') + '.html')
+    return f, open(os.path.join(site, f), encoding='utf-8').read()
+
+
+def desc_for(site):
+    """A product page's description is C7's (the one its /s/ share page carries); the others keep the mockup's."""
+    def desc(path, mock):
+        if path.count('/') != 2:
+            return mock
+        f, c7 = c7_page(site, path)
+        m = re.search(r'<meta name="description" content="([^"]*)"', c7)
+        assert m and m.group(1), f'site_merge: C7 {f} has no description'
+        return html.unescape(m.group(1))
+    return desc
+
+
 def head_for(site):
     def head(path, title, desc):
-        f = {'/': 'index.html', '/contact': 'contact.html', '/404': '404.html'}.get(path, path.lstrip('/') + '.html')
-        c7 = open(os.path.join(site, f), encoding='utf-8').read()
+        f, c7 = c7_page(site, path)
         g = lambda pat: (re.search(pat, c7) or [None, ''])[1]
         image, alt = g(r'<meta property="og:image" content="([^"]*)"'), g(r'<meta property="og:image:alt" content="([^"]*)"')
         t, d = html.escape(title, quote=True), html.escape(desc, quote=True)
+        icons = '''<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">'''
+        fonts = '<link rel="preload" href="/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>' + (
+            '\n<link rel="preload" href="/fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>' if path == '/' else '')
         if path == '/404':       # as C7's: no address of its own, no share card
-            return '<meta name="robots" content="noindex, nofollow">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+            return f'<meta name="robots" content="noindex, nofollow">\n{icons}\n{fonts}'
         assert image and alt, f'site_merge: C7 {f} has no share picture'
         return f'''<meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{icons}
+{fonts}
 <link rel="canonical" href="{ORIGIN}{path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EARF">
@@ -75,7 +95,7 @@ def build(web, first):
     os.makedirs(add_rc)
     unlit(add_rc)
     legacy = open(os.path.join(MERGE, 'legacy.js'), encoding='utf-8').read().strip()
-    cfg = dict(site=site, first=first, add_rc=add_rc, data=os.path.join(tmp, 'data.json'), head=head_for(site), legacy=legacy)
+    cfg = dict(site=site, first=first, add_rc=add_rc, data=os.path.join(tmp, 'data.json'), head=head_for(site), desc=desc_for(site), legacy=legacy)
     g = runpy.run_path(os.path.join(MERGE, 'gen.py'), init_globals={'CFG': cfg})
     # the new pictures, now that every pair has passed
     for f in sorted(os.listdir(add_rc)):
