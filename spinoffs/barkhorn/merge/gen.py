@@ -535,9 +535,9 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     """pre_head goes in <head> before the stylesheet (the opening's choice and its rules); pre_body first in <body>,
     before the skip link (the opening's ground, its globe and their clock), in live's order."""
     desc = CFG['desc'](path, desc)                  # (M2) a product page's share text is C7's
-    # (M7) a product page's own wash on the canvas from the first bytes, and its first paint held until the opener is parsed
-    cv = (f'\n<style>html{{background:#121114 linear-gradient({wash},{wash}) 0 0/100% 100vh no-repeat}}</style>'
-          '\n<link rel="expect" href="#about-h" blocking="render">') if wash else ''
+    # (M7) a product page's first paint held until the opener is parsed. (M7b: no html background line: it hid Safari's
+    # top-bar tint and showed a wash band under the footer on a page shorter than the window)
+    cv = '\n<link rel="expect" href="#about-h" blocking="render">' if wash else ''
     nx = '\n' + CFG['head'](path, title, desc)          # noindex, the icons, the canonical address, the share card
     return f'''<!doctype html>
 <html lang="en">
@@ -1010,6 +1010,10 @@ def fill(s):
 def write(dest, name, text):
     text = fill(text)
     assert '{{' not in text, name + ' still has a placeholder'
+    # (M7b) a page that holds its first paint for #about-h must have exactly one, or it would hold until the timeout
+    if 'rel="expect" href="#about-h"' in text:
+        n_ids = text.count('id="about-h"')
+        assert n_ids == 1, f'/{name}: holds its first paint for #about-h but carries id="about-h" {n_ids} times'
     path = os.path.join(dest, name)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w', encoding='utf-8').write(text)
