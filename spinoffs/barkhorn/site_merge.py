@@ -125,6 +125,17 @@ def build(web, first):
     for f in sorted(os.listdir(os.path.join(MERGE, 'fonts'))):
         shutil.copyfile(os.path.join(MERGE, 'fonts', f), os.path.join(site, 'fonts', f))
     shutil.rmtree(tmp)
+    # (M7) /brand/ cached as /img/ is (an hour, then revalidate), so the header globe's sheets come back at once; the file is
+    # json.dump(indent=2) without a final newline (site_next), so a round trip keeps every other byte
+    vp = os.path.join(site, 'vercel.json')
+    raw = open(vp).read()
+    cfg = json.loads(raw)
+    assert json.dumps(cfg, indent=2) == raw, 'site_merge: vercel.json is no longer in json.dump(indent=2) form'
+    hs = cfg['headers']
+    if not any(r.get('source') == '/brand/(.*)' for r in hs):
+        i = next(k for k, r in enumerate(hs) if r.get('source') == '/img/(.*)')
+        hs.insert(i + 1, {'source': '/brand/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=3600, must-revalidate'}]})
+        open(vp, 'w').write(json.dumps(cfg, indent=2))
     for line in g['SWITCH_LOG']:
         print('site_merge:', line)
     print(f'site_merge: home, {g["COUNT"]} product pages, contact and 404; {len(g["CHECKED"])} captions and figures checked; '
