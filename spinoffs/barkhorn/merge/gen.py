@@ -856,7 +856,7 @@ def product(prod, d):
         groups += '<div>' + ''.join(f'<h3>{t}</h3>' + ('<dl>' + ''.join(f'<div class="row"><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows_) + '</dl>' if rows_ else '')
                                     + ''.join(f'<p>{p}</p>' for p in paras) for t, rows_, paras in col) + '</div>'
     if prod in ('hemisphere', 'core'):
-        colors_block = lamps(prod, c) + f'<p class="lamp-note cap">{NAME[prod]}: light out of the {"shade" if prod == "hemisphere" else "ball"}, in each color. Each name opens {NAME[prod]} in that color.</p>'
+        colors_block = lamps(prod, c) + f'<p class="lamp-note cap">{NAME[prod]}: light out of the {"shade" if prod == "hemisphere" else "ball"}, in each color.</p>'
     else:
         colors_block = strip(prod, c) + '<div class="strip-end"></div>'
     body = f'''<main id="main">
