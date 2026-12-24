@@ -666,8 +666,7 @@ def home():
     table = COPY[('hemisphere', 'ember')]['spec']['On the table']
     lamp_note = check('home lamp note', 'Hemisphere: light out of the shade, in each color. On the table: ' + end(lc(table)), COPY[('hemisphere', 'ember')])
 
-    quote = ('&hellip;something that harkened back to the technology I experienced as a kid, like see-through landline phones and Game Boys.')
-    assert html.unescape(quote).lstrip('\u2026') in html.unescape(ABOUT)
+    # (M6) no pull quote: the owner, 24 Dec 08:00, "the overblown quote of my quote is silly since it's readable right next to it"
 
     body = f'''<main id="main">
 <section class="cover" data-c="ember" aria-labelledby="cover-h">
@@ -725,9 +724,8 @@ def home():
   <p class="lamp-note cap">{lamp_note}</p>
 </section>
 
-<section class="about t-wash" data-c="smoke" style="--quote: var(--blk)" id="about" aria-labelledby="about-h">
+<section class="about t-wash" data-c="smoke" id="about" aria-labelledby="about-h">
   <div class="sec-label label"><h2 id="about-h">04 &nbsp;About EARF</h2></div>
-  <blockquote class="pull">{quote}</blockquote>
   <p class="about-text">{ABOUT}</p>
 </section>
 
