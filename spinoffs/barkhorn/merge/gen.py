@@ -570,7 +570,7 @@ def contact(c, mail=None, note=None, lead=None, n=None):
     lead = lead or 'Everything is made to order, so we quote each piece instead of listing prices. Designers, dealers and press: the same address.'
     tell = ''.join(f'<li>{t}</li>' for t in TELL)
     ground = f'data-c="{c}" class="write t-wash"' if c else 'class="write t-paper"'
-    btn = (f'<a class="btn" href="{mailto}">Make first contact</a><p class="cap">{note}</p>') if note else ''
+    btn = f'<a class="btn" href="{mailto}">Make first contact</a>' if note else ''      # (M6) no note beside it: the label says what it does
     return f'''<section {ground} id="contact" aria-labelledby="contact-h">
   <div class="sec-label label" id="write"><h2 id="contact-h">{n} &nbsp;Write to us</h2></div>
   <div class="write-main">
@@ -709,7 +709,7 @@ def home():
   {world('haze', haze_cap)}
   {world('fog', fog_cap, flip=True)}
   <div class="worlds8 t-paper">
-    <div class="strip-head"><p class="label">Tropos, in all eight</p><p class="cap">Each one opens Tropos in that color.</p></div>
+    <div class="strip-head"><p class="label">Tropos, in all eight</p></div>
     {strip('tropos', cls='worlds8')}
   </div>
 </section>
@@ -868,7 +868,7 @@ def product(prod, d):
       <h1 class="op-name" id="name-h">{NAME[prod]}</h1>
       <div class="op-facts"><p class="stand">{cp["line"]}</p><p class="cap">{cp["size"]}</p></div>
       <div class="picker"><p class="row label"><span>Color</span><span>{n}</span></p><nav class="chips" aria-label="Colors">{chips}</nav></div>
-      <div class="ask"><a class="btn" href="{cp["mail"]}">Make first contact</a><p class="cap">{cp["note"]}</p></div>
+      <div class="ask"><a class="btn" href="{cp["mail"]}">Make first contact</a></div>
     </div>
     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
   </div>
@@ -891,7 +891,7 @@ def product(prod, d):
 <section class="p-colors t-pale" data-c="{c}" aria-labelledby="colors-h">
   <div class="head"><p class="sec-label label"><span>03 &nbsp;Eight colors</span><span>Now: {n}</span></p>
   <h2 class="title" id="colors-h">{NAME[prod]} in all eight colors</h2>
-  <p class="stand">All four pieces come in all eight colors, in cast acrylic. Each one opens {NAME[prod]} in that color.</p></div>
+  <p class="stand">All four pieces come in all eight colors, in cast acrylic.</p></div>
   {colors_block}
 </section>
 
@@ -952,7 +952,7 @@ def not_found():
     <p class="stand">That page doesn&rsquo;t exist. Start from the <a href="/">home page</a>, or open Tropos in any color below.</p>
   </div>
   <div class="worlds8 t-paper">
-    <div class="strip-head"><p class="label">Tropos, in all eight</p><p class="cap">Each one opens Tropos in that color.</p></div>
+    <div class="strip-head"><p class="label">Tropos, in all eight</p></div>
     {strip('tropos', cls='worlds8')}
   </div>
 </section>
