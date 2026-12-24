@@ -2,6 +2,7 @@
 // the twin is requested only after the load event; the fade is 0.3 s (0 s under reduced motion); no script errors;
 // pages without a pair show no switch
 const { chromium } = require('playwright'); const base = 'http://127.0.0.1:8821';
+const PR = process.argv[2] || 'hemisphere';
 const C = ['ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke'];
 (async () => { const b = await chromium.launch(); const out = []; let bad = 0;
   const state = p => p.evaluate(() => { const btn = document.querySelector('.fig.sw .light'), fig = btn && btn.closest('.fig'), tw = fig && fig.querySelector('img.sw-alt');
@@ -12,10 +13,10 @@ const C = ['ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke'];
     for (const rm of ['no-preference', 'reduce']) {
       const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: touch, isMobile: touch, reducedMotion: rm });
       for (const c of C) { const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-        await p.goto(`${base}/hemisphere/${c}`, { waitUntil: 'load' }); await p.waitForTimeout(2200);
+        await p.goto(`${base}/${PR}/${c}`, { waitUntil: 'load' }); await p.waitForTimeout(2200);
         const timing = await p.evaluate(() => { const nav = performance.getEntriesByType('navigation')[0]; const tw = performance.getEntriesByType('resource').find(e => /-unlit\.webp/.test(e.name));
           return { loadEnd: nav.loadEventEnd, twinStart: tw ? tw.startTime : null, twin: tw ? tw.name.replace(location.origin, '') : null }; });
-        const r = { w, rm, page: `/hemisphere/${c}`, twin: timing.twin, twinAfterLoad: timing.twinStart !== null && timing.twinStart >= timing.loadEnd, start: await state(p), flips: {} };
+        const r = { w, rm, page: `/${PR}/${c}`, twin: timing.twin, twinAfterLoad: timing.twinStart !== null && timing.twinStart >= timing.loadEnd, start: await state(p), flips: {} };
         const flip = async (how) => { const before = (await state(p)).pressed;
           if (how === 'click') await p.click('.fig.sw .light'); else if (how === 'tap') await p.tap('.fig.sw .light');
           else { await p.focus('.fig.sw .light'); await p.keyboard.press(how); }
@@ -28,7 +29,7 @@ const C = ['ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke'];
       await ctx.close(); } }
   // pages without a pair: no switch
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage(); const none = [];
-  for (const path of ['/', '/contact', '/nope', ...['tropos', 'mantle', 'core'].flatMap(x => C.map(c => `/${x}/${c}`))]) {
+  for (const path of ['/', '/contact', '/nope', ...['tropos', 'mantle'].flatMap(x => C.map(c => `/${x}/${c}`))]) {
     await p.goto(base + path, { waitUntil: 'load' }); const n = await p.evaluate(() => document.querySelectorAll('.light, .fig.sw').length); if (n) none.push(path + ':' + n); }
-  console.log('pages without a pair that show a switch:', JSON.stringify(none), '| pages checked', 3 + 24);
+  console.log('pages without a pair that show a switch:', JSON.stringify(none), '| pages checked', 3 + 16);
   console.log('switch pages failing:', bad, 'of', out.length); await b.close(); })();

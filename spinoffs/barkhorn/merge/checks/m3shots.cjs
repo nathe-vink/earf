@@ -1,0 +1,15 @@
+const { chromium, devices } = require('playwright'); const out = process.argv[2]; require('fs').mkdirSync(out, { recursive: true }); const base = 'http://127.0.0.1:8821';
+const settle = p => p.evaluate(async () => { document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; });
+  await Promise.race([Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))), new Promise(r => setTimeout(r, 8000))]); await document.fonts.ready; });
+(async () => { const b = await chromium.launch();
+  const ctxOf = async o => { const c = await b.newContext(o); await c.addInitScript(() => { try { sessionStorage.setItem('earf-opened', '1'); } catch (e) {} }); return c; };
+  let ctx = await ctxOf({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }); let p = await ctx.newPage();
+  await p.goto(base + '/core/ember'); await settle(p); await p.waitForTimeout(2000); await p.mouse.move(0, 0); await p.screenshot({ path: `${out}/m3-core-ember-lit-1440.png` });
+  await p.click('.fig.sw .light'); await p.waitForTimeout(700); await p.mouse.move(0, 0); await p.screenshot({ path: `${out}/m3-core-ember-off-1440.png` });
+  await p.goto(base + '/tropos/ember'); await settle(p); const kin = await p.$('.kin > a:last-child'); await kin.scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
+  await p.evaluate(() => document.querySelector('.family').scrollIntoView()); await p.waitForTimeout(300); await p.screenshot({ path: `${out}/m3-tropos-ember-family-with-core-1440.png` });
+  await ctx.close();
+  ctx = await ctxOf({ ...devices['iPhone 13'], deviceScaleFactor: 1 }); p = await ctx.newPage();
+  await p.goto(base + '/core/smoke'); await settle(p); await p.waitForTimeout(2000); await p.tap('.fig.sw .light'); await p.waitForTimeout(700); await p.screenshot({ path: `${out}/m3-core-smoke-off-390.png` });
+  await p.goto(base + '/core/fog'); await settle(p); await p.waitForTimeout(1500); await p.screenshot({ path: `${out}/m3-core-fog-390.png` }); await p.screenshot({ path: `${out}/m3-core-fog-390-full.png`, fullPage: true });
+  await ctx.close(); await b.close(); })();
