@@ -648,7 +648,10 @@ details.all[open] summary::after { content: '\2212'; }
 
 /* ---------- the color switch without a flash ---------- */
 .opener { background: var(--wash); }
-.op-fig > img:first-child { background-color: var(--ground, transparent); background-image: var(--lqip, none); background-repeat: no-repeat; background-size: cover; background-position: var(--pos, 50% 50%); color: var(--ground-ink, inherit); }
+.op-fig > img:first-child { background-color: var(--ground, transparent); background-image: var(--lqip, none); background-repeat: no-repeat; background-size: cover; background-position: var(--pos, 50% 50%); color: var(--ground-ink, inherit);
+  /* a failed picture's alt text gets a halo in the page's ground, so its lines stay legible over the light parts of the blur;
+     it paints only when the picture has failed (nothing at rest), and forced colors drop it */
+  text-shadow: 0 -5px 6px var(--ground), 0 5px 6px var(--ground), 0 -5px 6px var(--ground), 0 5px 6px var(--ground), 0 0 6px var(--ground), 0 0 6px var(--ground); }
 @media (max-width: 900px) { .op-fig > img:first-child { background-position: var(--pos-m, var(--pos, 50% 50%)); } }
 /* the light switch under a phone picture (.sw-hang) keeps its slot while site.js has not yet shown it: no shift when it does;
    hidden, it is invisible and out of reach (no dead button without scripts) */
