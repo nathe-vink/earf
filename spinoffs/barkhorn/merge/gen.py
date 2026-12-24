@@ -858,6 +858,39 @@ def lqip_of(src, w=12, h=15):
     return 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 
+# (M7c) the alt text's ink when the first picture fails: drawn over --ground and the blur, not the wash, so it takes the
+# site's night ink or its white, whichever keeps the higher least contrast against the ground and the blur's cells in the
+# top half of the box (where the browser draws the broken-picture mark and the alt text)
+INKS = ('#121114', '#F6F5F2')      # the night ground's ink (--night) and the one-ink white (--white)
+
+
+def _cr(a, b):
+    def lum(c):
+        c = np.asarray(c, float) / 255
+        c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+        return float(0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2])
+    la, lb = lum(a), lum(b)
+    return (max(la, lb) + .05) / (min(la, lb) + .05)
+
+
+def ground_ink(ground, lqip):
+    import io, base64
+    rgb = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+    cells = np.asarray(Image.open(io.BytesIO(base64.b64decode(lqip.split(',', 1)[1]))).convert('RGB'))
+    behind = [rgb(ground)] + [list(px) for px in cells[:cells.shape[0] // 2].reshape(-1, 3)]
+    best = max(INKS, key=lambda ink: min(_cr(rgb(ink), c) for c in behind))
+    INK_LOG.append((ground, best, round(min(_cr(rgb(best), c) for c in behind), 2)))
+    return best
+
+
+INK_LOG = []
+
+
+def first_extra(prod, src):
+    g, l = ground_of(prod, src), lqip_of(src)
+    return f'--ground:{g};--lqip:url({l});--ground-ink:{ground_ink(g, l)}'
+
+
 HERO = {  # the first picture: file, alt, desktop and phone focal points
     'tropos': lambda d: (f'{d["key"]}-habitat.webp', alt(f'{d["key"]}-habitat.webp', f'Tropos in {d["name"]}'), '50% 60%', HAB_POS[d['key']]),
     'mantle': lambda d: (f'mantle-{d["c"]}-house.webp', f'Mantle in {d["name"]}, its cover off.', '50% 50%', '50% 70%'),
@@ -912,7 +945,7 @@ def product(prod, d):
     </div>
     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
   </div>
-  {fig(src, a, hero_cap, cls='op-fig t-wash', w=1200, h=1500, lazy=False, pos=pos, pos_m=pos_m, sw=src in SWITCH, extra=f'--ground:{ground_of(prod, src)};--lqip:url({lqip_of(src)})')}
+  {fig(src, a, hero_cap, cls='op-fig t-wash', w=1200, h=1500, lazy=False, pos=pos, pos_m=pos_m, sw=src in SWITCH, extra=first_extra(prod, src))}
 </section>
 
 <section class="p-about t-wash" data-c="{c}" aria-labelledby="about-h">
