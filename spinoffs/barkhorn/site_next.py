@@ -53,12 +53,12 @@ ABOUT = {
     'core': ['It charges on its dock in two to three hours, and its three cells are replaceable, behind a hatch under the base.',
              'The ball comes off by hand, and the lamp is designed to meet IP44, for terraces and spilled drinks.'],
 }
-# About EARF: the owner's own words (the coordinator 22 Dec 18:19), exactly; 'recycled' is the aim and appears nowhere else
-ABOUT_EARF = ['EARF was born out of my appreciation for speaker design and listening bars. I wanted to make something from '
-              'recycled materials instead of traditional ones like plywood, something that harkened back to the technology I grew '
-              'up with, like see-through landline phones and Game Boys. Tropos came first: a horn speaker in cast acrylic, tinted '
-              'all the way through. The lamps and the turntable followed, to finish the room. Every piece comes in the same eight '
-              'colors and is made to order.']
+# About EARF: the owner's own words, exactly (the owner's changes of 24 Dec 05:40, M5)
+ABOUT_EARF = ['EARF was born out of my appreciation for speaker design and listening bars. I wanted to make something that '
+              'didn&rsquo;t use traditional materials like plywood, something that harkened back to the technology I experienced '
+              'as a kid, like see-through landline phones and Game Boys. Tropos came first: a horn speaker in see-through cast '
+              'acrylic. The lamps and the turntable followed, to finish the room. Every piece comes in the same eight colors and '
+              'is made to order.']
 
 HERO_WIDE_ALT = 'Two Tropos in Acid at a bar, Hemispheres over the counter, Cores and Mantle on it, a wall of records behind'
 HERO_TALL_ALT = 'The EARF bar with a Tropos in Acid in its bay, two Hemispheres in Ember and Acid overhead, Mantle and a Core in Ember on the bar, record shelves behind'

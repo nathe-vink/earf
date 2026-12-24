@@ -133,15 +133,15 @@ _m = re.search(r'Tell us</[^>]+>\s*<ul[^>]*>(.*?)</ul>', CONTACT, re.S)
 TELL = re.findall(r'<li>(.*?)</li>', _m.group(1)) if _m else []
 if not TELL:
     TELL = ['Which piece, and in which color', 'How many', 'The country it&rsquo;s going to', 'For trade: your studio or shop']
-ABOUT = ('EARF was born out of my appreciation for speaker design and listening bars. I wanted to make something from recycled materials instead of '
-         'traditional ones like plywood, something that harkened back to the technology I grew up with, like see-through landline phones and Game Boys. '
-         'Tropos came first: a horn speaker in cast acrylic, tinted all the way through. The lamps and the turntable followed, to finish the room. '
-         'Every piece comes in the same eight colors and is made to order.')
+ABOUT = ('EARF was born out of my appreciation for speaker design and listening bars. I wanted to make something that didn&rsquo;t use traditional '
+         'materials like plywood, something that harkened back to the technology I experienced as a kid, like see-through landline phones and Game Boys. '
+         'Tropos came first: a horn speaker in see-through cast acrylic. The lamps and the turntable followed, to finish the room. '
+         'Every piece comes in the same eight colors and is made to order.')      # (M5) the owner's changes, 24 Dec 05:40
 _index = open(SITE + 'index.html', encoding='utf-8').read()
 HOME_LEAD = re.search(r'<p class="lead">(.*?)</p>', _index, re.S).group(1).strip()
 assert HOME_LEAD, 'the home lead came back empty'
 _home_about = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', open(SITE + 'index.html', encoding='utf-8').read())))
-assert html.unescape(ABOUT) in _home_about.replace('\u2019', "'"), "the owner's About text no longer matches the live home page word for word"
+assert html.unescape(ABOUT).replace('\u2019', "'") in _home_about.replace('\u2019', "'"), "the owner's About text no longer matches the live home page word for word"
 
 # ---------------------------------------------------------------- numbers, and the checks on them
 WORDNUM = {'one': '1', 'two': '2', 'three': '3', 'four': '4', 'five': '5', 'six': '6', 'seven': '7', 'eight': '8',
@@ -666,7 +666,7 @@ def home():
     table = COPY[('hemisphere', 'ember')]['spec']['On the table']
     lamp_note = check('home lamp note', 'Hemisphere: light out of the shade, in each color. On the table: ' + end(lc(table)), COPY[('hemisphere', 'ember')])
 
-    quote = ('&hellip;something that harkened back to the technology I grew up with, like see-through landline phones and Game Boys.')
+    quote = ('&hellip;something that harkened back to the technology I experienced as a kid, like see-through landline phones and Game Boys.')
     assert html.unescape(quote).lstrip('\u2026') in html.unescape(ABOUT)
 
     body = f'''<main id="main">
