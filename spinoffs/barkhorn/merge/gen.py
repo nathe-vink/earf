@@ -538,14 +538,25 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # (M7) a product page's first paint held until the opener is parsed. (M7b: no html background line: it hid Safari's
     # top-bar tint and showed a wash band under the footer on a page shorter than the window)
     cv = '\n<link rel="expect" href="#about-h" blocking="render">' if wash else ''
-    # (M8) the short fade between two colors of one piece (the owner, 24 Dec 20:27): only the product pages opt in to a
-    # cross-document view transition (never under reduced motion), and before the first render each decides whether to keep
-    # it: only from another color of the same piece (where it came from: the navigation's own entry, else the referrer)
+    # (M8, M8b) the short fade between two colors of one piece (the owner, 24 Dec 20:27): only the product pages opt in to a
+    # cross-document view transition (never under reduced motion). It runs only when a colour chip is activated and leads to
+    # another colour of the same piece; then the old page is scrolled to the top before its snapshot, so the two layouts line
+    # up. Everything else, back and forward included, is the plain switch and the old page does not move. Decided before the
+    # first render (the head), on both sides: pageswap on the old page, pagereveal on the new one
     if wash:
         cv += ('\n<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>'
-               '\n<script>addEventListener("pagereveal",function(e){var t=e.viewTransition;if(!t)return;var f="";'
-               'try{f=new URL(navigation.activation.from.url).pathname}catch(x){try{f=new URL(document.referrer).pathname}catch(y){}}'
-               'var a=f.split("/"),b=location.pathname.split("/");if(a.length!==3||a[1]!==b[1]||f===location.pathname)t.skipTransition()})</script>')
+               '\n<script>(function(){var c=null,bf=0,P=location.pathname;'
+               'function same(f,to){var a=(f||"").split("/"),b=(to||"").split("/");return a.length===3&&b.length===3&&a[1]===b[1]&&f!==to}'
+               'document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;'
+               'c=a&&a.closest("nav.chips")?{t:Date.now(),h:a.pathname}:null},true);'
+               'addEventListener("pageshow",function(e){if(e.persisted){bf=1;c=null}});'
+               'addEventListener("pageswap",function(e){var t=e.viewTransition;if(!t)return;var k=c;c=null;var A=e.activation,to=k&&k.h;'
+               'try{if(A&&A.navigationType==="traverse")k=null;else if(A&&A.entry&&A.entry.url)to=new URL(A.entry.url).pathname}catch(x){}'
+               'if(!k||Date.now()-k.t>1e4||to!==k.h||!same(P,to)){t.skipTransition();return}if(scrollY>0)scrollTo(0,0)});'
+               'addEventListener("pagereveal",function(e){var t=e.viewTransition;if(!t)return;var f="",tr=bf;'
+               'try{var N=navigation.activation;if(N.navigationType==="traverse")tr=1;f=new URL(N.from.url).pathname}catch(x){try{f=new URL(document.referrer).pathname}catch(y){}}'
+               'try{if((performance.getEntriesByType("navigation")[0]||{}).type==="back_forward")tr=1}catch(z){}'
+               'if(tr||!same(f,P))t.skipTransition()})})()</script>')
     nx = '\n' + CFG['head'](path, title, desc)          # noindex, the icons, the canonical address, the share card
     return f'''<!doctype html>
 <html lang="en">
