@@ -646,5 +646,13 @@ details.all[open] summary::after { content: '\2212'; }
 .about-text { grid-column: 1 / -1; max-width: 30em; padding-top: 0; font: 400 clamp(19px, 1.55vw, 23px)/1.36 var(--sans); }
 @media (max-width: 900px) { .about-text { margin-top: 0; font-size: 18px; line-height: 1.6; } }      /* phones keep today's type: lines there run under 40 characters */
 
+/* ---------- the color switch without a flash ---------- */
+.opener { background: var(--wash); }
+.op-fig > img:first-child { background-color: var(--ground, transparent); background-image: var(--lqip, none); background-repeat: no-repeat; background-size: cover; background-position: var(--pos, 50% 50%); }
+@media (max-width: 900px) { .op-fig > img:first-child { background-position: var(--pos-m, var(--pos, 50% 50%)); } }
+/* the light switch under a phone picture (.sw-hang) keeps its slot while site.js has not yet shown it: no shift when it does;
+   hidden, it is invisible and out of reach (no dead button without scripts) */
+@media (max-width: 900px) { .fig.sw-hang > .light[hidden] { display: inline-flex; visibility: hidden; } }
+
 .sec-label h1 { font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .top.in-flow { padding: 0 var(--m); }
