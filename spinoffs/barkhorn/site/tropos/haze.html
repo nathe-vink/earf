@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="expect" href="#about-h" blocking="render">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>addEventListener("pagereveal",function(e){var t=e.viewTransition;if(!t)return;var f="";try{f=new URL(navigation.activation.from.url).pathname}catch(x){try{f=new URL(document.referrer).pathname}catch(y){}}var a=f.split("/"),b=location.pathname.split("/");if(a.length!==3||a[1]!==b[1]||f===location.pathname)t.skipTransition()})</script>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -23,7 +25,7 @@
 <meta name="twitter:image" content="https://www.earf.world/img/rc/og-violet.jpg">
 <title>Tropos in Haze · EARF</title>
 <meta name="description" content="A powered horn speaker in translucent violet cast acrylic. In development. Made to order.">
-<link rel="stylesheet" href="/assets/site.css?v=3178a7ed48">
+<link rel="stylesheet" href="/assets/site.css?v=8794d3aaff">
 <script src="/assets/site.js?v=28ba393bcf" defer></script>
 </head>
 <body class="product tropos chips-swatches">

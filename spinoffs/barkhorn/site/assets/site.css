@@ -654,5 +654,10 @@ details.all[open] summary::after { content: '\2212'; }
    hidden, it is invisible and out of reach (no dead button without scripts) */
 @media (max-width: 900px) { .fig.sw-hang > .light[hidden] { display: inline-flex; visibility: hidden; } }
 
+/* ---------- the short fade between two colors of one piece (the product pages opt in, in their heads) ---------- */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: vt-in 200ms ease both; mix-blend-mode: normal; }
+@keyframes vt-in { from { opacity: 0; } }
+
 .sec-label h1 { font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .top.in-flow { padding: 0 var(--m); }
