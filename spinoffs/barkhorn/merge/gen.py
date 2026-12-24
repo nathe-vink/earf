@@ -538,6 +538,14 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # (M7) a product page's first paint held until the opener is parsed. (M7b: no html background line: it hid Safari's
     # top-bar tint and showed a wash band under the footer on a page shorter than the window)
     cv = '\n<link rel="expect" href="#about-h" blocking="render">' if wash else ''
+    # (M8) the short fade between two colors of one piece (the owner, 24 Dec 20:27): only the product pages opt in to a
+    # cross-document view transition (never under reduced motion), and before the first render each decides whether to keep
+    # it: only from another color of the same piece (where it came from: the navigation's own entry, else the referrer)
+    if wash:
+        cv += ('\n<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>'
+               '\n<script>addEventListener("pagereveal",function(e){var t=e.viewTransition;if(!t)return;var f="";'
+               'try{f=new URL(navigation.activation.from.url).pathname}catch(x){try{f=new URL(document.referrer).pathname}catch(y){}}'
+               'var a=f.split("/"),b=location.pathname.split("/");if(a.length!==3||a[1]!==b[1]||f===location.pathname)t.skipTransition()})</script>')
     nx = '\n' + CFG['head'](path, title, desc)          # noindex, the icons, the canonical address, the share card
     return f'''<!doctype html>
 <html lang="en">
@@ -1067,6 +1075,7 @@ def build_site(dest):
     css += '\n' + open(os.path.join(HERE, 'chips.css'), encoding='utf-8').read()
     css += open(os.path.join(HERE, 'm2.css'), encoding='utf-8').read()      # batch M2
     css += open(os.path.join(HERE, 'm7.css'), encoding='utf-8').read()      # batch M7, last
+    css += open(os.path.join(HERE, 'm8.css'), encoding='utf-8').read()      # batch M8: the fade
     # the contact page's heading sits in its section label, as the home's "Write to us" does: the same reset
     css += '\n.sec-label h1 { font: inherit; letter-spacing: inherit; text-transform: inherit; }\n'
     # their header stands above the page instead of over a picture: the side margins of the header over a picture
