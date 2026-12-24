@@ -1,0 +1,268 @@
+{
+ "run": "wf_039ee32f-7e1 (resumed as task w8ckvxgqw)",
+ "trees": {
+  "OLD/live M6": "d277367e80",
+  "M7": "24267c0429",
+  "M7b": "41da022143"
+ },
+ "rest": {
+  "name": "M7 rest and behavior",
+  "verdict": "pass",
+  "summary": "M7 (tree15, 24267c0429) passes against M6 (tree14, d277367e80) on all six items.\n(1) Identical at rest: all 86 HTML routes at 1440x900, 390x844 (mobile, touch), 768x1024 and 2560x1440, DSF 1. That is 344 OLD/NEW full-page pairs, all byte-identical on the first try, so 0 pages with any pixel difference and a largest differing-pixel count of 0 at every size. Four extra sizes (360x780, 844x390, 1280x600, 1024x768; 35 distinct pages) also differ by 0. The header globe never moved: earf-opened=1 was set before any page script and earf-turn never was, so no mask was needed.\n(2) The home opening plays the same. At every 100 ms mark from 0 to 7 s, the closest OLD/NEW pair falls inside same-tree run-to-run noise. Aligned on each run's own flight start, the closest pair is 0.0% at every mark. The intro theme-color (#100F12, dark mode) is added at 14-17 ms and removed at the end (2299-2330 ms) in all 6 dark runs. On the 390 phone the opening does not play in either tree.\n(3) The light switch is the same on all 16 pages, by click, tap, Space and Enter. Each press runs three 300 ms ease transitions, both ways, with 17 in-between frames. Under reduced motion there are 0 transitions and a one-frame change. The resting box is identical at 7 sizes (112/112).\n(4) Core phone slot. (a) With site.js late, OLD shifts on 8/8 pages (0.01084 at 390, 0.02784 at 360) and NEW 0 shift entries in all 128 loads. (b) With scripts off, NEW keeps an invisible slot: visibility hidden, never reached by Tab, rejected by .focus(), and ignored (notVisible) in Chromium's accessibility tree. (c) Failure path: OLD's content jumps up 18.125 px (390) or 44 px (360); NEW keeps the empty slot and nothing moves. None of it looks broken.\n(5) Focus rings: 544 of 544 focus clips byte-identical.\n(6) Phone menu and /#top: same states and byte-identical screenshots at every step.\nAll findings are notes; there is no blocker.",
+  "issues": [
+   {
+    "severity": "note",
+    "detail": "Reusing a browser context across routes produces false at-rest differences. Chromium takes a srcset's larger candidate when that file is already in its memory cache from an earlier page. The first run reused contexts and showed 5 such differences, all in the family Tropos tile; both trees draw that tile identically under the same history. Gates should use a fresh context per screenshot, as the final run did.",
+    "evidence": "item1-runA-longlived/; diag/seq (fresh 6fdff03c0d3d66c2 in both; after /tropos/ice 75f37610f14d387b in both)"
+   },
+   {
+    "severity": "note",
+    "detail": "With JavaScript off, the new slot changes Core pages at 900 px and below compared with OLD. At 390 and 768 the caption narrows (370 to 234 px at 390) and wraps from 3 lines to 4, and the content below moves down 18 px. At 360 the slot is a 44 px row under the caption, not beside it, and the content moves down 44 px. It is invisible, not focusable and not in the accessibility tree. This is the intended trade-off and does not look broken.",
+    "evidence": "item4-corephone/side-nojs-p390-core-ember.png, side-nojs-p360-core-fog.png; item4-nojs-sweep/nojs-diff-rows.json"
+   },
+   {
+    "severity": "note",
+    "detail": "Failure path: after a failed twin download NEW leaves an empty, invisible slot (136x44 beside the caption at 390; a 44 px wash band under it at 360) instead of reflowing. Nothing jumps; OLD jumped 18.125 px or 44 px. Acceptable.",
+    "evidence": "item4-corephone/side-fail-p390-core-ember.png, side-fail-p360-core-fog.png"
+   },
+   {
+    "severity": "note",
+    "detail": "The slot's benefit shows only when site.js runs after first paint. Unthrottled, or on the 1.6 Mbps line, OLD's shift happens at or before first paint and Chromium flags it hadRecentInput, so its CLS is already 0 there. With site.js 800 ms late, OLD scores 0.01084 (390) and 0.02784 (360); NEW scores 0 in every condition.",
+    "evidence": "item4-cls/cls-summary.json; item4-cls-livelike/cls-summary.json"
+   },
+   {
+    "severity": "note",
+    "detail": "Harness artifacts, excluded from the conclusions. (1) A clipped fullPage screenshot in a mobile context logs a spurious layout-shift entry of about 0.20 in both trees. The failure-path conclusions use measured element positions instead. (2) On the slow line, both trees log an identical font-swap shift (0.00092-0.00099), so it predates M7.",
+    "evidence": "tools/faildiag.js output; item4-cls-livelike corephone-cls-1798119892724.json (netslow entries: #text 480.8 to 473.8)"
+   },
+   {
+    "severity": "note",
+    "detail": "Another checker was running during these runs (a sweep on port 8881 and restfirst.js on 8894). The timing-based comparisons (opening, fades) used interleaved OLD/NEW runs and same-tree noise baselines, so they do not depend on exact timing. My servers (serve.py pids 12742/12743, then serve_vc.py pids 23178/23179 on 8891/8892) were stopped by those PIDs. A scratch file I had written to /tmp/x_o.txt was deleted. The git clone's status is clean.",
+    "evidence": "logs/pids.txt"
+   }
+  ]
+ },
+ "diff": {
+  "name": "M7 diff review",
+  "verdict": "concerns",
+  "summary": "I found no blocker. The build code does only what the brief says. The vercel.json change is exactly the 9 lines, and every new rule behaves as described. At rest, 56 of 56 first screens matched live, and the Core phone layout shift on load goes from 0.0108–0.0277 to 0.\n\nTwo findings make M7 worse than live for some visitors:\n\n1. Safari's bar tint (should_fix, not verified on a device). M7 probably loses the tint on product pages at phone and iPad-portrait widths. WebKit's code that picks the tint colour from the top of the page rejects any sample point that sits over an element with a CSS background image. M7's inline html gradient is such an image, and html sits under every point. Simulating WebKit's rules on the real layouts: 32 of 32 pages get a tint colour (the page's wash) on live at 390 and 768 px wide, and 0 of 32 on M7. Desktop is 0 of 32 in both.\n\n2. A wash band under the footer on very tall windows (should_fix). When the window is taller than the page, M7 shows the page's wash under the footer instead of night. At 3840x8000 this happens on 29 of 32 pages, with a band of 124–390 px. A real-world case is a 1440-wide portrait screen at 25% zoom (a 421 px band); larger portrait screens at 33% or 25% give 1227–2947 px.\n\nSmaller costs (notes):\n- If the first picture fails to load, the browser's alt text becomes unreadable on 13 pages (contrast 1.03–3.47, against 5.5–12.2 on live).\n- On Core phone pages without JavaScript, there is an empty slot where the light switch would be.\n- The new page appears 1–6 ms later at 10 Mbps and about 23 ms later on a slow line. If the HTML stalls between the opener and the About heading, M7 keeps the old page up for the whole stall.\n- If the about-h id is missing, the page does not paint until the whole HTML has arrived (no time limit up to 12 s), and nothing in the build ties the expect link to that id.\n\nRubber-band overscroll and the colour under the page are unchanged.",
+  "issues": [
+   {
+    "severity": "should_fix",
+    "detail": "Safari's bar tint is probably lost on product pages at widths up to 900 px (iPhone, iPad portrait, narrow Mac windows), for users who have website tinting or 'Show color in tab bar' on. WebKit's PageColorSampler rejects any top-row sample that sits over an element with a CSS background image, and html is under every point. M7's inline html{background:#121114 linear-gradient(W,W) ...} is such an image. On live, the 5 samples hit header.top (wash), body and html, none of which has an image, so Safari tints with the page's wash. On M7, no sample is valid. Safari's default bar replaces the tint, and it no longer changes on each colour switch. This contradicts the brief's claim that the tint is unchanged. Not verified on a real Safari. One option: drop html's background image once the opener is parsed, for example with a one-line inline script after the opener. Chromium holds the first paint until #about-h anyway; other browsers would keep the gradient only while the first screen is parsing. That would also fix the tall-window band. Otherwise, the owner accepts the change.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/diff/tint.txt (live 32/32 pages sampled at 390 and 768 px, M7 0/32; desktop 0/32 in both), tint.json, webkit-pagecolorsampler.txt, tools/tint.js"
+   },
+   {
+    "severity": "should_fix",
+    "detail": "At rest, when the window is taller than the page, M7 shows the page's wash under the footer and colour bar instead of night, which breaks 'look identical once loaded'. Cause: html's gradient is 100vh tall, and the body (night) paints only its own box. It is rare: a portrait screen zoomed to 25–33%, or a very tall window. Measured:\n- 3840x8000: 29 of 32 pages, bands of 124–390 px.\n- 1440x2440 at 25% zoom: 421 px.\n- 2160x3720: 1227 px at 33%, 2947 px at 25%.\nThe shortest body at any width I measured is 4578 px. Capping the band's height below that (for example 0 0/100% min(100vh,4000px)) makes it impossible at rest; that alone does not fix the Safari tint.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/diff/shots/tall/tall-sheet-3840x8000.png, tallshot.txt, tall.txt, minbody.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "If the first picture fails to load, or images are blocked, the browser's alt text is drawn in the page's ink over the dark or near-white ground and blur instead of over the wash. That makes it unreadable on 13 of 32 pages (contrast 1.03–3.47, against 5.51–12.23 on live), and the blur stays up permanently. It affects only failed or blocked pictures (data saver, blockers, flaky lines, browsers without WebP).",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/diff/shots/broken/broken-sheet-390.png, broken-sheet-1440.png, broken.txt, pages.txt (columns c/wash and c/grnd)"
+   },
+   {
+    "severity": "note",
+    "detail": "On Core phone pages without JS (and after a failed twin load), the light switch's slot stays empty. At 370–900 px the footnote is narrower with an empty 136x44 wash slot beside it (+18 px at 390). Below 370 px there is an empty 44 px band under the footnote (+44 px). This is by design and matches the layout with JS. The hidden button is verified unfocusable (focus() and Tab), ignored in the accessibility tree (notVisible), and taps go through it. The author's cls.cjs focus test is not valid: it read tabIndex, which is 0 for any button.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/diff/shots/slot2-sheet-core-fog-390.png, shots/slot2-sheet-core-ember-360.png, slotshots.txt, cascade.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "Holding the first paint has a price:\n- The new page appears later: +1 to +6 ms at 10 Mbps, about +23 ms on the slow line (24 switches per cell).\n- If the HTML stalls in the 980–1188 compressed bytes between the opener and the About heading, M7 keeps the old page for the whole stall (4.05 s and 10.05 s tested) where live shows the new opener at 0.05–0.1 s. Playwright disables Chromium's paint holding, so whether headed Chrome blanks the old page after a few seconds is unverified.\n- A missing or renamed about-h makes Chromium wait for the end of the document (no limit up to 12 s). gen.py writes the expect link in page() (line 540) and the id in product() (line 919), with no assert tying them together.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/diff/cost.txt, expect2.txt, hold.txt, hold10.txt, shots/hold/hold-sheet-phone.png, gzip-offsets.txt, src/gen.py"
+   },
+   {
+    "severity": "note",
+    "detail": "Upkeep:\n- The canvas colour #121114 is hard-coded in gen.py's inline style instead of taken from palette NIGHT, which gen.py already imports. If night changes, the overscroll colour and site.css's --night drift apart.\n- lqip_of() always makes a 12x15 blur; a future first picture that is not 4:5 would get a blur cropped differently from the picture.\n- /brand/ files have no cache-buster, so a changed brand file can be up to 1 h stale for returning visitors (same as /img/).",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/diff/src/gen.py (lines 539-540, 851-858), vercel-json.txt"
+   }
+  ]
+ },
+ "flash": {
+  "name": "M7 flash re-measure",
+  "verdict": "concerns",
+  "summary": "The M7 flash fix works in this real build (tree15, 24267c0429) and nothing got worse against OLD (tree14, d277367e80). One stated threshold fails: the header globe does not turn from the new page's very first frame.\n\nHow it was measured:\n- Both trees on the live-like server (serve_vc.py), OLD on port 8895 and NEW on 8896.\n- 2 repetitions × 4 pieces × 2 sizes × 4 conditions: 256 recorded switches per tree, one browser at a time. The 1-minute load average never went above 1.21 before a run.\n- Every switch was analysed frame by frame from CDP screencast frames.\n\nNEW against the thresholds:\n- First-frame box: within 1.8 L* of the finished picture on desktop (limit 2) and 5.7 on the phone (limit 6).\n- Flat wash in the box: 0 frames.\n- Dark frames: 0 on the slow line, and 0 anywhere.\n- Half-built phone frames: 0. Layout shift: 0 in all 256 switches.\n- Cost: at 10 Mbps the median press-to-new-page is unchanged (desktop 153.8→153.6 ms, phone 91.2→91.0). On the slow line it is +29.3/+19.7 ms cold and +33.1/+24.5 ms warm (desktop/phone), all within the 70 ms limit.\n- The picture itself arrives no later (paired medians -19 to +8 ms).\n\nOLD still shows the flash, so the harness can see it:\n- Flat wash in the box in 146 of 256 switches, including 128 of 128 cold switches.\n- Box up to 79.4 L* away from the finished picture.\n- Near-black canvas frames in 80 of 128 slow-line switches.\n- 19 half-built phone frames, and layout shift up to 0.2338.\n\nThe globe, checked by pixels: NEW turns from the first frame in only 4 of 128 desktop switches. The rest show the still cut (or no globe) for a median of 16.7 ms, at most 83.4 ms. OLD shows it for a median of 325 ms, at most 2.08 s. This is a large improvement, not a regression. Judged by the page's own clock, as the earlier skeptic apparently did, NEW looks like it turns from the first frame in 32/32 switches at 10 Mbps; the pixels show it does not.\n\nFirst landing (cold load from nothing), FCP medians OLD→NEW:\n- 10 Mbps: 216→228 ms on desktop, 212→216 ms on the phone (paired +4/+6 ms).\n- Slow line: 680→708 ms on desktop, 662→696 ms on the phone (paired +28/+34 ms).\n- rel=expect on its own costs -2/0 ms. The slow-line delay comes from the larger site.css, which arrives later under emulated throttling.\n\nExtras:\n- Classic 15 px scrollbars: OLD jumps 7 px sideways on 2 of 4 switches, on the uncompressed server only. NEW never jumps.\n- Settled first screens are identical outside the globe in 254 of 256 switches.\n\nHousekeeping:\n- All my servers (8895-8898) and Xvfb were stopped by their own PIDs, and nothing is left running.\n- The gate trees are unchanged.\n- tree16 appeared at 14:55 during my run. I did not measure it.",
+  "issues": [
+   {
+    "severity": "should_fix",
+    "detail": "The threshold 'the globe turns from the first frame' is not met. In 124 of 128 NEW desktop switches the first frame shows the still cut (108) or no globe (16) before the spin starts. Median 16.7 ms, max 83.4 ms (slow line, warm), against OLD's median 325 ms and max 2084 ms. Cause: rel=expect lets the first frame paint once #about-h is parsed, but the deferred site.js still has to run and decode the cached sheet. This is a residual, not a regression, so it need not block M7. Accept it, or start the spin earlier (for example from a small head script). The earlier '10 Mbps: turns from the first frame' came from page-clock timing, which cannot resolve one frame.",
+    "evidence": "sheets/globe-fast-cold-desktop.jpg, globe-slow-cold-desktop.jpg, globe-slow-warm-desktop.jpg, globe-none-warm-desktop.jpg; ana/summary-main+rep2.txt ('Header globe by pixels'); ana/still/ (still-cut references)"
+   },
+   {
+    "severity": "note",
+    "detail": "The slow-line cold-landing first paint is 28-34 ms later in NEW (paired medians). This is not rel=expect (removing it: -2/0 ms). It follows site.css: OLD pages with NEW's site.css are +28/+34 ms, as the 202 gzipped bytes more finish 30-34 ms later under DevTools' emulated 1.6 Mbps pipe. At 10 Mbps it is +4/+6 ms. On a real line, 202 bytes should cost about 1 ms, but this was only measured under emulation.",
+    "evidence": "ana/landing.txt, ana/landing-iso.txt, landing/netlog-slow-hemisphere-fog.txt, variants/ (new-noexpect, old-newcss)"
+   },
+   {
+    "severity": "note",
+    "detail": "NEW never paints before the first screen is complete. So where OLD painted a broken frame early, NEW's first frame is later than OLD's first, but not later than OLD's complete frame. Per-switch slow-line cost reaches +87.6 ms, while the medians stay at +17.6 to +33.1. Example: slow warm Mantle Ember to Dust. OLD shows a dark frame with a black box at +289 ms (79.2 L* off) and is complete at +356; NEW is complete at +352.",
+    "evidence": "sheets/slow-warm-desktop-worst-old-mantle-ember-dust.jpg; ana/extra-stats.txt (paired cost quartiles)"
+   },
+   {
+    "severity": "note",
+    "detail": "NEW's 5.7 L* phone first-frame maximum (limit 6) is the Light button, not the picture. On Hemisphere phone the button sits inside the picture box. When the first frame beats site.js, the button pops in one frame later, in both trees. The blur itself matched within 0.5 L*. The Core phone button also still appears after first paint in 10 of 32 NEW switches, as designed: visibility only, no shift.",
+    "evidence": "ana/hemi-phone-ice-smoke-firstframes.jpg; ana/settled-compare.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "On the first switch to a black-ink page (Ember to Dust), the globe shows nothing for 1-2 frames (16.7-33.4 ms) in both trees. That small SVG has never been fetched before, so the /brand/ cache rule cannot help on that first fetch. It happens in 8 of 32 cold switches per cold condition.",
+    "evidence": "sheets/globe-fast-cold-desktop.jpg; ana/summary-main+rep2.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "tree16 appeared in the gate folder at 14:55 during my runs, and the coordinator's task title now reads 'M7b'. Everything here measures tree15 (24267c0429) against tree14 (d277367e80), as assigned. Neither tree changed during my runs (no file newer than 13:45, same page ETag). tree16 was not measured.",
+    "evidence": "ls --full-time of the gate folder; logs/"
+   },
+   {
+    "severity": "note",
+    "detail": "Method choices that matter for these numbers:\n- Layout shift includes entries Chromium flags hadRecentInput. It flags every shift in the first 500 ms after a click-started navigation, so an input-excluded CLS would read 0 for OLD's real shifts.\n- Dark frames follow the task's rule (whole viewport more than 5 L* below both pages). The near-black canvas frames are reported separately.\n- L* is taken from the region's mean linear luminance, as in the earlier skeptic's sana.py.",
+    "evidence": "tools/gana.py header; rec/pilot/ (validation runs)"
+   }
+  ]
+ },
+ "m7bDelta": {
+  "name": "M7b delta",
+  "verdict": "pass",
+  "summary": "M7b's delta is clean, and it restores what M7 broke without losing any of M7's Chromium fix.\n\n- **Diffs:** the site change is exactly 32 removed `<style>html` lines (one per product page, all at line 6, nothing added). The code change is gen.py only: the cv line plus the write() check. The trees on disk match their commits by blob hash (488 files each). The check passes on all 32 built pages.\n- **Safari tint:** the simulation matches OLD page for page. 32/32 pages are tinted at 390 and 768 px with the same colours, and 0/32 at 1440 in both. M7 is 0/32 at every width.\n- **Tall windows:** the canvas below the footer is #121114 on all 29 pages that are shorter than the window. The 32 bottom strips are pixel-identical to OLD. M7 showed the wash there on 29/29.\n- **At rest:** 86/86 routes are pixel-identical to OLD at all four sizes (0 pages differ, largest difference 0 px). The 32 product pages are also identical to M7 at desktop and phone.\n- **Canvas:** html is transparent and body is #121114 on 86/86 routes at both sizes, the same as OLD. The canvas takes the body's background again.\n- **Expect hold in Chromium:** the old page stays up and the first frame comes after #about-h, the same as M7.\n  - Hash and back/forward also match M7; with the back/forward cache, the restored frames are 0 px different.\n  - The only differences are one-frame races that both trees have.\n  - The one real difference shows only in browsers that ignore rel=expect (Safari, Firefox): on phones the half-built first frame is night under the opener text again. That frame is pixel-identical to live; M7 showed the wash there.\n- **Broken first picture (note):** M7b keeps the ground and blur. The alt text's contrast falls from 5.51–12.23:1 on live to 1.03–2.04:1 in 12 of 14 cases, exactly as in M7.\n\nAll three servers I started (serve.py PIDs 2212, 2213, 2214 and dualserve PID 9829) are stopped. Nothing outside the evidence folder was changed. The headline numbers are in numbers.json in the evidence folder.",
+  "issues": [
+   {
+    "severity": "note",
+    "detail": "When the first picture fails to load, the alt text sits on the ground and blur with 1.03–2.04:1 contrast in 12 of 14 page×width cases (OLD: 5.51–12.23:1). This is inherited from M7 with identical numbers; it is not introduced by M7b.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/m7b/item7/contrast.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "In browsers that ignore rel=expect (Safari, Firefox), removing the html line brings back night under the half-built first frame on phones. That frame is pixel-identical to live (0 px). M7 showed the wash there. On desktop M7b equals M7, because .opener carries the wash. This is the expected trade-off of M7b and is not worse than live.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/m7b/item6/expect2/halfbuilt-compare.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "The build check is tied to exact strings. If the link's attributes are reordered or requoted, the check is skipped silently. A page whose id survives only in a comment, noscript, template or data-id would pass while Chromium holds the paint to the end of the document. A valid id='about-h' or an extra data-id would stop the build. None of these occur in the current build. The check is an assert, which python -O strips (no -O in the repo). The comment says 'until the timeout', but Chromium has no timer: a missing target held to the end of the document at 5 s and 12 s.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/m7b/item1/checklogic.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "Both M7 and M7b have one-frame races after the hold. The light switch is drawn about 14–16 ms after the first paint in M7 37/80 and M7b 23/80 runs; run order drives the desktop split. With a #contact hash, one frame of the page top shows before the jump in M7 3/12 and M7b 4/12. This is the same class as the accepted globe residual: the deferred site.js and the fragment scroll run after the first paint.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/m7b/item6/rep/switch-order-summary.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "Tool caveats. expect.js's About and specs markers don't occur in the HTML, so its streams were cut only before the opener or the footer; hold.js, expect2.js and hashhold.js use the real markers. Playwright's default headless shell can't use the back/forward cache, so the bfcache was tested with channel 'chromium' (full Chromium 158 in new headless mode). The CDP screencast can deliver frames out of capture order, so rep.js sorts them by capture timestamp.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/m7b/item6/bfprobe.txt"
+   }
+  ]
+ },
+ "m7bFlash": {
+  "name": "M7b flash re-measure",
+  "verdict": "pass",
+  "summary": "M7b (tree16, 41da022143) lost nothing against M7 on the color-switch flash. Every threshold passes, and M7b matches M7 run in the same session within noise.\n\nThe removed html line shows only in one worst case on tall windows. If the page's HTML stalls right after the About heading, M7b shows a band of night at the bottom of the window, as live does; M7 showed the wash there. On the emulated slow line itself, M7 and M7b looked the same even at 2560x1440.\n\nHow it was measured:\n- The M7 re-measure's recorder, analysis, summary and globe tools, byte-identical, on the live-like server: OLD on 8895, M7b on 8896, M7 on 8897.\n- I ran M7 interleaved as a third tree in every cell, not only where numbers differed, because timing moved by about one frame between sessions.\n- Cold 10 Mbps and the cold slow line, desktop and phone, all four pieces, 4 switches per run: two repetitions, 128 switches per tree.\n- Warm conditions too: yes, one repetition, 64 switches per tree.\n- 144 runs and 576 switches in total, one browser at a time, no retries. The 1-minute load was never above 1.28 before a run.\n\nM7b against the thresholds:\n- First-frame box: within 1.8 L* on desktop (limit 2) and 5.7 on the phone (limit 6), the same as M7.\n- Flat wash in the box: 0 frames. Dark frames on the slow line: 0. Half-built phone frames: 0. Layout shift: 0 in all 192 switches.\n- Globe, by pixels: median 16.7 ms, max 83.4 ms over 96 desktop switches. M7 in the same session: 16.7 / 83.4.\n- Cost against OLD, paired medians (desktop / phone): +0.1 / +1.1 ms at 10 Mbps; +18.0 / +20.9 slow cold; +33.1 / +25.5 slow warm.\n- M7b minus M7, paired: -0.9 to +0.1 ms in the cold conditions.\n\nOLD still shows the flash: flat wash in the box in 128 of 128 cold switches, box up to 79.4 L* off, 327 dark frames on the slow line.\n\nCase (a), 2560x1440 on the slow line:\n- M7 and M7b both show the About section's own wash and text below the opener at the first frame. Night is at most 0.002 of that region in 16 of 16 switches each.\n- OLD shows night below the opener for one frame (33-50 ms) in 12 of 16 switches.\n- With the HTML held 1.5 s right after the heading, M7b shows a 201-202 px night band, pixel-equal to OLD, where M7 showed wash.\n\nCase (b), first landing: M7 and M7b first frames are identical: the complete screen with the blur, box within 0.7-0.8 L*. M7b's first paint is equal to or earlier than M7's (paired -10 to +2 ms).\n\nHousekeeping: all servers and Xvfb were stopped by their own PIDs, nothing is left running, and the gate trees are unchanged.",
+  "issues": [
+   {
+    "severity": "note",
+    "detail": "What the removed line did, confirmed only as a worst case. On a window taller than about 1240 px, if the page's HTML stalls right after the About heading, M7b's first frame shows night below the parsed part of the About section: a 201-202 px band for the length of the stall (1450-1467 ms here). That is pixel-equal to live (OLD); M7 showed the wash there. This is the expected 'night on M7b, as on OLD'. Under the emulated slow line without a stall, the parser was past the visible region before the first frame, and M7 and M7b were identical (night at most 0.002 below the opener in 16 of 16 switches each). At 1440x900 and 390x844 the opener covers the window, so no case exists there.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/sheets/stall-large-hemisphere.jpg; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/ana/stall.txt; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/ana/large.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "Only Chromium was measured: Playwright's headless shell, 158.0.8127.36. WebKit and Firefox are not installed, and I installed nothing. As far as I know, render-blocking on rel=expect is Chromium-only. In other engines, an early first paint between pages is not held, and M7's html line was what turned the canvas wash instead of night there. M7b returns those engines to live's behavior. This is the trade-off the gate accepted to restore Safari's top-bar tint; it was not measured here.",
+    "evidence": "/opt/pw-browsers holds only chromium-1243 and chromium_headless_shell-1243"
+   },
+   {
+    "severity": "note",
+    "detail": "At 10 Mbps cold, M7b's globe maximum is 50.0 ms, against 33.3 ms for M7 in the same session and 16.7 ms for M7 in the earlier run. It comes from two switches whose first frame stayed 50 ms on screen. Paired with M7, 25 of 32 switches are equal and the median difference is 0.0 ms. By the page clock, M7b's spin starts +1.6 ms after M7's (median). Taken over all conditions, M7b (median 16.7, max 83.4) equals M7. This is frame jitter, within the accepted residual.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/ana/globe-clock-m7-vs-m7b.txt; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/ana/globe-overall.txt; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/sheets/globe-fast-cold-desktop.jpg"
+   },
+   {
+    "severity": "note",
+    "detail": "This one is outside the required sizes and is not caused by M7b. On a 2560x1440 window, the Core About section's photo of the eight Cores shows inside the first screen. It has no ground color or blur, so it shows the flat Smoke wash until it loads. On Core Ice to Smoke that makes whole-screen L* 21.2 against 28.0 settled: 2 dark-rule frames on M7 (67 ms) and 3 on M7b (100 ms), the same frames in both trees. Only worth a fix if tall windows matter.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/sheets/large-core-ice-smoke-dark-rule.jpg; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/ana/large-gana-summary.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "On the slow line, a first landing's first paint is +36 ms (desktop) and +34 ms (phone) later than OLD, as paired medians. M7 showed the same in the earlier run (+28 / +34). M7b against M7 in this session is +2 / -8 ms, so this is not new in M7b. The M7 re-measure traced it to the larger site.css finishing later under emulated throttling. At 10 Mbps it is +6 / +4 ms.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/ana/landing-old-vs-m7b.txt; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/ana/landing-m7-vs-m7b.txt; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/ana/landing-first.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "Method choices that matter for these numbers:\n- M7 ran as a third interleaved tree in every cell, not only where differences appeared. Without it, a one-frame session shift could have read as a regression.\n- In my rec labels, NEW means M7b. Symlinked labels (main-m7, main-m7vb, e-*) let the unchanged gsum.py compare OLD with M7, M7 with M7b, and the earlier M7 recordings.\n- Changed tool: gsheet.py, only its row labels ('NEW M7b').\n- New tools: gbatch3.py; grec_large.js (grec.js plus a 2560x1440 device); dualserve.py, copied unchanged from e92/gate/m7b/tools; and gcompare.py, gextra.py, gsettled.py, glarge.py, glfirst.py, largestall.js/.py, glsheet_large.py, ganaall.sh, run_cases.sh.\n- Warm conditions ran once (n 16 per cell per tree), against twice in the earlier run.\n- The 8 pilot runs in rec/pilot are not in any total.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/logs/tools-provenance.txt; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/ana/compare-cold.txt; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/flash-m7b/ana/compare-warm.txt"
+   }
+  ]
+ },
+ "critic": {
+  "name": "M7b critic",
+  "go": true,
+  "summary": "GO for M7b (tree16, 41da022143). I re-checked the claims that matter most, one browser at a time on ports 8899 and 8900. I found nothing that makes a normal visit worse than live. Two of the passes are wrong for edge cases, and I give the details below.\n\nWhat held up:\n- The flash fix reproduces. I ran one fresh repetition of the cold conditions with the gate's own unchanged recorder and analysis (grec.js, gana.py, gsum.py): 4 pieces, desktop and phone, 10 Mbps and the slow line, 32 switches per tree. Results for M7b:\n  - first-frame box within 1.8 L* on desktop and 4.0 on the phone;\n  - 0 frames with the flat wash in the box, 0 dark frames, 0 half-built frames, layout shift 0;\n  - globe still cut for a median of 16.7 ms, at most 33.3 ms;\n  - extra time to first paint against OLD, as paired medians: -0.1 ms (desktop) and +5.8 ms (phone) at 10 Mbps; +18.3 and +18.2 ms on the slow line.\n  OLD still showed the flat wash in 64 of 64 switches. These numbers match the M7b flash re-measure.\n- The fix also holds in a headed Chromium with paint holding on. Every gate run had paint holding off, because Playwright disables it by default. On a slow-line Tropos Ember to Ice switch, OLD showed the flat wash from 280 to 1444 ms. M7b showed the blur from 332 ms (box L* 62.3, finished 62.5) and no wash frame.\n- Safari top-bar tint (still a simulation, now reading the painted pixels): M7b matches OLD on 32 of 32 pages at 375, 390, 430, 768, 820, 1024 and 1440 px.\n- Tall windows: the colour below the body is #121114 on M7b, as on OLD; M7 showed the wash.\n- At rest at higher scale factors, which no checker had tried: 0 of 32 product pages differ from OLD at 1.25, 1.5, 2 (desktop and iPad) and 3.\n- All 136 evidence paths the five checkers cite exist, and the files I opened show what was claimed.\n\nWhat I refuted:\n- \"The old page stays up\" during a stall in the HTML. In a headed Chromium, the old page lasts about 4.1 s; after that the screen is flat #121114 until #about-h arrives.\n- \"Identical at rest\" fails at scale factor 2.625. The differences only remove hairline seams that live shows, so this is harmless.\n\nNeither problem affects a normal visit:\n- The blank screen needs a stall of 4 s or more inside the roughly 1 KB of compressed HTML between the opener and the About heading. In shorter stalls, M7b is better than live.\n- The unreadable alt text (inherited from M7) only appears when the first picture fails or images are blocked.\n\nHousekeeping: my servers and Xvfb are stopped by their own PIDs, nothing is left running, the three gate trees still have 488 files each with unchanged newest timestamps, and the git clone is clean.",
+  "issues": [
+   {
+    "severity": "should_fix",
+    "detail": "A long HTML stall gives a blank screen in real Chromium (new finding; it applies to M7 too).\n\nWhile the new page's HTML is stalled before #about-h, Chromium keeps the old page up for only about 4.1 s. It then shows a flat #121114 screen until #about-h arrives. Measured headed, with paint holding on:\n- 8 s stall: blank from 4132 to 8108 ms after the click.\n- 5 s stall: blank from 4161 to 5094 ms.\n- 3 s stall: no blank.\n\nM7b is worse than live only when the stall lasts 4 s or more and falls inside the opener (980 to 1188 gzip bytes of a 6552 to 6958-byte page that normally arrives in one round trip). Live then shows the new opener from 150 ms.\n\nElsewhere M7b is equal or better:\n- With an 8 s stall cut before the opener, OLD shows a near-black page with only the header's dark ink from 129 ms, and M7b shows the old page until 4053 ms, then the same near-black.\n- For stalls under about 4 s, M7b keeps the old page and then shows the complete page, while live shows partial frames.\n\nThere is no fix that keeps rel=expect. The owner either accepts the trade-off or drops the expect line and loses the Chromium hold. I judge it too rare to block.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/critic-m7b/headed/headed-summary.txt; headed/new-8000/sheet.png; headed/old-8000/sheet.png; headed/new-8000-frame-at-6s.png; headed/old-8000-cut-before-opener-frame-at-3s.png; tools/holdheaded.js, tools/holdana.py, tools/xgrab.py"
+   },
+   {
+    "severity": "should_fix",
+    "detail": "A failed or blocked first picture leaves its alt text unreadable (inherited from M7; M7b does not change it).\n\nThe alt text sits on the ground colour plus the blur, which stays up for good. Contrast is 1.03 to 2.04:1 in 12 of 14 page and width cases, against 5.51 to 12.23:1 on live. I viewed the PNGs: on /hemisphere/fog the blurred lamp shows with near-invisible text, where live shows readable text on the wash.\n\nIt only affects failed downloads or images turned off. A cheap fix: give .op-fig > img:first-child a text colour that contrasts with --ground. Otherwise accept it.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/m7b/item7/contrast.txt; m7b/item7/broken-M7b-hemisphere-fog-390.png against broken-OLD-hemisphere-fog-390.png"
+   },
+   {
+    "severity": "note",
+    "detail": "Independent replicate of the M7b flash re-measure, with the unchanged gate tools (md5 equal) and serve_vc on 8899 (OLD) and 8900 (M7b). 32 runs, 64 switches per tree, cold 10 Mbps and the slow line, 4 pieces, desktop and phone, no retries.\n\nM7b, mine against theirs:\n- first-frame box max: desktop 1.8 against 1.8, phone 4.0 against 5.7;\n- wash, dark and half-built frames, and layout shift: 0 in both;\n- globe still cut: median 16.7 against 16.7 ms, max 33.3 against 50.0 ms.\n\nCost against OLD, paired medians:\n- 10 Mbps: desktop -0.1, phone +5.8 ms (theirs +0.1 and +1.1);\n- slow line: desktop +18.3, phone +18.2 ms (theirs +18.0 and +20.9).\n\nOLD: flat wash in 64 of 64 switches, box up to 79.4 L* off, 155 dark frames on the slow line, 4 half-built phone frames.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/critic-m7b/ana/compare-with-flash-m7b.txt; ana/gsum-crit.out; ana/summary-crit.json; rec/crit/; logs/batch-crit.log; logs/tools-md5.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "Paint holding was off in every gate measurement, because Playwright 1.63 lists PaintHolding among the features it disables.\n\nHeaded, with paint holding on, the fix still shows on the slow line, cold, Tropos Ember to Ice:\n- OLD: picture box at the flat wash from 280 to 1444 ms (33 grabs, 99% wash), finished at 1802 ms.\n- M7b: first new frame at 332 ms already showing the blur (box L* 62.3, finished 62.5), 0 wash grabs, finished at 1806 ms.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/critic-m7b/headed/headed-summary.txt (section B); headed/sw-old-tropos-ember-ice/, headed/sw-new-tropos-ember-ice/; tools/switchheaded.js, tools/switchana.py"
+   },
+   {
+    "severity": "note",
+    "detail": "Tint and canvas re-checked on M7b.\n\nTint: the simulation now reads the colour of each of the five sample points from the screenshot, not from computed styles. OLD and M7b are identical page for page (validity, element stack, pixel colour, tint):\n- 375, 390, 430, 768 and 820 px: 32 of 32 tinted in both, with the eight washes;\n- 1024 and 1440 px: 0 of 32 in both, because the first picture sits in the top row.\n\nCanvas at 3840x8000 on 4 pages: html is transparent and body is rgb(18,17,20) on M7b and OLD. The band under the footer is #121114 on both, and the wash on M7 (#BFCDD6, #D3C720, #1464B8).",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/critic-m7b/tint/tintpx.txt; tint/tintpx-raw.json; canvas/canvas.txt; canvas/below-*.png"
+   },
+   {
+    "severity": "note",
+    "detail": "At rest above scale factor 1 (nobody had checked). Gate method: fresh context per shot, earf-opened set before any script, scroll-through, every image decoded, switch twin in. I clipped the header and opener, which holds every element the new CSS can touch, and compared each section's position over the whole page.\n\nOLD against M7b, 32 product pages per configuration:\n- 390x844 at 3, 820x1180 at 2, 1440x900 at 2, 1280x720 at 1.5, 1536x864 at 1.25: 0 differ in pixels, 0 in layout.\n- 412x915 at 2.625: 32 of 32 differ only in antialiased seams inside the opener, which M7b fills (see refuted).\n\nPart of the 2.625 difference is a half-covered last device column (412 x 2.625 = 1081.5 px), which real devices, with whole-pixel widths, do not have.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/critic-m7b/dsf/progress-*.log; dsf/report-*.json; dsf/p2625-seams.txt; dsf/p2625-core-acid-edges-OLDleft-M7bright.png; tools/restdsf.js, tools/dsfdiff.py, tools/seam.py"
+   },
+   {
+    "severity": "note",
+    "detail": "M7 results I carried over to M7b, and why. The removed line only set a background on html. It paints under everything, shows only where nothing else paints (below a body shorter than the window, or through gaps), and does not touch layout, scripts, focus or the home page.\n\nCarried over:\n- Rest item 2, the home opening and its theme-color: index.html, site.css and site.js are byte-identical in M7 and M7b (cmp).\n- Rest items 3 to 6: switch fade and reduced motion, button positions, the Core phone slot (layout shift, no-JS, failure path), focus rings, phone menu and /#top. All are drawn inside the body, which covers the window at every tested size (shortest body 4578 px). The M7b delta found M7 and M7b pixel-identical on 32 pages at 1440 and 390, and the M7b flash measured layout shift 0 in all 192 M7b switches.\n- Diff review items:\n  - --ground, --lqip and site_merge: gen.py changed only the cv line and the check.\n  - vercel.json and the /brand/ header: byte-identical; serve_vc sent max-age=3600 on M7b and max-age=0 on OLD.\n  - The cascade for .opener, .op-fig and .sw-hang: site.css is byte-identical.\n  - index, contact and 404: byte-identical.\n  - charset first: removing a later line cannot move it.\n  - The Core no-JS slot.\n  - The failed-picture contrast: re-run on M7b with identical numbers.\n- M7 flash: the /brand/ cache rule.\n\nNot carried over, because the line could change them; each was re-measured on M7b by the delta checker, the M7b flash checker or me: the flash metrics, tint, tall windows, canvas, at-rest identity, the expect hold, and half-built frames in browsers without rel=expect.",
+    "evidence": "cmp results in this session; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/m7b/item4-m7-vs-m7b/summary.json; e92/gate/c7-m7b-vs-m7.diff"
+   },
+   {
+    "severity": "note",
+    "detail": "Core phone pages without JavaScript, or after a failed twin download, show an empty slot where the light switch would be (inherited, intended). At 390 px it is a 136x44 area beside a 4-line caption, about 18 px taller; at 360 px it is a 44 px wash band. It is cosmetic and affects only those visitors.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/rest/item4-corephone/side-nojs-p390-core-ember.png; rest/numbers.json (item4b_nojs_rows)"
+   },
+   {
+    "severity": "note",
+    "detail": "Evidence and housekeeping.\n\nEvidence: all 136 evidence paths cited by the five checkers exist. Contents I opened match their claims: tint.txt and tintcmp.txt, tallcmp.txt, the rest summary.json files, canvas.txt, frames-hold.txt, expect2-digest.txt, bfprobe.txt, contrast.txt and the broken-picture PNGs, compare-cold.txt and compare-warm.txt, stall.txt, large.txt, globe-overall.txt, the tall-window sheet, the stall sheet and the worst-switch sheet.\n\nHousekeeping: these processes were stopped by their own PIDs, and ports 8899 and 8900 are free:\n- dualserve 22461 and 6062;\n- serve_vc 834 and 835;\n- Xvfb :97, pid 32103.\nThe gate trees still have 488 files each with the same newest timestamps, and /home/user/earmilk-site has a clean status.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/critic-m7b/evidence-exists.txt; logs/pids.txt; logs/trees-after.txt; numbers.json"
+   }
+  ],
+  "refuted": [
+   {
+    "claim": "The old page stays up while the new page's HTML stalls before the About heading. This is the M7b delta's item 6, for 4 s and 10 s stalls; the M7 diff review saw the same in headless frames and left headed Chrome open.",
+    "why": "That result came from the test setup:\n- Playwright 1.63 starts Chromium with paint holding switched off (--disable-features=...PaintHolding...).\n- The screencast records only frames the page itself produces, so a page producing no frames looks the same as an old page being held.\n\nI ran a headed Chromium 158 on Xvfb with paint holding on and captured the X display, which shows what the window really draws. Stall cut just before the About section, Hemisphere Ember to Fog by click:\n- 3 s stall: old page until 3094 ms, then the finished page, with no blank.\n- 5 s stall: old page until 4090 ms, flat #121114 from 4161 to 5094 ms.\n- 8 s stall: old page until 4065 ms, flat #121114 from 4132 to 8108 ms.\n- OLD with the same 8 s stall shows the new opener from 150 ms.\n\nThis settles the diff review's open question: headed Chrome does blank the screen, about 4 s after the navigation commits.\n\nEvidence: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/critic-m7b/headed/headed-summary.txt, headed/new-8000/sheet.png, headed/new-8000-frame-at-6s.png, headed/old-8000/sheet.png."
+   },
+   {
+    "claim": "Looks identical to live once a page has loaded (rest checks: 0 differing pixels at every size), taken as holding generally.",
+    "why": "It holds only where it was measured, at scale factor 1, and also at 1.25, 1.5, 2 and 3 (0 of 32 product pages differ in each).\n\nAt 2.625 (412x915 phone, mobile emulation), 32 of 32 product pages differ from OLD:\n- 4265 to 5441 device px per page; the layout is the same.\n- Live shows 1-device-px seams inside the opener where two wash boxes meet on a fractional pixel. M7b's .opener background fills them. Example: /tropos/fog device row 2341 is (148,158,165) on live against the (191,205,214) Fog wash, and (191,205,214) on M7b.\n- Mean departure of those seam pixels from their neighbours: 47.3 levels on live, 21.3 on M7b.\n\nThe change removes visible hairlines, so it is not a regression. But 'identical' is not literally true at that scale.\n\nEvidence: /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e92/gate/critic-m7b/dsf/p2625-seams.txt, dsf/p2625-tropos-fog-seams-OLD-above-M7b-below.png, dsf/report-*.json."
+   }
+  ],
+  "unverified": [
+   "Safari and WebKit, never run. The top-bar tint is still only a Chromium simulation of WebKit's PageColorSampler rules as read from the source; I re-ran it with painted pixels. Also unrun: the rubber-band and under-page colour, whether Safari really ignores rel=expect, and Safari's own paint timing on a colour switch. No WebKit build is installed.",
+   "Firefox, never run. It is not installed; its behaviour (no rel=expect, the blur under the picture) comes from knowledge only.",
+   "Real devices. Nobody tested iPhone or Android hardware, real panels at 2.625 and 3, the iOS dynamic toolbar, or classic scrollbars on Windows (only Linux on Xvfb). The ~4 s blank during a stalled HTML is verified only in headed Chromium 158 on Linux desktop, not in Chrome on Android.",
+   "Vercel itself. Header precedence for /brand/, Brotli, HTTP/2 and HTTP/3, edge caching and ETag/304 were only emulated by serve.py, serve_vc.py and dualserve.py. The rules forbid loading a preview deployment.",
+   "Real networks. All timing is DevTools throttling or injected stalls. How often a stall of 4 s or more lands in the ~1 KB window between the opener and #about-h (what makes the blank screen matter) is unknown.",
+   "Screen readers on the hidden Core light-switch slot (VoiceOver, TalkBack, NVDA). Only Chromium's accessibility tree was checked.",
+   "Images turned off in browser settings: whether the data-URI blur still paints. The alt-text contrast was computed against the ground colour either way.",
+   "The +28 to +36 ms first-landing cost on the slow line, attributed to site.css's 202 extra gzip bytes. It was shown only under DevTools throttling; on a real line it should be about 1 ms.",
+   "Paint holding on. Of all the gate's switches (576 in the M7b re-measure plus my 64), none ran with paint holding on. I checked it headed for one normal slow-line switch and for the stall cases only.",
+   "'No new motion', checked in Chromium only: identical switch fade and opening, no new transitions or animations. Other engines were not checked.",
+   "The new build check only matches exact strings. If the expect link's attributes are reordered or requoted, the check is silently skipped. It has not been exercised on future pages."
+  ]
+ }
+}
