@@ -439,14 +439,14 @@ SWITCH = {        # the real pairs; the checks below decide
     'hemisphere-smoke.webp': dict(shown='on', twin='hemisphere-smoke-unlit.webp', label='Light', phone='top',
                                   twin_alt='Hemisphere in Smoke, switched off.'),
     # (M3) the eight Cores' first pictures, lit, and their unlit twins (the owner, 24 Dec)
-    'core-ember.webp': dict(shown='on', twin='core-ember-unlit.webp', label='Light', phone='top', twin_alt='Core in Ember, switched off.'),
-    'core-dust.webp': dict(shown='on', twin='core-dust-unlit.webp', label='Light', phone='top', twin_alt='Core in Dust, switched off.'),
-    'core-acid.webp': dict(shown='on', twin='core-acid-unlit.webp', label='Light', phone='top', twin_alt='Core in Acid, switched off.'),
-    'core-poison.webp': dict(shown='on', twin='core-poison-unlit.webp', label='Light', phone='top', twin_alt='Core in Poison, switched off.'),
-    'core-ice.webp': dict(shown='on', twin='core-ice-unlit.webp', label='Light', phone='top', twin_alt='Core in Ice, switched off.'),
-    'core-haze.webp': dict(shown='on', twin='core-haze-unlit.webp', label='Light', phone='top', twin_alt='Core in Haze, switched off.'),
-    'core-fog.webp': dict(shown='on', twin='core-fog-unlit.webp', label='Light', phone='top', twin_alt='Core in Fog, switched off.'),
-    'core-smoke.webp': dict(shown='on', twin='core-smoke-unlit.webp', label='Light', phone='top', twin_alt='Core in Smoke, switched off.'),
+    'core-ember.webp': dict(shown='on', twin='core-ember-unlit.webp', label='Light', phone='hang', twin_alt='Core in Ember, switched off.'),
+    'core-dust.webp': dict(shown='on', twin='core-dust-unlit.webp', label='Light', phone='hang', twin_alt='Core in Dust, switched off.'),
+    'core-acid.webp': dict(shown='on', twin='core-acid-unlit.webp', label='Light', phone='hang', twin_alt='Core in Acid, switched off.'),
+    'core-poison.webp': dict(shown='on', twin='core-poison-unlit.webp', label='Light', phone='hang', twin_alt='Core in Poison, switched off.'),
+    'core-ice.webp': dict(shown='on', twin='core-ice-unlit.webp', label='Light', phone='hang', twin_alt='Core in Ice, switched off.'),
+    'core-haze.webp': dict(shown='on', twin='core-haze-unlit.webp', label='Light', phone='hang', twin_alt='Core in Haze, switched off.'),
+    'core-fog.webp': dict(shown='on', twin='core-fog-unlit.webp', label='Light', phone='hang', twin_alt='Core in Fog, switched off.'),
+    'core-smoke.webp': dict(shown='on', twin='core-smoke-unlit.webp', label='Light', phone='hang', twin_alt='Core in Smoke, switched off.'),
 }
 
 
