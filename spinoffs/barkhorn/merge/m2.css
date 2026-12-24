@@ -42,3 +42,7 @@
   .fig.sw-hang { grid-template-columns: auto minmax(20px, 1fr); }
   .fig.sw-hang > .light { grid-area: 3 / 1; justify-self: stretch; align-self: start; margin: 0; padding: 0 16px; align-items: center; min-height: 44px; }
 }
+
+/* ---------- batch M6 (the owner, 24 Dec): no pull quote; the About paragraph alone, under its label, at a reading width ---------- */
+.about-text { grid-column: 1 / -1; max-width: 65ch; padding-top: 0; }
+@media (max-width: 900px) { .about-text { margin-top: 0; } }
