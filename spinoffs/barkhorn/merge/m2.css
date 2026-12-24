@@ -22,3 +22,23 @@
 @media (max-width: 429.98px) { .foot .nav { gap: 8px 10px; justify-content: space-between; } }
 /* 10. a phone held sideways: the home's first picture no taller than the screen, so the whole room shows */
 @media (min-width: 761px) and (max-width: 900px) and (max-height: 500px) { .cover-fig > img { max-height: 100svh; object-position: 50% 52%; } }
+
+/* ---------- batch M4 (the coordinator, 24 Dec) ---------- */
+/* 1. the home's Core card on a wide screen: past 1280 px, where the lamp no longer fits as built, the render is drawn
+   1.1 times as wide as the box is tall (about the size it has at 1280 px), centred on the card's own ground, its two
+   side edges feathered into that ground; at 1280 px and under nothing changes (the ground stays hidden under the picture) */
+@media (min-width: 901px) { .p4 > .fig { background: #221F1F; } }
+@media (min-width: 1281px) {
+  .p4 > .fig > img { inset: 0 auto; left: 50%; width: auto; height: 100%; aspect-ratio: 11 / 10; transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
+}
+@media (max-width: 900px) {
+  /* 3. the switch under a picture takes its own height: one 44 px row, its words level with the footnote's first line */
+  .fig.sw-hang > .light { align-self: start; min-height: 44px; }
+}
+@media (max-width: 369.98px) {
+  /* 2. narrow phones: the switch on its own row under the footnote, in the same block, as wide as the footnote */
+  .fig.sw-hang { grid-template-columns: auto minmax(20px, 1fr); }
+  .fig.sw-hang > .light { grid-area: 3 / 1; justify-self: stretch; align-self: start; margin: 0; padding: 0 16px; align-items: center; min-height: 44px; }
+}
