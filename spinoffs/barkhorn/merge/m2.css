@@ -1,0 +1,24 @@
+
+/* ---------- batch M2 (the coordinator, 23 Dec): after the mockup's rules ---------- */
+/* 7. viewport-fit=cover: the side gutters take a notch's inset, as C7's did (env() is 0 where there is none) */
+:root { --m: max(48px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
+@media (max-width: 1180px) { :root { --m: max(36px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); } }
+@media (max-width: 900px) { :root { --m: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); } }
+.strip, .kin, .lamps { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.fn { margin-left: env(safe-area-inset-left, 0px); }
+.fn-r .fn { margin-left: 0; margin-right: env(safe-area-inset-right, 0px); }
+.fig.sw > .light { right: calc(16px + env(safe-area-inset-right, 0px)); }
+@media (max-width: 900px) {
+  .fig.sw > .light { right: auto; margin-right: calc(10px + env(safe-area-inset-right, 0px)); }
+  .fig.sw-top-m > .light { margin-right: calc(12px + env(safe-area-inset-right, 0px)); }
+  .fig.sw-hang > .light { margin-right: 0; }
+}
+/* 2. the contact page's emails: each link fills its row and stands 44 px tall (as the home's world-list rows) */
+.contact .tell li:has(> a) { padding: 0; }
+.contact .tell li > a { display: flex; align-items: center; min-height: 44px; padding: 9px 0; }
+/* 9. the Tropos strip's focus ring inside the tile, so the next tile doesn't cover two of its sides */
+.strip a:focus-visible { outline-offset: -2px; }
+/* 6. the footer's five links on one line on narrow phones */
+@media (max-width: 429.98px) { .foot .nav { gap: 8px 10px; justify-content: space-between; } }
+/* 10. a phone held sideways: the home's first picture no taller than the screen, so the whole room shows */
+@media (min-width: 761px) and (max-width: 900px) and (max-height: 500px) { .cover-fig > img { max-height: 100svh; object-position: 50% 52%; } }

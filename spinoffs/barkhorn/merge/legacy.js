@@ -7,6 +7,7 @@
     closer: '/tropos/ember', hemisphere: '/hemisphere/ember', dome: '/hemisphere/ember', core: '/core/ember', orb: '/core/ember',
     mantle: '/mantle/ember', turntable: '/mantle/ember', record: '/mantle/ember', speakers: '/#family', lighting: '/#family', lamps: '/#family',
     colours: '/#colors', top: '/' };
+  window.__earfHash = location.hash;   // the fragment the address arrived with, for the opening's choice (it plays only without one)
   const legacy = () => {
     const h = location.hash.slice(1).toLowerCase().split('/')[0];
     if (location.pathname !== '/' || !h) return;

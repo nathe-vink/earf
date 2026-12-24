@@ -6,6 +6,8 @@
 # Changes from the mockup builder: the addresses (/<piece>/<color>, the home at /, assets absolute); the head (noindex
 # and C7's share cards); the old home anchors (#family, #about, #write); /contact and the 404 from the mockup's parts;
 # NEAR, LIGHT_SWITCH_PREVIEW and the logo sheet retired. Everything else is the mockup builder's, comments included.
+# Batch M2 (23 Dec): viewport-fit=cover, C7's share text on the product pages (site_merge.py), the footer's no-break
+# space, the 404's strip line, and m2.css and menu.js after the mockup's stylesheet and script.
 #
 # (The mockup builder's notes:) Builds the merge mockup: home.html, the 32 product pages (<product>-<color>.html), the four defaults
 # (tropos.html and mantle.html in Dust, hemisphere.html in Ice, core.html in Dust), logo-sheet.html, site.css and site.js.
@@ -365,7 +367,7 @@ def footer(c=None):
     nav = ''.join(f'<a href="{h}">{t}</a>' for h, t, _ in links(c)) + '<a href="#contact">Contact</a>'
     bar = ''.join(f'<i data-c="{d["c"]}"></i>' for d in COLORS)
     return (f'<footer class="foot t-night">{mark("night")}<nav class="nav" aria-label="Footer">{nav}</nav>'
-            f'<div class="foot-small cap"><span>Designed in San Francisco. &copy; 2026 EARF</span><span>Pictures are renders. Nothing is built yet.</span></div></footer>\n'
+            f'<div class="foot-small cap"><span>Designed in San Francisco. &copy; 2026 EARF</span><span>Pictures are renders. Nothing is built&nbsp;yet.</span></div></footer>\n'
             f'<div class="colorbar" aria-hidden="true">{bar}</div>')
 
 
@@ -521,12 +523,13 @@ HAB_POS = {'red': '50% 60%', 'orange': '50% 52%', 'amber': '50% 55%', 'green': '
 def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/'):
     """pre_head goes in <head> before the stylesheet (the opening's choice and its rules); pre_body first in <body>,
     before the skip link (the opening's ground, its globe and their clock), in live's order."""
+    desc = CFG['desc'](path, desc)                  # (M2) a product page's share text is C7's
     nx = '\n' + CFG['head'](path, title, desc)          # noindex, the icons, the canonical address, the share card
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">{nx}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">{nx}
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {pre_head}<link rel="stylesheet" href="{CSS_HREF}">
@@ -942,7 +945,7 @@ def not_found():
     <p class="stand">That page doesn&rsquo;t exist. Start from the <a href="/">home page</a>, or open Tropos in any color below.</p>
   </div>
   <div class="worlds8 t-paper">
-    <div class="strip-head"><p class="label">Tropos, in all eight</p><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+    <div class="strip-head"><p class="label">Tropos, in all eight</p><p class="cap">Each one opens Tropos in that color.</p></div>
     {strip('tropos', cls='worlds8')}
   </div>
 </section>
@@ -978,11 +981,13 @@ def build_site(dest):
            .replace('{{SPIN_SIZE}}', f'{SPIN["cols"] * 100}% {SPIN["rows"] * 100}%'))
     # the picker's rules (chips.css), after the rest, as e78/b-chips --chips 3 built them
     css += '\n' + open(os.path.join(HERE, 'chips.css'), encoding='utf-8').read()
+    css += open(os.path.join(HERE, 'm2.css'), encoding='utf-8').read()      # batch M2
     # the contact page's heading sits in its section label, as the home's "Write to us" does: the same reset
     css += '\n.sec-label h1 { font: inherit; letter-spacing: inherit; text-transform: inherit; }\n'
     # their header stands above the page instead of over a picture: the side margins of the header over a picture
     css += '.top.in-flow { padding: 0 var(--m); }\n'
     js = open(os.path.join(HERE, 'site.js'), encoding='utf-8').read().replace('{{SPIN}}', json.dumps(SPIN))
+    js += open(os.path.join(HERE, 'menu.js'), encoding='utf-8').read()     # batch M2
     css, js = fill(css), fill(js)
     v = lambda t: hashlib.sha1(t.encode()).hexdigest()[:10]
     CSS_HREF, JS_HREF = f'/assets/site.css?v={v(css)}', f'/assets/site.js?v={v(js)}'

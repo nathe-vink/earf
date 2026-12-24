@@ -11,7 +11,7 @@ const only = process.argv[5] ? new RegExp(process.argv[5]) : null;
     const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
     const shot = async (url, f) => { await pg.goto(url, { waitUntil: 'load' });
       await pg.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); }
-        document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; }); await Promise.race([Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))), new Promise(r => setTimeout(r, 8000))]); scrollTo(0, 0); await document.fonts.ready; });
+        document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; }); await Promise.race([Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))), new Promise(r => setTimeout(r, 8000))]); await Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => {}) : 0)); scrollTo(0, 0); await document.fonts.ready; });
       await pg.mouse.move(0, h - 1); await pg.waitForTimeout(400); await pg.screenshot({ path: f, fullPage: true }); };
     for (const [ra, rb] of pairs) { if (only && !only.test(rb)) continue;
       const n = (rb === '/' ? 'home' : rb.slice(1).replace('/', '-')) + '-' + w, fa = `${out}/${n}-a.png`, fb = `${out}/${n}-b.png`;
