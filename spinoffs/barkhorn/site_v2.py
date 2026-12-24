@@ -2198,6 +2198,10 @@ LAMP_GIT = {
 # C6n: every Hemisphere master (the cord-only lamp with the black inside; the critic passed, the coordinator 9 Dec 14:01) is read
 # from r32-lamps-final 654afbd7a3, renders/2026-12-08/barkhorn/lamp-site/final-cord/, never from final/ (Core's masters stay there)
 HEMI_GIT = ('654afbd7a3', 'renders/2026-12-08/barkhorn/lamp-site/final-cord/')
+# M3: Core in the owner's pours (the owner, 24 Dec: "yes, put the new cores on with the switch"): core-<tint>, core-row and
+# core-row-day are read from r32-lamps-final ee39690c8d, renders/2026-12-23/barkhorn/lamp-site/core-pours/, never from final/
+CORE_GIT = ('ee39690c8df1035137911697d6dbb0420c9221b6', 'renders/2026-12-23/barkhorn/lamp-site/core-pours/')
+CORE_FILES = {f'core-{n}.png' for n in ('ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke')} | {'core-row.png', 'core-row-day.png'}
 
 
 def _lamp_src(web, src):
@@ -2206,6 +2210,8 @@ def _lamp_src(web, src):
     d, b = os.path.split(rel)
     if d == os.path.dirname(LAMP_FINAL) and b.startswith('hemisphere-'):
         return _git_src(HEMI_GIT[0], HEMI_GIT[1] + b)
+    if d == os.path.dirname(LAMP_FINAL) and b in CORE_FILES:
+        return _git_src(CORE_GIT[0], CORE_GIT[1] + b)
     return _git_src(LAMP_GIT[rel], rel) if rel in LAMP_GIT else os.path.join(web.ROOT, src)
 
 
@@ -2237,7 +2243,8 @@ MANTLE_BAR = 'renders/2026-11-25/barkhorn/bar-fix/mantle-bar.png'      # C6i-7: 
 _OLD_MANTLE_BAR = 'renders/2026-11-11/barkhorn/product/planet-bar/mantle-bar.png'   # Mantle in Ember at the bar (r33-speaker-horn 8ebd1690)
 LAMP_FINAL = 'renders/2026-11-10/barkhorn/lamp-site/final/{f}.png'
 NAMES = dict(zip(RC_KEYS, ['ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke']))
-CORE_LM = {'red': 45, 'orange': 51, 'amber': 63, 'green': 38, 'blue': 39, 'violet': 33, 'ice': 95, 'black': 35}      # lm out of the ball (photometry.txt 3205c545)
+CORE_LM = {'red': 39, 'orange': 33, 'amber': 52, 'green': 26, 'blue': 33, 'violet': 27, 'ice': 98, 'black': 17}      # M3: lm out of the ball in the pours (r32 654afbd7a3, renders/2026-11-21/barkhorn/lamp-site/pass/photometry.md, rounded half up)
+_CORE_LM_3205 = {'red': 45, 'orange': 51, 'amber': 63, 'green': 38, 'blue': 39, 'violet': 33, 'ice': 95, 'black': 35}      # was (photometry.txt 3205c545)
 HEMI_LM = {'red': 257, 'orange': 282, 'amber': 322, 'green': 197, 'blue': 220, 'violet': 196, 'ice': 415, 'black': 178}   # lm out with the black inside (r32-lamps-final 6bc9bf7402, final-black/photometry/README.txt); was 3205c545's
 _HEMI_LM_3205 = {'red': 307, 'orange': 353, 'amber': 380, 'green': 282, 'blue': 270, 'violet': 258, 'ice': 521, 'black': 260}
 # the bar (r33-speaker-horn ac342ff0, approved as a direction 2026-11-12; with the new record wall 9e8ddccf): five Hemispheres over the counter, two Cores on it;
