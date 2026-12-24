@@ -540,8 +540,10 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     cv = '\n<link rel="expect" href="#about-h" blocking="render">' if wash else ''
     # (M8, M8b) the short fade between two colors of one piece (the owner, 24 Dec 20:27): only the product pages opt in to a
     # cross-document view transition (never under reduced motion). It runs only when a colour chip is activated and leads to
-    # another colour of the same piece; then the old page is scrolled to the top before its snapshot, so the two layouts line
-    # up. Everything else, back and forward included, is the plain switch and the old page does not move. Decided before the
+    # another colour of the same piece; then the old page shows its top in its snapshot, so the two layouts line
+    # up (the page's content is moved down by its scroll for the snapshot, not scrolled, so the scroll the browser keeps for
+    # a later back is still the reader's; a page restored from the back/forward cache drops the move). Everything else, back
+    # and forward included, is the plain switch and the old page does not move. Decided before the
     # first render (the head), on both sides: pageswap on the old page, pagereveal on the new one
     if wash:
         cv += ('\n<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>'
@@ -552,7 +554,9 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
                'addEventListener("pageshow",function(e){if(e.persisted){bf=1;c=null}});'
                'addEventListener("pageswap",function(e){var t=e.viewTransition;if(!t)return;var k=c;c=null;var A=e.activation,to=k&&k.h;'
                'try{if(A&&A.navigationType==="traverse")k=null;else if(A&&A.entry&&A.entry.url)to=new URL(A.entry.url).pathname}catch(x){}'
-               'if(!k||Date.now()-k.t>1e4||to!==k.h||!same(P,to)){t.skipTransition();return}if(scrollY>0)scrollTo(0,0)});'
+               'if(!k||Date.now()-k.t>1e4||to!==k.h||!same(P,to)){t.skipTransition();return}'
+               'if(scrollY>0)document.body.style.transform="translateY("+scrollY+"px)"});'
+               'addEventListener("pageshow",function(e){if(e.persisted)document.body.style.transform=""});'
                'addEventListener("pagereveal",function(e){var t=e.viewTransition;if(!t)return;var f="",tr=bf;'
                'try{var N=navigation.activation;if(N.navigationType==="traverse")tr=1;f=new URL(N.from.url).pathname}catch(x){try{f=new URL(document.referrer).pathname}catch(y){}}'
                'try{if((performance.getEntriesByType("navigation")[0]||{}).type==="back_forward")tr=1}catch(z){}'
