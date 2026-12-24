@@ -45,5 +45,5 @@
 
 /* ---------- batch M6 (the owner, 24 Dec): no pull quote; the About paragraph alone, one column under its label, in the
    'Write to us' lead's type (.stand: Instrument Sans 19-23 px, 1.36), about 60-65 characters a line ---------- */
-.about-text { grid-column: 1 / -1; max-width: 34em; padding-top: 0; font: 400 clamp(19px, 1.55vw, 23px)/1.36 var(--sans); }
+.about-text { grid-column: 1 / -1; max-width: 30em; padding-top: 0; font: 400 clamp(19px, 1.55vw, 23px)/1.36 var(--sans); }
 @media (max-width: 900px) { .about-text { margin-top: 0; font-size: 18px; } }      /* the lead's phone size, 18 px, as today */
