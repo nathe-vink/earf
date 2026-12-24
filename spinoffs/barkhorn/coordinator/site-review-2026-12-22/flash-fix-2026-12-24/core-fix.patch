@@ -1,0 +1,1073 @@
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/404.html fx-core/404.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/404.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/404.html	2026-12-24 08:05:46.610661222 +0000
+@@ -10,7 +10,7 @@
+ <link rel="preload" href="/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+ <title>Not found · EARF</title>
+ <meta name="description" content="That page does not exist.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="not-found">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/assets/site.css fx-core/assets/site.css
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/assets/site.css	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/assets/site.css	2026-12-24 08:05:46.610066435 +0000
+@@ -643,3 +643,15 @@
+ 
+ .sec-label h1 { font: inherit; letter-spacing: inherit; text-transform: inherit; }
+ .top.in-flow { padding: 0 var(--m); }
++
++
++/* ---------- e89 flash fixes (scratch) ---------- */
++/* the first screen's ground while the page comes in: the opener carries its wash itself, so a page drawn before its
++   picture box is parsed shows its own color there, not the night ground (with the head's inline canvas color) */
++.opener { background: var(--wash); }
++/* the first picture's own box, until the picture is drawn over it: its render's ground (and, with --lqip, a
++   12 x 15 px blur of the render, laid as the picture is: cover, at its --pos), not the wash. On the picture, not the
++   figure, whose box on a phone also holds the footnote's row, where the wash stays */
++.op-fig > img:first-child { background-color: var(--ground, transparent); }
++.op-fig > img:first-child { background-image: var(--lqip, none); background-repeat: no-repeat; background-size: cover; background-position: var(--pos, 50% 50%); }
++@media (max-width: 900px) { .op-fig > img:first-child { background-position: var(--pos-m, var(--pos, 50% 50%)); } }
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/contact.html fx-core/contact.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/contact.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/contact.html	2026-12-24 08:05:46.610538857 +0000
+@@ -22,7 +22,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/og-home.jpg">
+ <title>Contact · EARF</title>
+ <meta name="description" content="Everything is made to order, so we quote each piece instead of listing prices. Designers, dealers and press: the same address. hello@earf.world">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="contact">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/acid.html fx-core/core/acid.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/acid.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/core/acid.html	2026-12-24 08:05:46.620043859 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#D3C720,#D3C720) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/core-acid.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-core-acid.jpg">
+ <title>Core in Acid · EARF</title>
+ <meta name="description" content="A table lamp in translucent golden yellow cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product core chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%" data-twin="/img/rc/core-acid-unlit.webp" data-twin-alt="Core in Acid, switched off."><img src="/img/rc/core-acid.webp" width="1200" height="1500" alt="Core lit in Acid, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
++  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%;--ground:#21211F;--lqip:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAA8AAkA4JYwCw7EPABMOiAAA/vvbvg0tjmb0J8frRAJGx6dntW3eG2jfMKrCaDmK6bqYJP1pNascEauSQAAA)" data-twin="/img/rc/core-acid-unlit.webp" data-twin-alt="Core in Acid, switched off."><img src="/img/rc/core-acid.webp" width="1200" height="1500" alt="Core lit in Acid, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="acid" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/dust.html fx-core/core/dust.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/dust.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/core/dust.html	2026-12-24 08:05:46.621862322 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#DF6C1F,#DF6C1F) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/core-dust.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-core-dust.jpg">
+ <title>Core in Dust · EARF</title>
+ <meta name="description" content="A table lamp in translucent orange cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product core chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%" data-twin="/img/rc/core-dust-unlit.webp" data-twin-alt="Core in Dust, switched off."><img src="/img/rc/core-dust.webp" width="1200" height="1500" alt="Core lit in Dust, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
++  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%;--ground:#21201F;--lqip:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoMAA8AAkA4JYwCdAEO/zqgAAD++9u90ng3xgK+w3k/aXMajcXzIsmvbQTIzo28ymgeOtJrVV0zxN4sHmSbLuAA)" data-twin="/img/rc/core-dust-unlit.webp" data-twin-alt="Core in Dust, switched off."><img src="/img/rc/core-dust.webp" width="1200" height="1500" alt="Core lit in Dust, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="dust" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/ember.html fx-core/core/ember.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/ember.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/core/ember.html	2026-12-24 08:05:46.621128395 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#B30F0C,#B30F0C) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/core-ember.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-core-ember.jpg">
+ <title>Core in Ember · EARF</title>
+ <meta name="description" content="A table lamp in translucent red cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product core chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%" data-twin="/img/rc/core-ember-unlit.webp" data-twin-alt="Core in Ember, switched off."><img src="/img/rc/core-ember.webp" width="1200" height="1500" alt="Core lit in Ember, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
++  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%;--ground:#221F1F;--lqip:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoMAA8AAkA4JYgCdDBOwZCFT8xJvAD++9vLFq7PWgdzXg6iP2GN6mmRbwlECS+d3KZ1uV6Vlt1zK/SUc+gBUZMDbo1opQAA)" data-twin="/img/rc/core-ember-unlit.webp" data-twin-alt="Core in Ember, switched off."><img src="/img/rc/core-ember.webp" width="1200" height="1500" alt="Core lit in Ember, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="ember" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/fog.html fx-core/core/fog.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/fog.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/core/fog.html	2026-12-24 08:05:46.622265963 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#BFCDD6,#BFCDD6) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/core-fog.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-core-fog.jpg">
+ <title>Core in Fog · EARF</title>
+ <meta name="description" content="A table lamp in clear cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product core chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%" data-twin="/img/rc/core-fog-unlit.webp" data-twin-alt="Core in Fog, switched off."><img src="/img/rc/core-fog.webp" width="1200" height="1500" alt="Core lit in Fog, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
++  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%;--ground:#232221;--lqip:url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQAgCdASoMAA8AAkA4JZQCdIExGBs5nrK/rlAA/vvccf6VW5jOoHpIPD4nWb0bW5kGchp70FWfoZPjhzSBwQafunAgAA==)" data-twin="/img/rc/core-fog-unlit.webp" data-twin-alt="Core in Fog, switched off."><img src="/img/rc/core-fog.webp" width="1200" height="1500" alt="Core lit in Fog, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="fog" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/haze.html fx-core/core/haze.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/haze.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/core/haze.html	2026-12-24 08:05:46.620647740 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#5520B8,#5520B8) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/core-haze.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-core-haze.jpg">
+ <title>Core in Haze · EARF</title>
+ <meta name="description" content="A table lamp in translucent violet cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product core chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%" data-twin="/img/rc/core-haze-unlit.webp" data-twin-alt="Core in Haze, switched off."><img src="/img/rc/core-haze.webp" width="1200" height="1500" alt="Core lit in Haze, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
++  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%;--ground:#1F1F1F;--lqip:url(data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAwAgCdASoMAA8AAkA4JYwCdH8AGBr6zyLvAAD++9vLC98OeCKiidgQg5L/e/SOS72tiLqzfu8zL9rXUAA=)" data-twin="/img/rc/core-haze-unlit.webp" data-twin-alt="Core in Haze, switched off."><img src="/img/rc/core-haze.webp" width="1200" height="1500" alt="Core lit in Haze, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="haze" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/ice.html fx-core/core/ice.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/ice.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/core/ice.html	2026-12-24 08:05:46.622758452 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#1464B8,#1464B8) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/core-ice.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-core-ice.jpg">
+ <title>Core in Ice · EARF</title>
+ <meta name="description" content="A table lamp in translucent ice blue cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product core chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%" data-twin="/img/rc/core-ice-unlit.webp" data-twin-alt="Core in Ice, switched off."><img src="/img/rc/core-ice.webp" width="1200" height="1500" alt="Core lit in Ice, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
++  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%;--ground:#1F2021;--lqip:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoMAA8AAkA4JYgCdAEPABIL5AD++9s5wlfrptEAJ4qb/URMN5Ne445APTKeTMTRZkxLe1Vv1r90IatHaovjgAAA)" data-twin="/img/rc/core-ice-unlit.webp" data-twin-alt="Core in Ice, switched off."><img src="/img/rc/core-ice.webp" width="1200" height="1500" alt="Core lit in Ice, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="ice" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/poison.html fx-core/core/poison.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/poison.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/core/poison.html	2026-12-24 08:05:46.620368338 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#08702A,#08702A) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/core-poison.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-core-poison.jpg">
+ <title>Core in Poison · EARF</title>
+ <meta name="description" content="A table lamp in translucent bottle green cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product core chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%" data-twin="/img/rc/core-poison-unlit.webp" data-twin-alt="Core in Poison, switched off."><img src="/img/rc/core-poison.webp" width="1200" height="1500" alt="Core lit in Poison, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
++  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%;--ground:#1E1F1F;--lqip:url(data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoMAA8AAkA4JQBYdiHf6p0cgAD++9scVmu02OGvP2OHWY66mv1r90IZE32gaAAA)" data-twin="/img/rc/core-poison-unlit.webp" data-twin-alt="Core in Poison, switched off."><img src="/img/rc/core-poison.webp" width="1200" height="1500" alt="Core lit in Poison, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="poison" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/smoke.html fx-core/core/smoke.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/core/smoke.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/core/smoke.html	2026-12-24 08:05:46.622552388 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#2D2A2B,#2D2A2B) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/core-smoke.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-core-smoke.jpg">
+ <title>Core in Smoke · EARF</title>
+ <meta name="description" content="A table lamp in smoked gray cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product core chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%" data-twin="/img/rc/core-smoke-unlit.webp" data-twin-alt="Core in Smoke, switched off."><img src="/img/rc/core-smoke.webp" width="1200" height="1500" alt="Core lit in Smoke, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
++  <figure class="fig sw sw-hang op-fig t-wash" style="--pos:50% 55%;--pos-m:50% 55%;--ground:#1F1F1F;--lqip:url(data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAQCdASoMAA8AAkA4JaQAAuddTV7gAAD++9scYb54+A3kbngOq8xgAAA=)" data-twin="/img/rc/core-smoke-unlit.webp" data-twin-alt="Core in Smoke, switched off."><img src="/img/rc/core-smoke.webp" width="1200" height="1500" alt="Core lit in Smoke, sitting low in its satin base of the same color." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">In the box: the lamp, its dock, a 6.6&nbsp;ft (2&nbsp;m) braided USB-C cable and a 20&nbsp;W USB-C adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="smoke" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/acid.html fx-core/hemisphere/acid.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/acid.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/hemisphere/acid.html	2026-12-24 08:05:46.613813668 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#D3C720,#D3C720) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/hemisphere-acid.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-hemisphere-acid.jpg">
+ <title>Hemisphere in Acid · EARF</title>
+ <meta name="description" content="A pendant in translucent golden yellow cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product hemisphere chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%" data-twin="/img/rc/hemisphere-acid-unlit.webp" data-twin-alt="Hemisphere in Acid, switched off."><img src="/img/rc/hemisphere-acid.webp" width="1200" height="1500" alt="Hemisphere lit, its Acid shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
++  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%;--ground:#21211F;--lqip:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoMAA8AAkA4JZQAAudgADxq8AD+/Kh25SRb3nBSt+wfS3Rr3umBFQ/vqVYMnYfZ4yLkO5n4x++S4I3XN/HkZAAA)" data-twin="/img/rc/hemisphere-acid-unlit.webp" data-twin-alt="Hemisphere in Acid, switched off."><img src="/img/rc/hemisphere-acid.webp" width="1200" height="1500" alt="Hemisphere lit, its Acid shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="acid" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/dust.html fx-core/hemisphere/dust.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/dust.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/hemisphere/dust.html	2026-12-24 08:05:46.614770393 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#DF6C1F,#DF6C1F) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/hemisphere-dust.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-hemisphere-dust.jpg">
+ <title>Hemisphere in Dust · EARF</title>
+ <meta name="description" content="A pendant in translucent orange cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product hemisphere chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%" data-twin="/img/rc/hemisphere-dust-unlit.webp" data-twin-alt="Hemisphere in Dust, switched off."><img src="/img/rc/hemisphere-dust.webp" width="1200" height="1500" alt="Hemisphere lit, its Dust shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
++  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%;--ground:#22201F;--lqip:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoMAA8AAkA4JZQCdAEPAFsWYJEAAP78qHblJFvecFK3rnr85AeyngZhb/x3OA3cELtnm4GaHbnOIoGWRxL52u0iAWoNoFwAAAA=)" data-twin="/img/rc/hemisphere-dust-unlit.webp" data-twin-alt="Hemisphere in Dust, switched off."><img src="/img/rc/hemisphere-dust.webp" width="1200" height="1500" alt="Hemisphere lit, its Dust shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="dust" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/ember.html fx-core/hemisphere/ember.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/ember.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/hemisphere/ember.html	2026-12-24 08:05:46.614592102 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#B30F0C,#B30F0C) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/hemisphere-ember.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-hemisphere-ember.jpg">
+ <title>Hemisphere in Ember · EARF</title>
+ <meta name="description" content="A pendant in translucent red cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product hemisphere chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%" data-twin="/img/rc/hemisphere-ember-unlit.webp" data-twin-alt="Hemisphere in Ember, switched off."><img src="/img/rc/hemisphere-ember.webp" width="1200" height="1500" alt="Hemisphere lit, its Ember shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
++  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%;--ground:#231F1F;--lqip:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoMAA8AAkA4JQBOgCHgCmxPPbAA/vyocprLBhrerPMXOvz4+PZJMvcLSaXnpCVYc83L9rxFIDdpDlE9tSF5ht/Li93KFPtjvYAAAA==)" data-twin="/img/rc/hemisphere-ember-unlit.webp" data-twin-alt="Hemisphere in Ember, switched off."><img src="/img/rc/hemisphere-ember.webp" width="1200" height="1500" alt="Hemisphere lit, its Ember shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="ember" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/fog.html fx-core/hemisphere/fog.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/fog.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/hemisphere/fog.html	2026-12-24 08:05:46.614983002 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#BFCDD6,#BFCDD6) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/hemisphere-fog.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-hemisphere-fog.jpg">
+ <title>Hemisphere in Fog · EARF</title>
+ <meta name="description" content="A pendant in clear cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product hemisphere chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%" data-twin="/img/rc/hemisphere-fog-unlit.webp" data-twin-alt="Hemisphere in Fog, switched off."><img src="/img/rc/hemisphere-fog.webp" width="1200" height="1500" alt="Hemisphere lit, its Fog shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
++  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%;--ground:#232120;--lqip:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoMAA8AAkA4JZwAAudgAEwXoDhAAP78RikCP3H+Bmnm35fBcIfTYjFxkW4Z783S3G6nBsGDSlJ5XNXC6t4uAAAA)" data-twin="/img/rc/hemisphere-fog-unlit.webp" data-twin-alt="Hemisphere in Fog, switched off."><img src="/img/rc/hemisphere-fog.webp" width="1200" height="1500" alt="Hemisphere lit, its Fog shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="fog" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/haze.html fx-core/hemisphere/haze.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/haze.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/hemisphere/haze.html	2026-12-24 08:05:46.614282654 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#5520B8,#5520B8) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/hemisphere-haze.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-hemisphere-haze.jpg">
+ <title>Hemisphere in Haze · EARF</title>
+ <meta name="description" content="A pendant in translucent violet cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product hemisphere chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%" data-twin="/img/rc/hemisphere-haze-unlit.webp" data-twin-alt="Hemisphere in Haze, switched off."><img src="/img/rc/hemisphere-haze.webp" width="1200" height="1500" alt="Hemisphere lit, its Haze shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
++  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%;--ground:#1F1F1F;--lqip:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAgCdASoMAA8AAkA4JZwCdH8AGBr//qBcAAAA/vyn4ZI+FkfSWV6uOmZ3suFEW/dn1/VjAQo+UBsCXh+PIhg6ovt8AAAA)" data-twin="/img/rc/hemisphere-haze-unlit.webp" data-twin-alt="Hemisphere in Haze, switched off."><img src="/img/rc/hemisphere-haze.webp" width="1200" height="1500" alt="Hemisphere lit, its Haze shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="haze" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/ice.html fx-core/hemisphere/ice.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/ice.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/hemisphere/ice.html	2026-12-24 08:05:46.615356736 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#1464B8,#1464B8) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/hemisphere-ice.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-hemisphere-ice.jpg">
+ <title>Hemisphere in Ice · EARF</title>
+ <meta name="description" content="A pendant in translucent ice blue cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product hemisphere chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%" data-twin="/img/rc/hemisphere-ice-unlit.webp" data-twin-alt="Hemisphere in Ice, switched off."><img src="/img/rc/hemisphere-ice.webp" width="1200" height="1500" alt="Hemisphere lit, its Ice shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
++  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%;--ground:#1F2021;--lqip:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoMAA8AAkA4JYwCdAEPAFNiQoAA/vyocpqlZF9TwU7Zjr6ARimJXoSDyQgxFt9XpZml3vaggnX9pQR2svZLgh+03iWxoAAA)" data-twin="/img/rc/hemisphere-ice-unlit.webp" data-twin-alt="Hemisphere in Ice, switched off."><img src="/img/rc/hemisphere-ice.webp" width="1200" height="1500" alt="Hemisphere lit, its Ice shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="ice" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/poison.html fx-core/hemisphere/poison.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/poison.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/hemisphere/poison.html	2026-12-24 08:05:46.614051911 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#08702A,#08702A) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/hemisphere-poison.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-hemisphere-poison.jpg">
+ <title>Hemisphere in Poison · EARF</title>
+ <meta name="description" content="A pendant in translucent bottle green cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product hemisphere chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%" data-twin="/img/rc/hemisphere-poison-unlit.webp" data-twin-alt="Hemisphere in Poison, switched off."><img src="/img/rc/hemisphere-poison.webp" width="1200" height="1500" alt="Hemisphere lit, its Poison shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
++  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%;--ground:#1F1F1F;--lqip:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAA8AAkA4JYwAAudf/yndmAAA/vyn2+GolT04vz2NczFZrC4AKsvvHrMVj38IOJtfUT5WBHQAAA==)" data-twin="/img/rc/hemisphere-poison-unlit.webp" data-twin-alt="Hemisphere in Poison, switched off."><img src="/img/rc/hemisphere-poison.webp" width="1200" height="1500" alt="Hemisphere lit, its Poison shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="poison" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/smoke.html fx-core/hemisphere/smoke.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/hemisphere/smoke.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/hemisphere/smoke.html	2026-12-24 08:05:46.615171247 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#2D2A2B,#2D2A2B) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/hemisphere-smoke.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-hemisphere-smoke.jpg">
+ <title>Hemisphere in Smoke · EARF</title>
+ <meta name="description" content="A pendant in smoked gray cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product hemisphere chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%" data-twin="/img/rc/hemisphere-smoke-unlit.webp" data-twin-alt="Hemisphere in Smoke, switched off."><img src="/img/rc/hemisphere-smoke.webp" width="1200" height="1500" alt="Hemisphere lit, its Smoke shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
++  <figure class="fig sw sw-top-m op-fig t-wash" style="--pos:50% 40%;--pos-m:50% 36%;--ground:#1F1F1F;--lqip:url(data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAQCdASoMAA8AAkA4JaQAAudf/yndMAAA/vyn2+GolT04vz2SsxBhSdjmNGWQLVL6WAAA)" data-twin="/img/rc/hemisphere-smoke-unlit.webp" data-twin-alt="Hemisphere in Smoke, switched off."><img src="/img/rc/hemisphere-smoke.webp" width="1200" height="1500" alt="Hemisphere lit, its Smoke shade glowing beneath a satin black cap." fetchpriority="high" data-light="on"><button type="button" class="light" aria-pressed="true" hidden><span class="light-name">Light</span><span class="light-track" aria-hidden="true"></span><span class="light-state" aria-hidden="true"><span class="w-on">On</span><span class="w-off">Off</span></span></button><figcaption class="fn">The cord: SVT-B 18/2&nbsp;in a black textile braid, 10&nbsp;ft (3&nbsp;m) supplied, cut to the drop at install; the lamp hangs from it alone.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="smoke" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/index.html fx-core/index.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/index.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/index.html	2026-12-24 08:05:46.610857750 +0000
+@@ -74,7 +74,7 @@
+ html.opening .cover-fig > img { opacity: 0 }                        /* the first picture fades up as the ground goes */
+ @media (prefers-reduced-motion: reduce) { html.intro .splash, html.intro .flyer { display: none } html.opening .cover-fig > img { opacity: 1 } }
+ </style>
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="home">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/acid.html fx-core/mantle/acid.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/acid.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/mantle/acid.html	2026-12-24 08:05:46.611296578 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#D3C720,#D3C720) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/mantle-acid-house.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-mantle-acid.jpg">
+ <title>Mantle in Acid · EARF</title>
+ <meta name="description" content="A turntable in translucent golden yellow cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product mantle chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%"><img src="/img/rc/mantle-acid-house.webp" width="1200" height="1500" alt="Mantle in Acid, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%;--ground:#ECE9E0;--lqip:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoMAA8AAkA4JZQAAubd8jjV58eQAP765EdHXrVwtcpBIBwhHzeF03FuvTgYehehNTa2462sAXleHTlubM8FOuffUTh1mPIA)"><img src="/img/rc/mantle-acid-house.webp" width="1200" height="1500" alt="Mantle in Acid, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="acid" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/dust.html fx-core/mantle/dust.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/dust.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/mantle/dust.html	2026-12-24 08:05:46.612731533 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#DF6C1F,#DF6C1F) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/mantle-dust-house.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-mantle-dust.jpg">
+ <title>Mantle in Dust · EARF</title>
+ <meta name="description" content="A turntable in translucent orange cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product mantle chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%"><img src="/img/rc/mantle-dust-house.webp" width="1200" height="1500" alt="Mantle in Dust, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%;--ground:#ECEAE0;--lqip:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoMAA8AAkA4JZQCdAEO0i87KvP1oAD++uRHR16wW7vl5z3arLqd2pUuqWkOeNcX55FNmCQ6J9C5EzaCLUDHzvNZawwGd5j4lNA04AAA)"><img src="/img/rc/mantle-dust-house.webp" width="1200" height="1500" alt="Mantle in Dust, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="dust" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/ember.html fx-core/mantle/ember.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/ember.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/mantle/ember.html	2026-12-24 08:05:46.612493925 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#B30F0C,#B30F0C) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/mantle-ember-house.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-mantle-ember.jpg">
+ <title>Mantle in Ember · EARF</title>
+ <meta name="description" content="A turntable in translucent red cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product mantle chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%"><img src="/img/rc/mantle-ember-house.webp" width="1200" height="1500" alt="Mantle in Ember, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%;--ground:#ECE9E0;--lqip:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoMAA8AAkA4JZQCdAEO0hprsgLAAP765EdHXpT7afAb8UYhg2a2yX1v1YIBiAut+Q00w07g+Ex8jI/pWybBVxmd/JG9RV8AAAA=)"><img src="/img/rc/mantle-ember-house.webp" width="1200" height="1500" alt="Mantle in Ember, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="ember" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/fog.html fx-core/mantle/fog.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/fog.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/mantle/fog.html	2026-12-24 08:05:46.612975658 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#BFCDD6,#BFCDD6) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/mantle-fog-house.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-mantle-fog.jpg">
+ <title>Mantle in Fog · EARF</title>
+ <meta name="description" content="A turntable in clear cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product mantle chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%"><img src="/img/rc/mantle-fog-house.webp" width="1200" height="1500" alt="Mantle in Fog, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%;--ground:#ECEAE0;--lqip:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwAgCdASoMAA8AAkA4JZwC7AEO0i87K1qtIAD++uRHR166J57gWsOqEeMDG0HHbvcoq1+HK9oDsmUVKS4dKgh4DyWkp7rMiAA=)"><img src="/img/rc/mantle-fog-house.webp" width="1200" height="1500" alt="Mantle in Fog, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="fog" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/haze.html fx-core/mantle/haze.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/haze.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/mantle/haze.html	2026-12-24 08:05:46.612178631 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#5520B8,#5520B8) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/mantle-haze-house.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-mantle-haze.jpg">
+ <title>Mantle in Haze · EARF</title>
+ <meta name="description" content="A turntable in translucent violet cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product mantle chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%"><img src="/img/rc/mantle-haze-house.webp" width="1200" height="1500" alt="Mantle in Haze, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%;--ground:#ECEAE0;--lqip:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoMAA8AAkA4JZQAAubdtVIhTpoA/vrkR0delPtp8BvxRiGDZrbJfW/VggGIC635DTTDTuD4THyMj+lbJsFXGZ38u5TcAP5aXqIAAA==)"><img src="/img/rc/mantle-haze-house.webp" width="1200" height="1500" alt="Mantle in Haze, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="haze" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/ice.html fx-core/mantle/ice.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/ice.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/mantle/ice.html	2026-12-24 08:05:46.613498656 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#1464B8,#1464B8) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/mantle-ice-house.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-mantle-ice.jpg">
+ <title>Mantle in Ice · EARF</title>
+ <meta name="description" content="A turntable in translucent ice blue cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product mantle chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%"><img src="/img/rc/mantle-ice-house.webp" width="1200" height="1500" alt="Mantle in Ice, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%;--ground:#ECE9E0;--lqip:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoMAA8AAkA4JZQAAubdtVIhRAAA/vrkR0depxy9YGmFSKUbM6741kIjg79NDpz0nmmGncHwmPkZH6Tg+pNFYfJjgN4TsIWugIAAAA==)"><img src="/img/rc/mantle-ice-house.webp" width="1200" height="1500" alt="Mantle in Ice, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="ice" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/poison.html fx-core/mantle/poison.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/poison.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/mantle/poison.html	2026-12-24 08:05:46.611797321 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#08702A,#08702A) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/mantle-poison-house.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-mantle-poison.jpg">
+ <title>Mantle in Poison · EARF</title>
+ <meta name="description" content="A turntable in translucent bottle green cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product mantle chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%"><img src="/img/rc/mantle-poison-house.webp" width="1200" height="1500" alt="Mantle in Poison, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%;--ground:#ECEAE0;--lqip:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoMAA8AAkA4JZQC7AEO0hprsgLAAP765EdHXpT7afAb8UYhg2a2yX1v1YIBiAut+Q00w07g+Ex8jI/pWybBVxmd/Lgsd4AA)"><img src="/img/rc/mantle-poison-house.webp" width="1200" height="1500" alt="Mantle in Poison, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="poison" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/smoke.html fx-core/mantle/smoke.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/mantle/smoke.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/mantle/smoke.html	2026-12-24 08:05:46.613273918 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#2D2A2B,#2D2A2B) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/mantle-smoke-house.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/card-mantle-smoke.jpg">
+ <title>Mantle in Smoke · EARF</title>
+ <meta name="description" content="A turntable in smoked gray cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product mantle chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%"><img src="/img/rc/mantle-smoke-house.webp" width="1200" height="1500" alt="Mantle in Smoke, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 50%;--pos-m:50% 70%;--ground:#ECE9E0;--lqip:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoMAA8AAkA4JZwC7AEO0hprsgLAAP765EdHXpT7afAb8UYhg2a3ibA1WAwjdNZi/P8z669wfCY+Rkf0rZNgq4zO/lNulAAA)"><img src="/img/rc/mantle-smoke-house.webp" width="1200" height="1500" alt="Mantle in Smoke, its cover off." fetchpriority="high"><figcaption class="fn">Two supplies at the wall: Rega&rsquo;s Neo PSU drives the motor; the phono stage runs on its own 18&nbsp;V adapter.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="smoke" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/acid.html fx-core/tropos/acid.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/acid.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/tropos/acid.html	2026-12-24 08:05:46.615930344 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#D3C720,#D3C720) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/amber-habitat.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/og-amber.jpg">
+ <title>Tropos in Acid · EARF</title>
+ <meta name="description" content="A powered horn speaker in translucent golden yellow cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product tropos chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 55%"><img src="/img/rc/amber-habitat.webp" width="1200" height="1500" alt="Tropos in Acid on wet dark rock in the rain, its reflection in a pool in front" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 55%;--ground:#A0A8A5;--lqip:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoMAA8AAkA4JZQCdAEPCr2bOesAAP7rpAm3epD9C3mKz38h6/3rg969DXR9A/jjI41i2nmcAIbS3Dv1fN8LSRzdob1EPoc4pGNa3gAA)"><img src="/img/rc/amber-habitat.webp" width="1200" height="1500" alt="Tropos in Acid on wet dark rock in the rain, its reflection in a pool in front" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="acid" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/dust.html fx-core/tropos/dust.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/dust.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/tropos/dust.html	2026-12-24 08:05:46.617472093 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#DF6C1F,#DF6C1F) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/orange-habitat.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/og-orange.jpg">
+ <title>Tropos in Dust · EARF</title>
+ <meta name="description" content="A powered horn speaker in translucent orange cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product tropos chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 52%"><img src="/img/rc/orange-habitat.webp" width="1200" height="1500" alt="Tropos in Dust on rippled desert sand at sunset, mesas in the haze behind" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 52%;--ground:#B18A77;--lqip:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwAgCdASoMAA8AAkA4JbACdGuAAs295Mn9lSuAAP7J8HCjugQortgsRn8O5kQt9Ifya3sfC8eiEdxIzqetgL6U/vgD4w9/ytaq9bwodR/oc1AAAAA=)"><img src="/img/rc/orange-habitat.webp" width="1200" height="1500" alt="Tropos in Dust on rippled desert sand at sunset, mesas in the haze behind" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="dust" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/ember.html fx-core/tropos/ember.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/ember.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/tropos/ember.html	2026-12-24 08:05:46.616885298 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#B30F0C,#B30F0C) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/red-habitat.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/og-red.jpg">
+ <title>Tropos in Ember · EARF</title>
+ <meta name="description" content="A powered horn speaker in translucent red cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product tropos chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 60%"><img src="/img/rc/red-habitat.webp" width="1200" height="1500" alt="Tropos in Ember, standing on a lava field at dusk with glowing streams" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 60%;--ground:#694F56;--lqip:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoMAA8AAkA4JQBOgBuD5eh6gAD+3GcFB1nbi3QC0g7sBP9IDJBHzBTcwk0/WO+9fo+K3av0FYST2O3vvPJxgMOba0UE1zoNbOoKAAAA)"><img src="/img/rc/red-habitat.webp" width="1200" height="1500" alt="Tropos in Ember, standing on a lava field at dusk with glowing streams" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="ember" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/fog.html fx-core/tropos/fog.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/fog.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/tropos/fog.html	2026-12-24 08:05:46.617850776 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#BFCDD6,#BFCDD6) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/ice-habitat.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/og-ice.jpg">
+ <title>Tropos in Fog · EARF</title>
+ <meta name="description" content="A powered horn speaker in clear cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product tropos chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 72%"><img src="/img/rc/ice-habitat.webp" width="1200" height="1500" alt="Tropos in Fog, in the grass on a hillside, in fog at dawn" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 72%;--ground:#969FA3;--lqip:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoMAA8AAkA4JZQCdAEPDvsTcOJZgAD+1+u1R1TtaqR2kp0IQ9unswWD4+n1+XYnxMVQJvL649q7s6w4vnX5oXQCTyD30GVewAA=)"><img src="/img/rc/ice-habitat.webp" width="1200" height="1500" alt="Tropos in Fog, in the grass on a hillside, in fog at dawn" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="fog" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/haze.html fx-core/tropos/haze.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/haze.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/tropos/haze.html	2026-12-24 08:05:46.616512349 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#5520B8,#5520B8) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/violet-habitat.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/og-violet.jpg">
+ <title>Tropos in Haze · EARF</title>
+ <meta name="description" content="A powered horn speaker in translucent violet cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product tropos chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 62%"><img src="/img/rc/violet-habitat.webp" width="1200" height="1500" alt="Tropos in Haze, in dry grass on rolling hills that fade into violet haze, the sun low from the side" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 62%;--ground:#897D8D;--lqip:url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMAA8AAkA4JQBOgCFTDKxNigAA+I1gGsNR+iyTyAZFQBHmcv/AaZEYtpsiNCIFTnHPoJXnbwH9nP76GDAAAA==)"><img src="/img/rc/violet-habitat.webp" width="1200" height="1500" alt="Tropos in Haze, in dry grass on rolling hills that fade into violet haze, the sun low from the side" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="haze" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/ice.html fx-core/tropos/ice.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/ice.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/tropos/ice.html	2026-12-24 08:05:46.618870834 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#1464B8,#1464B8) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/blue-habitat.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/og-blue.jpg">
+ <title>Tropos in Ice · EARF</title>
+ <meta name="description" content="A powered horn speaker in translucent ice blue cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product tropos chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 58%"><img src="/img/rc/blue-habitat.webp" width="1200" height="1500" alt="Tropos in Ice, out on the snow in the last sun" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 58%;--ground:#9797A0;--lqip:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoMAA8AAkA4JZwCdAEO9Z0lsdwQAP7wrCOsfffPWPU3UX/LAgzuK9kl2WgqChK+z2Akr+YNXXGEpa9IsDetDbDSBrcRLf+tpGArHecAq443yNeHEAA=)"><img src="/img/rc/blue-habitat.webp" width="1200" height="1500" alt="Tropos in Ice, out on the snow in the last sun" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="ice" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/poison.html fx-core/tropos/poison.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/poison.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/tropos/poison.html	2026-12-24 08:05:46.616206437 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#08702A,#08702A) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/green-habitat.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/og-green.jpg">
+ <title>Tropos in Poison · EARF</title>
+ <meta name="description" content="A powered horn speaker in translucent bottle green cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product tropos chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 58%"><img src="/img/rc/green-habitat.webp" width="1200" height="1500" alt="Tropos in Poison, standing in ivy and leaf litter in a dark forest with dappled sun" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 58%;--ground:#2D2F20;--lqip:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoMAA8AAkA4JZQAAt0MuVVfAAD++4eUmJFH8/55dZqUFuer51T0GERH2c0fsnRGk6j00wS/2uhR/nvfr9ENIAAA)"><img src="/img/rc/green-habitat.webp" width="1200" height="1500" alt="Tropos in Poison, standing in ivy and leaf litter in a dark forest with dappled sun" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="poison" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/smoke.html fx-core/tropos/smoke.html
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/tropos/smoke.html	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/tropos/smoke.html	2026-12-24 08:05:46.618378483 +0000
+@@ -3,6 +3,9 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<style>html{background:#121114 linear-gradient(#2D2A2B,#2D2A2B) 0 0/100% 100vh no-repeat}</style>
++<link rel="preload" as="image" href="/img/rc/black-habitat.webp" fetchpriority="high">
++<link rel="expect" href="#about-h" blocking="render">
+ <meta name="robots" content="noindex, nofollow">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+@@ -22,7 +25,7 @@
+ <meta name="twitter:image" content="https://www.earf.world/img/rc/og-black.jpg">
+ <title>Tropos in Smoke · EARF</title>
+ <meta name="description" content="A powered horn speaker in smoked gray cast acrylic. In development. Made to order.">
+-<link rel="stylesheet" href="/assets/site.css?v=5584259402">
++<link rel="stylesheet" href="/assets/site.css?v=aa3eb6b086">
+ <script src="/assets/site.js?v=28ba393bcf" defer></script>
+ </head>
+ <body class="product tropos chips-swatches">
+@@ -40,7 +43,7 @@
+     </div>
+     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
+   </div>
+-  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 60%"><img src="/img/rc/black-habitat.webp" width="1200" height="1500" alt="Tropos in Smoke, in open grassland at dusk, a meteor just come down behind it: a small crater on fire, a black column of smoke, more meteors falling and two fires far off" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
++  <figure class="fig op-fig t-wash" style="--pos:50% 60%;--pos-m:50% 60%;--ground:#635758;--lqip:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAgCdASoMAA8AAkA4JZQCdAEK1tjBs9jroAD+9v8996VFpRK++LTns4dvnHN9frgrn8eUvczKPCfr/L/2fR31JGWfTePqVBHtMtsd5OKBDyZiD+opMFgAAAA=)"><img src="/img/rc/black-habitat.webp" width="1200" height="1500" alt="Tropos in Smoke, in open grassland at dusk, a meteor just come down behind it: a small crater on fire, a black column of smoke, more meteors falling and two fires far off" fetchpriority="high"><figcaption class="fn">With a pair: two power cords and a 16&nbsp;ft (5&nbsp;m) link cable between the speakers.</figcaption></figure>
+ </section>
+ 
+ <section class="p-about t-wash" data-c="smoke" aria-labelledby="about-h">
+diff -ru '--exclude=*.webp' '--exclude=*.jpg' '--exclude=*.png' '--exclude=*.woff2' /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/vercel.json fx-core/vercel.json
+--- /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree13/spinoffs/barkhorn/site/vercel.json	2026-12-24 05:53:45.000000000 +0000
++++ fx-core/vercel.json	2026-12-24 08:05:46.623188274 +0000
+@@ -70,6 +70,15 @@
+       ]
+     },
+     {
++      "source": "/brand/(.*)",
++      "headers": [
++        {
++          "key": "Cache-Control",
++          "value": "public, max-age=3600, must-revalidate"
++        }
++      ]
++    },
++    {
+       "source": "/assets/(.*)",
+       "headers": [
+         {
+@@ -99,4 +108,4 @@
+       "r48-*": false
+     }
+   }
+-}
+\ No newline at end of file
++}
