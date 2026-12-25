@@ -1,0 +1,2570 @@
+{
+ "summary": {
+  "taps": 8220,
+  "byTree": {
+   "M7C": 4110,
+   "M9": 4110
+  },
+  "byKind": {
+   "uniform": 3456,
+   "edge": 1980,
+   "heroTap": 2160,
+   "aboveLight": 48,
+   "gapTap-1": 192,
+   "gapTap": 192,
+   "gapTap+1": 192
+  },
+  "byShape": {
+   "3": 700,
+   "6": 1436,
+   "10": 700,
+   "12": 1436,
+   "14": 604,
+   "16": 700,
+   "20": 1436,
+   "4/14": 604,
+   "14/4": 604
+  },
+  "chromeCtl": {
+   "none": 5530,
+   "chip": 1652,
+   "order": 392,
+   "all-specs": 178,
+   "light": 168,
+   "brand": 138,
+   "menu": 132,
+   "lamp-name": 30
+  },
+  "chromeNoClick": 117,
+  "scrollMoved": 0,
+  "emu": {
+   "emu-g": {
+    "exact": 8220,
+    "ctlOnly": 0,
+    "agreeCtl": 8220,
+    "wrongCtl": 0,
+    "extra": 0,
+    "missed": 0,
+    "agreeCtlPct": 100.0,
+    "exactPct": 100.0,
+    "msMedian": 2.9,
+    "msMax": 19.7,
+    "errors": 0,
+    "byShape": {
+     "10": {
+      "exact": 700
+     },
+     "12": {
+      "exact": 1436
+     },
+     "14": {
+      "exact": 604
+     },
+     "14/4": {
+      "exact": 604
+     },
+     "16": {
+      "exact": 700
+     },
+     "20": {
+      "exact": 1436
+     },
+     "3": {
+      "exact": 700
+     },
+     "4/14": {
+      "exact": 604
+     },
+     "6": {
+      "exact": 1436
+     }
+    },
+    "byTree": {
+     "M7C": {
+      "exact": 4110
+     },
+     "M9": {
+      "exact": 4110
+     }
+    },
+    "byKind": {
+     "uniform": {
+      "exact": 3456
+     },
+     "edge": {
+      "exact": 1980
+     },
+     "heroTap": {
+      "exact": 2160
+     },
+     "aboveLight": {
+      "exact": 48
+     },
+     "gapTap-1": {
+      "exact": 192
+     },
+     "gapTap": {
+      "exact": 192
+     },
+     "gapTap+1": {
+      "exact": 192
+     }
+    },
+    "transitions": {},
+    "examples": {}
+   },
+   "emu": {
+    "exact": 7789,
+    "ctlOnly": 91,
+    "agreeCtl": 7880,
+    "wrongCtl": 12,
+    "extra": 6,
+    "missed": 322,
+    "agreeCtlPct": 95.86,
+    "exactPct": 94.76,
+    "msMedian": 2.4,
+    "msMax": 20.8,
+    "errors": 0,
+    "byShape": {
+     "10": {
+      "exact": 585,
+      "missed": 88,
+      "ctl-only": 27
+     },
+     "12": {
+      "exact": 1404,
+      "ctl-only": 4,
+      "extra": 4,
+      "missed": 12,
+      "wrongCtl": 12
+     },
+     "14": {
+      "exact": 604
+     },
+     "14/4": {
+      "exact": 576,
+      "missed": 16,
+      "extra": 2,
+      "ctl-only": 10
+     },
+     "16": {
+      "exact": 698,
+      "ctl-only": 2
+     },
+     "20": {
+      "exact": 1436
+     },
+     "3": {
+      "exact": 570,
+      "missed": 102,
+      "ctl-only": 28
+     },
+     "4/14": {
+      "exact": 592,
+      "missed": 10,
+      "ctl-only": 2
+     },
+     "6": {
+      "exact": 1324,
+      "missed": 94,
+      "ctl-only": 18
+     }
+    },
+    "byTree": {
+     "M7C": {
+      "exact": 3890,
+      "ctl-only": 50,
+      "missed": 161,
+      "extra": 3,
+      "wrongCtl": 6
+     },
+     "M9": {
+      "exact": 3899,
+      "missed": 161,
+      "ctl-only": 41,
+      "extra": 3,
+      "wrongCtl": 6
+     }
+    },
+    "byKind": {
+     "uniform": {
+      "exact": 3421,
+      "ctl-only": 13,
+      "missed": 22
+     },
+     "edge": {
+      "exact": 1896,
+      "missed": 52,
+      "ctl-only": 30,
+      "extra": 2
+     },
+     "heroTap": {
+      "exact": 2160
+     },
+     "aboveLight": {
+      "exact": 48
+     },
+     "gapTap-1": {
+      "missed": 96,
+      "exact": 96
+     },
+     "gapTap": {
+      "ctl-only": 12,
+      "extra": 4,
+      "exact": 72,
+      "missed": 92,
+      "wrongCtl": 12
+     },
+     "gapTap+1": {
+      "ctl-only": 36,
+      "exact": 96,
+      "missed": 60
+     }
+    },
+    "transitions": {
+     "missed: chrome chip -> port none": 190,
+     "missed: chrome order -> port none": 98,
+     "missed: chrome menu -> port none": 14,
+     "missed: chrome all-specs -> port none": 10,
+     "wrongCtl: chrome chip -> port order": 8,
+     "extra: chrome none -> port chip": 6,
+     "missed: chrome brand -> port none": 6,
+     "wrongCtl: chrome order -> port chip": 4,
+     "missed: chrome light -> port none": 4
+    },
+    "examples": {
+     "ctl-only": [
+      {
+       "id": "t98",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 1992,
+       "kind": "uniform",
+       "x": 313.125,
+       "y": 325.3125,
+       "r": "12",
+       "chrome": "none <- b",
+       "click": [
+        313,
+        325,
+        103,
+        45
+       ],
+       "port": "none <- div.figure"
+      },
+      {
+       "id": "Rt209",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 3,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt210",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap+1",
+       "x": 329.25,
+       "y": 653.25,
+       "r": 3,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt212",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 6,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt213",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap+1",
+       "x": 329.25,
+       "y": 653.25,
+       "r": 6,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt215",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 10,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt216",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap+1",
+       "x": 329.25,
+       "y": 653.25,
+       "r": 10,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt458",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 3,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt459",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap+1",
+       "x": 329.25,
+       "y": 653.25,
+       "r": 3,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt461",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 6,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt462",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap+1",
+       "x": 329.25,
+       "y": 653.25,
+       "r": 6,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt464",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 10,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      }
+     ],
+     "missed": [
+      {
+       "id": "Rt208",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 651.25,
+       "r": 3,
+       "chrome": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+       "click": [
+        329,
+        639,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt211",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 651.25,
+       "r": 6,
+       "chrome": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+       "click": [
+        329,
+        639,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt214",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 651.25,
+       "r": 10,
+       "chrome": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+       "click": [
+        329,
+        639,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "t192",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 0,
+       "kind": "edge",
+       "x": 282.9375,
+       "y": 18.1875,
+       "r": "3",
+       "chrome": "summary <- summary",
+       "click": [
+        295,
+        20,
+        -1,
+        9
+       ],
+       "port": "none <- header.top.t-wash[ice]"
+      },
+      {
+       "id": "t205",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 0,
+       "kind": "edge",
+       "x": 382.4375,
+       "y": 50.8125,
+       "r": "12",
+       "chrome": "summary <- summary",
+       "click": [
+        369,
+        46,
+        73,
+        35
+       ],
+       "port": "none <- header.top.t-wash[ice]"
+      },
+      {
+       "id": "t224",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 0,
+       "kind": "edge",
+       "x": 335.0625,
+       "y": 64.25,
+       "r": "14/4",
+       "chrome": "summary <- summary",
+       "click": [
+        335,
+        52,
+        39,
+        41
+       ],
+       "port": "none <- img"
+      },
+      {
+       "id": "Rt457",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 651.25,
+       "r": 3,
+       "chrome": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+       "click": [
+        329,
+        639,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt460",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 651.25,
+       "r": 6,
+       "chrome": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+       "click": [
+        329,
+        639,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt463",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 651.25,
+       "r": 10,
+       "chrome": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+       "click": [
+        329,
+        639,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "t400",
+       "tree": "M7C",
+       "page": "/hemisphere/ember",
+       "vp": "390x664",
+       "sy": 0,
+       "kind": "edge",
+       "x": 56.9375,
+       "y": 66,
+       "r": "3",
+       "chrome": "a.brand.ink-white{/} <- a.brand.ink-white{/}",
+       "click": [
+        56,
+        53,
+        37,
+        44
+       ],
+       "port": "none <- img"
+      },
+      {
+       "id": "t468",
+       "tree": "M7C",
+       "page": "/hemisphere/ember",
+       "vp": "390x664",
+       "sy": 695,
+       "kind": "edge",
+       "x": 261.25,
+       "y": 122.5,
+       "r": "14/4",
+       "chrome": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}",
+       "click": [
+        261,
+        135,
+        241,
+        1
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt682",
+       "tree": "M7C",
+       "page": "/hemisphere/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 657.625,
+       "r": 3,
+       "chrome": "a[smoke]{/hemisphere/smoke} <- a[smoke]{/hemisphere/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      }
+     ],
+     "extra": [
+      {
+       "id": "Rt218",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "Rt467",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "t995",
+       "tree": "M7C",
+       "page": "/tropos/ice",
+       "vp": "390x664",
+       "sy": 0,
+       "kind": "edge",
+       "x": 375.4375,
+       "y": 662.9375,
+       "r": "14/4",
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "a[poison]{/tropos/poison} <- i"
+      },
+      {
+       "id": "Rt218",
+       "tree": "M9",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "Rt467",
+       "tree": "M9",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "t995",
+       "tree": "M9",
+       "page": "/tropos/ice",
+       "vp": "390x664",
+       "sy": 0,
+       "kind": "edge",
+       "x": 375.4375,
+       "y": 662.9375,
+       "r": "14/4",
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "a[poison]{/tropos/poison} <- i"
+      }
+     ],
+     "wrongCtl": [
+      {
+       "id": "Rt2069",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}",
+       "click": [
+        329,
+        664,
+        309,
+        0
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "Rt2333",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}",
+       "click": [
+        329,
+        664,
+        309,
+        0
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "Rt2573",
+       "tree": "M7C",
+       "page": "/hemisphere/ember",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/hemisphere/smoke} <- a[smoke]{/hemisphere/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt2837",
+       "tree": "M7C",
+       "page": "/hemisphere/ice",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/hemisphere/smoke} <- a[smoke]{/hemisphere/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt3548",
+       "tree": "M7C",
+       "page": "/mantle/ember",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/mantle/smoke} <- a[smoke]{/mantle/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt3809",
+       "tree": "M7C",
+       "page": "/mantle/ice",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/mantle/smoke} <- a[smoke]{/mantle/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt2069",
+       "tree": "M9",
+       "page": "/core/ember",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}",
+       "click": [
+        329,
+        664,
+        309,
+        0
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "Rt2333",
+       "tree": "M9",
+       "page": "/core/ice",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}",
+       "click": [
+        329,
+        664,
+        309,
+        0
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "Rt2573",
+       "tree": "M9",
+       "page": "/hemisphere/ember",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/hemisphere/smoke} <- a[smoke]{/hemisphere/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt2837",
+       "tree": "M9",
+       "page": "/hemisphere/ice",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/hemisphere/smoke} <- a[smoke]{/hemisphere/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt3548",
+       "tree": "M9",
+       "page": "/mantle/ember",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/mantle/smoke} <- a[smoke]{/mantle/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt3809",
+       "tree": "M9",
+       "page": "/mantle/ice",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/mantle/smoke} <- a[smoke]{/mantle/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      }
+     ]
+    }
+   }
+  },
+  "edgeShareOfSampled": 0.364
+ },
+ "proofs": [
+  {
+   "file": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree17/spinoffs/barkhorn/site",
+   "loads": 24,
+   "pointerOrTouchBefore": 0,
+   "pointerOrTouchAfter": 0,
+   "elementsChecked": 9519,
+   "listenerTypesAtRest(loads)": {
+    "button.light:click": 12,
+    "details.menu:click": 24,
+    "img.sw-alt:error": 12,
+    "img.sw-alt:load": 12,
+    "subtree:click": 24,
+    "subtree:error": 12,
+    "subtree:load": 12,
+    "window:keydown": 24
+   }
+  },
+  {
+   "file": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree22/spinoffs/barkhorn/site",
+   "loads": 24,
+   "pointerOrTouchBefore": 0,
+   "pointerOrTouchAfter": 0,
+   "elementsChecked": 9591,
+   "listenerTypesAtRest(loads)": {
+    "button.light:click": 12,
+    "details.menu:click": 24,
+    "document:click": 24,
+    "img.sw-alt:error": 12,
+    "img.sw-alt:load": 12,
+    "subtree:click": 24,
+    "subtree:error": 12,
+    "subtree:load": 12,
+    "window:keydown": 24,
+    "window:pagereveal": 24,
+    "window:pageshow": 24,
+    "window:pageswap": 24,
+    "window:unhandledrejection": 24
+   }
+  }
+ ],
+ "seconds": [
+  530,
+  513
+ ],
+ "browser": "158.0.8127.36",
+ "determinism": {
+  "tapsA": 8220,
+  "tapsB": 8220,
+  "sameInputs": 8220,
+  "onlyA": 0,
+  "onlyB": 0,
+  "sameTarget": 8220,
+  "sameTargetAndClickPoint": 8220,
+  "diffs": []
+ },
+ "againSummary": {
+  "taps": 8220,
+  "byTree": {
+   "M7C": 4110,
+   "M9": 4110
+  },
+  "byKind": {
+   "uniform": 3456,
+   "edge": 1980,
+   "heroTap": 2160,
+   "aboveLight": 48,
+   "gapTap-1": 192,
+   "gapTap": 192,
+   "gapTap+1": 192
+  },
+  "byShape": {
+   "3": 700,
+   "6": 1436,
+   "10": 700,
+   "12": 1436,
+   "14": 604,
+   "16": 700,
+   "20": 1436,
+   "4/14": 604,
+   "14/4": 604
+  },
+  "chromeCtl": {
+   "none": 5530,
+   "chip": 1652,
+   "order": 392,
+   "all-specs": 178,
+   "light": 168,
+   "brand": 138,
+   "menu": 132,
+   "lamp-name": 30
+  },
+  "chromeNoClick": 117,
+  "scrollMoved": 0,
+  "emu": {
+   "emu-g": {
+    "exact": 8220,
+    "ctlOnly": 0,
+    "agreeCtl": 8220,
+    "wrongCtl": 0,
+    "extra": 0,
+    "missed": 0,
+    "agreeCtlPct": 100.0,
+    "exactPct": 100.0,
+    "msMedian": 2.9,
+    "msMax": 32.9,
+    "errors": 0,
+    "byShape": {
+     "10": {
+      "exact": 700
+     },
+     "12": {
+      "exact": 1436
+     },
+     "14": {
+      "exact": 604
+     },
+     "14/4": {
+      "exact": 604
+     },
+     "16": {
+      "exact": 700
+     },
+     "20": {
+      "exact": 1436
+     },
+     "3": {
+      "exact": 700
+     },
+     "4/14": {
+      "exact": 604
+     },
+     "6": {
+      "exact": 1436
+     }
+    },
+    "byTree": {
+     "M7C": {
+      "exact": 4110
+     },
+     "M9": {
+      "exact": 4110
+     }
+    },
+    "byKind": {
+     "uniform": {
+      "exact": 3456
+     },
+     "edge": {
+      "exact": 1980
+     },
+     "heroTap": {
+      "exact": 2160
+     },
+     "aboveLight": {
+      "exact": 48
+     },
+     "gapTap-1": {
+      "exact": 192
+     },
+     "gapTap": {
+      "exact": 192
+     },
+     "gapTap+1": {
+      "exact": 192
+     }
+    },
+    "transitions": {},
+    "examples": {}
+   },
+   "emu": {
+    "exact": 7789,
+    "ctlOnly": 91,
+    "agreeCtl": 7880,
+    "wrongCtl": 12,
+    "extra": 6,
+    "missed": 322,
+    "agreeCtlPct": 95.86,
+    "exactPct": 94.76,
+    "msMedian": 2.4,
+    "msMax": 26.7,
+    "errors": 0,
+    "byShape": {
+     "10": {
+      "exact": 585,
+      "missed": 88,
+      "ctl-only": 27
+     },
+     "12": {
+      "exact": 1404,
+      "ctl-only": 4,
+      "extra": 4,
+      "missed": 12,
+      "wrongCtl": 12
+     },
+     "14": {
+      "exact": 604
+     },
+     "14/4": {
+      "exact": 576,
+      "missed": 16,
+      "extra": 2,
+      "ctl-only": 10
+     },
+     "16": {
+      "exact": 698,
+      "ctl-only": 2
+     },
+     "20": {
+      "exact": 1436
+     },
+     "3": {
+      "exact": 570,
+      "missed": 102,
+      "ctl-only": 28
+     },
+     "4/14": {
+      "exact": 592,
+      "missed": 10,
+      "ctl-only": 2
+     },
+     "6": {
+      "exact": 1324,
+      "missed": 94,
+      "ctl-only": 18
+     }
+    },
+    "byTree": {
+     "M7C": {
+      "exact": 3890,
+      "ctl-only": 50,
+      "missed": 161,
+      "extra": 3,
+      "wrongCtl": 6
+     },
+     "M9": {
+      "exact": 3899,
+      "missed": 161,
+      "ctl-only": 41,
+      "extra": 3,
+      "wrongCtl": 6
+     }
+    },
+    "byKind": {
+     "uniform": {
+      "exact": 3421,
+      "ctl-only": 13,
+      "missed": 22
+     },
+     "edge": {
+      "exact": 1896,
+      "missed": 52,
+      "ctl-only": 30,
+      "extra": 2
+     },
+     "heroTap": {
+      "exact": 2160
+     },
+     "aboveLight": {
+      "exact": 48
+     },
+     "gapTap-1": {
+      "missed": 96,
+      "exact": 96
+     },
+     "gapTap": {
+      "ctl-only": 12,
+      "extra": 4,
+      "exact": 72,
+      "missed": 92,
+      "wrongCtl": 12
+     },
+     "gapTap+1": {
+      "ctl-only": 36,
+      "exact": 96,
+      "missed": 60
+     }
+    },
+    "transitions": {
+     "missed: chrome chip -> port none": 190,
+     "missed: chrome order -> port none": 98,
+     "missed: chrome menu -> port none": 14,
+     "missed: chrome all-specs -> port none": 10,
+     "wrongCtl: chrome chip -> port order": 8,
+     "extra: chrome none -> port chip": 6,
+     "missed: chrome brand -> port none": 6,
+     "wrongCtl: chrome order -> port chip": 4,
+     "missed: chrome light -> port none": 4
+    },
+    "examples": {
+     "ctl-only": [
+      {
+       "id": "t98",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 1992,
+       "kind": "uniform",
+       "x": 313.125,
+       "y": 325.3125,
+       "r": "12",
+       "chrome": "none <- b",
+       "click": [
+        313,
+        325,
+        103,
+        45
+       ],
+       "port": "none <- div.figure"
+      },
+      {
+       "id": "Rt209",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 3,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt210",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap+1",
+       "x": 329.25,
+       "y": 653.25,
+       "r": 3,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt212",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 6,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt213",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap+1",
+       "x": 329.25,
+       "y": 653.25,
+       "r": 6,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt215",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 10,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt216",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap+1",
+       "x": 329.25,
+       "y": 653.25,
+       "r": 10,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt458",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 3,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt459",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap+1",
+       "x": 329.25,
+       "y": 653.25,
+       "r": 3,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt461",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 6,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt462",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap+1",
+       "x": 329.25,
+       "y": 653.25,
+       "r": 6,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt464",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 10,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "none <- div.op-main"
+      }
+     ],
+     "missed": [
+      {
+       "id": "Rt208",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 651.25,
+       "r": 3,
+       "chrome": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+       "click": [
+        329,
+        639,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt211",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 651.25,
+       "r": 6,
+       "chrome": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+       "click": [
+        329,
+        639,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt214",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 651.25,
+       "r": 10,
+       "chrome": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+       "click": [
+        329,
+        639,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "t192",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 0,
+       "kind": "edge",
+       "x": 282.9375,
+       "y": 18.1875,
+       "r": "3",
+       "chrome": "summary <- summary",
+       "click": [
+        295,
+        20,
+        -1,
+        9
+       ],
+       "port": "none <- header.top.t-wash[ice]"
+      },
+      {
+       "id": "t205",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 0,
+       "kind": "edge",
+       "x": 382.4375,
+       "y": 50.8125,
+       "r": "12",
+       "chrome": "summary <- summary",
+       "click": [
+        369,
+        46,
+        73,
+        35
+       ],
+       "port": "none <- header.top.t-wash[ice]"
+      },
+      {
+       "id": "t224",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 0,
+       "kind": "edge",
+       "x": 335.0625,
+       "y": 64.25,
+       "r": "14/4",
+       "chrome": "summary <- summary",
+       "click": [
+        335,
+        52,
+        39,
+        41
+       ],
+       "port": "none <- img"
+      },
+      {
+       "id": "Rt457",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 651.25,
+       "r": 3,
+       "chrome": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+       "click": [
+        329,
+        639,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt460",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 651.25,
+       "r": 6,
+       "chrome": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+       "click": [
+        329,
+        639,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt463",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 651.25,
+       "r": 10,
+       "chrome": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+       "click": [
+        329,
+        639,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "t400",
+       "tree": "M7C",
+       "page": "/hemisphere/ember",
+       "vp": "390x664",
+       "sy": 0,
+       "kind": "edge",
+       "x": 56.9375,
+       "y": 66,
+       "r": "3",
+       "chrome": "a.brand.ink-white{/} <- a.brand.ink-white{/}",
+       "click": [
+        56,
+        53,
+        37,
+        44
+       ],
+       "port": "none <- img"
+      },
+      {
+       "id": "t468",
+       "tree": "M7C",
+       "page": "/hemisphere/ember",
+       "vp": "390x664",
+       "sy": 695,
+       "kind": "edge",
+       "x": 261.25,
+       "y": 122.5,
+       "r": "14/4",
+       "chrome": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}",
+       "click": [
+        261,
+        135,
+        241,
+        1
+       ],
+       "port": "none <- div.op-main"
+      },
+      {
+       "id": "Rt682",
+       "tree": "M7C",
+       "page": "/hemisphere/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap-1",
+       "x": 329.25,
+       "y": 657.625,
+       "r": 3,
+       "chrome": "a[smoke]{/hemisphere/smoke} <- a[smoke]{/hemisphere/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        50
+       ],
+       "port": "none <- div.op-main"
+      }
+     ],
+     "extra": [
+      {
+       "id": "Rt218",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "Rt467",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "t995",
+       "tree": "M7C",
+       "page": "/tropos/ice",
+       "vp": "390x664",
+       "sy": 0,
+       "kind": "edge",
+       "x": 375.4375,
+       "y": 662.9375,
+       "r": "14/4",
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "a[poison]{/tropos/poison} <- i"
+      },
+      {
+       "id": "Rt218",
+       "tree": "M9",
+       "page": "/core/ember",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "Rt467",
+       "tree": "M9",
+       "page": "/core/ice",
+       "vp": "390x664",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "t995",
+       "tree": "M9",
+       "page": "/tropos/ice",
+       "vp": "390x664",
+       "sy": 0,
+       "kind": "edge",
+       "x": 375.4375,
+       "y": 662.9375,
+       "r": "14/4",
+       "chrome": "none <- none",
+       "click": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "port": "a[poison]{/tropos/poison} <- i"
+      }
+     ],
+     "wrongCtl": [
+      {
+       "id": "Rt2069",
+       "tree": "M7C",
+       "page": "/core/ember",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}",
+       "click": [
+        329,
+        664,
+        309,
+        0
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "Rt2333",
+       "tree": "M7C",
+       "page": "/core/ice",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}",
+       "click": [
+        329,
+        664,
+        309,
+        0
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "Rt2573",
+       "tree": "M7C",
+       "page": "/hemisphere/ember",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/hemisphere/smoke} <- a[smoke]{/hemisphere/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt2837",
+       "tree": "M7C",
+       "page": "/hemisphere/ice",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/hemisphere/smoke} <- a[smoke]{/hemisphere/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt3548",
+       "tree": "M7C",
+       "page": "/mantle/ember",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/mantle/smoke} <- a[smoke]{/mantle/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt3809",
+       "tree": "M7C",
+       "page": "/mantle/ice",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/mantle/smoke} <- a[smoke]{/mantle/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt2069",
+       "tree": "M9",
+       "page": "/core/ember",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}",
+       "click": [
+        329,
+        664,
+        309,
+        0
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "Rt2333",
+       "tree": "M9",
+       "page": "/core/ice",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 652.25,
+       "r": 12,
+       "chrome": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}",
+       "click": [
+        329,
+        664,
+        309,
+        0
+       ],
+       "port": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}"
+      },
+      {
+       "id": "Rt2573",
+       "tree": "M9",
+       "page": "/hemisphere/ember",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/hemisphere/smoke} <- a[smoke]{/hemisphere/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt2837",
+       "tree": "M9",
+       "page": "/hemisphere/ice",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/hemisphere/smoke} <- a[smoke]{/hemisphere/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt3548",
+       "tree": "M9",
+       "page": "/mantle/ember",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/mantle/smoke} <- a[smoke]{/mantle/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      },
+      {
+       "id": "Rt3809",
+       "tree": "M9",
+       "page": "/mantle/ice",
+       "vp": "390x844",
+       "sy": 158,
+       "kind": "gapTap",
+       "x": 329.25,
+       "y": 658.625,
+       "r": 12,
+       "chrome": "a[smoke]{/mantle/smoke} <- a[smoke]{/mantle/smoke}",
+       "click": [
+        329,
+        646,
+        41,
+        51
+       ],
+       "port": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}"
+      }
+     ]
+    }
+   }
+  },
+  "edgeShareOfSampled": 0.364
+ },
+ "pointerVsGesture_M9": {
+  "commonTaps": 2919,
+  "sameControl": 2770,
+  "changedControl": 149,
+  "transitions": {
+   "pointer none -> gesture chip": 92,
+   "pointer none -> gesture order": 43,
+   "pointer order -> gesture chip": 4,
+   "pointer chip -> gesture none": 2,
+   "pointer none -> gesture menu": 2,
+   "pointer chip -> gesture order": 2,
+   "pointer none -> gesture light": 2,
+   "pointer none -> gesture brand": 1,
+   "pointer none -> gesture all-specs": 1
+  },
+  "byKind": {
+   "uniform": {
+    "same": 1145,
+    "changed": 7
+   },
+   "edge": {
+    "same": 365,
+    "changed": 10
+   },
+   "heroTap": {
+    "same": 1080
+   },
+   "aboveLight": {
+    "same": 24
+   },
+   "gapTap-1": {
+    "changed": 48,
+    "same": 48
+   },
+   "gapTap": {
+    "same": 42,
+    "changed": 54
+   },
+   "gapTap+1": {
+    "same": 66,
+    "changed": 30
+   }
+  },
+  "examples": [
+   {
+    "page": "/core/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 651.25,
+    "r": 3,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/core/smoke}"
+   },
+   {
+    "page": "/core/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 651.25,
+    "r": 6,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/core/smoke}"
+   },
+   {
+    "page": "/core/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 651.25,
+    "r": 10,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/core/smoke}"
+   },
+   {
+    "page": "/core/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap",
+    "x": 329.25,
+    "y": 652.25,
+    "r": 12,
+    "pointerPath": "a[smoke]{/core/smoke}",
+    "gesturePath": "none"
+   },
+   {
+    "page": "/core/ice",
+    "vp": "390x664",
+    "sy": 0,
+    "kind": "edge",
+    "x": 382.4375,
+    "y": 50.8125,
+    "r": "12",
+    "pointerPath": "none",
+    "gesturePath": "summary"
+   },
+   {
+    "page": "/core/ice",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 651.25,
+    "r": 3,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/core/smoke}"
+   },
+   {
+    "page": "/core/ice",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 651.25,
+    "r": 6,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/core/smoke}"
+   },
+   {
+    "page": "/core/ice",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 651.25,
+    "r": 10,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/core/smoke}"
+   },
+   {
+    "page": "/core/ice",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap",
+    "x": 329.25,
+    "y": 652.25,
+    "r": 12,
+    "pointerPath": "a[smoke]{/core/smoke}",
+    "gesturePath": "none"
+   },
+   {
+    "page": "/hemisphere/ember",
+    "vp": "390x664",
+    "sy": 0,
+    "kind": "edge",
+    "x": 56.9375,
+    "y": 66,
+    "r": "3",
+    "pointerPath": "none",
+    "gesturePath": "a.brand.ink-white{/}"
+   },
+   {
+    "page": "/hemisphere/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 657.625,
+    "r": 3,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/hemisphere/smoke}"
+   },
+   {
+    "page": "/hemisphere/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap",
+    "x": 329.25,
+    "y": 658.625,
+    "r": 3,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/hemisphere/smoke}"
+   },
+   {
+    "page": "/hemisphere/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 657.625,
+    "r": 6,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/hemisphere/smoke}"
+   },
+   {
+    "page": "/hemisphere/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap",
+    "x": 329.25,
+    "y": 658.625,
+    "r": 6,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/hemisphere/smoke}"
+   },
+   {
+    "page": "/hemisphere/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 657.625,
+    "r": 10,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/hemisphere/smoke}"
+   }
+  ]
+ },
+ "pointerVsGesture_M7C_vs_M9pointer": {
+  "commonTaps": 2919,
+  "sameControl": 2770,
+  "changedControl": 149,
+  "transitions": {
+   "pointer none -> gesture chip": 92,
+   "pointer none -> gesture order": 43,
+   "pointer order -> gesture chip": 4,
+   "pointer chip -> gesture none": 2,
+   "pointer none -> gesture menu": 2,
+   "pointer chip -> gesture order": 2,
+   "pointer none -> gesture light": 2,
+   "pointer none -> gesture brand": 1,
+   "pointer none -> gesture all-specs": 1
+  },
+  "byKind": {
+   "uniform": {
+    "same": 1145,
+    "changed": 7
+   },
+   "edge": {
+    "same": 365,
+    "changed": 10
+   },
+   "heroTap": {
+    "same": 1080
+   },
+   "aboveLight": {
+    "same": 24
+   },
+   "gapTap-1": {
+    "changed": 48,
+    "same": 48
+   },
+   "gapTap": {
+    "same": 42,
+    "changed": 54
+   },
+   "gapTap+1": {
+    "same": 66,
+    "changed": 30
+   }
+  },
+  "examples": [
+   {
+    "page": "/core/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 651.25,
+    "r": 3,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/core/smoke}"
+   },
+   {
+    "page": "/core/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 651.25,
+    "r": 6,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/core/smoke}"
+   },
+   {
+    "page": "/core/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 651.25,
+    "r": 10,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/core/smoke}"
+   },
+   {
+    "page": "/core/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap",
+    "x": 329.25,
+    "y": 652.25,
+    "r": 12,
+    "pointerPath": "a[smoke]{/core/smoke}",
+    "gesturePath": "none"
+   },
+   {
+    "page": "/core/ice",
+    "vp": "390x664",
+    "sy": 0,
+    "kind": "edge",
+    "x": 382.4375,
+    "y": 50.8125,
+    "r": "12",
+    "pointerPath": "none",
+    "gesturePath": "summary"
+   },
+   {
+    "page": "/core/ice",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 651.25,
+    "r": 3,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/core/smoke}"
+   },
+   {
+    "page": "/core/ice",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 651.25,
+    "r": 6,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/core/smoke}"
+   },
+   {
+    "page": "/core/ice",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 651.25,
+    "r": 10,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/core/smoke}"
+   },
+   {
+    "page": "/core/ice",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap",
+    "x": 329.25,
+    "y": 652.25,
+    "r": 12,
+    "pointerPath": "a[smoke]{/core/smoke}",
+    "gesturePath": "none"
+   },
+   {
+    "page": "/hemisphere/ember",
+    "vp": "390x664",
+    "sy": 0,
+    "kind": "edge",
+    "x": 56.9375,
+    "y": 66,
+    "r": "3",
+    "pointerPath": "none",
+    "gesturePath": "a.brand.ink-white{/}"
+   },
+   {
+    "page": "/hemisphere/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 657.625,
+    "r": 3,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/hemisphere/smoke}"
+   },
+   {
+    "page": "/hemisphere/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap",
+    "x": 329.25,
+    "y": 658.625,
+    "r": 3,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/hemisphere/smoke}"
+   },
+   {
+    "page": "/hemisphere/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 657.625,
+    "r": 6,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/hemisphere/smoke}"
+   },
+   {
+    "page": "/hemisphere/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap",
+    "x": 329.25,
+    "y": 658.625,
+    "r": 6,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/hemisphere/smoke}"
+   },
+   {
+    "page": "/hemisphere/ember",
+    "vp": "390x664",
+    "sy": 158,
+    "kind": "gapTap-1",
+    "x": 329.25,
+    "y": 657.625,
+    "r": 10,
+    "pointerPath": "none",
+    "gesturePath": "a[smoke]{/hemisphere/smoke}"
+   }
+  ]
+ }
+}

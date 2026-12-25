@@ -1,0 +1,18 @@
+hold-100       click@reveal +82 fin@reveal +99 final=/hemisphere/smoke light=true THROUGH | pointerdown(HTML)@+97 SKIP@+98 mousedown(HTML)@+99 pointerup(IMG)@+143 mouseup(IMG)@+144 click(HTML)@+144 SKIP@+144 click(IMG,synth)@+144
+hold-40        click@reveal +15 fin@reveal +28 final=/hemisphere/smoke light=true THROUGH | pointerdown(HTML)@+26 SKIP@+27 mousedown(HTML)@+28 pointerup(IMG)@+71 mouseup(IMG)@+71 click(HTML)@+71 SKIP@+71 click(IMG,synth)@+72
+hold-70        click@reveal +44 fin@reveal +61 final=/hemisphere/fog light=true LOST | pointerdown(HTML)@+60 SKIP@+60 mousedown(HTML)@+61
+hold-light-60  click@reveal +43 fin@reveal +49 final=/hemisphere/fog light=true LOST | pointerdown(HTML)@+47 SKIP@+48 mousedown(HTML)@+49
+nf-30-0        click@reveal  +9 fin@reveal +32 final=/hemisphere/smoke light=true THROUGH | pointerdown(HTML)@+31 SKIP@+31 mousedown(HTML)@+32 pointerup(IMG)@+77 mouseup(IMG)@+77 click(HTML)@+77 SKIP@+77 click(IMG,synth)@+77
+nf-30-1        click@reveal  +6 fin@reveal +37 final=/hemisphere/smoke light=true THROUGH | pointerdown(HTML)@+35 SKIP@+36 mousedown(HTML)@+37 pointerup(IMG)@+80 mouseup(IMG)@+81 click(HTML)@+81 SKIP@+81 click(IMG,synth)@+81
+nf-40-0        click@reveal +17 fin@reveal +31 final=/hemisphere/smoke light=true THROUGH | pointerdown(HTML)@+30 SKIP@+30 mousedown(HTML)@+31 pointerup(IMG)@+73 mouseup(IMG)@+74 click(HTML)@+74 SKIP@+74 click(IMG,synth)@+74
+nf-40-1        click@reveal +10 fin@reveal +35 final=/hemisphere/smoke light=true THROUGH | pointerdown(HTML)@+34 SKIP@+34 mousedown(HTML)@+35 pointerup(IMG)@+78 mouseup(IMG)@+79 click(HTML)@+79 SKIP@+79 click(IMG,synth)@+79
+nf-50-0        click@reveal +29 fin@reveal +41 final=/hemisphere/smoke light=true THROUGH | pointerdown(HTML)@+40 SKIP@+40 mousedown(HTML)@+41 pointerup(IMG)@+84 mouseup(IMG)@+85 click(HTML)@+85 SKIP@+85 click(IMG,synth)@+85
+nf-50-1        click@reveal +26 fin@reveal +41 final=/hemisphere/smoke light=true THROUGH | pointerdown(HTML)@+40 SKIP@+40 mousedown(HTML)@+41 pointerup(IMG)@+84 mouseup(IMG)@+84 click(HTML)@+84 SKIP@+84 click(IMG,synth)@+84
+nf-60-0        click@reveal +35 fin@reveal +47 final=/hemisphere/fog light=true LOST | pointerdown(HTML)@+46 SKIP@+46 mousedown(HTML)@+47
+nf-60-1        click@reveal +36 fin@reveal +46 final=/hemisphere/fog light=true LOST | pointerdown(HTML)@+45 SKIP@+46 mousedown(HTML)@+47
+nf-70-0        click@reveal +51 fin@reveal +68 final=/hemisphere/fog light=true LOST | pointerdown(HTML)@+67 SKIP@+67 mousedown(HTML)@+68
+nf-70-1        click@reveal +52 fin@reveal +66 final=/hemisphere/fog light=true LOST | pointerdown(HTML)@+65 SKIP@+65 mousedown(HTML)@+66
+nf-80-0        click@reveal +54 fin@reveal +63 final=/hemisphere/fog light=true LOST | pointerdown(HTML)@+62 SKIP@+62 mousedown(HTML)@+64
+nf-80-1        click@reveal +61 fin@reveal +74 final=/hemisphere/fog light=true LOST | pointerdown(HTML)@+72 SKIP@+72 mousedown(HTML)@+74
+nf-90-0        click@reveal +70 fin@reveal +84 final=/hemisphere/fog light=true LOST | pointerdown(HTML)@+83 SKIP@+83 mousedown(HTML)@+84
+nf-90-1        click@reveal +66 fin@reveal +84 final=/hemisphere/fog light=true LOST | pointerdown(HTML)@+82 SKIP@+83 mousedown(HTML)@+84

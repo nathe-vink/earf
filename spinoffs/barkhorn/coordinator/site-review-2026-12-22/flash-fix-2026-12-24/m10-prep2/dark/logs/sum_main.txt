@@ -1,0 +1,56 @@
+mode   case    var  runs vt | DARK runs frames ms | dark95 runs | part runs | flat runs frames | gaps off-steps | load@press med [min-max] | reveal med | first med
+fade   d-core  M7C     8  0 |    0      0      0 |    0 |    0 |    0     0 | 0 0 | 1.86 [0.55-2.86] | 84.0 | 126.25
+fade   d-core  V0      8  8 |    0      0      0 |    0 |    0 |    8    18 | 0 0 | 1.65 [0.31-2.28] | 100.95 | 158.6
+fade   d-core  V2      8  8 |    0      0      0 |    0 |    0 |    0     0 | 0 0 | 1.52 [0.29-2.34] | 112.9 | 174.75
+fade   d-core  V2S     8  8 |    0      0      0 |    0 |    0 |    0     0 | 0 0 | 1.48 [0.43-2.55] | 101.8 | 178.9
+gcold  d-core  M7C     8  0 |    2      3     50 |    2 |    0 |    0     0 | 0 0 | 1.56 [0.34-2.12] | 94.0 | 146.35
+gcold  d-core  V0      8  0 |    0      0      0 |    0 |    0 |    8    14 | 0 0 | 1.31 [0.44-2.28] | 107.95 | 140.7
+gcold  d-core  V2      8  0 |    0      0      0 |    0 |    0 |    0     0 | 0 0 | 1.35 [0.41-2.16] | 109.4 | 152.0
+gcold  d-core  V2S     8  0 |    3      4     66 |    3 |    0 |    0     0 | 0 0 | 1.36 [0.37-2.06] | 113.35 | 153.3
+glide  d-core  M7C    24  0 |    4      6     99 |    4 |    0 |    0     0 | 0 0 | 1.75 [0.51-2.62] | 93.8 | 137.05
+glide  d-core  V0     24  1 |    2      2     32 |    2 |    0 |   24    50 | 0 0 | 1.92 [0.51-2.88] | 105.15 | 143.55
+glide  d-core  V2     24  0 |    4      7    115 |    4 |    0 |    0     0 | 0 0 | 1.83 [0.47-2.72] | 109.0 | 153.1
+glide  d-core  V2S    24  0 |    3      3     51 |    3 |    0 |    0     0 | 0 0 | 1.77 [0.55-2.56] | 106.8 | 143.45
+glide  d-hemi  M7C    24  0 |    3      5     83 |    3 |    0 |    0     0 | 0 0 | 1.92 [0.48-2.43] | 91.2 | 134.25
+glide  d-hemi  V0     24  3 |    0      0      0 |    0 |    0 |   24    56 | 0 0 | 1.63 [0.43-2.44] | 98.25 | 141.85
+glide  d-hemi  V2     24  0 |    6     10    165 |    6 |    0 |    0     0 | 0 0 | 1.73 [0.39-2.79] | 112.15 | 162.6
+glide  d-hemi  V2S    24  0 |    8     16    267 |    8 |    0 |    0     0 | 0 0 | 1.94 [0.52-2.85] | 107.5 | 158.15
+
+Fisher exact, runs with >= 1 whole-viewport DARK frame (two-sided):
+  fade d-core        V2   0/8 vs V0   0/8  p = 1.0
+  fade d-core        V2S  0/8 vs V0   0/8  p = 1.0
+  fade d-core        V2   0/8 vs M7C  0/8  p = 1.0
+  fade d-core        V0   0/8 vs M7C  0/8  p = 1.0
+  fade d-core        V2S  0/8 vs M7C  0/8  p = 1.0
+  gcold d-core       V2   0/8 vs V0   0/8  p = 1.0
+  gcold d-core       V2S  3/8 vs V0   0/8  p = 0.2
+  gcold d-core       V2   0/8 vs M7C  2/8  p = 0.4667
+  gcold d-core       V0   0/8 vs M7C  2/8  p = 0.4667
+  gcold d-core       V2S  3/8 vs M7C  2/8  p = 1.0
+  glide d-core       V2   4/24 vs V0   2/24  p = 0.6662
+  glide d-core       V2S  3/24 vs V0   2/24  p = 1.0
+  glide d-core       V2   4/24 vs M7C  4/24  p = 1.0
+  glide d-core       V0   2/24 vs M7C  4/24  p = 0.6662
+  glide d-core       V2S  3/24 vs M7C  4/24  p = 1.0
+  glide d-hemi       V2   6/24 vs V0   0/24  p = 0.0219
+  glide d-hemi       V2S  8/24 vs V0   0/24  p = 0.0039
+  glide d-hemi       V2   6/24 vs M7C  3/24  p = 0.4614
+  glide d-hemi       V0   0/24 vs M7C  3/24  p = 0.234
+  glide d-hemi       V2S  8/24 vs M7C  3/24  p = 0.1681
+  glide both cases   V2   10/48 vs V0   2/48  p = 0.0273
+  glide both cases   V2S  11/48 vs V0   2/48  p = 0.0144
+  glide both cases   V2   10/48 vs M7C  7/48  p = 0.5939
+  glide both cases   V0   2/48 vs M7C  7/48  p = 0.1586
+  glide both cases   V2S  11/48 vs M7C  7/48  p = 0.4335
+
+Load / timing, dark vs clean runs:
+  all dropped cuts: dark 35 clean 189; load@press med 2.06 vs 1.64 (MWU {'U': 4328.5, 'z': 2.9, 'p': 0.0037, 'n1': 35, 'n2': 189}); reveal 126.4 vs 101.3; rAF max step 33.3 vs 16.7
+     by load bin: 0-0.5: 0/8, 0.5-1.0: 0/16, 1.0-1.5: 7/62, 1.5-2.0: 8/50, 2.0-2.5: 18/78, 2.5-99: 2/10; readyState at reveal (dark, clean) {'complete': [29, 169], 'interactive': [6, 20]}
+  dropped cuts M7C: dark 9 clean 47; load@press med 2.01 vs 1.68 (MWU {'U': 275.5, 'z': 1.43, 'p': 0.1533, 'n1': 9, 'n2': 47}); reveal 120.9 vs 90.5; rAF max step 16.8 vs 16.7
+     by load bin: 0-0.5: 0/2, 0.5-1.0: 0/4, 1.0-1.5: 1/16, 1.5-2.0: 3/11, 2.0-2.5: 5/22, 2.5-99: 0/1; readyState at reveal (dark, clean) {'complete': [9, 47]}
+  dropped cuts V0: dark 2 clean 54; load@press med 1.99 vs 1.63 (MWU {'U': 63.0, 'z': 0.4, 'p': 0.6911, 'n1': 2, 'n2': 54}); reveal 127.9 vs 102.1; rAF max step 25.0 vs 16.7
+     by load bin: 0-0.5: 0/2, 0.5-1.0: 0/3, 1.0-1.5: 0/19, 1.5-2.0: 1/9, 2.0-2.5: 1/21, 2.5-99: 0/2; readyState at reveal (dark, clean) {'complete': [2, 54]}
+  dropped cuts V2: dark 10 clean 46; load@press med 2.2 vs 1.57 (MWU {'U': 347.5, 'z': 2.51, 'p': 0.0119, 'n1': 10, 'n2': 46}); reveal 127.9 vs 107.15; rAF max step 33.3 vs 16.7
+     by load bin: 0-0.5: 0/3, 0.5-1.0: 0/3, 1.0-1.5: 1/15, 1.5-2.0: 1/12, 2.0-2.5: 7/21, 2.5-99: 1/2; readyState at reveal (dark, clean) {'complete': [4, 27], 'interactive': [6, 19]}
+  dropped cuts V2S: dark 14 clean 42; load@press med 1.94 vs 1.72 (MWU {'U': 348.0, 'z': 1.02, 'p': 0.3068, 'n1': 14, 'n2': 42}); reveal 124.45 vs 103.75; rAF max step 33.4 vs 16.8
+     by load bin: 0-0.5: 0/1, 0.5-1.0: 0/6, 1.0-1.5: 5/12, 1.5-2.0: 3/18, 2.0-2.5: 5/14, 2.5-99: 1/5; readyState at reveal (dark, clean) {'complete': [14, 41], 'interactive': [0, 1]}

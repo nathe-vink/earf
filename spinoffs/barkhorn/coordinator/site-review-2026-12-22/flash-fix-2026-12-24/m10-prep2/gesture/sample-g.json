@@ -1,0 +1,84 @@
+{
+ "about": "gesture-path oracle sample definition (oracle-g.js). Same strata as m10-oracle's sample.json (seed 9501: the same generator, so integer radii give the same first uniform points per cell), with radii 3, 6, 10, 12, 14, 16, 20 and the non-square contacts 4/14 and 14/4 (radiusX/radiusY), 2 uniform + 2 edge points per (page, viewport, scroll, contact); an edge point is 0..24 px outside a random edge of a random visible control and is made only where a control is in view, so about a third of the sampled points are edge points. Plus, with --repro, the exact repro taps (heroTap, aboveLight, gapTap) of an earlier results file, replayed at their page, viewport, scroll offset, point and radius.",
+ "seed": 9501,
+ "pieces": [
+  "core",
+  "hemisphere",
+  "tropos",
+  "mantle"
+ ],
+ "colours": [
+  "ember",
+  "ice"
+ ],
+ "viewports": [
+  [
+   390,
+   664
+  ],
+  [
+   390,
+   844
+  ],
+  [
+   360,
+   740
+  ]
+ ],
+ "scrolls": [
+  "top",
+  "chips",
+  "mid",
+  "deep"
+ ],
+ "radii": [
+  3,
+  6,
+  10,
+  12,
+  14,
+  16,
+  20,
+  [
+   4,
+   14
+  ],
+  [
+   14,
+   4
+  ]
+ ],
+ "uniform": 2,
+ "edge": 2,
+ "edgeMax": 24,
+ "quick": {
+  "pieces": [
+   "core",
+   "tropos"
+  ],
+  "colours": [
+   "ice"
+  ],
+  "viewports": [
+   [
+    390,
+    664
+   ]
+  ],
+  "scrolls": [
+   "top",
+   "chips",
+   "mid"
+  ],
+  "radii": [
+   3,
+   12,
+   [
+    4,
+    14
+   ]
+  ],
+  "uniform": 2,
+  "edge": 1
+ }
+}

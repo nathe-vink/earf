@@ -1,0 +1,35 @@
+Dropped cuts only (glide, no view transition at pagereveal):
+  d-core V0    glide 24 kept fade 1 dropped 23: DARK runs 2 frames 2; flat runs 23 frames 47
+  d-core V2    glide 24 kept fade 0 dropped 24: DARK runs 4 frames 7; flat runs 0 frames 0
+  d-core V2S   glide 24 kept fade 0 dropped 24: DARK runs 3 frames 3; flat runs 0 frames 0
+  d-core M7C   glide 24 kept fade 0 dropped 24: DARK runs 4 frames 6; flat runs 0 frames 0
+  d-hemi V0    glide 24 kept fade 3 dropped 21: DARK runs 0 frames 0; flat runs 21 frames 50
+  d-hemi V2    glide 24 kept fade 0 dropped 24: DARK runs 6 frames 10; flat runs 0 frames 0
+  d-hemi V2S   glide 24 kept fade 0 dropped 24: DARK runs 8 frames 16; flat runs 0 frames 0
+  d-hemi M7C   glide 24 kept fade 0 dropped 24: DARK runs 3 frames 5; flat runs 0 frames 0
+  both V0      glide 48 kept fade 4 dropped 44: DARK runs 2 frames 2; flat runs 44 frames 97
+  both V2      glide 48 kept fade 0 dropped 48: DARK runs 10 frames 17; flat runs 0 frames 0
+  both V2S     glide 48 kept fade 0 dropped 48: DARK runs 11 frames 19; flat runs 0 frames 0
+  both M7C     glide 48 kept fade 0 dropped 48: DARK runs 7 frames 11; flat runs 0 frames 0
+Fisher exact on dropped cuts:
+  d-core  V2   4/24 vs V0   2/23  p = 0.6662
+  d-core  V2S  3/24 vs V0   2/23  p = 1.0
+  d-core  V2   4/24 vs M7C  4/24  p = 1.0
+  d-core  V0   2/23 vs M7C  4/24  p = 0.6662
+  d-core  V2S  3/24 vs M7C  4/24  p = 1.0
+  d-hemi  V2   6/24 vs V0   0/21  p = 0.0232
+  d-hemi  V2S  8/24 vs V0   0/21  p = 0.0044
+  d-hemi  V2   6/24 vs M7C  3/24  p = 0.4614
+  d-hemi  V0   0/21 vs M7C  3/24  p = 0.2364
+  d-hemi  V2S  8/24 vs M7C  3/24  p = 0.1681
+  both    V2   10/48 vs V0   2/44  p = 0.0288
+  both    V2S  11/48 vs V0   2/44  p = 0.0154
+  both    V2   10/48 vs M7C  7/48  p = 0.5939
+  both    V0   2/44 vs M7C  7/48  p = 0.1616
+  both    V2S  11/48 vs M7C  7/48  p = 0.4335
+Pagereveal to first new-content frame (all dropped cuts, glide + cold):
+  V0   n 52 median 40.3 (dark runs 61.4, clean 39.8); >= 50 ms: 2/5 dark; < 50 ms: 0/47 dark
+  V2   n 56 median 45.1 (dark runs 69.4, clean 43.4); >= 50 ms: 10/17 dark; < 50 ms: 0/39 dark
+  V2S  n 56 median 44.3 (dark runs 68.0, clean 41.2); >= 50 ms: 14/25 dark; < 50 ms: 0/31 dark
+  M7C  n 56 median 43.0 (dark runs 68.4, clean 41.7); >= 50 ms: 9/16 dark; < 50 ms: 0/40 dark
+  all  n 220 median 43.1 (dark runs 68.4, clean 41.9); >= 50 ms: 35/63 dark; < 50 ms: 0/157 dark

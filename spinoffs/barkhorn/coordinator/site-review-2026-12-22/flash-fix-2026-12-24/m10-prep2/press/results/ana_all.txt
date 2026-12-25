@@ -1,0 +1,792 @@
+
+### input=cdp piece=core target=chip dur=40  (runs 92)
+bucket    M7C                   VA                    M9                    VC                    VC2                   VB                    VD                    
+pre-swap  0D 1L 02 0W /1        0D 1L 02 0W /1        0D 1L 02 0W /1        -                     -                     0D 1L 02 0W /1        -                     
+swap-rev  0D 2L 02 0W /2        1D 1L 02 0W /2        2D 2L 02 0W /4        -                     -                     1D 1L 02 0W /2        -                     
+r+000     1D 1L 02 0W /2        3D 0L 02 0W /3        -                     -                     -                     2D 0L 02 0W /2        -                     
+r+020     -                     1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     2D 0L 02 0W /2        -                     
+r+040     4D 0L 02 0W /4        1D 0L 02 0W /1        2D 2L 02 0W /4        -                     -                     2D 0L 02 0W /2        -                     
+r+060     3D 0L 02 0W /3        4D 0L 02 0W /4        0D 1L 02 0W /1        -                     -                     2D 0L 02 0W /2        -                     
+r+080     1D 0L 02 0W /1        1D 0L 02 0W /1        3D 0L 02 0W /3        -                     -                     2D 0L 02 0W /2        -                     
+r+100     1D 0L 02 0W /1        2D 0L 02 0W /2        -                     -                     -                     1D 0L 02 0W /1        -                     
+r+120     2D 0L 02 0W /2        -                     2D 0L 02 0W /2        -                     -                     2D 0L 02 0W /2        -                     
+r+140     2D 0L 02 0W /2        3D 0L 02 0W /3        1D 0L 02 0W /1        -                     -                     2D 0L 02 0W /2        -                     
+r+160     -                     -                     2D 0L 02 0W /2        -                     -                     1D 0L 02 0W /1        -                     
+r+180     2D 0L 02 0W /2        2D 0L 02 0W /2        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+200     -                     -                     -                     -                     -                     1D 0L 02 0W /1        -                     
+r+225     1D 0L 02 0W /1        2D 0L 02 0W /2        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+250     1D 0L 02 0W /1        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     -                     -                     
+r+275     1D 0L 02 0W /1        -                     1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+  M7C   total: 19 delivered, 4 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 23; errs 0
+  VA    total: 21 delivered, 2 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 23; errs 0
+  M9    total: 17 delivered, 6 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 23; errs 0
+  VC    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VC2   total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VB    total: 21 delivered, 2 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 23; errs 0
+  VD    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+
+### input=cdp piece=core target=chip dur=120  (runs 60)
+bucket    M7C                   VA                    M9                    VC                    VC2                   VB                    VD                    
+swap-rev  0D 3L 02 0W /3        2D 2L 02 0W /4        3D 1L 02 0W /4        -                     -                     1D 2L 02 0W /3        -                     
+r+000     1D 0L 02 0W /1        -                     0D 1L 02 0W /1        -                     -                     3D 0L 02 0W /3        -                     
+r+020     -                     1D 0L 02 0W /1        0D 1L 02 0W /1        -                     -                     -                     -                     
+r+040     2D 0L 02 0W /2        1D 0L 02 0W /1        -                     -                     -                     -                     -                     
+r+060     1D 0L 02 0W /1        -                     0D 1L 02 0W /1        -                     -                     -                     -                     
+r+080     -                     -                     2D 0L 02 0W /2        -                     -                     2D 0L 02 0W /2        -                     
+r+100     1D 0L 02 0W /1        2D 0L 02 0W /2        -                     -                     -                     1D 0L 02 0W /1        -                     
+r+120     2D 0L 02 0W /2        2D 0L 02 0W /2        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+160     -                     -                     1D 0L 02 0W /1        -                     -                     -                     -                     
+r+180     -                     1D 0L 02 0W /1        -                     -                     -                     -                     -                     
+r+200     2D 0L 02 0W /2        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     2D 0L 02 0W /2        -                     
+r+225     -                     1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+250     2D 0L 02 0W /2        2D 0L 02 0W /2        1D 0L 02 0W /1        -                     -                     -                     -                     
+r+275     -                     -                     -                     -                     -                     2D 0L 02 0W /2        -                     
+r+300+    1D 0L 02 0W /1        -                     1D 0L 02 0W /1        -                     -                     -                     -                     
+  M7C   total: 12 delivered, 3 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 15; errs 0
+  VA    total: 13 delivered, 2 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 15; errs 0
+  M9    total: 11 delivered, 4 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 15; errs 0
+  VC    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VC2   total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VB    total: 13 delivered, 2 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 15; errs 0
+  VD    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+
+### input=cdp piece=hemisphere target=chip dur=40  (runs 432)
+bucket    M7C                   VA                    M9                    VC                    VC2                   VB                    VD                    
+pre-swap  0D 2L 02 0W /2        1D 0L 02 0W /1        0D 2L 02 0W /2        0D 1L 02 0W /1        0D 2L 02 0W /2        0D 1L 02 0W /1        -                     
+swap-rev  0D 11L 02 0W /11      14D 13L 02 0W /27     12D 19L 02 0W /31     1D 3L 02 0W /4        4D 2L 02 0W /6        10D 16L 02 0W /26     -                     
+r+000     2D 0L 02 0W /2        5D 0L 02 0W /5        8D 0L 02 0W /8        0D 4L 02 0W /4        1D 0L 02 0W /1        6D 0L 02 0W /6        1D 0L 02 0W /1        
+r+020     3D 0L 02 0W /3        1D 0L 02 0W /1        7D 0L 02 0W /7        0D 2L 02 0W /2        6D 1L 02 0W /7        7D 0L 02 0W /7        6D 0L 02 0W /6        
+r+040     2D 0L 02 0W /2        3D 0L 02 0W /3        1D 7L 02 0W /8        -                     2D 3L 02 0W /5        6D 0L 02 0W /6        0D 3L 02 0W /3        
+r+060     6D 0L 02 0W /6        1D 0L 02 0W /1        0D 7L 02 0W /7        0D 3L 02 0W /3        1D 3L 02 0W /4        4D 0L 02 0W /4        1D 3L 02 0W /4        
+r+080     7D 0L 02 0W /7        1D 0L 02 0W /1        5D 3L 02 0W /8        0D 3L 02 0W /3        5D 3L 02 0W /8        6D 0L 02 0W /6        0D 1L 02 0W /1        
+r+100     1D 0L 02 0W /1        3D 0L 02 0W /3        8D 0L 02 0W /8        0D 1L 02 0W /1        3D 0L 02 0W /3        4D 0L 02 0W /4        3D 0L 02 0W /3        
+r+120     6D 0L 02 0W /6        2D 0L 02 0W /2        4D 0L 02 0W /4        0D 2L 02 0W /2        3D 0L 02 0W /3        1D 0L 02 0W /1        -                     
+r+140     3D 0L 02 0W /3        2D 0L 02 0W /2        2D 0L 02 0W /2        0D 3L 02 0W /3        3D 0L 02 0W /3        3D 0L 02 0W /3        -                     
+r+160     4D 0L 02 0W /4        3D 0L 02 0W /3        2D 0L 02 0W /2        0D 1L 02 0W /1        -                     1D 0L 02 0W /1        -                     
+r+180     3D 0L 02 0W /3        2D 0L 02 0W /2        7D 0L 02 0W /7        0D 2L 02 0W /2        2D 0L 02 0W /2        4D 0L 02 0W /4        -                     
+r+200     8D 0L 02 0W /8        1D 0L 02 0W /1        4D 0L 02 0W /4        0D 3L 02 0W /3        2D 0L 02 0W /2        1D 0L 02 0W /1        -                     
+r+225     3D 0L 02 0W /3        2D 0L 02 0W /2        4D 0L 02 0W /4        3D 0L 02 0W /3        3D 0L 02 0W /3        2D 0L 02 0W /2        -                     
+r+250     4D 0L 02 0W /4        2D 0L 02 0W /2        4D 0L 02 0W /4        -                     -                     2D 0L 02 0W /2        -                     
+r+275     2D 0L 02 0W /2        1D 0L 02 0W /1        2D 0L 02 0W /2        2D 0L 02 0W /2        2D 0L 02 0W /2        2D 0L 02 0W /2        -                     
+r+300+    5D 0L 02 0W /5        3D 0L 02 0W /3        6D 0L 02 0W /6        2D 0L 02 0W /2        3D 0L 02 0W /3        2D 0L 02 0W /2        -                     
+  M7C   total: 59 delivered, 13 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 72; errs 0
+  VA    total: 47 delivered, 13 lost (0: target clicked, no effect; 1: click on an inert element), 0 doubled, 0 wrong of 60; errs 0
+  M9    total: 76 delivered, 38 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 114; errs 0
+  VC    total: 8 delivered, 28 lost (20: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 36; errs 0
+  VC2   total: 40 delivered, 14 lost (5: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 54; errs 0
+  VB    total: 61 delivered, 17 lost (0: target clicked, no effect; 2: click on an inert element), 0 doubled, 0 wrong of 78; errs 0
+  VD    total: 11 delivered, 7 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 18; errs 0
+
+### input=cdp piece=hemisphere target=chip dur=120  (runs 63)
+bucket    M7C                   VA                    M9                    VC                    VC2                   VB                    VD                    
+pre-swap  -                     -                     0D 1L 02 0W /1        -                     -                     -                     -                     
+swap-rev  0D 3L 02 0W /3        1D 3L 02 0W /4        1D 2L 02 0W /3        -                     -                     1D 4L 02 0W /5        -                     
+r+000     0D 1L 02 0W /1        1D 0L 02 0W /1        -                     -                     -                     -                     -                     
+r+020     -                     -                     0D 2L 02 0W /2        -                     -                     -                     -                     
+r+040     1D 0L 02 0W /1        2D 0L 02 0W /2        -                     -                     -                     1D 0L 02 0W /1        -                     
+r+060     1D 0L 02 0W /1        2D 0L 02 0W /2        0D 1L 02 0W /1        -                     -                     2D 0L 02 0W /2        -                     
+r+080     1D 0L 02 0W /1        -                     0D 1L 02 0W /1        -                     -                     -                     -                     
+r+100     3D 0L 02 0W /3        3D 0L 02 0W /3        2D 0L 02 0W /2        -                     -                     2D 0L 02 0W /2        -                     
+r+120     -                     -                     2D 0L 02 0W /2        -                     -                     1D 0L 02 0W /1        -                     
+r+140     2D 0L 02 0W /2        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     3D 0L 02 0W /3        -                     
+r+160     1D 0L 02 0W /1        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+180     -                     1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     -                     -                     
+r+200     1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     -                     1D 0L 02 0W /1        -                     
+r+225     1D 0L 02 0W /1        -                     -                     -                     -                     -                     -                     
+r+275     -                     -                     1D 0L 02 0W /1        -                     -                     -                     -                     
+  M7C   total: 11 delivered, 4 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 15; errs 0
+  VA    total: 13 delivered, 3 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 16; errs 0
+  M9    total: 9 delivered, 7 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 16; errs 0
+  VC    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VC2   total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VB    total: 12 delivered, 4 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 16; errs 0
+  VD    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+
+### input=cdp piece=hemisphere target=light dur=40  (runs 88)
+bucket    M7C                   VA                    M9                    VC                    VC2                   VB                    VD                    
+pre-swap  0D 2L 02 0W /2        0D 2L 02 0W /2        0D 1L 02 0W /1        -                     -                     0D 1L 02 0W /1        -                     
+swap-rev  0D 5L 02 0W /5        2D 4L 02 0W /6        4D 2L 02 0W /6        -                     -                     3D 4L 02 0W /7        -                     
+r+000     3D 0L 02 0W /3        3D 0L 02 0W /3        1D 0L 02 0W /1        -                     -                     2D 0L 02 0W /2        -                     
+r+020     -                     1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+040     -                     1D 0L 02 0W /1        0D 2L 02 0W /2        -                     -                     2D 0L 02 0W /2        -                     
+r+060     3D 0L 02 0W /3        2D 0L 02 0W /2        2D 1L 02 0W /3        -                     -                     2D 0L 02 0W /2        -                     
+r+080     2D 0L 02 0W /2        1D 0L 02 0W /1        2D 1L 02 0W /3        -                     -                     1D 0L 02 0W /1        -                     
+r+100     1D 0L 02 0W /1        2D 0L 02 0W /2        -                     -                     -                     1D 0L 02 0W /1        -                     
+r+120     1D 0L 02 0W /1        -                     1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+140     1D 0L 02 0W /1        -                     1D 0L 02 0W /1        -                     -                     -                     -                     
+r+160     1D 0L 02 0W /1        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+180     2D 0L 02 0W /2        1D 0L 02 0W /1        -                     -                     -                     1D 0L 02 0W /1        -                     
+r+250     -                     1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+300+    1D 0L 02 0W /1        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+  M7C   total: 15 delivered, 7 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  VA    total: 16 delivered, 6 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  M9    total: 15 delivered, 7 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  VC    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VC2   total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VB    total: 17 delivered, 5 lost (0: target clicked, no effect; 2: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  VD    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+
+### input=cdp piece=hemisphere target=summary dur=40  (runs 88)
+bucket    M7C                   VA                    M9                    VC                    VC2                   VB                    VD                    
+pre-swap  0D 1L 02 0W /1        0D 1L 02 0W /1        0D 1L 02 0W /1        -                     -                     0D 1L 02 0W /1        -                     
+swap-rev  0D 3L 02 0W /3        2D 2L 02 0W /4        1D 3L 02 0W /4        -                     -                     3D 2L 02 0W /5        -                     
+r+000     3D 0L 02 0W /3        3D 0L 02 0W /3        2D 0L 02 0W /2        -                     -                     3D 0L 02 0W /3        -                     
+r+020     3D 0L 02 0W /3        2D 0L 02 0W /2        3D 0L 02 0W /3        -                     -                     1D 0L 02 0W /1        -                     
+r+040     1D 0L 02 0W /1        2D 0L 02 0W /2        0D 1L 02 0W /1        -                     -                     4D 0L 02 0W /4        -                     
+r+060     3D 0L 02 0W /3        3D 0L 02 0W /3        0D 4L 02 0W /4        -                     -                     -                     -                     
+r+080     1D 0L 02 0W /1        -                     1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+100     2D 0L 02 0W /2        2D 0L 02 0W /2        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+120     1D 0L 02 0W /1        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     2D 0L 02 0W /2        -                     
+r+160     1D 0L 02 0W /1        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+180     -                     -                     1D 0L 02 0W /1        -                     -                     -                     -                     
+r+200     1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     -                     1D 0L 02 0W /1        -                     
+r+225     -                     -                     -                     -                     -                     1D 0L 02 0W /1        -                     
+r+250     1D 0L 02 0W /1        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     -                     -                     
+r+300+    1D 0L 02 0W /1        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+  M7C   total: 18 delivered, 4 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  VA    total: 19 delivered, 3 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  M9    total: 13 delivered, 9 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  VC    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VC2   total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VB    total: 19 delivered, 3 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  VD    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+
+### input=x11 piece=core target=chip dur=40  (runs 68)
+bucket    M7C                   VA                    M9                    VC                    VC2                   VB                    VD                    
+swap-rev  0D 5L 02 0W /5        0D 6L 02 0W /6        0D 5L 02 0W /5        -                     -                     0D 5L 02 0W /5        -                     
+r+000     0D 2L 02 0W /2        0D 2L 02 0W /2        0D 2L 02 0W /2        -                     -                     0D 2L 02 0W /2        -                     
+r+020     0D 2L 02 0W /2        0D 1L 02 0W /1        0D 4L 02 0W /4        -                     -                     0D 2L 02 0W /2        -                     
+r+040     1D 1L 02 0W /2        3D 0L 02 0W /3        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+060     2D 0L 02 0W /2        1D 0L 02 0W /1        -                     -                     -                     3D 0L 02 0W /3        -                     
+r+080     2D 0L 02 0W /2        1D 0L 02 0W /1        1D 1L 02 0W /2        -                     -                     1D 0L 02 0W /1        -                     
+r+100     -                     1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+180     -                     1D 0L 02 0W /1        -                     -                     -                     1D 0L 02 0W /1        -                     
+r+200     1D 0L 02 0W /1        -                     1D 0L 02 0W /1        -                     -                     -                     -                     
+r+300+    1D 0L 02 0W /1        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+  M7C   total: 7 delivered, 10 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 17; errs 0
+  VA    total: 8 delivered, 9 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 17; errs 0
+  M9    total: 5 delivered, 12 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 17; errs 0
+  VC    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VC2   total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VB    total: 8 delivered, 9 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 17; errs 0
+  VD    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+
+### input=x11 piece=hemisphere target=chip dur=40  (runs 360)
+bucket    M7C                   VA                    M9                    VC                    VC2                   VB                    VD                    
+pre-swap  0D 3L 02 0W /3        1D 0L 02 0W /1        0D 2L 02 0W /2        0D 2L 02 0W /2        1D 1L 02 0W /2        0D 1L 02 0W /1        -                     
+swap-rev  0D 7L 02 0W /7        0D 4L 02 0W /4        0D 11L 02 0W /11      0D 4L 02 0W /4        0D 5L 02 0W /5        0D 7L 02 0W /7        -                     
+r+000     0D 4L 02 0W /4        0D 3L 02 0W /3        0D 8L 02 0W /8        0D 2L 02 0W /2        0D 2L 02 0W /2        0D 3L 02 0W /3        0D 1L 02 0W /1        
+r+020     1D 4L 02 0W /5        1D 0L 02 0W /1        4D 2L 02 0W /6        0D 2L 02 0W /2        3D 5L 02 0W /8        2D 6L 02 0W /8        0D 5L 02 0W /5        
+r+040     5D 2L 02 0W /7        3D 0L 02 0W /3        1D 4L 02 0W /5        0D 2L 02 0W /2        0D 3L 02 0W /3        3D 1L 02 0W /4        2D 1L 02 0W /3        
+r+060     2D 0L 02 0W /2        1D 0L 02 0W /1        0D 9L 02 0W /9        0D 2L 02 0W /2        0D 8L 02 0W /8        4D 0L 02 0W /4        0D 5L 02 0W /5        
+r+080     4D 0L 02 0W /4        4D 0L 02 0W /4        7D 1L 02 0W /8        0D 2L 02 0W /2        3D 1L 02 0W /4        5D 0L 02 0W /5        3D 0L 02 0W /3        
+r+100     4D 0L 02 0W /4        1D 0L 02 0W /1        4D 0L 02 0W /4        0D 1L 02 0W /1        5D 0L 02 0W /5        4D 0L 02 0W /4        1D 0L 02 0W /1        
+r+120     3D 0L 02 0W /3        2D 0L 02 0W /2        5D 0L 02 0W /5        0D 3L 02 0W /3        2D 0L 02 0W /2        3D 0L 02 0W /3        -                     
+r+140     4D 0L 02 0W /4        3D 0L 02 0W /3        4D 0L 02 0W /4        0D 3L 02 0W /3        1D 0L 02 0W /1        2D 0L 02 0W /2        -                     
+r+160     6D 0L 02 0W /6        2D 0L 02 0W /2        3D 0L 02 0W /3        0D 1L 02 0W /1        2D 0L 02 0W /2        2D 0L 02 0W /2        -                     
+r+180     1D 0L 02 0W /1        1D 0L 02 0W /1        5D 0L 02 0W /5        0D 2L 02 0W /2        3D 0L 02 0W /3        1D 0L 02 0W /1        -                     
+r+200     6D 0L 02 0W /6        1D 0L 02 0W /1        7D 0L 02 0W /7        0D 1L 02 0W /1        2D 0L 02 0W /2        3D 0L 02 0W /3        -                     
+r+225     4D 0L 02 0W /4        3D 0L 02 0W /3        4D 0L 02 0W /4        1D 2L 02 0W /3        3D 0L 02 0W /3        3D 0L 02 0W /3        -                     
+r+250     3D 0L 02 0W /3        2D 0L 02 0W /2        2D 0L 02 0W /2        2D 0L 02 0W /2        -                     2D 0L 02 0W /2        -                     
+r+275     3D 0L 02 0W /3        2D 0L 02 0W /2        2D 0L 02 0W /2        1D 0L 02 0W /1        2D 0L 02 0W /2        -                     -                     
+r+300+    6D 0L 02 0W /6        2D 0L 02 0W /2        5D 0L 02 0W /5        3D 0L 02 0W /3        2D 0L 02 0W /2        2D 0L 02 0W /2        -                     
+  M7C   total: 52 delivered, 20 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 72; errs 0
+  VA    total: 29 delivered, 7 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 36; errs 0
+  M9    total: 53 delivered, 37 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 90; errs 0
+  VC    total: 7 delivered, 29 lost (17: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 36; errs 0
+  VC2   total: 29 delivered, 25 lost (8: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 54; errs 0
+  VB    total: 36 delivered, 18 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 54; errs 0
+  VD    total: 6 delivered, 12 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 18; errs 0
+
+### input=x11 piece=hemisphere target=chip dur=120  (runs 68)
+bucket    M7C                   VA                    M9                    VC                    VC2                   VB                    VD                    
+swap-rev  0D 5L 02 0W /5        0D 5L 02 0W /5        0D 5L 02 0W /5        -                     -                     0D 4L 02 0W /4        -                     
+r+000     0D 1L 02 0W /1        0D 1L 02 0W /1        0D 1L 02 0W /1        -                     -                     0D 2L 02 0W /2        -                     
+r+020     1D 1L 02 0W /2        1D 1L 02 0W /2        0D 2L 02 0W /2        -                     -                     1D 1L 02 0W /2        -                     
+r+040     2D 0L 02 0W /2        4D 0L 02 0W /4        0D 3L 02 0W /3        -                     -                     3D 0L 02 0W /3        -                     
+r+060     1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     -                     1D 0L 02 0W /1        -                     
+r+080     2D 0L 02 0W /2        2D 0L 02 0W /2        2D 1L 02 0W /3        -                     -                     2D 0L 02 0W /2        -                     
+r+100     2D 0L 02 0W /2        -                     1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+160     -                     -                     1D 0L 02 0W /1        -                     -                     -                     -                     
+r+200     1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     -                     1D 0L 02 0W /1        -                     
+r+300+    1D 0L 02 0W /1        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+  M7C   total: 10 delivered, 7 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 17; errs 0
+  VA    total: 10 delivered, 7 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 17; errs 0
+  M9    total: 5 delivered, 12 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 17; errs 0
+  VC    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VC2   total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VB    total: 10 delivered, 7 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 17; errs 0
+  VD    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+
+### input=x11 piece=hemisphere target=light dur=40  (runs 88)
+bucket    M7C                   VA                    M9                    VC                    VC2                   VB                    VD                    
+pre-swap  0D 2L 02 0W /2        1D 1L 02 0W /2        0D 1L 02 0W /1        -                     -                     0D 1L 02 0W /1        -                     
+swap-rev  0D 8L 02 0W /8        0D 6L 02 0W /6        0D 8L 02 0W /8        -                     -                     0D 5L 02 0W /5        -                     
+r+000     -                     0D 1L 02 0W /1        0D 1L 02 0W /1        -                     -                     0D 3L 02 0W /3        -                     
+r+020     -                     0D 2L 02 0W /2        1D 1L 02 0W /2        -                     -                     0D 1L 02 0W /1        -                     
+r+040     2D 0L 02 0W /2        1D 0L 02 0W /1        0D 1L 02 0W /1        -                     -                     2D 0L 02 0W /2        -                     
+r+060     3D 0L 02 0W /3        2D 0L 02 0W /2        0D 1L 02 0W /1        -                     -                     2D 1L 02 0W /3        -                     
+r+080     2D 0L 02 0W /2        4D 0L 02 0W /4        3D 0L 02 0W /3        -                     -                     3D 0L 02 0W /3        -                     
+r+100     1D 0L 02 0W /1        -                     -                     -                     -                     -                     -                     
+r+120     1D 0L 02 0W /1        1D 0L 02 0W /1        2D 0L 02 0W /2        -                     -                     -                     -                     
+r+140     -                     -                     -                     -                     -                     1D 0L 02 0W /1        -                     
+r+160     -                     1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     -                     -                     
+r+180     1D 0L 02 0W /1        -                     -                     -                     -                     1D 0L 02 0W /1        -                     
+r+250     1D 0L 02 0W /1        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+275     1D 0L 02 0W /1        -                     -                     -                     -                     -                     -                     
+r+300+    -                     1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+  M7C   total: 12 delivered, 10 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  VA    total: 12 delivered, 10 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  M9    total: 9 delivered, 13 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  VC    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VC2   total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VB    total: 11 delivered, 11 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  VD    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+
+### input=x11 piece=hemisphere target=summary dur=40  (runs 88)
+bucket    M7C                   VA                    M9                    VC                    VC2                   VB                    VD                    
+pre-swap  1D 0L 02 0W /1        0D 1L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+swap-rev  0D 6L 02 0W /6        0D 7L 02 0W /7        0D 9L 02 0W /9        -                     -                     1D 6L 02 0W /7        -                     
+r+000     0D 2L 02 0W /2        -                     -                     -                     -                     0D 2L 02 0W /2        -                     
+r+020     0D 1L 02 0W /1        2D 0L 02 0W /2        1D 0L 02 0W /1        -                     -                     0D 1L 02 0W /1        -                     
+r+040     4D 0L 02 0W /4        3D 0L 02 0W /3        0D 3L 02 0W /3        -                     -                     3D 0L 02 0W /3        -                     
+r+060     1D 0L 02 0W /1        2D 0L 02 0W /2        0D 2L 02 0W /2        -                     -                     2D 0L 02 0W /2        -                     
+r+080     2D 0L 02 0W /2        2D 0L 02 0W /2        1D 0L 02 0W /1        -                     -                     -                     -                     
+r+100     1D 0L 02 0W /1        -                     1D 0L 02 0W /1        -                     -                     2D 0L 02 0W /2        -                     
+r+120     1D 0L 02 0W /1        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     -                     -                     
+r+140     -                     1D 0L 02 0W /1        -                     -                     -                     -                     -                     
+r+160     -                     -                     -                     -                     -                     1D 0L 02 0W /1        -                     
+r+200     2D 0L 02 0W /2        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+250     -                     1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+r+300+    1D 0L 02 0W /1        1D 0L 02 0W /1        1D 0L 02 0W /1        -                     -                     1D 0L 02 0W /1        -                     
+  M7C   total: 13 delivered, 9 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  VA    total: 14 delivered, 8 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  M9    total: 8 delivered, 14 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  VC    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VC2   total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+  VB    total: 13 delivered, 9 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 22; errs 0
+  VD    total: 0 delivered, 0 lost (0: target clicked, no effect; 0: click on an inert element), 0 doubled, 0 wrong of 0; errs 0
+
+# lost / doubled / wrong runs
+VC cdp hemisphere chip d40 off225 r+140 dr 150.5 swap 13.7 rev 74.5 vt True fade 153.4 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off235 r+160 dr 174.1 swap 13.3 rev 60.9 vt True fade 177.1 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off95 r+000 dr 15.9 swap 28.2 rev 79.1 vt True fade 20.1 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+M7C cdp hemisphere chip d40 off95 swap-rev dr -7.6 swap 30.7 rev 102.6 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VC cdp hemisphere chip d40 off255 r+200 dr 204.3 swap 10.7 rev 50.7 vt True fade 208.0 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+M7C cdp hemisphere chip d40 off15 swap-rev dr -27.4 swap 10.1 rev 42.4 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off15 swap-rev dr -31.2 swap 10.7 rev 46.2 vt True fade 232.8 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+VA cdp hemisphere chip d40 off15 swap-rev dr -35.1 swap 12.8 rev 50.1 vt True fade 228.3 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+VC cdp hemisphere chip d40 off15 swap-rev dr -33.3 swap 10.9 rev 48.3 vt True fade 238.1 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+VC cdp hemisphere chip d40 off55 r+000 dr 13.6 swap 10.2 rev 41.9 vt True fade 17.9 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off85 r+020 dr 34.6 swap 10.9 rev 50.4 vt True fade 36.7 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off35 swap-rev dr -15.5 swap 10.7 rev 50.5 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M7C cdp hemisphere chip d40 off35 swap-rev dr -14.0 swap 15.5 rev 49.0 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off105 r+040 dr 52.7 swap 10.5 rev 52.3 vt True fade 56.9 | lost | reached: pd md | pages fog | acts  | final fog
+VC cdp hemisphere chip d40 off105 r+020 dr 32.3 swap 12.0 rev 72.7 vt True fade 36.1 | lost | reached: pd md | pages fog | acts  | final fog
+VC cdp hemisphere chip d40 off275 r+200 dr 220.8 swap 14.2 rev 54.2 vt True fade 223.6 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off265 r+200 dr 209.2 swap 10.9 rev 55.8 vt True fade 214.4 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off135 r+060 dr 67.7 swap 23.5 rev 67.3 vt True fade 72.6 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off135 r+060 dr 67.8 swap 11.4 rev 67.2 vt True fade 73.1 | lost | reached: pd md | pages fog | acts  | final fog
+VC cdp hemisphere chip d40 off175 r+100 dr 105.1 swap 18.1 rev 69.9 vt True fade 107.8 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off155 r+080 dr 99.7 swap 12.5 rev 55.3 vt True fade 102.5 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+M7C cdp hemisphere chip d40 off45 swap-rev dr -22.1 swap 15.8 rev 67.1 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off145 r+080 dr 84.5 swap 16.7 rev 60.5 vt True fade 88.3 | lost | reached: pd md | pages fog | acts  | final fog
+VC cdp hemisphere chip d40 off145 r+080 dr 89.3 swap 12.4 rev 55.7 vt True fade 94.3 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off245 r+180 dr 190.1 swap 13.4 rev 54.9 vt True fade 193.7 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off115 r+060 dr 65.4 swap 11.0 rev 49.6 vt True fade 69.1 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off115 r+060 dr 65.0 swap 10.3 rev 50.0 vt True fade 68.7 | lost | reached: pd md | pages fog | acts  | final fog
+VC cdp hemisphere chip d40 off195 r+140 dr 149.6 swap 9.8 rev 45.4 vt True fade 154.0 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off75 r+000 dr 19.2 swap 11.4 rev 55.8 vt True fade 21.4 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off205 r+140 dr 146.4 swap 12.4 rev 58.6 vt True fade 150.0 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off65 r+000 dr 12.8 swap 11.3 rev 52.2 vt True fade 15.4 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+M9 cdp hemisphere chip d40 off25 swap-rev dr -34.5 swap 11.5 rev 59.5 vt True fade 222.6 | lost | reached: pu mu | pages fog | acts  | final fog
+VC cdp hemisphere chip d40 off25 swap-rev dr -54.0 swap 12.3 rev 79.0 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere chip d40 off25 swap-rev dr -43.1 swap 12.6 rev 68.1 vt True fade 244.6 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C cdp hemisphere chip d40 off25 swap-rev dr -61.7 swap 23.2 rev 87.3 vt False fade None | lost | reached:  | pages  | acts  | final fog
+VC cdp hemisphere chip d40 off125 r+060 dr 78.6 swap 10.8 rev 46.4 vt True fade 81.8 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off125 r+060 dr 66.4 swap 12.1 rev 58.6 vt True fade 69.6 | lost | reached: pd md | pages fog | acts  | final fog
+VC cdp hemisphere chip d40 off185 r+120 dr 138.8 swap 10.9 rev 46.2 vt True fade 142.9 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off215 r+120 dr 138.1 swap 16.2 rev 76.9 vt True fade 141.5 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+M9 cdp hemisphere chip d40 off5 pre-swap dr -47.2 swap 9.7 rev 52.2 vt True fade 235.0 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+M7C cdp hemisphere chip d40 off5 pre-swap dr -44.2 swap 13.3 rev 49.4 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+VC cdp hemisphere chip d40 off5 pre-swap dr -51.5 swap 12.3 rev 56.5 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+VC cdp hemisphere chip d40 off165 r+080 dr 95.5 swap 16.0 rev 69.5 vt True fade 111.2 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC cdp hemisphere chip d40 off285 r+180 dr 194.0 swap 16.3 rev 91.0 vt True fade 197.6 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+M9 x11 hemisphere chip d40 off25 swap-rev dr -34.5 swap 13.9 rev 59.5 vt True fade 229.8 | lost | reached: pd md | pages haze | acts  | final fog
+VC x11 hemisphere chip d40 off25 swap-rev dr -41.6 swap 13.5 rev 66.6 vt True fade 251.2 | lost | reached: pd md | pages haze | acts  | final fog
+M7C x11 hemisphere chip d40 off25 swap-rev dr -24.1 swap 12.3 rev 49.1 vt False fade None | lost | reached:  | pages  | acts  | final fog
+VA x11 hemisphere chip d40 off25 swap-rev dr -76.7 swap 12.3 rev 101.7 vt True fade 240.8 | lost | reached: pd md | pages haze | acts  | final fog
+VC x11 hemisphere chip d40 off185 r+120 dr 124.0 swap 11.2 rev 61.0 vt True fade 128.1 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC x11 hemisphere chip d40 off95 r+020 dr 28.5 swap 9.3 rev 66.5 vt True fade 236.4 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d40 off65 swap-rev dr -4.8 swap 15.7 rev 69.8 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VC x11 hemisphere chip d40 off65 r+000 dr 13.0 swap 10.2 rev 52.0 vt True fade 213.3 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off65 r+000 dr 6.5 swap 14.6 rev 58.5 vt True fade 215.7 | lost | reached: pu mu | pages fog | acts  | final fog
+VA x11 hemisphere chip d40 off65 r+000 dr 14.6 swap 12.3 rev 50.4 vt True fade 235.9 | lost | reached: pu mu | pages fog | acts  | final fog
+VC x11 hemisphere chip d40 off265 r+200 dr 219.9 swap 9.3 rev 45.1 vt True fade 222.4 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC x11 hemisphere chip d40 off225 r+160 dr 175.4 swap 9.8 rev 49.6 vt True fade 178.1 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC x11 hemisphere chip d40 off245 r+180 dr 187.1 swap 12.1 rev 57.9 vt True fade 189.6 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VA x11 hemisphere chip d40 off55 r+000 dr 13.8 swap 9.0 rev 41.2 vt True fade 209.7 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off55 r+000 dr 16.0 swap 9.2 rev 39.0 vt True fade 217.3 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d40 off55 r+000 dr 19.3 swap 8.8 rev 35.7 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VC x11 hemisphere chip d40 off55 r+000 dr 8.2 swap 10.5 rev 46.8 vt True fade 234.3 | lost | reached: pu mu | pages fog | acts  | final fog
+VC x11 hemisphere chip d40 off135 r+080 dr 90.4 swap 9.2 rev 44.6 vt True fade 93.0 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC x11 hemisphere chip d40 off205 r+140 dr 155.3 swap 9.3 rev 49.7 vt True fade 158.1 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+M9 x11 hemisphere chip d40 off125 r+060 dr 72.0 swap 12.9 rev 53.0 vt True fade 75.0 | lost | reached: pd md | pages fog | acts  | final fog
+VC x11 hemisphere chip d40 off125 r+060 dr 79.4 swap 10.7 rev 45.6 vt True fade 81.9 | lost | reached: pd md | pages fog | acts  | final fog
+VC x11 hemisphere chip d40 off155 r+100 dr 105.3 swap 9.4 rev 49.7 vt True fade 109.1 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC x11 hemisphere chip d40 off235 r+180 dr 185.9 swap 10.1 rev 49.1 vt True fade 188.5 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC x11 hemisphere chip d40 off85 r+020 dr 26.2 swap 14.4 rev 58.8 vt True fade 29.4 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC x11 hemisphere chip d40 off105 r+040 dr 41.8 swap 14.2 rev 63.2 vt True fade 44.4 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC x11 hemisphere chip d40 off285 r+225 dr 236.9 swap 10.1 rev 48.1 vt True fade 239.5 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+M7C x11 hemisphere chip d40 off45 r+000 dr 2.8 swap 11.4 rev 42.2 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VC x11 hemisphere chip d40 off45 swap-rev dr -3.9 swap 10.8 rev 48.9 vt True fade 224.2 | lost | reached: pu mu | pages fog | acts  | final fog
+VA x11 hemisphere chip d40 off45 swap-rev dr -4.7 swap 9.9 rev 49.7 vt True fade 229.2 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off45 swap-rev dr -19.3 swap 18.1 rev 65.6 vt True fade 229.8 | lost | reached:  | pages  | acts  | final fog
+VC x11 hemisphere chip d40 off275 r+225 dr 227.0 swap 9.3 rev 48.0 vt True fade 229.5 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+M7C x11 hemisphere chip d40 off35 swap-rev dr -34.0 swap 20.0 rev 69.0 vt False fade None | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere chip d40 off35 swap-rev dr -21.1 swap 13.5 rev 56.1 vt True fade 236.3 | lost | reached:  | pages  | acts  | final fog
+VA x11 hemisphere chip d40 off35 swap-rev dr -24.6 swap 12.3 rev 59.6 vt True fade 241.6 | lost | reached:  | pages  | acts  | final fog
+VC x11 hemisphere chip d40 off35 swap-rev dr -33.0 swap 11.3 rev 68.0 vt True fade 236.7 | lost | reached:  | pages  | acts  | final fog
+VC x11 hemisphere chip d40 off195 r+140 dr 149.0 swap 11.9 rev 46.0 vt True fade 152.3 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VA x11 hemisphere chip d40 off15 swap-rev dr -34.5 swap 10.6 rev 49.5 vt True fade 241.1 | lost | reached: pd md | pages haze | acts  | final fog
+M9 x11 hemisphere chip d40 off15 swap-rev dr -32.7 swap 10.0 rev 47.7 vt True fade 246.2 | lost | reached: pd md | pages haze | acts  | final fog
+VC x11 hemisphere chip d40 off15 pre-swap dr -85.8 swap 20.3 rev 100.8 vt True fade 245.8 | lost | reached: pd md | pages haze | acts  | final fog
+M7C x11 hemisphere chip d40 off15 swap-rev dr -31.3 swap 13.1 rev 46.3 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+VC x11 hemisphere chip d40 off165 r+080 dr 89.7 swap 13.4 rev 75.3 vt True fade 92.8 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC x11 hemisphere chip d40 off255 r+120 dr 126.6 swap 27.5 rev 128.4 vt True fade 130.3 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VA x11 hemisphere chip d40 off75 r+000 dr 4.3 swap 13.0 rev 70.7 vt True fade 232.3 | lost | reached: pu mu | pages fog | acts  | final fog
+VC x11 hemisphere chip d40 off75 swap-rev dr -6.2 swap 20.1 rev 81.2 vt True fade 265.0 | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere chip d40 off75 r+000 dr 6.2 swap 10.7 rev 68.8 vt True fade 214.5 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d40 off75 r+020 dr 28.9 swap 11.2 rev 46.1 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VC x11 hemisphere chip d40 off115 r+040 dr 57.5 swap 12.0 rev 57.5 vt True fade 62.7 | lost | reached: pd md | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off115 r+040 dr 59.2 swap 12.0 rev 55.8 vt True fade 62.7 | lost | reached: pd md | pages fog | acts  | final fog
+VC x11 hemisphere chip d40 off215 r+140 dr 146.0 swap 15.4 rev 69.0 vt True fade 150.7 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+VC x11 hemisphere chip d40 off175 r+120 dr 127.0 swap 10.7 rev 48.0 vt True fade 130 | noeffect | reached: pd md pu mu c | pages fog | acts *IMG<A:smoke>/fog | final fog
+M9 x11 hemisphere chip d40 off5 pre-swap dr -68.7 swap 23.0 rev 73.8 vt True fade 220.1 | lost | reached: pd md | pages haze | acts  | final fog
+M7C x11 hemisphere chip d40 off5 pre-swap dr -51.7 swap 11.4 rev 56.7 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+VC x11 hemisphere chip d40 off5 pre-swap dr -47.9 swap 11.0 rev 52.9 vt True fade 226.5 | lost | reached: pd md | pages haze | acts  | final fog
+VC x11 hemisphere chip d40 off145 r+060 dr 72.9 swap 13.7 rev 72.2 vt True fade 76.5 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 cdp hemisphere chip d40 off145 r+020 dr 38.3 swap 16.6 rev 106.7 vt True fade 42.6 | lost | reached: pd md | pages fog | acts  | final fog
+M7C cdp hemisphere chip d40 off65 swap-rev dr -33.5 swap 24.7 rev 98.5 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off5 pre-swap dr -56.5 swap 18.3 rev 61.5 vt True fade 246.2 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+VB cdp hemisphere chip d40 off5 pre-swap dr -48.5 swap 11.2 rev 53.6 vt True fade 242.4 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+VC2 cdp hemisphere chip d40 off5 pre-swap dr -79.8 swap 11.7 rev 84.8 vt True fade 243.9 | lost | reached: pd md | pages haze | acts  | final fog
+M7C cdp hemisphere chip d40 off5 pre-swap dr -54.4 swap 11.6 rev 59.4 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+VC2 cdp hemisphere chip d40 off115 r+040 dr 46.6 swap 10.4 rev 68.4 vt True fade 49.7 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off115 r+060 dr 62.3 swap 11.1 rev 52.7 vt True fade 65.3 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off45 swap-rev dr -28.8 swap 14.6 rev 73.8 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M7C cdp hemisphere chip d40 off45 swap-rev dr -1.9 swap 11.6 rev 46.9 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 cdp hemisphere chip d40 off45 swap-rev dr -22.5 swap 17.5 rev 67.5 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off45 swap-rev dr -30.3 swap 13.4 rev 75.4 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 cdp hemisphere chip d40 off105 r+040 dr 56.0 swap 10.5 rev 49.0 vt True fade 58.9 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off105 r+040 dr 47.0 swap 10.2 rev 58.0 vt True fade 50.1 | lost | reached: pd md | pages fog | acts  | final fog
+M7C cdp hemisphere chip d40 off25 swap-rev dr -22.6 swap 10.9 rev 47.6 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off25 swap-rev dr -28.7 swap 11.0 rev 53.7 vt True fade 241.8 | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off25 swap-rev dr -43.6 swap 12.4 rev 68.6 vt True fade 218.0 | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 cdp hemisphere chip d40 off25 swap-rev dr -24.7 swap 11.1 rev 49.7 vt True fade 243.9 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off125 r+060 dr 67.9 swap 9.4 rev 57.1 vt True fade 70.1 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 cdp hemisphere chip d40 off125 r+080 dr 80.5 swap 10.9 rev 44.5 vt True fade 83.9 | lost | reached: pd md | pages fog | acts  | final fog
+M7C cdp hemisphere chip d40 off55 swap-rev dr -7.3 swap 11.7 rev 62.3 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off135 r+080 dr 85.4 swap 10.0 rev 49.6 vt True fade 91.3 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 cdp hemisphere chip d40 off15 pre-swap dr -57.5 swap 17.8 rev 72.5 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+M9 cdp hemisphere chip d40 off15 swap-rev dr -30.0 swap 10.5 rev 45.0 vt True fade 217.2 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C cdp hemisphere chip d40 off15 swap-rev dr -30.4 swap 13.5 rev 45.4 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off15 swap-rev dr -39.9 swap 11.8 rev 54.9 vt True fade 238.4 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+VC2 cdp hemisphere chip d40 off165 r+060 dr 62.6 swap 14.3 rev 102.4 vt True fade 67.2 | lost | reached: pd md | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off35 swap-rev dr -29.0 swap 9.1 rev 64.0 vt False fade None | inert | reached: pd md pu mu c | pages fog | acts DIV/fog | final fog
+M7C cdp hemisphere chip d40 off35 swap-rev dr -3.8 swap 8.4 rev 38.8 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off95 r+040 dr 51.3 swap 10.2 rev 43.7 vt True fade 53.6 | lost | reached: pd md | pages fog | acts  | final fog
+VB x11 hemisphere chip d40 off95 r+020 dr 21.0 swap 14.1 rev 74.1 vt True fade 223.6 | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off145 r+060 dr 71.3 swap 21.3 rev 73.7 vt True fade 75.3 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off5 pre-swap dr -51.1 swap 12.4 rev 56.1 vt True fade 217.8 | lost | reached: pd md | pages haze | acts  | final fog
+VB x11 hemisphere chip d40 off5 pre-swap dr -51.6 swap 13.3 rev 56.6 vt True fade 234.9 | lost | reached: pd md | pages haze | acts  | final fog
+M9 x11 hemisphere chip d40 off5 pre-swap dr -50.8 swap 12.5 rev 55.8 vt True fade 218.2 | lost | reached: pd md | pages haze | acts  | final fog
+M7C x11 hemisphere chip d40 off5 pre-swap dr -34.2 swap 11.3 rev 39.2 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+M9 x11 hemisphere chip d40 off125 r+060 dr 61.8 swap 12.3 rev 63.2 vt True fade 66.4 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off125 r+060 dr 75.4 swap 10.8 rev 49.6 vt True fade 79.4 | lost | reached: pd md | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off45 swap-rev dr -8.2 swap 9.7 rev 53.2 vt True fade 230.5 | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off45 swap-rev dr -12.3 swap 13.9 rev 57.3 vt True fade 219.8 | lost | reached:  | pages  | acts  | final fog
+VB x11 hemisphere chip d40 off45 swap-rev dr -20.8 swap 14.5 rev 65.8 vt True fade 230.7 | lost | reached:  | pages  | acts  | final fog
+M7C x11 hemisphere chip d40 off45 swap-rev dr -39.7 swap 23.2 rev 84.7 vt False fade None | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere chip d40 off65 swap-rev dr -19.3 swap 23.8 rev 84.3 vt True fade 243.6 | lost | reached:  | pages  | acts  | final fog
+VC2 x11 hemisphere chip d40 off65 swap-rev dr -3.7 swap 18.0 rev 68.7 vt True fade 245.3 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d40 off65 r+020 dr 22.5 swap 11.5 rev 42.5 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere chip d40 off65 swap-rev dr -4.7 swap 14.1 rev 69.7 vt True fade 227.7 | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off85 r+020 dr 25.3 swap 13.5 rev 59.7 vt True fade 230.5 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d40 off85 r+020 dr 25.8 swap 15.0 rev 59.2 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere chip d40 off85 swap-rev dr -36.6 swap 25.0 rev 121.6 vt True fade 265.5 | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere chip d40 off85 swap-rev dr -0.5 swap 17.7 rev 85.5 vt True fade 251.1 | lost | reached:  | pages  | acts  | final fog
+VC2 x11 hemisphere chip d40 off135 r+040 dr 55.3 swap 14.8 rev 79.7 vt True fade 63.7 | lost | reached: pd md | pages fog | acts  | final fog
+VB x11 hemisphere chip d40 off135 r+000 dr 19.4 swap 33.8 rev 115.6 vt True fade 240.7 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d40 off135 r+040 dr 50.3 swap 26.1 rev 84.7 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off135 r+060 dr 65.7 swap 10.8 rev 69.3 vt True fade 74.0 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off35 swap-rev dr -82.3 swap 17.1 rev 117.3 vt True fade 240.5 | lost | reached: pd md | pages haze | acts  | final fog
+M7C x11 hemisphere chip d40 off35 swap-rev dr -23.3 swap 15.4 rev 58.3 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+M9 x11 hemisphere chip d40 off35 swap-rev dr -28.7 swap 10.9 rev 63.7 vt True fade 224.0 | lost | reached:  | pages  | acts  | final fog
+VB x11 hemisphere chip d40 off35 swap-rev dr -40.9 swap 16.4 rev 75.9 vt True fade 226.3 | lost | reached: pd md | pages haze | acts  | final fog
+M7C x11 hemisphere chip d40 off105 r+040 dr 43.7 swap 12.6 rev 61.3 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d40 off25 swap-rev dr -62.5 swap 22.2 rev 87.5 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+M9 x11 hemisphere chip d40 off25 swap-rev dr -60.5 swap 15.1 rev 85.6 vt True fade 285.9 | lost | reached: pd md | pages haze | acts  | final fog
+VB x11 hemisphere chip d40 off25 swap-rev dr -47.5 swap 14.9 rev 72.5 vt True fade 220.2 | lost | reached: pd md | pages haze | acts  | final fog
+VC2 x11 hemisphere chip d40 off115 r+060 dr 64.2 swap 11.4 rev 50.8 vt True fade 67.4 | lost | reached: pd md | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off115 r+000 dr 11.9 swap 20.9 rev 103.3 vt True fade 239.9 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d40 off115 r+000 dr 16.5 swap 13.4 rev 98.5 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere chip d40 off115 r+020 dr 21.5 swap 14.8 rev 93.5 vt True fade 236.6 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d40 off55 r+000 dr 3.8 swap 12.7 rev 51.2 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off55 swap-rev dr -23.7 swap 18.9 rev 81.3 vt True fade 224.1 | lost | reached:  | pages  | acts  | final fog
+VB x11 hemisphere chip d40 off55 swap-rev dr -12.7 swap 12.2 rev 67.8 vt True fade 239.9 | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere chip d40 off55 swap-rev dr -52.4 swap 13.6 rev 107.4 vt True fade 244.1 | lost | reached:  | pages  | acts  | final fog
+M7C x11 hemisphere chip d40 off15 pre-swap dr -79.1 swap 32.5 rev 94.6 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+VB x11 hemisphere chip d40 off15 swap-rev dr -67.3 swap 11.2 rev 85.2 vt True fade 251.2 | lost | reached: pd md | pages haze | acts  | final fog
+M9 x11 hemisphere chip d40 off15 swap-rev dr -40.4 swap 12.5 rev 55.4 vt True fade 243.8 | lost | reached: pd md | pages haze | acts  | final fog
+VC2 x11 hemisphere chip d40 off15 swap-rev dr -36.3 swap 12.3 rev 51.3 vt True fade 243.8 | lost | reached: pd md | pages haze | acts  | final fog
+M9 x11 hemisphere chip d40 off165 r+060 dr 76.0 swap 13.5 rev 89.0 vt True fade 80.5 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off75 r+000 dr 19.5 swap 13.6 rev 55.5 vt True fade 229.0 | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere chip d40 off75 r+000 dr 18.3 swap 11.5 rev 56.7 vt True fade 240.9 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off75 r+000 dr 19.8 swap 14.6 rev 55.2 vt True fade 230.5 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d40 off75 r+020 dr 23.8 swap 12.3 rev 51.2 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere chip d120 off35 swap-rev dr -57.3 swap 21.5 rev 92.3 vt True fade 252.0 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+M9 cdp hemisphere chip d120 off35 swap-rev dr -69.9 swap 26.7 rev 106.0 vt True fade 260.9 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+VB cdp hemisphere chip d120 off35 swap-rev dr -15.9 swap 13.8 rev 50.9 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M7C cdp hemisphere chip d120 off35 swap-rev dr -17.7 swap 11.0 rev 52.7 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M7C cdp core chip d120 off45 swap-rev dr -7.9 swap 19.8 rev 52.9 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp core chip d120 off45 swap-rev dr -19.9 swap 18.9 rev 64.9 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp core chip d40 off25 swap-rev dr -47.5 swap 13.7 rev 72.5 vt True fade 240.6 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C cdp core chip d40 off25 swap-rev dr -37.1 swap 14.6 rev 62.1 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp core chip d40 off25 swap-rev dr -63.9 swap 18.7 rev 88.9 vt False fade None | lost | reached: pd md pu mu | pages fog,ice | acts  | final fog
+M9 cdp core chip d40 off25 swap-rev dr -81.1 swap 20.3 rev 106.1 vt True fade 264.7 | lost | reached: pd md | pages ice | acts  | final fog
+M9 cdp core chip d40 off115 r+040 dr 54.3 swap 12.5 rev 60.7 vt True fade 58.9 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp core chip d40 off135 r+040 dr 46.5 swap 19.0 rev 88.5 vt True fade 51.5 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere chip d120 off105 r+020 dr 34.3 swap 11.8 rev 70.7 vt True fade 37.1 | lost | reached: pd md | pages fog | acts  | final fog
+M7C cdp core chip d40 off55 r+000 dr 0.6 swap 13.6 rev 54.4 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d120 off125 r+060 dr 63.0 swap 12.6 rev 62.0 vt True fade 67.9 | lost | reached: pd md | pages fog | acts  | final fog
+M7C cdp core chip d120 off35 swap-rev dr -28.6 swap 12.7 rev 63.6 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp core chip d120 off35 swap-rev dr -17.7 swap 11.0 rev 52.7 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d120 off145 r+080 dr 84.2 swap 11.6 rev 60.8 vt True fade 87.8 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp core chip d120 off165 r+060 dr 73.8 swap 18.9 rev 91.2 vt True fade 77.1 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere chip d120 off85 r+020 dr 26.3 swap 11.5 rev 58.7 vt True fade 32.1 | lost | reached: pd md | pages fog | acts  | final fog
+M7C cdp hemisphere chip d120 off85 swap-rev dr -24.1 swap 13.7 rev 109.1 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp core chip d40 off5 pre-swap dr -102.8 swap 33.4 rev 107.8 vt True fade 223.2 | lost | reached: pd md pu mu c | pages ice | acts  | final fog
+VA cdp core chip d40 off5 pre-swap dr -49.7 swap 11.8 rev 54.7 vt False fade None | lost | reached: pd md | pages ice | acts  | final fog
+VB cdp core chip d40 off5 pre-swap dr -126.1 swap 41.6 rev 131.1 vt True fade 267.5 | lost | reached: pd md pu mu c | pages ice | acts  | final fog
+M7C cdp core chip d40 off5 pre-swap dr -56.7 swap 10.2 rev 61.7 vt False fade None | lost | reached: pd md | pages ice | acts  | final fog
+M9 cdp core chip d120 off115 r+020 dr 34.2 swap 14.9 rev 80.8 vt True fade 42.6 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp core chip d40 off125 r+060 dr 63.8 swap 11.8 rev 61.2 vt True fade 67.7 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp core chip d120 off55 swap-rev dr -24.9 swap 14.7 rev 79.9 vt False fade None | lost | reached: pd md | pages fog | acts  | final fog
+M7C cdp core chip d40 off45 swap-rev dr -17.1 swap 12.6 rev 62.1 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp core chip d40 off45 swap-rev dr -16.0 swap 12.4 rev 61.2 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M7C cdp core chip d120 off95 swap-rev dr -83.5 swap 45.5 rev 178.5 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp core chip d120 off95 swap-rev dr -64.0 swap 27.7 rev 159.0 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp core chip d120 off95 swap-rev dr -67.5 swap 19.4 rev 162.5 vt False fade None | lost | reached: pd md pu mu c | pages fog | acts  | final fog
+M7C cdp hemisphere chip d120 off115 r+000 dr 2.0 swap 39.8 rev 113.0 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d120 off115 swap-rev dr -49.5 swap 30.5 rev 164.5 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp core chip d120 off145 r+000 dr 16.7 swap 38.7 rev 132.6 vt True fade 27.2 | lost | reached: pd md | pages fog | acts  | final fog
+VA cdp hemisphere chip d120 off25 swap-rev dr -93.7 swap 24.8 rev 121.9 vt True fade 300.5 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+M9 cdp hemisphere chip d120 off25 pre-swap dr -107.9 swap 34.7 rev 133.1 vt True fade 246.1 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+M7C cdp hemisphere chip d120 off25 swap-rev dr -84.0 swap 23.2 rev 109.0 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d120 off25 swap-rev dr -79.7 swap 20.4 rev 105.2 vt True fade 274.2 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+VB cdp hemisphere chip d120 off55 swap-rev dr -57.9 swap 25.9 rev 112.9 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d120 off55 swap-rev dr -64.8 swap 32.7 rev 123.0 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere chip d120 off55 swap-rev dr -62.8 swap 23.4 rev 118.3 vt True fade 298.0 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d120 off105 r+040 dr 46.4 swap 15.9 rev 58.6 vt True fade 50.5 | lost | reached: pd md | pages fog | acts  | final fog
+M9 x11 hemisphere chip d120 off35 swap-rev dr -79.1 swap 12.5 rev 114.1 vt True fade 254.5 | lost | reached: pd md | pages haze | acts  | final fog
+VA x11 hemisphere chip d120 off35 swap-rev dr -100.5 swap 17.2 rev 136.3 vt True fade 245.3 | lost | reached: pd md | pages haze | acts  | final fog
+M7C x11 hemisphere chip d120 off35 swap-rev dr -27.6 swap 14.9 rev 62.6 vt False fade None | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+VB x11 hemisphere chip d120 off35 swap-rev dr -39.2 swap 16.3 rev 74.2 vt True fade 261.2 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+VA x11 hemisphere chip d120 off25 swap-rev dr -49.5 swap 16.8 rev 74.5 vt True fade 235.5 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+M9 x11 hemisphere chip d120 off25 swap-rev dr -40.0 swap 14.6 rev 65.0 vt True fade 222.5 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+M7C x11 hemisphere chip d120 off25 swap-rev dr -30.6 swap 13.7 rev 56.8 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere chip d120 off25 swap-rev dr -44.8 swap 17.3 rev 70.5 vt True fade 250.3 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+VB x11 core chip d40 off115 r+020 dr 20.1 swap 23.7 rev 94.9 vt True fade 236.1 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 core chip d40 off115 r+020 dr 23.2 swap 20.2 rev 91.8 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA x11 core chip d40 off115 r+020 dr 34.4 swap 13.8 rev 80.6 vt True fade 240.2 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 core chip d40 off115 r+000 dr 12.3 swap 30.4 rev 102.7 vt True fade 235.8 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d120 off115 r+040 dr 49.9 swap 19.6 rev 65.1 vt True fade 53.3 | lost | reached: pd md | pages fog | acts  | final fog
+VA x11 core chip d40 off95 swap-rev dr -41.6 swap 18.3 rev 136.6 vt True fade 275.5 | lost | reached:  | pages  | acts  | final fog
+VB x11 core chip d40 off95 r+020 dr 23.6 swap 19.7 rev 71.4 vt True fade 217.8 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 core chip d40 off95 r+020 dr 28.4 swap 16.9 rev 66.6 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 core chip d40 off95 r+020 dr 25.6 swap 16.0 rev 69.5 vt True fade 240.3 | lost | reached: pu mu | pages fog | acts  | final fog
+VA x11 hemisphere chip d120 off65 r+000 dr 4.7 swap 14.1 rev 60.3 vt True fade 229.8 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d120 off65 swap-rev dr -7.1 swap 15.3 rev 72.1 vt True fade 246.5 | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere chip d120 off65 r+000 dr 7.0 swap 11.3 rev 58.0 vt True fade 242.7 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d120 off65 swap-rev dr -21.2 swap 14.5 rev 86.2 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere chip d120 off85 r+020 dr 25.8 swap 12.7 rev 59.2 vt True fade 238.2 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d120 off85 r+020 dr 20.1 swap 16.3 rev 64.9 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d120 off85 r+020 dr 24.5 swap 13.0 rev 60.5 vt True fade 242.5 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 core chip d40 off75 r+000 dr 3.0 swap 15.8 rev 72.0 vt True fade 231.7 | lost | reached: pu mu | pages fog | acts  | final fog
+VA x11 core chip d40 off75 r+000 dr 8.5 swap 16.0 rev 66.5 vt True fade 223.3 | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 core chip d40 off75 r+000 dr 6.9 swap 17.0 rev 68.1 vt True fade 241.5 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 core chip d40 off75 r+000 dr 1.4 swap 13.8 rev 73.6 vt False fade None | lost | reached:  | pages  | acts  | final fog
+VA x11 hemisphere chip d120 off45 swap-rev dr -78.5 swap 18.1 rev 123.5 vt True fade 240.4 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+M7C x11 hemisphere chip d120 off45 swap-rev dr -22.5 swap 17.4 rev 67.5 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere chip d120 off45 swap-rev dr -18.0 swap 15.6 rev 63.0 vt True fade 226.6 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d120 off45 swap-rev dr -25.6 swap 13.4 rev 70.6 vt True fade 239.2 | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 core chip d40 off45 swap-rev dr -76.3 swap 16.5 rev 121.3 vt True fade 267.3 | lost | reached: pd md | pages ice | acts  | final fog
+VA x11 core chip d40 off45 swap-rev dr -27.9 swap 12.0 rev 72.9 vt True fade 245.3 | lost | reached:  | pages  | acts  | final fog
+M9 x11 core chip d40 off45 swap-rev dr -20.5 swap 13.2 rev 65.5 vt True fade 219.1 | lost | reached:  | pages  | acts  | final fog
+M7C x11 core chip d40 off45 swap-rev dr -7.0 swap 14.4 rev 52.0 vt False fade None | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere chip d120 off125 r+040 dr 40.7 swap 14.4 rev 84.3 vt True fade 44.1 | lost | reached: pd md | pages fog | acts  | final fog
+M9 x11 core chip d40 off85 r+020 dr 20.1 swap 12.3 rev 64.9 vt True fade 236.6 | lost | reached: pu mu | pages fog | acts  | final fog
+VA x11 core chip d40 off85 r+000 dr 14.0 swap 15.5 rev 71.0 vt True fade 250.4 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 core chip d40 off85 r+000 dr 14.2 swap 17.4 rev 71.5 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 core chip d40 off85 r+000 dr 13.3 swap 14.3 rev 71.7 vt True fade 227.2 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 core chip d40 off35 swap-rev dr -68.6 swap 12.3 rev 103.6 vt True fade 235.5 | lost | reached: pd md | pages ice | acts  | final fog
+M7C x11 core chip d40 off35 swap-rev dr -23.4 swap 14.0 rev 58.4 vt False fade None | lost | reached:  | pages  | acts  | final fog
+VB x11 core chip d40 off35 swap-rev dr -31.8 swap 14.6 rev 66.8 vt True fade 239.9 | lost | reached:  | pages  | acts  | final fog
+VA x11 core chip d40 off35 swap-rev dr -27.0 swap 13.2 rev 62.0 vt True fade 227.6 | lost | reached:  | pages  | acts  | final fog
+VB x11 hemisphere chip d120 off75 r+000 dr 9.7 swap 12.9 rev 65.3 vt True fade 236.6 | lost | reached: pu mu | pages fog | acts  | final fog
+VA x11 hemisphere chip d120 off75 swap-rev dr -22.3 swap 30.6 rev 97.3 vt True fade 244.3 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d120 off75 r+000 dr 15.7 swap 14.8 rev 59.3 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d120 off75 r+000 dr 10.4 swap 14.0 rev 64.6 vt True fade 220.9 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 core chip d40 off65 swap-rev dr -1.4 swap 16.2 rev 66.4 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 core chip d40 off65 swap-rev dr -9.9 swap 17.0 rev 74.9 vt True fade 246.6 | lost | reached:  | pages  | acts  | final fog
+M9 x11 core chip d40 off65 swap-rev dr -1.0 swap 13.9 rev 66.0 vt True fade 254.0 | lost | reached:  | pages  | acts  | final fog
+VA x11 core chip d40 off65 swap-rev dr -0.8 swap 13.5 rev 65.8 vt True fade 238.0 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 core chip d40 off145 r+080 dr 82.9 swap 12.3 rev 62.1 vt True fade 86.6 | lost | reached: pd md | pages fog | acts  | final fog
+VA x11 core chip d40 off55 swap-rev dr -3.6 swap 12.7 rev 58.6 vt True fade 228.7 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 core chip d40 off55 swap-rev dr -0.7 swap 12.3 rev 55.7 vt True fade 243.9 | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 core chip d40 off55 swap-rev dr -2.6 swap 10.7 rev 57.6 vt True fade 242.2 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 core chip d40 off55 swap-rev dr -15.5 swap 13.5 rev 70.5 vt False fade None | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere chip d120 off135 r+080 dr 83.9 swap 12.8 rev 51.1 vt True fade 87.8 | lost | reached: pd md | pages fog | acts  | final fog
+M7C x11 core chip d40 off135 r+040 dr 45.5 swap 14.0 rev 89.6 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 core chip d40 off135 r+020 dr 31.4 swap 22.8 rev 103.6 vt True fade 251.9 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 core chip d40 off125 r+020 dr 30.3 swap 29.2 rev 94.7 vt True fade 253.2 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d120 off55 swap-rev dr -13.7 swap 15.9 rev 68.7 vt True fade 221.9 | lost | reached: pu mu | pages fog | acts  | final fog
+VA x11 hemisphere chip d120 off55 swap-rev dr -13.6 swap 17.5 rev 68.7 vt True fade 243.9 | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere chip d120 off55 swap-rev dr -5.9 swap 13.6 rev 60.9 vt True fade 232.2 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere chip d120 off55 swap-rev dr -5.3 swap 12.5 rev 60.3 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA x11 hemisphere chip d120 off95 r+020 dr 28.4 swap 15.1 rev 66.6 vt True fade 232.2 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d120 off95 r+020 dr 31.4 swap 15.1 rev 64.7 vt True fade 38.2 | lost | reached: pd md | pages fog | acts  | final fog
+M9 x11 core chip d40 off25 swap-rev dr -87.1 swap 11.2 rev 112.1 vt True fade 240.0 | lost | reached: pd md | pages ice | acts  | final fog
+M7C x11 core chip d40 off25 swap-rev dr -30.9 swap 13.2 rev 60.5 vt False fade None | lost | reached: pd md | pages ice | acts  | final fog
+VB x11 core chip d40 off25 swap-rev dr -83.8 swap 11.6 rev 108.8 vt True fade 241.6 | lost | reached: pd md | pages ice | acts  | final fog
+VA x11 core chip d40 off25 swap-rev dr -41.0 swap 16.1 rev 66.0 vt True fade 234.2 | lost | reached: pd md | pages ice | acts  | final fog
+M9 cdp hemisphere summary d40 off125 r+060 dr 61.6 swap 15.2 rev 63.4 vt True fade 67.8 | lost | reached: pd md | pages fog | acts  | final fog
+VA cdp hemisphere light d40 off55 swap-rev dr -13.3 swap 19.8 rev 71.0 vt False fade None | lost | reached: pd md | pages fog | acts  | final fog
+M7C cdp hemisphere light d40 off55 swap-rev dr -8.2 swap 12.6 rev 63.2 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere light d40 off135 r+080 dr 82.7 swap 13.1 rev 52.3 vt True fade 86.5 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere summary d40 off105 r+040 dr 47.4 swap 13.5 rev 57.6 vt True fade 61.5 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere light d40 off115 r+040 dr 54.1 swap 16.1 rev 60.9 vt True fade 58.2 | lost | reached: pd md | pages fog | acts  | final fog
+M7C cdp hemisphere light d40 off85 swap-rev dr -24.7 swap 34.4 rev 110.0 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere light d40 off85 swap-rev dr -44.2 swap 25.2 rev 129.2 vt False fade None | lost | reached:  | pages  | acts  | final fog
+M7C cdp hemisphere summary d40 off5 pre-swap dr -72.4 swap 18.9 rev 79.3 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+M9 cdp hemisphere summary d40 off5 pre-swap dr -113.0 swap 27.1 rev 118.0 vt True fade 241.6 | lost | reached: pd md | pages haze | acts  | final fog
+VA cdp hemisphere summary d40 off5 pre-swap dr -99.1 swap 27.1 rev 104.1 vt True fade 241.4 | lost | reached: pd md | pages haze | acts  | final fog
+VB cdp hemisphere summary d40 off5 pre-swap dr -109.0 swap 34.6 rev 114.9 vt True fade 247.7 | lost | reached: pd md pu mu c | pages haze | acts  | final fog
+M7C cdp hemisphere summary d40 off45 swap-rev dr -12.4 swap 12.0 rev 57.4 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere light d40 off125 r+060 dr 76.0 swap 11.3 rev 49.0 vt True fade 81.6 | lost | reached: pd md | pages fog | acts  | final fog
+VA cdp hemisphere light d40 off5 pre-swap dr -51.5 swap 16.2 rev 56.5 vt True fade 220.8 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+M7C cdp hemisphere light d40 off5 pre-swap dr -47.3 swap 11.6 rev 52.3 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+M9 cdp hemisphere light d40 off5 pre-swap dr -82.6 swap 19.6 rev 89.6 vt True fade 239.3 | lost | reached: pd md | pages haze | acts  | final fog
+VB cdp hemisphere light d40 off5 pre-swap dr -54.4 swap 15.2 rev 59.4 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+VB cdp hemisphere summary d40 off85 swap-rev dr -19.1 swap 25.9 rev 104.1 vt True fade 31.1 | lost | reached: pd md pu mu c | pages fog | acts  | final fog
+M7C cdp hemisphere light d40 off45 swap-rev dr -6.1 swap 12.1 rev 51.1 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere light d40 off45 swap-rev dr -12.4 swap 13.3 rev 57.4 vt False fade None | inert | reached: pd md pu mu c | pages fog | acts FIGURE/fog | final fog
+M7C cdp hemisphere summary d40 off35 swap-rev dr -18.6 swap 13.6 rev 53.6 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere summary d40 off35 swap-rev dr -70.6 swap 21.4 rev 105.6 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere summary d40 off35 swap-rev dr -50.0 swap 18.5 rev 85.0 vt True fade 218.5 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C cdp hemisphere summary d40 off25 swap-rev dr -15.3 swap 11.7 rev 40.3 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere summary d40 off25 swap-rev dr -19.3 swap 11.5 rev 44.3 vt False fade None | lost | reached: pd md pu mu c | pages fog | acts  | final fog
+M9 cdp hemisphere summary d40 off25 swap-rev dr -36.3 swap 13.5 rev 61.3 vt True fade 230.7 | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere summary d40 off25 swap-rev dr -43.6 swap 13.9 rev 68.6 vt True fade 200.6 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere light d40 off35 swap-rev dr -61.2 swap 14.6 rev 96.2 vt True fade 231.9 | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere light d40 off35 swap-rev dr -27.2 swap 12.3 rev 62.2 vt False fade None | inert | reached: pd md pu mu c | pages fog | acts SECTION/fog | final fog
+VA cdp hemisphere light d40 off35 swap-rev dr -19.5 swap 11.1 rev 54.5 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M7C cdp hemisphere light d40 off35 swap-rev dr -20.5 swap 13.7 rev 55.5 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere summary d40 off135 r+060 dr 72.5 swap 11.8 rev 62.5 vt True fade 76.7 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere summary d40 off115 r+060 dr 63.2 swap 14.3 rev 52.2 vt True fade 66.8 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere light d40 off105 r+040 dr 45.0 swap 13.0 rev 60.0 vt True fade 50.6 | lost | reached: pd md | pages fog | acts  | final fog
+VA cdp hemisphere light d40 off105 swap-rev dr -57.4 swap 40.3 rev 162.4 vt False fade None | lost | reached:  | pages  | acts  | final fog
+M9 cdp hemisphere summary d40 off175 r+060 dr 76.3 swap 16.6 rev 98.7 vt True fade 90.1 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere summary d40 off55 swap-rev dr -39.4 swap 16.6 rev 94.4 vt True fade 234.4 | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere light d40 off95 swap-rev dr -67.8 swap 26.9 rev 162.8 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M7C cdp hemisphere light d40 off95 swap-rev dr -35.5 swap 30.7 rev 130.5 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M7C cdp hemisphere light d40 off25 pre-swap dr -145.8 swap 48.4 rev 170.8 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+VB cdp hemisphere light d40 off25 swap-rev dr -70.0 swap 15.3 rev 95.0 vt False fade None | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+VA cdp hemisphere light d40 off25 pre-swap dr -132.9 swap 26.6 rev 157.9 vt True fade 254.6 | lost | reached: pd md pu mu c | pages haze | acts  | final fog
+M9 cdp hemisphere light d40 off25 swap-rev dr -75.7 swap 16.6 rev 100.7 vt False fade None | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+M7C x11 hemisphere light d40 off35 pre-swap dr -46.1 swap 44.5 rev 85.1 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+VA x11 hemisphere light d40 off35 swap-rev dr -90.0 swap 16.6 rev 125.0 vt True fade 240.7 | lost | reached: pd md | pages haze | acts  | final fog
+M9 x11 hemisphere light d40 off35 swap-rev dr -45.9 swap 15.4 rev 80.9 vt True fade 239.6 | lost | reached: pd md | pages haze | acts  | final fog
+VB x11 hemisphere light d40 off35 swap-rev dr -17.1 swap 12.2 rev 55.1 vt True fade 236.5 | lost | reached:  | pages  | acts  | final fog
+VA x11 hemisphere light d40 off75 swap-rev dr -25.4 swap 22.6 rev 100.4 vt True fade 259.6 | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere light d40 off75 swap-rev dr -21.3 swap 26.4 rev 96.3 vt True fade 259.1 | lost | reached:  | pages  | acts  | final fog
+VB x11 hemisphere light d40 off75 r+000 dr 0.5 swap 18.1 rev 74.5 vt True fade 248.5 | lost | reached:  | pages  | acts  | final fog
+M7C x11 hemisphere light d40 off75 swap-rev dr -28.2 swap 37.0 rev 103.2 vt False fade None | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere summary d40 off145 r+040 dr 57.2 swap 23.4 rev 87.8 vt True fade 63.6 | lost | reached: pd md | pages fog | acts  | final fog
+M9 x11 hemisphere summary d40 off165 swap-rev dr -7.3 swap 62.1 rev 172.4 vt True fade 284.5 | lost | reached:  | pages  | acts  | final fog
+VB x11 hemisphere summary d40 off165 swap-rev dr -68.8 swap 54.4 rev 238.9 vt True fade 260.5 | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere summary d40 off155 r+040 dr 53.3 swap 16.9 rev 101.7 vt True fade 57.6 | lost | reached: pd md | pages fog | acts  | final fog
+M7C x11 hemisphere summary d40 off155 r+000 dr 18.7 swap 41.7 rev 136.3 vt False fade None | lost | reached:  | pages  | acts  | final fog
+VA x11 hemisphere light d40 off95 r+020 dr 25.0 swap 14.5 rev 70.0 vt True fade 257.3 | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere light d40 off95 r+000 dr 12.1 swap 17.3 rev 82.9 vt True fade 261.6 | lost | reached:  | pages  | acts  | final fog
+M7C x11 hemisphere light d40 off95 swap-rev dr -33.9 swap 16.0 rev 128.9 vt False fade None | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere light d40 off95 swap-rev dr -27.0 swap 17.6 rev 122.2 vt True fade 268.3 | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere light d40 off25 swap-rev dr -41.4 swap 20.5 rev 66.4 vt True fade 245.4 | lost | reached: pd md | pages haze | acts  | final fog
+M7C x11 hemisphere light d40 off25 swap-rev dr -73.4 swap 16.1 rev 98.4 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+VB x11 hemisphere light d40 off25 swap-rev dr -129.3 swap 20.7 rev 155.6 vt True fade 296.0 | lost | reached: pd md pu mu c | pages haze | acts  | final fog
+M9 x11 hemisphere summary d40 off25 swap-rev dr -74.2 swap 22.6 rev 99.3 vt True fade 259.6 | lost | reached: pd md | pages haze | acts  | final fog
+M7C x11 hemisphere summary d40 off25 swap-rev dr -78.0 swap 19.4 rev 103.0 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+VA x11 hemisphere summary d40 off25 swap-rev dr -68.7 swap 20.1 rev 93.7 vt True fade 239.7 | lost | reached: pd md | pages haze | acts  | final fog
+VB x11 hemisphere summary d40 off25 swap-rev dr -132.4 swap 14.7 rev 157.4 vt True fade 227.9 | lost | reached: pd md | pages haze | acts  | final fog
+VB x11 hemisphere summary d40 off65 swap-rev dr -42.0 swap 22.0 rev 107.9 vt True fade 228.8 | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere summary d40 off65 swap-rev dr -5.7 swap 12.1 rev 70.7 vt True fade 209.4 | lost | reached: pu mu | pages fog | acts  | final fog
+VA x11 hemisphere summary d40 off65 swap-rev dr -7.1 swap 14.3 rev 72.1 vt True fade 228.2 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere summary d40 off65 swap-rev dr -14.6 swap 18.7 rev 79.6 vt False fade None | lost | reached:  | pages  | acts  | final fog
+VA x11 hemisphere light d40 off65 swap-rev dr -1.7 swap 14.7 rev 66.7 vt True fade 244.1 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere light d40 off65 swap-rev dr -3.2 swap 14.4 rev 68.2 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere light d40 off65 swap-rev dr -22.0 swap 19.2 rev 87.0 vt True fade 242.3 | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere light d40 off65 swap-rev dr -1.5 swap 16.7 rev 66.5 vt True fade 238.4 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere summary d40 off125 r+060 dr 65.3 swap 14.4 rev 59.7 vt True fade 69.3 | lost | reached: pd md | pages fog | acts  | final fog
+M9 x11 hemisphere summary d40 off115 r+040 dr 51.9 swap 16.2 rev 63.1 vt True fade 55.6 | lost | reached: pd md | pages fog | acts  | final fog
+M9 x11 hemisphere light d40 off145 r+060 dr 77.4 swap 15.8 rev 67.6 vt True fade 85.5 | lost | reached: pd md | pages fog | acts  | final fog
+M7C x11 hemisphere light d40 off85 swap-rev dr -13.8 swap 17.3 rev 98.8 vt False fade None | lost | reached:  | pages  | acts  | final fog
+VA x11 hemisphere light d40 off85 swap-rev dr -12.6 swap 28.7 rev 97.6 vt True fade 226.0 | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere light d40 off85 r+000 dr 12.8 swap 18.8 rev 72.2 vt True fade 235.6 | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere light d40 off85 r+000 dr 19.9 swap 21.8 rev 65.2 vt True fade 234.1 | lost | reached: pu mu | pages fog | acts  | final fog
+VA x11 hemisphere summary d40 off55 swap-rev dr -6.5 swap 14.1 rev 61.5 vt True fade 238.0 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere summary d40 off55 swap-rev dr -24.7 swap 17.1 rev 79.7 vt True fade 227.0 | lost | reached:  | pages  | acts  | final fog
+M7C x11 hemisphere summary d40 off55 swap-rev dr -12.8 swap 11.5 rev 67.8 vt False fade None | lost | reached:  | pages  | acts  | final fog
+VB x11 hemisphere light d40 off185 r+060 dr 64.8 swap 25.5 rev 120.2 vt True fade 276.0 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere summary d40 off105 swap-rev dr -20.5 swap 30.7 rev 125.5 vt True fade 220.1 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere summary d40 off105 r+020 dr 27.9 swap 13.4 rev 77.1 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere summary d40 off105 r+020 dr 22.6 swap 14.8 rev 83.0 vt True fade 219.7 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere light d40 off45 swap-rev dr -30.1 swap 17.2 rev 75.1 vt False fade None | lost | reached:  | pages  | acts  | final fog
+VA x11 hemisphere light d40 off45 swap-rev dr -24.9 swap 15.8 rev 69.9 vt True fade 245.7 | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere light d40 off45 swap-rev dr -78.1 swap 20.7 rev 123.1 vt True fade 237.0 | lost | reached: pd md | pages haze | acts  | final fog
+VB x11 hemisphere light d40 off45 swap-rev dr -10.6 swap 12.0 rev 55.6 vt True fade 224.1 | lost | reached:  | pages  | acts  | final fog
+VA x11 hemisphere light d40 off115 r+020 dr 28.8 swap 19.2 rev 86.2 vt True fade 229.6 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere light d40 off115 r+020 dr 38.8 swap 13.1 rev 76.2 vt True fade 52.7 | lost | reached: pd md | pages fog | acts  | final fog
+VB x11 hemisphere light d40 off105 r+020 dr 27.2 swap 22.4 rev 77.8 vt True fade 219.7 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere light d40 off105 swap-rev dr -16.9 swap 14.7 rev 121.9 vt True fade 274.2 | lost | reached:  | pages  | acts  | final fog
+VA x11 hemisphere light d40 off105 r+000 dr 6.2 swap 28.5 rev 98.8 vt True fade 254.5 | lost | reached:  | pages  | acts  | final fog
+M7C x11 hemisphere light d40 off105 swap-rev dr -112.5 swap 30.1 rev 217.5 vt False fade None | lost | reached:  | pages  | acts  | final fog
+VA x11 hemisphere summary d40 off45 swap-rev dr -84.1 swap 25.5 rev 129.1 vt True fade 221.5 | lost | reached: pd md | pages haze | acts  | final fog
+M7C x11 hemisphere summary d40 off45 swap-rev dr -28.9 swap 16.0 rev 73.9 vt False fade None | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere summary d40 off45 swap-rev dr -25.9 swap 15.4 rev 70.9 vt True fade 234.3 | lost | reached:  | pages  | acts  | final fog
+VB x11 hemisphere summary d40 off45 swap-rev dr -87.1 swap 19.6 rev 132.1 vt True fade 222.9 | lost | reached: pd md | pages haze | acts  | final fog
+M9 x11 hemisphere summary d40 off135 r+060 dr 69.1 swap 16.2 rev 65.9 vt True fade 72.8 | lost | reached: pd md | pages fog | acts  | final fog
+VA x11 hemisphere summary d40 off5 pre-swap dr -60.8 swap 15.2 rev 65.8 vt True fade 221.1 | lost | reached: pd md | pages haze | acts  | final fog
+M7C x11 hemisphere light d40 off5 pre-swap dr -113.9 swap 25.7 rev 119.0 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+VB x11 hemisphere light d40 off5 pre-swap dr -80.5 swap 22.1 rev 85.5 vt True fade 214.8 | lost | reached: pd md pu mu c | pages haze | acts  | final fog
+M9 x11 hemisphere light d40 off5 pre-swap dr -68.3 swap 18.6 rev 73.3 vt True fade 240.4 | lost | reached: pd md | pages haze | acts  | final fog
+VA x11 hemisphere light d40 off5 pre-swap dr -70.2 swap 19.5 rev 75.2 vt True fade 217.4 | lost | reached: pd md | pages haze | acts  | final fog
+M9 x11 hemisphere light d40 off135 r+040 dr 48.0 swap 16.9 rev 87.0 vt True fade 53.2 | lost | reached: pd md | pages fog | acts  | final fog
+VA x11 hemisphere summary d40 off85 swap-rev dr -14.2 swap 19.3 rev 99.3 vt True fade 223.5 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere summary d40 off85 r+000 dr 2.6 swap 20.3 rev 82.4 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere summary d40 off85 swap-rev dr -17.4 swap 12.3 rev 102.4 vt True fade 225.6 | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere summary d40 off85 swap-rev dr -42.6 swap 35.7 rev 127.6 vt True fade 223.7 | lost | reached:  | pages  | acts  | final fog
+M7C x11 hemisphere summary d40 off35 swap-rev dr -51.5 swap 20.0 rev 86.5 vt False fade None | lost | reached: pd md | pages haze | acts  | final fog
+M9 x11 hemisphere summary d40 off35 swap-rev dr -42.9 swap 23.0 rev 77.9 vt True fade 233.5 | lost | reached: pd md | pages haze | acts  | final fog
+VA x11 hemisphere summary d40 off35 swap-rev dr -35.6 swap 15.9 rev 70.6 vt True fade 227.0 | lost | reached:  | pages  | acts  | final fog
+VB x11 hemisphere summary d40 off35 swap-rev dr -51.9 swap 21.9 rev 86.9 vt True fade 237.4 | lost | reached: pd md | pages haze | acts  | final fog
+M7C x11 hemisphere light d40 off55 swap-rev dr -60.9 swap 24.6 rev 116.2 vt False fade None | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere light d40 off55 swap-rev dr -21.8 swap 16.3 rev 76.8 vt True fade 253.1 | lost | reached:  | pages  | acts  | final fog
+VB x11 hemisphere light d40 off55 swap-rev dr -40.0 swap 17.9 rev 95.0 vt True fade 229.7 | lost | reached:  | pages  | acts  | final fog
+VA x11 hemisphere light d40 off55 swap-rev dr -10.3 swap 14.4 rev 65.3 vt True fade 224.8 | lost | reached:  | pages  | acts  | final fog
+VB x11 hemisphere summary d40 off75 r+000 dr 5.1 swap 17.5 rev 69.9 vt True fade 225.2 | lost | reached: pu mu | pages fog | acts  | final fog
+M7C x11 hemisphere summary d40 off75 swap-rev dr -12.3 swap 18.5 rev 87.3 vt False fade None | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere summary d40 off75 swap-rev dr -39.9 swap 31.8 rev 114.9 vt True fade 228.6 | lost | reached:  | pages  | acts  | final fog
+VA x11 hemisphere summary d40 off75 swap-rev dr -8.8 swap 17.0 rev 83.8 vt True fade 229.9 | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere summary d40 off95 r+000 dr 1.4 swap 18.4 rev 94.4 vt True fade 233.6 | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 cdp hemisphere chip d40 off115 r+060 dr 62.6 swap 16.4 rev 52.4 vt True fade 66.1 | noeffect | reached: pd md | pages fog | acts *IMG<A:smoke>/fog | final fog
+M9 cdp hemisphere chip d40 off115 r+040 dr 50.3 swap 15.4 rev 64.7 vt True fade 56.4 | lost | reached: pd md | pages fog | acts  | final fog
+VD cdp hemisphere chip d40 off155 r+060 dr 77.1 swap 17.6 rev 77.9 vt True fade 86.1 | lost | reached: pd md | pages fog | acts  | final fog
+VD cdp hemisphere chip d40 off125 r+040 dr 47.3 swap 14.0 rev 78.0 vt True fade 50.6 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 cdp hemisphere chip d40 off125 r+060 dr 76.2 swap 10.4 rev 48.8 vt True fade 82.0 | noeffect | reached: pd md | pages fog | acts *IMG<A:smoke>/fog | final fog
+M9 cdp hemisphere chip d40 off125 r+040 dr 57.2 swap 17.7 rev 67.8 vt True fade 61.6 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off105 r+040 dr 56.6 swap 11.1 rev 49.7 vt True fade 59.5 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off145 r+060 dr 64.8 swap 24.1 rev 80.2 vt True fade 67.6 | lost | reached: pd md | pages fog | acts  | final fog
+VD cdp hemisphere chip d40 off145 r+060 dr 76.9 swap 14.4 rev 68.1 vt True fade 83.8 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off135 r+060 dr 75.9 swap 13.1 rev 59.1 vt True fade 79.8 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 cdp hemisphere chip d40 off135 r+080 dr 80.4 swap 12.5 rev 54.6 vt True fade 83.9 | noeffect | reached: pd md | pages fog | acts *IMG<A:smoke>/fog | final fog
+VD cdp hemisphere chip d40 off115 r+040 dr 52.9 swap 17.7 rev 62.1 vt True fade 57.1 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off115 r+040 dr 45.7 swap 16.9 rev 69.3 vt True fade 48.9 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 cdp hemisphere chip d40 off115 r+040 dr 56.8 swap 13.9 rev 58.2 vt True fade 60.3 | noeffect | reached: pd md | pages fog | acts *IMG<A:smoke>/fog | final fog
+M9 cdp hemisphere chip d40 off105 r+040 dr 53.9 swap 11.6 rev 51.1 vt True fade 57.1 | lost | reached: pd md | pages fog | acts  | final fog
+VD cdp hemisphere chip d40 off105 r+040 dr 56.9 swap 10.3 rev 48.1 vt True fade 59.5 | lost | reached: pd md | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off135 r+080 dr 83.3 swap 10.0 rev 51.7 vt True fade 86.3 | lost | reached: pd md | pages fog | acts  | final fog
+VD cdp hemisphere chip d40 off135 r+080 dr 83.4 swap 11.0 rev 51.6 vt True fade 94.2 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 cdp hemisphere chip d40 off145 r+080 dr 83.5 swap 12.9 rev 61.5 vt True fade 87.5 | noeffect | reached: pd md | pages fog | acts *IMG<A:smoke>/fog | final fog
+VD cdp hemisphere chip d40 off145 r+060 dr 69.3 swap 14.3 rev 75.7 vt True fade 85.2 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off115 r+040 dr 58.4 swap 10.9 rev 56.6 vt True fade 257.4 | lost | reached: pu mu | pages fog | acts  | final fog
+VD x11 hemisphere chip d40 off115 r+040 dr 47.1 swap 15.0 rev 69.8 vt True fade 53.9 | lost | reached: pd md | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off115 r+060 dr 62.0 swap 10.5 rev 53.0 vt True fade 66.2 | lost | reached: pd md | pages fog | acts  | final fog
+VB x11 hemisphere chip d40 off105 r+020 dr 36.3 swap 17.8 rev 69.7 vt True fade 252.8 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off105 r+040 dr 47.4 swap 12.6 rev 57.6 vt True fade 50.5 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off105 r+020 dr 37.3 swap 13.3 rev 67.7 vt True fade 45.3 | noeffect | reached: pd md | pages fog | acts *IMG<A:smoke>/fog | final fog
+VD x11 hemisphere chip d40 off155 r+060 dr 75.8 swap 20.0 rev 80.3 vt True fade 84.4 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off125 r+060 dr 70.5 swap 12.1 rev 54.5 vt True fade 73.4 | noeffect | reached: pd md | pages fog | acts *IMG<A:smoke>/fog | final fog
+VD x11 hemisphere chip d40 off125 r+060 dr 66.2 swap 12.4 rev 58.8 vt True fade 69.3 | lost | reached: pd md | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off125 r+060 dr 73.4 swap 10.1 rev 51.6 vt True fade 77.4 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off145 r+080 dr 86.2 swap 11.3 rev 58.8 vt True fade 89.4 | noeffect | reached: pd md | pages fog | acts *IMG<A:smoke>/fog | final fog
+M9 x11 hemisphere chip d40 off145 r+080 dr 85.6 swap 14.9 rev 59.4 vt True fade 88.7 | lost | reached: pd md | pages fog | acts  | final fog
+VD x11 hemisphere chip d40 off145 r+060 dr 60.4 swap 19.0 rev 84.6 vt True fade 63.7 | lost | reached: pd md | pages fog | acts  | final fog
+VD x11 hemisphere chip d40 off85 r+020 dr 25.4 swap 13.3 rev 59.6 vt True fade 221.8 | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere chip d40 off85 r+020 dr 20.6 swap 18.5 rev 64.4 vt True fade 223.8 | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off85 r+020 dr 23.5 swap 13.7 rev 61.5 vt True fade 226.6 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off85 r+000 dr 9.6 swap 17.4 rev 75.4 vt True fade 222.4 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off135 r+060 dr 72.9 swap 14.3 rev 62.1 vt True fade 76.1 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off135 r+060 dr 75.8 swap 12.3 rev 59.2 vt True fade 78.5 | noeffect | reached: pd md | pages fog | acts *IMG<A:smoke>/fog | final fog
+VD x11 hemisphere chip d40 off95 r+020 dr 23.4 swap 18.3 rev 71.7 vt True fade 233.2 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off95 r+000 dr 15.2 swap 21.8 rev 79.8 vt True fade 258.6 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off125 r+020 dr 33.1 swap 18.0 rev 91.9 vt True fade 254.8 | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off125 r+060 dr 70.5 swap 13.4 rev 54.5 vt True fade 73.0 | noeffect | reached: pd md | pages fog | acts *IMG<A:smoke>/fog | final fog
+VB x11 hemisphere chip d40 off125 r+040 dr 40.8 swap 20.7 rev 84.2 vt True fade 245.0 | lost | reached: pu mu | pages fog | acts  | final fog
+VD x11 hemisphere chip d40 off125 r+020 dr 27.0 swap 21.7 rev 98.9 vt True fade 235.9 | lost | reached: pu mu | pages fog | acts  | final fog
+VD x11 hemisphere chip d40 off165 r+060 dr 67.8 swap 20.2 rev 99.6 vt True fade 72.5 | lost | reached: pd md | pages fog | acts  | final fog
+VB x11 hemisphere chip d40 off105 r+000 dr 13.7 swap 17.8 rev 91.3 vt True fade 245.8 | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off105 r+020 dr 29.4 swap 25.9 rev 75.6 vt True fade 219.3 | lost | reached: pu mu | pages fog | acts  | final fog
+VD x11 hemisphere chip d40 off105 r+020 dr 36.2 swap 15.0 rev 68.8 vt True fade 241.5 | lost | reached: pu mu | pages fog | acts  | final fog
+VD x11 hemisphere chip d40 off135 r+060 dr 78.8 swap 14.5 rev 56.2 vt True fade 82.9 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off135 r+060 dr 63.4 swap 17.6 rev 71.6 vt True fade 66.5 | noeffect | reached: pd md | pages fog | acts *IMG<A:smoke>/fog | final fog
+M9 x11 hemisphere chip d40 off135 r+060 dr 63.0 swap 17.2 rev 72.0 vt True fade 66.5 | lost | reached: pd md | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off115 r+040 dr 51.1 swap 14.3 rev 63.9 vt True fade 54.4 | lost | reached: pd md | pages fog | acts  | final fog
+VD x11 hemisphere chip d40 off115 r+020 dr 26.9 swap 27.2 rev 90.1 vt True fade 271.9 | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off115 r+040 dr 59.9 swap 13.9 rev 55.2 vt True fade 63.2 | noeffect | reached: pd md | pages fog | acts *IMG<A:smoke>/fog | final fog
+VB x11 hemisphere chip d40 off115 r+020 dr 34.7 swap 15.4 rev 80.3 vt True fade 292.8 | lost | reached: pu mu | pages fog | acts  | final fog
+VB x11 hemisphere chip d40 off95 r+020 dr 29.0 swap 14.0 rev 66.0 vt True fade 225.5 | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off95 r+020 dr 32.6 swap 14.2 rev 62.4 vt True fade 215.5 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off95 r+000 dr 3.9 swap 13.2 rev 91.7 vt True fade 256.2 | lost | reached:  | pages  | acts  | final fog
+M9 x11 hemisphere chip d40 off145 r+060 dr 63.4 swap 13.2 rev 81.6 vt True fade 67.2 | lost | reached: pd md | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off145 r+060 dr 77.7 swap 11.8 rev 67.3 vt True fade 80.9 | noeffect | reached: pd md | pages fog | acts *IMG<A:smoke>/fog | final fog
+VD x11 hemisphere chip d40 off85 r+000 dr 19.3 swap 12.5 rev 66.0 vt True fade 236.8 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 x11 hemisphere chip d40 off85 r+020 dr 20.7 swap 12.3 rev 64.3 vt True fade 220.6 | lost | reached: pu mu | pages fog | acts  | final fog
+VC2 x11 hemisphere chip d40 off85 r+000 dr 15.8 swap 12.9 rev 70.1 vt True fade 224.5 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off25 swap-rev dr -33.4 swap 14.3 rev 59.1 vt True fade 233.7 | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere chip d40 off25 swap-rev dr -30.4 swap 15.4 rev 55.4 vt True fade 239.2 | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off25 swap-rev dr -30.5 swap 12.5 rev 55.5 vt True fade 246.2 | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere chip d40 off35 swap-rev dr -8.7 swap 12.0 rev 43.7 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off35 swap-rev dr -17.7 swap 13.8 rev 52.7 vt False fade None | lost | reached: pd md pu mu c | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off25 swap-rev dr -34.2 swap 14.3 rev 59.2 vt True fade 235.1 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off25 swap-rev dr -26.4 swap 12.9 rev 51.4 vt True fade 228.0 | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere chip d40 off25 swap-rev dr -42.8 swap 13.5 rev 67.8 vt True fade 242.7 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off35 swap-rev dr -14.3 swap 13.3 rev 49.3 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere chip d40 off35 swap-rev dr -19.7 swap 15.1 rev 54.7 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off45 swap-rev dr -26.4 swap 12.6 rev 72.3 vt False fade None | inert | reached: pd md pu mu c | pages fog | acts DIV/fog | final fog
+VA cdp hemisphere chip d40 off25 swap-rev dr -49.0 swap 14.9 rev 74.0 vt True fade 249.3 | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off25 swap-rev dr -27.9 swap 13.5 rev 52.9 vt True fade 240.8 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off25 swap-rev dr -40.5 swap 12.1 rev 65.6 vt True fade 245.0 | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off35 swap-rev dr -12.4 swap 12.2 rev 47.4 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off35 swap-rev dr -19.4 swap 14.2 rev 54.8 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off35 swap-rev dr -10.8 swap 13.6 rev 45.8 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere chip d40 off35 swap-rev dr -14.8 swap 11.9 rev 49.8 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere chip d40 off25 swap-rev dr -30.8 swap 13.2 rev 55.9 vt True fade 221.5 | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off25 swap-rev dr -24.4 swap 10.9 rev 49.4 vt True fade 229.4 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off25 swap-rev dr -28.4 swap 15.5 rev 55.3 vt True fade 229.9 | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere chip d40 off35 swap-rev dr -23.8 swap 13.9 rev 58.8 vt False fade None | inert | reached: pd md pu mu c | pages fog | acts DIV/fog | final fog
+VB cdp hemisphere chip d40 off35 swap-rev dr -16.6 swap 12.2 rev 51.6 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off35 swap-rev dr -12.8 swap 14.0 rev 47.8 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off25 swap-rev dr -39.6 swap 15.9 rev 64.6 vt True fade 223.0 | lost | reached: pd md pu mu | pages fog,haze | acts  | final fog
+VB cdp hemisphere chip d40 off25 swap-rev dr -37.8 swap 12.7 rev 62.8 vt True fade 228.2 | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere chip d40 off25 swap-rev dr -51.7 swap 16.3 rev 76.9 vt True fade 244.4 | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off45 swap-rev dr -17.5 swap 15.9 rev 62.6 vt False fade None | lost | reached: pd md pu mu c | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off45 swap-rev dr -13.1 swap 15.8 rev 58.1 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off45 swap-rev dr -22.4 swap 15.7 rev 67.4 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off45 swap-rev dr -25.3 swap 13.0 rev 70.3 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off35 swap-rev dr -16.3 swap 11.2 rev 51.3 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere chip d40 off35 swap-rev dr -17.8 swap 13.8 rev 52.8 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off35 swap-rev dr -14.6 swap 14.2 rev 49.7 vt False fade None | lost | reached: pu mu | pages fog | acts  | final fog
+VB cdp hemisphere chip d40 off25 swap-rev dr -30.7 swap 12.3 rev 55.7 vt True fade 231.7 | lost | reached: pu mu | pages fog | acts  | final fog
+M9 cdp hemisphere chip d40 off25 swap-rev dr -26.5 swap 12.6 rev 51.5 vt True fade 228.0 | lost | reached: pu mu | pages fog | acts  | final fog
+VA cdp hemisphere chip d40 off25 swap-rev dr -28.6 swap 11.4 rev 53.6 vt True fade 242.1 | lost | reached: pu mu | pages fog | acts  | final fog

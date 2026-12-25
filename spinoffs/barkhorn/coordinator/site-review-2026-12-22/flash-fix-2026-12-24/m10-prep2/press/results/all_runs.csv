@@ -1,0 +1,1496 @@
+i,tree,input,piece,target,dur,off,swap,rev,dr,bucket,vt,fade,reached,pages,acts,cls,eff,onold,final,under,errs
+0,M7C,cdp,hemisphere,chip,40,225,13.8,51.7,173.9,r+160,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+1,VA,cdp,hemisphere,chip,40,225,17.4,72.3,152.7,r+140,True,196.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+2,M9,cdp,hemisphere,chip,40,225,9.2,43.7,181.3,r+180,True,184.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+3,VC,cdp,hemisphere,chip,40,225,13.7,74.5,150.5,r+140,True,153.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+4,VC,cdp,hemisphere,chip,40,235,13.3,60.9,174.1,r+160,True,177.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+5,M9,cdp,hemisphere,chip,40,235,10.0,44.8,190.2,r+180,True,194.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+6,M7C,cdp,hemisphere,chip,40,235,10.8,45.9,189.1,r+180,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+7,VA,cdp,hemisphere,chip,40,235,9.4,57.7,177.3,r+160,True,221.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+8,VA,cdp,hemisphere,chip,40,345,10.6,51.2,293.8,r+275,True,241.8,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+9,VC,cdp,hemisphere,chip,40,345,9.1,47.5,297.5,r+275,True,229.6,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+10,M9,cdp,hemisphere,chip,40,345,10.3,52.3,293.2,r+275,True,227.6,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+11,M7C,cdp,hemisphere,chip,40,345,11.2,84.5,261.4,r+250,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+12,VC,cdp,hemisphere,chip,40,95,28.2,79.1,15.9,r+000,True,20.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+13,M9,cdp,hemisphere,chip,40,95,10.0,56.6,38.4,r+020,True,50.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+14,VA,cdp,hemisphere,chip,40,95,31.0,97.8,-2.8,swap-rev,True,48.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+15,M7C,cdp,hemisphere,chip,40,95,30.7,102.6,-7.6,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+16,M7C,cdp,hemisphere,chip,40,255,11.1,51.4,203.6,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+17,VA,cdp,hemisphere,chip,40,255,12.4,62.0,193.0,r+180,True,229.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+18,M9,cdp,hemisphere,chip,40,255,14.0,57.3,197.7,r+180,True,202.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+19,VC,cdp,hemisphere,chip,40,255,10.7,50.7,204.3,r+200,True,208.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+20,M7C,cdp,hemisphere,chip,40,15,10.1,42.4,-27.4,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+21,M9,cdp,hemisphere,chip,40,15,10.7,46.2,-31.2,swap-rev,True,232.8,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+22,VA,cdp,hemisphere,chip,40,15,12.8,50.1,-35.1,swap-rev,True,228.3,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+23,VC,cdp,hemisphere,chip,40,15,10.9,48.3,-33.3,swap-rev,True,238.1,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+24,VC,cdp,hemisphere,chip,40,55,10.2,41.9,13.6,r+000,True,17.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+25,M7C,cdp,hemisphere,chip,40,55,11.5,51.1,3.9,r+000,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+26,VA,cdp,hemisphere,chip,40,55,12.8,49.4,5.6,r+000,True,50.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+27,M9,cdp,hemisphere,chip,40,55,10.5,49.3,5.7,r+000,True,12.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+28,M7C,cdp,hemisphere,chip,40,85,10.3,44.9,40.1,r+040,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+29,VA,cdp,hemisphere,chip,40,85,11.2,47.2,37.8,r+020,True,82.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+30,VC,cdp,hemisphere,chip,40,85,10.9,50.4,34.6,r+020,True,36.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+31,M9,cdp,hemisphere,chip,40,85,10.8,56.6,28.4,r+020,True,31.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+32,VA,cdp,hemisphere,chip,40,35,9.8,46.2,-11.2,swap-rev,True,36.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+33,VC,cdp,hemisphere,chip,40,35,10.7,50.5,-15.5,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+34,M9,cdp,hemisphere,chip,40,35,10.7,44.5,-9.5,swap-rev,True,39.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+35,M7C,cdp,hemisphere,chip,40,35,15.5,49.0,-14.0,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+36,VA,cdp,hemisphere,chip,40,385,17.3,78.1,306.9,r+300+,True,244.0,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+37,M9,cdp,hemisphere,chip,40,385,9.8,56.6,328.4,r+300+,True,235.7,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+38,VC,cdp,hemisphere,chip,40,385,11.6,87.8,297.3,r+275,True,219.9,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+39,M7C,cdp,hemisphere,chip,40,385,10.6,46.3,338.8,r+300+,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+40,M9,cdp,hemisphere,chip,40,305,11.4,51.8,253.2,r+250,True,244.1,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+41,VA,cdp,hemisphere,chip,40,305,10.4,46.6,258.4,r+250,True,211.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+42,VC,cdp,hemisphere,chip,40,305,13.1,60.5,244.5,r+225,True,217.9,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+43,M7C,cdp,hemisphere,chip,40,305,14.3,78.9,226.1,r+225,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+44,M9,cdp,hemisphere,chip,40,105,10.5,52.3,52.7,r+040,True,56.9,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+45,VA,cdp,hemisphere,chip,40,105,9.0,49.1,55.9,r+040,True,99.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+46,M7C,cdp,hemisphere,chip,40,105,10.5,37.8,67.2,r+060,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+47,VC,cdp,hemisphere,chip,40,105,12.0,72.7,32.3,r+020,True,36.1,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+48,VA,cdp,hemisphere,chip,40,275,12.5,62.7,212.3,r+200,True,218.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+49,M7C,cdp,hemisphere,chip,40,275,12.1,45.5,229.5,r+225,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+50,VC,cdp,hemisphere,chip,40,275,14.2,54.2,220.8,r+200,True,223.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+51,M9,cdp,hemisphere,chip,40,275,9.4,53.3,221.7,r+200,True,226.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+52,VC,cdp,hemisphere,chip,40,265,10.9,55.8,209.2,r+200,True,214.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+53,M9,cdp,hemisphere,chip,40,265,12.1,54.6,210.4,r+200,True,213.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+54,VA,cdp,hemisphere,chip,40,265,15.9,67.0,198.0,r+180,True,219.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+55,M7C,cdp,hemisphere,chip,40,265,10.5,41.1,223.9,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+56,VC,cdp,hemisphere,chip,40,135,23.5,67.3,67.7,r+060,True,72.6,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+57,VA,cdp,hemisphere,chip,40,135,22.2,90.2,44.8,r+040,True,93.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+58,M7C,cdp,hemisphere,chip,40,135,10.9,41.0,94.0,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+59,M9,cdp,hemisphere,chip,40,135,11.4,67.2,67.8,r+060,True,73.1,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+60,VA,cdp,hemisphere,chip,40,175,12.4,59.9,115.1,r+100,True,164.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+61,VC,cdp,hemisphere,chip,40,175,18.1,69.9,105.1,r+100,True,107.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+62,M7C,cdp,hemisphere,chip,40,175,12.7,48.1,126.9,r+120,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+63,M9,cdp,hemisphere,chip,40,175,10.2,49.5,125.6,r+120,True,129.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+64,VC,cdp,hemisphere,chip,40,155,12.5,55.3,99.7,r+080,True,102.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+65,M9,cdp,hemisphere,chip,40,155,12.9,55.5,99.5,r+080,True,103.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+66,M7C,cdp,hemisphere,chip,40,155,10.5,67.4,87.6,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+67,VA,cdp,hemisphere,chip,40,155,11.3,52.3,102.7,r+100,True,146.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+68,M7C,cdp,hemisphere,chip,40,45,15.8,67.1,-22.1,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+69,VC,cdp,hemisphere,chip,40,45,10.3,52.0,-7.0,swap-rev,True,46.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+70,M9,cdp,hemisphere,chip,40,45,13.8,55.6,-9.9,swap-rev,True,34.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+71,VA,cdp,hemisphere,chip,40,45,11.0,52.4,-7.4,swap-rev,True,36.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+72,M7C,cdp,hemisphere,chip,40,145,13.1,51.1,93.9,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+73,M9,cdp,hemisphere,chip,40,145,16.7,60.5,84.5,r+080,True,88.3,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+74,VA,cdp,hemisphere,chip,40,145,15.2,55.3,89.7,r+080,True,133.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+75,VC,cdp,hemisphere,chip,40,145,12.4,55.7,89.3,r+080,True,94.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+76,VC,cdp,hemisphere,chip,40,245,13.4,54.9,190.1,r+180,True,193.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+77,M9,cdp,hemisphere,chip,40,245,12.2,50.9,194.1,r+180,True,197.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+78,M7C,cdp,hemisphere,chip,40,245,10.3,49.9,195.1,r+180,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+79,VA,cdp,hemisphere,chip,40,245,20.4,78.3,166.7,r+160,True,212.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+80,VC,cdp,hemisphere,chip,40,115,11.0,49.6,65.4,r+060,True,69.1,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+81,M9,cdp,hemisphere,chip,40,115,10.3,50.0,65.0,r+060,True,68.7,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+82,VA,cdp,hemisphere,chip,40,115,11.8,57.5,57.5,r+040,True,100.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+83,M7C,cdp,hemisphere,chip,40,115,8.8,40.8,74.2,r+060,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+84,M7C,cdp,hemisphere,chip,40,195,10.3,55.4,139.6,r+120,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+85,VC,cdp,hemisphere,chip,40,195,9.8,45.4,149.6,r+140,True,154.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+86,VA,cdp,hemisphere,chip,40,195,13.2,59.8,135.2,r+120,True,179.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+87,M9,cdp,hemisphere,chip,40,195,13.8,55.9,139.2,r+120,True,144.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+88,M7C,cdp,hemisphere,chip,40,365,12.0,53.6,311.4,r+300+,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+89,VC,cdp,hemisphere,chip,40,365,15.0,52.6,312.4,r+300+,True,232.0,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+90,M9,cdp,hemisphere,chip,40,365,10.4,51.8,313.2,r+300+,True,239.5,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+91,VA,cdp,hemisphere,chip,40,365,12.0,55.1,309.9,r+300+,True,218.8,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+92,M7C,cdp,hemisphere,chip,40,75,12.5,49.7,25.3,r+020,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+93,VC,cdp,hemisphere,chip,40,75,11.4,55.8,19.2,r+000,True,21.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+94,VA,cdp,hemisphere,chip,40,75,12.0,61.8,14.7,r+000,True,59.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+95,M9,cdp,hemisphere,chip,40,75,9.9,59.2,15.8,r+000,True,23.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+96,VC,cdp,hemisphere,chip,40,205,12.4,58.6,146.4,r+140,True,150.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+97,VA,cdp,hemisphere,chip,40,205,9.9,51.4,153.6,r+140,True,197.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+98,M9,cdp,hemisphere,chip,40,205,25.9,117.4,87.6,r+080,True,93.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+99,M7C,cdp,hemisphere,chip,40,205,14.4,67.3,137.7,r+120,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+100,VC,cdp,hemisphere,chip,40,325,18.3,75.4,249.6,r+225,True,249.8,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+101,VA,cdp,hemisphere,chip,40,325,10.1,56.4,268.6,r+250,True,222.7,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+102,M7C,cdp,hemisphere,chip,40,325,11.0,65.8,259.3,r+250,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+103,M9,cdp,hemisphere,chip,40,325,11.9,55.0,270.0,r+250,True,239.0,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+104,M7C,cdp,hemisphere,chip,40,65,14.5,53.5,11.5,r+000,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+105,M9,cdp,hemisphere,chip,40,65,26.6,71.9,-6.8,swap-rev,True,39.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+106,VA,cdp,hemisphere,chip,40,65,14.1,51.9,13.1,r+000,True,56.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+107,VC,cdp,hemisphere,chip,40,65,11.3,52.2,12.8,r+000,True,15.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+108,M7C,cdp,hemisphere,chip,40,405,10.6,48.3,356.7,r+300+,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+109,VA,cdp,hemisphere,chip,40,405,15.5,52.4,352.6,r+300+,True,243.8,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+110,VC,cdp,hemisphere,chip,40,405,12.2,58.7,346.3,r+300+,True,245.6,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+111,M9,cdp,hemisphere,chip,40,405,12.6,63.2,341.8,r+300+,True,242.5,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+112,M7C,cdp,hemisphere,chip,40,295,10.6,55.4,239.6,r+225,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+113,M9,cdp,hemisphere,chip,40,295,11.1,66.9,228.1,r+225,True,211.1,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+114,VA,cdp,hemisphere,chip,40,295,10.7,57.3,237.7,r+225,True,231.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+115,VC,cdp,hemisphere,chip,40,295,11.5,58.8,236.2,r+225,True,217.5,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+116,M9,cdp,hemisphere,chip,40,25,11.5,59.5,-34.5,swap-rev,True,222.6,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+117,VC,cdp,hemisphere,chip,40,25,12.3,79.0,-54.0,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+118,VA,cdp,hemisphere,chip,40,25,12.6,68.1,-43.1,swap-rev,True,244.6,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+119,M7C,cdp,hemisphere,chip,40,25,23.2,87.3,-61.7,swap-rev,False,,,,,lost,False,False,fog,H1,0
+120,VC,cdp,hemisphere,chip,40,125,10.8,46.4,78.6,r+060,True,81.8,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+121,M9,cdp,hemisphere,chip,40,125,12.1,58.6,66.4,r+060,True,69.6,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+122,M7C,cdp,hemisphere,chip,40,125,9.9,56.4,68.6,r+060,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+123,VA,cdp,hemisphere,chip,40,125,12.3,60.0,65.0,r+060,True,111.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+124,VC,cdp,hemisphere,chip,40,185,10.9,46.2,138.8,r+120,True,142.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+125,M9,cdp,hemisphere,chip,40,185,10.3,53.7,131.3,r+120,True,134.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+126,M7C,cdp,hemisphere,chip,40,185,11.6,53.5,131.5,r+120,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+127,VA,cdp,hemisphere,chip,40,185,10.5,50.3,134.7,r+120,True,181.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+128,M9,cdp,hemisphere,chip,40,215,14.6,64.5,150.5,r+140,True,155.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+129,VA,cdp,hemisphere,chip,40,215,10.9,44.6,170.4,r+160,True,214.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+130,M7C,cdp,hemisphere,chip,40,215,9.4,51.6,163.4,r+160,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+131,VC,cdp,hemisphere,chip,40,215,16.2,76.9,138.1,r+120,True,141.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+132,M9,cdp,hemisphere,chip,40,5,9.7,52.2,-47.2,pre-swap,True,235.0,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+133,M7C,cdp,hemisphere,chip,40,5,13.3,49.4,-44.2,pre-swap,False,,pd md,haze,,lost,False,False,fog,H1,0
+134,VA,cdp,hemisphere,chip,40,5,15.4,,,pre-swap,,,pd md pu mu c,haze,IMG<A:smoke>/haze,delivered,True,True,smoke,H1,0
+135,VC,cdp,hemisphere,chip,40,5,12.3,56.5,-51.5,pre-swap,False,,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+136,M7C,cdp,hemisphere,chip,40,165,11.0,46.4,118.6,r+100,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+137,VC,cdp,hemisphere,chip,40,165,16.0,69.5,95.5,r+080,True,111.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+138,M9,cdp,hemisphere,chip,40,165,9.5,56.9,108.1,r+100,True,111.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+139,VA,cdp,hemisphere,chip,40,165,12.8,56.4,108.6,r+100,True,158.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+140,M7C,cdp,hemisphere,chip,40,285,12.6,75.6,209.4,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+141,VA,cdp,hemisphere,chip,40,285,10.3,56.0,229.0,r+225,True,241.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+142,M9,cdp,hemisphere,chip,40,285,12.0,71.2,213.8,r+200,True,218.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+143,VC,cdp,hemisphere,chip,40,285,16.3,91.0,194.0,r+180,True,197.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+0,M9,x11,hemisphere,chip,40,25,13.9,59.5,-34.5,swap-rev,True,229.8,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+1,VC,x11,hemisphere,chip,40,25,13.5,66.6,-41.6,swap-rev,True,251.2,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+2,M7C,x11,hemisphere,chip,40,25,12.3,49.1,-24.1,swap-rev,False,,,,,lost,False,False,fog,H1,0
+3,VA,x11,hemisphere,chip,40,25,12.3,101.7,-76.7,swap-rev,True,240.8,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+4,M9,x11,hemisphere,chip,40,185,10.9,48.3,136.7,r+120,True,139.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+5,VC,x11,hemisphere,chip,40,185,11.2,61.0,124.0,r+120,True,128.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+6,VA,x11,hemisphere,chip,40,185,14.3,51.1,133.9,r+120,True,180.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+7,M7C,x11,hemisphere,chip,40,185,10.7,43.5,141.5,r+140,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+8,M7C,x11,hemisphere,chip,40,95,11.2,44.5,50.5,r+040,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+9,VC,x11,hemisphere,chip,40,95,9.3,66.5,28.5,r+020,True,236.4,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+10,VA,x11,hemisphere,chip,40,95,10.4,43.7,51.3,r+040,True,94.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+11,M9,x11,hemisphere,chip,40,95,8.5,56.1,38.9,r+020,True,41.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+12,M7C,x11,hemisphere,chip,40,65,15.7,69.8,-4.8,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+13,VC,x11,hemisphere,chip,40,65,10.2,52.0,13.0,r+000,True,213.3,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+14,M9,x11,hemisphere,chip,40,65,14.6,58.5,6.5,r+000,True,215.7,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+15,VA,x11,hemisphere,chip,40,65,12.3,50.4,14.6,r+000,True,235.9,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+16,VA,x11,hemisphere,chip,40,265,9.3,45.5,219.5,r+200,True,224.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+17,VC,x11,hemisphere,chip,40,265,9.3,45.1,219.9,r+200,True,222.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+18,M7C,x11,hemisphere,chip,40,265,9.9,41.1,223.9,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+19,M9,x11,hemisphere,chip,40,265,11.0,55.7,209.3,r+200,True,212.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+20,M7C,x11,hemisphere,chip,40,405,8.6,31.4,373.6,r+300+,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+21,VC,x11,hemisphere,chip,40,405,20.0,58.0,347.0,r+300+,True,242.1,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+22,M9,x11,hemisphere,chip,40,405,9.5,50.3,354.7,r+300+,True,245.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+23,VA,x11,hemisphere,chip,40,405,11.6,47.0,358.0,r+300+,True,241.0,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+24,M7C,x11,hemisphere,chip,40,225,10.8,50.8,174.2,r+160,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+25,M9,x11,hemisphere,chip,40,225,13.7,55.7,169.3,r+160,True,172.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+26,VC,x11,hemisphere,chip,40,225,9.8,49.6,175.4,r+160,True,178.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+27,VA,x11,hemisphere,chip,40,225,11.4,56.2,168.8,r+160,True,212.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+28,M7C,x11,hemisphere,chip,40,245,18.4,69.5,175.6,r+160,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+29,VC,x11,hemisphere,chip,40,245,12.1,57.9,187.1,r+180,True,189.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+30,VA,x11,hemisphere,chip,40,245,10.1,46.9,198.1,r+180,True,219.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+31,M9,x11,hemisphere,chip,40,245,23.3,106.1,139.0,r+120,True,142.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+32,VA,x11,hemisphere,chip,40,55,9.0,41.2,13.8,r+000,True,209.7,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+33,M9,x11,hemisphere,chip,40,55,9.2,39.0,16.0,r+000,True,217.3,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+34,M7C,x11,hemisphere,chip,40,55,8.8,35.7,19.3,r+000,False,,pu mu,fog,,lost,False,False,fog,H1,0
+35,VC,x11,hemisphere,chip,40,55,10.5,46.8,8.2,r+000,True,234.3,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+36,M9,x11,hemisphere,chip,40,345,9.9,51.7,293.3,r+275,True,222.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+37,VC,x11,hemisphere,chip,40,345,12.6,54.1,290.9,r+275,True,212.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+38,M7C,x11,hemisphere,chip,40,345,11.4,53.0,292.0,r+275,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+39,VA,x11,hemisphere,chip,40,345,9.3,47.2,297.8,r+275,True,239.2,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+40,VC,x11,hemisphere,chip,40,295,9.5,43.6,251.4,r+250,True,239.6,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+41,VA,x11,hemisphere,chip,40,295,12.3,59.0,236.0,r+225,True,231.5,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+42,M7C,x11,hemisphere,chip,40,295,9.2,44.9,250.1,r+250,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+43,M9,x11,hemisphere,chip,40,295,17.8,57.1,237.9,r+225,True,240.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+44,VC,x11,hemisphere,chip,40,135,9.2,44.6,90.4,r+080,True,93.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+45,M9,x11,hemisphere,chip,40,135,9.3,41.1,93.9,r+080,True,97.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+46,VA,x11,hemisphere,chip,40,135,12.9,55.1,79.9,r+060,True,123.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+47,M7C,x11,hemisphere,chip,40,135,14.3,69.7,65.3,r+060,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+48,VC,x11,hemisphere,chip,40,205,9.3,49.7,155.3,r+140,True,158.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+49,M7C,x11,hemisphere,chip,40,205,9.8,38.6,166.4,r+160,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+50,M9,x11,hemisphere,chip,40,205,11.5,56.2,148.8,r+140,True,152,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+51,VA,x11,hemisphere,chip,40,205,9.5,48.3,156.7,r+140,True,200.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+52,M9,x11,hemisphere,chip,40,125,12.9,53.0,72.0,r+060,True,75.0,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+53,VC,x11,hemisphere,chip,40,125,10.7,45.6,79.4,r+060,True,81.9,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+54,VA,x11,hemisphere,chip,40,125,9.3,41.5,83.5,r+080,True,126.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+55,M7C,x11,hemisphere,chip,40,125,9.3,38.3,86.7,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+56,M9,x11,hemisphere,chip,40,155,9.6,44.1,110.9,r+100,True,113.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+57,M7C,x11,hemisphere,chip,40,155,12.2,49.0,106.0,r+100,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+58,VA,x11,hemisphere,chip,40,155,15.9,62.7,92.3,r+080,True,136.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+59,VC,x11,hemisphere,chip,40,155,9.4,49.7,105.3,r+100,True,109.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+60,VC,x11,hemisphere,chip,40,235,10.1,49.1,185.9,r+180,True,188.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+61,VA,x11,hemisphere,chip,40,235,13.0,61.1,173.9,r+160,True,216.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+62,M7C,x11,hemisphere,chip,40,235,11.1,45.3,189.7,r+180,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+63,M9,x11,hemisphere,chip,40,235,9.8,55.0,180.0,r+180,True,182.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+64,M7C,x11,hemisphere,chip,40,85,11.6,45.7,39.3,r+020,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+65,VA,x11,hemisphere,chip,40,85,13.4,56.2,28.8,r+020,True,72.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+66,M9,x11,hemisphere,chip,40,85,12.6,53.9,31.1,r+020,True,35.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+67,VC,x11,hemisphere,chip,40,85,14.4,58.8,26.2,r+020,True,29.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+68,VC,x11,hemisphere,chip,40,105,14.2,63.2,41.8,r+040,True,44.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+69,VA,x11,hemisphere,chip,40,105,12.6,52.9,52.1,r+040,True,95.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+70,M7C,x11,hemisphere,chip,40,105,16.5,57.8,47.2,r+040,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+71,M9,x11,hemisphere,chip,40,105,18.9,65.4,41.8,r+040,True,45.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+72,VA,x11,hemisphere,chip,40,285,10.5,54.6,230.4,r+225,True,214.6,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+73,VC,x11,hemisphere,chip,40,285,10.1,48.1,236.9,r+225,True,239.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+74,M9,x11,hemisphere,chip,40,285,10.4,42.0,243.0,r+225,True,226.8,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+75,M7C,x11,hemisphere,chip,40,285,10.8,42.5,242.5,r+225,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+76,M7C,x11,hemisphere,chip,40,45,11.4,42.2,2.8,r+000,False,,pu mu,fog,,lost,False,False,fog,H1,0
+77,VC,x11,hemisphere,chip,40,45,10.8,48.9,-3.9,swap-rev,True,224.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+78,VA,x11,hemisphere,chip,40,45,9.9,49.7,-4.7,swap-rev,True,229.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+79,M9,x11,hemisphere,chip,40,45,18.1,65.6,-19.3,swap-rev,True,229.8,,,,lost,False,False,fog,IMG<A:smoke>,0
+80,M7C,x11,hemisphere,chip,40,275,11.9,41.4,233.6,r+225,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+81,VC,x11,hemisphere,chip,40,275,9.3,48.0,227.0,r+225,True,229.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+82,VA,x11,hemisphere,chip,40,275,14.4,46.8,228.2,r+225,True,215.9,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+83,M9,x11,hemisphere,chip,40,275,10.9,51.9,223.1,r+200,True,225.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+84,M9,x11,hemisphere,chip,40,365,13.0,50.5,314.5,r+300+,True,234.6,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+85,M7C,x11,hemisphere,chip,40,365,8.7,38.4,326.6,r+300+,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+86,VA,x11,hemisphere,chip,40,365,12.5,65.6,299.4,r+275,True,254.1,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+87,VC,x11,hemisphere,chip,40,365,13.1,50.4,314.6,r+300+,True,244.4,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+88,VA,x11,hemisphere,chip,40,325,10.1,53.5,271.5,r+250,True,242.9,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+89,M9,x11,hemisphere,chip,40,325,15.8,67.9,257.1,r+250,True,213.9,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+90,M7C,x11,hemisphere,chip,40,325,8.9,43.6,281.4,r+275,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+91,VC,x11,hemisphere,chip,40,325,11.6,64.7,260.3,r+250,True,217.9,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+92,M7C,x11,hemisphere,chip,40,35,20.0,69.0,-34.0,swap-rev,False,,,,,lost,False,False,fog,H1,0
+93,M9,x11,hemisphere,chip,40,35,13.5,56.1,-21.1,swap-rev,True,236.3,,,,lost,False,False,fog,IMG<A:smoke>,0
+94,VA,x11,hemisphere,chip,40,35,12.3,59.6,-24.6,swap-rev,True,241.6,,,,lost,False,False,fog,IMG<A:smoke>,0
+95,VC,x11,hemisphere,chip,40,35,11.3,68.0,-33.0,swap-rev,True,236.7,,,,lost,False,False,fog,IMG<A:smoke>,0
+96,M9,x11,hemisphere,chip,40,195,11.3,50.4,144.6,r+140,True,147.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+97,VC,x11,hemisphere,chip,40,195,11.9,46.0,149.0,r+140,True,152.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+98,M7C,x11,hemisphere,chip,40,195,15.8,63.2,131.8,r+120,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+99,VA,x11,hemisphere,chip,40,195,11.9,52.3,142.7,r+140,True,186.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+100,VA,x11,hemisphere,chip,40,305,11.7,47.1,257.9,r+250,True,214.2,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+101,M9,x11,hemisphere,chip,40,305,16.8,73.5,231.5,r+225,True,236.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+102,M7C,x11,hemisphere,chip,40,305,13.1,56.1,248.9,r+225,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+103,VC,x11,hemisphere,chip,40,305,11.2,57.5,247.5,r+225,True,237.9,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+104,VA,x11,hemisphere,chip,40,15,10.6,49.5,-34.5,swap-rev,True,241.1,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+105,M9,x11,hemisphere,chip,40,15,10.0,47.7,-32.7,swap-rev,True,246.2,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+106,VC,x11,hemisphere,chip,40,15,20.3,100.8,-85.8,pre-swap,True,245.8,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+107,M7C,x11,hemisphere,chip,40,15,13.1,46.3,-31.3,swap-rev,False,,pd md,haze,,lost,False,False,fog,H1,0
+108,M9,x11,hemisphere,chip,40,165,17.7,72.7,92.3,r+080,True,95.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+109,VA,x11,hemisphere,chip,40,165,11.7,66.4,98.6,r+080,True,142.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+110,M7C,x11,hemisphere,chip,40,165,19.1,66.2,98.8,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+111,VC,x11,hemisphere,chip,40,165,13.4,75.3,89.7,r+080,True,92.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+112,VA,x11,hemisphere,chip,40,385,16.5,66.2,318.8,r+300+,True,241.0,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+113,VC,x11,hemisphere,chip,40,385,13.5,55.2,329.8,r+300+,True,238.9,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+114,M9,x11,hemisphere,chip,40,385,11.5,52.2,332.8,r+300+,True,237.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+115,M7C,x11,hemisphere,chip,40,385,15.3,64.1,320.9,r+300+,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+116,M9,x11,hemisphere,chip,40,255,9.6,51.6,203.4,r+200,True,206.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+117,VC,x11,hemisphere,chip,40,255,27.5,128.4,126.6,r+120,True,130.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+118,VA,x11,hemisphere,chip,40,255,14.9,125.4,130.1,r+120,True,174.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+119,M7C,x11,hemisphere,chip,40,255,11.8,45.7,209.3,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+120,VA,x11,hemisphere,chip,40,75,13.0,70.7,4.3,r+000,True,232.3,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+121,VC,x11,hemisphere,chip,40,75,20.1,81.2,-6.2,swap-rev,True,265.0,,,,lost,False,False,fog,IMG<A:smoke>,0
+122,M9,x11,hemisphere,chip,40,75,10.7,68.8,6.2,r+000,True,214.5,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+123,M7C,x11,hemisphere,chip,40,75,11.2,46.1,28.9,r+020,False,,pu mu,fog,,lost,False,False,fog,H1,0
+124,VC,x11,hemisphere,chip,40,115,12.0,57.5,57.5,r+040,True,62.7,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+125,M7C,x11,hemisphere,chip,40,115,14.6,62.4,52.6,r+040,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+126,VA,x11,hemisphere,chip,40,115,15.4,63.6,51.4,r+040,True,95.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+127,M9,x11,hemisphere,chip,40,115,12.0,55.8,59.2,r+040,True,62.7,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+128,M9,x11,hemisphere,chip,40,215,11.6,51.3,163.7,r+160,True,172.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+129,VA,x11,hemisphere,chip,40,215,13.2,70.9,144.1,r+140,True,192.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+130,VC,x11,hemisphere,chip,40,215,15.4,69.0,146.0,r+140,True,150.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+131,M7C,x11,hemisphere,chip,40,215,11.0,56.4,158.6,r+140,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+132,M7C,x11,hemisphere,chip,40,175,12.7,55.6,119.4,r+100,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+133,VC,x11,hemisphere,chip,40,175,10.7,48.0,127.0,r+120,True,130,pd md pu mu c,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+134,VA,x11,hemisphere,chip,40,175,10.3,59.0,116.0,r+100,True,159.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+135,M9,x11,hemisphere,chip,40,175,11.3,52.3,122.7,r+120,True,125.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+136,M9,x11,hemisphere,chip,40,5,23.0,73.8,-68.7,pre-swap,True,220.1,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+137,VA,x11,hemisphere,chip,40,5,16.3,,,pre-swap,,,pd md pu mu c,haze,IMG<A:smoke>/haze,delivered,True,True,smoke,H1,0
+138,M7C,x11,hemisphere,chip,40,5,11.4,56.7,-51.7,pre-swap,False,,pd md,haze,,lost,False,False,fog,H1,0
+139,VC,x11,hemisphere,chip,40,5,11.0,52.9,-47.9,pre-swap,True,226.5,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+140,VC,x11,hemisphere,chip,40,145,13.7,72.2,72.9,r+060,True,76.5,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+141,M9,x11,hemisphere,chip,40,145,10.1,48.1,96.9,r+080,True,100.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+142,VA,x11,hemisphere,chip,40,145,10.5,48.1,96.9,r+080,True,143.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+143,M7C,x11,hemisphere,chip,40,145,31.0,104.5,40.5,r+040,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+0,VC2,cdp,hemisphere,chip,40,145,16.6,106.7,38.3,r+020,True,42.6,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+1,M9,cdp,hemisphere,chip,40,145,10.6,53.3,91.7,r+080,True,97.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+2,VB,cdp,hemisphere,chip,40,145,11.3,58.0,87.0,r+080,True,129.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+3,M7C,cdp,hemisphere,chip,40,145,12.3,50.4,94.6,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+4,VC2,cdp,hemisphere,chip,40,175,11.4,61.2,113.8,r+100,True,117.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+5,M7C,cdp,hemisphere,chip,40,175,12.5,54.5,120.5,r+120,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+6,VB,cdp,hemisphere,chip,40,175,29.8,121.5,53.5,r+040,True,95.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+7,M9,cdp,hemisphere,chip,40,175,11.9,61.7,113.3,r+100,True,116.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+8,VC2,cdp,hemisphere,chip,40,65,20.9,72.2,-7.2,swap-rev,True,45.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+9,M9,cdp,hemisphere,chip,40,65,19.9,73.4,-8.4,swap-rev,True,42.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+10,VB,cdp,hemisphere,chip,40,65,11.1,53.5,11.5,r+000,True,55.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+11,M7C,cdp,hemisphere,chip,40,65,24.7,98.5,-33.5,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+12,M9,cdp,hemisphere,chip,40,275,12.9,48.6,226.4,r+225,True,230.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+13,VC2,cdp,hemisphere,chip,40,275,10.4,58.6,216.4,r+200,True,219.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+14,M7C,cdp,hemisphere,chip,40,275,14.3,60.2,214.8,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+15,VB,cdp,hemisphere,chip,40,275,15.9,84.7,193.0,r+180,True,215.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+16,VC2,cdp,hemisphere,chip,40,295,13.6,67.7,227.3,r+225,True,230.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+17,VB,cdp,hemisphere,chip,40,295,19.4,65.0,230.0,r+225,True,231.5,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+18,M9,cdp,hemisphere,chip,40,295,12.7,57.3,237.7,r+225,True,235.9,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+19,M7C,cdp,hemisphere,chip,40,295,16.7,70.8,224.2,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+20,M9,cdp,hemisphere,chip,40,365,12.0,46.3,318.7,r+300+,True,230.4,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+21,VC2,cdp,hemisphere,chip,40,365,11.3,54.6,310.4,r+300+,True,238.4,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+22,M7C,cdp,hemisphere,chip,40,365,16.7,67.8,297.2,r+275,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+23,VB,cdp,hemisphere,chip,40,365,13.8,68.8,296.2,r+275,True,245.2,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+24,VB,cdp,hemisphere,chip,40,245,15.8,61.7,183.3,r+180,True,225.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+25,VC2,cdp,hemisphere,chip,40,245,22.1,97.9,147.1,r+140,True,152.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+26,M7C,cdp,hemisphere,chip,40,245,15.8,67.4,177.6,r+160,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+27,M9,cdp,hemisphere,chip,40,245,12.7,60.4,184.6,r+180,True,190.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+28,VB,cdp,hemisphere,chip,40,235,13.4,54.8,180.2,r+180,True,222.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+29,M7C,cdp,hemisphere,chip,40,235,12.6,42.4,192.6,r+180,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+30,VC2,cdp,hemisphere,chip,40,235,12.9,52.7,182.3,r+180,True,185.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+31,M9,cdp,hemisphere,chip,40,235,10.7,60.5,174.5,r+160,True,177.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+32,M9,cdp,hemisphere,chip,40,255,12.3,58.8,196.2,r+180,True,200.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+33,VC2,cdp,hemisphere,chip,40,255,15.0,74.1,180.9,r+180,True,188.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+34,VB,cdp,hemisphere,chip,40,255,10.1,51.5,203.5,r+200,True,227.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+35,M7C,cdp,hemisphere,chip,40,255,13.8,45.8,209.2,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+36,M7C,cdp,hemisphere,chip,40,345,12.5,71.6,273.4,r+250,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+37,VB,cdp,hemisphere,chip,40,345,19.8,79.0,266.0,r+250,True,244.5,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+38,M9,cdp,hemisphere,chip,40,345,12.9,58.7,286.3,r+275,True,241.4,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+39,VC2,cdp,hemisphere,chip,40,345,11.5,53.7,291.3,r+275,True,227.2,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+40,M9,cdp,hemisphere,chip,40,5,18.3,61.5,-56.5,pre-swap,True,246.2,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+41,VB,cdp,hemisphere,chip,40,5,11.2,53.6,-48.5,pre-swap,True,242.4,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+42,VC2,cdp,hemisphere,chip,40,5,11.7,84.8,-79.8,pre-swap,True,243.9,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+43,M7C,cdp,hemisphere,chip,40,5,11.6,59.4,-54.4,pre-swap,False,,pd md,haze,,lost,False,False,fog,H1,0
+44,M7C,cdp,hemisphere,chip,40,265,11.8,42.7,222.3,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+45,VB,cdp,hemisphere,chip,40,265,12.7,65.0,200.0,r+180,True,236.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+46,VC2,cdp,hemisphere,chip,40,265,10.8,48.9,216.1,r+200,True,222.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+47,M9,cdp,hemisphere,chip,40,265,12.9,54.9,210.1,r+200,True,213.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+48,M7C,cdp,hemisphere,chip,40,115,11.5,48.9,66.1,r+060,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+49,VB,cdp,hemisphere,chip,40,115,10.2,52.0,63.0,r+060,True,105,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+50,VC2,cdp,hemisphere,chip,40,115,10.4,68.4,46.6,r+040,True,49.7,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+51,M9,cdp,hemisphere,chip,40,115,11.1,52.7,62.3,r+060,True,65.3,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+52,M7C,cdp,hemisphere,chip,40,325,11.1,43.1,281.9,r+275,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+53,VC2,cdp,hemisphere,chip,40,325,11.0,46.7,278.3,r+275,True,227.5,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+54,VB,cdp,hemisphere,chip,40,325,11.1,47.4,277.6,r+275,True,215.9,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+55,M9,cdp,hemisphere,chip,40,325,12.1,53.4,271.6,r+250,True,216.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+56,VB,cdp,hemisphere,chip,40,225,11.1,55.2,169.8,r+160,True,213.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+57,M9,cdp,hemisphere,chip,40,225,12.0,42.3,182.7,r+180,True,185.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+58,M7C,cdp,hemisphere,chip,40,225,10.3,66.2,158.8,r+140,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+59,VC2,cdp,hemisphere,chip,40,225,24.6,77.9,147.1,r+140,True,149.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+60,M9,cdp,hemisphere,chip,40,195,11.6,56.1,138.9,r+120,True,144.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+61,VC2,cdp,hemisphere,chip,40,195,11.9,61.8,133.2,r+120,True,137.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+62,VB,cdp,hemisphere,chip,40,195,13.0,54.2,140.8,r+140,True,184.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+63,M7C,cdp,hemisphere,chip,40,195,14.1,56.8,138.2,r+120,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+64,VB,cdp,hemisphere,chip,40,85,12.2,60.1,25.4,r+020,True,70.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+65,M7C,cdp,hemisphere,chip,40,85,14.2,58.2,26.8,r+020,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+66,M9,cdp,hemisphere,chip,40,85,17.2,76.1,9.5,r+000,True,16.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+67,VC2,cdp,hemisphere,chip,40,85,13.7,81.2,3.8,r+000,True,12.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+68,M7C,cdp,hemisphere,chip,40,285,11.8,65.5,219.5,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+69,VC2,cdp,hemisphere,chip,40,285,10.0,55.1,229.9,r+225,True,217.9,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+70,M9,cdp,hemisphere,chip,40,285,10.4,47.1,237.9,r+225,True,215.4,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+71,VB,cdp,hemisphere,chip,40,285,10.7,47.8,237.2,r+225,True,221.4,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+72,M7C,cdp,hemisphere,chip,40,155,10.5,56.9,98.1,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+73,VB,cdp,hemisphere,chip,40,155,9.8,41.9,113.1,r+100,True,154.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+74,M9,cdp,hemisphere,chip,40,155,13.1,54.8,100.2,r+100,True,103.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+75,VC2,cdp,hemisphere,chip,40,155,10.5,53.3,101.7,r+100,True,111.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+76,VC2,cdp,hemisphere,chip,40,405,10.6,62.7,342.3,r+300+,True,234.6,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+77,VB,cdp,hemisphere,chip,40,405,12.6,65.1,339.9,r+300+,True,243.1,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+78,M7C,cdp,hemisphere,chip,40,405,12.1,56.8,348.2,r+300+,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+79,M9,cdp,hemisphere,chip,40,405,18.7,88.5,316.5,r+300+,True,240.2,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+80,M9,cdp,hemisphere,chip,40,45,14.6,73.8,-28.8,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+81,M7C,cdp,hemisphere,chip,40,45,11.6,46.9,-1.9,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+82,VC2,cdp,hemisphere,chip,40,45,17.5,67.5,-22.5,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+83,VB,cdp,hemisphere,chip,40,45,13.4,75.4,-30.3,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+84,M9,cdp,hemisphere,chip,40,205,11.2,42.2,162.8,r+160,True,166.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+85,VC2,cdp,hemisphere,chip,40,205,11.8,53.7,151.4,r+140,True,154.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+86,M7C,cdp,hemisphere,chip,40,205,11.8,49.5,155.9,r+140,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+87,VB,cdp,hemisphere,chip,40,205,12.6,59.6,145.4,r+140,True,186.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+88,M7C,cdp,hemisphere,chip,40,105,11.0,41.2,63.8,r+060,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+89,VC2,cdp,hemisphere,chip,40,105,10.5,49.0,56.0,r+040,True,58.9,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+90,M9,cdp,hemisphere,chip,40,105,10.2,58.0,47.0,r+040,True,50.1,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+91,VB,cdp,hemisphere,chip,40,105,11.7,52.1,52.9,r+040,True,94.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+92,M7C,cdp,hemisphere,chip,40,25,10.9,47.6,-22.6,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+93,M9,cdp,hemisphere,chip,40,25,11.0,53.7,-28.7,swap-rev,True,241.8,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+94,VB,cdp,hemisphere,chip,40,25,12.4,68.6,-43.6,swap-rev,True,218.0,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+95,VC2,cdp,hemisphere,chip,40,25,11.1,49.7,-24.7,swap-rev,True,243.9,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+96,VB,cdp,hemisphere,chip,40,125,9.7,51.1,73.9,r+060,True,115.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+97,M7C,cdp,hemisphere,chip,40,125,11.7,54.0,71.0,r+060,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+98,M9,cdp,hemisphere,chip,40,125,9.4,57.1,67.9,r+060,True,70.1,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+99,VC2,cdp,hemisphere,chip,40,125,10.9,44.5,80.5,r+080,True,83.9,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+100,M7C,cdp,hemisphere,chip,40,55,11.7,62.3,-7.3,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+101,VB,cdp,hemisphere,chip,40,55,10.9,54.0,1.0,r+000,True,42.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+102,VC2,cdp,hemisphere,chip,40,55,19.0,61.2,-6.1,swap-rev,True,41.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+103,M9,cdp,hemisphere,chip,40,55,11.5,73.9,-18.9,swap-rev,True,34.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+104,M9,cdp,hemisphere,chip,40,75,11.8,52.6,22.4,r+020,True,26.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+105,M7C,cdp,hemisphere,chip,40,75,12.0,53.3,21.7,r+020,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+106,VB,cdp,hemisphere,chip,40,75,10.1,55.3,19.7,r+000,True,61.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+107,VC2,cdp,hemisphere,chip,40,75,10.4,53.6,21.4,r+020,True,26.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+108,VB,cdp,hemisphere,chip,40,135,10.4,49.2,85.8,r+080,True,127.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+109,M9,cdp,hemisphere,chip,40,135,10.0,49.6,85.4,r+080,True,91.3,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+110,M7C,cdp,hemisphere,chip,40,135,11.6,50.3,84.7,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+111,VC2,cdp,hemisphere,chip,40,135,11.0,46.8,88.2,r+080,True,94.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+112,VC2,cdp,hemisphere,chip,40,15,17.8,72.5,-57.5,pre-swap,False,,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+113,M9,cdp,hemisphere,chip,40,15,10.5,45.0,-30.0,swap-rev,True,217.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+114,M7C,cdp,hemisphere,chip,40,15,13.5,45.4,-30.4,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+115,VB,cdp,hemisphere,chip,40,15,11.8,54.9,-39.9,swap-rev,True,238.4,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+116,M7C,cdp,hemisphere,chip,40,95,9.9,42.6,52.4,r+040,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+117,M9,cdp,hemisphere,chip,40,95,14.0,62.5,32.5,r+020,True,36.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+118,VB,cdp,hemisphere,chip,40,95,13.7,56.1,38.9,r+020,True,80.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+119,VC2,cdp,hemisphere,chip,40,95,11.3,53.3,41.7,r+040,True,52.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+120,M9,cdp,hemisphere,chip,40,215,11.0,57.5,157.5,r+140,True,160.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+121,VB,cdp,hemisphere,chip,40,215,10.3,62.2,152.8,r+140,True,193.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+122,M7C,cdp,hemisphere,chip,40,215,9.6,47.1,167.9,r+160,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+123,VC2,cdp,hemisphere,chip,40,215,15.9,82.0,133.0,r+120,True,137.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+124,VC2,cdp,hemisphere,chip,40,165,14.3,102.4,62.6,r+060,True,67.2,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+125,VB,cdp,hemisphere,chip,40,165,10.6,59.2,105.8,r+100,True,150.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+126,M9,cdp,hemisphere,chip,40,165,12.7,58.1,106.9,r+100,True,109.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+127,M7C,cdp,hemisphere,chip,40,165,21.2,81.0,84.0,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+128,VC2,cdp,hemisphere,chip,40,385,11.0,53.3,331.7,r+300+,True,259.2,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+129,VB,cdp,hemisphere,chip,40,385,9.8,51.2,333.8,r+300+,True,228.4,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+130,M9,cdp,hemisphere,chip,40,385,10.3,55.0,330.0,r+300+,True,242.2,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+131,M7C,cdp,hemisphere,chip,40,385,10.9,47.8,337.2,r+300+,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+132,VB,cdp,hemisphere,chip,40,185,8.7,54.4,130.6,r+120,True,172.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+133,M7C,cdp,hemisphere,chip,40,185,9.7,42.1,142.9,r+140,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+134,M9,cdp,hemisphere,chip,40,185,9.2,76.0,109.0,r+100,True,117.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+135,VC2,cdp,hemisphere,chip,40,185,9.0,52.8,132.2,r+120,True,135.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+136,VC2,cdp,hemisphere,chip,40,35,9.6,45.0,-10.0,swap-rev,True,32.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+137,VB,cdp,hemisphere,chip,40,35,9.1,64.0,-29.0,swap-rev,False,,pd md pu mu c,fog,DIV/fog,inert,False,False,fog,IMG<A:smoke>,0
+138,M9,cdp,hemisphere,chip,40,35,8.5,43.2,-8.2,swap-rev,True,34.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+139,M7C,cdp,hemisphere,chip,40,35,8.4,38.8,-3.8,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+140,VB,cdp,hemisphere,chip,40,305,10.2,48.2,256.9,r+250,True,231.8,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+141,M9,cdp,hemisphere,chip,40,305,10.6,52.5,252.5,r+250,True,238.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+142,M7C,cdp,hemisphere,chip,40,305,11.4,39.6,265.4,r+250,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+143,VC2,cdp,hemisphere,chip,40,305,14.1,60.9,244.1,r+225,True,233.5,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+0,M7C,x11,hemisphere,chip,40,285,10.0,30.5,254.5,r+250,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+1,VB,x11,hemisphere,chip,40,285,9.3,39.5,245.5,r+225,True,232.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+2,M9,x11,hemisphere,chip,40,285,16.8,74.8,210.2,r+200,True,212.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+3,VC2,x11,hemisphere,chip,40,285,9.2,43.7,241.3,r+225,True,208.4,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+4,M7C,x11,hemisphere,chip,40,155,12.4,48.7,106.3,r+100,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+5,M9,x11,hemisphere,chip,40,155,10.3,42.6,112.4,r+100,True,115.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+6,VB,x11,hemisphere,chip,40,155,13.0,46.0,109.0,r+100,True,150.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+7,VC2,x11,hemisphere,chip,40,155,11.5,54.3,100.7,r+100,True,107.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+8,VC2,x11,hemisphere,chip,40,95,15.6,61.3,33.7,r+020,True,37.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+9,M9,x11,hemisphere,chip,40,95,10.2,43.7,51.3,r+040,True,53.6,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+10,M7C,x11,hemisphere,chip,40,95,14.0,48.2,47.4,r+040,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+11,VB,x11,hemisphere,chip,40,95,14.1,74.1,21.0,r+020,True,223.6,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+12,M9,x11,hemisphere,chip,40,145,11.4,49.7,95.3,r+080,True,97.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+13,M7C,x11,hemisphere,chip,40,145,10.3,56.7,88.3,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+14,VC2,x11,hemisphere,chip,40,145,21.3,73.7,71.3,r+060,True,75.3,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+15,VB,x11,hemisphere,chip,40,145,10.9,40.9,104.1,r+100,True,145.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+16,VC2,x11,hemisphere,chip,40,295,17.5,72.8,222.2,r+200,True,227.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+17,M9,x11,hemisphere,chip,40,295,24.6,95.4,199.6,r+180,True,203.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+18,VB,x11,hemisphere,chip,40,295,10.8,56.0,239.0,r+225,True,234.1,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+19,M7C,x11,hemisphere,chip,40,295,12.4,62.3,232.7,r+225,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+20,VC2,x11,hemisphere,chip,40,5,12.4,56.1,-51.1,pre-swap,True,217.8,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+21,VB,x11,hemisphere,chip,40,5,13.3,56.6,-51.6,pre-swap,True,234.9,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+22,M9,x11,hemisphere,chip,40,5,12.5,55.8,-50.8,pre-swap,True,218.2,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+23,M7C,x11,hemisphere,chip,40,5,11.3,39.2,-34.2,pre-swap,False,,pd md,haze,,lost,False,False,fog,H1,0
+24,M7C,x11,hemisphere,chip,40,405,9.8,63.1,341.9,r+300+,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+25,M9,x11,hemisphere,chip,40,405,9.6,50.8,354.2,r+300+,True,231.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+26,VB,x11,hemisphere,chip,40,405,15.5,60.8,344.2,r+300+,True,246.4,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+27,VC2,x11,hemisphere,chip,40,405,22.1,63.0,342.0,r+300+,True,247.4,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+28,VB,x11,hemisphere,chip,40,125,12.5,59.4,65.6,r+060,True,106.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+29,M7C,x11,hemisphere,chip,40,125,9.8,50.8,74.2,r+060,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+30,M9,x11,hemisphere,chip,40,125,12.3,63.2,61.8,r+060,True,66.4,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+31,VC2,x11,hemisphere,chip,40,125,10.8,49.6,75.4,r+060,True,79.4,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+32,M7C,x11,hemisphere,chip,40,345,23.9,70.3,274.7,r+250,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+33,VB,x11,hemisphere,chip,40,345,29.6,122.6,222.4,r+200,True,267.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+34,M9,x11,hemisphere,chip,40,345,10.7,48.1,296.9,r+275,True,216.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+35,VC2,x11,hemisphere,chip,40,345,13.3,57.5,287.6,r+275,True,241.9,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+36,M9,x11,hemisphere,chip,40,45,9.7,53.2,-8.2,swap-rev,True,230.5,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+37,VC2,x11,hemisphere,chip,40,45,13.9,57.3,-12.3,swap-rev,True,219.8,,,,lost,False,False,fog,IMG<A:smoke>,0
+38,VB,x11,hemisphere,chip,40,45,14.5,65.8,-20.8,swap-rev,True,230.7,,,,lost,False,False,fog,IMG<A:smoke>,0
+39,M7C,x11,hemisphere,chip,40,45,23.2,84.7,-39.7,swap-rev,False,,,,,lost,False,False,fog,H1,0
+40,VB,x11,hemisphere,chip,40,215,16.4,60.0,155.0,r+140,True,196.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+41,M9,x11,hemisphere,chip,40,215,14.1,55.8,159.2,r+140,True,162.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+42,M7C,x11,hemisphere,chip,40,215,14.1,53.8,161.2,r+160,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+43,VC2,x11,hemisphere,chip,40,215,11.8,60.0,155.0,r+140,True,159.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+44,M7C,x11,hemisphere,chip,40,245,11.4,47.3,201.1,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+45,VB,x11,hemisphere,chip,40,245,14.0,64.0,181.0,r+180,True,222.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+46,M9,x11,hemisphere,chip,40,245,9.7,53.4,191.6,r+180,True,194.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+47,VC2,x11,hemisphere,chip,40,245,16.2,68.1,176.9,r+160,True,182.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+48,M7C,x11,hemisphere,chip,40,175,10.5,49.1,125.9,r+120,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+49,M9,x11,hemisphere,chip,40,175,11.1,59.4,115.6,r+100,True,120.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+50,VB,x11,hemisphere,chip,40,175,23.6,80.3,94.7,r+080,True,138.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+51,VC2,x11,hemisphere,chip,40,175,11.0,52.1,122.9,r+120,True,129.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+52,VC2,x11,hemisphere,chip,40,255,10.3,55.4,199.6,r+180,True,202.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+53,M7C,x11,hemisphere,chip,40,255,17.3,83.6,171.4,r+160,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+54,VB,x11,hemisphere,chip,40,255,12.9,53.0,202.0,r+200,True,234.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+55,M9,x11,hemisphere,chip,40,255,9.4,60.2,194.8,r+180,True,197.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+56,M9,x11,hemisphere,chip,40,185,12.4,48.2,136.8,r+120,True,140.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+57,M7C,x11,hemisphere,chip,40,185,10.6,51.4,133.6,r+120,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+58,VC2,x11,hemisphere,chip,40,185,12.3,48.8,136.2,r+120,True,139.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+59,VB,x11,hemisphere,chip,40,185,14.4,53.1,131.9,r+120,True,173.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+60,M9,x11,hemisphere,chip,40,65,23.8,84.3,-19.3,swap-rev,True,243.6,,,,lost,False,False,fog,IMG<A:smoke>,0
+61,VC2,x11,hemisphere,chip,40,65,18.0,68.7,-3.7,swap-rev,True,245.3,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+62,M7C,x11,hemisphere,chip,40,65,11.5,42.5,22.5,r+020,False,,pu mu,fog,,lost,False,False,fog,H1,0
+63,VB,x11,hemisphere,chip,40,65,14.1,69.7,-4.7,swap-rev,True,227.7,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+64,VC2,x11,hemisphere,chip,40,265,12.9,64.4,200.6,r+200,True,205.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+65,M7C,x11,hemisphere,chip,40,265,12.2,44.6,220.4,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+66,M9,x11,hemisphere,chip,40,265,13.1,63.5,201.5,r+200,True,204.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+67,VB,x11,hemisphere,chip,40,265,12.3,88.3,176.7,r+160,True,218.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+68,M7C,x11,hemisphere,chip,40,325,11.5,48.8,276.2,r+275,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+69,VB,x11,hemisphere,chip,40,325,16.2,70.6,254.4,r+250,True,242.7,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+70,M9,x11,hemisphere,chip,40,325,30.6,105.2,219.8,r+200,True,223.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+71,VC2,x11,hemisphere,chip,40,325,15.9,93.3,231.7,r+225,True,235.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+72,M7C,x11,hemisphere,chip,40,235,24.4,92.7,142.3,r+140,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+73,VB,x11,hemisphere,chip,40,235,20.1,80.7,154.3,r+140,True,196.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+74,M9,x11,hemisphere,chip,40,235,13.3,51.2,183.8,r+180,True,187.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+75,VC2,x11,hemisphere,chip,40,235,13.8,53.5,181.5,r+180,True,184.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+76,VC2,x11,hemisphere,chip,40,85,13.5,59.7,25.3,r+020,True,230.5,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+77,M7C,x11,hemisphere,chip,40,85,15.0,59.2,25.8,r+020,False,,pu mu,fog,,lost,False,False,fog,H1,0
+78,VB,x11,hemisphere,chip,40,85,25.0,121.6,-36.6,swap-rev,True,265.5,,,,lost,False,False,fog,IMG<A:smoke>,0
+79,M9,x11,hemisphere,chip,40,85,17.7,85.5,-0.5,swap-rev,True,251.1,,,,lost,False,False,fog,IMG<A:smoke>,0
+80,VC2,x11,hemisphere,chip,40,135,14.8,79.7,55.3,r+040,True,63.7,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+81,VB,x11,hemisphere,chip,40,135,33.8,115.6,19.4,r+000,True,240.7,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+82,M7C,x11,hemisphere,chip,40,135,26.1,84.7,50.3,r+040,False,,pu mu,fog,,lost,False,False,fog,H1,0
+83,M9,x11,hemisphere,chip,40,135,10.8,69.3,65.7,r+060,True,74.0,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+84,M7C,x11,hemisphere,chip,40,195,15.3,105.3,89.7,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+85,VB,x11,hemisphere,chip,40,195,14.5,59.4,135.6,r+120,True,177.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+86,M9,x11,hemisphere,chip,40,195,13.7,58.6,136.4,r+120,True,142.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+87,VC2,x11,hemisphere,chip,40,195,20.3,96.5,98.5,r+080,True,109.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+88,M7C,x11,hemisphere,chip,40,275,13.4,62.3,212.7,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+89,M9,x11,hemisphere,chip,40,275,16.5,73.9,201.1,r+200,True,210.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+90,VC2,x11,hemisphere,chip,40,275,14.7,75.7,199.3,r+180,True,209.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+91,VB,x11,hemisphere,chip,40,275,12.6,55.7,219.3,r+200,True,227.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+92,M7C,x11,hemisphere,chip,40,305,19.6,101.7,203.3,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+93,VB,x11,hemisphere,chip,40,305,13.8,60.9,244.1,r+225,True,251.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+94,VC2,x11,hemisphere,chip,40,305,13.2,61.4,243.6,r+225,True,243.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+95,M9,x11,hemisphere,chip,40,305,13.3,62.7,242.3,r+225,True,222.4,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+96,VC2,x11,hemisphere,chip,40,35,17.1,117.3,-82.3,swap-rev,True,240.5,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+97,M7C,x11,hemisphere,chip,40,35,15.4,58.3,-23.3,swap-rev,False,,pd md,haze,,lost,False,False,fog,H1,0
+98,M9,x11,hemisphere,chip,40,35,10.9,63.7,-28.7,swap-rev,True,224.0,,,,lost,False,False,fog,IMG<A:smoke>,0
+99,VB,x11,hemisphere,chip,40,35,16.4,75.9,-40.9,swap-rev,True,226.3,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+100,VB,x11,hemisphere,chip,40,105,11.4,53.8,51.2,r+040,True,94.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+101,M9,x11,hemisphere,chip,40,105,17.3,69.0,36.0,r+020,True,46.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+102,M7C,x11,hemisphere,chip,40,105,12.6,61.3,43.7,r+040,False,,pu mu,fog,,lost,False,False,fog,H1,0
+103,VC2,x11,hemisphere,chip,40,105,12.5,69.7,35.3,r+020,True,38.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+104,M7C,x11,hemisphere,chip,40,25,22.2,87.5,-62.5,swap-rev,False,,pd md,haze,,lost,False,False,fog,H1,0
+105,VC2,x11,hemisphere,chip,40,25,34.8,136.3,-111.2,pre-swap,True,29.2,pd md pu mu c,haze,IMG<A:smoke>/haze,delivered,True,True,smoke,H1,0
+106,M9,x11,hemisphere,chip,40,25,15.1,85.6,-60.5,swap-rev,True,285.9,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+107,VB,x11,hemisphere,chip,40,25,14.9,72.5,-47.5,swap-rev,True,220.2,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+108,VB,x11,hemisphere,chip,40,205,15.0,77.0,128.0,r+120,True,170.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+109,M9,x11,hemisphere,chip,40,205,12.9,54.1,150.9,r+140,True,155.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+110,M7C,x11,hemisphere,chip,40,205,13.7,61.6,145.1,r+140,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+111,VC2,x11,hemisphere,chip,40,205,14.6,89.2,116.9,r+100,True,121.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+112,VC2,x11,hemisphere,chip,40,115,11.4,50.8,64.2,r+060,True,67.4,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+113,M9,x11,hemisphere,chip,40,115,20.9,103.3,11.9,r+000,True,239.9,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+114,M7C,x11,hemisphere,chip,40,115,13.4,98.5,16.5,r+000,False,,pu mu,fog,,lost,False,False,fog,H1,0
+115,VB,x11,hemisphere,chip,40,115,14.8,93.5,21.5,r+020,True,236.6,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+116,M7C,x11,hemisphere,chip,40,365,18.6,64.9,300.1,r+300+,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+117,M9,x11,hemisphere,chip,40,365,17.8,102.2,262.8,r+250,True,235.1,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+118,VB,x11,hemisphere,chip,40,365,15.6,109.6,255.4,r+250,True,296.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+119,VC2,x11,hemisphere,chip,40,365,16.3,78.4,286.6,r+275,True,224.6,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+120,M7C,x11,hemisphere,chip,40,55,12.7,51.2,3.8,r+000,False,,pu mu,fog,,lost,False,False,fog,H1,0
+121,VC2,x11,hemisphere,chip,40,55,18.9,81.3,-23.7,swap-rev,True,224.1,,,,lost,False,False,fog,IMG<A:smoke>,0
+122,VB,x11,hemisphere,chip,40,55,12.2,67.8,-12.7,swap-rev,True,239.9,,,,lost,False,False,fog,IMG<A:smoke>,0
+123,M9,x11,hemisphere,chip,40,55,13.6,107.4,-52.4,swap-rev,True,244.1,,,,lost,False,False,fog,IMG<A:smoke>,0
+124,M7C,x11,hemisphere,chip,40,15,32.5,94.6,-79.1,pre-swap,False,,pd md,haze,,lost,False,False,fog,H1,0
+125,VB,x11,hemisphere,chip,40,15,11.2,85.2,-67.3,swap-rev,True,251.2,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+126,M9,x11,hemisphere,chip,40,15,12.5,55.4,-40.4,swap-rev,True,243.8,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+127,VC2,x11,hemisphere,chip,40,15,12.3,51.3,-36.3,swap-rev,True,243.8,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+128,M9,x11,hemisphere,chip,40,385,9.2,45.5,339.5,r+300+,True,217.0,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+129,M7C,x11,hemisphere,chip,40,385,10.2,48.6,336.4,r+300+,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+130,VC2,x11,hemisphere,chip,40,385,13.0,59.5,325.5,r+300+,True,230.7,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+131,VB,x11,hemisphere,chip,40,385,18.4,74.4,311.6,r+300+,True,228.7,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+132,M9,x11,hemisphere,chip,40,165,13.5,89.0,76.0,r+060,True,80.5,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+133,M7C,x11,hemisphere,chip,40,165,14.2,60.0,105.0,r+100,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+134,VC2,x11,hemisphere,chip,40,165,13.7,52.4,112.6,r+100,True,116.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+135,VB,x11,hemisphere,chip,40,165,9.8,59.5,105.5,r+100,True,147.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+136,VC2,x11,hemisphere,chip,40,75,13.6,55.5,19.5,r+000,True,229.0,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+137,VB,x11,hemisphere,chip,40,75,11.5,56.7,18.3,r+000,True,240.9,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+138,M9,x11,hemisphere,chip,40,75,14.6,55.2,19.8,r+000,True,230.5,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+139,M7C,x11,hemisphere,chip,40,75,12.3,51.2,23.8,r+020,False,,pu mu,fog,,lost,False,False,fog,H1,0
+140,VC2,x11,hemisphere,chip,40,225,9.5,50.0,175.0,r+160,True,178.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+141,M9,x11,hemisphere,chip,40,225,10.2,57.2,167.8,r+160,True,171.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+142,VB,x11,hemisphere,chip,40,225,11.8,56.9,168.1,r+160,True,209.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+143,M7C,x11,hemisphere,chip,40,225,12.3,58.3,166.7,r+160,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+0,M7C,cdp,core,chip,40,285,13.4,49.9,235.3,r+225,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+1,M9,cdp,core,chip,40,285,11.3,56.9,228.1,r+225,True,222.7,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+2,VA,cdp,core,chip,40,285,12.3,58.3,226.7,r+225,True,224.4,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+3,VB,cdp,core,chip,40,285,22.0,78.0,207.0,r+200,True,226.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+4,M7C,cdp,hemisphere,chip,120,215,22.1,97.9,117.1,r+100,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+5,M9,cdp,hemisphere,chip,120,215,11.9,59.0,156.0,r+140,True,160.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+6,VB,cdp,hemisphere,chip,120,215,18.3,72.7,142.3,r+140,True,232.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+7,VA,cdp,hemisphere,chip,120,215,62.0,139.4,75.6,r+060,True,200.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+8,VB,cdp,hemisphere,chip,120,255,20.0,100.3,154.7,r+140,True,244.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+9,M7C,cdp,hemisphere,chip,120,255,12.1,52.4,202.6,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+10,VA,cdp,hemisphere,chip,120,255,13.1,55.4,199.6,r+180,True,253.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+11,M9,cdp,hemisphere,chip,120,255,18.9,61.0,194.0,r+180,True,202.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+12,M9,cdp,core,chip,40,245,15.1,75.1,169.9,r+160,True,173.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+13,M7C,cdp,core,chip,40,245,12.5,55.1,189.9,r+180,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+14,VB,cdp,core,chip,40,245,15.1,68.6,176.4,r+160,True,219.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+15,VA,cdp,core,chip,40,245,13.0,64.4,180.6,r+180,True,227.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+16,VA,cdp,hemisphere,chip,120,35,21.5,92.3,-57.3,swap-rev,True,252.0,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+17,M9,cdp,hemisphere,chip,120,35,26.7,106.0,-69.9,swap-rev,True,260.9,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+18,VB,cdp,hemisphere,chip,120,35,13.8,50.9,-15.9,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+19,M7C,cdp,hemisphere,chip,120,35,11.0,52.7,-17.7,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+20,M7C,cdp,core,chip,120,45,19.8,52.9,-7.9,swap-rev,False,,pu mu,fog,,lost,False,False,fog,DIV,0
+21,M9,cdp,core,chip,120,45,13.1,51.9,-6.9,swap-rev,True,116.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+22,VB,cdp,core,chip,120,45,13.0,58.7,-13.7,swap-rev,True,112.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+23,VA,cdp,core,chip,120,45,18.9,64.9,-19.9,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+24,VA,cdp,hemisphere,chip,120,195,14.2,77.1,117.9,r+100,True,235.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+25,M7C,cdp,hemisphere,chip,120,195,14.0,50.8,144.2,r+140,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+26,VB,cdp,hemisphere,chip,120,195,14.2,65.1,129.9,r+120,True,242.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+27,M9,cdp,hemisphere,chip,120,195,12.3,61.4,133.6,r+120,True,140.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+28,VB,cdp,core,chip,40,25,13.7,72.5,-47.5,swap-rev,True,240.6,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+29,M7C,cdp,core,chip,40,25,14.6,62.1,-37.1,swap-rev,False,,pu mu,fog,,lost,False,False,fog,DIV,0
+30,VA,cdp,core,chip,40,25,18.7,88.9,-63.9,swap-rev,False,,pd md pu mu,"fog,ice",,lost,False,False,fog,IMG<A:smoke>,0
+31,M9,cdp,core,chip,40,25,20.3,106.1,-81.1,swap-rev,True,264.7,pd md,ice,,lost,False,False,fog,IMG<A:smoke>,0
+32,VB,cdp,core,chip,120,205,19.2,70.5,134.5,r+120,True,261.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+33,VA,cdp,core,chip,120,205,12.6,65.2,139.8,r+120,True,244.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+34,M9,cdp,core,chip,120,205,27.7,119.8,85.2,r+080,True,97.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+35,M7C,cdp,core,chip,120,205,40.7,164.4,41.4,r+040,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+36,M7C,cdp,core,chip,120,285,13.1,69.4,215.6,r+200,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+37,VA,cdp,core,chip,120,285,19.6,82.7,202.3,r+200,True,223.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+38,M9,cdp,core,chip,120,285,11.8,66.9,218.1,r+200,True,224.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+39,VB,cdp,core,chip,120,285,19.0,70.7,214.3,r+200,True,244.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+40,VA,cdp,core,chip,40,115,11.9,51.7,63.3,r+060,True,109.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+41,VB,cdp,core,chip,40,115,12.2,50.8,64.2,r+060,True,106.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+42,M7C,cdp,core,chip,40,115,12.1,51.1,63.9,r+060,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+43,M9,cdp,core,chip,40,115,12.5,60.7,54.3,r+040,True,58.9,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+44,VB,cdp,core,chip,40,65,13.1,51.5,15.2,r+000,True,56.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+45,M9,cdp,core,chip,40,65,15.3,71.1,-6.1,swap-rev,True,41.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+46,VA,cdp,core,chip,40,65,11.6,54.2,10.8,r+000,True,55.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+47,M7C,cdp,core,chip,40,65,12.0,47.0,18.0,r+000,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+48,VB,cdp,core,chip,40,345,12.7,62.4,283.8,r+275,True,215.5,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+49,M7C,cdp,core,chip,40,345,14.2,59.4,285.6,r+275,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+50,VA,cdp,core,chip,40,345,19.2,74.7,270.3,r+250,True,253.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+51,M9,cdp,core,chip,40,345,14.4,60.4,284.6,r+275,True,229.1,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+52,M9,cdp,core,chip,40,135,19.0,88.5,46.5,r+040,True,51.5,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+53,M7C,cdp,core,chip,40,135,18.8,70.7,64.3,r+060,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+54,VB,cdp,core,chip,40,135,16.2,62.9,72.1,r+060,True,114.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+55,VA,cdp,core,chip,40,135,13.1,58.5,76.5,r+060,True,122.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+56,M9,cdp,hemisphere,chip,120,105,11.8,70.7,34.3,r+020,True,37.1,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+57,VB,cdp,hemisphere,chip,120,105,13.2,55.3,49.7,r+040,True,171.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+58,M7C,cdp,hemisphere,chip,120,105,13.1,58.8,46.2,r+040,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+59,VA,cdp,hemisphere,chip,120,105,11.8,53.4,51.6,r+040,True,176.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+60,VA,cdp,core,chip,40,55,10.3,53.1,1.9,r+000,True,45.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+61,M7C,cdp,core,chip,40,55,13.6,54.4,0.6,r+000,False,,pu mu,fog,,lost,False,False,fog,DIV,0
+62,VB,cdp,core,chip,40,55,10.6,54.4,0.6,r+000,True,45.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+63,M9,cdp,core,chip,40,55,12.1,58.4,-3.4,swap-rev,True,9.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+64,M9,cdp,core,chip,120,175,16.8,77.7,97.3,r+080,True,104.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+65,VB,cdp,core,chip,120,175,12.8,69.2,107.3,r+100,True,234.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+66,M7C,cdp,core,chip,120,175,11.8,50.5,124.6,r+120,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+67,VA,cdp,core,chip,120,175,12.0,56.5,118.5,r+100,True,220.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+68,VB,cdp,hemisphere,chip,120,235,12.1,71.5,163.5,r+160,True,224.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+69,M7C,cdp,hemisphere,chip,120,235,15.5,65.3,169.7,r+160,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+70,M9,cdp,hemisphere,chip,120,235,11.8,55.6,179.4,r+160,True,185.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+71,VA,cdp,hemisphere,chip,120,235,11.9,70.1,164.9,r+160,True,238.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+72,VA,cdp,core,chip,40,95,12.2,57.1,37.9,r+020,True,83.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+73,M7C,cdp,core,chip,40,95,11.3,45.2,49.8,r+040,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+74,VB,cdp,core,chip,40,95,13.4,64.5,30.5,r+020,True,76.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+75,M9,cdp,core,chip,40,95,11.6,54.6,40.4,r+040,True,44.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+76,VA,cdp,hemisphere,chip,120,125,11.6,59.8,65.2,r+060,True,191.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+77,M9,cdp,hemisphere,chip,120,125,12.6,62.0,63.0,r+060,True,67.9,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+78,VB,cdp,hemisphere,chip,120,125,13.3,64.9,60.1,r+060,True,182.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+79,M7C,cdp,hemisphere,chip,120,125,11.2,60.8,64.2,r+060,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+80,M9,cdp,core,chip,120,35,10.1,54.2,-19.2,swap-rev,True,113.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+81,VA,cdp,core,chip,120,35,12.1,55.8,-20.8,swap-rev,True,106.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+82,M7C,cdp,core,chip,120,35,12.7,63.6,-28.6,swap-rev,False,,pu mu,fog,,lost,False,False,fog,DIV,0
+83,VB,cdp,core,chip,120,35,11.0,52.7,-17.7,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+84,M9,cdp,hemisphere,chip,120,205,11.4,69.0,136.0,r+120,True,139.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+85,VB,cdp,hemisphere,chip,120,205,12.8,52.4,152.6,r+140,True,219.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+86,M7C,cdp,hemisphere,chip,120,205,10.8,50.4,154.6,r+140,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+87,VA,cdp,hemisphere,chip,120,205,11.4,53.4,151.6,r+140,True,236.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+88,VA,cdp,hemisphere,chip,120,175,12.4,58.1,116.9,r+100,True,221.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+89,M9,cdp,hemisphere,chip,120,175,11.8,58.4,116.7,r+100,True,121.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+90,M7C,cdp,hemisphere,chip,120,175,10.8,66.5,108.5,r+100,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+91,VB,cdp,hemisphere,chip,120,175,11.2,65.7,109.4,r+100,True,231.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+92,M9,cdp,core,chip,40,195,12.8,52.2,142.8,r+140,True,146.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+93,VA,cdp,core,chip,40,195,11.1,51.1,143.9,r+140,True,188.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+94,M7C,cdp,core,chip,40,195,15.1,63.6,131.4,r+120,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+95,VB,cdp,core,chip,40,195,11.6,60.6,134.4,r+120,True,176.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+96,VB,cdp,core,chip,40,185,16.0,60.4,124.6,r+120,True,166.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+97,M7C,cdp,core,chip,40,185,12.2,45.9,139.1,r+120,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+98,VA,cdp,core,chip,40,185,10.1,65.5,119.5,r+100,True,163.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+99,M9,cdp,core,chip,40,185,14.2,62.9,122.1,r+120,True,127.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+100,M7C,cdp,hemisphere,chip,120,145,11.5,49.0,96.0,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+101,M9,cdp,hemisphere,chip,120,145,11.6,60.8,84.2,r+080,True,87.8,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+102,VB,cdp,hemisphere,chip,120,145,12.6,77.9,67.1,r+060,True,188.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+103,VA,cdp,hemisphere,chip,120,145,26.7,101.1,43.9,r+040,True,179.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+104,M9,cdp,core,chip,40,255,13.5,62.5,192.5,r+180,True,195.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+105,M7C,cdp,core,chip,40,255,10.9,64.6,190.4,r+180,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+106,VB,cdp,core,chip,40,255,12.7,61.6,193.4,r+180,True,235.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+107,VA,cdp,core,chip,40,255,12.9,60.0,195.0,r+180,True,219.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+108,VB,cdp,core,chip,40,165,11.9,50.9,114.9,r+100,True,156.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+109,M9,cdp,core,chip,40,165,11.5,66.8,98.2,r+080,True,102.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+110,VA,cdp,core,chip,40,165,9.9,54.4,110.6,r+100,True,155.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+111,M7C,cdp,core,chip,40,165,12.4,60.5,104.6,r+100,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+112,VA,cdp,core,chip,120,165,13.3,51.8,113.2,r+100,True,214.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+113,M7C,cdp,core,chip,120,165,10.6,49.3,116.5,r+100,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+114,VB,cdp,core,chip,120,165,14.6,72.0,93.3,r+080,True,215.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+115,M9,cdp,core,chip,120,165,18.9,91.2,73.8,r+060,True,77.1,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+116,M7C,cdp,core,chip,120,345,17.1,78.8,266.2,r+250,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+117,VB,cdp,core,chip,120,345,13.2,63.6,282.1,r+275,True,243.1,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+118,M9,cdp,core,chip,120,345,13.5,75.0,271.0,r+250,True,255.5,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+119,VA,cdp,core,chip,120,345,14.4,70.5,274.5,r+250,True,240.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+120,VB,cdp,core,chip,120,185,20.3,101.7,86.9,r+080,True,209.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+121,M9,cdp,core,chip,120,185,10.0,49.5,135.5,r+120,True,137.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+122,VA,cdp,core,chip,120,185,15.9,62.7,122.3,r+120,True,235.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+123,M7C,cdp,core,chip,120,185,14.6,58.0,127.0,r+120,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+124,M9,cdp,core,chip,40,155,13.7,70.5,84.5,r+080,True,88.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+125,VA,cdp,core,chip,40,155,17.3,80.1,74.9,r+060,True,121.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+126,M7C,cdp,core,chip,40,155,12.7,66.5,88.5,r+080,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+127,VB,cdp,core,chip,40,155,13.5,67.7,87.3,r+080,True,132.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+128,M7C,cdp,core,chip,120,375,18.4,71.9,303.1,r+300+,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+129,VA,cdp,core,chip,120,375,25.2,118.0,257.0,r+250,True,265.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+130,VB,cdp,core,chip,120,375,20.2,93.7,281.3,r+275,True,251.1,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+131,M9,cdp,core,chip,120,375,12.3,61.1,313.9,r+300+,True,231.8,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+132,VA,cdp,core,chip,120,255,13.5,65.9,189.1,r+180,True,223.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+133,VB,cdp,core,chip,120,255,9.1,55.0,200.1,r+200,True,228.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+134,M9,cdp,core,chip,120,255,26.3,79.5,175.5,r+160,True,184.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+135,M7C,cdp,core,chip,120,255,11.8,53.4,201.6,r+200,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+136,VA,cdp,core,chip,40,235,18.6,79.3,158.0,r+140,True,204.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+137,M9,cdp,core,chip,40,235,13.0,74.8,160.2,r+160,True,170.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+138,M7C,cdp,core,chip,40,235,12.2,84.1,150.9,r+140,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+139,VB,cdp,core,chip,40,235,23.9,93.9,141.1,r+140,True,185.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+140,VB,cdp,hemisphere,chip,120,85,19.9,85.6,-0.6,swap-rev,True,126.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+141,M9,cdp,hemisphere,chip,120,85,11.5,58.7,26.3,r+020,True,32.1,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+142,VA,cdp,hemisphere,chip,120,85,14.0,66.3,18.7,r+000,True,142.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+143,M7C,cdp,hemisphere,chip,120,85,13.7,109.1,-24.1,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+144,M9,cdp,core,chip,40,5,33.4,107.8,-102.8,pre-swap,True,223.2,pd md pu mu c,ice,,lost,False,False,fog,IMG<A:smoke>,0
+145,VA,cdp,core,chip,40,5,11.8,54.7,-49.7,pre-swap,False,,pd md,ice,,lost,False,False,fog,IMG<A:smoke>,0
+146,VB,cdp,core,chip,40,5,41.6,131.1,-126.1,pre-swap,True,267.5,pd md pu mu c,ice,,lost,False,False,fog,IMG<A:smoke>,0
+147,M7C,cdp,core,chip,40,5,10.2,61.7,-56.7,pre-swap,False,,pd md,ice,,lost,False,False,fog,DIV,0
+148,VA,cdp,core,chip,40,105,11.9,53.3,51.7,r+040,True,103.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+149,M7C,cdp,core,chip,40,105,15.3,53.7,52.3,r+040,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+150,VB,cdp,core,chip,40,105,10.8,64.0,41.0,r+040,True,84.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+151,M9,cdp,core,chip,40,105,12.1,67.5,40.3,r+040,True,48.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+152,VA,cdp,core,chip,40,145,11.2,62.4,82.6,r+080,True,131,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+153,VB,cdp,core,chip,40,145,11.3,57.1,88.0,r+080,True,129.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+154,M9,cdp,core,chip,40,145,12.2,53.7,91.3,r+080,True,95.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+155,M7C,cdp,core,chip,40,145,14.1,69.9,75.7,r+060,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+156,M7C,cdp,core,chip,120,115,12.8,47.8,67.2,r+060,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+157,M9,cdp,core,chip,120,115,14.9,80.8,34.2,r+020,True,42.6,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+158,VB,cdp,core,chip,120,115,18.9,99.4,15.7,r+000,True,138.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+159,VA,cdp,core,chip,120,115,13.3,56.3,58.7,r+040,True,183.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+160,VA,cdp,core,chip,40,125,16.2,63.0,62.1,r+060,True,111.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+161,M7C,cdp,core,chip,40,125,17.3,73.3,51.7,r+040,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+162,VB,cdp,core,chip,40,125,12.7,66.8,58.8,r+040,True,107.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+163,M9,cdp,core,chip,40,125,11.8,61.2,63.8,r+060,True,67.7,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+164,VB,cdp,core,chip,40,315,12.5,71.5,243.5,r+225,True,241.8,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+165,VA,cdp,core,chip,40,315,11.4,68.3,246.7,r+225,True,228.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+166,M9,cdp,core,chip,40,315,11.0,52.6,262.4,r+250,True,243.6,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+167,M7C,cdp,core,chip,40,315,12.6,59.8,255.2,r+250,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+168,M7C,cdp,core,chip,120,55,13.8,53.8,1.3,r+000,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+169,VB,cdp,core,chip,120,55,12.1,52.1,2.9,r+000,True,128.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+170,VA,cdp,core,chip,120,55,12.5,68.8,-11.7,swap-rev,True,114.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+171,M9,cdp,core,chip,120,55,14.7,79.9,-24.9,swap-rev,False,,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+172,M9,cdp,core,chip,40,85,12.2,60.0,25.0,r+020,True,32.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+173,VB,cdp,core,chip,40,85,11.5,58.9,26.2,r+020,True,68.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+174,VA,cdp,core,chip,40,85,16.1,65.9,19.1,r+000,True,64.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+175,M7C,cdp,core,chip,40,85,11.9,44.4,40.6,r+040,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+176,M7C,cdp,core,chip,120,315,16.4,59.5,255.5,r+250,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+177,M9,cdp,core,chip,120,315,10.7,65.7,249.3,r+225,True,226.6,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+178,VA,cdp,core,chip,120,315,11.0,66.0,249.0,r+225,True,233.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+179,VB,cdp,core,chip,120,315,11.6,66.9,248.1,r+225,True,244.2,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+180,M7C,cdp,core,chip,40,45,12.6,62.1,-17.1,swap-rev,False,,pu mu,fog,,lost,False,False,fog,DIV,0
+181,M9,cdp,core,chip,40,45,12.4,61.2,-16.0,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+182,VB,cdp,core,chip,40,45,12.2,57.8,-12.8,swap-rev,True,31.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+183,VA,cdp,core,chip,40,45,11.2,57.2,-12.2,swap-rev,True,33.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+184,M7C,cdp,core,chip,40,205,11.7,55.3,149.7,r+140,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+185,VB,cdp,core,chip,40,205,11.6,53.6,151.4,r+140,True,193.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+186,VA,cdp,core,chip,40,205,11.5,54.4,150.6,r+140,True,199.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+187,M9,cdp,core,chip,40,205,14.7,67.3,138.2,r+120,True,143,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+188,M9,cdp,hemisphere,chip,120,165,14.4,58.2,106.8,r+100,True,110.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+189,VA,cdp,hemisphere,chip,120,165,10.8,57.1,107.9,r+100,True,233.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+190,VB,cdp,hemisphere,chip,120,165,11.7,59.1,105.9,r+100,True,227.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+191,M7C,cdp,hemisphere,chip,120,165,11.6,52.8,113.2,r+100,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+192,M9,cdp,hemisphere,chip,120,345,11.3,61.0,285.0,r+275,True,221.0,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+193,VB,cdp,hemisphere,chip,120,345,49.3,139.3,205.7,r+200,True,267.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+194,VA,cdp,hemisphere,chip,120,345,26.4,133.5,211.5,r+200,True,293.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+195,M7C,cdp,hemisphere,chip,120,345,24.8,103.9,241.1,r+225,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+196,M7C,cdp,core,chip,120,95,45.5,178.5,-83.5,swap-rev,False,,pu mu,fog,,lost,False,False,fog,DIV,0
+197,M9,cdp,core,chip,120,95,29.3,133.0,-38.0,swap-rev,True,87.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+198,VB,cdp,core,chip,120,95,27.7,159.0,-64.0,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+199,VA,cdp,core,chip,120,95,19.4,162.5,-67.5,swap-rev,False,,pd md pu mu c,fog,,lost,False,False,fog,IMG<A:smoke>,0
+200,VA,cdp,hemisphere,chip,120,115,30.6,121.7,-6.7,swap-rev,True,122.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+201,M9,cdp,hemisphere,chip,120,115,32.7,129.4,-14.4,swap-rev,True,112.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+202,M7C,cdp,hemisphere,chip,120,115,39.8,113.0,2.0,r+000,False,,pu mu,fog,,lost,False,False,fog,H1,0
+203,VB,cdp,hemisphere,chip,120,115,30.5,164.5,-49.5,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+204,M9,cdp,core,chip,120,145,38.7,132.6,16.7,r+000,True,27.2,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+205,VB,cdp,core,chip,120,145,29.5,140.7,4.3,r+000,True,129.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+206,M7C,cdp,core,chip,120,145,17.6,98.0,47.0,r+040,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+207,VA,cdp,core,chip,120,145,23.6,107.3,37.7,r+020,True,168.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+208,VA,cdp,hemisphere,chip,120,25,24.8,121.9,-93.7,swap-rev,True,300.5,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+209,M9,cdp,hemisphere,chip,120,25,34.7,133.1,-107.9,pre-swap,True,246.1,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+210,M7C,cdp,hemisphere,chip,120,25,23.2,109.0,-84.0,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+211,VB,cdp,hemisphere,chip,120,25,20.4,105.2,-79.7,swap-rev,True,274.2,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+212,VB,cdp,hemisphere,chip,120,55,25.9,112.9,-57.9,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+213,M9,cdp,hemisphere,chip,120,55,32.7,123.0,-64.8,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+214,VA,cdp,hemisphere,chip,120,55,23.4,118.3,-62.8,swap-rev,True,298.0,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+0,VA,x11,hemisphere,chip,120,105,14.6,54.2,50.8,r+040,True,175.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+1,M7C,x11,hemisphere,chip,120,105,13.7,67.0,38.0,r+020,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+2,VB,x11,hemisphere,chip,120,105,13.6,59.4,45.6,r+040,True,168.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+3,M9,x11,hemisphere,chip,120,105,15.9,58.6,46.4,r+040,True,50.5,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+4,M9,x11,core,chip,40,165,11.0,58.8,106.2,r+100,True,110.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+5,VA,x11,core,chip,40,165,14.7,61.9,103.1,r+100,True,147.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+6,M7C,x11,core,chip,40,165,14.1,70.6,94.4,r+080,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+7,VB,x11,core,chip,40,165,16.0,61.9,103.1,r+100,True,147.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+8,M9,x11,hemisphere,chip,120,35,12.5,114.1,-79.1,swap-rev,True,254.5,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+9,VA,x11,hemisphere,chip,120,35,17.2,136.3,-100.5,swap-rev,True,245.3,pd md,haze,,lost,False,False,fog,IMG<A:smoke>,0
+10,M7C,x11,hemisphere,chip,120,35,14.9,62.6,-27.6,swap-rev,False,,pd md pu mu,"fog,haze",,lost,False,False,fog,H1,0
+11,VB,x11,hemisphere,chip,120,35,16.3,74.2,-39.2,swap-rev,True,261.2,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+12,VA,x11,core,chip,40,155,17.9,66.6,88.5,r+080,True,134.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+13,M7C,x11,core,chip,40,155,11.8,58.5,96.5,r+080,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+14,VB,x11,core,chip,40,155,11.9,57.5,97.5,r+080,True,140.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+15,M9,x11,core,chip,40,155,13.7,70.3,84.7,r+080,True,88.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+16,VA,x11,hemisphere,chip,120,25,16.8,74.5,-49.5,swap-rev,True,235.5,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+17,M9,x11,hemisphere,chip,120,25,14.6,65.0,-40.0,swap-rev,True,222.5,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+18,M7C,x11,hemisphere,chip,120,25,13.7,56.8,-30.6,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+19,VB,x11,hemisphere,chip,120,25,17.3,70.5,-44.8,swap-rev,True,250.3,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+20,M9,x11,hemisphere,chip,120,145,16.0,58.5,86.5,r+080,True,94.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+21,VB,x11,hemisphere,chip,120,145,14.1,58.0,87.0,r+080,True,208.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+22,VA,x11,hemisphere,chip,120,145,18.2,89.2,55.8,r+040,True,193.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+23,M7C,x11,hemisphere,chip,120,145,13.5,53.9,91.1,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+24,VB,x11,core,chip,40,115,23.7,94.9,20.1,r+020,True,236.1,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+25,M7C,x11,core,chip,40,115,20.2,91.8,23.2,r+020,False,,pu mu,fog,,lost,False,False,fog,DIV,0
+26,VA,x11,core,chip,40,115,13.8,80.6,34.4,r+020,True,240.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+27,M9,x11,core,chip,40,115,30.4,102.7,12.3,r+000,True,235.8,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+28,M9,x11,hemisphere,chip,120,115,19.6,65.1,49.9,r+040,True,53.3,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+29,VB,x11,hemisphere,chip,120,115,13.9,63.2,51.8,r+040,True,173.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+30,VA,x11,hemisphere,chip,120,115,12.6,61.4,53.6,r+040,True,178.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+31,M7C,x11,hemisphere,chip,120,115,17.9,74.3,40.7,r+040,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+32,VA,x11,core,chip,40,95,18.3,136.6,-41.6,swap-rev,True,275.5,,,,lost,False,False,fog,IMG<A:smoke>,0
+33,VB,x11,core,chip,40,95,19.7,71.4,23.6,r+020,True,217.8,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+34,M7C,x11,core,chip,40,95,16.9,66.6,28.4,r+020,False,,pu mu,fog,,lost,False,False,fog,DIV,0
+35,M9,x11,core,chip,40,95,16.0,69.5,25.6,r+020,True,240.3,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+36,VA,x11,core,chip,40,265,17.4,65.7,199.3,r+180,True,220.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+37,VB,x11,core,chip,40,265,17.8,79.8,185.2,r+180,True,228.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+38,M7C,x11,core,chip,40,265,14.3,52.1,212.9,r+200,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+39,M9,x11,core,chip,40,265,11.2,56.6,208.4,r+200,True,211.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+40,VA,x11,hemisphere,chip,120,65,14.1,60.3,4.7,r+000,True,229.8,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+41,M9,x11,hemisphere,chip,120,65,15.3,72.1,-7.1,swap-rev,True,246.5,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+42,VB,x11,hemisphere,chip,120,65,11.3,58.0,7.0,r+000,True,242.7,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+43,M7C,x11,hemisphere,chip,120,65,14.5,86.2,-21.2,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+44,VB,x11,hemisphere,chip,120,85,12.7,59.2,25.8,r+020,True,238.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+45,VA,x11,hemisphere,chip,120,85,11.2,49.1,35.9,r+020,True,163.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+46,M7C,x11,hemisphere,chip,120,85,16.3,64.9,20.1,r+020,False,,pu mu,fog,,lost,False,False,fog,H1,0
+47,M9,x11,hemisphere,chip,120,85,13.0,60.5,24.5,r+020,True,242.5,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+48,M9,x11,core,chip,40,75,15.8,72.0,3.0,r+000,True,231.7,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+49,VA,x11,core,chip,40,75,16.0,66.5,8.5,r+000,True,223.3,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+50,VB,x11,core,chip,40,75,17.0,68.1,6.9,r+000,True,241.5,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+51,M7C,x11,core,chip,40,75,13.8,73.6,1.4,r+000,False,,,,,lost,False,False,fog,DIV,0
+52,VA,x11,hemisphere,chip,120,45,18.1,123.5,-78.5,swap-rev,True,240.4,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+53,M7C,x11,hemisphere,chip,120,45,17.4,67.5,-22.5,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+54,VB,x11,hemisphere,chip,120,45,15.6,63.0,-18.0,swap-rev,True,226.6,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+55,M9,x11,hemisphere,chip,120,45,13.4,70.6,-25.6,swap-rev,True,239.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+56,VB,x11,core,chip,40,45,16.5,121.3,-76.3,swap-rev,True,267.3,pd md,ice,,lost,False,False,fog,IMG<A:smoke>,0
+57,VA,x11,core,chip,40,45,12.0,72.9,-27.9,swap-rev,True,245.3,,,,lost,False,False,fog,IMG<A:smoke>,0
+58,M9,x11,core,chip,40,45,13.2,65.5,-20.5,swap-rev,True,219.1,,,,lost,False,False,fog,IMG<A:smoke>,0
+59,M7C,x11,core,chip,40,45,14.4,52.0,-7.0,swap-rev,False,,,,,lost,False,False,fog,DIV,0
+60,VB,x11,hemisphere,chip,120,125,12.6,63.0,62.0,r+060,True,185.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+61,VA,x11,hemisphere,chip,120,125,14.5,69.7,55.4,r+040,True,181.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+62,M7C,x11,hemisphere,chip,120,125,14.1,47.5,77.5,r+060,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+63,M9,x11,hemisphere,chip,120,125,14.4,84.3,40.7,r+040,True,44.1,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+64,M9,x11,hemisphere,chip,120,405,24.8,78.8,326.2,r+300+,True,250.2,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+65,VB,x11,hemisphere,chip,120,405,11.3,55.8,349.2,r+300+,True,242.0,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+66,M7C,x11,hemisphere,chip,120,405,12.0,56.7,348.3,r+300+,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+67,VA,x11,hemisphere,chip,120,405,12.4,71.8,333.2,r+300+,True,244,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+68,M9,x11,core,chip,40,85,12.3,64.9,20.1,r+020,True,236.6,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+69,VA,x11,core,chip,40,85,15.5,71.0,14.0,r+000,True,250.4,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+70,M7C,x11,core,chip,40,85,17.4,71.5,14.2,r+000,False,,pu mu,fog,,lost,False,False,fog,DIV,0
+71,VB,x11,core,chip,40,85,14.3,71.7,13.3,r+000,True,227.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+72,M9,x11,core,chip,40,35,12.3,103.6,-68.6,swap-rev,True,235.5,pd md,ice,,lost,False,False,fog,IMG<A:smoke>,0
+73,M7C,x11,core,chip,40,35,14.0,58.4,-23.4,swap-rev,False,,,,,lost,False,False,fog,DIV,0
+74,VB,x11,core,chip,40,35,14.6,66.8,-31.8,swap-rev,True,239.9,,,,lost,False,False,fog,IMG<A:smoke>,0
+75,VA,x11,core,chip,40,35,13.2,62.0,-27.0,swap-rev,True,227.6,,,,lost,False,False,fog,IMG<A:smoke>,0
+76,VB,x11,hemisphere,chip,120,75,12.9,65.3,9.7,r+000,True,236.6,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+77,VA,x11,hemisphere,chip,120,75,30.6,97.3,-22.3,swap-rev,True,244.3,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+78,M7C,x11,hemisphere,chip,120,75,14.8,59.3,15.7,r+000,False,,pu mu,fog,,lost,False,False,fog,H1,0
+79,M9,x11,hemisphere,chip,120,75,14.0,64.6,10.4,r+000,True,220.9,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+80,M7C,x11,core,chip,40,65,16.2,66.4,-1.4,swap-rev,False,,pu mu,fog,,lost,False,False,fog,DIV,0
+81,VB,x11,core,chip,40,65,17.0,74.9,-9.9,swap-rev,True,246.6,,,,lost,False,False,fog,IMG<A:smoke>,0
+82,M9,x11,core,chip,40,65,13.9,66.0,-1.0,swap-rev,True,254.0,,,,lost,False,False,fog,IMG<A:smoke>,0
+83,VA,x11,core,chip,40,65,13.5,65.8,-0.8,swap-rev,True,238.0,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+84,M9,x11,core,chip,40,145,12.3,62.1,82.9,r+080,True,86.6,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+85,M7C,x11,core,chip,40,145,19.4,82.7,62.3,r+060,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+86,VA,x11,core,chip,40,145,18.2,74.8,70.4,r+060,True,116.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+87,VB,x11,core,chip,40,145,14.9,78.1,66.9,r+060,True,108.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+88,VA,x11,core,chip,40,55,12.7,58.6,-3.6,swap-rev,True,228.7,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+89,M9,x11,core,chip,40,55,12.3,55.7,-0.7,swap-rev,True,243.9,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+90,VB,x11,core,chip,40,55,10.7,57.6,-2.6,swap-rev,True,242.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+91,M7C,x11,core,chip,40,55,13.5,70.5,-15.5,swap-rev,False,,,,,lost,False,False,fog,DIV,0
+92,M9,x11,hemisphere,chip,120,135,12.8,51.1,83.9,r+080,True,87.8,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+93,VA,x11,hemisphere,chip,120,135,10.8,62.8,72.2,r+060,True,196.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+94,VB,x11,hemisphere,chip,120,135,33.4,89.6,45.4,r+040,True,171.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+95,M7C,x11,hemisphere,chip,120,135,13.8,48.9,86.1,r+080,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+96,M7C,x11,core,chip,40,105,10.2,52.6,52.4,r+040,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+97,VA,x11,core,chip,40,105,11.1,62.1,42.9,r+040,True,88.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+98,M9,x11,core,chip,40,105,15.0,59.0,46.0,r+040,True,49.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+99,VB,x11,core,chip,40,105,11.5,63.7,41.3,r+040,True,83.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+100,M7C,x11,hemisphere,chip,120,265,12.3,62.3,202.7,r+200,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+101,VB,x11,hemisphere,chip,120,265,11.3,57.0,208.0,r+200,True,242.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+102,M9,x11,hemisphere,chip,120,265,14.4,100.3,164.7,r+160,True,169.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+103,VA,x11,hemisphere,chip,120,265,12.9,57.0,208.0,r+200,True,236.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+104,M7C,x11,core,chip,40,135,14.0,89.6,45.5,r+040,False,,pu mu,fog,,lost,False,False,fog,DIV,0
+105,VB,x11,core,chip,40,135,12.5,58.6,76.4,r+060,True,117.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+106,VA,x11,core,chip,40,135,14.4,82.8,52.2,r+040,True,96.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+107,M9,x11,core,chip,40,135,22.8,103.6,31.4,r+020,True,251.9,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+108,VB,x11,core,chip,40,125,14.0,57.0,68.0,r+060,True,109.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+109,VA,x11,core,chip,40,125,16.9,76.0,49.0,r+040,True,96.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+110,M9,x11,core,chip,40,125,29.2,94.7,30.3,r+020,True,253.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+111,M7C,x11,core,chip,40,125,16.7,59.1,65.9,r+060,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+112,VA,x11,hemisphere,chip,120,155,10.3,57.8,97.2,r+080,True,223.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+113,M9,x11,hemisphere,chip,120,155,14.8,59.3,95.7,r+080,True,99.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+114,M7C,x11,hemisphere,chip,120,155,12.3,44.1,110.9,r+100,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+115,VB,x11,hemisphere,chip,120,155,17.2,68.6,86.4,r+080,True,208.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+116,M9,x11,hemisphere,chip,120,55,15.9,68.7,-13.7,swap-rev,True,221.9,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+117,VA,x11,hemisphere,chip,120,55,17.5,68.7,-13.6,swap-rev,True,243.9,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+118,VB,x11,hemisphere,chip,120,55,13.6,60.9,-5.9,swap-rev,True,232.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+119,M7C,x11,hemisphere,chip,120,55,12.5,60.3,-5.3,swap-rev,False,,pu mu,fog,,lost,False,False,fog,H1,0
+120,VA,x11,hemisphere,chip,120,95,15.1,66.6,28.4,r+020,True,232.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+121,M7C,x11,hemisphere,chip,120,95,11.3,52.2,42.8,r+040,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+122,VB,x11,hemisphere,chip,120,95,11.2,61.0,34.0,r+020,True,155.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+123,M9,x11,hemisphere,chip,120,95,15.1,64.7,31.4,r+020,True,38.2,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+124,M7C,x11,hemisphere,chip,120,165,12.8,50.5,114.5,r+100,False,,pd md pu mu c,fog,H1/fog,delivered,False,False,fog,H1,0
+125,VB,x11,hemisphere,chip,120,165,11.4,55.3,109.7,r+100,True,235.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+126,VA,x11,hemisphere,chip,120,165,11.0,74.1,90.9,r+080,True,216.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+127,M9,x11,hemisphere,chip,120,165,11.1,51.5,113.5,r+100,True,117.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+128,M9,x11,core,chip,40,25,11.2,112.1,-87.1,swap-rev,True,240.0,pd md,ice,,lost,False,False,fog,IMG<A:smoke>,0
+129,M7C,x11,core,chip,40,25,13.2,60.5,-30.9,swap-rev,False,,pd md,ice,,lost,False,False,fog,DIV,0
+130,VB,x11,core,chip,40,25,11.6,108.8,-83.8,swap-rev,True,241.6,pd md,ice,,lost,False,False,fog,IMG<A:smoke>,0
+131,VA,x11,core,chip,40,25,16.1,66.0,-41.0,swap-rev,True,234.2,pd md,ice,,lost,False,False,fog,IMG<A:smoke>,0
+132,VB,x11,core,chip,40,405,11.7,51.9,353.1,r+300+,True,243.3,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+133,VA,x11,core,chip,40,405,13.4,58.4,346.6,r+300+,True,216.4,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+134,M7C,x11,core,chip,40,405,13.5,57.1,347.9,r+300+,False,,pd md pu mu c,fog,DIV/fog,delivered,False,False,fog,DIV,0
+135,M9,x11,core,chip,40,405,11.5,72.1,332.9,r+300+,True,245.2,pd md pu mu c,fog,IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+0,M9,cdp,hemisphere,light,40,265,22.4,86.5,178.5,r+160,True,183.9,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+1,M7C,cdp,hemisphere,light,40,265,19.5,84.6,180.4,r+180,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+2,VA,cdp,hemisphere,light,40,265,17.6,76.1,188.9,r+180,True,234.5,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+3,VB,cdp,hemisphere,light,40,265,14.5,66.2,198.8,r+180,True,231.7,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+4,VB,cdp,hemisphere,summary,40,125,14.7,70.4,54.6,r+040,True,96.8,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+5,VA,cdp,hemisphere,summary,40,125,15.6,57.5,67.5,r+060,True,110.9,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+6,M9,cdp,hemisphere,summary,40,125,15.2,63.4,61.6,r+060,True,67.8,pd md,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+7,M7C,cdp,hemisphere,summary,40,125,13.4,59.9,65.1,r+060,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+8,M9,cdp,hemisphere,summary,40,95,14.2,58.6,36.4,r+020,True,41.9,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+9,VB,cdp,hemisphere,summary,40,95,14.6,60.8,34.2,r+020,True,76.9,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+10,VA,cdp,hemisphere,summary,40,95,14.6,72.1,24.2,r+020,True,67.5,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+11,M7C,cdp,hemisphere,summary,40,95,17.0,64.9,30.1,r+020,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+12,VB,cdp,hemisphere,light,40,55,13.0,60.5,-4.6,swap-rev,True,40.7,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+13,VA,cdp,hemisphere,light,40,55,19.8,71.0,-13.3,swap-rev,False,,pd md,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+14,M9,cdp,hemisphere,light,40,55,14.9,65.3,-10.3,swap-rev,True,35.9,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+15,M7C,cdp,hemisphere,light,40,55,12.6,63.2,-8.2,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG,0
+16,M7C,cdp,hemisphere,light,40,135,11.0,42.3,92.7,r+080,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+17,M9,cdp,hemisphere,light,40,135,13.1,52.3,82.7,r+080,True,86.5,pd md,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+18,VA,cdp,hemisphere,light,40,135,11.5,57.7,77.3,r+060,True,120.7,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+19,VB,cdp,hemisphere,light,40,135,15.0,60.9,74.2,r+060,True,116.0,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+20,M7C,cdp,hemisphere,summary,40,105,13.9,50.2,54.8,r+040,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+21,VB,cdp,hemisphere,summary,40,105,14.7,53.9,51.1,r+040,True,93.0,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+22,M9,cdp,hemisphere,summary,40,105,13.5,57.6,47.4,r+040,True,61.5,pd md,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+23,VA,cdp,hemisphere,summary,40,105,13.3,59.4,45.6,r+040,True,89.1,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+24,VB,cdp,hemisphere,light,40,115,13.7,55.8,59.2,r+040,True,101.2,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+25,M7C,cdp,hemisphere,light,40,115,11.0,54.2,60.8,r+060,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+26,M9,cdp,hemisphere,light,40,115,16.1,60.9,54.1,r+040,True,58.2,pd md,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+27,VA,cdp,hemisphere,light,40,115,13.4,70.2,44.8,r+040,True,90.1,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+28,M9,cdp,hemisphere,summary,40,325,16.5,72.7,252.3,r+250,True,225.5,pd md pu mu c,fog,SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+29,VA,cdp,hemisphere,summary,40,325,15.1,66.9,258.1,r+250,True,210.7,pd md pu mu c,fog,SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+30,VB,cdp,hemisphere,summary,40,325,16.0,77.0,248.0,r+225,True,227.4,pd md pu mu c,fog,SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+31,M7C,cdp,hemisphere,summary,40,325,12.8,71.7,253.4,r+250,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+32,VA,cdp,hemisphere,summary,40,145,28.7,144.6,8.3,r+000,True,61.4,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+33,M9,cdp,hemisphere,summary,40,145,28.9,117.1,27.9,r+020,True,47.4,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+34,M7C,cdp,hemisphere,summary,40,145,18.7,70.4,74.6,r+060,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+35,VB,cdp,hemisphere,summary,40,145,33.2,137.8,7.2,r+000,True,63.3,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+36,M9,cdp,hemisphere,light,40,85,20.6,96.6,-11.6,swap-rev,True,70.6,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+37,VA,cdp,hemisphere,light,40,85,27.4,85.0,0.7,r+000,True,64.2,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+38,M7C,cdp,hemisphere,light,40,85,34.4,110.0,-24.7,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG,0
+39,VB,cdp,hemisphere,light,40,85,25.2,129.2,-44.2,swap-rev,False,,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+40,M7C,cdp,hemisphere,summary,40,5,18.9,79.3,-72.4,pre-swap,False,,pd md,haze,,lost,False,False,fog,IMG,0
+41,M9,cdp,hemisphere,summary,40,5,27.1,118.0,-113.0,pre-swap,True,241.6,pd md,haze,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+42,VA,cdp,hemisphere,summary,40,5,27.1,104.1,-99.1,pre-swap,True,241.4,pd md,haze,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+43,VB,cdp,hemisphere,summary,40,5,34.6,114.9,-109.0,pre-swap,True,247.7,pd md pu mu c,haze,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+44,VA,cdp,hemisphere,light,40,145,23.7,114.7,30.3,r+020,True,77.7,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+45,VB,cdp,hemisphere,light,40,145,26.1,136.6,8.4,r+000,True,81.2,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+46,M7C,cdp,hemisphere,light,40,145,10.7,49.0,96.0,r+080,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+47,M9,cdp,hemisphere,light,40,145,13.0,57.4,87.6,r+080,True,91.1,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+48,M7C,cdp,hemisphere,summary,40,45,12.0,57.4,-12.4,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG,0
+49,VA,cdp,hemisphere,summary,40,45,12.3,57.7,-12.7,swap-rev,True,33.4,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+50,VB,cdp,hemisphere,summary,40,45,12.3,51.5,-6.3,swap-rev,True,37.9,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+51,M9,cdp,hemisphere,summary,40,45,12.6,50.5,-5.5,swap-rev,True,37.3,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+52,M9,cdp,hemisphere,light,40,405,13.2,54.7,350.4,r+300+,True,223.2,pd md pu mu c,fog,SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+53,VA,cdp,hemisphere,light,40,405,11.2,45.3,359.7,r+300+,True,234.3,pd md pu mu c,fog,SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+54,M7C,cdp,hemisphere,light,40,405,12.6,46.6,358.4,r+300+,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+55,VB,cdp,hemisphere,light,40,405,13.1,62.8,342.2,r+300+,True,233.0,pd md pu mu c,fog,SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+56,M9,cdp,hemisphere,light,40,125,11.3,49.0,76.0,r+060,True,81.6,pd md,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+57,VB,cdp,hemisphere,light,40,125,14.9,55.1,69.9,r+060,True,114.2,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+58,VA,cdp,hemisphere,light,40,125,12.8,54.5,71.2,r+060,True,114.6,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+59,M7C,cdp,hemisphere,light,40,125,13.7,60.0,65.1,r+060,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+60,VA,cdp,hemisphere,light,40,5,16.2,56.5,-51.5,pre-swap,True,220.8,pd md pu mu,"fog,haze",,lost,False,False,fog,SPAN<BUTTON:light>,0
+61,M7C,cdp,hemisphere,light,40,5,11.6,52.3,-47.3,pre-swap,False,,pd md,haze,,lost,False,False,fog,IMG,0
+62,M9,cdp,hemisphere,light,40,5,19.6,89.6,-82.6,pre-swap,True,239.3,pd md,haze,,lost,False,False,fog,SPAN<BUTTON:light>,0
+63,VB,cdp,hemisphere,light,40,5,15.2,59.4,-54.4,pre-swap,False,,pd md,haze,,lost,False,False,fog,SPAN<BUTTON:light>,0
+64,VB,cdp,hemisphere,summary,40,85,25.9,104.1,-19.1,swap-rev,True,31.1,pd md pu mu c,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+65,VA,cdp,hemisphere,summary,40,85,13.8,61.2,24.5,r+020,True,67.4,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+66,M7C,cdp,hemisphere,summary,40,85,13.4,58.0,27.0,r+020,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+67,M9,cdp,hemisphere,summary,40,85,12.6,60.8,24.2,r+020,True,27.1,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+68,VA,cdp,hemisphere,light,40,45,12.1,50.1,-4.7,swap-rev,True,41.1,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+69,M7C,cdp,hemisphere,light,40,45,12.1,51.1,-6.1,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG,0
+70,M9,cdp,hemisphere,light,40,45,12.4,58.3,-13.3,swap-rev,True,31.7,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+71,VB,cdp,hemisphere,light,40,45,13.3,57.4,-12.4,swap-rev,False,,pd md pu mu c,fog,FIGURE/fog,inert,False,False,fog,SPAN<BUTTON:light>,0
+72,M9,cdp,hemisphere,summary,40,185,11.8,50.6,134.4,r+120,True,137.9,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+73,VB,cdp,hemisphere,summary,40,185,10.6,47.7,137.3,r+120,True,179.4,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+74,M7C,cdp,hemisphere,summary,40,185,11.1,48.8,137.1,r+120,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+75,VA,cdp,hemisphere,summary,40,185,12.0,53.3,133.0,r+120,True,176.1,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+76,M7C,cdp,hemisphere,summary,40,35,13.6,53.6,-18.6,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG,0
+77,VA,cdp,hemisphere,summary,40,35,21.4,105.6,-70.6,swap-rev,False,,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+78,M9,cdp,hemisphere,summary,40,35,18.5,85.0,-50.0,swap-rev,True,218.5,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+79,VB,cdp,hemisphere,summary,40,35,15.0,69.0,-34.0,swap-rev,True,11.5,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+80,M7C,cdp,hemisphere,summary,40,225,12.7,48.1,176.9,r+160,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+81,VA,cdp,hemisphere,summary,40,225,12.9,62.5,162.5,r+160,True,206.0,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+82,M9,cdp,hemisphere,summary,40,225,14.1,57.8,167.2,r+160,True,170.1,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+83,VB,cdp,hemisphere,summary,40,225,14.1,60.6,164.4,r+160,True,206.3,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+84,M7C,cdp,hemisphere,summary,40,25,11.7,40.3,-15.3,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG,0
+85,VA,cdp,hemisphere,summary,40,25,11.5,44.3,-19.3,swap-rev,False,,pd md pu mu c,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+86,M9,cdp,hemisphere,summary,40,25,13.5,61.3,-36.3,swap-rev,True,230.7,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+87,VB,cdp,hemisphere,summary,40,25,13.9,68.6,-43.6,swap-rev,True,200.6,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+88,M9,cdp,hemisphere,light,40,35,14.6,96.2,-61.2,swap-rev,True,231.9,pu mu,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+89,VB,cdp,hemisphere,light,40,35,12.3,62.2,-27.2,swap-rev,False,,pd md pu mu c,fog,SECTION/fog,inert,False,False,fog,SPAN<BUTTON:light>,0
+90,VA,cdp,hemisphere,light,40,35,11.1,54.5,-19.5,swap-rev,False,,pu mu,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+91,M7C,cdp,hemisphere,light,40,35,13.7,55.5,-20.5,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG,0
+92,M7C,cdp,hemisphere,summary,40,265,11.8,42.6,222.4,r+200,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+93,M9,cdp,hemisphere,summary,40,265,13.6,69.0,196.0,r+180,True,200.0,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+94,VA,cdp,hemisphere,summary,40,265,12.5,63.3,201.7,r+200,True,231.1,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+95,VB,cdp,hemisphere,summary,40,265,11.3,56.6,208.4,r+200,True,220.4,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+96,VB,cdp,hemisphere,light,40,225,14.2,57.7,167.4,r+160,True,208.8,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+97,M7C,cdp,hemisphere,light,40,225,10.7,46.7,178.3,r+160,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+98,M9,cdp,hemisphere,light,40,225,15.5,75.3,149.7,r+140,True,154.1,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+99,VA,cdp,hemisphere,light,40,225,12.0,53.8,171.2,r+160,True,214.5,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+100,VB,cdp,hemisphere,light,40,185,13.5,59.7,125.3,r+120,True,167.6,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+101,M7C,cdp,hemisphere,light,40,185,12.1,43.7,141.4,r+140,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+102,M9,cdp,hemisphere,light,40,185,11.7,56.6,128.4,r+120,True,131.9,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+103,VA,cdp,hemisphere,light,40,185,12.2,66.7,118.3,r+100,True,163.7,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+104,M7C,cdp,hemisphere,summary,40,165,14.9,59.1,105.9,r+100,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+105,VB,cdp,hemisphere,summary,40,165,13.3,56.4,108.6,r+100,True,151.7,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+106,VA,cdp,hemisphere,summary,40,165,11.1,53.7,111.3,r+100,True,154.9,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+107,M9,cdp,hemisphere,summary,40,165,17.4,55.3,109.7,r+100,True,113.5,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+108,M9,cdp,hemisphere,summary,40,405,15.8,62.0,343.1,r+300+,True,221,pd md pu mu c,fog,SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+109,M7C,cdp,hemisphere,summary,40,405,12.0,55.7,349.3,r+300+,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+110,VB,cdp,hemisphere,summary,40,405,12.3,59.8,345.3,r+300+,True,221.1,pd md pu mu c,fog,SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+111,VA,cdp,hemisphere,summary,40,405,12.9,55.7,349.3,r+300+,True,205.2,pd md pu mu c,fog,SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+112,M7C,cdp,hemisphere,summary,40,155,13.2,65.3,89.7,r+080,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+113,VB,cdp,hemisphere,summary,40,155,13.8,59.1,95.9,r+080,True,138.2,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+114,M9,cdp,hemisphere,summary,40,155,14.5,59.8,95.3,r+080,True,99.7,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+115,VA,cdp,hemisphere,summary,40,155,12.3,52.5,102.5,r+100,True,145.3,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+116,VB,cdp,hemisphere,summary,40,65,12.5,58.5,6.5,r+000,True,50.1,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+117,M7C,cdp,hemisphere,summary,40,65,13.1,54.6,10.4,r+000,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+118,M9,cdp,hemisphere,summary,40,65,14.6,56.6,8.4,r+000,True,16.7,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+119,VA,cdp,hemisphere,summary,40,65,13.0,58.9,6.1,r+000,True,50.6,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+120,M7C,cdp,hemisphere,summary,40,135,12.4,55.6,79.4,r+060,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+121,M9,cdp,hemisphere,summary,40,135,11.8,62.5,72.5,r+060,True,76.7,pd md,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+122,VA,cdp,hemisphere,summary,40,135,13.0,67.4,67.6,r+060,True,111.0,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+123,VB,cdp,hemisphere,summary,40,135,20.5,86.2,48.8,r+040,True,91.2,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+124,M7C,cdp,hemisphere,light,40,65,14.0,49.8,15.2,r+000,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+125,VB,cdp,hemisphere,light,40,65,15.9,70.8,-5.8,swap-rev,True,41.2,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+126,M9,cdp,hemisphere,light,40,65,14.8,81.8,-16.8,swap-rev,True,31.7,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+127,VA,cdp,hemisphere,light,40,65,15.6,66.1,-0.4,swap-rev,True,47.9,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+128,M7C,cdp,hemisphere,light,40,165,11.5,47.1,117.9,r+100,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+129,M9,cdp,hemisphere,light,40,165,12.0,66.0,99.0,r+080,True,104.8,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+130,VA,cdp,hemisphere,light,40,165,11.8,52.3,112.7,r+100,True,155.6,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+131,VB,cdp,hemisphere,light,40,165,13.4,63.2,101.8,r+100,True,145,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+132,VA,cdp,hemisphere,summary,40,115,12.9,50.8,65.2,r+060,True,108.3,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+133,M9,cdp,hemisphere,summary,40,115,14.3,52.2,63.2,r+060,True,66.8,pd md,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+134,VB,cdp,hemisphere,summary,40,115,12.1,56.3,58.7,r+040,True,102.5,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+135,M7C,cdp,hemisphere,summary,40,115,11.9,75.4,39.6,r+020,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+136,M9,cdp,hemisphere,light,40,105,13.0,60.0,45.0,r+040,True,50.6,pd md,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+137,M7C,cdp,hemisphere,light,40,105,29.5,98.4,6.6,r+000,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+138,VA,cdp,hemisphere,light,40,105,40.3,162.4,-57.4,swap-rev,False,,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+139,VB,cdp,hemisphere,light,40,105,14.7,84.9,20.1,r+020,True,65.7,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+140,VA,cdp,hemisphere,summary,40,175,19.3,121.3,53.7,r+040,True,97.3,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+141,M7C,cdp,hemisphere,summary,40,175,16.3,69.3,105.7,r+100,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+142,M9,cdp,hemisphere,summary,40,175,16.6,98.7,76.3,r+060,True,90.1,pd md,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+143,VB,cdp,hemisphere,summary,40,175,12.0,53.5,121.5,r+120,True,165.8,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+144,VA,cdp,hemisphere,summary,40,55,13.3,74.6,-19.6,swap-rev,True,29.8,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+145,M7C,cdp,hemisphere,summary,40,55,10.6,47.0,8.0,r+000,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+146,VB,cdp,hemisphere,summary,40,55,12.4,60.5,-5.5,swap-rev,True,38.5,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+147,M9,cdp,hemisphere,summary,40,55,16.6,94.4,-39.4,swap-rev,True,234.4,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+148,M9,cdp,hemisphere,light,40,95,16.6,63.1,35.4,r+020,True,40.1,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+149,VA,cdp,hemisphere,light,40,95,26.9,162.8,-67.8,swap-rev,False,,pu mu,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+150,M7C,cdp,hemisphere,light,40,95,30.7,130.5,-35.5,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG,0
+151,VB,cdp,hemisphere,light,40,95,20.8,118.6,-23.6,swap-rev,True,71.9,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+152,M9,cdp,hemisphere,light,40,175,17.7,108.0,67.0,r+060,True,86.7,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+153,M7C,cdp,hemisphere,light,40,175,14.2,54.2,120.8,r+120,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+154,VB,cdp,hemisphere,light,40,175,19.7,85.3,89.7,r+080,True,132.7,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+155,VA,cdp,hemisphere,light,40,175,15.9,77.8,97.2,r+080,True,141.4,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+156,VB,cdp,hemisphere,light,40,75,13.4,65.2,9.8,r+000,True,51.7,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+157,M7C,cdp,hemisphere,light,40,75,11.9,62.8,13.9,r+000,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+158,VA,cdp,hemisphere,light,40,75,14.0,56.1,18.9,r+000,True,62.3,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+159,M9,cdp,hemisphere,light,40,75,12.9,73.5,1.5,r+000,True,11.2,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+160,VA,cdp,hemisphere,light,40,325,15.3,61.1,263.9,r+250,True,247.6,pd md pu mu c,fog,SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+161,VB,cdp,hemisphere,light,40,325,17.4,67.7,257.3,r+250,True,221.9,pd md pu mu c,fog,SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+162,M7C,cdp,hemisphere,light,40,325,16.4,134.2,190.8,r+180,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+163,M9,cdp,hemisphere,light,40,325,13.2,62.9,262.1,r+250,True,220.7,pd md pu mu c,fog,SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+164,VB,cdp,hemisphere,summary,40,75,14.6,63.1,11.9,r+000,True,53.7,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+165,VA,cdp,hemisphere,summary,40,75,13.1,60.9,14.1,r+000,True,58.7,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+166,M9,cdp,hemisphere,summary,40,75,17.7,70.6,4.4,r+000,True,11.9,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+167,M7C,cdp,hemisphere,summary,40,75,15.6,70.5,4.5,r+000,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+168,VB,cdp,hemisphere,light,40,155,24.8,109.7,45.3,r+040,True,90.0,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+169,VA,cdp,hemisphere,light,40,155,23.8,140.5,14.5,r+000,True,73.2,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+170,M7C,cdp,hemisphere,light,40,155,17.5,91.1,63.9,r+060,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+171,M9,cdp,hemisphere,light,40,155,18.3,77.7,77.4,r+060,True,88,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+172,M7C,cdp,hemisphere,light,40,25,48.4,170.8,-145.8,pre-swap,False,,pd md,haze,,lost,False,False,fog,IMG,0
+173,VB,cdp,hemisphere,light,40,25,15.3,95.0,-70.0,swap-rev,False,,pd md pu mu,"fog,haze",,lost,False,False,fog,SPAN<BUTTON:light>,0
+174,VA,cdp,hemisphere,light,40,25,26.6,157.9,-132.9,pre-swap,True,254.6,pd md pu mu c,haze,,lost,False,False,fog,SPAN<BUTTON:light>,0
+175,M9,cdp,hemisphere,light,40,25,16.6,100.7,-75.7,swap-rev,False,,pd md pu mu,"fog,haze",,lost,False,False,fog,SPAN<BUTTON:light>,0
+0,M7C,x11,hemisphere,light,40,35,44.5,85.1,-46.1,pre-swap,False,,pd md,haze,,lost,False,False,fog,IMG,0
+1,VA,x11,hemisphere,light,40,35,16.6,125.0,-90.0,swap-rev,True,240.7,pd md,haze,,lost,False,False,fog,SPAN<BUTTON:light>,0
+2,M9,x11,hemisphere,light,40,35,15.4,80.9,-45.9,swap-rev,True,239.6,pd md,haze,,lost,False,False,fog,SPAN<BUTTON:light>,0
+3,VB,x11,hemisphere,light,40,35,12.2,55.1,-17.1,swap-rev,True,236.5,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+4,VA,x11,hemisphere,summary,40,185,14.4,64.9,120.1,r+120,True,165.0,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+5,M7C,x11,hemisphere,summary,40,185,15.8,70.2,114.8,r+100,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+6,M9,x11,hemisphere,summary,40,185,15.3,66.8,118.2,r+100,True,122.6,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+7,VB,x11,hemisphere,summary,40,185,18.9,72.2,114.2,r+100,True,157.4,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+8,VA,x11,hemisphere,light,40,75,22.6,100.4,-25.4,swap-rev,True,259.6,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+9,M9,x11,hemisphere,light,40,75,26.4,96.3,-21.3,swap-rev,True,259.1,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+10,VB,x11,hemisphere,light,40,75,18.1,74.5,0.5,r+000,True,248.5,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+11,M7C,x11,hemisphere,light,40,75,37.0,103.2,-28.2,swap-rev,False,,,,,lost,False,False,fog,IMG,0
+12,VB,x11,hemisphere,summary,40,225,16.5,64.2,160.8,r+160,True,204.3,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+13,M7C,x11,hemisphere,summary,40,225,27.4,92.9,132.1,r+120,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+14,M9,x11,hemisphere,summary,40,225,19.7,88.8,136.2,r+120,True,140.4,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+15,VA,x11,hemisphere,summary,40,225,16.5,73.8,151.2,r+140,True,194.9,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+16,VA,x11,hemisphere,summary,40,145,18.5,78.3,66.9,r+060,True,111.0,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+17,M7C,x11,hemisphere,summary,40,145,12.5,60.5,84.5,r+080,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+18,M9,x11,hemisphere,summary,40,145,23.4,87.8,57.2,r+040,True,63.6,pd md,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+19,VB,x11,hemisphere,summary,40,145,22.2,89.7,55.3,r+040,True,96.8,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+20,VA,x11,hemisphere,summary,40,165,15.4,84.0,81.0,r+080,True,127.7,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+21,M9,x11,hemisphere,summary,40,165,62.1,172.4,-7.3,swap-rev,True,284.5,,,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+22,M7C,x11,hemisphere,summary,40,165,20.7,105.8,61.1,r+060,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+23,VB,x11,hemisphere,summary,40,165,54.4,238.9,-68.8,swap-rev,True,260.5,,,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+24,VA,x11,hemisphere,summary,40,155,12.9,85.4,69.6,r+060,True,115.4,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+25,VB,x11,hemisphere,summary,40,155,21.0,78.0,77.0,r+060,True,119.6,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+26,M9,x11,hemisphere,summary,40,155,16.9,101.7,53.3,r+040,True,57.6,pd md,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+27,M7C,x11,hemisphere,summary,40,155,41.7,136.3,18.7,r+000,False,,,,,lost,False,False,fog,IMG,0
+28,VA,x11,hemisphere,light,40,95,14.5,70.0,25.0,r+020,True,257.3,pu mu,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+29,VB,x11,hemisphere,light,40,95,17.3,82.9,12.1,r+000,True,261.6,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+30,M7C,x11,hemisphere,light,40,95,16.0,128.9,-33.9,swap-rev,False,,,,,lost,False,False,fog,IMG,0
+31,M9,x11,hemisphere,light,40,95,17.6,122.2,-27.0,swap-rev,True,268.3,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+32,M9,x11,hemisphere,light,40,25,20.5,66.4,-41.4,swap-rev,True,245.4,pd md,haze,,lost,False,False,fog,SPAN<BUTTON:light>,0
+33,M7C,x11,hemisphere,light,40,25,16.1,98.4,-73.4,swap-rev,False,,pd md,haze,,lost,False,False,fog,IMG,0
+34,VA,x11,hemisphere,light,40,25,27.1,130.2,-105.2,pre-swap,True,314.4,pd md pu mu c,haze,SPAN<BUTTON:light>/haze,delivered,False,True,fog,SPAN<BUTTON:light>,0
+35,VB,x11,hemisphere,light,40,25,20.7,155.6,-129.3,swap-rev,True,296.0,pd md pu mu c,haze,,lost,False,False,fog,SPAN<BUTTON:light>,0
+36,M7C,x11,hemisphere,light,40,265,21.7,80.5,184.5,r+180,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+37,VA,x11,hemisphere,light,40,265,23.2,103.2,161.8,r+160,True,210.2,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+38,VB,x11,hemisphere,light,40,265,19.8,83.6,181.4,r+180,True,223.8,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+39,M9,x11,hemisphere,light,40,265,39.8,132.8,132.2,r+120,True,139.9,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+40,M9,x11,hemisphere,summary,40,25,22.6,99.3,-74.2,swap-rev,True,259.6,pd md,haze,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+41,M7C,x11,hemisphere,summary,40,25,19.4,103.0,-78.0,swap-rev,False,,pd md,haze,,lost,False,False,fog,IMG,0
+42,VA,x11,hemisphere,summary,40,25,20.1,93.7,-68.7,swap-rev,True,239.7,pd md,haze,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+43,VB,x11,hemisphere,summary,40,25,14.7,157.4,-132.4,swap-rev,True,227.9,pd md,haze,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+44,VB,x11,hemisphere,summary,40,65,22.0,107.9,-42.0,swap-rev,True,228.8,,,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+45,M9,x11,hemisphere,summary,40,65,12.1,70.7,-5.7,swap-rev,True,209.4,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+46,VA,x11,hemisphere,summary,40,65,14.3,72.1,-7.1,swap-rev,True,228.2,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+47,M7C,x11,hemisphere,summary,40,65,18.7,79.6,-14.6,swap-rev,False,,,,,lost,False,False,fog,IMG,0
+48,VA,x11,hemisphere,light,40,65,14.7,66.7,-1.7,swap-rev,True,244.1,pu mu,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+49,M7C,x11,hemisphere,light,40,65,14.4,68.2,-3.2,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG,0
+50,VB,x11,hemisphere,light,40,65,19.2,87.0,-22.0,swap-rev,True,242.3,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+51,M9,x11,hemisphere,light,40,65,16.7,66.5,-1.5,swap-rev,True,238.4,pu mu,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+52,M7C,x11,hemisphere,summary,40,175,24.6,79.1,95.9,r+080,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+53,VB,x11,hemisphere,summary,40,175,12.6,59.0,116.0,r+100,True,160.7,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+54,M9,x11,hemisphere,summary,40,175,21.8,82.4,92.7,r+080,True,100.4,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+55,VA,x11,hemisphere,summary,40,175,19.0,80.3,94.7,r+080,True,138.0,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+56,M9,x11,hemisphere,summary,40,125,14.4,59.7,65.3,r+060,True,69.3,pd md,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+57,VB,x11,hemisphere,summary,40,125,13.8,66.7,58.3,r+040,True,100.4,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+58,VA,x11,hemisphere,summary,40,125,15.1,78.6,46.4,r+040,True,89.7,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+59,M7C,x11,hemisphere,summary,40,125,21.7,68.4,56.6,r+040,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+60,M7C,x11,hemisphere,summary,40,265,19.7,56.7,208.3,r+200,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+61,VB,x11,hemisphere,summary,40,265,16.4,62.7,202.3,r+200,True,213.4,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+62,M9,x11,hemisphere,summary,40,265,14.9,61.0,204.0,r+200,True,207.7,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+63,VA,x11,hemisphere,summary,40,265,15.3,63.0,202.0,r+200,True,215.0,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+64,M9,x11,hemisphere,summary,40,115,16.2,63.1,51.9,r+040,True,55.6,pd md,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+65,VB,x11,hemisphere,summary,40,115,16.2,61.8,53.2,r+040,True,95.5,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+66,VA,x11,hemisphere,summary,40,115,14.2,70.5,44.5,r+040,True,89.6,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+67,M7C,x11,hemisphere,summary,40,115,13.5,55.3,59.7,r+040,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+68,M7C,x11,hemisphere,light,40,145,13.3,54.4,90.7,r+080,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+69,M9,x11,hemisphere,light,40,145,15.8,67.6,77.4,r+060,True,85.5,pd md,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+70,VB,x11,hemisphere,light,40,145,12.0,57.1,87.9,r+080,True,131.4,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+71,VA,x11,hemisphere,light,40,145,14.1,83.8,61.3,r+060,True,103.7,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+72,M7C,x11,hemisphere,light,40,85,17.3,98.8,-13.8,swap-rev,False,,,,,lost,False,False,fog,IMG,0
+73,VA,x11,hemisphere,light,40,85,28.7,97.6,-12.6,swap-rev,True,226.0,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+74,M9,x11,hemisphere,light,40,85,18.8,72.2,12.8,r+000,True,235.6,pu mu,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+75,VB,x11,hemisphere,light,40,85,21.8,65.2,19.9,r+000,True,234.1,pu mu,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+76,VB,x11,hemisphere,light,40,125,15.4,60.2,64.8,r+060,True,110.4,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+77,M9,x11,hemisphere,light,40,125,22.9,91.1,33.9,r+020,True,38.3,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+78,VA,x11,hemisphere,light,40,125,16.7,67.5,57.5,r+040,True,105.0,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+79,M7C,x11,hemisphere,light,40,125,13.9,55.4,69.6,r+060,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+80,VA,x11,hemisphere,summary,40,55,14.1,61.5,-6.5,swap-rev,True,238.0,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+81,M9,x11,hemisphere,summary,40,55,17.1,79.7,-24.7,swap-rev,True,227.0,,,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+82,VB,x11,hemisphere,summary,40,55,26.8,178.3,-122.3,swap-rev,True,233.5,pd md pu mu c,haze,SUMMARY<SUMMARY>/haze,delivered,False,True,fog,SUMMARY<SUMMARY>,0
+83,M7C,x11,hemisphere,summary,40,55,11.5,67.8,-12.8,swap-rev,False,,,,,lost,False,False,fog,IMG,0
+84,M7C,x11,hemisphere,light,40,185,30.4,105.4,79.6,r+060,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+85,VA,x11,hemisphere,light,40,185,28.1,96.8,88.2,r+080,True,137.2,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+86,M9,x11,hemisphere,light,40,185,19.1,63.1,121.9,r+120,True,125.8,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+87,VB,x11,hemisphere,light,40,185,25.5,120.2,64.8,r+060,True,276.0,pu mu,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+88,M9,x11,hemisphere,summary,40,105,30.7,125.5,-20.5,swap-rev,True,220.1,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+89,VA,x11,hemisphere,summary,40,105,12.3,66.0,39.0,r+020,True,82.9,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+90,M7C,x11,hemisphere,summary,40,105,13.4,77.1,27.9,r+020,False,,pu mu,fog,,lost,False,False,fog,IMG,0
+91,VB,x11,hemisphere,summary,40,105,14.8,83.0,22.6,r+020,True,219.7,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+92,M7C,x11,hemisphere,light,40,45,17.2,75.1,-30.1,swap-rev,False,,,,,lost,False,False,fog,IMG,0
+93,VA,x11,hemisphere,light,40,45,15.8,69.9,-24.9,swap-rev,True,245.7,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+94,M9,x11,hemisphere,light,40,45,20.7,123.1,-78.1,swap-rev,True,237.0,pd md,haze,,lost,False,False,fog,SPAN<BUTTON:light>,0
+95,VB,x11,hemisphere,light,40,45,12.0,55.6,-10.6,swap-rev,True,224.1,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+96,VA,x11,hemisphere,light,40,155,11.6,58.2,96.8,r+080,True,139.6,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+97,M7C,x11,hemisphere,light,40,155,14.2,68.5,86.5,r+080,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+98,M9,x11,hemisphere,light,40,155,11.3,58.3,96.7,r+080,True,99.9,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+99,VB,x11,hemisphere,light,40,155,17.7,74.3,80.7,r+080,True,122.4,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+100,VA,x11,hemisphere,light,40,115,19.2,86.2,28.8,r+020,True,229.6,pu mu,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+101,M7C,x11,hemisphere,light,40,115,14.0,59.4,55.6,r+040,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+102,VB,x11,hemisphere,light,40,115,15.3,68.6,46.4,r+040,True,88.2,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+103,M9,x11,hemisphere,light,40,115,13.1,76.2,38.8,r+020,True,52.7,pd md,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+104,VB,x11,hemisphere,light,40,105,22.4,77.8,27.2,r+020,True,219.7,pu mu,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+105,M9,x11,hemisphere,light,40,105,14.7,121.9,-16.9,swap-rev,True,274.2,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+106,VA,x11,hemisphere,light,40,105,28.5,98.8,6.2,r+000,True,254.5,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+107,M7C,x11,hemisphere,light,40,105,30.1,217.5,-112.5,swap-rev,False,,,,,lost,False,False,fog,IMG,0
+108,M7C,x11,hemisphere,light,40,405,38.5,124.2,280.8,r+275,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+109,M9,x11,hemisphere,light,40,405,13.7,77.0,328.0,r+300+,True,250.4,pd md pu mu c,fog,SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+110,VA,x11,hemisphere,light,40,405,12.3,63.2,341.8,r+300+,True,221.2,pd md pu mu c,fog,SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+111,VB,x11,hemisphere,light,40,405,13.6,70.4,334.6,r+300+,True,239.0,pd md pu mu c,fog,SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+112,M7C,x11,hemisphere,light,40,325,15.8,63.9,261.1,r+250,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+113,M9,x11,hemisphere,light,40,325,16.1,67.3,257.7,r+250,True,228.4,pd md pu mu c,fog,SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+114,VA,x11,hemisphere,light,40,325,14.2,66.4,258.6,r+250,True,223.3,pd md pu mu c,fog,SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+115,VB,x11,hemisphere,light,40,325,13.0,56.1,268.9,r+250,True,247.5,pd md pu mu c,fog,SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+116,VA,x11,hemisphere,summary,40,45,25.5,129.1,-84.1,swap-rev,True,221.5,pd md,haze,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+117,M7C,x11,hemisphere,summary,40,45,16.0,73.9,-28.9,swap-rev,False,,,,,lost,False,False,fog,IMG,0
+118,M9,x11,hemisphere,summary,40,45,15.4,70.9,-25.9,swap-rev,True,234.3,,,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+119,VB,x11,hemisphere,summary,40,45,19.6,132.1,-87.1,swap-rev,True,222.9,pd md,haze,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+120,M9,x11,hemisphere,light,40,165,16.5,71.0,94.0,r+080,True,101.9,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+121,VA,x11,hemisphere,light,40,165,21.0,80.5,84.5,r+080,True,127.8,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+122,VB,x11,hemisphere,light,40,165,20.0,76.3,88.7,r+080,True,131.0,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+123,M7C,x11,hemisphere,light,40,165,23.3,86.5,78.5,r+060,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+124,M9,x11,hemisphere,summary,40,135,16.2,65.9,69.1,r+060,True,72.8,pd md,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+125,VB,x11,hemisphere,summary,40,135,23.9,73.4,61.6,r+060,True,106.8,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+126,VA,x11,hemisphere,summary,40,135,15.9,80.6,54.4,r+040,True,98.7,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+127,M7C,x11,hemisphere,summary,40,135,17.3,76.1,58.9,r+040,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+128,M7C,x11,hemisphere,light,40,175,16.8,64.8,110.2,r+100,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+129,M9,x11,hemisphere,light,40,175,15.8,86.0,89.0,r+080,True,94.3,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+130,VB,x11,hemisphere,light,40,175,23.1,107.7,67.3,r+060,True,109.0,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+131,VA,x11,hemisphere,light,40,175,15.0,83.9,91.1,r+080,True,136.2,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+132,M7C,x11,hemisphere,summary,40,5,21.9,115.6,-110.3,pre-swap,False,,pd md pu mu c,haze,SUMMARY<SUMMARY>/haze,delivered,False,True,fog,IMG,0
+133,VA,x11,hemisphere,summary,40,5,15.2,65.8,-60.8,pre-swap,True,221.1,pd md,haze,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+134,VB,x11,hemisphere,summary,40,5,19.1,132.1,-127.1,pre-swap,True,224.6,pd md pu mu c,haze,SUMMARY<SUMMARY>/haze,delivered,False,True,fog,SUMMARY<SUMMARY>,0
+135,M9,x11,hemisphere,summary,40,5,24.4,108.2,-103.2,pre-swap,True,242.7,pd md pu mu c,haze,SUMMARY<SUMMARY>/haze,delivered,False,True,fog,SUMMARY<SUMMARY>,0
+136,M7C,x11,hemisphere,light,40,5,25.7,119.0,-113.9,pre-swap,False,,pd md,haze,,lost,False,False,fog,IMG,0
+137,VB,x11,hemisphere,light,40,5,22.1,85.5,-80.5,pre-swap,True,214.8,pd md pu mu c,haze,,lost,False,False,fog,SPAN<BUTTON:light>,0
+138,M9,x11,hemisphere,light,40,5,18.6,73.3,-68.3,pre-swap,True,240.4,pd md,haze,,lost,False,False,fog,SPAN<BUTTON:light>,0
+139,VA,x11,hemisphere,light,40,5,19.5,75.2,-70.2,pre-swap,True,217.4,pd md,haze,,lost,False,False,fog,SPAN<BUTTON:light>,0
+140,M7C,x11,hemisphere,summary,40,325,34.0,116.5,208.5,r+200,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+141,M9,x11,hemisphere,summary,40,325,17.4,72.6,252.4,r+250,True,222.2,pd md pu mu c,fog,SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+142,VB,x11,hemisphere,summary,40,325,16.8,75.0,250.0,r+250,True,227.7,pd md pu mu c,fog,SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+143,VA,x11,hemisphere,summary,40,325,13.9,67.8,257.2,r+250,True,209.1,pd md pu mu c,fog,SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+144,M9,x11,hemisphere,light,40,135,16.9,87.0,48.0,r+040,True,53.2,pd md,fog,,lost,False,False,fog,SPAN<BUTTON:light>,0
+145,M7C,x11,hemisphere,light,40,135,23.7,81.7,53.3,r+040,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+146,VA,x11,hemisphere,light,40,135,13.4,57.9,77.2,r+060,True,120.0,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+147,VB,x11,hemisphere,light,40,135,14.2,84.1,50.9,r+040,True,92.5,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+148,M9,x11,hemisphere,summary,40,405,17.5,83.6,321.4,r+300+,True,232.1,pd md pu mu c,fog,SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+149,VA,x11,hemisphere,summary,40,405,13.7,60.2,344.8,r+300+,True,231.0,pd md pu mu c,fog,SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+150,M7C,x11,hemisphere,summary,40,405,11.9,73.2,331.8,r+300+,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+151,VB,x11,hemisphere,summary,40,405,14.1,77.2,327.8,r+300+,True,221.0,pd md pu mu c,fog,SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+152,M9,x11,hemisphere,light,40,225,13.3,57.9,167.1,r+160,True,171.9,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+153,VB,x11,hemisphere,light,40,225,16.6,69.9,155.1,r+140,True,196.8,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+154,M7C,x11,hemisphere,light,40,225,15.6,96.3,128.7,r+120,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+155,VA,x11,hemisphere,light,40,225,23.0,86.3,138.7,r+120,True,181.9,pd md pu mu c,fog,*SPAN<BUTTON:light>/fog,delivered,True,False,fog,SPAN<BUTTON:light>,0
+156,VA,x11,hemisphere,summary,40,85,19.3,99.3,-14.2,swap-rev,True,223.5,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+157,M7C,x11,hemisphere,summary,40,85,20.3,82.4,2.6,r+000,False,,pu mu,fog,,lost,False,False,fog,IMG,0
+158,VB,x11,hemisphere,summary,40,85,12.3,102.4,-17.4,swap-rev,True,225.6,,,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+159,M9,x11,hemisphere,summary,40,85,35.7,127.6,-42.6,swap-rev,True,223.7,,,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+160,M7C,x11,hemisphere,summary,40,35,20.0,86.5,-51.5,swap-rev,False,,pd md,haze,,lost,False,False,fog,IMG,0
+161,M9,x11,hemisphere,summary,40,35,23.0,77.9,-42.9,swap-rev,True,233.5,pd md,haze,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+162,VA,x11,hemisphere,summary,40,35,15.9,70.6,-35.6,swap-rev,True,227.0,,,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+163,VB,x11,hemisphere,summary,40,35,21.9,86.9,-51.9,swap-rev,True,237.4,pd md,haze,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+164,M7C,x11,hemisphere,light,40,55,24.6,116.2,-60.9,swap-rev,False,,,,,lost,False,False,fog,IMG,0
+165,M9,x11,hemisphere,light,40,55,16.3,76.8,-21.8,swap-rev,True,253.1,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+166,VB,x11,hemisphere,light,40,55,17.9,95.0,-40.0,swap-rev,True,229.7,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+167,VA,x11,hemisphere,light,40,55,14.4,65.3,-10.3,swap-rev,True,224.8,,,,lost,False,False,fog,SPAN<BUTTON:light>,0
+168,VB,x11,hemisphere,summary,40,75,17.5,69.9,5.1,r+000,True,225.2,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+169,M7C,x11,hemisphere,summary,40,75,18.5,87.3,-12.3,swap-rev,False,,,,,lost,False,False,fog,IMG,0
+170,M9,x11,hemisphere,summary,40,75,31.8,114.9,-39.9,swap-rev,True,228.6,,,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+171,VA,x11,hemisphere,summary,40,75,17.0,83.8,-8.8,swap-rev,True,229.9,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+172,VA,x11,hemisphere,summary,40,95,14.8,71.6,23.4,r+020,True,66.3,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+173,VB,x11,hemisphere,summary,40,95,18.4,94.4,1.4,r+000,True,233.6,pu mu,fog,,lost,False,False,fog,SUMMARY<SUMMARY>,0
+174,M7C,x11,hemisphere,summary,40,95,11.7,54.9,40.1,r+040,False,,pd md pu mu c,fog,IMG/fog,delivered,False,False,fog,IMG,0
+175,M9,x11,hemisphere,summary,40,95,14.7,65.4,29.6,r+020,True,34.7,pd md pu mu c,fog,*SUMMARY<SUMMARY>/fog,delivered,True,False,fog,SUMMARY<SUMMARY>,0
+0,VC2,cdp,hemisphere,chip,40,115,16.4,52.4,62.6,r+060,True,66.1,pd md,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+1,VB,cdp,hemisphere,chip,40,115,22.2,80.5,34.5,r+020,True,76.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+2,M9,cdp,hemisphere,chip,40,115,15.4,64.7,50.3,r+040,True,56.4,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+3,VD,cdp,hemisphere,chip,40,115,19.1,91.0,24.4,r+020,True,37.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+4,VB,cdp,hemisphere,chip,40,85,12.7,63.7,21.3,r+020,True,62.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+5,VC2,cdp,hemisphere,chip,40,85,12.2,51.8,33.2,r+020,True,41.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+6,VD,cdp,hemisphere,chip,40,85,11.4,62.2,22.8,r+020,True,30.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+7,M9,cdp,hemisphere,chip,40,85,11.1,54.9,30.1,r+020,True,36.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+8,VB,cdp,hemisphere,chip,40,155,15.3,68.6,86.8,r+080,True,132.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+9,VD,cdp,hemisphere,chip,40,155,17.6,77.9,77.1,r+060,True,86.1,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+10,VC2,cdp,hemisphere,chip,40,155,14.2,66.2,88.8,r+080,True,95.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+11,M9,cdp,hemisphere,chip,40,155,15.0,55.1,99.9,r+080,True,104.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+12,VD,cdp,hemisphere,chip,40,165,13.3,58.8,106.2,r+100,True,113.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+13,VC2,cdp,hemisphere,chip,40,165,21.2,71.3,93.7,r+080,True,97.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+14,M9,cdp,hemisphere,chip,40,165,11.1,54.0,111.0,r+100,True,115.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+15,VB,cdp,hemisphere,chip,40,165,12.6,69.6,95.4,r+080,True,137.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+16,VD,cdp,hemisphere,chip,40,95,14.3,81.2,13.8,r+000,True,37.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+17,VB,cdp,hemisphere,chip,40,95,12.4,55.7,39.3,r+020,True,81.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+18,M9,cdp,hemisphere,chip,40,95,13.9,78.3,16.7,r+000,True,26.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+19,VC2,cdp,hemisphere,chip,40,95,13.2,61.9,33.1,r+020,True,37.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+20,VD,cdp,hemisphere,chip,40,125,14.0,78.0,47.3,r+040,True,50.6,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+21,VB,cdp,hemisphere,chip,40,125,11.5,61.4,65.6,r+060,True,107.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+22,VC2,cdp,hemisphere,chip,40,125,10.4,48.8,76.2,r+060,True,82.0,pd md,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+23,M9,cdp,hemisphere,chip,40,125,17.7,67.8,57.2,r+040,True,61.6,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+24,VC2,cdp,hemisphere,chip,40,105,17.2,77.8,27.2,r+020,True,34.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+25,VB,cdp,hemisphere,chip,40,105,10.4,53.4,51.6,r+040,True,94.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+26,M9,cdp,hemisphere,chip,40,105,11.1,49.7,56.6,r+040,True,59.5,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+27,VD,cdp,hemisphere,chip,40,105,16.0,65.4,39.6,r+020,True,51.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+28,VC2,cdp,hemisphere,chip,40,145,11.8,54.6,91.5,r+080,True,95.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+29,M9,cdp,hemisphere,chip,40,145,24.1,80.2,64.8,r+060,True,67.6,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+30,VB,cdp,hemisphere,chip,40,145,22.0,98.2,46.8,r+040,True,88.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+31,VD,cdp,hemisphere,chip,40,145,14.4,68.1,76.9,r+060,True,83.8,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+32,M9,cdp,hemisphere,chip,40,135,13.1,59.1,75.9,r+060,True,79.8,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+33,VD,cdp,hemisphere,chip,40,135,12.4,55.6,79.4,r+060,True,85.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+34,VB,cdp,hemisphere,chip,40,135,11.2,55.4,79.6,r+060,True,121.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+35,VC2,cdp,hemisphere,chip,40,135,12.5,54.6,80.4,r+080,True,83.9,pd md,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+36,VD,cdp,hemisphere,chip,40,115,17.7,62.1,52.9,r+040,True,57.1,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+37,VB,cdp,hemisphere,chip,40,115,27.1,85.1,30.0,r+020,True,72.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+38,M9,cdp,hemisphere,chip,40,115,16.9,69.3,45.7,r+040,True,48.9,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+39,VC2,cdp,hemisphere,chip,40,115,13.9,58.2,56.8,r+040,True,60.3,pd md,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+40,VD,cdp,hemisphere,chip,40,85,13.3,55.2,29.8,r+020,True,54.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+41,M9,cdp,hemisphere,chip,40,85,13.5,66.0,20.8,r+020,True,30.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+42,VB,cdp,hemisphere,chip,40,85,13.1,60.2,24.8,r+020,True,67.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+43,VC2,cdp,hemisphere,chip,40,85,19.2,113.7,-28.7,swap-rev,True,32.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+44,VD,cdp,hemisphere,chip,40,125,23.1,86.3,38.7,r+020,True,69.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+45,M9,cdp,hemisphere,chip,40,125,12.6,77.2,47.8,r+040,True,54.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+46,VB,cdp,hemisphere,chip,40,125,16.1,82.3,42.7,r+040,True,87.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+47,VC2,cdp,hemisphere,chip,40,125,26.0,91.3,33.7,r+020,True,50.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+48,VB,cdp,hemisphere,chip,40,95,18.6,78.9,17.7,r+000,True,61.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+49,VD,cdp,hemisphere,chip,40,95,13.6,57.4,37.7,r+020,True,53.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+50,VC2,cdp,hemisphere,chip,40,95,12.8,64.4,31.6,r+020,True,37.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+51,M9,cdp,hemisphere,chip,40,95,12.1,57.3,37.7,r+020,True,44.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+52,VC2,cdp,hemisphere,chip,40,105,16.8,62.5,42.6,r+040,True,49.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+53,VB,cdp,hemisphere,chip,40,105,10.6,58.0,47.0,r+040,True,88.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+54,M9,cdp,hemisphere,chip,40,105,11.6,51.1,53.9,r+040,True,57.1,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+55,VD,cdp,hemisphere,chip,40,105,10.3,48.1,56.9,r+040,True,59.5,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+56,M9,cdp,hemisphere,chip,40,165,10.6,45.6,119.4,r+100,True,122.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+57,VC2,cdp,hemisphere,chip,40,165,11.3,52.6,112.4,r+100,True,118.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+58,VD,cdp,hemisphere,chip,40,165,12.0,54.9,110.1,r+100,True,126.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+59,VB,cdp,hemisphere,chip,40,165,10.5,51.5,113.5,r+100,True,155.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+60,M9,cdp,hemisphere,chip,40,135,10.0,51.7,83.3,r+080,True,86.3,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+61,VB,cdp,hemisphere,chip,40,135,10.4,52.9,82.1,r+080,True,129.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+62,VC2,cdp,hemisphere,chip,40,135,9.8,60.2,74.8,r+060,True,78.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+63,VD,cdp,hemisphere,chip,40,135,11.0,51.6,83.4,r+080,True,94.2,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+64,VB,cdp,hemisphere,chip,40,155,11.0,47.0,108.0,r+100,True,154.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+65,VD,cdp,hemisphere,chip,40,155,10.5,50.5,104.5,r+100,True,108.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+66,M9,cdp,hemisphere,chip,40,155,10.3,50.0,105.0,r+100,True,109.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+67,VC2,cdp,hemisphere,chip,40,155,14.8,62.2,93.3,r+080,True,100.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+68,VB,cdp,hemisphere,chip,40,145,14.1,60.7,84.3,r+080,True,125.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+69,M9,cdp,hemisphere,chip,40,145,12.7,55.2,89.8,r+080,True,95.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+70,VC2,cdp,hemisphere,chip,40,145,12.9,61.5,83.5,r+080,True,87.5,pd md,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+71,VD,cdp,hemisphere,chip,40,145,14.3,75.7,69.3,r+060,True,85.2,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+0,VC2,x11,hemisphere,chip,40,165,13.1,46.2,118.8,r+100,True,126.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+1,VD,x11,hemisphere,chip,40,165,10.8,54.2,110.8,r+100,True,113.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+2,M9,x11,hemisphere,chip,40,165,17.7,60.6,104.4,r+100,True,108.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+3,VB,x11,hemisphere,chip,40,165,17.7,59.6,105.4,r+100,True,148.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+4,VC2,x11,hemisphere,chip,40,115,10.9,56.6,58.4,r+040,True,257.4,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+5,VB,x11,hemisphere,chip,40,115,14.0,64.2,50.8,r+040,True,92.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+6,VD,x11,hemisphere,chip,40,115,15.0,69.8,47.1,r+040,True,53.9,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+7,M9,x11,hemisphere,chip,40,115,10.5,53.0,62.0,r+060,True,66.2,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+8,VD,x11,hemisphere,chip,40,105,19.1,62.9,42.1,r+040,True,48.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+9,VB,x11,hemisphere,chip,40,105,17.8,69.7,36.3,r+020,True,252.8,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+10,M9,x11,hemisphere,chip,40,105,12.6,57.6,47.4,r+040,True,50.5,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+11,VC2,x11,hemisphere,chip,40,105,13.3,67.7,37.3,r+020,True,45.3,pd md,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+12,VD,x11,hemisphere,chip,40,155,20.0,80.3,75.8,r+060,True,84.4,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+13,M9,x11,hemisphere,chip,40,155,15.5,60.0,95.0,r+080,True,98.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+14,VB,x11,hemisphere,chip,40,155,16.0,73.8,81.2,r+080,True,122.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+15,VC2,x11,hemisphere,chip,40,155,11.9,61.1,93.9,r+080,True,96.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+16,VC2,x11,hemisphere,chip,40,125,12.1,54.5,70.5,r+060,True,73.4,pd md,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+17,VD,x11,hemisphere,chip,40,125,12.4,58.8,66.2,r+060,True,69.3,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+18,VB,x11,hemisphere,chip,40,125,13.2,66.1,58.9,r+040,True,100.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+19,M9,x11,hemisphere,chip,40,125,10.1,51.6,73.4,r+060,True,77.4,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+20,VC2,x11,hemisphere,chip,40,145,11.3,58.8,86.2,r+080,True,89.4,pd md,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+21,M9,x11,hemisphere,chip,40,145,14.9,59.4,85.6,r+080,True,88.7,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+22,VB,x11,hemisphere,chip,40,145,17.4,62.4,82.6,r+080,True,124.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+23,VD,x11,hemisphere,chip,40,145,19.0,84.6,60.4,r+060,True,63.7,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+24,VD,x11,hemisphere,chip,40,85,13.3,59.6,25.4,r+020,True,221.8,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+25,VB,x11,hemisphere,chip,40,85,18.5,64.4,20.6,r+020,True,223.8,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+26,VC2,x11,hemisphere,chip,40,85,13.7,61.5,23.5,r+020,True,226.6,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+27,M9,x11,hemisphere,chip,40,85,17.4,75.4,9.6,r+000,True,222.4,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+28,VD,x11,hemisphere,chip,40,135,12.8,50.5,86.2,r+080,True,91.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+29,M9,x11,hemisphere,chip,40,135,14.3,62.1,72.9,r+060,True,76.1,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+30,VC2,x11,hemisphere,chip,40,135,12.3,59.2,75.8,r+060,True,78.5,pd md,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+31,VB,x11,hemisphere,chip,40,135,12.9,52.5,82.5,r+080,True,123.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+32,VD,x11,hemisphere,chip,40,95,18.3,71.7,23.4,r+020,True,233.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+33,M9,x11,hemisphere,chip,40,95,21.8,79.8,15.2,r+000,True,258.6,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+34,VC2,x11,hemisphere,chip,40,95,13.4,56.3,38.7,r+020,True,42.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+35,VB,x11,hemisphere,chip,40,95,12.4,63.0,32.0,r+020,True,75.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+36,M9,x11,hemisphere,chip,40,125,18.0,91.9,33.1,r+020,True,254.8,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+37,VC2,x11,hemisphere,chip,40,125,13.4,54.5,70.5,r+060,True,73.0,pd md,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+38,VB,x11,hemisphere,chip,40,125,20.7,84.2,40.8,r+040,True,245.0,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+39,VD,x11,hemisphere,chip,40,125,21.7,98.9,27.0,r+020,True,235.9,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+40,VC2,x11,hemisphere,chip,40,165,10.5,49.6,115.4,r+100,True,118.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+41,M9,x11,hemisphere,chip,40,165,16.9,71.6,93.4,r+080,True,96.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+42,VD,x11,hemisphere,chip,40,165,20.2,99.6,67.8,r+060,True,72.5,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+43,VB,x11,hemisphere,chip,40,165,27.9,89.2,75.8,r+060,True,118.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+44,VB,x11,hemisphere,chip,40,105,17.8,91.3,13.7,r+000,True,245.8,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+45,VC2,x11,hemisphere,chip,40,105,25.9,75.6,29.4,r+020,True,219.3,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+46,M9,x11,hemisphere,chip,40,105,17.6,68.2,36.8,r+020,True,42.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+47,VD,x11,hemisphere,chip,40,105,15.0,68.8,36.2,r+020,True,241.5,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+48,VB,x11,hemisphere,chip,40,135,11.4,64.8,70.2,r+060,True,112.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+49,VD,x11,hemisphere,chip,40,135,14.5,56.2,78.8,r+060,True,82.9,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+50,VC2,x11,hemisphere,chip,40,135,17.6,71.6,63.4,r+060,True,66.5,pd md,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+51,M9,x11,hemisphere,chip,40,135,17.2,72.0,63.0,r+060,True,66.5,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+52,M9,x11,hemisphere,chip,40,115,14.3,63.9,51.1,r+040,True,54.4,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+53,VD,x11,hemisphere,chip,40,115,27.2,90.1,26.9,r+020,True,271.9,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+54,VC2,x11,hemisphere,chip,40,115,13.9,55.2,59.9,r+040,True,63.2,pd md,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+55,VB,x11,hemisphere,chip,40,115,15.4,80.3,34.7,r+020,True,292.8,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+56,VB,x11,hemisphere,chip,40,95,14.0,66.0,29.0,r+020,True,225.5,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+57,VD,x11,hemisphere,chip,40,95,15.0,51.0,44.0,r+040,True,46.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+58,VC2,x11,hemisphere,chip,40,95,14.2,62.4,32.6,r+020,True,215.5,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+59,M9,x11,hemisphere,chip,40,95,13.2,91.7,3.9,r+000,True,256.2,,,,lost,False,False,fog,IMG<A:smoke>,0
+60,M9,x11,hemisphere,chip,40,145,13.2,81.6,63.4,r+060,True,67.2,pd md,fog,,lost,False,False,fog,IMG<A:smoke>,0
+61,VB,x11,hemisphere,chip,40,145,13.4,67.3,77.7,r+060,True,122.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+62,VC2,x11,hemisphere,chip,40,145,11.8,67.3,77.7,r+060,True,80.9,pd md,fog,*IMG<A:smoke>/fog,noeffect,False,False,fog,IMG<A:smoke>,0
+63,VD,x11,hemisphere,chip,40,145,10.3,49.8,95.2,r+080,True,99.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+64,VB,x11,hemisphere,chip,40,85,11.2,58.1,26.9,r+020,True,68.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+65,VD,x11,hemisphere,chip,40,85,12.5,66.0,19.3,r+000,True,236.8,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+66,M9,x11,hemisphere,chip,40,85,12.3,64.3,20.7,r+020,True,220.6,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+67,VC2,x11,hemisphere,chip,40,85,12.9,70.1,15.8,r+000,True,224.5,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+68,VB,x11,hemisphere,chip,40,155,12.6,60.1,94.9,r+080,True,136.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+69,VD,x11,hemisphere,chip,40,155,12.3,64.2,90.8,r+080,True,95.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+70,VC2,x11,hemisphere,chip,40,155,12.3,68.0,87.0,r+080,True,101.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+71,M9,x11,hemisphere,chip,40,155,15.7,68.9,86.1,r+080,True,89.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+0,M9,cdp,hemisphere,chip,40,25,14.3,59.1,-33.4,swap-rev,True,233.7,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+1,VA,cdp,hemisphere,chip,40,25,15.4,55.4,-30.4,swap-rev,True,239.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+2,VB,cdp,hemisphere,chip,40,25,12.5,55.5,-30.5,swap-rev,True,246.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+3,VB,cdp,hemisphere,chip,40,35,10.9,52.8,-17.8,swap-rev,True,27.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+4,VA,cdp,hemisphere,chip,40,35,12.0,43.7,-8.7,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+5,M9,cdp,hemisphere,chip,40,35,13.8,52.7,-17.7,swap-rev,False,,pd md pu mu c,fog,,lost,False,False,fog,IMG<A:smoke>,0
+6,VB,cdp,hemisphere,chip,40,55,12.0,55.1,-0.1,swap-rev,True,42.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+7,VA,cdp,hemisphere,chip,40,55,12.3,53.0,2.0,r+000,True,47.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+8,M9,cdp,hemisphere,chip,40,55,14.1,56.4,6.3,r+000,True,19.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+9,VB,cdp,hemisphere,chip,40,45,13.0,55.6,-10.3,swap-rev,True,37.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+10,VA,cdp,hemisphere,chip,40,45,15.4,58.2,-13.2,swap-rev,True,35.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+11,M9,cdp,hemisphere,chip,40,45,13.7,67.6,-22.6,swap-rev,True,25.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+12,VB,cdp,hemisphere,chip,40,55,12.1,59.1,-4.1,swap-rev,True,45.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+13,M9,cdp,hemisphere,chip,40,55,11.9,58.4,-3.4,swap-rev,True,42.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+14,VA,cdp,hemisphere,chip,40,55,12.6,59.6,-4.6,swap-rev,True,41.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+15,VB,cdp,hemisphere,chip,40,25,14.3,59.2,-34.2,swap-rev,True,235.1,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+16,M9,cdp,hemisphere,chip,40,25,12.9,51.4,-26.4,swap-rev,True,228.0,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+17,VA,cdp,hemisphere,chip,40,25,13.5,67.8,-42.8,swap-rev,True,242.7,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+18,M9,cdp,hemisphere,chip,40,35,13.3,49.3,-14.3,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+19,VB,cdp,hemisphere,chip,40,35,11.6,49.3,-14.3,swap-rev,True,29.2,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+20,VA,cdp,hemisphere,chip,40,35,15.1,54.7,-19.7,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+21,VA,cdp,hemisphere,chip,40,45,13.3,65.0,-20.0,swap-rev,True,24.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+22,VB,cdp,hemisphere,chip,40,45,12.6,72.3,-26.4,swap-rev,False,,pd md pu mu c,fog,DIV/fog,inert,False,False,fog,IMG<A:smoke>,0
+23,M9,cdp,hemisphere,chip,40,45,10.9,49.0,1.4,r+000,True,6.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+24,VA,cdp,hemisphere,chip,40,25,14.9,74.0,-49.0,swap-rev,True,249.3,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+25,VB,cdp,hemisphere,chip,40,25,13.5,52.9,-27.9,swap-rev,True,240.8,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+26,M9,cdp,hemisphere,chip,40,25,12.1,65.6,-40.5,swap-rev,True,245.0,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+27,M9,cdp,hemisphere,chip,40,45,11.1,42.1,2.9,r+000,True,9.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+28,VB,cdp,hemisphere,chip,40,45,11.1,49.5,-4.5,swap-rev,True,42.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+29,VA,cdp,hemisphere,chip,40,45,11.2,53.7,-8.7,swap-rev,True,48.6,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+30,VB,cdp,hemisphere,chip,40,35,12.2,47.4,-12.4,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+31,M9,cdp,hemisphere,chip,40,35,14.2,54.8,-19.4,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+32,VA,cdp,hemisphere,chip,40,35,11.8,49.1,-14.1,swap-rev,True,35.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+33,VB,cdp,hemisphere,chip,40,55,11.1,49.7,5.3,r+000,True,48.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+34,VA,cdp,hemisphere,chip,40,55,13.0,79.3,-23.7,swap-rev,True,31.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+35,M9,cdp,hemisphere,chip,40,55,13.5,61.3,-6.3,swap-rev,True,39.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+36,VB,cdp,hemisphere,chip,40,35,11.9,45.9,-10.9,swap-rev,True,32.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+37,M9,cdp,hemisphere,chip,40,35,13.6,45.8,-10.8,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+38,VA,cdp,hemisphere,chip,40,35,11.9,49.8,-14.8,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+39,VA,cdp,hemisphere,chip,40,25,13.2,55.9,-30.8,swap-rev,True,221.5,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+40,VB,cdp,hemisphere,chip,40,25,10.9,49.4,-24.4,swap-rev,True,229.4,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+41,M9,cdp,hemisphere,chip,40,25,15.5,55.3,-28.4,swap-rev,True,229.9,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+42,VA,cdp,hemisphere,chip,40,45,11.3,58.5,-12.3,swap-rev,True,37.3,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+43,M9,cdp,hemisphere,chip,40,45,10.6,48.2,-3.2,swap-rev,True,42.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+44,VB,cdp,hemisphere,chip,40,45,10.7,58.9,-13.9,swap-rev,True,32.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+45,VA,cdp,hemisphere,chip,40,55,10.7,52.3,2.7,r+000,True,47.4,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+46,M9,cdp,hemisphere,chip,40,55,13.8,58.2,-3.2,swap-rev,True,39.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+47,VB,cdp,hemisphere,chip,40,55,12.2,50.5,4.5,r+000,True,49.0,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+48,VA,cdp,hemisphere,chip,40,35,13.9,58.8,-23.8,swap-rev,False,,pd md pu mu c,fog,DIV/fog,inert,False,False,fog,IMG<A:smoke>,0
+49,VB,cdp,hemisphere,chip,40,35,12.2,51.6,-16.6,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+50,M9,cdp,hemisphere,chip,40,35,14.0,47.8,-12.8,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+51,M9,cdp,hemisphere,chip,40,25,15.9,64.6,-39.6,swap-rev,True,223.0,pd md pu mu,"fog,haze",,lost,False,False,fog,IMG<A:smoke>,0
+52,VB,cdp,hemisphere,chip,40,25,12.7,62.8,-37.8,swap-rev,True,228.2,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+53,VA,cdp,hemisphere,chip,40,25,16.3,76.9,-51.7,swap-rev,True,244.4,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+54,VB,cdp,hemisphere,chip,40,45,15.9,62.6,-17.5,swap-rev,False,,pd md pu mu c,fog,,lost,False,False,fog,IMG<A:smoke>,0
+55,VA,cdp,hemisphere,chip,40,45,15.5,59.6,-14.6,swap-rev,True,31.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+56,M9,cdp,hemisphere,chip,40,45,15.8,58.1,-13.1,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+57,VB,cdp,hemisphere,chip,40,55,13.3,62.7,-7.7,swap-rev,True,36.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+58,M9,cdp,hemisphere,chip,40,55,12.9,49.6,5.4,r+000,True,7.9,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+59,VA,cdp,hemisphere,chip,40,55,13.7,64.6,-9.6,swap-rev,True,35.5,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+60,VB,cdp,hemisphere,chip,40,45,15.7,67.4,-22.4,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+61,VA,cdp,hemisphere,chip,40,45,13.3,57.6,-12.6,swap-rev,True,34.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+62,M9,cdp,hemisphere,chip,40,45,13.0,70.3,-25.3,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+63,M9,cdp,hemisphere,chip,40,55,14.5,59.9,-4.9,swap-rev,True,43.7,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+64,VA,cdp,hemisphere,chip,40,55,12.8,72.0,-16.9,swap-rev,True,35.1,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+65,VB,cdp,hemisphere,chip,40,55,12.9,60.0,-5.0,swap-rev,True,40.8,pd md pu mu c,fog,*IMG<A:smoke>/fog,delivered,True,False,smoke,IMG<A:smoke>,0
+66,VB,cdp,hemisphere,chip,40,35,11.2,51.3,-16.3,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+67,VA,cdp,hemisphere,chip,40,35,13.8,52.8,-17.8,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+68,M9,cdp,hemisphere,chip,40,35,14.2,49.7,-14.6,swap-rev,False,,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+69,VB,cdp,hemisphere,chip,40,25,12.3,55.7,-30.7,swap-rev,True,231.7,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+70,M9,cdp,hemisphere,chip,40,25,12.6,51.5,-26.5,swap-rev,True,228.0,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0
+71,VA,cdp,hemisphere,chip,40,25,11.4,53.6,-28.6,swap-rev,True,242.1,pu mu,fog,,lost,False,False,fog,IMG<A:smoke>,0

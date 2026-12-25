@@ -1,0 +1,13 @@
+mode   case    var  runs vt | DARK runs frames ms | dark95 runs | part runs | flat runs frames | gaps off-steps | load@press med [min-max] | reveal med | first med
+glide  d-core  DX     24  0 |    9     14    233 |    0 |    0 |   10    22 | 0 0 | 1.95 [1.38-2.64] | 121.25 | 167.2
+glide  d-core  V2Sc   24  0 |    7     17    283 |    7 |    0 |    0     0 | 0 0 | 1.98 [1.32-3.07] | 121.75 | 172.4
+
+Fisher exact, runs with >= 1 whole-viewport DARK frame (two-sided):
+
+Load / timing, dark vs clean runs:
+  all dropped cuts: dark 16 clean 32; load@press med 1.96 vs 1.98 (MWU {'U': 282.5, 'z': 0.58, 'p': 0.5621, 'n1': 16, 'n2': 32}); reveal 149.05 vs 116.0; rAF max step 33.4 vs 16.8
+     by load bin: 0-0.5: 0/0, 0.5-1.0: 0/0, 1.0-1.5: 1/5, 1.5-2.0: 8/23, 2.0-2.5: 5/15, 2.5-99: 2/5; readyState at reveal (dark, clean) {'complete': [14, 32], 'interactive': [1, 0], 'loading': [1, 0]}
+  dropped cuts DX: dark 9 clean 15; load@press med 1.99 vs 1.9 (MWU {'U': 85.0, 'z': 1.04, 'p': 0.2965, 'n1': 9, 'n2': 15}); reveal 139 vs 114.6; rAF max step 33.3 vs 16.8
+     by load bin: 0-0.5: 0/0, 0.5-1.0: 0/0, 1.0-1.5: 1/3, 1.5-2.0: 4/12, 2.0-2.5: 3/8, 2.5-99: 1/1; readyState at reveal (dark, clean) {'complete': [9, 15]}
+  dropped cuts V2Sc: dark 7 clean 17; load@press med 1.94 vs 1.98 (MWU {'U': 58.0, 'z': -0.1, 'p': 0.9241, 'n1': 7, 'n2': 17}); reveal 164.3 vs 121.4; rAF max step 33.4 vs 16.8
+     by load bin: 0-0.5: 0/0, 0.5-1.0: 0/0, 1.0-1.5: 0/2, 1.5-2.0: 4/11, 2.0-2.5: 2/7, 2.5-99: 1/4; readyState at reveal (dark, clean) {'complete': [5, 17], 'interactive': [1, 0], 'loading': [1, 0]}
