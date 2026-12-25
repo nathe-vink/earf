@@ -1,0 +1,25 @@
+# M10b dark-frame A/B: first paint on cuts (the fade dropped by a pointer glide through the commit), median ms after the commit (responseStart)
+## desktop Core ice > fog at scroll 300, headless, 32 cuts each
+M10b  cuts 32/32  first paint 93.5 ms after commit  (reveal 60.7, first paint - reveal 31.3; fcp 93.5)  load 0.6
+D     cuts 32/32  first paint 94.3 ms after commit  (reveal 60.8, first paint - reveal 33.1; fcp 94.3)  load 0.6
+AD    cuts 32/32  first paint 94.7 ms after commit  (reveal 61.2, first paint - reveal 33.2; fcp 94.7)  load 0.6
+M7C   cuts 32/32  first paint 78.8 ms after commit  (reveal 47.4, first paint - reveal 36.3; fcp 78.8)  load 0.6
+M9    cuts 32/32  first paint 91.0 ms after commit  (reveal 57.1, first paint - reveal 35.1; fcp 91.0)  load 0.6
+## the same, headed (Xvfb, paint holding on), 24 cuts each
+M10b  cuts 24/24  first paint 102.5 ms after commit  (reveal 63.8, first paint - reveal 35.5; fcp 102.5)  load 1.1
+D     cuts 24/24  first paint 108.8 ms after commit  (reveal 65.9, first paint - reveal 41.2; fcp 108.8)  load 1.1
+AD    cuts 24/24  first paint 110.0 ms after commit  (reveal 64.3, first paint - reveal 45.6; fcp 110.0)  load 1.2
+M7C   cuts 24/24  first paint 86.3 ms after commit  (reveal 44.7, first paint - reveal 40.8; fcp 86.3)  load 1.2
+M9    cuts 24/24  first paint 98.8 ms after commit  (reveal 63.8, first paint - reveal 35.9; fcp 98.8)  load 1.2
+## desktop Hemisphere ember > dust, chips at 10% (hemisphere-dust-under in view), headed, 16 cuts each
+M10b  cuts 16/16  first paint 90.7 ms after commit  (reveal 53.9, first paint - reveal 35.7; fcp 90.7)  load 0.9
+D     cuts 16/16  first paint 83.0 ms after commit  (reveal 52.5, first paint - reveal 31.7; fcp 83.0)  load 0.9
+AD    cuts 16/16  first paint 87.0 ms after commit  (reveal 57.5, first paint - reveal 32.7; fcp 87.0)  load 0.8
+M7C   cuts 16/16  first paint 74.8 ms after commit  (reveal 38.3, first paint - reveal 34.2; fcp 74.8)  load 0.8
+M9    cuts 16/16  first paint 83.5 ms after commit  (reveal 54.1, first paint - reveal 30.4; fcp 83.5)  load 0.8
+## the picture box frame by frame on real frames (Xvfb, 60 fps), the Hemisphere scene: see m10b-dark-frames.txt
+M10b: runs 16, with a dark (root, #121114) frame 13, dark frames 26, blur frames , own-ground frames , page-colour flat box frames 
+AD: runs 16, with a dark (root, #121114) frame 9, dark frames 13, blur frames 28, own-ground frames 10, page-colour flat box frames 
+D: runs 16, with a dark (root, #121114) frame 7, dark frames 8, blur frames 35, own-ground frames , page-colour flat box frames 
+M9: runs 16, with a dark (root, #121114) frame 3, dark frames 4, blur frames , own-ground frames , page-colour flat box frames 43
+Chosen: D (in M10b as built).
