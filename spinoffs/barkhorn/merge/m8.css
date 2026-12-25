@@ -1,5 +1,8 @@
 
 /* ---------- the short fade between two colors of one piece (the product pages opt in, in their heads) ---------- */
 ::view-transition-old(root) { animation: none; }
+/* (M8d) no UA group animation (250 ms, and the root's geometry does not change): the transition, and its hold on every
+   press, ends with the 200 ms fade */
+::view-transition-group(root) { animation: none; }
 ::view-transition-new(root) { animation: vt-in 200ms ease both; mix-blend-mode: normal; }
 @keyframes vt-in { from { opacity: 0; } }
