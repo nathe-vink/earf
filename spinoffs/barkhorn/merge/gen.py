@@ -539,44 +539,74 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # top-bar tint and showed a wash band under the footer on a page shorter than the window)
     cv = '\n<link rel="expect" href="#about-h" blocking="render">' if wash else ''
     # (M8, M8b) the short fade between two colors of one piece (the owner, 24 Dec 20:27): only the product pages opt in to a
-    # cross-document view transition (never under reduced motion). It runs only when a colour chip is activated and leads to
-    # another colour of the same piece; then the old page shows its top in its snapshot, so the two layouts line
-    # up (the page's content is moved down by its scroll for the snapshot, not scrolled, so the scroll the browser keeps for
-    # a later back is still the reader's: with scroll anchoring off for that moment, the browser keeps the plain offset;
-    # a page restored from the back/forward cache drops the move). Everything else, back
-    # and forward included, is the plain switch and the old page does not move. Decided before the
-    # first render (the head), on both sides: pageswap on the old page, pagereveal on the new one.
-    # (M8d, the gate of 25 Dec) every transition's promises get a no-op handler, so a skipped or aborted one rejects
-    # quietly; the move is undone when the outbound transition settles while this page is still shown (a navigation
-    # stopped after pageswap: on the normal path it settles only after pagehide, so after the old snapshot), or on a
-    # restore from the back/forward cache; a chip press with a modifier key or another button is not a chip switch; and
-    # while the new page's fade runs, a press that lands on <html> (the transition takes every hit) skips the fade and
-    # goes on to the link or button under it, so a quick second press is not lost. When the new page's HTML stalls (about
-    # 4 s), Chromium drops its fade and rejects it before pagereveal can quiet it: only that rejection is kept quiet
+    # cross-document view transition (never under reduced motion). It runs only when a colour chip is activated (a plain
+    # click, tap or Enter) and leads to another colour of the same piece; everything else, back and forward included, is
+    # the plain switch. Decided before the first render (the head), on both sides: pageswap on the old page, pagereveal on
+    # the new one. (M8d) every transition's promises get a no-op handler, so a skipped or aborted one rejects quietly; when
+    # the new page's HTML stalls (about 4 s), Chromium drops its fade and rejects it before pagereveal can quiet it: only
+    # that rejection is kept quiet.
+    # (M9, the gate of 25 Dec) the reader keeps their place: the old page is left as it is (no move), and only records, at
+    # pageswap, where the chips stood in the window (sessionStorage, with the two addresses and the time). The new page, at
+    # pagereveal (before its first frame), scrolls so the chips stand at that same height: with the fade or without it
+    # (reduced motion, a fade Chromium dropped, a skipped one), so the landing is the same every time. The record is used
+    # once and cleared at every reveal, at a restore from the back/forward cache, and on any other navigation, so a stopped
+    # switch never applies later; back, forward and reload keep the browser's own scroll. Until the page has loaded and its
+    # fonts are in, the chips are held there (scroll anchoring off for that time, its correction made before paint), and
+    # a page revealed before its end is parsed is given the height to scroll to; the reader's first wheel, touch, key or
+    # press ends the hold. While the fade runs, Chromium sends every press to <html>: the first press skips the fade and is
+    # passed on as the browser would have done it: to the deepest element under it (a link, button, summary, label...),
+    # with its modifier keys and button (a middle or modified click on a link opens it as the browser does), focus moved as
+    # a press moves it, a touch that misses by a few pixels given to the nearest control under its contact area, and a
+    # press that went down during the fade and comes up after it still delivered; nothing is activated twice
     if wash:
         cv += ('\n<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>'
-               '\n<script>(function(){var c=null,bf=0,mv=0,P=location.pathname,D=document.documentElement;'
+               '\n<script>(function(){var c=null,bf=0,P=location.pathname,D=document.documentElement,K="earf-keep";'
                'function nop(){}'
                'function same(f,to){var a=(f||"").split("/"),b=(to||"").split("/");return a.length===3&&b.length===3&&a[1]===b[1]&&f!==to}'
                'function hush(t){try{t.ready["catch"](nop);t.finished["catch"](nop);t.updateCallbackDone["catch"](nop)}catch(x){}}'
-               'function back(){if(!mv)return;mv=0;var o=document.body.style;o.transform=o.overflowAnchor=D.style.overflowAnchor=""}'
+               'function ss(){try{return sessionStorage}catch(x){return null}}'
+               'function drop(){try{ss().removeItem(K)}catch(x){}}'
                'document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;'
                'c=a&&a.closest("nav.chips")&&!e.button&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)?{t:Date.now(),h:a.pathname}:null},true);'
-               'addEventListener("pageshow",function(e){if(e.persisted){bf=1;c=null;back()}});'
+               'addEventListener("pageshow",function(e){if(e.persisted){bf=1;c=null;drop()}});'
                'addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="InvalidStateError"&&/Page already revealed$/.test(r.message||""))e.preventDefault()});'
-               'addEventListener("pageswap",function(e){var t=e.viewTransition;if(!t)return;hush(t);var k=c;c=null;var A=e.activation,to=k&&k.h;'
+               'addEventListener("pageswap",function(e){var t=e.viewTransition;if(t)hush(t);var k=c;c=null;var A=e.activation,to=k&&k.h;'
                'try{if(A&&A.navigationType==="traverse")k=null;else if(A&&A.entry&&A.entry.url)to=new URL(A.entry.url).pathname}catch(x){}'
-               'if(!k||Date.now()-k.t>1e4||to!==k.h||!same(P,to)){t.skipTransition();return}'
-               'if(scrollY>0){mv=1;D.style.overflowAnchor=document.body.style.overflowAnchor="none";document.body.style.transform="translateY("+scrollY+"px)";'
-               'try{t.finished.then(function(){if(document.visibilityState==="visible")back()},nop)}catch(x){}}});'
-               'addEventListener("pagereveal",function(e){var t=e.viewTransition;if(!t)return;hush(t);var f="",tr=bf;'
-               'try{var N=navigation.activation;if(N.navigationType==="traverse")tr=1;f=new URL(N.from.url).pathname}catch(x){try{f=new URL(document.referrer).pathname}catch(y){}}'
-               'try{if((performance.getEntriesByType("navigation")[0]||{}).type==="back_forward")tr=1}catch(z){}'
-               'if(tr||!same(f,P)){t.skipTransition();return}'
-               'function on(g){if(g.target!==D)return;try{t.skipTransition()}catch(x){}var l=document.elementFromPoint(g.clientX,g.clientY),a=l&&l.closest?l.closest("a[href],button"):null;'
-               'if(a&&a!==D){g.stopPropagation();g.preventDefault();a.click()}}'
-               'function off(){removeEventListener("click",on,true)}'
-               'addEventListener("click",on,true);try{t.finished.then(off,off)}catch(x){off()}})})()</script>')
+               'if(!k||Date.now()-k.t>1e4||to!==k.h||!same(P,to)){drop();if(t)t.skipTransition();return}'
+               'var n=document.querySelector("nav.chips");try{ss().setItem(K,JSON.stringify({f:P,p:to,t:Date.now(),c:n.getBoundingClientRect().top}))}catch(x){drop()}});'
+               'function keep(c){var n=document.querySelector("nav.chips");if(!n)return;var H=1,o=null,I=["wheel","touchstart","keydown","pointerdown"],'
+               'y=Math.round((n.getBoundingClientRect().top+scrollY-c)*64)/64;if(y<=0)return;'
+               'if(y>D.scrollHeight-D.clientHeight&&document.readyState==="loading"){D.style.minHeight=y+D.clientHeight+"px";document.addEventListener("DOMContentLoaded",function(){D.style.minHeight=""})}'
+               'function pin(){if(!H)return;var d=Math.round((n.getBoundingClientRect().top-c)*64)/64;if(d<-.1||d>.1)scrollTo({top:scrollY+d,left:0,behavior:"instant"})}'
+               'function rel(){if(!H)return;H=0;D.style.overflowAnchor="";if(o)o.disconnect();I.forEach(function(v){removeEventListener(v,rel,true)})}'
+               'function late(){pin();(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){pin();rel()},rel)}'
+               'D.style.overflowAnchor="none";scrollTo({top:y,left:0,behavior:"instant"});I.forEach(function(v){addEventListener(v,rel,{capture:true,passive:true})});'
+               'try{o=new ResizeObserver(pin);o.observe(D)}catch(x){}if(document.readyState==="complete")late();else addEventListener("load",late)}'
+               'addEventListener("pagereveal",function(e){var t=e.viewTransition;if(t)hush(t);var f="",ty="",tr=bf,r=null;'
+               'try{r=JSON.parse(ss().getItem(K))}catch(x){}drop();'
+               'try{var N=navigation.activation;ty=N.navigationType;if(ty==="traverse")tr=1;f=new URL(N.from.url).pathname}catch(x){try{f=new URL(document.referrer).pathname}catch(y){}}'
+               'try{var T=(performance.getEntriesByType("navigation")[0]||{}).type;if(T==="back_forward")tr=1;if(T==="reload")ty="reload"}catch(z){}'
+               'var ok=!tr&&same(f,P);'
+               'if(ok&&ty!=="reload"&&r&&r.p===P&&r.f===f&&Math.abs(Date.now()-r.t)<1e4)keep(r.c);'
+               'if(!t)return;if(!ok){t.skipTransition();return}'
+               'var Q="a[href],button,summary,label,input,select,textarea,[tabindex]:not([tabindex=\'-1\'])",F="a[href],button,summary,input,select,textarea,[tabindex],[contenteditable]",p=null,fin=0,tm=0;'
+               'function act(l){return l&&l.closest?l.closest(Q):null}'
+               'function pick(x,y,w,h){var l=document.elementFromPoint(x,y),L,i,b=null,bd=1e9,R,dx,dy,d;if(act(l)||!(w>1||h>1))return l;'
+               'L=document.querySelectorAll(Q);for(i=0;i<L.length;i++){R=L[i].getBoundingClientRect();if(!R.width||!R.height)continue;'
+               'dx=Math.max(R.left-x,0,x-R.right);dy=Math.max(R.top-y,0,y-R.bottom);if(dx>w/2||dy>h/2)continue;d=dx*dx+dy*dy;if(d<=bd+.01){bd=Math.min(d,bd);b=L[i]}}return b||l}'
+               'function skip(){try{t.skipTransition()}catch(x){}}'
+               'function off(){if(p)return;removeEventListener("pointerdown",down,true);removeEventListener("mousedown",md,true);removeEventListener("pointerup",up,true);removeEventListener("pointercancel",up,true);removeEventListener("click",clk,true);removeEventListener("auxclick",clk,true)}'
+               'function down(g){if(g.target!==D)return;skip();clearTimeout(tm);var l=pick(g.clientX,g.clientY,g.width,g.height);p={i:g.pointerId,l:l,w:g.width,h:g.height,u:g.pointerType==="touch"}}'
+               'function md(g){if(g.target!==D||!p)return;g.preventDefault();var o=p.l&&p.l.closest?p.l.closest(F):null,v=document.activeElement;if(o)o.focus({preventScroll:true,focusVisible:false});else if(v&&v!==document.body&&v.blur)v.blur()}'
+               'function up(g){if(!p||g.pointerId!==p.i)return;clearTimeout(tm);tm=setTimeout(function(){p=null;if(fin)off()},g.type==="pointercancel"?0:1e3)}'
+               'function clk(g){if(g.type==="auxclick"&&g.button===2)return;var q=p,l,h=g.target===D;p=null;clearTimeout(tm);'
+               'if(!h&&q&&q.u&&g.isTrusted&&!act(g.target)&&act(q.l))h=1;'
+               'if(h){skip();g.stopImmediatePropagation();g.preventDefault();'
+               'l=q&&q.u&&act(q.l)?q.l:l||pick(g.clientX,g.clientY,q?q.w:0,q?q.h:0);var o=q&&q.l;if(l&&o&&o!==l&&!o.contains(l)&&!l.contains(o)&&act(o)!==act(l)){while(o&&!o.contains(l))o=o.parentNode;l=o}'
+               'if(l&&l!==D&&l!==document)l.dispatchEvent(new MouseEvent(g.type==="auxclick"&&g.button===1&&l.closest("a[href]")?"click":g.type,{bubbles:true,cancelable:true,composed:true,view:window,detail:g.detail,screenX:g.screenX,screenY:g.screenY,clientX:g.clientX,clientY:g.clientY,ctrlKey:g.ctrlKey,shiftKey:g.shiftKey,altKey:g.altKey,metaKey:g.metaKey,button:g.button,buttons:g.buttons}))}'
+               'if(fin)off()}'
+               'addEventListener("pointerdown",down,true);addEventListener("mousedown",md,true);addEventListener("pointerup",up,true);addEventListener("pointercancel",up,true);addEventListener("click",clk,true);addEventListener("auxclick",clk,true);'
+               'function end(){fin=1;off()}try{t.finished.then(end,end)}catch(x){end()}})})()</script>')
     nx = '\n' + CFG['head'](path, title, desc)          # noindex, the icons, the canonical address, the share card
     return f'''<!doctype html>
 <html lang="en">
