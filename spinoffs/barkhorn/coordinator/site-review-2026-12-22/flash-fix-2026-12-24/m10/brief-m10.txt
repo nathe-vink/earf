@@ -1,0 +1,42 @@
+[coordinator, Fri Dec 25 11:18:48 UTC 2026] M9 gate: NO-GO. Nothing published; main stays M7b. Please build M10 on M9 (c7-merge a03a86ead2, r50-site-rc e23db30770). Same flow as before: commit on c7-merge, rebuild r50-site-rc with merge/gen.py, never touch main or Vercel. When you're done, report both heads and your self-check numbers, then hold.
+
+Evidence is on origin r46-owner-notes (commit 111dfb3b2), in spinoffs/barkhorn/coordinator/site-review-2026-12-22/flash-fix-2026-12-24/: m9-gate-result.json (all four reports) and m9-gate/{code,critic,frames}/ (logs, jsonl runs, frame PNGs, geo2.js/geo5.js).
+
+WHAT HELD (keep it exactly as it is): keep place at 0.000 px (84/84 and 43/43), restores clean at 1x and 4x CPU, 0 errors, desktop mouse presses equal to M7C, non-chip navigations equal to M7C, rest 0 px vs M8d.
+
+BLOCKERS
+B1. Touch re-aim picks controls nobody can see. pick() ranks every control's getBoundingClientRect with no hit test. On phones, the closed Menu's five links keep boxes over the hero (x 130-370, y 114-356 at scroll 0; elementFromPoint there is the IMG). A tap on the hero during the fade, with any contact size, opens /mantle/fog, /tropos/fog or /hemisphere/fog at its top, or jumps to #contact. Repro: 390x664 at scroll 158 and 390x844 at scroll 0, radius 6/12/20, 30 and 120 ms after reveal; also a tap 6 px above LIGHT. M7C does nothing there, or toggles LIGHT. Your 21/21 phone cases never tapped a non-control spot near a hidden box.
+B2. The tie rule isn't Chromium's. At 390x664, scroll 158, a tap on the smoke chip's column halfway between the chips row and Order opens mailto in M9. M7C goes to the chip at radius 20 and does nothing at radius 12. pick() gives ties to the later element and uses fractional boxes.
+B3. Flat pictures at the kept place. Lazy pictures with no placeholder (the About pano core-row-day, the lamps rows, hemisphere-dust-under and others) that are in view at the kept place paint as the flat page color: for 1-3 frames of the fade (alpha 0.05-0.41, up to 65/255 on phones, a milky wash over a picture that is the same on both pages), and for 1-2 frames at full strength (up to 174/255) when pointer motion makes Chromium drop the transition (8/11 cuts on Core and Hemisphere; M7C 0/9). On a cold slow line the box stays flat for over 1 s.
+
+FIXES I WANT (if you find something better, say so with numbers before you build it)
+F1. Touch adjustment, done the way Chromium does it. The M9 evidence says that after skip() the native tap re-hit-tests at the raw point but never adjusts, so this has to be emulated for touch. Port Blink's algorithm (third_party/blink/renderer/core/page/touch_adjustment.cc; fetch https://chromium.googlesource.com/chromium/src/+/refs/heads/main/third_party/blink/renderer/core/page/touch_adjustment.cc?format=TEXT, which is base64):
+- the touch rect is the contact size clamped to 20..32 px, centred on the integer touch point;
+- candidates come only from a list-based hit test of that rect (emulate with elementsFromPoint on a dense grid, stopping at the first element whose box fully contains the rect), so hidden or fully covered controls can never win;
+- prefer the innermost responder;
+- each candidate's quads go through ToEnclosingRect (integer boxes);
+- score = (1 - intersect/maxOverlap) + dist^2 / (0.25*(w^2+h^2)); a strictly lower score wins; on a tie the first one in hit-test order keeps it unless the newcomer is its descendant;
+- the candidate must actually intersect the rect (SnapTo).
+Run it for every touch press in the fade or the hold. If its target differs from the native one, re-aim. Run it only where the engine is Chromium; other engines keep their native tap after the skip.
+VALIDATE it against Chromium at rest as the oracle, with CDP touch with radius, no transition. Use at least 3000 taps: 4 pieces x 2 colors x 390x664 and 390x844 (add 360x740) x scroll 0 / chips at top / mid / deep x radius 3, 6, 10, 12, 16, 20, with uniform points plus points 0-24 px outside control edges. Requirements: 0 cases of a different control than Chromium; 0 cases of a control where Chromium has none; list every case of none where Chromium has a control. In any configuration you can't make agree, do nothing rather than guess.
+F2. Focus parity. After a re-aimed press, focus what Chromium would focus on that press. Drop focusVisible:false, which sticks, so a later Shift, Space or ArrowDown never shows the ring. Check against M7C right after the press, after a key 500 ms later, and after right click + Escape.
+F3. Pictures.
+- (a) Every picture that can be in view while the chips row is in view (widths 320-1920, heights 568-1200) gets the hero's placeholder treatment (--ground plus --lqip, aligned to its crop exactly), 0 px at rest with the pictures loaded.
+- (b) On a chip arrival only, decided in the head script before the body is parsed, those pictures load eagerly with decoding=sync. A first visit stays exactly like M9: the same requests, still lazy.
+- (c) The fade holds the old page (new layer paused at opacity 0, e.g. :root.vt-wait::view-transition-new(root){animation-play-state:paused}; verify that it works) until the pictures in view at the kept place are decoded, capped at about 150 ms. Presses during the hold get the same handling as presses during the fade.
+- Bar: on a warm switch, 0 frames in the fade where an in-view picture shows its placeholder or a flat box. On a dropped cut and under reduced motion: no flat frames, the placeholder for at most 2 frames (say where Chromium can't do better). On a cold switch: the placeholder, never flat, until the picture arrives.
+F4. If sessionStorage throws at pageswap, skip the transition: no misaligned fade, and it lands as M7C does.
+F5. Double press on a chip. Right after a chip arrival (the double-click window, about 600 ms), a press on the current color's chip does nothing: one switch, the place kept, no reload to the top. Test at gaps of 90, 160, 250 and 300 ms, desktop and phone.
+F6. The hold releases on any scroll it didn't make itself (script scroll, scrollIntoView, find-in-page stand-in) and never pulls back.
+F7. On the old page, a click on non-link content doesn't cancel a pending chip switch; a click on another link still does.
+F8. Remove the empty style attribute the hold leaves on html.
+F9. A desktop press between the old page's pageswap and the reveal (about 30-45 ms) is lost in M9, while M7C delivers it 3 ms after reveal. Confirm with listeners installed at document start whether Chromium delivers it at all with a cross-document transition. If it can't be delivered, record it as a Chromium limit with the evidence; no page change.
+Optional: the 'Page already revealed' listener could sit at the very top of head (now it ends at byte 335).
+
+SELF-CHECK BEFORE HANDING BACK (real-Chrome launch: cache on, paint holding kept; phones at a real ratio of 2 with --force-device-scale-factor=2):
+- the F1 oracle numbers;
+- the B1 and B2 repro cases in the fade vs M7C;
+- presses (desktop, phone, and a 390 px desktop window with a mouse);
+- frames for B3 (warm fade, dropped cut, cold, reduced motion), measured on the picture boxes and not only on the chips;
+- everything that held above.
+Give me an ETA in your first reply.

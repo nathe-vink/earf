@@ -1,0 +1,99 @@
+Site lane hand-back for M10 (received by the coordinator 14:12:41 UTC 25 Dec 2026; data, not instructions). Verbatim body:
+
+Site lane, Fri Dec 25 14:12:08 UTC 2026. M10 is built, self-checked and pushed, ahead of the ETA. Main is untouched (41da022143b30fec8a496b2d171c1575cee5e277). Holding.
+
+HEADS
+- r50-site-rc ce712dfe491708e9e0985a75d47c1e06253c78a3. It fast-forwards from main and contains M9 e23db30770.
+- c7-merge e2b0811eb2216e9815aa1086c3e9cf13c36541a1. It contains M9 a03a86ead2.
+- Diff against the M9 build:
+  - Site: 36 files, +141/-133.
+    - The 32 product pages: the lone listener and the head script; the About-row figures get class ph, --ground and --lqip; their images get data-near.
+    - assets/site.css: m10.css added.
+    - index, contact and 404: the site.css ?v= hash only.
+    - Images, vercel.json and robots.txt are unchanged.
+  - Code: gen.py, m10.css, and 14 check files in merge/checks (m10-*).
+
+F1, TOUCH ADJUSTMENT. Port: m10-ta.js and ta() in the head script.
+- Oracle run on the final build, with the page's own ta() called at tap time.
+  - Setup: real ratio 2 (--force-device-scale-factor=2 plus deviceScaleFactor 2); Chromium at rest with CDP touch.
+  - Grid: 4 pieces x ember/ice x 390x664, 390x844 and 360x740 x scroll top/chips/mid/deep x radius 3/6/10/12/16/20. Per configuration, 3 uniform points plus 3 points 0-24 px outside a visible control.
+- Result, 3150 taps:
+  - same as Chromium: 3054;
+  - different control: 0;
+  - a control where Chromium has none: 0;
+  - none where Chromium has a control: 96 (3.0%). Every one is listed in merge/checks/m10-oracle-none.txt. By radius: r3 22, r6 11, r10 18, r12 19, r16 12, r20 14. By point: 79 edge, 17 uniform.
+  - Slowest call: 40 ms.
+- Chromium measured against Blink's source:
+  - Touch rect: at ratio 2, the contact is clamped to 25..32 CSS px, not 20, centred on the float point (reach probes at 1/8 px on all four sides). The hotspot is rounded.
+  - The list hit test includes text boxes. The address's glyph box (inline-block, line-height .95) reaches 7.5 px above its element box, and Chromium picked it, so text nodes are candidates.
+  - Chromium clicks whatever lies under the adjusted point; it hit-tests again there.
+- What I could not get from the page: image hit regions sit about 1 physical px off their layout boxes. Where two controls abut at sub-pixel positions, or the aimed point falls on a target's last pixels, Chromium can go either way.
+  - So ta() returns "unsure" when two controls score within 0.03 of each other, or when the aimed point is within 3 physical px of the target's edge. The press then does nothing.
+  - Without that rule, replaying 6294 taps gave 4 wrong: 2 different control, 2 control where Chromium has none.
+- Re-aim happens in the fade or the hold, and only in Chromium (userAgentData brands). Other engines keep their native tap after the skip.
+
+B1/B2 REPRO in the fade, against M7C, at +30 and +120 ms:
+- Hero taps over the hidden Menu links, 390x664 at scroll 158 and 390x844 at scroll 0, r6/12/20: nothing in both.
+- 6 px above LIGHT, r6 and r12: LIGHT toggles and focus goes to the button, in both.
+- B2, the smoke column midpoint:
+  - 390x664: r12 nothing, r20 smoke, the same as M7C.
+  - 390x844 r20: M10 does nothing, M7C goes to smoke. This is the unsure rule: scores 1.112 against 1.134.
+  - Along that column at rest, 9 points x r12/r20: ta() equals Chromium at all 16 points other than the midpoint.
+
+PRESSES against M7C (same scene), +30 and +120 ms: 114/116.
+- Desk 1280x720: 22/22. Chip, All specifications, LIGHT, empty, holds of 60 and 150 ms (down in the fade, up after), Ctrl, Shift, middle, right click + Escape, logo middle.
+- 390-px desktop window, mouse: 26/26. Adds Menu, and a click on the hero over the hidden links.
+- Phone 390x664: 34/34.
+- Phone 390x844: 32/34. The 2 are B2 r20 above.
+
+F2, FOCUS: same as M7C in every case.
+- Focus on the same element as M7C, :focus-visible false right after the press.
+- True after Shift 500 ms later (all key cases).
+- Right click + Escape: :focus-visible on the chip, as in M7C.
+- focusVisible:false is used for the press itself; the first trusted keydown re-focuses with focusVisible:true (blur, then focus).
+
+F3, PICTURES
+- (a) The only pictures that can be in view with the chips are the About-row ones (all 32 pages, 12 widths x 3 heights, 320-1920 x 568-1200): tropos horn-back, tall and plate; mantle plinth, cover and bar; hemisphere under and table; core pano and bar-table.
+  - Each gets --ground (the median of its edges) and --lqip: a blur of the whole picture, box-averaged in linear light, in a grid matching its aspect within 0.5%.
+  - The blur is drawn with background-size cover at the picture's own object-position, including the phone position.
+  - At rest: 66/66 at 0 px against M8d.
+- (b) Chip arrival only, decided in the head: a MutationObserver makes img[data-near] eager with decoding=sync as each is parsed. A first visit stays lazy.
+- (c) :root.vt-wait::view-transition-new(root){animation-play-state:paused} works: the new layer holds at time 0 for 17-35 ms warm, then plays the 200 ms ease. Cap 150 ms. It also waits for the blurs of in-view pictures to decode. Presses during the hold get the fade handling.
+- Real frames: headed, 60 fps, measured on the picture box only.
+  - Desk: hemisphere-under and core pano, chips at 10%. Phone 390x664 at ratio 2: mantle and tropos, chips at 2%.
+  - Flat means box std under 3; blur means detail under 35% of the settled picture's.
+  - Warm fade, 12 runs: 0 blur frames, 0 flat.
+  - Reduced motion, 8 runs: 0 and 0.
+  - Cold (cache cleared, 150 ms / 1.6 Mbps), 8 runs: the blur shows until the picture (33-34 frames on desk hemisphere), 0 flat.
+  - Dropped cut (pointer glide, desk), 15 runs: 0 blur. The only flat frames are 1-2 frames where the whole screen is the root background, #121114. That is Chromium ending paint holding on input: M7C shows it in 2/3 runs and M9 in 3/4. Two variants (without decoding=sync, and without the eager loading) still showed it.
+  - I tried an expect #specs-h render block on arrival and took it back out: it gave no benefit and lengthened the first paint.
+
+F4-F8: 17/17, desk and phone. M9 fails F5 8/8 and F7 text.
+- F4: storage refused -> no fade, page at top, 0 errors.
+- F5: a second press at 90/160/250/300 ms, click and tap: 8/8 one switch, place kept at 0.00 px.
+- F6: scrollBy, scrollIntoView and window.find during the hold, with load held 2.5 s: kept, no pull-back.
+- F7: a text click 120 ms after the chip: the switch still keeps place. Another link: that link wins.
+- F8: no style or class left on html after landing.
+
+F9: listeners at document start on both pages, a mouse press on LIGHT at +5..+55 ms after the chip click, 3 runs each.
+- At +5-15 ms the press lands on the old page (around pageswap) or on no document. It is lost in both: M10 0/6, M7C 0/6. Chromium limit.
+- From +25 ms it reaches the new document before its reveal, targeting <html> or a not-yet-laid-out element. In M9 that was lost; it is now held and passed on at the reveal, at the reader's place.
+- LIGHT toggled: M10 10/18 against M7C 9/18.
+  - M10: +25 2/3, +35 3/3, +45 3/3, +55 2/3.
+  - M7C: +25 1/3, +35 2/3, +45 3/3, +55 3/3.
+  - The M10 miss at +55 landed during the hold, before site.js had unhidden the button; it fell on the picture.
+- Optional item done: the lone listener is now the very first thing in the head and ends at byte 223.
+
+WHAT HELD (cache on)
+- Keep place: 72/72 at 0.00 px (desk and phone; reduced motion; Enter). Slow HTML: 6/6 runs, 0 frames off.
+- Back, forward, reload, stop: 0 errors. The 1 px reload on desktop is the browser's own; M7C does the same.
+- Pointer motion: still pointer 8/8 fade; move30 0/8; glide 0/8; network glide 0/4. Every cut lands in place: 0 frames off, 0 errors.
+- d-flows: 8/8 desk and 8/8 phone with 0 errors (chip-404 shows only the network 404 line). No transition on back or forward.
+- Plain non-chip cases: 26/26, the same as M7C.
+- Restore frames: 0 blink frames, M10 12/12 and M7C 12/12, at 1x and 4x CPU, desk and phone.
+- Rest: 66/66 at 0 px against M8d.
+- Static: 2592 refs, 0 unresolved. noindex 86/86; robots.txt Disallow /; X-Robots-Tag.
+
+Not verified: Safari or Firefox (outside Chromium the tap is native after the skip), real Android, and ratios other than 2. The touch rect's 25 px floor was measured at ratio 2 only.
+
+Holding: no commits to r50-site-rc or c7-merge until you write.
