@@ -17,7 +17,7 @@ fs.mkdirSync(OUT, { recursive: true });
   const U = `http://127.0.0.1:${port}/${PIECE}/`;
   if (MODE !== 'cold') { await p.goto(U + TO, { waitUntil: 'load' }); await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } }); await p.waitForTimeout(400); }
   await p.goto(U + FROM, { waitUntil: 'load' }); await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } }); await p.waitForTimeout(300);
-  await p.evaluate(fr => { const n = document.querySelector('nav.chips'); scrollTo({ top: Math.max(0, n.getBoundingClientRect().top + scrollY - fr * innerHeight), behavior: 'instant' }); }, FRAC); await p.waitForTimeout(600);
+  await p.evaluate(([fr, sy]) => { const n = document.querySelector('nav.chips'); scrollTo({ top: sy !== '' ? +sy : Math.max(0, n.getBoundingClientRect().top + scrollY - fr * innerHeight), behavior: 'instant' }); }, [FRAC, process.env.SY || '']); await p.waitForTimeout(600);
   if (MODE === 'cold') { await cdp.send('Network.clearBrowserCache'); await cdp.send('Network.setCacheDisabled', { cacheDisabled: true }); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 0.75e6 / 8 }); }
   const chip = await p.evaluate(to => { const r = document.querySelector(`nav.chips a[href$="/${to}"]`).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, TO);
   const W = PH ? [780, 1328] : [1280, 720], Y0 = PH ? 174 : 87;
@@ -28,7 +28,7 @@ fs.mkdirSync(OUT, { recursive: true });
   else { await p.mouse.move(chip.x, chip.y); await p.mouse.down(); await p.mouse.up(); if (MODE === 'cut') for (let i = 0; i < 40; i++) { await p.mouse.move(chip.x + i * 5, chip.y + i * 3); await p.waitForTimeout(8); } }
   await p.waitForURL('**/' + TO, { timeout: 20000 }); await p.waitForTimeout(MODE === 'cold' ? 6000 : 1600); M('ref-new');
   const sy = await p.evaluate(() => scrollY);
-  const box = await p.evaluate(() => { let best = null; for (const i of document.querySelectorAll('.fact-row .fig > img:first-child')) { const r = i.getBoundingClientRect(); const a = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)); if (a > 0 && (!best || a > best.a)) best = { a, src: i.getAttribute('src'), l: Math.max(r.left, 0), t: Math.max(r.top, 0), r: Math.min(r.right, innerWidth), b: Math.min(r.bottom, innerHeight) }; } return best; });
+  const box = await p.evaluate(() => { let best = null; for (const i of document.querySelectorAll('.fact-row .fig > img:first-child')) { const r = i.getBoundingClientRect(); const a = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)); if (a > 0 && (!best || a > best.a)) best = { a, src: i.getAttribute('src'), ground: getComputedStyle(i.parentElement).getPropertyValue('--ground').trim(), l: Math.max(r.left, 0), t: Math.max(r.top, 0), r: Math.min(r.right, innerWidth), b: Math.min(r.bottom, innerHeight) }; } return best; });
   await p.waitForTimeout(400);
   // references at the same place: the picture blocked (placeholder), then the placeholder removed (flat)
   if (MODE === 'cold') { await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }); }

@@ -4,7 +4,7 @@
 // SET=desk|phone664|phone844|desk390 ; PIECE (default hemisphere) ; DELAYS (30,120) ; SITES (m10:8821,m7c:8824) ; ONLY=regex of case names
 const { chromium } = require('playwright'); const inject = require('./d-inject.cjs');
 const SET = process.env.SET || 'desk', PIECE = process.env.PIECE || 'hemisphere', DELAYS = (process.env.DELAYS || '30,120').split(',').map(Number);
-const SITES = (process.env.SITES || 'm10:8821,m7c:8824').split(',').map(s => s.split(':')), ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
+const SITES = (process.env.SITES || 'm10:8851,m7c:8824').split(',').map(s => s.split(':')), ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
 const VP = { desk: [1280, 720, 0], desk390: [390, 844, 0], phone664: [390, 664, 1], phone844: [390, 844, 1] }[SET]; const TOUCH = !!VP[2];
 // where to stand (old page scroll) and what to press, on the new page. pt(): a point from the new page's layout
 const S0 = '0', CH = 'chips';      // scroll: a number, 'chips' (chips 40% down) or 'sel:<css>' (that element 45% down)
@@ -42,13 +42,13 @@ const CASES = TOUCH ? [
 ];
 (async () => {
   const b = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'], args: TOUCH ? ['--force-device-scale-factor=2'] : [] });
-  const res = {};
+  const res = {}, LS = {};
   for (const [name, stand, A] of CASES) { if (ONLY && !ONLY.test(name)) continue; for (const d of DELAYS) for (const [site, port] of SITES) {
     const ctx = await b.newContext({ viewport: { width: VP[0], height: VP[1] }, deviceScaleFactor: TOUCH ? 2 : 1, hasTouch: TOUCH });
     await ctx.addInitScript(() => { try { sessionStorage.setItem('earf-opened', '1'); } catch (e) {}
       addEventListener('pagereveal', e => { try { const y = sessionStorage.getItem('__sy'); if (y !== null) { sessionStorage.removeItem('__sy'); scrollTo({ top: +y, behavior: 'instant' }); } } catch (x) {}
         const t = e.viewTransition, t0 = performance.now(); window.__R = { vt: !!t, t0 }; if (t) t.finished.then(() => { window.__R.fin = performance.now() - t0; }, () => { window.__R.fin = performance.now() - t0; });
-        addEventListener('pointerdown', g => { if (window.__R.down == null) window.__R.down = Math.round(performance.now() - t0); }, true);
+        addEventListener('click', g => { if (window.__R.down == null) window.__R.down = Math.round(performance.now() - t0); }, true);
         if (window.__rev) window.__rev(location.pathname); }); });
     if (site === 'm10') await inject(ctx);
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -61,7 +61,8 @@ const CASES = TOUCH ? [
     await p.evaluate(([stand, dNew]) => { const n = document.querySelector('nav.chips'), r = n.getBoundingClientRect(); let y = 0;
       if (stand === 'chips') y = r.top + scrollY - 0.4 * innerHeight; else if (stand.startsWith('sel:')) y = r.top + scrollY + dNew - 0.45 * innerHeight; else y = +stand;
       scrollTo({ top: Math.max(0, y), behavior: 'instant' }); }, [stand, dNew]); await p.waitForTimeout(250);
-    if (site !== 'm10') await p.evaluate(() => sessionStorage.setItem('__sy', String(scrollY)));
+    // (M10b) M7C's scene gets the kept place only where M10b keeps it: the chips in view at the switch
+    if (site !== 'm10') await p.evaluate(() => { const r = document.querySelector('nav.chips').getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) sessionStorage.setItem('__sy', String(scrollY)); });
     armed = true; await p.evaluate(P => document.querySelector(`nav.chips a[href="/${P}/dust"]`).click(), PIECE);
     await Promise.race([rev, new Promise(r => setTimeout(r, 4000))]); const wait = d - (Date.now() - revAt); if (wait > 0) await p.waitForTimeout(wait);
     const pt = await p.evaluate(at => { const q = s => document.querySelector(s); const [k, sel] = at.split(/:(.*)/s); const e = sel ? q(sel) : null; const r = e && e.getBoundingClientRect();
@@ -75,7 +76,7 @@ const CASES = TOUCH ? [
       return null; }, A.at).catch(() => null);
     const at = Date.now() - revAt;
     if (pt) {
-      if (A.t === 'tap') { const cdp = await ctx.newCDPSession(p); const tp = [{ x: pt.x, y: pt.y, radiusX: A.r, radiusY: A.r, force: 1, id: 1 }]; await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: tp }); await new Promise(r => setTimeout(r, 40)); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
+      if (A.t === 'tap') { const cdp = await ctx.newCDPSession(p); try { const w = await cdp.send('Runtime.evaluate', { expression: 'window' }); const ls = (await cdp.send('DOMDebugger.getEventListeners', { objectId: w.result.objectId })).listeners.map(l => l.type).filter(t => /^(pointer|touch)/.test(t)); LS[site] = (LS[site] || new Set()); LS[site].add(ls.sort().join('+') || 'none'); } catch (e) { LS[site] = new Set(['err ' + e.message.slice(0, 40)]); } const tp = [{ x: pt.x, y: pt.y, radiusX: A.r, radiusY: A.r, force: 1, id: 1 }]; await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: tp }); await new Promise(r => setTimeout(r, 40)); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
       else if (A.t === 'click') await p.mouse.click(pt.x, pt.y);
       else if (A.t === 'hold') { await p.mouse.move(pt.x, pt.y); await p.mouse.down(); await p.waitForTimeout(A.ms); await p.mouse.up(); }
       else if (A.t === 'mod') { await p.keyboard.down(A.k); await p.mouse.click(pt.x, pt.y); await p.keyboard.up(A.k); }
@@ -92,4 +93,5 @@ const CASES = TOUCH ? [
   let same = 0, n = 0; const S = o => o ? `${o.path} tabs ${o.tabs} all ${o.all} menu ${o.menu} light ${o.light} focus ${o.focus}${o.fv ? ':fv' : ''}${o.fvKey === null ? '' : ' key>' + (o.fvKey ? 'fv' : 'nofv')}` : '-';
   for (const [k, v] of Object.entries(res)) { const eq = S(v.m10) === S(v.m7c); n++; same += eq;
     console.log(`${eq ? 'same' : 'DIFF'}  ${SET} ${k}  pt ${v.m10 && v.m10.pt}  m10[${S(v.m10)} | at ${v.m10 && v.m10.at} down ${v.m10 && v.m10.down} fin ${v.m10 && v.m10.fin} errs ${v.m10 && v.m10.errs}]${eq ? '' : '  m7c[' + S(v.m7c) + ']'}`); }
+  for (const [k, v] of Object.entries(LS)) console.log(`window pointer/touch listeners at tap time, ${k}: ${[...v].join(' | ')}`);
   console.log(`${SET}: same as M7C ${same}/${n}`); await b.close(); })();

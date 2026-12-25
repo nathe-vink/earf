@@ -31,7 +31,10 @@ for d in sys.argv[1:]:
     for i in range(old[1] + 1, new[0] + 1):
         F = R[i]; sd = float(F.reshape(-1, 3).std(0).mean()); de = detail(F)
         do, dn = np.sqrt(((F - O) ** 2).mean()), np.sqrt(((F - N) ** 2).mean())
-        if sd < 3 and stdN >= 3: lab.append('FLAT')
+        if sd < 3 and stdN >= 3:
+            m = F.reshape(-1, 3).mean(0); g = b.get('ground') or ''
+            gr = [int(g[i:i + 2], 16) for i in (1, 3, 5)] if len(g) == 7 else None
+            lab.append('FLATground' if gr and np.abs(m - gr).max() < 8 else 'FLAT#%02x%02x%02x' % tuple(int(v) for v in m))
         elif dn < 2.5: lab.append('new')
         elif do < 2.5: lab.append('old')
         elif dn < do and de < 0.35 * dN: lab.append('BLUR')
@@ -43,7 +46,9 @@ for d in sys.argv[1:]:
             if prev: out.append(f'{prev}x{c}')
             prev, c = x, 1
     if prev: out.append(f'{prev}x{c}')
-    nb, nf = lab.count('BLUR'), lab.count('FLAT')
-    print(f"{d.split('/')[-1]:30s} {info['MODE']:5s} {b['src'].split('/')[-1]:28s} box {x1-x0}x{y1-y0} picture std {stdN:4.1f} detail {dN:4.1f}  frames {len(lab):3d}  blur {nb:3d}  flat {nf}  | {' '.join(out)}")
-    k = (info['MODE'], 'phone' if info['PH'] else 'desk'); t = tot.setdefault(k, [0, 0, 0, 0, 0]); t[0] += 1; t[1] += nb; t[2] += nf; t[3] = max(t[3], nb); t[4] += 1 if nf else 0
+    nb, nf = lab.count('BLUR'), sum(1 for x in lab if x.startswith('FLAT') and x != 'FLATground'); ng = lab.count('FLATground')
+    print(f"{d.split('/')[-1]:30s} {info['MODE']:5s} {b['src'].split('/')[-1]:28s} box {x1-x0}x{y1-y0} picture std {stdN:4.1f} detail {dN:4.1f}  frames {len(lab):3d}  blur {nb:3d}  flat {nf} ground {ng}  | {' '.join(out)}")
+    vt = [m[0] for m in info['marks'] if m[0].startswith('reveal')]; vt = vt[-1].split('vt=')[-1] if vt else '?'
+    print('   reveal vt=' + vt)
+    k = (info['MODE'], 'phone' if info['PH'] else 'desk', 'fade' if vt == 'true' else 'cut'); t = tot.setdefault(k, [0, 0, 0, 0, 0]); t[0] += 1; t[1] += nb; t[2] += nf; t[3] = max(t[3], nb); t[4] += 1 if nf else 0
 for k, t in sorted(tot.items()): print(f'{k}: runs {t[0]}, blur (placeholder) frames {t[1]} (at most {t[3]} in a run), flat frames {t[2]} (runs with any: {t[4]})')

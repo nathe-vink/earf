@@ -1,0 +1,288 @@
+0 M10b core light x11 d40 off110 | click@3 swap@17 rev@86 vt1 fin@366 down@111 | /core/fog open=false light=true | pup:HTML@153/fo mup:HTML@154/fo 
+1 M7C core light x11 d40 off110 | click@2 swap@11 rev@58 vt0 fin@- down@110 | /core/fog open=false light=true | pdown:IMG@111/fo mdown:IMG@112/fo pup:IMG@151/fo mup:IMG@151/fo click:IMG@151/fo 
+2 M7C hemisphere chip x11 d120 off120 | click@2 swap@11 rev@61 vt0 fin@- down@120 | /hemisphere/fog open=false light=true | pdown:H1@122/fo mdown:H1@123/fo pup:H1@241/fo mup:H1@241/fo click:H1@241/fo 
+3 M10b hemisphere chip x11 d120 off120 | click@2 swap@12 rev@102 vt1 fin@405 down@120 | /hemisphere/fog open=false light=true | pup:HTML@241/fo mup:HTML@241/fo 
+4 M10b hemisphere chip x11 d40 off200 | click@2 swap@12 rev@59 vt1 fin@245 down@200 | /hemisphere/smoke open=false light=true | pdown:HTML@202/fo mdown:HTML@202/fo pup:HTML@241/fo mup:HTML@241/fo click:HTML@242/fo click:IMG<A:smoke>*@243/fo 
+5 M7C hemisphere chip x11 d40 off200 | click@1 swap@10 rev@64 vt0 fin@- down@200 | /hemisphere/fog open=false light=true | pdown:H1@202/fo mdown:H1@203/fo pup:H1@241/fo mup:H1@241/fo click:H1@241/fo 
+6 M7C core light x11 d120 off50 | click@2 swap@12 rev@89 vt0 fin@- down@50 | /core/fog open=false light=true | pup:IMG@171/fo mup:IMG@171/fo 
+7 M10b core light x11 d120 off50 | click@2 swap@12 rev@89 vt1 fin@342 down@51 | /core/fog open=false light=true | pup:HTML@172/fo mup:HTML@172/fo 
+8 M10b core light x11 d120 off180 | click@2 swap@9 rev@62 vt1 fin@303 down@180 | /core/fog open=false light=false | pdown:HTML@182/fo mdown:HTML@183/fo pup:HTML@301/fo mup:HTML@301/fo click:HTML@301/fo click:SPAN<BUTTON:light>*@303/fo 
+9 M7C core light x11 d120 off180 | click@2 swap@10 rev@64 vt0 fin@- down@180 | /core/fog open=false light=true | pdown:IMG@182/fo mdown:IMG@182/fo pup:IMG@301/fo mup:IMG@301/fo click:IMG@301/fo 
+10 M10b hemisphere light x11 d120 off70 | click@1 swap@10 rev@73 vt1 fin@354 down@70 | /hemisphere/fog open=false light=true | pup:HTML@191/fo mup:HTML@192/fo 
+11 M7C hemisphere light x11 d120 off70 | click@2 swap@11 rev@45 vt0 fin@- down@70 | /hemisphere/fog open=false light=true | pup:IMG@192/fo mup:IMG@192/fo 
+12 M10b core chip x11 d120 off70 | click@2 swap@11 rev@84 vt1 fin@330 down@70 | /core/fog open=false light=true | pup:HTML@191/fo mup:HTML@192/fo 
+13 M7C core chip x11 d120 off70 | click@2 swap@10 rev@60 vt0 fin@- down@70 | /core/fog open=false light=true | pup:DIV@191/fo mup:DIV@192/fo 
+14 M7C hemisphere chip x11 d40 off60 | click@2 swap@10 rev@70 vt0 fin@- down@60 | /hemisphere/fog open=false light=true | pup:H1@101/fo mup:H1@101/fo 
+15 M10b hemisphere chip x11 d40 off60 | click@2 swap@10 rev@54 vt1 fin@338 down@60 | /hemisphere/fog open=false light=true | pup:HTML@106/fo mup:HTML@106/fo 
+16 M7C hemisphere light x11 d120 off200 | click@2 swap@10 rev@63 vt0 fin@- down@200 | /hemisphere/fog open=false light=true | pdown:IMG@202/fo mdown:IMG@202/fo pup:IMG@321/fo mup:IMG@321/fo click:IMG@322/fo 
+17 M10b hemisphere light x11 d120 off200 | click@2 swap@10 rev@62 vt1 fin@323 down@200 | /hemisphere/fog open=false light=false | pdown:HTML@202/fo mdown:HTML@202/fo pup:HTML@321/fo mup:HTML@321/fo click:HTML@321/fo click:SPAN<BUTTON:light>*@323/fo 
+18 M10b core light x11 d40 off30 | click@2 swap@10 rev@122 vt1 fin@415 down@30 | /core/fog open=false light=true | pdown:SPAN<BUTTON:light>@41/ic mdown:SPAN<BUTTON:light>@41/ic 
+19 M7C core light x11 d40 off30 | click@2 swap@10 rev@52 vt0 fin@- down@30 | /core/fog open=false light=true |  
+20 M10b hemisphere chip x11 d40 off100 | click@2 swap@12 rev@73 vt1 fin@375 down@100 | /hemisphere/fog open=false light=true | pup:HTML@141/fo mup:HTML@141/fo 
+21 M7C hemisphere chip x11 d40 off100 | click@2 swap@11 rev@64 vt0 fin@- down@100 | /hemisphere/fog open=false light=true | pup:H1@141/fo mup:H1@141/fo 
+22 M7C core chip x11 d40 off190 | click@2 swap@11 rev@65 vt0 fin@- down@190 | /core/fog open=false light=true | pdown:DIV@192/fo mdown:DIV@192/fo pup:DIV@231/fo mup:DIV@231/fo click:DIV@231/fo 
+23 M10b core chip x11 d40 off190 | click@2 swap@11 rev@79 vt1 fin@235 down@190 | /core/smoke open=false light=true | pdown:HTML@192/fo mdown:HTML@192/fo pup:HTML@232/fo mup:HTML@232/fo click:HTML@232/fo click:IMG<A:smoke>*@233/fo 
+24 M7C core light x11 d120 off40 | click@2 swap@12 rev@62 vt0 fin@- down@40 | /core/fog open=false light=true | pup:IMG@161/fo mup:IMG@161/fo 
+25 M10b core light x11 d120 off40 | click@2 swap@12 rev@78 vt1 fin@327 down@40 | /core/fog open=false light=true | pup:HTML@161/fo mup:HTML@161/fo 
+26 M7C hemisphere light x11 d40 off120 | click@2 swap@13 rev@83 vt0 fin@- down@120 | /hemisphere/fog open=false light=true | pdown:IMG@125/fo mdown:IMG@125/fo pup:IMG@162/fo mup:IMG@162/fo click:IMG@162/fo 
+27 M10b hemisphere light x11 d40 off120 | click@1 swap@9 rev@52 vt1 fin@164 down@120 | /hemisphere/fog open=false light=false | pdown:HTML@123/fo mdown:HTML@123/fo pup:HTML@161/fo mup:HTML@161/fo click:HTML@162/fo click:SPAN<BUTTON:light>*@164/fo 
+28 M10b core light x11 d40 off90 | click@2 swap@10 rev@69 vt1 fin@332 down@90 | /core/fog open=false light=true | pup:HTML@132/fo mup:HTML@132/fo 
+29 M7C core light x11 d40 off90 | click@2 swap@12 rev@63 vt0 fin@- down@90 | /core/fog open=false light=true | pup:IMG@132/fo mup:IMG@132/fo 
+30 M7C hemisphere chip x11 d40 off40 | click@2 swap@12 rev@83 vt0 fin@- down@41 | /hemisphere/fog open=false light=true |  
+31 M10b hemisphere chip x11 d40 off40 | click@2 swap@10 rev@62 vt1 fin@379 down@40 | /hemisphere/fog open=false light=true |  
+32 M10b core chip x11 d120 off150 | click@2 swap@12 rev@77 vt1 fin@279 down@150 | /core/smoke open=false light=true | pdown:HTML@152/fo mdown:HTML@153/fo pup:HTML@276/fo mup:HTML@276/fo click:HTML@277/fo click:IMG<A:smoke>*@278/fo 
+33 M7C core chip x11 d120 off150 | click@2 swap@10 rev@46 vt0 fin@- down@150 | /core/fog open=false light=true | pdown:DIV@152/fo mdown:DIV@152/fo pup:DIV@271/fo mup:DIV@271/fo click:DIV@271/fo 
+34 M10b core chip x11 d40 off140 | click@2 swap@9 rev@77 vt1 fin@184 down@140 | /core/smoke open=false light=true | pdown:HTML@142/fo mdown:HTML@142/fo pup:HTML@181/fo mup:HTML@182/fo click:HTML@182/fo click:IMG<A:smoke>*@183/fo 
+35 M7C core chip x11 d40 off140 | click@2 swap@16 rev@81 vt0 fin@- down@140 | /core/fog open=false light=true | pdown:DIV@142/fo mdown:DIV@143/fo pup:DIV@181/fo mup:DIV@181/fo click:DIV@182/fo 
+36 M10b core chip x11 d40 off70 | click@2 swap@11 rev@88 vt1 fin@334 down@70 | /core/fog open=false light=true |  
+37 M7C core chip x11 d40 off70 | click@2 swap@11 rev@76 vt0 fin@- down@70 | /core/fog open=false light=true | pup:DIV@111/fo mup:DIV@112/fo 
+38 M7C hemisphere chip x11 d40 off70 | click@2 swap@14 rev@67 vt0 fin@- down@70 | /hemisphere/fog open=false light=true | pup:H1@111/fo mup:H1@111/fo 
+39 M10b hemisphere chip x11 d40 off70 | click@1 swap@46 rev@114 vt1 fin@398 down@70 | /hemisphere/fog open=false light=true |  
+40 M10b hemisphere chip x11 d120 off140 | click@2 swap@11 rev@62 vt1 fin@265 down@140 | /hemisphere/smoke open=false light=true | pdown:HTML@143/fo mdown:HTML@144/fo pup:HTML@261/fo mup:HTML@262/fo click:HTML@262/fo click:IMG<A:smoke>*@263/fo 
+41 M7C hemisphere chip x11 d120 off140 | click@2 swap@12 rev@74 vt0 fin@- down@140 | /hemisphere/fog open=false light=true | pdown:H1@142/fo mdown:H1@142/fo pup:H1@261/fo mup:H1@262/fo click:H1@262/fo 
+42 M10b core chip x11 d40 off120 | click@1 swap@10 rev@73 vt1 fin@164 down@120 | /core/smoke open=false light=true | pdown:HTML@123/fo mdown:HTML@123/fo pup:HTML@161/fo mup:HTML@161/fo click:HTML@161/fo click:IMG<A:smoke>*@163/fo 
+43 M7C core chip x11 d40 off120 | click@2 swap@12 rev@84 vt0 fin@- down@120 | /core/fog open=false light=true | pdown:DIV@122/fo mdown:DIV@122/fo pup:DIV@161/fo mup:DIV@161/fo click:DIV@161/fo 
+44 M10b hemisphere light x11 d40 off40 | click@2 swap@11 rev@71 vt1 fin@360 down@40 | /hemisphere/fog open=false light=true |  
+45 M7C hemisphere light x11 d40 off40 | click@2 swap@10 rev@58 vt0 fin@- down@40 | /hemisphere/fog open=false light=true |  
+46 M10b hemisphere chip x11 d40 off160 | click@1 swap@9 rev@71 vt1 fin@204 down@160 | /hemisphere/smoke open=false light=true | pdown:HTML@162/fo mdown:HTML@163/fo pup:HTML@201/fo mup:HTML@201/fo click:HTML@201/fo click:IMG<A:smoke>*@202/fo 
+47 M7C hemisphere chip x11 d40 off160 | click@2 swap@10 rev@65 vt0 fin@- down@160 | /hemisphere/fog open=false light=true | pdown:H1@162/fo mdown:H1@162/fo pup:H1@201/fo mup:H1@201/fo click:H1@201/fo 
+48 M10b hemisphere chip x11 d120 off100 | click@1 swap@10 rev@71 vt1 fin@354 down@100 | /hemisphere/fog open=false light=true | pup:HTML@222/fo mup:HTML@222/fo 
+49 M7C hemisphere chip x11 d120 off100 | click@2 swap@10 rev@63 vt0 fin@- down@100 | /hemisphere/fog open=false light=true | pdown:H1@103/fo mdown:H1@103/fo pup:H1@221/fo mup:H1@221/fo click:H1@221/fo 
+50 M10b core chip x11 d40 off60 | click@2 swap@10 rev@82 vt1 fin@350 down@60 | /core/fog open=false light=true |  
+51 M7C core chip x11 d40 off60 | click@2 swap@13 rev@78 vt0 fin@- down@60 | /core/fog open=false light=true |  
+52 M7C core light x11 d40 off100 | click@1 swap@8 rev@54 vt0 fin@- down@100 | /core/fog open=false light=true | pdown:IMG@102/fo mdown:IMG@102/fo pup:IMG@141/fo mup:IMG@141/fo click:IMG@141/fo 
+53 M10b core light x11 d40 off100 | click@1 swap@8 rev@48 vt1 fin@142 down@100 | /core/fog open=false light=false | pdown:HTML@102/fo mdown:HTML@102/fo pup:HTML@141/fo mup:HTML@141/fo click:HTML@141/fo click:SPAN<BUTTON:light>*@142/fo 
+54 M10b hemisphere light x11 d40 off140 | click@1 swap@7 rev@55 vt1 fin@182 down@140 | /hemisphere/fog open=false light=false | pdown:HTML@142/fo mdown:HTML@142/fo pup:HTML@181/fo mup:HTML@181/fo click:HTML@181/fo click:SPAN<BUTTON:light>*@182/fo 
+55 M7C hemisphere light x11 d40 off140 | click@1 swap@9 rev@60 vt0 fin@- down@140 | /hemisphere/fog open=false light=true | pdown:IMG@142/fo mdown:IMG@142/fo pup:IMG@181/fo mup:IMG@181/fo click:IMG@181/fo 
+56 M10b core chip x11 d120 off60 | click@1 swap@9 rev@63 vt1 fin@317 down@60 | /core/fog open=false light=true | pup:HTML@181/fo mup:HTML@181/fo 
+57 M7C core chip x11 d120 off60 | click@1 swap@9 rev@43 vt0 fin@- down@60 | /core/fog open=false light=true | pup:DIV@181/fo mup:DIV@181/fo 
+58 M7C hemisphere chip x11 d40 off180 | click@1 swap@15 rev@72 vt0 fin@- down@180 | /hemisphere/fog open=false light=true | pdown:H1@182/fo mdown:H1@182/fo pup:H1@221/fo mup:H1@221/fo click:H1@221/fo 
+59 M10b hemisphere chip x11 d40 off180 | click@1 swap@9 rev@61 vt1 fin@224 down@180 | /hemisphere/smoke open=false light=true | pdown:HTML@182/fo mdown:HTML@182/fo pup:HTML@221/fo mup:HTML@221/fo click:HTML@221/fo click:IMG<A:smoke>*@222/fo 
+60 M10b core chip x11 d120 off40 | click@1 swap@11 rev@71 vt1 fin@320 down@40 | /core/fog open=false light=true | pup:HTML@161/fo mup:HTML@161/fo 
+61 M7C core chip x11 d120 off40 | click@1 swap@9 rev@69 vt0 fin@- down@40 | /core/fog open=false light=true | pup:DIV@161/fo mup:DIV@161/fo 
+62 M10b hemisphere light x11 d120 off90 | click@2 swap@9 rev@76 vt1 fin@333 down@90 | /hemisphere/fog open=false light=true | pup:HTML@211/fo mup:HTML@211/fo 
+63 M7C hemisphere light x11 d120 off90 | click@2 swap@11 rev@72 vt0 fin@- down@90 | /hemisphere/fog open=false light=true | pup:IMG@211/fo mup:IMG@212/fo 
+64 M7C core light x11 d120 off170 | click@2 swap@9 rev@44 vt0 fin@- down@170 | /core/fog open=false light=true | pdown:IMG@173/fo mdown:IMG@173/fo pup:IMG@291/fo mup:IMG@291/fo click:IMG@291/fo 
+65 M10b core light x11 d120 off170 | click@1 swap@9 rev@66 vt1 fin@292 down@170 | /core/fog open=false light=false | pdown:HTML@173/fo mdown:HTML@173/fo pup:HTML@291/fo mup:HTML@291/fo click:HTML@291/fo click:SPAN<BUTTON:light>*@292/fo 
+66 M7C core chip x11 d40 off50 | click@2 swap@10 rev@71 vt0 fin@- down@50 | /core/fog open=false light=true |  
+67 M10b core chip x11 d40 off50 | click@2 swap@9 rev@76 vt1 fin@366 down@50 | /core/fog open=false light=true |  
+68 M7C hemisphere light x11 d120 off110 | click@1 swap@9 rev@64 vt0 fin@- down@110 | /hemisphere/fog open=false light=true | pdown:IMG@112/fo mdown:IMG@112/fo pup:IMG@231/fo mup:IMG@231/fo click:IMG@231/fo 
+69 M10b hemisphere light x11 d120 off110 | click@1 swap@10 rev@73 vt1 fin@233 down@110 | /hemisphere/fog open=false light=false | pdown:HTML@116/fo mdown:HTML@117/fo pup:HTML@231/fo mup:HTML@231/fo click:HTML@231/fo click:SPAN<BUTTON:light>*@233/fo 
+70 M10b core light x11 d120 off200 | click@2 swap@10 rev@77 vt1 fin@323 down@200 | /core/fog open=false light=false | pdown:HTML@202/fo mdown:HTML@202/fo pup:HTML@321/fo mup:HTML@321/fo click:HTML@321/fo click:SPAN<BUTTON:light>*@323/fo 
+71 M7C core light x11 d120 off200 | click@2 swap@10 rev@62 vt0 fin@- down@200 | /core/fog open=false light=true | pdown:IMG@203/fo mdown:IMG@203/fo pup:IMG@321/fo mup:IMG@321/fo click:IMG@321/fo 
+72 M10b hemisphere light x11 d120 off80 | click@2 swap@14 rev@74 vt1 fin@340 down@80 | /hemisphere/fog open=false light=true | pup:HTML@201/fo mup:HTML@201/fo 
+73 M7C hemisphere light x11 d120 off80 | click@1 swap@9 rev@61 vt0 fin@- down@80 | /hemisphere/fog open=false light=true | pup:IMG@201/fo mup:IMG@201/fo 
+74 M7C core chip x11 d120 off90 | click@1 swap@13 rev@73 vt0 fin@- down@90 | /core/fog open=false light=true | pup:DIV@211/fo mup:DIV@211/fo 
+75 M10b core chip x11 d120 off90 | click@1 swap@10 rev@70 vt1 fin@336 down@91 | /core/fog open=false light=true | pup:HTML@212/fo mup:HTML@212/fo 
+76 M10b core chip x11 d40 off100 | click@1 swap@9 rev@75 vt1 fin@314 down@101 | /core/fog open=false light=true | pup:HTML@143/fo mup:HTML@143/fo 
+77 M7C core chip x11 d40 off100 | click@2 swap@10 rev@60 vt0 fin@- down@100 | /core/fog open=false light=true | pdown:DIV@102/fo mdown:DIV@102/fo pup:DIV@141/fo mup:DIV@141/fo click:DIV@141/fo 
+78 M10b core chip x11 d40 off90 | click@1 swap@9 rev@60 vt1 fin@334 down@90 | /core/fog open=false light=true | pup:HTML@131/fo mup:HTML@131/fo 
+79 M7C core chip x11 d40 off90 | click@2 swap@12 rev@75 vt0 fin@- down@90 | /core/fog open=false light=true | pup:DIV@131/fo mup:DIV@132/fo 
+80 M7C core chip x11 d120 off160 | click@2 swap@10 rev@76 vt0 fin@- down@160 | /core/fog open=false light=true | pdown:DIV@163/fo mdown:DIV@163/fo pup:DIV@281/fo mup:DIV@281/fo click:DIV@281/fo 
+81 M10b core chip x11 d120 off160 | click@1 swap@10 rev@94 vt1 fin@284 down@160 | /core/smoke open=false light=true | pdown:HTML@163/fo mdown:HTML@163/fo pup:HTML@281/fo mup:HTML@281/fo click:HTML@281/fo click:IMG<A:smoke>*@283/fo 
+82 M10b core light x11 d120 off80 | click@1 swap@10 rev@75 vt1 fin@340 down@80 | /core/fog open=false light=true | pup:HTML@201/fo mup:HTML@201/fo 
+83 M7C core light x11 d120 off80 | click@2 swap@10 rev@91 vt0 fin@- down@80 | /core/fog open=false light=true | pup:IMG@202/fo mup:IMG@202/fo 
+84 M10b hemisphere light x11 d120 off140 | click@2 swap@10 rev@91 vt1 fin@265 down@140 | /hemisphere/fog open=false light=false | pdown:HTML@143/fo mdown:HTML@143/fo pup:HTML@264/fo mup:HTML@264/fo click:HTML@264/fo click:SPAN<BUTTON:light>*@265/fo 
+85 M7C hemisphere light x11 d120 off140 | click@1 swap@9 rev@86 vt0 fin@- down@140 | /hemisphere/fog open=false light=true | pdown:IMG@142/fo mdown:IMG@142/fo pup:IMG@261/fo mup:IMG@261/fo click:IMG@261/fo 
+86 M10b core chip x11 d120 off180 | click@2 swap@10 rev@80 vt1 fin@304 down@180 | /core/smoke open=false light=true | pdown:HTML@183/fo mdown:HTML@184/fo pup:HTML@301/fo mup:HTML@301/fo click:HTML@301/fo click:IMG<A:smoke>*@302/fo 
+87 M7C core chip x11 d120 off180 | click@2 swap@11 rev@62 vt0 fin@- down@180 | /core/fog open=false light=true | pdown:DIV@182/fo mdown:DIV@182/fo pup:DIV@301/fo mup:DIV@301/fo click:DIV@301/fo 
+88 M10b hemisphere chip x11 d120 off110 | click@2 swap@10 rev@81 vt1 fin@350 down@110 | /hemisphere/fog open=false light=true | pup:HTML@231/fo mup:HTML@231/fo 
+89 M7C hemisphere chip x11 d120 off110 | click@1 swap@9 rev@62 vt0 fin@- down@110 | /hemisphere/fog open=false light=true | pdown:H1@112/fo mdown:H1@112/fo pup:H1@231/fo mup:H1@231/fo click:H1@231/fo 
+90 M7C hemisphere chip x11 d40 off30 | click@1 swap@10 rev@64 vt0 fin@- down@30 | /hemisphere/fog open=false light=true |  
+91 M10b hemisphere chip x11 d40 off30 | click@1 swap@9 rev@52 vt1 fin@334 down@30 | /hemisphere/fog open=false light=true |  
+92 M7C hemisphere chip x11 d40 off150 | click@2 swap@10 rev@72 vt0 fin@- down@150 | /hemisphere/fog open=false light=true | pdown:H1@153/fo mdown:H1@153/fo pup:H1@191/fo mup:H1@191/fo click:H1@191/fo 
+93 M10b hemisphere chip x11 d40 off150 | click@1 swap@10 rev@83 vt1 fin@195 down@150 | /hemisphere/smoke open=false light=true | pdown:HTML@152/fo mdown:HTML@152/fo pup:HTML@191/fo mup:HTML@191/fo click:HTML@191/fo click:IMG<A:smoke>*@193/fo 
+94 M10b hemisphere light x11 d40 off200 | click@1 swap@9 rev@68 vt1 fin@242 down@200 | /hemisphere/fog open=false light=false | pdown:HTML@203/fo mdown:HTML@204/fo pup:HTML@241/fo mup:HTML@241/fo click:HTML@241/fo click:SPAN<BUTTON:light>*@242/fo 
+95 M7C hemisphere light x11 d40 off200 | click@2 swap@9 rev@70 vt0 fin@- down@200 | /hemisphere/fog open=false light=true | pdown:IMG@202/fo mdown:IMG@203/fo pup:IMG@241/fo mup:IMG@241/fo click:IMG@241/fo 
+96 M7C hemisphere chip x11 d120 off30 | click@1 swap@10 rev@44 vt0 fin@- down@30 | /hemisphere/fog open=false light=true | pup:H1@151/fo mup:H1@151/fo 
+97 M10b hemisphere chip x11 d120 off30 | click@2 swap@10 rev@70 vt1 fin@341 down@30 | /hemisphere/fog open=false light=true | pup:HTML@151/fo mup:HTML@151/fo 
+98 M7C core light x11 d120 off70 | click@1 swap@10 rev@63 vt0 fin@- down@70 | /core/fog open=false light=true | pup:IMG@192/fo mup:IMG@192/fo 
+99 M10b core light x11 d120 off70 | click@1 swap@11 rev@63 vt1 fin@307 down@70 | /core/fog open=false light=true | pup:HTML@191/fo mup:HTML@191/fo 
+100 M7C core light x11 d120 off90 | click@1 swap@8 rev@56 vt0 fin@- down@90 | /core/fog open=false light=true | pdown:IMG@93/fo mdown:IMG@93/fo pup:IMG@211/fo mup:IMG@211/fo click:IMG@211/fo 
+101 M10b core light x11 d120 off90 | click@1 swap@10 rev@65 vt1 fin@305 down@90 | /core/fog open=false light=true | pup:HTML@211/fo mup:HTML@211/fo 
+102 M10b core light x11 d120 off140 | click@1 swap@10 rev@76 vt1 fin@263 down@140 | /core/fog open=false light=false | pdown:HTML@144/fo mdown:HTML@144/fo pup:HTML@261/fo mup:HTML@261/fo click:HTML@261/fo click:SPAN<BUTTON:light>*@262/fo 
+103 M7C core light x11 d120 off140 | click@1 swap@9 rev@69 vt0 fin@- down@140 | /core/fog open=false light=true | pdown:IMG@142/fo mdown:IMG@143/fo pup:IMG@261/fo mup:IMG@261/fo click:IMG@261/fo 
+104 M7C hemisphere light x11 d120 off50 | click@2 swap@10 rev@83 vt0 fin@- down@50 | /hemisphere/fog open=false light=true | pup:IMG@171/fo mup:IMG@171/fo 
+105 M10b hemisphere light x11 d120 off50 | click@1 swap@10 rev@81 vt1 fin@323 down@50 | /hemisphere/fog open=false light=true | pup:HTML@171/fo mup:HTML@172/fo 
+106 M7C core chip x11 d40 off180 | click@1 swap@10 rev@72 vt0 fin@- down@180 | /core/fog open=false light=true | pdown:DIV@183/fo mdown:DIV@183/fo pup:DIV@221/fo mup:DIV@221/fo click:DIV@221/fo 
+107 M10b core chip x11 d40 off180 | click@1 swap@9 rev@75 vt1 fin@224 down@180 | /core/smoke open=false light=true | pdown:HTML@182/fo mdown:HTML@183/fo pup:HTML@221/fo mup:HTML@221/fo click:HTML@221/fo click:IMG<A:smoke>*@222/fo 
+108 M10b hemisphere chip x11 d40 off170 | click@2 swap@11 rev@79 vt1 fin@215 down@170 | /hemisphere/smoke open=false light=true | pdown:HTML@173/fo mdown:HTML@174/fo pup:HTML@211/fo mup:HTML@211/fo click:HTML@211/fo click:IMG<A:smoke>*@212/fo 
+109 M7C hemisphere chip x11 d40 off170 | click@1 swap@10 rev@74 vt0 fin@- down@170 | /hemisphere/fog open=false light=true | pdown:H1@173/fo mdown:H1@174/fo pup:H1@211/fo mup:H1@211/fo click:H1@211/fo 
+110 M10b core light x11 d40 off70 | click@1 swap@9 rev@90 vt1 fin@344 down@70 | /core/fog open=false light=true |  
+111 M7C core light x11 d40 off70 | click@1 swap@10 rev@81 vt0 fin@- down@70 | /core/fog open=false light=true | pup:IMG@111/fo mup:IMG@112/fo 
+112 M10b hemisphere light x11 d120 off170 | click@2 swap@10 rev@85 vt1 fin@293 down@170 | /hemisphere/fog open=false light=false | pdown:HTML@173/fo mdown:HTML@173/fo pup:HTML@292/fo mup:HTML@292/fo click:HTML@292/fo click:SPAN<BUTTON:light>*@293/fo 
+113 M7C hemisphere light x11 d120 off170 | click@1 swap@10 rev@68 vt0 fin@- down@170 | /hemisphere/fog open=false light=true | pdown:IMG@173/fo mdown:IMG@173/fo pup:IMG@294/fo mup:IMG@294/fo click:IMG@294/fo 
+114 M7C core light x11 d120 off100 | click@2 swap@11 rev@62 vt0 fin@- down@100 | /core/fog open=false light=true | pdown:IMG@102/fo mdown:IMG@103/fo pup:IMG@224/fo mup:IMG@224/fo click:IMG@224/fo 
+115 M10b core light x11 d120 off100 | click@2 swap@10 rev@77 vt1 fin@328 down@100 | /core/fog open=false light=true | pup:HTML@221/fo mup:HTML@221/fo 
+116 M7C core chip x11 d120 off170 | click@1 swap@10 rev@69 vt0 fin@- down@170 | /core/fog open=false light=true | pdown:DIV@172/fo mdown:DIV@173/fo pup:DIV@291/fo mup:DIV@291/fo click:DIV@291/fo 
+117 M10b core chip x11 d120 off170 | click@1 swap@10 rev@75 vt1 fin@293 down@170 | /core/smoke open=false light=true | pdown:HTML@173/fo mdown:HTML@173/fo pup:HTML@291/fo mup:HTML@291/fo click:HTML@291/fo click:IMG<A:smoke>*@292/fo 
+118 M10b core light x11 d40 off190 | click@2 swap@11 rev@73 vt1 fin@232 down@190 | /core/fog open=false light=false | pdown:HTML@193/fo mdown:HTML@193/fo pup:HTML@231/fo mup:HTML@231/fo click:HTML@231/fo click:SPAN<BUTTON:light>*@232/fo 
+119 M7C core light x11 d40 off190 | click@1 swap@10 rev@72 vt0 fin@- down@190 | /core/fog open=false light=true | pdown:IMG@193/fo mdown:IMG@193/fo pup:IMG@231/fo mup:IMG@231/fo click:IMG@231/fo 
+120 M10b hemisphere light x11 d120 off60 | click@1 swap@8 rev@72 vt1 fin@331 down@60 | /hemisphere/fog open=false light=true | pup:HTML@181/fo mup:HTML@181/fo 
+121 M7C hemisphere light x11 d120 off60 | click@2 swap@8 rev@51 vt0 fin@- down@60 | /hemisphere/fog open=false light=true | pup:IMG@181/fo mup:IMG@181/fo 
+122 M10b core chip x11 d40 off200 | click@1 swap@10 rev@76 vt1 fin@244 down@200 | /core/smoke open=false light=true | pdown:HTML@202/fo mdown:HTML@202/fo pup:HTML@241/fo mup:HTML@241/fo click:HTML@241/fo click:IMG<A:smoke>*@242/fo 
+123 M7C core chip x11 d40 off200 | click@1 swap@8 rev@63 vt0 fin@- down@200 | /core/fog open=false light=true | pdown:DIV@203/fo mdown:DIV@203/fo pup:DIV@241/fo mup:DIV@241/fo click:DIV@241/fo 
+124 M7C core chip x11 d120 off30 | click@1 swap@10 rev@60 vt0 fin@- down@30 | /core/fog open=false light=true | pup:DIV@151/fo mup:DIV@151/fo 
+125 M10b core chip x11 d120 off30 | click@1 swap@8 rev@71 vt1 fin@308 down@30 | /core/fog open=false light=true | pup:HTML@151/fo mup:HTML@151/fo 
+126 M7C core chip x11 d120 off200 | click@1 swap@8 rev@60 vt0 fin@- down@200 | /core/fog open=false light=true | pdown:DIV@203/fo mdown:DIV@203/fo pup:DIV@321/fo mup:DIV@321/fo click:DIV@321/fo 
+127 M10b core chip x11 d120 off200 | click@1 swap@9 rev@71 vt1 fin@316 down@200 | /core/smoke open=false light=true | pdown:HTML@203/fo mdown:HTML@203/fo pup:IMG<A:smoke>@321/fo mup:IMG<A:smoke>@321/fo click:HTML@321/fo click:IMG<A:smoke>*@322/fo 
+128 M7C core chip x11 d40 off170 | click@1 swap@10 rev@68 vt0 fin@- down@170 | /core/fog open=false light=true | pdown:DIV@173/fo mdown:DIV@173/fo pup:DIV@211/fo mup:DIV@211/fo click:DIV@211/fo 
+129 M10b core chip x11 d40 off170 | click@2 swap@9 rev@70 vt1 fin@214 down@170 | /core/smoke open=false light=true | pdown:HTML@173/fo mdown:HTML@173/fo pup:HTML@211/fo mup:HTML@211/fo click:HTML@211/fo click:IMG<A:smoke>*@212/fo 
+130 M7C hemisphere chip x11 d120 off170 | click@1 swap@8 rev@56 vt0 fin@- down@170 | /hemisphere/fog open=false light=true | pdown:H1@173/fo mdown:H1@173/fo pup:H1@291/fo mup:H1@291/fo click:H1@291/fo 
+131 M10b hemisphere chip x11 d120 off170 | click@1 swap@8 rev@69 vt1 fin@296 down@170 | /hemisphere/smoke open=false light=true | pdown:HTML@173/fo mdown:HTML@173/fo pup:HTML@294/fo mup:HTML@294/fo click:HTML@294/fo click:IMG<A:smoke>*@295/fo 
+132 M10b hemisphere chip x11 d120 off180 | click@1 swap@9 rev@70 vt1 fin@303 down@180 | /hemisphere/smoke open=false light=true | pdown:HTML@183/fo mdown:HTML@183/fo pup:HTML@301/fo mup:HTML@301/fo click:HTML@301/fo click:IMG<A:smoke>*@302/fo 
+133 M7C hemisphere chip x11 d120 off180 | click@1 swap@8 rev@69 vt0 fin@- down@180 | /hemisphere/fog open=false light=true | pdown:H1@183/fo mdown:H1@183/fo pup:H1@301/fo mup:H1@301/fo click:H1@301/fo 
+134 M10b core light x11 d120 off120 | click@1 swap@8 rev@73 vt1 fin@242 down@120 | /core/fog open=false light=false | pdown:HTML@123/fo mdown:HTML@123/fo pup:HTML@241/fo mup:HTML@241/fo click:HTML@241/fo click:SPAN<BUTTON:light>*@242/fo 
+135 M7C core light x11 d120 off120 | click@1 swap@11 rev@72 vt0 fin@- down@120 | /core/fog open=false light=true | pdown:IMG@123/fo mdown:IMG@123/fo pup:IMG@241/fo mup:IMG@241/fo click:IMG@241/fo 
+136 M10b core chip x11 d40 off110 | click@2 swap@11 rev@84 vt1 fin@320 down@110 | /core/fog open=false light=true | pup:HTML@150/fo mup:HTML@151/fo 
+137 M7C core chip x11 d40 off110 | click@1 swap@13 rev@90 vt0 fin@- down@110 | /core/fog open=false light=true | pup:DIV@151/fo mup:DIV@151/fo 
+138 M7C core chip x11 d120 off50 | click@1 swap@11 rev@72 vt0 fin@- down@50 | /core/fog open=false light=true | pup:DIV@171/fo mup:DIV@171/fo 
+139 M10b core chip x11 d120 off50 | click@1 swap@12 rev@65 vt1 fin@325 down@50 | /core/fog open=false light=true | pup:HTML@171/fo mup:HTML@171/fo 
+140 M10b core chip x11 d120 off190 | click@4 swap@12 rev@78 vt1 fin@314 down@190 | /core/smoke open=false light=true | pdown:HTML@193/fo mdown:HTML@194/fo pup:HTML@311/fo mup:HTML@311/fo click:HTML@311/fo click:IMG<A:smoke>*@312/fo 
+141 M7C core chip x11 d120 off190 | click@1 swap@9 rev@75 vt0 fin@- down@190 | /core/fog open=false light=true | pdown:DIV@193/fo mdown:DIV@193/fo pup:DIV@311/fo mup:DIV@311/fo click:DIV@311/fo 
+142 M7C hemisphere chip x11 d120 off190 | click@1 swap@10 rev@94 vt0 fin@- down@190 | /hemisphere/fog open=false light=true | pdown:H1@193/fo mdown:H1@193/fo pup:H1@311/fo mup:H1@311/fo click:H1@311/fo 
+143 M10b hemisphere chip x11 d120 off190 | click@1 swap@10 rev@88 vt1 fin@315 down@190 | /hemisphere/smoke open=false light=true | pdown:HTML@193/fo mdown:HTML@193/fo pup:HTML@311/fo mup:HTML@312/fo click:HTML@312/fo click:IMG<A:smoke>*@313/fo 
+144 M7C hemisphere light x11 d120 off30 | click@1 swap@11 rev@73 vt0 fin@- down@30 | /hemisphere/fog open=false light=true | pup:IMG@151/fo mup:IMG@151/fo 
+145 M10b hemisphere light x11 d120 off30 | click@1 swap@8 rev@83 vt1 fin@313 down@30 | /hemisphere/fog open=false light=true | pup:HTML@151/fo mup:HTML@151/fo 
+146 M10b hemisphere chip x11 d40 off120 | click@1 swap@8 rev@74 vt1 fin@164 down@120 | /hemisphere/smoke open=false light=true | pdown:HTML@123/fo mdown:HTML@123/fo pup:HTML@161/fo mup:HTML@161/fo click:HTML@161/fo click:IMG<A:smoke>*@162/fo 
+147 M7C hemisphere chip x11 d40 off120 | click@1 swap@9 rev@69 vt0 fin@- down@120 | /hemisphere/fog open=false light=true | pdown:H1@123/fo mdown:H1@123/fo pup:H1@161/fo mup:H1@161/fo click:H1@161/fo 
+148 M10b hemisphere chip x11 d120 off40 | click@2 swap@12 rev@89 vt1 fin@360 down@40 | /hemisphere/fog open=false light=true | pup:HTML@161/fo mup:HTML@161/fo 
+149 M7C hemisphere chip x11 d120 off40 | click@1 swap@11 rev@76 vt0 fin@- down@40 | /hemisphere/fog open=false light=true | pup:H1@161/fo mup:H1@161/fo 
+150 M10b hemisphere light x11 d120 off190 | click@3 swap@13 rev@89 vt1 fin@312 down@190 | /hemisphere/fog open=false light=false | pdown:HTML@194/fo mdown:HTML@194/fo pup:HTML@311/fo mup:HTML@311/fo click:HTML@311/fo click:SPAN<BUTTON:light>*@312/fo 
+151 M7C hemisphere light x11 d120 off190 | click@1 swap@11 rev@83 vt0 fin@- down@190 | /hemisphere/fog open=false light=true | pdown:IMG@194/fo mdown:IMG@194/fo pup:IMG@311/fo mup:IMG@311/fo click:IMG@311/fo 
+152 M7C hemisphere light x11 d120 off100 | click@1 swap@12 rev@82 vt0 fin@- down@100 | /hemisphere/fog open=false light=true | pup:IMG@221/fo mup:IMG@221/fo 
+153 M10b hemisphere light x11 d120 off100 | click@1 swap@9 rev@80 vt1 fin@330 down@100 | /hemisphere/fog open=false light=true | pup:HTML@221/fo mup:HTML@221/fo 
+154 M7C core light x11 d40 off130 | click@1 swap@11 rev@60 vt0 fin@- down@130 | /core/fog open=false light=true | pdown:IMG@133/fo mdown:IMG@133/fo pup:IMG@171/fo mup:IMG@171/fo click:IMG@171/fo 
+155 M10b core light x11 d40 off130 | click@1 swap@10 rev@85 vt1 fin@172 down@130 | /core/fog open=false light=false | pdown:HTML@134/fo mdown:HTML@134/fo pup:HTML@171/fo mup:HTML@171/fo click:HTML@171/fo click:SPAN<BUTTON:light>*@172/fo 
+156 M7C hemisphere chip x11 d40 off190 | click@1 swap@11 rev@82 vt0 fin@- down@190 | /hemisphere/fog open=false light=true | pdown:H1@195/fo mdown:H1@195/fo pup:H1@231/fo mup:H1@231/fo click:H1@231/fo 
+157 M10b hemisphere chip x11 d40 off190 | click@1 swap@10 rev@115 vt1 fin@235 down@190 | /hemisphere/smoke open=false light=true | pdown:HTML@193/fo mdown:HTML@193/fo pup:HTML@232/fo mup:HTML@232/fo click:HTML@232/fo click:IMG<A:smoke>*@233/fo 
+158 M10b hemisphere chip x11 d40 off80 | click@1 swap@10 rev@75 vt1 fin@324 down@80 | /hemisphere/fog open=false light=true | pup:HTML@121/fo mup:HTML@121/fo 
+159 M7C hemisphere chip x11 d40 off80 | click@1 swap@11 rev@76 vt0 fin@- down@80 | /hemisphere/fog open=false light=true | pup:H1@121/fo mup:H1@121/fo 
+160 M7C hemisphere chip x11 d120 off90 | click@1 swap@11 rev@81 vt0 fin@- down@90 | /hemisphere/fog open=false light=true | pup:H1@211/fo mup:H1@211/fo 
+161 M10b hemisphere chip x11 d120 off90 | click@1 swap@11 rev@89 vt1 fin@352 down@90 | /hemisphere/fog open=false light=true | pup:HTML@211/fo mup:HTML@211/fo 
+162 M10b hemisphere light x11 d40 off180 | click@2 swap@11 rev@81 vt1 fin@223 down@180 | /hemisphere/fog open=false light=false | pdown:HTML@183/fo mdown:HTML@184/fo pup:HTML@222/fo mup:HTML@222/fo click:HTML@222/fo click:SPAN<BUTTON:light>*@223/fo 
+163 M7C hemisphere light x11 d40 off180 | click@1 swap@9 rev@74 vt0 fin@- down@180 | /hemisphere/fog open=false light=true | pdown:IMG@184/fo mdown:IMG@184/fo pup:IMG@221/fo mup:IMG@221/fo click:IMG@221/fo 
+164 M10b hemisphere light x11 d40 off170 | click@1 swap@11 rev@75 vt1 fin@212 down@170 | /hemisphere/fog open=false light=false | pdown:HTML@174/fo mdown:HTML@175/fo pup:HTML@211/fo mup:HTML@211/fo click:HTML@211/fo click:SPAN<BUTTON:light>*@212/fo 
+165 M7C hemisphere light x11 d40 off170 | click@1 swap@12 rev@83 vt0 fin@- down@170 | /hemisphere/fog open=false light=true | pdown:IMG@173/fo mdown:IMG@173/fo pup:IMG@211/fo mup:IMG@211/fo click:IMG@211/fo 
+166 M7C hemisphere light x11 d40 off100 | click@1 swap@13 rev@115 vt0 fin@- down@100 | /hemisphere/fog open=false light=true |  
+167 M10b hemisphere light x11 d40 off100 | click@1 swap@11 rev@90 vt1 fin@362 down@100 | /hemisphere/fog open=false light=true | pup:HTML@141/fo mup:HTML@141/fo 
+168 M10b hemisphere light x11 d120 off150 | click@1 swap@11 rev@91 vt1 fin@276 down@150 | /hemisphere/fog open=false light=false | pdown:HTML@154/fo mdown:HTML@154/fo pup:HTML@274/fo mup:HTML@275/fo click:HTML@275/fo click:SPAN<BUTTON:light>*@276/fo 
+169 M7C hemisphere light x11 d120 off150 | click@1 swap@14 rev@102 vt0 fin@- down@150 | /hemisphere/fog open=false light=true | pdown:IMG@153/fo mdown:IMG@154/fo pup:IMG@271/fo mup:IMG@271/fo click:IMG@271/fo 
+170 M10b hemisphere chip x11 d120 off160 | click@1 swap@11 rev@94 vt1 fin@285 down@160 | /hemisphere/smoke open=false light=true | pdown:HTML@164/fo mdown:HTML@164/fo pup:HTML@281/fo mup:HTML@281/fo click:HTML@281/fo click:IMG<A:smoke>*@283/fo 
+171 M7C hemisphere chip x11 d120 off160 | click@1 swap@14 rev@97 vt0 fin@- down@160 | /hemisphere/fog open=false light=true | pdown:H1@164/fo mdown:H1@164/fo pup:H1@284/fo mup:H1@284/fo click:H1@284/fo 
+172 M7C core chip x11 d120 off110 | click@1 swap@11 rev@87 vt0 fin@- down@110 | /core/fog open=false light=true | pup:DIV@231/fo mup:DIV@231/fo 
+173 M10b core chip x11 d120 off110 | click@1 swap@11 rev@92 vt1 fin@352 down@110 | /core/fog open=false light=true | pup:HTML@231/fo mup:HTML@232/fo 
+174 M10b core light x11 d40 off60 | click@2 swap@13 rev@102 vt1 fin@346 down@60 | /core/fog open=false light=true |  
+175 M7C core light x11 d40 off60 | click@1 swap@13 rev@91 vt0 fin@- down@60 | /core/fog open=false light=true |  
+176 M7C hemisphere chip x11 d40 off50 | click@1 swap@11 rev@78 vt0 fin@- down@50 | /hemisphere/fog open=false light=true |  
+177 M10b hemisphere chip x11 d40 off50 | click@2 swap@10 rev@86 vt1 fin@345 down@50 | /hemisphere/fog open=false light=true |  
+178 M7C core light x11 d40 off150 | click@2 swap@11 rev@81 vt0 fin@- down@150 | /core/fog open=false light=true | pdown:IMG@154/fo mdown:IMG@154/fo pup:IMG@191/fo mup:IMG@191/fo click:IMG@191/fo 
+179 M10b core light x11 d40 off150 | click@1 swap@10 rev@92 vt1 fin@193 down@150 | /core/fog open=false light=false | pdown:HTML@153/fo mdown:HTML@153/fo pup:HTML@191/fo mup:HTML@192/fo click:HTML@192/fo click:SPAN<BUTTON:light>*@193/fo 
+180 M10b hemisphere chip x11 d120 off150 | click@2 swap@15 rev@97 vt1 fin@277 down@150 | /hemisphere/smoke open=false light=true | pdown:HTML@154/fo mdown:HTML@154/fo pup:HTML@273/fo mup:HTML@273/fo click:HTML@274/fo click:IMG<A:smoke>*@275/fo 
+181 M7C hemisphere chip x11 d120 off150 | click@2 swap@16 rev@104 vt0 fin@- down@150 | /hemisphere/fog open=false light=true | pdown:H1@162/fo mdown:H1@162/fo pup:H1@272/fo mup:H1@272/fo click:H1@272/fo 
+182 M10b core light x11 d120 off110 | click@2 swap@12 rev@96 vt1 fin@359 down@111 | /core/fog open=false light=true | pup:HTML@232/fo mup:HTML@232/fo 
+183 M7C core light x11 d120 off110 | click@1 swap@13 rev@101 vt0 fin@- down@114 | /core/fog open=false light=true | pup:IMG@235/fo mup:IMG@235/fo 
+184 M7C hemisphere light x11 d40 off130 | click@2 swap@14 rev@112 vt0 fin@- down@132 | /hemisphere/fog open=false light=true | pup:IMG@173/fo mup:IMG@173/fo 
+185 M10b hemisphere light x11 d40 off130 | click@2 swap@12 rev@93 vt1 fin@172 down@130 | /hemisphere/fog open=false light=false | pdown:HTML@136/fo mdown:HTML@136/fo pup:HTML@171/fo mup:HTML@171/fo click:HTML@171/fo click:SPAN<BUTTON:light>*@172/fo 
+186 M7C hemisphere light x11 d120 off160 | click@2 swap@12 rev@76 vt0 fin@- down@160 | /hemisphere/fog open=false light=true | pdown:IMG@163/fo mdown:IMG@163/fo pup:IMG@281/fo mup:IMG@281/fo click:IMG@281/fo 
+187 M10b hemisphere light x11 d120 off160 | click@2 swap@14 rev@111 vt1 fin@282 down@160 | /hemisphere/fog open=false light=false | pdown:HTML@164/fo mdown:HTML@164/fo pup:HTML@281/fo mup:HTML@281/fo click:HTML@281/fo click:SPAN<BUTTON:light>*@282/fo 
+188 M10b hemisphere chip x11 d40 off140 | click@1 swap@14 rev@105 vt1 fin@373 down@140 | /hemisphere/fog open=false light=true | pup:HTML@181/fo mup:HTML@181/fo 
+189 M7C hemisphere chip x11 d40 off140 | click@2 swap@12 rev@87 vt0 fin@- down@140 | /hemisphere/fog open=false light=true | pdown:H1@146/fo mdown:H1@146/fo pup:H1@181/fo mup:H1@181/fo click:H1@181/fo 
+190 M10b hemisphere chip x11 d120 off200 | click@2 swap@11 rev@94 vt1 fin@325 down@200 | /hemisphere/smoke open=false light=true | pdown:HTML@203/fo mdown:HTML@204/fo pup:HTML@321/fo mup:HTML@321/fo click:HTML@321/fo click:IMG<A:smoke>*@322/fo 
+191 M7C hemisphere chip x11 d120 off200 | click@1 swap@15 rev@99 vt0 fin@- down@200 | /hemisphere/fog open=false light=true | pdown:H1@204/fo mdown:H1@204/fo pup:H1@321/fo mup:H1@321/fo click:H1@321/fo 
+192 M10b core light x11 d40 off120 | click@2 swap@12 rev@98 vt1 fin@338 down@120 | /core/fog open=false light=true | pup:HTML@161/fo mup:HTML@161/fo 
+193 M7C core light x11 d40 off120 | click@1 swap@12 rev@83 vt0 fin@- down@120 | /core/fog open=false light=true | pdown:IMG@125/fo mdown:IMG@125/fo pup:IMG@161/fo mup:IMG@161/fo click:IMG@161/fo 
+194 M10b hemisphere light x11 d40 off30 | click@2 swap@12 rev@96 vt1 fin@346 down@30 | /hemisphere/fog open=false light=true |  
+195 M7C hemisphere light x11 d40 off30 | click@2 swap@13 rev@82 vt0 fin@- down@30 | /hemisphere/fog open=false light=true |  
+196 M7C core light x11 d40 off50 | click@2 swap@14 rev@109 vt0 fin@- down@50 | /core/fog open=false light=true |  
+197 M10b core light x11 d40 off50 | click@1 swap@13 rev@102 vt1 fin@342 down@50 | /core/fog open=false light=true |  
+198 M7C hemisphere light x11 d40 off150 | click@1 swap@11 rev@88 vt0 fin@- down@150 | /hemisphere/fog open=false light=true | pdown:IMG@153/fo mdown:IMG@154/fo pup:IMG@191/fo mup:IMG@191/fo click:IMG@191/fo 
+199 M10b hemisphere light x11 d40 off150 | click@1 swap@9 rev@77 vt1 fin@193 down@151 | /hemisphere/fog open=false light=false | pdown:HTML@154/fo mdown:HTML@154/fo pup:HTML@191/fo mup:HTML@192/fo click:HTML@192/fo click:SPAN<BUTTON:light>*@192/fo 
+200 M10b hemisphere light x11 d40 off60 | click@1 swap@12 rev@103 vt1 fin@354 down@60 | /hemisphere/fog open=false light=true |  
+201 M7C hemisphere light x11 d40 off60 | click@2 swap@14 rev@155 vt0 fin@- down@60 | /hemisphere/fog open=false light=true |  
+202 M7C hemisphere chip x11 d120 off70 | click@3 swap@11 rev@90 vt0 fin@- down@70 | /hemisphere/fog open=false light=true | pup:H1@191/fo mup:H1@191/fo 
+203 M10b hemisphere chip x11 d120 off70 | click@1 swap@14 rev@96 vt1 fin@354 down@70 | /hemisphere/fog open=false light=true | pup:HTML@191/fo mup:HTML@192/fo 
+204 M7C core light x11 d40 off140 | click@2 swap@13 rev@94 vt0 fin@- down@140 | /core/fog open=false light=true | pdown:IMG@144/fo mdown:IMG@144/fo pup:IMG@181/fo mup:IMG@181/fo click:IMG@181/fo 
+205 M10b core light x11 d40 off140 | click@1 swap@13 rev@108 vt1 fin@182 down@140 | /core/fog open=false light=false | pdown:HTML@144/fo mdown:HTML@144/fo pup:HTML@181/fo mup:HTML@181/fo click:HTML@181/fo click:SPAN<BUTTON:light>*@182/fo 
+206 M7C hemisphere light x11 d40 off70 | click@1 swap@12 rev@91 vt0 fin@- down@70 | /hemisphere/fog open=false light=true |  
+207 M10b hemisphere light x11 d40 off70 | click@1 swap@12 rev@98 vt1 fin@343 down@70 | /hemisphere/fog open=false light=true |  
+208 M10b core light x11 d40 off200 | click@1 swap@13 rev@117 vt1 fin@242 down@200 | /core/fog open=false light=false | pdown:HTML@204/fo mdown:HTML@204/fo pup:HTML@241/fo mup:HTML@241/fo click:HTML@241/fo click:SPAN<BUTTON:light>*@242/fo 
+209 M7C core light x11 d40 off200 | click@1 swap@11 rev@86 vt0 fin@- down@200 | /core/fog open=false light=true | pdown:IMG@204/fo mdown:IMG@204/fo pup:IMG@241/fo mup:IMG@241/fo click:IMG@241/fo 
+210 M7C core light x11 d120 off190 | click@1 swap@11 rev@75 vt0 fin@- down@190 | /core/fog open=false light=true | pdown:IMG@194/fo mdown:IMG@194/fo pup:IMG@311/fo mup:IMG@311/fo click:IMG@311/fo 
+211 M10b core light x11 d120 off190 | click@1 swap@13 rev@99 vt1 fin@312 down@190 | /core/fog open=false light=false | pdown:HTML@194/fo mdown:HTML@194/fo pup:HTML@311/fo mup:HTML@311/fo click:HTML@311/fo click:SPAN<BUTTON:light>*@312/fo 
+212 M7C hemisphere light x11 d40 off80 | click@1 swap@13 rev@93 vt0 fin@- down@80 | /hemisphere/fog open=false light=true | pup:IMG@123/fo mup:IMG@124/fo 
+213 M10b hemisphere light x11 d40 off80 | click@2 swap@11 rev@97 vt1 fin@350 down@80 | /hemisphere/fog open=false light=true |  
+214 M7C hemisphere light x11 d120 off130 | click@1 swap@12 rev@97 vt0 fin@- down@130 | /hemisphere/fog open=false light=true | pdown:IMG@134/fo mdown:IMG@134/fo pup:IMG@251/fo mup:IMG@251/fo click:IMG@251/fo 
+215 M10b hemisphere light x11 d120 off130 | click@1 swap@11 rev@108 vt1 fin@354 down@130 | /hemisphere/fog open=false light=true | pup:HTML@251/fo mup:HTML@251/fo 
+216 M10b hemisphere chip x11 d40 off110 | click@2 swap@11 rev@103 vt1 fin@374 down@110 | /hemisphere/fog open=false light=true | pup:HTML@152/fo mup:HTML@152/fo 
+217 M7C hemisphere chip x11 d40 off110 | click@2 swap@15 rev@100 vt0 fin@- down@110 | /hemisphere/fog open=false light=true | pup:H1@151/fo mup:H1@151/fo 
+218 M10b hemisphere light x11 d120 off120 | click@2 swap@14 rev@122 vt1 fin@390 down@120 | /hemisphere/fog open=false light=true | pup:HTML@241/fo mup:HTML@241/fo 
+219 M7C hemisphere light x11 d120 off120 | click@1 swap@14 rev@101 vt0 fin@- down@120 | /hemisphere/fog open=false light=true | pup:IMG@241/fo mup:IMG@241/fo 
+220 M7C hemisphere light x11 d120 off40 | click@1 swap@14 rev@102 vt0 fin@- down@40 | /hemisphere/fog open=false light=true | pup:IMG@161/fo mup:IMG@161/fo 
+221 M10b hemisphere light x11 d120 off40 | click@1 swap@11 rev@105 vt1 fin@373 down@40 | /hemisphere/fog open=false light=true | pup:HTML@161/fo mup:HTML@161/fo 
+222 M10b hemisphere light x11 d40 off190 | click@1 swap@13 rev@110 vt1 fin@232 down@190 | /hemisphere/fog open=false light=false | pdown:HTML@194/fo mdown:HTML@194/fo pup:HTML@231/fo mup:HTML@231/fo click:HTML@231/fo click:SPAN<BUTTON:light>*@232/fo 
+223 M7C hemisphere light x11 d40 off190 | click@1 swap@12 rev@87 vt0 fin@- down@190 | /hemisphere/fog open=false light=true | pdown:IMG@194/fo mdown:IMG@194/fo pup:IMG@231/fo mup:IMG@231/fo click:IMG@231/fo 
+224 M10b hemisphere light x11 d40 off160 | click@1 swap@11 rev@100 vt1 fin@203 down@160 | /hemisphere/fog open=false light=false | pdown:HTML@164/fo mdown:HTML@164/fo pup:HTML@201/fo mup:HTML@201/fo click:HTML@201/fo click:SPAN<BUTTON:light>*@202/fo 
+225 M7C hemisphere light x11 d40 off160 | click@1 swap@12 rev@92 vt0 fin@- down@160 | /hemisphere/fog open=false light=true | pdown:IMG@165/fo mdown:IMG@165/fo pup:IMG@201/fo mup:IMG@201/fo click:IMG@201/fo 
+226 M7C core chip x11 d40 off130 | click@1 swap@12 rev@104 vt0 fin@- down@130 | /core/fog open=false light=true | pup:DIV@171/fo mup:DIV@172/fo 
+227 M10b core chip x11 d40 off130 | click@2 swap@14 rev@107 vt1 fin@367 down@130 | /core/fog open=false light=true | pup:HTML@171/fo mup:HTML@171/fo 
+228 M7C hemisphere light x11 d120 off180 | click@1 swap@12 rev@104 vt0 fin@- down@180 | /hemisphere/fog open=false light=true | pdown:IMG@184/fo mdown:IMG@185/fo pup:IMG@301/fo mup:IMG@301/fo click:IMG@301/fo 
+229 M10b hemisphere light x11 d120 off180 | click@2 swap@12 rev@102 vt1 fin@302 down@180 | /hemisphere/fog open=false light=false | pdown:HTML@184/fo mdown:HTML@185/fo pup:HTML@301/fo mup:HTML@301/fo click:HTML@301/fo click:SPAN<BUTTON:light>*@302/fo 
+230 M7C hemisphere chip x11 d40 off90 | click@1 swap@12 rev@92 vt0 fin@- down@90 | /hemisphere/fog open=false light=true | pup:H1@131/fo mup:H1@131/fo 
+231 M10b hemisphere chip x11 d40 off90 | click@1 swap@13 rev@112 vt1 fin@370 down@90 | /hemisphere/fog open=false light=true |  
+232 M10b core light x11 d40 off40 | click@1 swap@11 rev@106 vt1 fin@353 down@40 | /core/fog open=false light=true |  
+233 M7C core light x11 d40 off40 | click@1 swap@12 rev@93 vt0 fin@- down@40 | /core/fog open=false light=true |  
+234 M10b core chip x11 d40 off30 | click@2 swap@15 rev@183 vt1 fin@471 down@30 | /core/fog open=false light=true | pdown:IMG<A:smoke>@41/ic mdown:IMG<A:smoke>@41/ic 
+235 M7C core chip x11 d40 off30 | click@1 swap@15 rev@132 vt0 fin@- down@30 | /core/fog open=false light=true |  
+236 M7C core chip x11 d120 off100 | click@1 swap@12 rev@94 vt0 fin@- down@100 | /core/fog open=false light=true | pup:DIV@221/fo mup:DIV@221/fo 
+237 M10b core chip x11 d120 off100 | click@1 swap@12 rev@107 vt1 fin@366 down@100 | /core/fog open=false light=true | pup:HTML@221/fo mup:HTML@221/fo 
+238 M10b hemisphere chip x11 d40 off130 | click@1 swap@11 rev@97 vt1 fin@344 down@130 | /hemisphere/fog open=false light=true | pup:HTML@171/fo mup:HTML@171/fo 
+239 M7C hemisphere chip x11 d40 off130 | click@1 swap@13 rev@107 vt0 fin@- down@130 | /hemisphere/fog open=false light=true | pup:H1@171/fo mup:H1@171/fo 
+240 M10b core light x11 d120 off150 | click@1 swap@12 rev@101 vt1 fin@279 down@150 | /core/fog open=false light=false | pdown:HTML@154/fo mdown:HTML@154/fo pup:HTML@278/fo mup:HTML@278/fo click:HTML@278/fo click:SPAN<BUTTON:light>*@279/fo 
+241 M7C core light x11 d120 off150 | click@1 swap@14 rev@98 vt0 fin@- down@150 | /core/fog open=false light=true | pdown:IMG@154/fo mdown:IMG@154/fo pup:IMG@271/fo mup:IMG@271/fo click:IMG@271/fo 
+242 M7C hemisphere chip x11 d120 off80 | click@1 swap@12 rev@95 vt0 fin@- down@80 | /hemisphere/fog open=false light=true | pup:H1@201/fo mup:H1@201/fo 
+243 M10b hemisphere chip x11 d120 off80 | click@1 swap@11 rev@99 vt1 fin@373 down@80 | /hemisphere/fog open=false light=true | pup:HTML@201/fo mup:HTML@201/fo 
+244 M7C core light x11 d40 off160 | click@1 swap@12 rev@93 vt0 fin@- down@160 | /core/fog open=false light=true | pdown:IMG@161/fo mdown:IMG@161/fo pup:IMG@201/fo mup:IMG@201/fo click:IMG@201/fo 
+245 M10b core light x11 d40 off160 | click@1 swap@11 rev@98 vt1 fin@203 down@160 | /core/fog open=false light=false | pdown:HTML@164/fo mdown:HTML@164/fo pup:HTML@201/fo mup:HTML@202/fo click:HTML@202/fo click:SPAN<BUTTON:light>*@203/fo 
+246 M7C core light x11 d120 off160 | click@1 swap@12 rev@90 vt0 fin@- down@160 | /core/fog open=false light=true | pdown:IMG@164/fo mdown:IMG@164/fo pup:IMG@281/fo mup:IMG@281/fo click:IMG@281/fo 
+247 M10b core light x11 d120 off160 | click@1 swap@12 rev@102 vt1 fin@282 down@160 | /core/fog open=false light=false | pdown:HTML@164/fo mdown:HTML@164/fo pup:HTML@281/fo mup:HTML@281/fo click:HTML@281/fo click:SPAN<BUTTON:light>*@282/fo 
+248 M10b core light x11 d40 off80 | click@1 swap@12 rev@107 vt1 fin@344 down@80 | /core/fog open=false light=true |  
+249 M7C core light x11 d40 off80 | click@1 swap@12 rev@94 vt0 fin@- down@80 | /core/fog open=false light=true | pup:IMG@122/fo mup:IMG@122/fo 
+250 M10b core chip x11 d120 off140 | click@1 swap@12 rev@108 vt1 fin@264 down@140 | /core/smoke open=false light=true | pdown:HTML@144/fo mdown:HTML@144/fo pup:HTML@261/fo mup:HTML@261/fo click:HTML@261/fo click:IMG<A:smoke>*@262/fo 
+251 M7C core chip x11 d120 off140 | click@1 swap@12 rev@94 vt0 fin@- down@140 | /core/fog open=false light=true | pdown:DIV@144/fo mdown:DIV@144/fo pup:DIV@261/fo mup:DIV@261/fo click:DIV@261/fo 
+252 M7C core light x11 d120 off130 | click@1 swap@14 rev@93 vt0 fin@- down@130 | /core/fog open=false light=true | pdown:IMG@134/fo mdown:IMG@134/fo pup:IMG@251/fo mup:IMG@251/fo click:IMG@251/fo 
+253 M10b core light x11 d120 off130 | click@1 swap@11 rev@101 vt1 fin@366 down@131 | /core/fog open=false light=true | pup:HTML@252/fo mup:HTML@252/fo 
+254 M10b core light x11 d40 off180 | click@2 swap@15 rev@124 vt1 fin@223 down@180 | /core/fog open=false light=false | pdown:HTML@185/fo mdown:HTML@185/fo pup:HTML@221/fo mup:HTML@221/fo click:HTML@221/fo click:SPAN<BUTTON:light>*@222/fo 
+255 M7C core light x11 d40 off180 | click@1 swap@15 rev@105 vt0 fin@- down@180 | /core/fog open=false light=true | pdown:IMG@185/fo mdown:IMG@185/fo pup:IMG@221/fo mup:IMG@221/fo click:IMG@221/fo 
+256 M7C core chip x11 d120 off80 | click@1 swap@17 rev@113 vt0 fin@- down@80 | /core/fog open=false light=true | pup:DIV@201/fo mup:DIV@201/fo 
+257 M10b core chip x11 d120 off80 | click@2 swap@17 rev@130 vt1 fin@401 down@80 | /core/fog open=false light=true | pup:HTML@201/fo mup:HTML@201/fo 
+258 M10b hemisphere light x11 d40 off50 | click@1 swap@15 rev@125 vt1 fin@386 down@50 | /hemisphere/fog open=false light=true |  
+259 M7C hemisphere light x11 d40 off50 | click@1 swap@15 rev@115 vt0 fin@- down@50 | /hemisphere/fog open=false light=true |  
+260 M7C hemisphere chip x11 d120 off60 | click@1 swap@13 rev@102 vt0 fin@- down@60 | /hemisphere/fog open=false light=true | pup:H1@181/fo mup:H1@181/fo 
+261 M10b hemisphere chip x11 d120 off60 | click@1 swap@13 rev@122 vt1 fin@404 down@60 | /hemisphere/fog open=false light=true | pup:HTML@182/fo mup:HTML@182/fo 
+262 M10b core chip x11 d40 off80 | click@1 swap@12 rev@105 vt1 fin@357 down@80 | /core/fog open=false light=true |  
+263 M7C core chip x11 d40 off80 | click@1 swap@15 rev@106 vt0 fin@- down@80 | /core/fog open=false light=true |  
+264 M7C core chip x11 d40 off40 | click@1 swap@16 rev@145 vt0 fin@- down@40 | /core/fog open=false light=true |  
+265 M10b core chip x11 d40 off40 | click@2 swap@16 rev@123 vt1 fin@400 down@40 | /core/fog open=false light=true |  
+266 M7C core light x11 d120 off30 | click@1 swap@15 rev@107 vt0 fin@- down@30 | /core/fog open=false light=true | pup:IMG@151/fo mup:IMG@151/fo 
+267 M10b core light x11 d120 off30 | click@2 swap@15 rev@200 vt1 fin@480 down@30 | /core/fog open=false light=true | pdown:SPAN<BUTTON:light>@41/ic mdown:SPAN<BUTTON:light>@41/ic 
+268 M10b core chip x11 d120 off120 | click@1 swap@14 rev@119 vt1 fin@367 down@120 | /core/fog open=false light=true | pup:HTML@242/fo mup:HTML@242/fo 
+269 M7C core chip x11 d120 off120 | click@1 swap@15 rev@101 vt0 fin@- down@120 | /core/fog open=false light=true | pup:DIV@241/fo mup:DIV@241/fo 
+270 M7C core chip x11 d120 off130 | click@2 swap@15 rev@160 vt0 fin@- down@130 | /core/fog open=false light=true | pup:DIV@251/fo mup:DIV@251/fo 
+271 M10b core chip x11 d120 off130 | click@1 swap@13 rev@119 vt1 fin@364 down@130 | /core/fog open=false light=true | pup:HTML@251/fo mup:HTML@251/fo 
+272 M10b hemisphere light x11 d40 off90 | click@3 swap@16 rev@114 vt1 fin@378 down@90 | /hemisphere/fog open=false light=true |  
+273 M7C hemisphere light x11 d40 off90 | click@2 swap@17 rev@120 vt0 fin@- down@90 | /hemisphere/fog open=false light=true |  
+274 M7C core chip x11 d40 off150 | click@2 swap@16 rev@122 vt0 fin@- down@150 | /core/fog open=false light=true | pdown:DIV@156/fo mdown:DIV@157/fo pup:DIV@191/fo mup:DIV@191/fo click:DIV@191/fo 
+275 M10b core chip x11 d40 off150 | click@1 swap@15 rev@126 vt1 fin@396 down@150 | /core/fog open=false light=true | pup:HTML@191/fo mup:HTML@191/fo 
+276 M7C core light x11 d40 off170 | click@1 swap@15 rev@141 vt0 fin@- down@170 | /core/fog open=false light=true | pup:IMG@212/fo mup:IMG@212/fo 
+277 M10b core light x11 d40 off170 | click@1 swap@15 rev@123 vt1 fin@213 down@170 | /core/fog open=false light=false | pdown:HTML@175/fo mdown:HTML@176/fo pup:HTML@211/fo mup:HTML@211/fo click:HTML@211/fo click:SPAN<BUTTON:light>*@212/fo 
+278 M7C core chip x11 d40 off160 | click@2 swap@18 rev@161 vt0 fin@- down@160 | /core/fog open=false light=true | pup:DIV@201/fo mup:DIV@201/fo 
+279 M10b core chip x11 d40 off160 | click@1 swap@16 rev@120 vt1 fin@375 down@160 | /core/fog open=false light=true | pup:HTML@205/fo mup:HTML@205/fo 
+280 M10b core light x11 d120 off60 | click@1 swap@14 rev@157 vt1 fin@433 down@60 | /core/fog open=false light=true |  
+281 M7C core light x11 d120 off60 | click@2 swap@20 rev@131 vt0 fin@- down@60 | /core/fog open=false light=true | pup:IMG@181/fo mup:IMG@181/fo 
+282 M7C hemisphere light x11 d40 off110 | click@2 swap@16 rev@117 vt0 fin@- down@111 | /hemisphere/fog open=false light=true | pup:IMG@152/fo mup:IMG@152/fo 
+283 M10b hemisphere light x11 d40 off110 | click@1 swap@15 rev@122 vt1 fin@414 down@110 | /hemisphere/fog open=false light=true |  
+284 M10b hemisphere chip x11 d120 off50 | click@2 swap@13 rev@119 vt1 fin@381 down@51 | /hemisphere/fog open=false light=true | pup:HTML@172/fo mup:HTML@172/fo 
+285 M7C hemisphere chip x11 d120 off50 | click@2 swap@20 rev@137 vt0 fin@- down@50 | /hemisphere/fog open=false light=true | pup:H1@172/fo mup:H1@172/fo 
+286 M10b hemisphere chip x11 d120 off130 | click@2 swap@18 rev@127 vt1 fin@411 down@130 | /hemisphere/fog open=false light=true | pup:HTML@251/fo mup:HTML@251/fo 
+287 M7C hemisphere chip x11 d120 off130 | click@2 swap@17 rev@136 vt0 fin@- down@130 | /hemisphere/fog open=false light=true | pup:H1@251/fo mup:H1@251/fo 
