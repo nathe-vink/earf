@@ -613,6 +613,8 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
         # (K1, the coordinator's 20:48 note) keep-place only: no cross-document view transition, no hold, no press
         # layer, no ta(): a chip switch cuts straight to the new colour at the reader's place, and every press is the
         # browser's own, as on M7C (keep-head.js: the record at pageswap, keep() at pagereveal, the eager pictures)
+        # (K1b) a pinch releases the hold only when visualViewport.scale changes; a viewport resize without one (the
+        # first frame on a slow cold load, a phone's URL bar) no longer drops it before the title font arrives
         cv += '\n<script>' + HEAD_JS + '</script>'
     nx = '\n' + CFG['head'](path, title, desc)          # noindex, the icons, the canonical address, the share card
     return f'''<!doctype html>
