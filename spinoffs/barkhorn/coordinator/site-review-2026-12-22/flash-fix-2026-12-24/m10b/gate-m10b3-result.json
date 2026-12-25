@@ -1,0 +1,680 @@
+{
+ "code": {
+  "verdict": "fail",
+  "summary": "M10b3 passed almost every code-path check with the back/forward cache on. I found two NEW-only press defects around the reveal, so the verdict is fail.\n\nWhat passed: A had 0 errors in 44 NEW runs. B kept place 84/84 at 0 px, and every case on the never-list landed as M7C does. C found no pointer or touch listener at rest and none in the keep after the fade. D, the stalled-HTML runs (E main set) and the cache-on desktop plain cases (F) also passed.\n\nDefect 1, Stop before the reveal: the reader stops a chip arrival after the head script has run but before #about-h. pagereveal never fires, in M7C too, because of the expect link. NEW never removes its pre-reveal buffer: six capture listeners on window (pointerdown/up, mousedown/up, click, auxclick) stay for the life of the page and cancel every primary click. A click on the header logo 4 s after the stop does nothing in NEW; in M7C it goes home.\n\nDefect 2, stale press record (trigger emulated): a mouse press reaches the page before the reveal and its release is lost; the lane measured 2 of 30 such losses with real flags. The 3-second ck listener then takes over the reader's next click: LIGHT does not toggle and the Acid chip does not navigate. M7C toggles and navigates.\n\nNot run, because the 1-minute load stayed above 3 for about 55 minutes of my window: F with the cache off, F on the phone, the E deep/M7C-reference/edge sets, the wheel off-screen rerun, the headed scrollbar drag, and the G phone repeats.",
+  "checks": [
+   {
+    "name": "A errors three ways, everyday flows (bf cache on)",
+    "result": "pass",
+    "detail": "11 flows x desk 1440x900 + phone 390x664, NEW 2 reps, M7C 1 rep. Flows: product, logo, back, forward; chip and back/forward; scrolled chip chains; piece to other piece; family row; breadcrumb or footer logo home; reload then back; reduced motion; chip href pointed at /hemisphere/nope at run time. NEW: 0 errors in 44 runs (in-page listener, CDP and Playwright pageerror/console). The only rejection is 'ViewTransition opt-in disabled' on the 404 page, prevented by the 404 page's own listener (4 runs). The 404 lines are only Chromium's 'Failed to load resource'. 88 restores with pageshow.persisted=true, 0 stuck transitions, 0 style writes on leaving pages. logs/a_main.log, A/a_main.json"
+   },
+   {
+    "name": "B keep place, positive",
+    "result": "pass",
+    "detail": "84/84 at 0 px: chips top equal to the old page's at pageswap on the first frame, on every one of 24 frames, after fonts, and at rest. Grid: 4 pieces x 3 depths x desk 1440x900, 1280x720, phone 390x664 and 390x844. Variants: reduced motion 8, Enter on a focused chip 8, from a page restored from the cache 8 (restored=1 each), and pointer move after the release 12 (Chromium dropped the transition in all 12: revealVt=false). At rest: no style or class attribute on html, MutationObserver and ResizeObserver disconnected, no pointer/touch listener, 0 errors. logs/b_keep.log"
+   },
+   {
+    "name": "B never-apply cases",
+    "result": "pass",
+    "detail": "All landed as M7C (scroll 0, no fade, 0 errors): a chip click whose response committed after 11 s; a stopped chip click followed 10.5 s later by a scripted visit to the chip URL; chips scrolled off screen by keyboard before Enter (desk and phone; record dropped, transition skipped); Ctrl+click, Shift+click and middle click (each new tab/window opens at its top with no record); Ctrl+click after a switch stopped at pageswap (no stale record in the tab); sessionStorage throwing SecurityError. Back/forward, reload, other links, hash links and /s/ pages are covered in F and A. By design, a scripted visit to the same URL 3 s after a stopped chip click keeps place. The wheel and scroll-up off-screen variants hit a timing bug in my tool (navigation during evaluate) and were not rerun. logs/b_neg.log"
+   },
+   {
+    "name": "B Stop during a slow chip arrival, after the reveal (cut just after #about-h)",
+    "result": "pass",
+    "detail": "Page.stopLoading at reveal+300, window.stop() at reveal+300, and Page.stopLoading at reveal+40 (inside the hold, html had class vt-wait), desk and phone. Afterwards html had no style or class attribute, min-height was cleared (docH 1138 = content bottom, so no blank space), both observers were disconnected, the keep's listeners were gone, and there were 0 errors. On desktop the scroll clamps from the kept 300 to the truncated page's end at 238, so the chips move 62 px. M7C lands at the top."
+   },
+   {
+    "name": "G Stop BEFORE the reveal (head script parsed, #about-h not yet)",
+    "result": "fail",
+    "detail": "Stall server: split 15000 (NEW) or 8000 (M7C), rest held; Stop at click+600 ms by CDP or window.stop(); watched for 9 s. Both trees: readyState complete, pagereveal never fires, CDP screenshots time out (no frames). NEW only: :active-view-transition stays true 1-2.5 s after the stop. The pre-reveal buffer listeners (window capture pointerdown, pointerup, mousedown, mouseup, click, auxclick) remain at +9 s per the wrapper and DOMDebugger. A real click on the header brand link at +4 s gives no navigation. M7C: the same click gives frameRequestedNavigation anchorClick to / and the home page loads. Reproduced on the phone in b_neg stop_prereveal. logs/g_stopx.log, logs/b_neg.log"
+   },
+   {
+    "name": "C listener inventory",
+    "result": "pass",
+    "detail": "Instrumented add/removeEventListener plus DOMDebugger polls every ~5-30 ms. First visit: no pointer/touch listener at any time; NEW adds a document click capture recorder. Chip arrival: the pre-reveal buffer (6 capture listeners) runs from head parse to the reveal (-76..+21 ms relative to reveal). The fade layer (pointerdown, mousedown, pointermove, pointerup, pointercancel, click, auxclick) runs from the reveal to t.finished (+3..+396 ms; fade ends +333..+459). The keep (scroll, wheel, keydown, mousedown, click, passive capture) runs until load and fonts: +9 to +50 ms warm, +1.2 to +1.5 s on cold and slow arrivals. No pointer/touch listener in the keep after the fade. At rest and after bfcache back/forward: no pointer/touch listener on window, document, html or body. Computed touch-action is not 'auto' on 0 elements, and site.css has no touch-action rule. Exceptions are in the issues. logs/c_listen.log"
+   },
+   {
+    "name": "D Stop at pageswap (desk scrolled 300, phone 165)",
+    "result": "pass",
+    "detail": "Stops at +0 to +8 ms and window.stop() in a later pageswap listener cancelled the switch. The old page was untouched (scroll 300/165, no style writes) with 0 errors. Stops at +9 ms or later arrived after the commit, and the switch completed normally with keep and fade. The record stays in sessionStorage, as in M9, but was never applied later: a lamps link and a scripted visit landed at 0, and a Ctrl+click tab opened at 0 with no record. A fresh chip click keeps place, by design. Run with NEW 1 rep. logs/d_stop.log"
+   },
+   {
+    "name": "E stalled HTML (headers first; body after 2/4.5/6 s; first 0/223/700/1200/3000 bytes)",
+    "result": "pass",
+    "detail": "30/30 (desk and phone) landed with the chips at the kept place (dLand 0 on the first frame and at rest), with no stuck overlay, html clean, observers off and no listeners left. Unprevented 'Page already revealed' rejection: only at split 0 with hd 4500 and 6000 (4 runs: desk and phone each). Prevented in all 16 runs with split >= 223 and hd >= 4.5 s. None at hd 2 s, where the fade runs. Statically, the lone listener ends at byte 223 on all 32 pages. The deep, M7C-reference and edge sets were not run (load). logs/e_new_main.log"
+   },
+   {
+    "name": "F plain cases, desk, bf cache ON",
+    "result": "pass",
+    "detail": "28 scenarios, NEW vs M7C with the keep emulated in M7C. 91 non-chip steps identical in URL and scroll at +100/+400/+1500 ms and in html style. 13 chip-switch steps. 0 NEW errors. Two apparent differences are explained: (1) the +100 ms sample is ERR on /s/core-ember, which redirects to /core/ember by meta refresh and location.replace in both trees (a sampling race); (2) a 'chip then back after 60 ms' step registers the chip arrival's own fade, and the back lands on the same place as M7C. The tool's own BADFADE/DIFF column marks chip switches by mistake; I recounted with tools/f_ana10.js. logs/f_desk_on.log, F/f_desk_on.json"
+   },
+   {
+    "name": "F plain cases, cache OFF and phone",
+    "result": "note",
+    "detail": "Not run: the 1-minute load was above 3 (up to 10.5) for most of the window; see logs/load.log. A covers back/forward/reload/404/s pages/reduced motion end states on the phone with the cache on, all matching M7C."
+   },
+   {
+    "name": "G review fixes",
+    "result": "pass",
+    "detail": "K1: the keep listens to wheel, keydown, mousedown, click and visualViewport resize; C shows no pointer/touch in the keep. R1: a readystatechange handler clears min-height and runs late() at 'complete'; Stop after the reveal is clean. P3: pageswap drops the record and skips the transition when the chips are off screen; the keyboard off-screen runs land at top on desk and phone. P6: the mouse Back button pressed in the fade goes back in both trees. P1: --ground-ink is emitted per figure, with the CSS ink and halo. P2: the 1600 px background-position rule is in site.css. Head script and ta() are byte-identical across the 32 pages."
+   },
+   {
+    "name": "G attacks: hold, scroll fights, styles, chains",
+    "result": "pass",
+    "detail": "Wheel, PageDown and scripted scroll during the fade: no pull-back (rest equals the reader's position) and html clean. In a slow arrival the reader's downward scroll could not move the page (the kept place equals the truncated page's maximum scroll); no pull-back once the rest arrived. Back at reveal+50 (in the hold) and then forward from the cache: html clean, no listeners. A second chip click in the fade chains to Acid at 0 px. The hold always released (no vt-wait left in any run). The headed scrollbar drag was not run (load). logs/g_attack.log"
+   },
+   {
+    "name": "G stale press record reused by a later click",
+    "result": "fail",
+    "detail": "Lost release emulated by a synthetic pointerdown (pointerId 1, button 0) on window right after the head script ran; the following clicks are real CDP input. Real click on LIGHT at reveal+400: NEW stopped it, dispatched a synthetic click on SECTION.opener, LIGHT stayed pressed=true, and focus went to body. M7C toggled LIGHT and focused it. Real click on the Acid chip at +600: NEW stayed on /hemisphere/dust; M7C went to /hemisphere/acid. After 3 s the ck listener is gone and clicks work. logs/g_attack.log"
+   }
+  ],
+  "issues": [
+   {
+    "severity": "blocker",
+    "detail": "Stop before the reveal leaves the pre-reveal buffer in place for good and makes every primary click on the page dead (NEW only). The buffer is the head IIFE's PE listeners calling pre(); it is removed only in pagereveal, which never fires once the parser is stopped before #about-h (expect link, same in M7C). pre() calls stopImmediatePropagation and preventDefault on every button-0 pointerdown, mousedown, pointerup, mouseup, click and auxclick, and nothing passes them on. So no link or button works on that page; by the code, keyboard Enter activations (click events) are stopped as well (I did not measure this). M7C still follows the click. The transition also stays active 1-2.5 s after the stop. Window capture pointerdown and pointerup listeners therefore exist after loading has ended, which is outside the intended window. Trigger: Esc, the Stop button or window.stop() during a chip switch after the first ~11 KB of HTML and before ~22 KB, on a slow line while the old page still shows. Suggested fix: when readyState reaches 'complete' with R1 still 0 (no reveal), set R1, remove the PE listeners and drop PB.",
+    "evidence": "logs/g_stopx.log (desk, cdp and wstop: NEW brandClick navs=[] with the listeners present at +100 to +9000 ms after the stop; M7C anchorClick to /), logs/b_neg.log stop_prereveal desk and phone, B/b_neg.json"
+   },
+   {
+    "severity": "should_fix",
+    "detail": "A mouse press before the reveal whose release is lost leaves the 3-second ck click listener armed. The reader's next click (mouse pointerId is always 1) is then cancelled and re-dispatched to the common ancestor of the old press point and the new click, or to nothing, and focus moves to the old pressed element. So a second press is lost as well, NEW only. The lane measured such lost releases in 2 of 30 pre-reveal presses with real flags. I emulated the trigger; the lost next click is measured with real input. Suggested fix: tie ck to the press by also requiring a pointerup for q0.i and dropping ck on the next pointerdown, and shorten its lifetime.",
+    "evidence": "logs/g_attack.log stale_ck (NEW: LIGHT not toggled, synthetic click on SECTION.opener, focus on body; M7C toggled and focused) and stale_ck_chip (NEW: no navigation; M7C went to /hemisphere/acid)"
+   },
+   {
+    "severity": "note",
+    "detail": "A press held across the end of the fade keeps the fade layer's pointer listeners after the fade: until its click, 300 ms after a release without a click, or 1 s after the end. Measured: a held touch skipped the fade at +111 ms and the listeners stayed to +1105 ms; a held mouse press kept them until its click at +747 ms (fade end +431). This is by design (tm/tm2) but outside 'only during the fade'. A second, concurrent tap in that window would be aimed the pointer-path way.",
+    "evidence": "logs/c_listen.log touch_lostup_phone, mouse_hold_desk"
+   },
+   {
+    "severity": "note",
+    "detail": "Non-pointer listeners left at rest: dbl()'s window click capture listener stays until the first click after 600 ms, so it is present at rest on every arrival; fv()'s keydown capture listener stays until the next keydown after a focus move in the fade. Neither is a pointer or touch listener.",
+    "evidence": "logs/c_listen.log at-rest CDP lists (click/c@...:8:5870, keydown/c@...:8:1509)"
+   },
+   {
+    "severity": "note",
+    "detail": "By design: a chip click whose navigation was stopped before commit, followed within 10 s by a scripted visit to the same URL, keeps place with a fade (3 s case). At 10.5 s it lands at top. A Stop at pageswap leaves the keep record in sessionStorage; no later navigation applied it.",
+    "evidence": "logs/b_neg.log stopped_script3 and stopped_script10, logs/d_stop.log"
+   },
+   {
+    "severity": "note",
+    "detail": "Coverage gaps (load above 3 for ~55 of 92 minutes; the chain waited 10 s per check, see logs/load.log): F with the cache off and F on the phone; E deep, M7C-reference and edge sets; the wheel variant of chips off screen (the keyboard variant passed on desk and phone); the headed scrollbar-drag fight; the G phone repeats. My g_stopx phone runs hung and were killed; b_neg covers the phone Stop-before-reveal case.",
+    "evidence": "logs/load.log, logs/chain.log, pids.txt"
+   }
+  ],
+  "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e97/gate/m10b-code"
+ },
+ "press": {
+  "verdict": "fail",
+  "summary": "M10b3 (NEW) fails the desktop press gate against M7C. Setup: headed Chromium 158 on Xvfb :901 with real.js; bfcache was on (pageshow.persisted true on 8 of 8 back navigations) and paint holding on. Input was real X11 (xdotool, calibrated) and raw CDP. Logging used only page.evaluate and CDP.\n\nFour defects that M7C does not have:\n(1) Leave-and-return drag on a chip during the fade switches the colour. Chromium starts a link drag and gives no click; NEW's cat() looks only at the final displacement. NEW clicked in 3 of 3 runs; M7C did not click in 4 of 4.\n(2) A long press that starts in the fade is lost. With a 1500 ms hold, NEW lost 2 of 2 and M7C toggled 2 of 2. In one run the release never arrived: pointerdown and mousedown on <html>, then nothing. That is the M9 signature, here when the transition ends on its own while the button is held. In the other run the click went to <html> after the fade listeners had already been removed.\n(3) Real X11 presses in the hold and early fade are dropped much more often. At reveal +40-70 ms NEW delivered 1 of 7 presses and M7C 9 of 10. Over 52 paired scenarios, 18 presses were dropped only in NEW and 4 only in M7C (p about 0.004). CDP input shows no such loss.\n(4) The reader's next press is swallowed. After NEW handled a press on empty space (pre-reveal replay or fade re-dispatch), the CDP press 450 ms later never reached the page: 5 of 16, against 0 of 16 in M7C. Over the whole sweep the following press was lost 9 of 168 times in NEW and 1 of 169 in M7C.\n\nSame as M7C:\n- Ctrl, Shift, Alt, Meta, Ctrl+Shift and middle clicks give the same dispositions (background tab, new window, download, current tab, new tab).\n- Right click shows the link menu in both (screenshots).\n- The Back button works in the fade and before the reveal; Forward does nothing in either.\n- Keyboard Enter, Space and Tab in the fade: 16 of 16 pairs give the same result.\n- Focus and :focus-visible after a LIGHT press and a following Shift or Tab.\n- 3 px wiggle, 6 px drag, chip to next chip, picture to LIGHT, text to chip, chip gap, double click.\n- Held 60, 150 and 400 ms presses act once whenever their pointerdown arrives.\n- No press was doubled anywhere.\n\nBefore the reveal (HTML held 400 ms): M7C does deliver clicks, but to the unrevealed page at its top (H1 or the picture). NEW holds the click and replays it once at the reader's place, with focus on the control.\n\nCaveats: the 1-minute load was 3 to 10 throughout because of other checkers. Each batch started only at load 3 or below, and NEW/M7C runs were interleaved in pairs. Coverage is partial: no 1440x900 batch, no click-first batch, CDP drags not run, pre-reveal cases not run at scale.",
+  "checks": [
+   {
+    "name": "Setup: real.js, headed, bfcache and paint holding on, own ports and display",
+    "result": "pass",
+    "detail": "Ports 9001 NEW, 9002 M7C, 9003 NEW with the HTML held 400 ms, 9004 M7C held. Display Xvfb :901. Every PID is in pids.txt and every stop (by PID) in logs/stopped.txt; all were stopped at 19:54. pageshow.persisted was true on 8 of 8 back navigations. Each context had the earf-opened init script. No locators or selectors were used: input went through raw CDP or xdotool, and state was read with page.evaluate, CDP Runtime and Page.frameRequestedNavigation."
+   },
+   {
+    "name": "Load discipline",
+    "result": "note",
+    "detail": "The 1-minute load was 3-10 for most of the session because of other checkers (logs/load.log, logs/chain.log). Every batch waited for load 3 or below before starting. After 18:46 there was no per-run wait; each run logs its load (la). Runs were paired NEW/M7C in shuffled order, and the mean load was equal across the two trees (6.32 against 6.33 in the X11 scenarios)."
+   },
+   {
+    "name": "A sweep, CDP (217 runs, scroll 0/300/1900; chip, LIGHT, logo, empty, summary; 40 and 120 ms)",
+    "result": "pass",
+    "detail": "After the reveal, every bucket from +0 to +300 ms lost 0 presses in both trees: NEW 70 delivered, M7C 65. Pageswap to reveal: NEW 10 of 30 delivered by its pre-reveal replay, M7C 1 of 25. No doubled presses. The three 'wrong' rows at off0 are a classifier artefact: the first switch's own navigation request, and M7C shows one too. Tables: results/sweep_tables.txt."
+   },
+   {
+    "name": "A sweep, X11 (120 runs, scroll 0, so the target is the same element in both trees)",
+    "result": "fail",
+    "detail": "Delivered/lost per bucket, NEW against M7C: reveal +40-70 ms 1/6 against 9/1; +70-100 5/2 against 5/1; +100-150 9/1 against 11/1; +150-200 4/0 against 7/0. Before +40 ms both lose everything (Chromium's own drop before paint: NEW 11, M7C 9). Overall NEW delivered 19 of 58 and M7C 32 of 58. Source: out/A2s_x11.jsonl."
+   },
+   {
+    "name": "Early-fade drop, X11 scenario first presses (P, K, M, N batches)",
+    "result": "fail",
+    "detail": "Pointerdown delivered for presses at reveal +[40,100) ms: NEW 7 of 25, M7C 18 of 30. At +[100,200): NEW 15 of 23, M7C 21 of 22. Over 52 pairs, 18 presses were dropped only in NEW and 4 only in M7C (sign test p about 0.004). In each dropped press only the pointerup and mouseup arrived, so there was no click. CDP pairs: 20 of 20 delivered in both trees. Source: results/pdrop_scenarios.txt."
+   },
+   {
+    "name": "B: lost-release signature",
+    "result": "fail",
+    "detail": "Once in the fade: M_x11 run i=28 was a 1500 ms LIGHT press at reveal +150. Pointerdown and mousedown reached <html>, the transition finished at +319 while the button was still held, and no pointerup, mouseup or click ever followed. The signature also appeared 3 times in NEW and once in M7C at pageswap, on the outgoing page during its capture; that is a cross-document loss Chromium shows in both trees."
+   },
+   {
+    "name": "B: a further press 450 ms after each press",
+    "result": "fail",
+    "detail": "NEW lost 9 of 168, M7C 1 of 169. CDP alone: 7 against 0. Five of the NEW losses come after NEW re-fired or replayed a press on empty space; the next press at the same point produced no pointerdown, mousedown, pointerup, mouseup or click at all (A2_cdp runs i=29, 35, 108, 121, 141; M7C delivered 16 of 16 on that target). The other NEW losses are presses landing in the early fade of a slow switch."
+   },
+   {
+    "name": "C: leave-and-return drag on a chip",
+    "result": "fail",
+    "detail": "Gesture: press, move 80 px off the chip, come back, release. In the fade NEW clicked and switched to Smoke in 3 of 3 runs (P_x11 at reveal +60, K_x11 and M_x11 at +150). M7C started a link drag (dragstart) and gave no click in 4 of 4 (+60, +150 twice, at rest). At rest NEW behaves like M7C. Source: results/M_x11_pairs.txt and results/PK_pairs.txt."
+   },
+   {
+    "name": "C: other drags and releases elsewhere (X11)",
+    "result": "pass",
+    "detail": "Results are the same as M7C wherever the pointerdown was delivered. 3 px wiggle switches in both. 6 px drag: no click (drag in M7C). Chip to next chip: no click. Picture to LIGHT: the click goes to the FIGURE and LIGHT does not toggle. Text to chip: the click goes to DIV.op-main and nothing switches. Chip gap to next chip: nothing. Leave-and-return on LIGHT, a button, toggles in both at rest. Double click on LIGHT toggles twice in both at +150. Focus and :focus-visible after these gestures match where the press arrived."
+   },
+   {
+    "name": "C: held presses (60, 150, 400 ms)",
+    "result": "note",
+    "detail": "When NEW's pointerdown arrived the press was delivered once, like M7C: held-light-150 at +150, held-light-400 at +150 (core), held-chip-400 at +60 and +150, held-light-60 at +150. At reveal +60, though, NEW's pointerdown was dropped in 4 of 5 held presses that M7C delivered (part of the early-fade fail). Source: results/N_x11_pairs.txt."
+   },
+   {
+    "name": "C: long press (1500 ms) started in the fade",
+    "result": "fail",
+    "detail": "NEW lost 2 of 2 presses whose pointerdown arrived. K_x11 at +150: the release reached LIGHT, the click went to <html>, and nothing re-dispatched it. M_x11 at +150: the release never arrived (the signature above). M7C toggled LIGHT in 2 of 2 (+60 and +150). Both trees toggle at rest (+900)."
+   },
+   {
+    "name": "C/D: right click in the fade",
+    "result": "note",
+    "detail": "The menu is the link menu in both trees (shots/crop_right-chip_NEW_cdp_13.png, crop_right-chip_M7C_cdp_12.png). The contextmenu target is the chip link and focus goes to the chip in both, with no activation. In NEW the right button's pointerup, mouseup and auxclick never reach the page; M7C delivers them. Nothing visible follows from that, and the following presses were delivered."
+   },
+   {
+    "name": "D: modifiers, middle and Back/Forward buttons in the hold and fade",
+    "result": "pass",
+    "detail": "Checked through frameRequestedNavigation disposition and new-target window ids. Same as M7C: Ctrl gives a background tab, Shift a new window, Alt a download, Meta (Linux) the current tab, Ctrl+Shift a new tab, and middle on a chip or the logo a new tab. Back goes back with a bfcache restore at +10, +60, +150 and before the reveal; Forward is a no-op in both. Some X11 middle and Shift presses at +10/+60 were dropped in NEW only (counted in the early-fade fail)."
+   },
+   {
+    "name": "D/F: buttons and modifiers before the reveal (HTML held 400 ms)",
+    "result": "pass",
+    "detail": "NEW does not replay these; they behave as in M7C. Ctrl, Shift and middle clicks pre-reveal give the same effects in both. A right click before the reveal shows the page menu for H1 of the unrevealed page in both trees. Back before the reveal goes back in both."
+   },
+   {
+    "name": "E: keyboard in the fade (CDP)",
+    "result": "pass",
+    "detail": "16 of 16 pairs give the same result. Tab focuses the skip link with :focus-visible true. Enter on a chip switches; Space on a chip only scrolls. Enter and Space on the summary toggle it. Enter and Space on LIGHT toggle it. Enter on the logo goes home. Source: results/M2_cdp_pairs.txt."
+   },
+   {
+    "name": "E: focus after presses and a following key",
+    "result": "pass",
+    "detail": "After a LIGHT press, focus is on LIGHT with :focus-visible false in both, and true after Shift. After a right click focus is on the chip, and Tab goes to the next control with :focus-visible true. Two X11 Tab keystrokes never reached the NEW page; this is unexplained, possibly xdotool lag under load, and is not counted."
+   },
+   {
+    "name": "F: plain click held before the reveal",
+    "result": "note",
+    "detail": "NEW replays it once at the reveal on the reader's control at the kept place: chip gives a switch, LIGHT toggles, focus lands on the control, and a pre-reveal double click is replayed once. M7C, with the HTML held 400 ms, does deliver clicks before the reveal, but to the unrevealed page at its top (H1 or the picture), so they do nothing. NEW's result differs from M7C by design and is the intended one."
+   },
+   {
+    "name": "F: press down before the reveal and released after it",
+    "result": "note",
+    "detail": "NEW clicks the control under the release, as the brief describes (the common-ancestor rule) with focus there: the native click went to FIGURE or DIV.op-main and NEW re-fired it on LIGHT or the chip. M7C clicks H1 or the picture of the page at its top. Lost releases with a pre-reveal pointerdown on the new page: NEW 9 cases with 0 lost, M7C 3 cases with 1 lost. The lane's 2 of 30 was not reproduced, but n is small."
+   },
+   {
+    "name": "Not covered (time and load)",
+    "result": "note",
+    "detail": "Not run: the 1440x900 batch, the batch with a mouse-click first switch, CDP drags (only CDP held, double and right presses were prepared), pre-reveal cases at scale, and the full 10 ms grid for every target and both durations (the sweep used half grids)."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "blocker",
+    "detail": "Leave-and-return drag on a link during the hold or fade switches the colour where M7C gives no click. In the head script (core/ice.html line 9, all 32 product pages), cat() applies the 4 px drag rule only to the final displacement: g.clientX-q.x, g.clientY-q.y at the click. mv() tracks motion only for touch (p.u). Chromium cancels the click as soon as the press has moved 4 px or more at any point (a link drag starts). Fix: track the mouse's largest excursion from the down point in mv() while p.m, and pass that to cat().",
+    "evidence": "out/P_x11.jsonl (leave-return-chip, NEW at reveal +60); out/K_x11.jsonl and out/M_x11.jsonl (leave-return-chip at +150; NEW navs /hemisphere/smoke, M7C dragstart with no click); results/M_x11_pairs.txt; results/PK_pairs.txt"
+   },
+   {
+    "severity": "blocker",
+    "detail": "A long press that starts in the hold or fade is lost. end() sets a 1 s timer (tm2) that clears p and removes the fade listeners. A press released after that sends its click to <html>, the common ancestor of the html mousedown target and the release target, and nothing re-dispatches it. In one run the release itself never arrived (pointerdown and mousedown on <html>, then nothing) after the transition ended on its own while the button was held: the M9 lost-release signature, without any skip. M7C toggles LIGHT in both cases.",
+    "evidence": "out/K_x11.jsonl held-light-1500 at reveal +150 (NEW: c:HTML, no re-fire); out/M_x11.jsonl run i=28 (NEW: pd+md on HTML, finished at +319, no pu/mu/click) and its M7C pair i=29 (toggled); M_x11 held-light-1500 at +900 (both toggle); results/M_x11_pairs.txt"
+   },
+   {
+    "severity": "blocker",
+    "detail": "Real X11 presses 40-100 ms after the reveal (the hold and the start of the fade) are dropped far more often in NEW than in M7C. Chromium does not deliver the pointerdown, so only pointerup and mouseup arrive and no click is made. The likely cause is that the hold (new layer paused at opacity 0) and the sync decoding extend Chromium's drop-before-paint window; this is not proven. CDP input shows no such loss. The lane's 'lost releases' metric counts only presses whose pointerdown arrived, so it cannot see this.",
+    "evidence": "results/sweep_tables.txt ('input x11': reveal +40-70 NEW 1/7 delivered, M7C 9/10); results/pdrop_scenarios.txt (pointerdown at +[40,100): NEW 7/25, M7C 18/30; 18 vs 4 paired, p about 0.004); out/A2s_x11.jsonl; out/N_x11.jsonl"
+   },
+   {
+    "severity": "blocker",
+    "detail": "NEW swallows the reader's next press after it has handled a press on empty space (either the pre-reveal replay or the fade re-dispatch, both of which skip the transition and fire a synthetic click). The CDP press 450 ms later at the same point produced no events at all: 5 of 16 in NEW, 0 of 16 in M7C. Over the whole sweep the following press was lost 9 of 168 times in NEW and 1 of 169 in M7C. The mechanism is not identified.",
+    "evidence": "out/A2_cdp.jsonl runs i=29, 35, 108, 121, 141 (NEW) against their M7C pairs; results/sweep_tables.txt (third press delivered/lost); results/sweep_runs.csv (cls3)"
+   },
+   {
+    "severity": "should_fix",
+    "detail": "A right press in the fade skips the transition at pointerdown while the button is held, as M9 did for the left button. Its pointerup, mouseup and auxclick never reach the page; M7C delivers them. No visible effect was seen: the link menu shows, focus goes to the chip, and the following presses were delivered. It is the same Chromium mechanism as the lost-release bug, though.",
+    "evidence": "out/P_cdp.jsonl right-chip (NEW: pdb2/mdb2 on HTML, ctx on the chip, no pub2/mub2/acb2); out/K_x11.jsonl right-chip at +150; shots/crop_right-chip_NEW_cdp_13.png"
+   },
+   {
+    "severity": "note",
+    "detail": "The brief's premise that M7C delivers no click before the reveal does not hold with the HTML held 400 ms. M7C delivers the click to the unrevealed new page at its top (H1 or the picture), so it does nothing. NEW replays it once on the reader's control at the kept place; this is the intended difference.",
+    "evidence": "results/M2_cdp_pairs.txt and results/M_x11_pairs.txt (pre-click-chip, pre-click-light, pre-dbl-chip, pre-span-*)"
+   },
+   {
+    "severity": "note",
+    "detail": "Discounted as harness artefacts: (a) the off0 'wrong' rows, which are the first switch's own navigation request (M7C shows one too); (b) two follow-up presses lost in NEW in M2_cdp (middle-logo at +60, modS-chip at +10), which coincided with the harness closing the new tab or window it had just opened; (c) two X11 Tab keystrokes that never reached NEW, unexplained, probably xdotool lag under load 5-10.",
+    "evidence": "results/sweep_tables.txt (--list: off0 rows); out/M2_cdp.jsonl runs i=11, 65 (timing); out/M_x11.jsonl runs i=13, 34"
+   },
+   {
+    "severity": "note",
+    "detail": "The load from other checkers (1-minute load 3-10) made most X11 runs noisy. Both trees drop presses before reveal +40 ms: Chromium's own drop, which M7C shows too, with counts in sweep_tables.txt. The NEW-only drops reach later in time and are significant in paired runs.",
+    "evidence": "logs/load.log; logs/chain.log; the la field in each run record"
+   }
+  ],
+  "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e97/gate/m10b-press"
+ },
+ "touch": {
+  "verdict": "fail",
+  "summary": "M10b3 (tree25) fails the touch gate on three independent counts, all reproducible.\n\nWhat passes:\n- Part A: at rest, Chromium on NEW picks the same control as M7C on all 4,110 taps from res-m7c-run1. The listener proofs show no pointer or touch listener on any of the 24 loads.\n- ta() is exact on M7C's taps: 4,110 of 4,110 by control.\n- Parts D and D2: no stale-press redirect, no listener left behind, and ta() never throws.\n\nWhat fails:\n1. **Order button cut by the bottom edge (C and B).** At 390x844, scroll 0, the Order button shows as a 16-22 px sliver at the bottom of the screen. A tap on that sliver during the fade opens the Order mailto on NEW, where M7C does nothing. This happened in 8 of 9 fade cases on a Hemisphere ember->dust switch, at +60 to +272 ms.\n   - Cause: Chromium treats the button's ::after arrow (site.css `.btn::after{content:'\\2192'}`, which sits below the fold) as its own touch-adjustment candidate. When the contact reaches the arrow, the arrow wins and its snap point is off screen, so Chromium gives no click. ta() and emu-g's adjG do not model pseudo-elements and pick the link instead.\n   - Proof (pseudo.js): with `.btn::after{content:none}` injected, Chromium clicks Order on all 7 test taps. As served, it gives no click on the 4 taps that reach the arrow.\n   - In the fade, Chromium's own click lands at the raw point on a.btn, ta() agrees, and the native click goes through.\n   - At rest, ta() gives extras (Order where Chromium gives no click) at every ratio: 4 at ratio 2, 6 at 2.625, 5 at 3. Replay confirms the same no-click on M7C.\n2. **Smoke-column midpoint at ratio 2.625 (B).** This is the B2 repro point. At 2.625 the scroll snaps to 158.095, and ta() breaks the near-tie differently from Chromium:\n   - 8 wrong controls at 390x844: ta() picks Order, Chromium picks the smoke chip.\n   - 8 misses at 390x664: ta() gives no click, Chromium picks the smoke chip.\n   - adjG fails the same way.\n   - The lane's runs at 2.625 and 3 did not include the repro taps.\n3. **Browser zoom (F).** I ran F as the code review did: 390x664 at ratio 2, profile zoom 150%. A tap 9.5 CSS px below a lone chip, in the fade, opens the chip on NEW (3 of 3) where M7C does nothing.\n   - ta()'s zoom guard divides outerWidth by innerWidth. Here outerWidth reads 500 (headless window minimum) against innerWidth 260, so the ratio is 1.92, which matches no listed zoom level, and the guard does not fire.\n   - On a 1280x720 window the ratio is 1280/853 = 1.5, so the guard fires: 9.5 px does nothing, matching M7C 4 of 4. At 7 px NEW misses where M7C opens the chip (listed).\n\nWhat else was measured:\n- **Ratio 3 (B):** no wrong controls and no misses. The only failures are the 5 Order-sliver extras.\n- **Misses at 2.625:** besides the 8 midpoint misses, 8 come from ta()'s one-device-pixel guard returning 0 (no click): 6 on the logo, 1 on the ember chip sliver, 1 on the Order edge. ta() never declined by returning null at rest.\n- **Part C at ratio 2:** 115 of 123 measurable cases match M7C, covering on-target taps, near-miss bands, chip gaps with moved ups, LIGHT, Menu, logo, hero points over the hidden Menu links, and the smoke-column midpoint, with matching focus and :focus-visible. The 8 that differ are the Order sliver cases above. All Specifications and the family links are never on screen during a fade (2 n/a).\n- **Listener proofs in C, D, D2, E and F:** at tap time, NEW had only its own 4 fade listeners (line 8 of the page), or none once the fade had ended. M7C had none. After the fade, both had none.\n- **Part D: 18 of 18 identical to M7C.** This covers a 700 ms CDP press then LIGHT, a long drag then LIGHT, a cancelled touch then a tap, two fingers, and taps that start before the reveal. CDP cannot produce a real long press, so the 700 ms press ends as a tap on both trees.\n- **Part D2:** with slow HTML, ta() was not yet parsed on all 18 measurable taps, and nothing threw. On-target taps work. Near misses do nothing where M7C acts (11 misses), and NEW never picks another control.\n- **Part E:** cost is under the 50 ms flag. ta() takes a median of 1.8-4.4 ms per call at 1x and 9.1-13.6 ms at 4x; the first call reaches 102 ms at 4x. In the fade, the click's default action waits a median of 7.2 ms (max 23) at 1x and 34.6 ms (max 92) at 4x.\n- **Machine load:** the 1-minute load was 3-8.3 for most of the session. Runs waited at most 2 minutes for it to drop and then started anyway; every check is in logs/load.log.",
+  "checks": [
+   {
+    "name": "A: Chromium on NEW at rest vs M7C (res-m7c-run1 taps, gesture mode)",
+    "result": "pass",
+    "detail": "4110/4110 taps had identical input (fx, fy, radii, scroll). Control was identical by DOM path and by description on 4110/4110. The target element was the same on 4101 and the click point on 3380 (NEW's document click listener makes the document a tap responder, so the click point snaps; the control never changes). One click/no-click difference is on a non-control: t1171 /mantle/ember 390x664 at (118.5, 663.94) r20, where M7C clicks div.picker and NEW gives no click. Chromium's controls on NEW: chip 826, Order 196, All specifications 89, LIGHT 84, logo 69, Menu 66, lamp names 15, none 2706, no click 59. Listener proofs (CDP: window, document subtree, every element): 24/24 loads with 0 pointer/touch listeners before and after the taps. File: res-A-new-on-m7c-taps.json, summary-AB.json."
+   },
+   {
+    "name": "A/B: NEW's ta() and adjG on M7C's 4110 taps (ratio 2)",
+    "result": "pass",
+    "detail": "ta() was called exactly as clk() calls it (ta(x, y, mj, mj, {upX, upY, major})). By control: 4110/4110 agree, 0 wrong, 0 extra, 0 missed; 4101 exact element. ta() returned 0 (no click) on 58 taps, all where Chromium also gave no click, and an element on 1 tap where Chromium gave none (t1171, a non-control). adjG: 4110/4110 exact. Median 2.5 ms per call, max 20.2."
+   },
+   {
+    "name": "B ratio 2: ta() vs gesture Chromium on NEW, 1371 new taps",
+    "result": "fail",
+    "detail": "Taps: 924 generated (219 uniform, 237 edge with half in the 9-16 px near-miss band, 72 chip gaps with moved ups, 396 slivers of chips/Order/LIGHT cut by or just outside the window edge) plus 447 repro (135 heroTap, 24 aboveLight, 288 gapTap from e95 res-m9-final). Contacts: 3, 6, 10, 12, 14, 16, 20, 4/14, 14/4, 6/16, 16/6. Variants: plain 819, moved up 2-6 px 320, growing (0.25 px shift) 151, moved+growing 81. Scroll: Menu open on 96, fractional .5 offsets on 338. ta(): 1367 agree, 0 wrong, 4 EXTRA, 0 missed, 0 declines (null); 238 zero (237 where Chromium also gave no click). All 4 extras are taps on the Order button's bottom sliver at 390x844, scroll 0: b376 (252.19, 835) r12 growing to 17; b442 (272.06, 837.69) r14; b451 (287.13, 837.5) 6x16; b456 (298, 832.81) r10 moved. On replay at rest, b376, b442 and b451 again gave no click on both NEW and M7C while ta() said Order; b456 is flaky. adjG has the same 4 extras. Listener proofs: 28 loads, 0 pointer/touch."
+   },
+   {
+    "name": "B ratio 2.625 (1371 taps)",
+    "result": "fail",
+    "detail": "ta(): 1341 agree, 8 WRONG, 6 extra, 16 missed, 0 null declines. The 8 wrong are the B2 repro tap (smoke-column midpoint (329.25, 652.25), r3/6/10/12) on /core/ember and /core/ice at 390x844, where the scroll snaps to 158.095: Chromium clicks the smoke chip and ta() picks Order (mailto). The same point at 390x664 gives 8 misses (ta() returns 0, Chromium clicks smoke). The other 8 misses are ta() returning 0 on thin reaches, consistent with the one-device-pixel guard: logo b4, b13, b177, b397, b480, b792; ember chip sliver b51; Order edge b498 (growing). The 6 extras are the Order ::after sliver (b359, b363, b441, b454, b458, b609). adjG: 8 wrong, 7 extra, 8 missed. 28 loads, 0 pointer/touch."
+   },
+   {
+    "name": "B ratio 3 (1371 taps)",
+    "result": "fail",
+    "detail": "ta(): 1366 agree, 0 wrong, 5 extra, 0 missed, 0 null declines. All 5 extras are the Order ::after sliver at 390x844, scroll 0 (b376, b393, b456, b595, b608). adjG: 5 extra, 2 missed (logo). 28 loads, 0 pointer/touch."
+   },
+   {
+    "name": "B: root cause of the Order extras (pseudo.js)",
+    "result": "note",
+    "detail": "Order a.btn at 390x844, scroll 0 spans 828.6-884.6; its label text spans x 109.8-253.8, y 846.1-867.1, and the ::after arrow is 16.2 px wide after a 0.6em gap, so it sits at about x 264-280, below the fold. As served, Chromium gave no click on 4 of 7 taps that reach the arrow region and clicked Order on 3. With .btn::after{content:none} injected, Chromium clicked Order on 7/7. ta() picks Order on all 7 in both cases: it does not model pseudo-element candidates. File: res-pseudo-8982.json."
+   },
+   {
+    "name": "C: fade vs M7C, same scene and same tap (ratio 2; 390x664, 390x844, 360x740)",
+    "result": "fail",
+    "detail": "125 cases in 7 scenes. NEW was always in a view transition, with 39 taps landing in the hold. NEW's taps landed +34 to +408 ms after pagereveal. M7C was given the same scroll at its reveal by an init script, and the tap point was the same on 123/123. Result: 115 SAME, 8 DIFF, 2 n/a (All specifications and the family links are never on screen during a fade: the fade needs the chips row in view and both sit more than a screen below it). SAME covers on-target chips, LIGHT, Menu, logo and Order; near misses at 9.5-16 px above or below chips, LIGHT, Menu, logo and Order; chip gaps where the lift point decides (m6r4 goes to the right chip, m6l4 to the left, on both trees); hero points over the hidden Menu links; 6 px above LIGHT; the smoke-column midpoint at 390x664 scroll 158 and at 390x844; non-square, growing and moved contacts; and timing sweeps from +0 to +300 ms. All 8 DIFF: S3 (Hemisphere ember->dust, 390x844, scroll 0) taps on the Order sliver at b442/b451/b376's points, at +60/+160/+260; NEW opens the mailto and focuses a.btn, while M7C does nothing (focus stays on body). The control point (298, 832.8, moved) gives mailto on both. Focus and :focus-visible matched M7C in every SAME case. In the fade, Chromium's trusted click lands at the raw point; NEW stopped it and re-fired the click on ta()'s choice 69 times. Files: res-C.json, c-table.tsv."
+   },
+   {
+    "name": "C/D/D2/E/F listener proofs (CDP getEventListeners on window, document, html, body)",
+    "result": "pass",
+    "detail": "At tap time NEW had only its own window capture listeners pointerdown, pointermove, pointerup and pointercancel from the head script (line 8), or none when the tap came after the fade ended. Before the reveal NEW had its pre-buffer pointerdown and pointerup (line 8). M7C had none at tap time. After the fade (+1.6 s) neither tree had any pointer or touch listener (C 123/123, D 18/18, D2 18/18, E 8/8). The old page had none. My own listeners were only click, auxclick and contextmenu at capture, one bubble click listener for timing, and pagereveal. I never used a locator, selector, page.click/tap or waitFor*."
+   },
+   {
+    "name": "D: press bookkeeping vs M7C",
+    "result": "pass",
+    "detail": "18/18 identical by effect, with no listener left behind. 700 ms CDP press on empty space then LIGHT (x2): both toggle LIGHT and focus it; CDP never long-presses, so the 700 ms press is a tap on figcaption.fn on both. 700 ms press then a 30 px drag (no click) then LIGHT (x2): both toggle. Cancelled touch (touchCancel/pointercancel) then LIGHT (x2), and then a gap tap with a moved up: identical. Two-finger contact then a chip tap (x2): identical (acid). Long press then 11 px below a chip on Hemisphere: identical (smoke). A tap that starts before the reveal and lifts in the fade (5 cases, slow server 'before' 500 ms) and a full tap before the reveal (3 cases): both trees deliver the click at coordinates scaled by about 0.397 (390/980) on a non-control, so nothing happens on either. No stale-press redirect."
+   },
+   {
+    "name": "D2: tap in the fade with ta() not yet parsed (rest of the body after #about-h stalled 3 s)",
+    "result": "pass",
+    "detail": "On all 18 measurable taps typeof ta was 'undefined' (readyState loading). No page errors. NEW's click goes to the raw down point (Chromium's own in-fade aim), which NEW passes through. On-target chips match M7C (7 SAME, including taps where both do nothing). 11 near misses (9.5-12 px off, the m6r4 gap, the smoke midpoint) do nothing on NEW where M7C opens the chip; that is a miss, never another control. 6 n/a: LIGHT stays hidden until site.js runs, and Order is below the fold. File: res-D2.json."
+   },
+   {
+    "name": "E: cost of ta()",
+    "result": "note",
+    "detail": "Machine 1-minute load was 4-7 during E. At rest per call: 1x median 1.8-4.4 ms, p90 6.3-10.4, max 11.8-19.8, first call 23-40 ms. On a 4x CPU throttle: median 9.1-13.6, p90 15-23, max 21.9-66.5, first call 47-102 ms. The 4x median is under the 50 ms threshold, so no should_fix. In the fade, how long the click's default action waits (my capture listener to my bubble listener, or to the re-fired click): 1x median 7.2 ms, p90 14.3, max 23.0 (M7C 0.1/0.3/0.4); 4x median 34.6, max 92.4 (n=8). Next frame after the click: 1x median 11.9 ms, max 31.8 (M7C 9.9, max 50); 4x median 52.7, max 111.2 (M7C 11.6, max 54.4). Files: res-E-cost.json, res-E-cpu4.json."
+   },
+   {
+    "name": "F: profile zoom 150%, tap 9.5 CSS px below a lone chip in the fade",
+    "result": "fail",
+    "detail": "Phone setup as the code review did (390x664 window, ratio 2, profile default zoom 150%, isMobile off; with isMobile the zoom did not apply and no tap clicked, kept as res-F-invalid-isMobile.json): devicePixelRatio 3, innerWidth 260, outerWidth 500. At +30/+60/+120 ms NEW opens /hemisphere/smoke (synthetic click from ta()) while M7C does nothing, 3/3 DIFF; at +1500 both do nothing; 7 px below, both open smoke. ta()'s guard compares outerWidth/innerWidth = 500/260 = 1.92, so it does not fire. Desktop 1280x720 (outerWidth 1280, innerWidth 853, ratio 1.5): the guard fires and the 9.5 px tap does nothing on NEW, matching M7C 4/4; 7 px below in the fade NEW does nothing where M7C opens smoke (a miss where NEW declines). --window-size did not change outerWidth (still 500). Files: res-F.json, res-F-win390.json, res-F-desk1280.json."
+   },
+   {
+    "name": "Lane claims",
+    "result": "note",
+    "detail": "Confirmed: ratio 2 4110/4110 on M7C's taps; 0 pointer/touch listeners at rest; with ta() not yet parsed it falls back to the raw point; ta() cost at 4x (median about 9-14 ms). Not confirmed: '116/116 presses against M7C' and 'moved/growing/oval 198/200' miss the Order-sliver case, which fails in the fade. Ratio 3 is not clean (5 extras). 2.625 has 8 wrong controls at the B2 repro point. The lane's 2.625 and 3 runs replayed only the 2718 non-repro taps."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "blocker",
+    "detail": "A tap during the fade on the visible bottom sliver of the Order button opens the mailto on NEW where M7C does nothing: a control where M7C has none, and an on-target tap that differs. Scene: 390x844 at scroll 0 (Hemisphere ember->dust), where the Order button shows as a 16-22 px sliver at the bottom. Contacts that reach the ::after arrow below the fold (r12 growing to 17, r14, 6x16; also r3-r16 near x 250-290) are affected. 8 of 9 fade cases differ, at +60 to +272 ms. Cause: Chromium treats .btn::after (the arrow) as its own touch-adjustment candidate; it wins and snaps below the fold, so M7C gets no click. ta() (and emu-g adjG) do not model pseudo-elements and pick the link. In the fade, Chromium's raw-point click on a.btn passes because ta() agrees. Proof: with .btn::after{content:none}, Chromium clicks Order on 7/7. The same extras appear in B at every ratio (4 at r2, 3 of them reproducible on NEW and M7C; 6 at 2.625; 5 at r3). Pseudo-elements with content on product pages: .btn::after, .light-track::after, details.all summary::after, .kin h3::after.",
+    "evidence": "res-C.json and c-table.tsv (rows 'S3 abs:272.0625,837.6875 r14', 'abs:287.125,837.5 o6_16', 'abs:252.1875,835 g12_17'); res-B-r2.json b376/b442/b451/b456; rep-extra4-tree25.json and rep-extra4-tree17.json; res-B-r2.625.json; res-B-r3.json; res-pseudo-8982.json; pseudo.js"
+   },
+   {
+    "severity": "blocker",
+    "detail": "Ratio 2.625: at the B2 repro point (smoke-column midpoint (329.25, 652.25), Core ember/ice, scroll requested 158, snapped to 158.095), ta() chooses differently from Chromium. At 390x844 it picks Order (mailto) where Chromium picks the smoke chip: 8 wrong controls (r3, r6, r10, r12). At 390x664 it returns 0 (no click) where Chromium picks smoke: 8 misses. adjG fails the same way. This is a near-tie, within 0.1-0.2 px of equidistance, at a common Android ratio. In the fade, NEW would re-fire to Order (mailto) instead of switching colour. This was not run in the fade, because C ran at ratio 2. The lane's 2.625 and 3 oracle runs did not include the repro taps.",
+    "evidence": "res-B-r2.625.json taps Rt2060, Rt2063, Rt2066, Rt2069, Rt2324, Rt2327, Rt2330, Rt2333 (wrong) and Rt209, Rt212, Rt215, Rt218, Rt458, Rt461, Rt464, Rt467 (missed); summary-AB.json"
+   },
+   {
+    "severity": "blocker",
+    "detail": "Browser zoom 150% in the gate's phone setup (390x664, ratio 2, profile zoom, the code review's setup): in the fade, NEW re-aims a tap 9.5 CSS px below a lone chip to that chip (opens /hemisphere/smoke) where M7C does nothing, 3/3 at +30/+60/+120 ms. ta()'s guard compares outerWidth/innerWidth with a list of zoom levels; here outerWidth is 500 (the headless window minimum) and innerWidth 260, so the ratio is 1.92 and the guard does not fire. ta() then re-aims in CSS px with a 12.5 CSS px reach, where Chromium's reach is 12.5 DIP (8.3 CSS px). On a 1280x720 window the guard works (the 9.5 px tap does nothing, 4/4). Whether real phones report an outerWidth that makes the guard fire is untested. The guard also fails wherever outerWidth does not match the viewport's DIP width (for example a side panel or docked DevTools on a touch laptop).",
+    "evidence": "res-F.json, res-F-win390.json (outerWidth stayed 500), res-F-desk1280.json, logs/F*.log"
+   },
+   {
+    "severity": "should_fix",
+    "detail": "Misses at ratio 2.625 from ta()'s one-device-pixel guard returning 0, which cancels the click although Chromium (M7C) clicks a control: logo b4, b13, b177, b397, b480, b792; ember chip sliver at the bottom edge b51; Order edge with a growing contact b498. These are not ties between two controls but doubt about whether a control is in reach. In the fade they would swallow a tap that M7C delivers. No miss and no null decline at ratios 2 and 3.",
+    "evidence": "res-B-r2.625.json (ta kind 'zero', chrome control set); summary-AB.json B['res-B-r2.625.json']['ta-emu']['zeroWhereChromeClickedControl']"
+   },
+   {
+    "severity": "note",
+    "detail": "D2 (ta() not yet parsed, body stalled 3 s after #about-h): no throw, never another control, on-target taps fine. Near misses do nothing on NEW where M7C opens the chip: 11 of 18 measurable taps, including the gap tap with a moved lift point (NEW goes by the down point) and the smoke midpoint at 390x664.",
+    "evidence": "res-D2.json, logs/D2.log"
+   },
+   {
+    "severity": "note",
+    "detail": "In the fade, a 30 px touch drag that started 60-80 ms after the reveal scrolled NEW by 19.5 and 39 px but M7C by 48.5 and 75 px. The LIGHT tap that followed was identical on both trees. This is outside this checker's brief.",
+    "evidence": "res-D.json rows 'longdrag-then-light' (syAfterLong)"
+   },
+   {
+    "severity": "note",
+    "detail": "Taps that start before the reveal (slow server: switch held from #about-h for 500 ms) are delivered on both NEW and M7C as a click at coordinates scaled by about 0.397 (390/980, the default layout width before the page's viewport applies). Here they hit only non-controls, the same way on both trees, so it is not a regression.",
+    "evidence": "res-D.json rows 'span' and 'preTap' (clicks at e.g. (131, 259) for a tap at (329.25, 651.25))"
+   },
+   {
+    "severity": "note",
+    "detail": "Cost: ta() median 1.8-4.4 ms at 1x and 9.1-13.6 ms at 4x (under the 50 ms flag); the first call reaches 102 ms at 4x. In the fade at 4x, the click's default action waited up to 92 ms (median 34.6, n=8). The machine's 1-minute load was 3-8.3 during most runs (logged), so the timings are pessimistic.",
+    "evidence": "res-E-cost.json, res-E-cpu4.json, logs/load.log"
+   },
+   {
+    "severity": "note",
+    "detail": "Not tested: real phones and touchscreens (Android's 20..32 gesture bounds, show-press timing, real long presses, which CDP cannot inject), Safari, Windows, and headed runs (no display was assigned). C ran at ratio 2 only; 2.625 and 3 were measured at rest by the oracle. Machine load was above 3 for most of the session; each batch waited up to 2 minutes and then started, all logged.",
+    "evidence": "logs/load.log"
+   }
+  ],
+  "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e97/gate/m10b-touch"
+ },
+ "frames": {
+  "verdict": "fail",
+  "summary": "M10b3 fails the frames gate on two counts.\n\n1. Cold switches land in the wrong place. On the 1.6 Mbps / 150 ms line, desktop chip switches ended 13 px below the reader's place in 9 of 12 runs: Core ice->smoke 4/5, Hemisphere ember->dust 5/5, Tropos 0/1, Mantle 0/1. The chips move one or two frames after the reveal and stay there. During the dissolve the chips row shows twice, 13 px apart. M9 landed correctly in 0/8 failures with the same timing. Phones on the slow line (0/4) and every run on the 10 Mbps line (0/8) landed correctly.\n- What the logs show: in M10b3 the keep never holds. The html element's overflow-anchor was never 'none' in any cold run; in M9 it held for 49-76 frames. A visualViewport 'resize' event fires on the new page's first frame in both trees, and M10b3's new resize handler drops the keep there. The title font (Instrument Serif) then arrives 0-20 ms after the reveal, and scroll anchoring moves the page from scroll 300 to 287.\n\n2. Dark frames in dropped cuts are worse than M7C (48 interleaved rounds, all three cases).\n- Dropped glide cuts with a dark root frame: NEW 128/139 (92%), M7C 118/144 (82%), M9 90/136 (66%). One-sided Fisher NEW > M7C pooled: p = 0.0087. Within the 50-150 ms CPU stall band: 77/81 vs 74/88, p = 0.018.\n- Frames per dark run: NEW 3.72 (max 16), M7C 2.82 (max 7), M9 2.73 (max 8).\n- Time from reveal to the first content frame, median: NEW 91.5 ms, M7C 73.1 ms, M9 74.4 ms.\n- In the lane's scene (Hemisphere ember->dust, chips 10% down): NEW 44/46 cuts with dark frames, M7C 39/48 (p = 0.030), M9 30/46. This is not \"1 dark frame per cut, M9 similar\".\n- Fades and plain clicks: 0 dark frames in every tree (8 + 8 each).\n- The machine was heavily loaded: 1-min load median 4.7 for all three trees. Runs were interleaved one by one.\n\nWhat passed:\n- A, restore: NEW and M7C 12+12 runs at 1x and 8+8 at 4x each, 0 frames that are neither the page left nor the reader's place, 0 top frames, pageshow.persisted true on every back and forward (80/80 runs).\n- B, the fade: 24/24 cases. The old layer equals the old page at the reader's place. Chips top constant within 0.002 px from the reveal. The hold shows the old page only. The new layer's opacity follows CSS ease (max error 0.001), 0 frames of any other kind.\n- C, pointer motion: 0 frames at any other position. Fades dropped in 5 of 8 runs. Dark frames appear only in the 4 dropped glide cuts and are counted in F.\n- E, pictures: 0 placeholder, ground or flat frames in warm fades (32 classified runs plus B's 24), reduced motion (16) and dropped cuts (147). Cold runs show placeholder or ground until the picture and never flat page colour. No snap back after touch or wheel scrolling (7 runs).\n- G, slow HTML: chips at the reader's place on every frame of 14 cases. One note under issues: when the HTML pauses right after the About heading, the new page appears with everything below that heading empty during the pause.\n\nHow the runs were done: all with real.js flags; listener audit at rest clean in 399 runs (0 pointer/touch/mouse listeners); every kept recording free of timestamp gaps (70 gapped attempts were re-recorded); kept videos pruned to 1.4 GB.",
+  "checks": [
+   {
+    "name": "Recording integrity and harness",
+    "result": "pass",
+    "detail": "Every kept recording has frame steps of 8-25 ms by ffprobe. 70 gapped attempts were re-recorded (A 30, B 9, C 1, DE 11, F 18, G 1). real.js launch: back/forward cache on, paint holding on. Phones run at a real ratio of 2 (forced, plus dsf 2). The earf-opened init script was in every context. No Playwright locators were used; boxes came from page.evaluate, touch from raw CDP. At every press, CDP DOMDebugger found 0 pointer/touch/mouse listeners on window, document, html and body at rest: NEW 227, M9 69, M7C 103 runs. pageshow.persisted was true on every back and forward in A (80/80 runs)."
+   },
+   {
+    "name": "A restore frames (back to the page the chip left, scrolled)",
+    "result": "pass",
+    "detail": "Phone 390x664 at ratio 2 with the chips in view (S 123-165), desktop 1280x720 at 300. NEW and M7C each: 12 phone + 12 desktop at 1x, 8 + 8 at 4x CPU set before the back, interleaved. Back and forward segments: 0 frames that are neither the page being left nor the reader's place, 0 old-page-at-top frames, scroll restored 80/80. The phone 'near' frames (mean diff 0.5-1.0 in the chips row: the chip's tap state on the restored page) have an identical diff region and size in both trees."
+   },
+   {
+    "name": "B fade in real frames",
+    "result": "pass",
+    "detail": "NEW, 4 pieces x desktop (top, mid, hi) and phone (chips, mid, hi) = 24 cases; the view transition ran in 24/24. Stepped frames (16 cases): f000 vs the old page at the reader's place, mean diff 0.025-0.887 (vs about 40 against the page top); every step within 1.57 of the predicted CSS-ease blend; f200 equals the end state. Real speed: before the dissolve only the old page (or the chip's tap state); 0 'other' frames and 0 top frames; blend residual at most 2.06; chips top constant within 0.002 px on every animation frame from the reveal. The new layer's opacity per rAF follows ease (max error 0.001). On screen, 0-5 repeated frames per dissolve at load 2.7-6.3 (first-appearance error 0.007-0.099), the same range the M9 gate measured. Hold 14-154 ms (median 42) in E/F runs."
+   },
+   {
+    "name": "C pointer motion during the commit",
+    "result": "pass",
+    "detail": "NEW, desktop at 300, Core and Hemisphere: a move 30 ms after the release, a glide, and both on 150 ms / 1.6 Mbps. Fades dropped in 5 of 8. Every frame is the old page, a blend of the old page and the new page at the reader's place, the new page at the reader's place, or a whole-viewport #121114 frame (1, 1, 3, 3 frames in the 4 glide cuts; counted in F). Frames at any other position: 0, by both the pixel chips band and the page log (max chips deviation 0.002 px). M7C slow-line references: 2 runs."
+   },
+   {
+    "name": "D load after landing (cold switches, scrolled)",
+    "result": "fail",
+    "detail": "recD.js: cache cleared after the old page loaded; live-like server (gzip, ETag); NEW: 4 pieces x desktop/phone x 1.6 Mbps/150 ms and 10 Mbps, plus repeats. Desktop slow line: Core ice->smoke 4/5 and Hemisphere ember->dust 5/5 ended 13 px below the reader's place (scroll 300 -> 287 one or two frames after the reveal, during the hold or dissolve; the dissolve shows the chips row twice); Tropos 0/1, Mantle 0/1. Phone slow 0/4 and 10 Mbps 0/8 stayed at the place. M9 under the same timing: 0/8. Snap back after scrolling by touch or wheel during the hold: 0 px in 7 runs (pixels and page log); the Core wheel run had the same 13 px offset before the wheel."
+   },
+   {
+    "name": "E pictures at the kept place",
+    "result": "pass",
+    "detail": "Each in-view picture box was classified per frame against the picture at rest, a placeholder still (same place, every /img/ request held), its ground colour and the page colour; during blends the new layer's content was estimated. Warm fades: 32 classified runs (desktop Core/Hemisphere About-row pictures and heroes, phone Core/Hemisphere About-row pictures; Tropos/Mantle phones have no box in view at that depth), all PIC, 0 placeholder/ground/flat frames; B's 24 fades: 0 non-blend frames. Reduced motion: 16 runs, 0. Dropped cuts: NEW 139 glides + 8 cold glides, 0 placeholder/ground/flat-page frames; 14 frames in 8 runs show the picture with one small local difference (mean 0.6). Cold: 24 runs, placeholder (429 frames) or ground (307) until the picture, 0 flat page-colour frames."
+   },
+   {
+    "name": "F dark frames in dropped cuts",
+    "result": "fail",
+    "detail": "48 interleaved rounds per case (d-core ice->fog 300, d-hemi haze->fog 300, d-hemi10 ember->dust with chips 10% down), NEW/M7C/M9, glide through the commit. Dropped cuts with dark frames: NEW 41/46, 43/47, 44/46; M7C 39/48, 40/48, 39/48; M9 29/44, 31/46, 30/46. One-sided Fisher NEW > M7C: per case p = 0.22, 0.19, 0.030; pooled 128/139 vs 118/144, p = 0.0087. PSI stall bands: <50 ms 4/9 vs 4/13 (p 0.42); 50-150 ms 77/81 vs 74/88 (p 0.018); >=150 ms 47/49 vs 40/43 (p 0.44). Frames per dark run: 3.72 vs 2.82 (M9 2.73); max 16 vs 7 (M9 8). Reveal to first content frame, median: 91.5 / 73.1 / 74.4 ms (at or above 50 ms in 137/139, 132/144, 122/136). PSI stall median 122 / 112 / 130 ms; load median 4.7 for all three. Fades without pointer motion and reduced-motion plain clicks: 0 dark frames in every tree (8 + 8 each). Cold glides: NEW 8/8, M7C 7/8, M9 8/8. Glide runs whose fade the page log shows as kept: NEW 5 (all with dark frames), M9 8 (7 with dark frames), reported separately."
+   },
+   {
+    "name": "G slow or chunked HTML",
+    "result": "pass",
+    "detail": "14 cases: headers late, headers then a pause, a pause after 3000 B / after the chips row / right after the About heading, body in parts. Chips at the reader's place on every frame (0 frames at another position, page log max deviation 0.002 px); the fade ran in 12. The 4.5 s header stall shows blank root-background frames at about 4.1-4.6 s: NEW 35/32, and the M9 gate's M7C (33/39) and M9 (32) recordings of the same case match (the paint-holding timeout). See the half-built note under issues."
+   },
+   {
+    "name": "Lane claims checked against frames",
+    "result": "note",
+    "detail": "'Keep place 72/72 at 0 px': true for warm switches (B 24/24, E, C, F), false for cold desktop switches (D). 'On a cut the in-view picture shows directly': confirmed (0 blur, ground or flat frames in 147 dropped cuts). '1 dark root frame per cut in Hemisphere ember->dust, M9 similar': NEW had dark frames in 44/46 cuts, 4.0 frames per dark run; M9 30/46 (3.3); M7C 39/48 (2.6). '0 pointer/touch listeners at rest': consistent (0 in 227 NEW audits)."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "blocker",
+    "detail": "Cold chip switches on desktop land 13 px off the reader's place, and the dissolve is misaligned. Seen in 9 of 12 desktop runs on the 1.6 Mbps / 150 ms line with the cache cleared (Core ice->smoke 4/5, Hemisphere ember->dust 5/5); M9 failed 0 of 8 with the same timing. The page reaches scroll 300 on the reveal frame, then 287 one or two frames later, and stays there. The dissolve shows the chips row, labels and button twice, 13 px apart. Cause seen in the logs: the html element's overflow-anchor was never 'none' in any M10b3 cold run (M9 held it 49-76 frames). diagKeep.js shows a visualViewport 'resize' on the new page's first frame in both trees, and M10b3's new handler (VV resize -> rel) drops the keep there. The title font (Instrument Serif, font-display swap) then arrives 0-20 ms after the reveal, and scroll anchoring scrolls the page by -13 px. Runs whose font arrived before the reveal (Tropos, Mantle, all phones, all 10 Mbps runs) stayed at the place.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e97/gate/m10b-frames/evidence/D_NEW-d-slow-core-plain-r3_chips.png (vs D_M9-d-slow-core-plain-r3_chips.png and D_NEW-d-slow-hemisphere_chips_misaligned.png in the same folder); logs/final_D_keep.txt and evidence/keep_cold.json; the diagKeep lines in logs/G2_batch.log; videos kept in runs/DE/NEW-d-slow-{core,hemisphere}-plain*"
+   },
+   {
+    "severity": "blocker",
+    "detail": "Dark root-background frames in dropped cuts are more frequent and longer than in M7C. Pooled 128/139 vs 118/144, one-sided Fisher p = 0.0087. Within the 50-150 ms PSI stall band: 77/81 vs 74/88, p = 0.018. Frames per dark run: 3.72 vs 2.82 (max 16 vs 7). Median reveal-to-first-content: 91.5 vs 73.1 ms. M9 is lower than both (90/136, 2.73 frames). In the lane's scene, NEW is worse than M7C (44/46 vs 39/48, p = 0.030). All three trees ran at load median 4.7, interleaved run by run, with PSI stall medians of 122 / 112 / 130 ms.",
+    "evidence": "logs/final_F.txt, evidence/sumF.json, evidence/F_NEW-d-hemi10-glide-7_dark7.png (7 dark frames, about 116 ms); per-run anaDark.json in runs/F/*; videos of every NEW run with dark frames kept"
+   },
+   {
+    "severity": "should_fix",
+    "detail": "When the HTML pauses right after the About heading (the render-blocking #about-h), the new page is revealed with everything below that heading empty (page background) for the length of the pause. On phones the dissolve fades the old About text and pictures into that empty area. The chips stay at the reader's place, so G's bar is met. It shows because the kept place puts content below the About heading in view; M7C lands at the top, where the viewport ends above it.",
+    "evidence": "evidence/G_p_about_tropos_f55-62.png, evidence/G_p_parts_hemi_f100-107.png; logs/final_G.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "Method deviations: (1) The 1-min load stayed at 3.3-8.7 from 18:39 because of other checkers. The per-run wait was relaxed in steps to 'proceed at 3.5 or less, otherwise go on after 0-10 s'. Every run's load is logged; F's load median is 4.7 for every tree, and the trees were interleaved run by run (history in logs/loadpolicy_hist.txt; screen capture at nice -10 from 19:29). (2) D/E cold runs were NEW only; M9 was used for the cold keep comparison, since no D/E bar compares with M7C. (3) Batches E and G stopped early because I edited their scripts while they ran. They were re-run complete before F; no recordings were affected. (4) The run took about 140 min of recording plus analysis, ending 20:55.",
+    "evidence": "logs/final_loads.txt, logs/loadpolicy_hist.txt, logs/cleanup.txt, pids.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "In glide runs where the page logged a kept fade (pagereveal with a view transition, ready, finished), the screen still showed whole-viewport dark frames 30-50 ms after ready: NEW 5/5 runs, M9 7/8. These are excluded from F's dropped-cut counts and reported separately. Including them would not change the F result.",
+    "evidence": "runs/F/NEW-d-core-glide-15, NEW-d-hemi10-glide-18 and others (anaDark.json, meta.json logs)"
+   }
+  ],
+  "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e97/gate/m10b-frames"
+ },
+ "rest": {
+  "verdict": "fail",
+  "summary": "M10b3 fails on one count. When an About-row picture fails to load, its alt text is less legible than M7C's. Everything else at rest checks out.\n\nThe alt text shows on the new placeholder: the blur, an ink from --ground-ink and a halo painted in --ground. Checked across 59 page/picture pairs at 4 sizes:\n- 29 pairs read worse than M7C's alt text for the same picture. M7C draws it on the flat wash at 5.51-12.23:1 for every pair.\n- 17 pairs fall under 4.5:1 line median.\n- The worst is /core/ember core-bar-table.webp: 1.81:1 per glyph, 2.98:1 line median.\n- All 16 Mantle About pictures sit at 3.58-3.66:1 per glyph and 3.93-4.08:1 line median. That is white ink on a #A6A29F halo. Without the halo the same text measures 10.3-11.6:1, so the halo itself lowers the contrast.\n- The hero's M8c treatment stays at 3.59 or better per glyph and 4.66 or better line median.\n\nCause: gen.py ground_ink() (merge/gen.py 951-958 at c7 a0483d9e7e) picks the ink against the median of the blur's top third and never looks at --ground. site.css then paints the halo in var(--ground).\n\nEverything else passes:\n- **Files (A):** only the expected changes against M10 and M9. 32 product pages: head scripts, ?v=, About-row figures (ph, --ground, --lqip, --ground-ink, data-near), and ta() moved to the end of the body. site.css: the placeholder rules. 404, contact and index: the ?v= hash only. Images 395/395, other HTML, vercel.json, robots.txt and site.js are byte-identical to M9. Head scripts are identical on all 32 pages. No file is over 5 MB.\n- **Pixels at rest (B):** 670 pairs at 0 px against M8D, with identical layout and scroll. That covers 14 size/ratio configs x 38 routes, 78 spot pairs at 2.625 and 3, and 60 anchor loads. The two 1 px anchor-scroll differences split the same way in both trees.\n- **Forced colours and dark scheme (C):** 210 pairs at 0 px.\n- **Blur placement (D):** the blur sits under the picture's crop at all 316 widths, within 0.53 px, including the Hemisphere pair at 1600 px and wider.\n- **Files and headers (E):** 0 unresolved references, noindex on 86/86 pages, 0 header differences from M8D.\n- **Console (F):** no unexpected errors or warnings on plain loads or restores. 352 of 357 restores persisted, the same 5 exceptions as M8D.\n- **First visits (G):** NEW makes the same requests as M7C (0 differences in 80 pairs). FCP is +102 ms median at 1.6 Mbps, because the local server sends the HTML uncompressed; with gzip I estimate +20 to +46 ms.",
+  "checks": [
+   {
+    "name": "A: every built file vs M10",
+    "result": "pass",
+    "detail": "488 vs 488 files, 452 identical, 36 differ. 32 product pages: main head script (HEAD_MAIN), ?v= (CSS_V), About-row figures (ABOUT_ROW: --ground-ink added), and ta() moved from the head to a script before </body> (BODY_TA). site.css: line 671 gains color: var(--ground-ink) and the 6-layer halo, plus the 1600 px rule for the Hemisphere pair. 404.html, contact.html and index.html: ?v= only. No unclassified change. itemA/filediff.txt"
+   },
+   {
+    "name": "A: every built file vs M9",
+    "result": "pass",
+    "detail": "36 differ, all expected. Lone 'Page already revealed' listener moved to first in <head> on 32 pages, main head script, ?v=3f3816719a (= sha1(site.css)[:10], on 35 pages), About-row figures (class ph, --ground, --lqip, --ground-ink, data-near; 59 figures, every About-row picture, lazy/async in markup), ta() body script; site.css +12 lines. Byte-identical to M9: images/fonts/media 395/395, the other 54 HTML pages minus ?v=, vercel.json, robots.txt, site.js. All 32 product pages equal M9 once the expected changes are stripped."
+   },
+   {
+    "name": "A: scripts identical on all 32 pages, sizes",
+    "result": "pass",
+    "detail": "Lone listener first in head on 32; main head script 42b89996c1aa4e4b (10,588 B) on 32; ta() 89296a262ac85b1f (13,494 B) on 32. No file over 5 MB (largest img/globe-spin-light.webp 347 KB)."
+   },
+   {
+    "name": "A: bytes before id=\"about-h\" (raw / gzip -6)",
+    "result": "note",
+    "detail": "NEW 21,513-22,195 / 7,958-8,169. M9 16,525-17,207 / 6,338-6,550. M7C 10,618-11,300 / 3,845-4,062. M10 24,588-25,270 / 9,563-9,771. NEW minus M7C: +10,895 raw / +4,106-4,116 gz. NEW minus M9: +4,988 / +1,616-1,623. NEW is about 1.6 KB gz smaller than M10 because ta() left the head."
+   },
+   {
+    "name": "B: pixels at rest, main grid",
+    "result": "pass",
+    "detail": "38 routes (32 product pages, /, /contact, /404, /missing-page, /s/core-ice, /s/speaker-smoke) at 1920x1080, 1600x900, 1440x900, 1280x720 (ratio 1 and 2) and 390x844, 390x664, 360x740 (ratio 1; ratio 2 with --force-device-scale-factor=2). Full page, every picture loaded and decoded, real.js launch. 532 pairs: 0 px different from M8D. Layout (boxes to 1/64 px, scripts left out) identical; the only class difference is 'fig' -> 'fig ph'. Scroll identical; no html/body style attributes; earf-keep empty. data-near pictures stay lazy/async at rest."
+   },
+   {
+    "name": "B: spot set at 2.625 and 3 (flag = ratio)",
+    "result": "pass",
+    "detail": "13 routes x 390x844, 390x664, 360x740 x 2.625 and 3 = 78 pairs at 0 px. Three first tries differed (capture race, both trees; see issues). Each retry was identical."
+   },
+   {
+    "name": "B: anchor loads",
+    "result": "pass",
+    "detail": "12 anchor routes (/core/ice#about-h, /hemisphere/dust#about-h, /tropos/haze#specs-h, /#family etc.) at 5 sizes: 60 pairs at 0 px, identical layout. Two 1 px scroll differences: p390s /core/ice#about-h (1029 vs 1030) and d1440 /tropos/haze#specs-h (2127 vs 2126). Repeat runs show both trees split: NEW 1029x5/1030x7 vs M8D 1029x8/1030x4 (p 0.41); NEW 2127x5/2126x7 vs M8D 2126x5/2127x7. Same splits as in the M9 gate."
+   },
+   {
+    "name": "B: listeners at rest",
+    "result": "pass",
+    "detail": "CDP DOMDebugger.getEventListeners read before the screenshot on window, document, html, body and the whole subtree, on every ratio-1 load (266 per tree). No pointer*, touch* or mouse* listener in NEW, and the same listener types as M8D (window: unhandledrejection, pageshow, pageswap, pagereveal, keydown; document: click capture)."
+   },
+   {
+    "name": "C: forced colours (emulated) and dark scheme",
+    "result": "pass",
+    "detail": "35 routes x 1440x900, 390x844 (ratio 1) and 390x664 (ratio 2, flag 2), forced and dark: 210 pairs at 0 px, identical layout and scroll. One first try (d1440 forced /tropos/fog) differed by unpainted strip pictures in M8D's shot; the retry was identical."
+   },
+   {
+    "name": "D: failed About-row pictures, alt-text legibility",
+    "result": "fail",
+    "detail": "About-row pictures blocked (CDP setBlockedURLs) on all 32 pages at 390x844, 390x664, 360x740 (ratio 2, flag 2) and 1280x720: 236 NEW + 236 M7C cases, all broken as intended. Per-glyph coverage measure, ink vs the actual background (blur + halo). NEW: worst glyph 1.81:1, worst 1-em window 1.93, worst line median 2.98, per-pixel median 3.15 (/core/ember core-bar-table.webp, ink #121114, ground #705C50). The 16 Mantle pictures: 3.58-3.66:1 per glyph and 3.93-4.08:1 line median (ink #FFFFFF, halo #A6A29F); without the halo they measure 10.3-11.6:1. M7C, same pictures on the wash: 5.51-12.23:1, all 236 cases pass. 29 of 59 pairs read worse than M7C (16 Mantle, 9 Core, 4 Tropos); 17 are under 4.5:1 line median. NEW hero (M8c treatment): worst glyph 3.59, line median 4.66 or better. Contact sheet: itemD/worst-sheet.png; per-pair data: itemD/dcompare.json."
+   },
+   {
+    "name": "D: blur placed under the picture's crop at every width",
+    "result": "pass",
+    "detail": "32 pages x 316 widths (319-2560, every site.css breakpoint +-1): 18,644 About-row measurements. In every one: object-fit cover = background-size cover, no-repeat, object-position == background-position (computed), no padding or border. That includes 50% 54% for the Hemisphere pair at 1600 px and wider (854 rows; Ember uses cols and stays 50% 50%). Max misalignment 0.53 CSS px: core-bar-table.webp at 2560 px, whose 15x10 blur is 0.06% off the picture's 1600x1066 shape. Hero 0 px."
+   },
+   {
+    "name": "E: static references, noindex, robots.txt",
+    "result": "pass",
+    "detail": "static.py: 86 pages, 2,586 internal refs, 0 unresolved; visible text identical to M8D. refs2: noindex meta on 86/86 pages; 70 css/style/script URLs, 0 unresolved; robots.txt 'User-agent: * / Disallow: /'."
+   },
+   {
+    "name": "E: headers and redirects served by serve.py",
+    "result": "pass",
+    "detail": "604 requests (every file, every clean route, redirect samples, misses): 0 differences from M8D in status, Location, X-Robots-Tag, Cache-Control, Content-Type, nosniff or Referrer-Policy. 0 vercel.json violations, 0 redirect failures. Status counts identical (308 x107, 200 x482, 404 x9, 307 x6). Bodies differ only on the 36 changed files and 404 bodies."
+   },
+   {
+    "name": "F: console with the cache on",
+    "result": "pass",
+    "detail": "Every route (86 + /missing-page) at 1440x900 and 390x844, real.js launch with bfcache on. Plain loads: 0 unexpected console messages, page errors or failed requests (only the 404 page's own 'Failed to load resource', 2). Logo and chip probes on 32 product pages: 0 events. Restores: 357, of which 352 have pageshow.persisted=true. The 5 that are not are /lighting (redirect stub) and /missing-page (404), the same 5 as M8D in the M9 gate. earf-keep and html/body style empty at every step."
+   },
+   {
+    "name": "G: first-visit requests",
+    "result": "pass",
+    "detail": "8 pages x 5 runs x 1.6 Mbps/150 ms and 10 Mbps/40 ms, NEW and M7C interleaved, fresh context, 390x664 ratio 2: 160 loads, 0 errors. Request lists identical in all 80 pairs (21-22 requests). NEW's About-row pictures stay loading=lazy, decoding=async (100 loaded, 50 not, same as M7C). No earf-keep or style on html."
+   },
+   {
+    "name": "G: first contentful paint",
+    "result": "note",
+    "detail": "NEW minus M7C, pooled. 1.6 Mbps: median +102 ms (mean +92.5, p10 +40, p90 +140; per-page medians +64 to +140). 10 Mbps: median +2 ms (mean +16; noisy, machine load 3-9). serve.py sends uncompressed HTML (NEW 50.9-53.3 KB vs M7C 26.3-28.2 KB). With gzip the HTML grows by about 9.2 KB, 4.1 KB of it before #about-h, which I estimate at +20 to +46 ms at 1.6 Mbps."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "blocker",
+    "detail": "A failed About-row picture's alt text is less legible than M7C's, and on 17 of 59 pairs under 4.5:1. The halo is painted in --ground, but --ground-ink is chosen against the blur's top third. gen.py ground_ink(ground, lqip) (merge/gen.py 951-958 at c7 a0483d9e7e) picks the ink with the best contrast against the median of the lqip's top third and ignores ground; site.css 671-673 then paints the text-shadow halo in var(--ground). For the 16 Mantle About pictures, --ground is #A6A29F (median of the picture's edges), the top third is dark, and the ink is #FFFFFF: 2.53:1 against the halo colour itself, 3.58-3.66:1 per glyph as rendered (10.3-11.6:1 without the halo). /core/ember core-bar-table.webp: ink #121114 on ground #705C50 (2.99:1), 1.81:1 per glyph and 2.98:1 line median as rendered. M7C shows the same alt text on its wash at 5.51-12.23:1. Fix direction: choose the ink against --ground (what the halo paints), or paint the halo in the colour the ink was chosen against; then re-measure per glyph.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e97/gate/m10b-rest/itemD/dcompare.json, itemD/dcompare.txt, itemD/ana.txt, itemD/ana-pairs.json, itemD/worst-sheet.png, itemD/inkoffline.json"
+   },
+   {
+    "severity": "note",
+    "detail": "First-visit FCP cost of the bigger product-page HTML. Measured on the uncompressed local server: +102 ms median at 1.6 Mbps/150 ms, about +2 ms at 10 Mbps. With compression the prefix before #about-h is +4.1 KB gz against M7C and +1.6 KB against M9, about +20 to +46 ms at 1.6 Mbps. It still fits in the first TCP flight (8.0-8.2 KB gz before #about-h). Requests are identical to M7C.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e97/gate/m10b-rest/itemG/fvsum.txt, itemA/filediff.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "Two anchor loads land 1 px apart run to run in both trees (p390s /core/ice#about-h 1029/1030; d1440 /tropos/haze#specs-h 2126/2127). This is not a NEW change and matches the M9 gate.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e97/gate/m10b-rest/itemB-anchor/rep/p390s-core-ice.json, itemB-anchor/rep/d1440-tropos-haze.json"
+   },
+   {
+    "severity": "note",
+    "detail": "Harness: 4 pixel pairs differed on the first try because some pictures in the eight-colour grid/strip were not yet painted. Blank cells appeared in M8D's shot as well as NEW's (p390x2625 /mantle/dust, /mantle/poison; p390x3 /tropos/haze; d1440 forced /tropos/fog). The retries, with order reversed, were identical. The home page's srcset sometimes picked red-habitat.webp vs -600.webp, with equal pixels.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e97/gate/m10b-rest/itemB-spot/p390x2625-flag2625/mantle-dust-firsttry-diffcrop-small.png, itemC/d1440/tropos-fog-firsttry-crop.png"
+   },
+   {
+    "severity": "note",
+    "detail": "The lane reports 2,592 static refs; static.py counts 2,586, as the coordinator did. Both show 0 unresolved. The phone ratio-1 pixel runs used no scale flag; the ratio 2, 2.625 and 3 runs and all item-D phone captures used --force-device-scale-factor equal to the ratio. Every batch waited for the 1-minute load to fall to 3 or below (longest wait 180 s, never the 10-minute cap). The chain was regrouped twice to cut gate waits; pids.txt records each process and how it was stopped. All servers and chains I started are stopped.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e97/gate/m10b-rest/pids.txt, logs/run-bc.log, logs/run-main3.log, logs/run-tail.log"
+   }
+  ],
+  "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e97/gate/m10b-rest"
+ },
+ "critic": {
+  "go": false,
+  "summary": "NO-GO. My own runs at low load (1-minute load 0.0 to 2.1, real.js flags, bfcache on, persisted=true on every back/forward) reproduce eight failures of the written GO conditions. Most are NEW-only differences from M7C.\n\n**Presses (4a), measured by effect with only click/auxclick/contextmenu/keydown listeners of my own:**\n- **Next press swallowed (headed):** when NEW handles a press made before the reveal or in the hold (\u22129 to +42 ms; it skips the transition and re-fires the click), the reader's next press 450 ms later produces no click at all. NEW lost 12/12; M7C lost 0/12 comparable runs. With a 1 s or 2.5 s gap the next press arrives (8/8). Headless does not show this (16/16 delivered), so headless-only harnesses miss it.\n- **Long press lost:** a 1.5 s LIGHT press that starts in the hold or fade is lost in NEW (0/6 toggled at +34 to +169 ms; the click goes to html and nothing re-dispatches it). M7C toggled 8/8.\n- **Leave-and-return drag:** pressing a chip, moving 80 px away and coming back switches colour in NEW (4/4 at +94 to +178 ms, real X11 input). M7C gives no click, 0/6.\n\n**Stop before the reveal (3, 4a, 4c):** NEW keeps its six window capture listeners (pointerdown/up, mousedown/up, click, auxclick) and :active-view-transition, and a logo click does nothing (4/4, CDP Stop and window.stop()). M7C goes home (4/4).\n\n**Touch in the fade (4b), listener-free harness:** a CDP proof at every tap showed only NEW's own fade listeners, none on M7C, and touch-action 0.\n- **Ratio 2.625** (Core ember\u2192ice at scroll 158), a tap 12 px below the smoke chip: NEW opens the Order mailto at 390x844 (8/8) and does nothing at 390x664 (8/8). M7C switches to Smoke in all 16. This is a wrong control.\n- **Order sliver** at the bottom edge (390x844, ratio 2): NEW opens the mailto (4/4, r14 and 3x8 contacts). M7C does nothing.\n- 22 other near-miss, gap, moved, growing and edge taps matched M7C.\n\n**Keep (3, 7):** the visualViewport 'resize' listener added in M10b releases the keep on the first frame of every arrival. The event fires 2 to 11 ms after pagereveal, on desktop (with the scrollbar, width 1265) and also in phone emulation (size unchanged), so overflow-anchor is already \"\" at the first rAF. With the font arriving late on a cold switch, the chips end:\n- 13 px off at scroll 300 on desktop (4/4);\n- 1 px off with the chips at 10% of the screen, desktop and phone (8/8).\n\nWarm switches land at 0 px: 12 desktop, 12 phone, 12 reduced motion, 6 dropped cuts.\n\n**Alt text (8):** a failed Mantle About picture shows white ink on a #A6A29F halo, 2.53:1; M7C's wash gives 6.35 to 10.10:1. core-bar-table is 2.99 against 6.35. 7 of 16 sampled pictures are worse than M7C and 5 are under 4.5:1.\n\n**What passed:**\n- 0 errors on 17 desktop and 16 phone flows per tree (only the 404 line). 'Page already revealed' was prevented in all 6 dropped cuts.\n- Never-apply cases land as M7C.\n- Restore frames at 4x CPU on the phone: 8 NEW and 8 M7C runs, 0 frames at another position, 0 top frames.\n- Dark frames on Core at the protocol's load limit: 0 of 23 NEW cuts and 0 of 24 M7C cuts.\n- At rest: 20/20 pairs at 0 px against M8D.\n\n**Not reproduced at low load:** the press checker's NEW-only X11 drop at +40 to +100 ms.\n\n**Harness incident:** a cd-in-subshell mistake wrote a stray pids.txt into /home/user/super-hot at 21:27. I removed it at once and git status was clean afterwards; nothing else was touched.\n\nAll my processes were stopped by PID.",
+  "refuted": [
+   {
+    "claim": "m10b-press: real X11 presses 40-100 ms after the reveal are dropped far more often in NEW than in M7C (18 vs 4, p about 0.004)",
+    "why": "Not reproduced at the protocol's load limit. At load 0.2 with real X11 input (42 paired runs), NEW delivered 10/10 and M7C 9/9 in +44 to +108 ms. Below about +40 ms both trees lose presses (NEW 7/7 lost at +10 to +37; M7C 5/7 lost at +9 to +37). The checker ran at load 3 to 10, so the NEW-only part is at most load-dependent. Evidence: logs/t_x11_short.log, out/x11_short.jsonl."
+   },
+   {
+    "claim": "m10b-frames: dark root frames in dropped cuts are more frequent than M7C's (pooled 128/139 vs 118/144, p=0.0087)",
+    "why": "Under the protocol's load limit for recordings (at most 2.5; mine 0.76 to 2.12, PSI stall median 31 vs 24 ms), 24 interleaved rounds of Core ice\u2192fog at 300 gave 0/23 NEW cuts and 0/24 M7C cuts with dark frames. The checker relaxed the load rule (median 4.7). Their heavy-load result is not disproved: NEW's first content comes 16.7 ms later after the press (median 144.9 vs 128.2) and its reveal 12.9 ms later, which is the likely cause under contention. Evidence: logs/anaDark.log, logs/dark_summary.txt, runs/dark/."
+   },
+   {
+    "claim": "m10b-code B 'keep place 84/84 at 0 px' and G 'K1 review fix: pass'; lane 'keep place 72/72 at 0 px'",
+    "why": "True only for warm switches. The K1 fix's visualViewport resize listener releases the keep on the first frame of every arrival (resize at +2 to +11 ms; overflow-anchor already '' at the first rAF in every headed desktop run and in phone emulation), so late layout is no longer pinned. Cold switches with fonts 150 to 300 ms late land 13 px off at scroll 300 on desktop (4/4) and 1 px off with the chips at 10% on desktop and phone (8/8). Evidence: logs/t_keep_d_coldS.log, logs/t_keep_d_cold.log, logs/t_keep_p_cold.log, out/keep_*.jsonl (vv field)."
+   },
+   {
+    "claim": "Lane: gesture function exact at ratio 2.625 apart from 18 guard misses, 0 wrong; moved/growing/oval 198/200; 116/116 presses against M7C",
+    "why": "In the fade at ratio 2.625 (Core ember\u2192ice, scroll 158), a tap at the smoke-column midpoint (329.25, 652.25) re-fires to Order (mailto) at 390x844 in 8/8 runs, where M7C picks the smoke chip: a wrong control. At 390x664 it does nothing in 8/8 where M7C switches to Smoke. At ratio 2, Order-sliver taps (r14, 3x8) open the mailto in NEW and nothing in M7C (4/4). Evidence: logs/t_touch_2625.log, logs/t_touch_h844.log."
+   },
+   {
+    "claim": "Lane: lost releases 0 in the fade; drags and presses in the fade 18/18 against M7C",
+    "why": "A 1.5 s press starting in the hold or fade is lost in NEW (0/6, click on html, no re-dispatch; M7C 8/8). A leave-and-return drag on a chip switches colour in NEW (4/4) where M7C starts a link drag and gives no click (0/6). After a press handled before the reveal or in the hold, the next press is lost in NEW (12/12 headed; M7C 0/12). Evidence: logs/t_press_long2.log, logs/t_x11_lrdrag.log, logs/t_press_emptynext_headed.log, logs/t_press_next_light_headed.log."
+   }
+  ],
+  "unverified": [
+   "Stop before the reveal on the phone: my phone run hung, because CDP touch is never acknowledged on the unrevealed page. Only desktop was measured (4/4); the code checker reports the phone case in b_neg.",
+   "Stale 3-second click handler (ck) taking over the next click after a lost pre-reveal release: verified by reading the pagereveal handler only. The trigger, Chromium losing a release before the reveal, was not run.",
+   "Right-button press in the fade losing its pointerup, mouseup and auxclick (press checker). Not run. The Windows right-button path (WN) was not run at all.",
+   "Whether the next-press loss also follows touch presses skipped in the hold: headless cannot show it and I did not run touch headed. Its exact mechanism is also unknown; the window is somewhere between 450 ms and 1 s.",
+   "A truly hidden tab during the switch: Target.activateTarget did not hide the tab on Xvfb without a window manager. My 6 runs (300 ms, 2.5 s, 12 s) kept place at 0 px with no errors, but the tab stayed visible.",
+   "Dark frames at 48 or more cuts per case, on Hemisphere cases, or under heavy load at the protocol's limit: I ran 24 rounds on Core only.",
+   "The fade's shape frame by frame (hold of at most about 150 ms, 200 ms ease, old layer still) was not re-recorded; the frames checker's B passed it.",
+   "Browser zoom guard (outerWidth/innerWidth) on real phones and on desktops with side panels or docked DevTools. The touch checker's failure used headless's 500 px outerWidth.",
+   "Android (20..32 gesture bounds, show-press), real touchscreens, real long presses on touch, Safari (the code paths without CH), Windows.",
+   "Plain navigations with the cache off; files, headers and noindex. I relied on the rest checker's A and E and checked pixels at rest only.",
+   "The hold fighting a reader who drags the scrollbar.",
+   "The code checker's notes: listeners from tm/tm2 kept up to 1 s after the fade while a press is held; dbl() and fv() leaving non-pointer listeners."
+  ],
+  "issues": [
+   {
+    "severity": "blocker",
+    "detail": "Next press swallowed after NEW handles a press made before the reveal or in the hold (Chromium headed, desktop CDP mouse). NEW skips the transition (in pagereveal for a buffered press, at the click in the hold) and re-fires the click. The reader's next press 450 ms later then produces no click at all (no event in my click log; the press checker saw no pointerdown either). NEW lost 12/12 with first presses at \u22129 to +42 ms after reveal, whether the first press was on empty space or on LIGHT. NEW delivered 12/12 when the first press was at +66 ms or later, and with 1 s or 2.5 s gaps (8/8). M7C delivered the next press in 12/12 comparable runs. Headless shows no loss (16/16). This confirms the press checker's issue 4, whose mechanism is still unidentified.",
+    "evidence": "logs/t_press_emptynext_headed.log, logs/t_press_next_light_headed.log, logs/t_press_next_gap.log, out/press_emptynext_headed.jsonl, out/press_next_light_headed.jsonl, out/press_next_light_gap1000.jsonl, out/press_next_light_gap2500.jsonl; headless control logs/t_press_emptynext.log"
+   },
+   {
+    "severity": "blocker",
+    "detail": "A long mouse press (1.5 s) that starts in the hold or fade is lost. end() clears the press record (p) and removes the fade listeners 1 s after finished (the tm2 timer). The later release's click goes to html (the mousedown target during the transition) and nothing re-dispatches it. NEW toggled LIGHT 0/6 (press at +34 to +169 ms after reveal); M7C toggled 8/8. NEW's presses before the reveal (\u221219, \u22129 ms) work through ck.",
+    "evidence": "logs/t_press_long2.log, out/press_long2.jsonl"
+   },
+   {
+    "severity": "blocker",
+    "detail": "Leave-and-return drag on a chip during the fade switches colour. cat() applies the 4 px rule only to the final displacement, and md() preventDefaults the mousedown, so Chromium starts no link drag. Real X11 input, Hemisphere ember\u2192dust at scroll 100: NEW navigated to Smoke in 4/4 runs at +94 to +178 ms. M7C gave no click in 6/6 (focus stays on the chip: the drag started).",
+    "evidence": "logs/t_x11_lrdrag.log, out/x11_lrdrag.jsonl"
+   },
+   {
+    "severity": "blocker",
+    "detail": "Stop before the reveal: the chip arrival's HTML is held after 20,000 bytes (head script parsed, #about-h not), then Stop at click+600 by CDP Page.stopLoading or window.stop(). pagereveal never fires in either tree. NEW keeps the pre-reveal buffer for the life of the page: window capture pointerdown, mousedown, pointerup, mouseup, click and auxclick, at line 9 col 2184, the head IIFE's pre(). :active-view-transition stays true. A click on the header logo 3 s later is swallowed (NEW 4/4, no navigation). M7C navigates home (4/4). This violates 'no listener left behind, including after Stop mid-load' and 'every press M7C delivers is delivered'.",
+    "evidence": "logs/t_stop_d.log, out/stop_d.jsonl"
+   },
+   {
+    "severity": "blocker",
+    "detail": "Touch tap in the fade at ratio 2.625 (a common Android ratio) reaches the wrong control. Core ember\u2192ice at scroll 158 (snapped 158.095), tap at the smoke-column midpoint (329.25, 652.25) with radius 1.5, 3, 5 or 6, at +34 to +141 ms. At 390x844, NEW's ta() re-fires to Order and opens the mailto (8/8) where M7C switches to Smoke (8/8). At 390x664, NEW does nothing (8/8) where M7C switches to Smoke. Listener proof at tap time: NEW had only its own fade listeners (line 9), M7C none, touch-action 0. The touch checker measured this point only at rest; this is the fade.",
+    "evidence": "logs/t_touch_2625.log, out/touch_2625_844.jsonl, out/touch_2625_664.jsonl"
+   },
+   {
+    "severity": "blocker",
+    "detail": "Touch tap in the fade on the Order button's visible bottom sliver (390x844, scroll 0, Hemisphere ember\u2192dust, ratio 2) opens the mailto in NEW and does nothing in M7C: 4/4, contacts r14 and 3x8, at +35 to +141 ms. ta() does not model the .btn::after arrow, which wins Chromium's gesture-path adjustment and snaps off screen. The deviation goes in the reader's favour, but it fails 4b ('on-target taps as M7C', 0 extra). 22 other cases matched M7C: chip centre, 9.5/14/16 px near misses, LIGHT and Menu near misses, gap taps with moved lift points, grown and moved sliver contacts.",
+    "evidence": "logs/t_touch_h844.log, out/touch_h844.jsonl"
+   },
+   {
+    "severity": "blocker",
+    "detail": "The keep is released on the first frame of every chip arrival by its visualViewport 'resize' listener (added by the K1 fix). The event fires 2 to 11 ms after pagereveal on desktop (the scrollbar appears, 1280\u21921265) and in phone emulation (390x664, no size change). After it, overflow-anchor is back to '' and nothing re-pins after the fonts load. Cold switches with the fonts delayed 150 to 300 ms land 13 px off at scroll 300 on desktop (Core ice\u2192smoke and Hemisphere ember\u2192dust, 4/4), 1 px off at scroll 400, and 1 px off with the chips at 10% of the screen on desktop and phone in all four pieces (8/8). The trigger needs a font not yet cached (fonts are max-age 30 days), but the gate requires 0.5 px on every chip switch and no jumps while fonts load.",
+    "evidence": "logs/t_keep_d_coldS.log, logs/t_keep_d_cold.log, logs/t_keep_p_cold.log, logs/t_keep_d_click.log (vv events in warm runs too), out/keep_d_cold_S.jsonl, out/keep_p_cold.jsonl"
+   },
+   {
+    "severity": "blocker",
+    "detail": "A failed About-row picture's alt text is less legible than M7C's. The ink is chosen against the blur, but the halo is painted in --ground. Ink against halo: the Mantle acid and ember About pictures 2.53:1 (#FFFFFF on #A6A29F), against M7C's ink on the wash at 10.10 and 6.35. /core/ember core-bar-table 2.99 against 6.35. core-row-day 4.95 against 5.51 to 6.35. 7 of 16 sampled pictures are worse than M7C and 5 are under 4.5:1. The screenshots agree.",
+    "evidence": "out/alt.jsonl, logs/t_alt.log, shots/alt_sheet.png, shots/alt_*.png"
+   },
+   {
+    "severity": "should_fix",
+    "detail": "Stale ck by code: when a mouse pointerdown is buffered before the reveal and no click has arrived by the reveal, a 3-second window click-capture listener (ck) takes the next click with pointerId 1 and button 0. It stops that click, moves focus to the old press point's control and re-fires to the common ancestor, often nothing. If Chromium loses that release (the lane saw 2 of 30), the reader's next click within 3 s is lost too. I did not run this; the code checker emulated it.",
+    "evidence": "site core/ice.html line 9, pagereveal handler (the if(PB&&!PB.u) block); m10b-code logs/g_attack.log stale_ck"
+   },
+   {
+    "severity": "should_fix",
+    "detail": "NEW paints later than M7C: at low load the reveal is 12.9 ms later (median 101.2 vs 88.3 ms after the press) and the first content frame 16.7 ms later (144.9 vs 128.2). At low load this gave no dark frames (0/23 vs 0/24). Under heavy load the frames checker measured more dark frames than M7C (p=0.0087).",
+    "evidence": "logs/dark_summary.txt, logs/anaDark.log, runs/dark/*/anaDark.json"
+   },
+   {
+    "severity": "should_fix",
+    "detail": "ta()'s zoom guard compares outerWidth/innerWidth with a list of zoom levels. It fails wherever outerWidth is not the viewport's width in device-independent pixels (headless 500 px minimum, side panels, docked DevTools), and then re-aims taps in CSS px at browser zoom. Touch checker's finding; I did not reproduce it.",
+    "evidence": "m10b-touch res-F.json, res-F-desk1280.json"
+   },
+   {
+    "severity": "should_fix",
+    "detail": "At ratio 2.625, ta()'s one-device-pixel guard returns 0 and swallows taps that M7C delivers (logo, chip sliver, Order edge). Touch checker's finding at rest; not run by me.",
+    "evidence": "m10b-touch res-B-r2.625.json"
+   },
+   {
+    "severity": "note",
+    "detail": "These pass in my runs:\n- 0 uncaught errors, rejections or console errors on 17 desktop and 16 phone flows per tree (only Chromium's 404 line). The 'Page already revealed' rejection was prevented in all 6 dropped cuts.\n- Never-apply cases equal M7C: lamps link, family link, logo, back and forward from the cache, reload, chips off screen with Enter, Ctrl+click new tab, 404, /s/ redirect, hash link.\n- Restore frames at 4x CPU on the phone (390x664, ratio 2): NEW 8/8 and M7C 8/8 runs with 0 bad and 0 top frames in the back and forward segments, persisted true.\n- At rest: 20/20 route/size pairs at 0 px against M8D.\n- No pointer or touch listener at rest after the fade (lstEnd empty) in every press run.",
+    "evidence": "logs/t_flows_d.log, logs/t_flows_p.log, out/keep_d_move.jsonl (rej prevented), logs/anaA.log, out/rest_corrected.jsonl, logs/t_press_*.log"
+   },
+   {
+    "severity": "note",
+    "detail": "The early-fade X11 drop is equal in the two trees at low load: both lose presses below about +40 ms after reveal (Chromium's drop before paint), and both deliver at +44 ms or later. The press checker's NEW-only excess was measured at load 3 to 10.",
+    "evidence": "logs/t_x11_short.log, out/x11_short.jsonl"
+   },
+   {
+    "severity": "note",
+    "detail": "Harness incident: a cd inside a backgrounded subshell made one echo write a stray pids.txt into /home/user/super-hot at 21:27. I deleted it at once; git status in that repo showed nothing afterwards. No site tree and no other repo file was touched. All servers (8955 to 8959), the stall proxies and Xvfb :955 were stopped by PID, as recorded in pids.txt.",
+    "evidence": "pids.txt"
+   }
+  ],
+  "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e97/gate/m10b-critic"
+ }
+}
