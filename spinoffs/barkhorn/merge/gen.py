@@ -577,6 +577,10 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # press on the colour just chosen, within 600 ms, does nothing; the hold lets go on any scroll it did not make; a
     # click on the old page that is not on a link leaves a pending switch alone; when the switch cannot be recorded
     # (storage refused) the fade is skipped and the page opens at its top
+    # A press that reaches the new page before its reveal (Chromium sends it there, to <html>, before the page is laid out)
+    # is held and passed on at the reveal, at the reader's place, as the browser would have done it; one that lands
+    # between pageswap and the new page being ready is not delivered to any page by Chromium (seen with listeners at
+    # document start on both pages): nothing the page can do
     if wash:
         cv += ('\n<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>'
                '\n<script>(function(){var c=null,bf=0,P=location.pathname,D=document.documentElement,K="earf-keep",'
@@ -588,10 +592,17 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
                'function drop(){try{ss().removeItem(K)}catch(x){}}'
                'function rec(){try{return JSON.parse(ss().getItem(K))}catch(x){return null}}'
                'function fresh(r,f){return !!r&&r.p===P&&r.f===f&&Math.abs(Date.now()-r.t)<1e4}'
+               'var Q="a[href],button,summary,label,input,select,textarea,[tabindex]:not([tabindex=\'-1\'])",F="a[href],button,summary,input,select,textarea,[tabindex],[contenteditable]",R1=0,PB=null,PE=["pointerdown","mousedown","pointerup","mouseup","click","auxclick"];'
+               'function act(l){return l&&l.closest?l.closest(Q):null}'
+               'function fv(o){o.focus({preventScroll:true,focusVisible:false});function k(e){removeEventListener("keydown",k,true);if(document.activeElement===o){o.blur();o.focus({preventScroll:true,focusVisible:true})}}addEventListener("keydown",k,true)}'
+               'function foc(l){var o=l&&l.closest?l.closest(F):null,v=document.activeElement;if(o)fv(o);else if(v&&v!==document.body&&v.blur)v.blur()}'
+               'function fire(l,g,x,y){l.dispatchEvent(new MouseEvent(g.type==="auxclick"&&g.button===1&&l.closest("a[href]")?"click":g.type,{bubbles:true,cancelable:true,composed:true,view:window,detail:g.detail,screenX:g.screenX,screenY:g.screenY,clientX:x,clientY:y,ctrlKey:g.ctrlKey,shiftKey:g.shiftKey,altKey:g.altKey,metaKey:g.metaKey,button:g.button,buttons:g.buttons}))}'
+               'function pre(e){if(R1)return;e.stopImmediatePropagation();e.preventDefault();if(e.type==="pointerdown")PB={x:e.clientX,y:e.clientY,w:e.width,h:e.height,u:e.pointerType==="touch",g:null};else if((e.type==="click"||e.type==="auxclick")&&PB&&!(e.type==="auxclick"&&e.button===2))PB.g=e}'
                '(function(){try{var N=navigation.activation,ty=N&&N.navigationType;if(!(ty==="push"||ty==="replace")||!fresh(rec(),new URL(N.from.url).pathname))return;'
                'function go(n){var L=n.matches&&n.matches("img[data-near]")?[n]:n.querySelectorAll?n.querySelectorAll("img[data-near]"):[],i;for(i=0;i<L.length;i++){L[i].loading="eager";L[i].decoding="sync"}}'
                'var mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++)if(ms[i].addedNodes[j].nodeType===1)go(ms[i].addedNodes[j])});'
-               'mo.observe(D,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){mo.disconnect();go(document)})}catch(x){}})();'
+               'mo.observe(D,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){mo.disconnect();go(document)});'
+               'PE.forEach(function(v){addEventListener(v,pre,true)})}catch(x){}})();'
                'document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;'
                'c=a.closest("nav.chips")&&!e.button&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)?{t:Date.now(),h:a.pathname}:null},true);'
                'addEventListener("pageshow",function(e){if(e.persisted){bf=1;c=null;drop()}});'
@@ -645,7 +656,7 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
                'var cx=N(M(hx,l),rr),cy=N(M(hy,t),bb),dist=((cx-hx)*(cx-hx)+(cy-hy)*(cy-hy))/rad,mo=M(N(tw,rw)*N(th,rh),1),'
                'ia=M(0,N(rr,tr)-M(l,tl))*M(0,N(bb,tb)-M(t,tt)),sc=1-ia/mo+dist,px,py,ok;'
                'if(hx>=l&&hx<rr&&hy>=t&&hy<bb){ok=1;px=hx;py=hy}else if(N(rr,tr)>M(l,tl)&&N(bb,tb)>M(t,tt)){ok=2;var il=M(l,tl),it=M(t,tt);px=il+F((N(rr,tr)-il)/2);py=it+F((N(bb,tb)-it)/2)}else ok=0;'
-               'if(ok&&N(px-l,rr-1-px,py-t,bb-1-py)<(ok===1?(V.e1==null?1:V.e1):(V.edge==null?3:V.edge)))ok=3;'
+               'if(ok&&N(px-l,rr-1-px,py-t,bb-1-py)<(ok===1?(V.e1||0):(V.edge==null?3:V.edge)))ok=3;'
                'if(ok&&!(BC.get(cc)<=sc))BC.set(cc,sc);if(sc<best){if(ok){best=sc;bn=cand[i];bx=px;by=py;bk=ok}}else if(sc-best<1e-6&&ok&&bn&&bn!==cand[i]&&bn.contains(cand[i])){bn=cand[i];bx=px;by=py;bk=ok}}}'
                'if(bn&&BC.size>1){var bc=(bn.nodeType===1?bn:bn.parentElement).closest("a[href],button,summary,label,input,select,textarea,[tabindex]")||d;var amb=V.amb==null?.03:V.amb;var hit=0;'
                'BC.forEach(function(v,k2){if(k2!==bc&&v-best<amb)hit=1});if(hit)return 0}'
@@ -654,18 +665,17 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
                'addEventListener("pagereveal",function(e){var t=e.viewTransition;if(t)hush(t);var f="",ty="",tr=bf,r=rec();drop();'
                'try{var N=navigation.activation;ty=N.navigationType;if(ty==="traverse")tr=1;f=new URL(N.from.url).pathname}catch(x){try{f=new URL(document.referrer).pathname}catch(y){}}'
                'try{var T=(performance.getEntriesByType("navigation")[0]||{}).type;if(T==="back_forward")tr=1;if(T==="reload")ty="reload"}catch(z){}'
+               'R1=1;PE.forEach(function(v){removeEventListener(v,pre,true)});'
                'var ok=!tr&&same(f,P),arr=ok&&ty!=="reload"&&fresh(r,f);if(arr){keep(r.c);dbl()}'
+               'if(PB&&PB.g){var g0=PB.g,a0=PB.u&&CH?ta(PB.x,PB.y,PB.w,PB.h):null,l0=a0===0?null:a0?a0[0]:document.elementFromPoint(PB.x,PB.y);PB=null;if(t){t.skipTransition();t=null}'
+               'if(l0&&l0!==D){if(g0.button!==2)foc(l0);fire(l0,g0,a0?a0[1]:g0.clientX,a0?a0[2]:g0.clientY)}}PB=null;'
                'if(!t)return;if(!ok){t.skipTransition();return}if(arr)hold(t);'
-               'var Q="a[href],button,summary,label,input,select,textarea,[tabindex]:not([tabindex=\'-1\'])",F="a[href],button,summary,input,select,textarea,[tabindex],[contenteditable]",p=null,fin=0,tm=0;'
-               'function act(l){return l&&l.closest?l.closest(Q):null}'
+               'var p=null,fin=0,tm=0;'
                'function skip(){try{t.skipTransition()}catch(x){}}'
-               'function fv(o){o.focus({preventScroll:true,focusVisible:false});function k(e){removeEventListener("keydown",k,true);if(document.activeElement===o)o.focus({preventScroll:true,focusVisible:true})}addEventListener("keydown",k,true)}'
-               'function foc(l){var o=l&&l.closest?l.closest(F):null,v=document.activeElement;if(o)fv(o);else if(v&&v!==document.body&&v.blur)v.blur()}'
                'function off(){if(p)return;removeEventListener("pointerdown",down,true);removeEventListener("mousedown",md,true);removeEventListener("pointerup",up,true);removeEventListener("pointercancel",up,true);removeEventListener("click",clk,true);removeEventListener("auxclick",clk,true)}'
                'function down(g){if(g.target!==D)return;skip();clearTimeout(tm);var u=g.pointerType==="touch";p={i:g.pointerId,x:g.clientX,y:g.clientY,w:g.width,h:g.height,u:u,l:u?null:document.elementFromPoint(g.clientX,g.clientY)}}'
                'function md(g){if(g.target!==D||!p||p.u)return;g.preventDefault();foc(p.l)}'
                'function up(g){if(!p||g.pointerId!==p.i)return;clearTimeout(tm);tm=setTimeout(function(){p=null;if(fin)off()},g.type==="pointercancel"?0:1e3)}'
-               'function fire(l,g,x,y){l.dispatchEvent(new MouseEvent(g.type==="auxclick"&&g.button===1&&l.closest("a[href]")?"click":g.type,{bubbles:true,cancelable:true,composed:true,view:window,detail:g.detail,screenX:g.screenX,screenY:g.screenY,clientX:x,clientY:y,ctrlKey:g.ctrlKey,shiftKey:g.shiftKey,altKey:g.altKey,metaKey:g.metaKey,button:g.button,buttons:g.buttons}))}'
                'function stop(g){skip();g.stopImmediatePropagation();g.preventDefault()}'
                'function clk(g){if(g.type==="auxclick"&&g.button===2)return;var q=p,l,o,a2,nt;p=null;clearTimeout(tm);'
                'if(q&&q.u){nt=g.target===D?document.elementFromPoint(q.x,q.y):g.target;a2=CH?ta(q.x,q.y,q.w,q.h):null;'
