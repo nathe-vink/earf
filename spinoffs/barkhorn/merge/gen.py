@@ -545,23 +545,36 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # a later back is still the reader's: with scroll anchoring off for that moment, the browser keeps the plain offset;
     # a page restored from the back/forward cache drops the move). Everything else, back
     # and forward included, is the plain switch and the old page does not move. Decided before the
-    # first render (the head), on both sides: pageswap on the old page, pagereveal on the new one
+    # first render (the head), on both sides: pageswap on the old page, pagereveal on the new one.
+    # (M8d, the gate of 25 Dec) every transition's promises get a no-op handler, so a skipped or aborted one rejects
+    # quietly; the move is undone when the outbound transition settles while this page is still shown (a navigation
+    # stopped after pageswap: on the normal path it settles only after pagehide, so after the old snapshot), or on a
+    # restore from the back/forward cache; a chip press with a modifier key or another button is not a chip switch; and
+    # while the new page's fade runs, a press that lands on <html> (the transition takes every hit) skips the fade and
+    # goes on to the link or button under it, so a quick second press is not lost
     if wash:
         cv += ('\n<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>'
-               '\n<script>(function(){var c=null,bf=0,P=location.pathname;'
+               '\n<script>(function(){var c=null,bf=0,mv=0,P=location.pathname,D=document.documentElement;'
+               'function nop(){}'
                'function same(f,to){var a=(f||"").split("/"),b=(to||"").split("/");return a.length===3&&b.length===3&&a[1]===b[1]&&f!==to}'
+               'function hush(t){try{t.ready["catch"](nop);t.finished["catch"](nop);t.updateCallbackDone["catch"](nop)}catch(x){}}'
+               'function back(){if(!mv)return;mv=0;var o=document.body.style;o.transform=o.overflowAnchor=D.style.overflowAnchor=""}'
                'document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;'
-               'c=a&&a.closest("nav.chips")?{t:Date.now(),h:a.pathname}:null},true);'
-               'addEventListener("pageshow",function(e){if(e.persisted){bf=1;c=null}});'
-               'addEventListener("pageswap",function(e){var t=e.viewTransition;if(!t)return;var k=c;c=null;var A=e.activation,to=k&&k.h;'
+               'c=a&&a.closest("nav.chips")&&!e.button&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)?{t:Date.now(),h:a.pathname}:null},true);'
+               'addEventListener("pageshow",function(e){if(e.persisted){bf=1;c=null;back()}});'
+               'addEventListener("pageswap",function(e){var t=e.viewTransition;if(!t)return;hush(t);var k=c;c=null;var A=e.activation,to=k&&k.h;'
                'try{if(A&&A.navigationType==="traverse")k=null;else if(A&&A.entry&&A.entry.url)to=new URL(A.entry.url).pathname}catch(x){}'
                'if(!k||Date.now()-k.t>1e4||to!==k.h||!same(P,to)){t.skipTransition();return}'
-               'if(scrollY>0){var d=document.documentElement.style,o=document.body.style;d.overflowAnchor=o.overflowAnchor="none";o.transform="translateY("+scrollY+"px)"}});'
-               'addEventListener("pageshow",function(e){if(e.persisted){document.body.style.transform=document.body.style.overflowAnchor=document.documentElement.style.overflowAnchor=""}});'
-               'addEventListener("pagereveal",function(e){var t=e.viewTransition;if(!t)return;var f="",tr=bf;'
+               'if(scrollY>0){mv=1;D.style.overflowAnchor=document.body.style.overflowAnchor="none";document.body.style.transform="translateY("+scrollY+"px)";'
+               'try{t.finished.then(function(){if(document.visibilityState==="visible")back()},nop)}catch(x){}}});'
+               'addEventListener("pagereveal",function(e){var t=e.viewTransition;if(!t)return;hush(t);var f="",tr=bf;'
                'try{var N=navigation.activation;if(N.navigationType==="traverse")tr=1;f=new URL(N.from.url).pathname}catch(x){try{f=new URL(document.referrer).pathname}catch(y){}}'
                'try{if((performance.getEntriesByType("navigation")[0]||{}).type==="back_forward")tr=1}catch(z){}'
-               'if(tr||!same(f,P))t.skipTransition()})})()</script>')
+               'if(tr||!same(f,P)){t.skipTransition();return}'
+               'function on(g){if(g.target!==D)return;try{t.skipTransition()}catch(x){}var l=document.elementFromPoint(g.clientX,g.clientY),a=l&&l.closest?l.closest("a[href],button"):null;'
+               'if(a&&a!==D){g.stopPropagation();g.preventDefault();a.click()}}'
+               'function off(){removeEventListener("click",on,true)}'
+               'addEventListener("click",on,true);try{t.finished.then(off,off)}catch(x){off()}})})()</script>')
     nx = '\n' + CFG['head'](path, title, desc)          # noindex, the icons, the canonical address, the share card
     return f'''<!doctype html>
 <html lang="en">
@@ -1056,7 +1069,14 @@ def not_found():
 </main>
 {footer()}'''
     # no contact section on this page: its header and footer send Contact to the contact page
-    return page('Not found · EARF', 'That page does not exist.', body, 'not-found', head=header('paper', cls='in-flow'), path='/404').replace('href="#contact"', 'href="/contact"')
+    # (M8d) a colour chip that leads here (a missing colour) starts a fade this page does not opt in to; Chromium rejects
+    # it on this page, and only that rejection is kept quiet
+    quiet = ('\n<script>addEventListener("unhandledrejection",function(e){var r=e.reason;'
+             'if(r&&r.name==="InvalidStateError"&&/ViewTransition opt-in disabled$/.test(r.message||""))e.preventDefault()})</script>')
+    out = page('Not found · EARF', 'That page does not exist.', body, 'not-found', head=header('paper', cls='in-flow'), path='/404').replace('href="#contact"', 'href="/contact"')
+    vp = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
+    assert out.count(vp) == 1
+    return out.replace(vp, vp + quiet)
 
 
 # ---------------------------------------------------------------- write
