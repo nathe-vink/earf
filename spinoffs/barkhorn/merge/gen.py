@@ -535,13 +535,10 @@ HAB_POS = {'red': '50% 60%', 'orange': '50% 52%', 'amber': '50% 55%', 'green': '
            'violet': '50% 62%', 'ice': '50% 72%', 'black': '50% 60%'}
 
 
-# (M10b) the head script and ta() live in their own files next to this one: press-head.js (one line per statement, joined
-# as they are) in the head; ta.js (Chromium's touch adjustment, the gesture path) inlined at the end of the body, after
-# #about-h, so its bytes do not hold the first paint; the head finds it there when a touch in the fade needs it
+# (K1) the head script lives in its own file next to this one: keep-head.js (one line per statement, joined as they are);
+# the fade's press layer (press-head.js) and ta() are on the fade line (c7-merge), not here
 HERE = os.path.dirname(os.path.abspath(__file__))
-HEAD_JS = ''.join(open(os.path.join(HERE, 'press-head.js'), encoding='utf-8').read().split('\n'))
-TA_JS = '\n'.join(l.strip() for l in open(os.path.join(HERE, 'ta.js'), encoding='utf-8').read().split('\n')
-                  if l.strip() and not l.strip().startswith('//'))
+HEAD_JS = ''.join(open(os.path.join(HERE, 'keep-head.js'), encoding='utf-8').read().split('\n'))
 
 
 def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/', wash=None):
@@ -613,9 +610,10 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # units, and at a fractional device ratio does nothing where its reach is one device pixel or less; its caches are
     # warmed when the fade starts (idle), so a tap's click does not pay for them
     if wash:
-        cv += ('\n<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>'
-               '\n<script>' + HEAD_JS + '</script>')
-    tail = f'\n<script>{TA_JS}</script>' if wash else ''
+        # (K1, the coordinator's 20:48 note) keep-place only: no cross-document view transition, no hold, no press
+        # layer, no ta(): a chip switch cuts straight to the new colour at the reader's place, and every press is the
+        # browser's own, as on M7C (keep-head.js: the record at pageswap, keep() at pagereveal, the eager pictures)
+        cv += '\n<script>' + HEAD_JS + '</script>'
     nx = '\n' + CFG['head'](path, title, desc)          # noindex, the icons, the canonical address, the share card
     return f'''<!doctype html>
 <html lang="en">
@@ -629,7 +627,7 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
 </head>
 <body class="{cls}">
 {pre_body}<a class="skip" href="#main">Skip to content</a>
-{head}{body}{tail}
+{head}{body}
 </body>
 </html>
 '''

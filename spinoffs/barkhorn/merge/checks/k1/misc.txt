@@ -1,0 +1,18 @@
+ok   F4 storage refused desk  {"vt":false,"sy":0,"errs":[]}
+ok   F4 storage refused phone  {"vt":false,"sy":0,"errs":[]}
+FAIL F5 double press click gap 90  {"path":"/hemisphere/dust","sy":0,"swaps":"2","nav":"navigate","top":490.4296875} chips 251.93
+FAIL F5 double press click gap 160  {"path":"/hemisphere/dust","sy":0,"swaps":"2","nav":"navigate","top":490.4296875} chips 251.93
+FAIL F5 double press click gap 250  {"path":"/hemisphere/dust","sy":0,"swaps":"2","nav":"navigate","top":490.4296875} chips 251.93
+FAIL F5 double press click gap 300  {"path":"/hemisphere/dust","sy":0,"swaps":"2","nav":"navigate","top":490.4296875} chips 251.93
+FAIL F5 double press tap gap 90  {"path":"/hemisphere/dust","sy":0,"swaps":"2","nav":"navigate","top":694.609375} chips 232.61
+FAIL F5 double press tap gap 160  {"path":"/hemisphere/dust","sy":0,"swaps":"2","nav":"navigate","top":694.609375} chips 232.61
+FAIL F5 double press tap gap 250  {"path":"/hemisphere/dust","sy":0,"swaps":"2","nav":"navigate","top":694.609375} chips 232.61
+FAIL F5 double press tap gap 300  {"path":"/hemisphere/dust","sy":0,"swaps":"2","nav":"navigate","top":694.609375} chips 232.61
+ok   F6 hold lets go on scrollBy  landed 261 -> moved to 381 -> after load 381 (complete)
+ok   F6 hold lets go on scrollIntoView  landed 261 -> moved to 856 -> after load 856 (complete)
+ok   F6 hold lets go on find  landed 261 -> moved to 4148 -> after load 4148 (complete)
+ok   F7 old-page click on text null  {"path":"/mantle/acid","top":215.9375,"sy":261} chips 215.94
+ok   F7 old-page click on link null  {"path":"/tropos/ember","top":476.9375,"sy":0} chips 215.94
+ok   F8 html attributes after landing desk  before [null,null] after [null,null,false]
+ok   F8 html attributes after landing phone  before [null,null] after [null,null,false]
+FAIL 8 of 17

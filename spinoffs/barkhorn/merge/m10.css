@@ -10,5 +10,3 @@
 @media (min-width: 1600px) { .fact-row.pair > .fig.ph > img:first-child { background-position: 50% 54%; } }
 /* (K1) a failed About picture (.ph-x, set on its error) shows its alt text as M7C does: on the wash, in the section's ink */
 .fig.ph.ph-x > img:first-child { background: none; color: inherit; text-shadow: none; }
-/* the fade waits, at its start (the new page not yet shown), while the pictures in view at the reader's place decode */
-:root.vt-wait::view-transition-new(root) { animation-play-state: paused; }
