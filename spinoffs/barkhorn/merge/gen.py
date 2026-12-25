@@ -551,7 +551,8 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # stopped after pageswap: on the normal path it settles only after pagehide, so after the old snapshot), or on a
     # restore from the back/forward cache; a chip press with a modifier key or another button is not a chip switch; and
     # while the new page's fade runs, a press that lands on <html> (the transition takes every hit) skips the fade and
-    # goes on to the link or button under it, so a quick second press is not lost
+    # goes on to the link or button under it, so a quick second press is not lost. When the new page's HTML stalls (about
+    # 4 s), Chromium drops its fade and rejects it before pagereveal can quiet it: only that rejection is kept quiet
     if wash:
         cv += ('\n<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>'
                '\n<script>(function(){var c=null,bf=0,mv=0,P=location.pathname,D=document.documentElement;'
@@ -562,6 +563,7 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
                'document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;'
                'c=a&&a.closest("nav.chips")&&!e.button&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)?{t:Date.now(),h:a.pathname}:null},true);'
                'addEventListener("pageshow",function(e){if(e.persisted){bf=1;c=null;back()}});'
+               'addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="InvalidStateError"&&/Page already revealed$/.test(r.message||""))e.preventDefault()});'
                'addEventListener("pageswap",function(e){var t=e.viewTransition;if(!t)return;hush(t);var k=c;c=null;var A=e.activation,to=k&&k.h;'
                'try{if(A&&A.navigationType==="traverse")k=null;else if(A&&A.entry&&A.entry.url)to=new URL(A.entry.url).pathname}catch(x){}'
                'if(!k||Date.now()-k.t>1e4||to!==k.h||!same(P,to)){t.skipTransition();return}'
