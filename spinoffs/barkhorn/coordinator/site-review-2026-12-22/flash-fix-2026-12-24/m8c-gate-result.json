@@ -1,0 +1,209 @@
+{
+ "gate": "wf_edefe2f3-57c",
+ "ended": "2026-12-25 01:40 UTC",
+ "new": "M8c r50 5fa748e45f (c7 c546f1ab27)",
+ "base": "M7c tree17",
+ "fade": {
+  "verdict": "fail",
+  "summary": "The fade itself works. It runs on every chip activation (click, tap, Enter; 4 pieces; desktop and phone) and on nothing else. It lasts 200 ms with ease over a still, fully opaque old layer, and it lines up on scrolled pages (old snapshot equals the scroll-0 shot within 0.027 of 255). Every no-fade case lands on the same URL and scroll as BASE, with the cache on and off and under reduced motion. Back keeps the scroll (165 px at +100/+400/+1500 ms). The flash fix holds under the fade: 0 flat, dark or half-built frames and 0 layout shift in 128 cold switches.\n\nIt fails the gate for four reasons:\n1. NEW throws uncaught page errors. Every skipTransition() rejects the transition's `ready` promise and nothing catches it, so \"AbortError: Transition was skipped\" appears on back/forward whenever the back/forward cache is on (53 times in my runs, 0 in BASE). The site lane could not see this because Playwright launches with --disable-back-forward-cache. Removing that flag (ignoreDefaultArgs) turns the cache on.\n2. A back that restores a page left by its chip while scrolled first shows one frame of that page moved to its top, then the real position. Headless 12/12, headed 2/4 with 16 ms grabs, BASE 0.\n3. A second chip press during the ~0.28 s transition lands on <html> and is lost. NEW ends on the middle URL 12/12; BASE goes on to the third color 12/12. Adding `pointer-events: none` to ::view-transition does not help.\n4. Stop pressed at the moment of pageswap cancels the navigation and leaves the live page with body translateY(scrollY) and overflow-anchor none: 6/6. BASE finishes the navigation.\n\nAlso: on a scrolled page the old page shows at its top for 17 to 167 ms before the dissolve, and for the whole stall when the HTML stalls (3 s, about 4 s). A load that stalls past 4 s adds an InvalidStateError page error. All servers (8921-8923) and Xvfb :921 are stopped.",
+  "checks": [
+   {
+    "name": "1. Fade runs on chip click / tap / Enter, 4 pieces x 2 pairs",
+    "result": "pass"
+   },
+   {
+    "name": "1a. Duration, easing, blending, old layer",
+    "result": "pass"
+   },
+   {
+    "name": "1b. Alignment on scrolled pages",
+    "result": "pass"
+   },
+   {
+    "name": "1c. No other motion; globe and light switch steady",
+    "result": "pass"
+   },
+   {
+    "name": "2. No-fade cases equal BASE (cache on and off)",
+    "result": "pass"
+   },
+   {
+    "name": "2. Reduced motion",
+    "result": "pass"
+   },
+   {
+    "name": "2. Back to a page left at 165 px by its chip",
+    "result": "pass"
+   },
+   {
+    "name": "2. First frame of a cache restore",
+    "result": "fail"
+   },
+   {
+    "name": "3. Flash fix under the fade",
+    "result": "pass"
+   },
+   {
+    "name": "4. Rapid: second press 30/60/120 ms into the fade",
+    "result": "fail"
+   },
+   {
+    "name": "4. Rapid: second press before the first navigation commits",
+    "result": "pass"
+   },
+   {
+    "name": "4. Stalled HTML 3 s and 6 s, headed, paint holding on",
+    "result": "note"
+   },
+   {
+    "name": "4. Headed scrolled phone-sized switch, one per piece",
+    "result": "pass"
+   },
+   {
+    "name": "4/5. Console and page errors",
+    "result": "fail"
+   },
+   {
+    "name": "5. Code: navigation cancelled after pageswap",
+    "result": "fail"
+   },
+   {
+    "name": "5. Code: modifier click, middle click, long press, listener timing",
+    "result": "pass"
+   }
+  ],
+  "issues": [
+   {
+    "severity": "blocker",
+    "detail": "Uncaught 'AbortError: Transition was skipped' page errors (unhandled promise rejections) on back/forward between product pages whenever the back/forward cache is on, which it is for real Chrome users. Every t.skipTransition() in the inline script (pageswap and pagereveal) rejects t.ready and nothing handles it. The gate says no errors. Likely fix: t.ready.catch(function(){}) before skipping, in both handlers.",
+    "evidence": "53 occurrences in item2/bfon, item2/bfrestore*, item2/frames, item4/rapid; none in BASE, cache off or reduced motion. Uninstrumented reproduction in logs/errprobe.log; logs/errwhere.log ties each error to the skip in the leaving page's pageswap."
+   },
+   {
+    "severity": "should_fix",
+    "detail": "A second chip press during the transition is lost. From ready to finished (about 280 ms, the UA root group animation being 250 ms) presses hit <html>, so a reader who picks another color mid-fade stays on the middle color. BASE navigates. Adding pointer-events:none to ::view-transition does not help in Chromium 158; only a shorter transition narrows the window.",
+    "evidence": "item4/rapid: NEW 12/12 end on the middle URL with the click target logged as HTML; BASE 12/12 end on the third color. item4/rapid-injected: 2/2 still lost."
+   },
+   {
+    "severity": "should_fix",
+    "detail": "A back that restores, from the back/forward cache, a page left by its chip while scrolled first shows one frame of that page moved to its top (the frame captured with the body transform), then the reader's real position. The pageshow handler clears the transform only after that frame. The settled page is correct.",
+    "evidence": "item2/bfrestore (headless 12/12, BASE 0/12); item2/bfrestore-headed2 (headed 2/4 with 16 ms grabs, BASE 0/4); item2/bfrestore-headed2/restore-flash-sheet.png."
+   },
+   {
+    "severity": "should_fix",
+    "detail": "A navigation cancelled right after pageswap (Stop button or Esc within about one frame of the response starting) leaves the live page with body translateY(scrollY) and overflow-anchor none. The reader sees the page top while scrolled, with a blank band above, until reload. Rare, but nothing undoes it. Likely fix: undo the move when the transition's ready promise rejects, which also covers the error above.",
+    "evidence": "item5/cancel-stop-0.json (NEW 6/6 moved, BASE 6/6 navigated), item5/cancel-stop-20.json (0/6 at +20 ms), item5/stop_in_swap-NEW.json."
+   },
+   {
+    "severity": "note",
+    "detail": "On a scrolled page the old page jumps to its top as soon as the new page's response starts, and stays there until the new page can render. It lasts 17-167 ms locally, 17-67 ms on the throttled lines, and the whole stall when the HTML stalls (to 3.1 s; about 4 s at a 6 s stall). BASE keeps the reader's scrolled view until the new page appears. This follows from the design (the snapshot shows the top), but the time on screen may not be what the owner expects.",
+    "evidence": "item1rt/new, item1rt/slow-NEW, item1rt/fast-NEW (top frames before the first fade frame); item4/stall/new-3000-s300 and new-6000-s300 (headed); item4/phone."
+   },
+   {
+    "severity": "note",
+    "detail": "When the new page cannot render within about 4 s, the transition aborts and Chromium reports an uncaught InvalidStateError ('Page already revealed') on the new page. The page never receives that transition object, so the script cannot catch it; it comes from opting in.",
+    "evidence": "item4/stall/new-6000-s0 and new-6000-s300 meta.json (rej at +4082..+4092 ms); the dark frame from 4.1 s to 6.1 s is the same in BASE."
+   },
+   {
+    "severity": "note",
+    "detail": "A ctrl, shift or middle chip click leaves the chip record set for 10 s. A navigation within that time that has no click and goes to the same color then fades (shown with a script navigation; the site has none, so this is theoretical). Firefox and WebKit are not installed, so Safari's path (no Navigation API: referrer fallback) is untested.",
+    "evidence": "item5/ctrl_then_script-NEW.json (vt:translateY(300px), ready on /hemisphere/dust)."
+   }
+  ]
+ },
+ "rest": {
+  "verdict": "pass",
+  "summary": "M8c (NEW, tree20) meets every pass condition for rest and halo, measured against M7c (BASE, tree17) with M6 as a reference, in Chromium 158 headless only. (1) At rest, all 536 NEW/BASE screenshot pairs were byte-identical on the first try, so 0 differing pixels: 86 routes x 4 sizes at DSF 1, the 32 product pages at 1440x900 DSF 2 and 390x844 DSF 3, plus forced colors and the dark scheme at 1440x900 and 390x844. (2) Failed-picture alt text, per glyph, 1248 NEW cases (32 pages x 16 viewports x blocked and 404, plus fonts blocked at 320/360@3/360@1/390 and images off at 360@3/360@1/1440): all four thresholds hold in every case. Per-pixel median at least 4.53, every line median at least 4.53, every glyph at least 3.62, every 1-em window at least 4.35. NEW has 0 glyphs under 3:1; BASE has 214 under 3:1 in 20 failing cases, all on Tropos Smoke; M6 has 0. In the contact sheet the halo reads as a soft text shadow, with no box or wrong-looking glow, and every line reads. (3) Forced colors with the picture failed: 512 NEW/BASE pairs x 3 shots, 0 differing pixels; text-shadow none; text in CanvasText #000000 on the Canvas backplate. (4) Console: nothing at all logged on 86 routes at 1440x900 and 390x844 in NEW (no errors, no warnings, no failed requests), both in the rest run and on a plain first visit that also clicks a chip, goes back and clicks the current chip on the 32 product pages. One caveat, within the thresholds: on dark-ink pages the halo slightly lowers contrast, most on Tropos Haze, because Chromium paints the six stacked shadows darker than the ground colour they are given. With images off that page's per-pixel median falls from 4.82 to 4.53, 0.03 above the line.",
+  "issues": [
+   {
+    "severity": "should_fix",
+    "detail": "Within the gate's thresholds, but a regression against BASE: on dark-ink pages the halo lowers contrast, most on Tropos Haze, where the ground itself is only 4.82:1 against the ink. Tropos Haze, NEW vs BASE: blocked/404 per-pixel median min 4.72 vs 5.48, line median min 4.64 vs 5.03, glyph min 4.21 vs 4.37, glyphs under 4.5 23 vs 2. Fonts blocked: 4.73 vs 5.45, glyph 4.35 vs 4.53. Images off: per-pixel median 4.53 vs 4.82 (0.03 above 4.5, at 360@1), glyph 4.28 vs 4.82, 63 vs 0 glyphs under 4.5. With images off every dark-ink page loses 0.10 to 0.54. Two causes: the halo pulls the light parts of the blur toward a mid-tone ground, and Chromium paints the six stacked shadows darker than their colour. Measured in headless Chromium 158 with software raster only; GPU raster or other engines may darken more or less. A possible remedy for the site lane: limit the halo to the white-ink pages, which is where it helps (Tropos Smoke goes from 214 glyphs under 3:1 to 0), or use fewer stacked shadows.",
+    "evidence": "ana/altsum.txt, ana/off-new-vs-base.txt, haloprobe/haloprobe.json, sheet/03-low-tropos-haze-w320-blk-zoom.png, sheet/04-low-tropos-haze-w360d1-off-zoom.png"
+   },
+   {
+    "severity": "note",
+    "detail": "The halo overlaps the broken-image icon at the start of the first line and dims it slightly: mean shift 3-7 levels, up to 72 on single pixels. This is cosmetic and only happens when the picture has failed.",
+    "evidence": "sheet/02-low-tropos-smoke-w320-nofont.png"
+   },
+   {
+    "severity": "note",
+    "detail": "Method changes from the M7c critic's tools, each kept beside the original. (a) Device px per CSS px now comes from the capture's dpr. The original's H/clip.height ran up to 1.5% small because Playwright floors fractional clip heights; the rerun left every minimum and every pass/fail unchanged (run 1 kept as altana.run1.py, outputs in ana/run1). (b) Words come from Chromium's line quads plus canvas measurement (namewords.js), because DOMSnapshot does not reach the UA shadow tree. (c) The LIGHT-switch exclusion changes nothing material.",
+    "evidence": "tools/altana.py header, logs/tools-provenance.txt, ana/altsum-nolight.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "Only Chromium 158 was tested (headless, software raster). Firefox and WebKit were not run. With images switched off the img never reports complete (288/288 cases waited the full 8 s), yet the alt text paints and was measured. 9 M6 or BASE as/as2 shot pairs differed by up to 12 levels inside the Hemisphere switch knob (its transition); this never happened in NEW and those pixels are excluded anyway.",
+    "evidence": "ana/altsum.txt (shots unstable line), alt/cases-off-A.json"
+   },
+   {
+    "severity": "note",
+    "detail": "Cleanup: my servers on 8925, 8926 and 8927 (PIDs 10164, 10165, 10166) were stopped by PID and their ports are closed. No browser or other process of mine is still running. PID 10038 (m8c-fade dualserve) belongs to the other checker and was left alone. The evidence folder takes 1.8 GB, almost all of it PNG captures.",
+    "evidence": "logs/servers.txt, logs/procs.txt"
+   }
+  ]
+ },
+ "critic": {
+  "go": false,
+  "summary": "NO-GO for publishing M8c over live M7b. One gate condition fails outright (\"no console errors\"), and three more are bent (\"nothing is ever left transformed\"; \"no move\" on back; a press during the fade no longer works as it does in M7c).\n\nWhat fails. In Chromium 158 set up like a real Chrome (back/forward cache on, paint holding on), NEW throws uncaught \"AbortError: Transition was skipped. skipTransition() called\" errors on ordinary back and forward use. I checked this with two different tools: a listener inside the page for unhandled rejections, and the browser's own debugging protocol (CDP). New headless mode, 7 flows x 2 runs: NEW 22 errors seen in the page and 28 via CDP; BASE 0. Headed window, 3 flows: NEW 7 and 10; BASE 0. A plain product page -> logo -> back -> forward gives 2 errors; chip -> back -> forward -> back gives 3. Going forward through chips only gives 0. The rest checker saw \"nothing logged\" because Playwright turns the back/forward cache off by default. I also tested the fix both checkers expected: adding a catch to the transition's ready promise before each skipTransition, done in a test-only startup script, brought the errors to 0 in the 4 flows that had them. The site files were not changed.\n\nFade checker's other failures, all confirmed with my own runs:\n(a) Pressing Stop within about 8 ms of pageswap (CDP Page.stopLoading at +0 and +8 ms) leaves the live page moved: translateY(300px), overflow-anchor none, URL unchanged. Stopping at +16 or +40 ms lets the navigation finish. window.stop() inside pageswap does the same.\n(b) Going back to a page left by its chip while scrolled shows that page at its top for 1-2 frames (17-33 ms) before the reader's place. Headed, 60 fps screen recording: NEW 3/6, BASE 0/6.\n(c) A second chip press soon after the new page appears is lost; the click lands on <html>. Press at +40, +120 or +200 ms after the new page appears: NEW 0/9 go on. At +280 ms: 2/3. At +360 or +480 ms: 6/6. BASE 18/18.\n\nWhat holds:\n- Alignment, at 7 new setups x 4 pieces (375x667@2, 412x915@2.625, 844x390@3 landscape, 820x1180@2 scrolled to the chips, 1280x720 at 260 px, and keyboard from the very bottom with 23-29 Shift+Tab presses then Enter at 1280x720, 390@3 and 375@2), plus a real 2.625 and 2 pixel ratio. The old snapshot against the old page at scroll 0: mean difference 0.000-0.017. The 100 ms frame against a blend of the two page tops: residual 0.44-0.81 (99th percentile at most 1.8); against a blend with the scrolled view: 3.0-15.8. The fitted fade amount matches ease within 0.01. The 200 ms frame equals the new page exactly.\n- Every no-fade case with the cache on: 41 scenarios, desktop and phone, including reduced motion, the family row and the strip tiles. Landing URL and scroll equal BASE at +400 and +1500 ms in every step. 160 landing screenshot pairs are pixel-identical. Fades happen only on chip steps.\n- Flash fix under the fade: headed, paint holding on, slow line, cold target, 4 pieces plus 2 scrolled switches. The blur always shows under the dissolve; the flat wash never does.\n- At rest: 33/33 pairs pixel-identical (607 M device pixels per tree).\n- Halo, at 8 new viewports, picture blocked and fonts blocked: lowest glyph 3.44, lowest line median 4.59. With images off, at 16 viewports: lowest line median 4.526 on Tropos Haze (only 0.03 above 4.5), lowest glyph 4.28. BASE has glyphs down to 1.79.\n\nAll my servers (8931-8934) and Xvfb :931 are stopped by PID.",
+  "refuted": [
+   {
+    "claim": "Rest checker, check 4: NEW logs nothing at all on 86 routes, including a first visit that clicks a chip, goes back and clicks the current chip (no errors, no warnings).",
+    "why": "This holds only with Playwright's default --disable-back-forward-cache, which real Chrome does not have. With the cache on (full Chromium, channel 'chromium'), my listener inside the page caught 22 unhandled AbortError rejections in 14 NEW runs and CDP caught 28; a headed window gave 7 and 10; BASE gave 0. Even product -> logo -> back -> forward gives 2. Evidence: err/headless.json, err/headed.json, logs/errcheck-headless.log, logs/errcheck-headed.log."
+   },
+   {
+    "claim": "Site lane: 39 plain cases give identical results to BASE (and the back/forward cache could not be exercised, 'masked').",
+    "why": "The cache can be exercised: channel 'chromium' with ignoreDefaultArgs ['--disable-back-forward-cache'] gives pageshow.persisted on every back and forward. With it on, landing URL, scroll and pixels do equal BASE (160/160 screenshot pairs). But the same plain cases throw uncaught errors in NEW only. A back to a page left by its chip while scrolled also shows 1-2 frames of that page at its top (headed 3/6, BASE 0/6), so the cases are not fully identical to BASE."
+   }
+  ],
+  "unverified": [
+   "Firefox and Safari/WebKit are not installed. Safari takes the path without the Navigation API (the referrer fallback) and has its own back/forward cache and view-transition behaviour; none of it was run.",
+   "GPU raster. All halo contrast numbers come from headless software raster. The Tropos Haze images-off line median clears 4.5 by only 0.03 at every one of 16 viewports, so another rasterizer could fall below it.",
+   "Real phones. I used emulated touch, plus a real pixel ratio forced on the command line; no real device, touch timing or mobile browser UI was tested.",
+   "The real network and Vercel's CDN. Only local servers were used: serve.py with added delays, and serve_vc.py with a throttled line.",
+   "Whether undoing the move in the outbound transition's handlers also removes the one-frame jump on a cache restore. I only showed that after a stopped navigation, ready rejects and finished resolves 4-9 ms after pageswap.",
+   "The fade checker's claim that adding pointer-events:none to ::view-transition does not help with the lost second press (not rerun).",
+   "Forced colors and the dark scheme under the fade (I did not rerun them; the rest checker covered them at rest only)."
+  ],
+  "issues": [
+   {
+    "severity": "blocker",
+    "detail": "Uncaught 'AbortError: Transition was skipped. skipTransition() called' (unhandled promise rejections) in NEW on everyday back and forward use whenever the back/forward cache is on, as it is for real Chrome users. Every t.skipTransition() in the inline script rejects t.ready and nothing handles it. This breaks the gate's 'no console errors'. The remedy works: adding t.ready.catch(function(){}) before skipping, tested by wrapping ViewTransition.prototype.skipTransition in a test-only startup script, gave 0 errors in 4 flows that had 2-5 each.",
+    "evidence": "err/headless.json and logs/errcheck-headless.log (NEW 22 in the page / 28 via CDP in 14 runs, BASE 0); err/headed.json and logs/errcheck-headed.log (NEW 7/10, BASE 0); err/remedy-ready.json and err/remedy-all.json (0/0 with the catch)."
+   },
+   {
+    "severity": "should_fix",
+    "detail": "Pressing Stop or Esc within about 1 frame of pageswap cancels the chip navigation and leaves the live page moved: body translateY(scrollY), overflow-anchor none on html and body. The reader sees the page top while scrolled, with a blank band above, until reload. BASE finishes the navigation. Rare, but it breaks 'nothing is ever left transformed'. In this case the outbound transition settles (ready rejects with AbortError, finished resolves 4-9 ms after pageswap), so undoing the move there is a workable lead.",
+    "evidence": "leave/leave.json and logs/leave1.log: stop at +0 and +8 ms leaves it moved, +16 and +40 ms complete; window.stop() in pageswap also leaves it moved. leave/stuck-vs-fresh.png. leave/stopsettle.json. Clean in both trees: stop before the response, a second click on a non-link or another link, ctrl and middle click (new tab), mouse and touch long press (cancelled or dragged away), back before commit, back fired at pageswap."
+   },
+   {
+    "severity": "should_fix",
+    "detail": "A back that restores, from the back/forward cache, a page its chip left while scrolled first shows 1-2 frames of that page moved to its top, then the reader's place. The pageshow handler clears the transform only after the cached frame has been shown. This is a brief move on a navigation that should equal M7c.",
+    "evidence": "bfflash/ (headed, ffmpeg x11grab at 60 fps): NEW 3/6 (top x2, x1, x1 frames), BASE 0/6; logs/bfflashana.log; bfflash/NEW-1-restore-frames.png."
+   },
+   {
+    "severity": "should_fix",
+    "detail": "A second chip press within about 280 ms after the new page appears lands on <html> and is lost, because the view transition takes hit testing. M7c navigates.",
+    "evidence": "press/press2.json and logs/press2.log: NEW 0/9 go on at +40, +120 and +200 ms after the new page appears, 2/3 at +280 ms, 6/6 at +360 and +480 ms; BASE 18/18 (click target logged: NEW 'HTML', BASE 'I' inside the chip)."
+   },
+   {
+    "severity": "note",
+    "detail": "When the new page's HTML stalls 6 s after its headers, NEW reports an uncaught InvalidStateError ('Page already revealed') on the new page; BASE reports nothing. A 2 s stall gives no error. The page never gets that transition object, so the catch above may not cover it.",
+    "evidence": "logs/stall.log (serve_delay ?hd=6000 and ?hd=2000)."
+   },
+   {
+    "severity": "note",
+    "detail": "Halo margin. With images off, Tropos Haze line medians are 4.526-4.56 at all 16 viewports I measured (BASE 4.82 flat). It is within the gate, but only 0.03 above 4.5, and measured with software raster only. Picture blocked and fonts blocked at 8 new viewports: lowest glyph 3.50 and 3.44 (Tropos Smoke), lowest line median 4.62 and 4.59. Looking at the crops myself: on Smoke the halo reads as a soft dark text shadow; on Haze it is barely visible.",
+    "evidence": "alt/ana-blk.txt, alt/ana-nofont.txt, alt/ana-off.txt, alt/halo-sheet.png."
+   },
+   {
+    "severity": "note",
+    "detail": "On scrolled pages, a headed slow-line switch shows the old page at its top for 4-5 frames (67-83 ms) before the dissolve. A red-to-green dissolve (Core Ember to Poison) passes through 2 darker olive frames (whole-screen L* 32.4, against 37.3 for the old page at its top and 37.9 for the new page). Under the usual 'more than 5 below both pages' rule those 2 frames count as dark, but they come from blending complementary colours, not from the wash flash: the picture box always shows the blur.",
+    "evidence": "flash/NEW-core-ember-poison-s300/fullstrip.png, flash/boxsheet-s0.png, flash/*/ana.json."
+   },
+   {
+    "severity": "note",
+    "detail": "Method artifact. With Playwright's emulated pixel ratio, the old snapshot is drawn from a 1x texture (mean difference 1.7-2.7, geometry still exact: best shift 0,0). Forcing the real pixel ratio to the same value makes it exact (0.000), including at 2.625 with fractional scroll positions.",
+    "evidence": "align/alignana.json (se against se-fe, f412, f375); align/se-hemi-f0-vs-old0-crop.png."
+   }
+  ]
+ }
+}
