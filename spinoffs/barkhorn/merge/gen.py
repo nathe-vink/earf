@@ -574,7 +574,8 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # ring held back until a key is pressed, as after a press. On a chip arrival only, decided here before the body is
     # parsed, the first paint also waits for the About rows (expect #specs-h: on a slow line the kept place is not drawn
     # half-built), the pictures that can be in view with the chips (data-near) load at once and decode with the page, and the
-    # fade waits at its start (the new page not yet shown) until those in view have decoded, 150 ms at most. A second
+    # fade waits at its start (the new page not yet shown) until those in view, and their blurs, have decoded, 150 ms at
+    # most. A second
     # press on the colour just chosen, within 600 ms, does nothing; the hold lets go on any scroll it did not make; a
     # click on the old page that is not on a link leaves a pending switch alone; when the switch cannot be recorded
     # (storage refused) the fade is skipped and the page opens at its top
@@ -627,7 +628,7 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
                'if(a&&!e.button&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)){e.preventDefault();e.stopImmediatePropagation()}}addEventListener("click",g,true)}'
                'function hold(t){var W=[],i,b,im=document.images;for(i=0;i<im.length;i++){b=im[i].getBoundingClientRect();if(b.width&&b.height&&b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth&&!/\\.svg([?#]|$)/.test(im[i].currentSrc||im[i].src))W.push(im[i])}'
                'if(!W.length)return;var hc=D.hasAttribute("class"),dn=0;function go(){if(dn)return;dn=1;D.classList.remove("vt-wait");if(!hc&&!D.className)D.removeAttribute("class")}'
-               'D.classList.add("vt-wait");Promise.all(W.map(function(x){return x.decode?x.decode()["catch"](nop):0})).then(go,go);setTimeout(go,150);try{t.finished.then(go,go)}catch(x){go()}}'
+               'D.classList.add("vt-wait");Promise.all(W.map(function(x){var u=/url\\("?(data:[^")]+)/.exec(getComputedStyle(x).backgroundImage),q;if(u){q=new Image;q.src=u[1];q=q.decode?q.decode()["catch"](nop):0}return Promise.all([x.decode?x.decode()["catch"](nop):0,q])})).then(go,go);setTimeout(go,150);try{t.finished.then(go,go)}catch(x){go()}}'
                'function ta(x,y,w,h,V){'
                'V=V||{};var z=devicePixelRatio||1,d=document,R=Math.round,F=Math.floor,C=Math.ceil,M=Math.max,N=Math.min;'
                'var hx=V.fl?F(x*z):R(x*z),hy=V.fl?F(y*z):R(y*z),mn=V.mn||12.5,hw=N(M(w/2,mn),16),hh=N(M(h/2,mn),16),X0=x-hw,X1=x+hw,Y0=y-hh,Y1=y+hh;'
