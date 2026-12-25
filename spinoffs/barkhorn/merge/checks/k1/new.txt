@@ -1,0 +1,11 @@
+ok   R1 stop in a slow arrival, chips at 0.1  {"rv":false,"before":["loading","min-height: 1138px; overflow-anchor: none;"],"after":["complete",null,998,278,720],"ls":"pagereveal,pagereveal,pageshow,pageswap,unhandledrejection","errs":0}
+ok   R1 stop in a slow arrival, chips at 0.4  {"rv":false,"before":["loading","overflow-anchor: none;"],"after":["complete",null,998,202,720],"ls":"pagereveal,pagereveal,pageshow,pageswap,unhandledrejection","errs":0}
+ok   P3 chips out of view at pageswap (wheel)  {"rv":{"t":1521.1999999999534,"vt":false,"sy":0},"st":[0,null,null],"errs":0}
+ok   P3 chips out of view at pageswap (keyboard)  {"rv":{"t":1548,"vt":false,"sy":0},"st":[0,null,null],"errs":0}
+ok   K1 after the fade, before load (no-preference)  {"vt":false,"readyState":"interactive","ls":"keydown,load,pagereveal,pagereveal,pageshow,pageswap,unhandledrejection","tap11below":"mailto:","errs":0}
+ok   K1 after the fade, before load (reduce)  {"vt":false,"readyState":"interactive","ls":"keydown,load,pagereveal,pagereveal,pageshow,pageswap,unhandledrejection","tap11below":"mailto:","errs":0}
+ok   P1 alt-text ink and halo on the About placeholders  59 pictures, 0 wrong 
+ok   1600 Hemisphere pair blur at 1599 px  [["50% 50%","50% 50%"]]
+ok   1600 Hemisphere pair blur at 1600 px  [["50% 54%","50% 54%"]]
+ok   1600 Hemisphere pair blur at 1920 px  [["50% 54%","50% 54%"]]
+FAIL 0 of 10

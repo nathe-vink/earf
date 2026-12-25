@@ -535,13 +535,10 @@ HAB_POS = {'red': '50% 60%', 'orange': '50% 52%', 'amber': '50% 55%', 'green': '
            'violet': '50% 62%', 'ice': '50% 72%', 'black': '50% 60%'}
 
 
-# (M10b) the head script and ta() live in their own files next to this one: press-head.js (one line per statement, joined
-# as they are) in the head; ta.js (Chromium's touch adjustment, the gesture path) inlined at the end of the body, after
-# #about-h, so its bytes do not hold the first paint; the head finds it there when a touch in the fade needs it
+# (K1) the head script lives in its own file next to this one: keep-head.js (one line per statement, joined as they are);
+# the fade's press layer (press-head.js) and ta() are on the fade line (c7-merge), not here
 HERE = os.path.dirname(os.path.abspath(__file__))
-HEAD_JS = ''.join(open(os.path.join(HERE, 'press-head.js'), encoding='utf-8').read().split('\n'))
-TA_JS = '\n'.join(l.strip() for l in open(os.path.join(HERE, 'ta.js'), encoding='utf-8').read().split('\n')
-                  if l.strip() and not l.strip().startswith('//'))
+HEAD_JS = ''.join(open(os.path.join(HERE, 'keep-head.js'), encoding='utf-8').read().split('\n'))
 
 
 def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/', wash=None):
@@ -554,7 +551,10 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # (M9) the 'Page already revealed' rejection can come before the head script below is parsed (a slow line, the pointer
     # moving as the switch commits): its listener stands alone, (M10) the very first thing in the head
     top = ('\n<script>addEventListener("unhandledrejection",function(e){var r=e.reason;'
-           'if(r&&r.name==="InvalidStateError"&&/Page already revealed$/.test(r.message||""))e.preventDefault()})</script>') if wash else ''
+           'if(r&&r.name==="InvalidStateError"&&/Page already revealed$/.test(r.message||""))e.preventDefault()});'
+           # (K1) an About picture that fails drops its placeholder, so its alt text reads on the wash in the section's
+           # ink, as on M7C (the ink and halo above serve only until this runs)
+           'document.addEventListener("error",function(e){var t=e.target,f=t&&t.parentNode;if(f&&f.classList&&f.classList.contains("ph")&&f.firstElementChild===t)f.classList.add("ph-x")},true)</script>') if wash else ''
     # (M8, M8b) the short fade between two colors of one piece (the owner, 24 Dec 20:27): only the product pages opt in to a
     # cross-document view transition (never under reduced motion). It runs only when a colour chip is activated (a plain
     # click, tap or Enter) and leads to another colour of the same piece; everything else, back and forward included, is
@@ -610,9 +610,10 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # units, and at a fractional device ratio does nothing where its reach is one device pixel or less; its caches are
     # warmed when the fade starts (idle), so a tap's click does not pay for them
     if wash:
-        cv += ('\n<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>'
-               '\n<script>' + HEAD_JS + '</script>')
-    tail = f'\n<script>{TA_JS}</script>' if wash else ''
+        # (K1, the coordinator's 20:48 note) keep-place only: no cross-document view transition, no hold, no press
+        # layer, no ta(): a chip switch cuts straight to the new colour at the reader's place, and every press is the
+        # browser's own, as on M7C (keep-head.js: the record at pageswap, keep() at pagereveal, the eager pictures)
+        cv += '\n<script>' + HEAD_JS + '</script>'
     nx = '\n' + CFG['head'](path, title, desc)          # noindex, the icons, the canonical address, the share card
     return f'''<!doctype html>
 <html lang="en">
@@ -626,7 +627,7 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
 </head>
 <body class="{cls}">
 {pre_body}<a class="skip" href="#main">Skip to content</a>
-{head}{body}{tail}
+{head}{body}
 </body>
 </html>
 '''
@@ -978,10 +979,34 @@ def lqip_fit(src, cells=180):
     return 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 
+# (K1, the gate of 25 Dec: a failed About picture's alt text was under 4.5:1 per glyph on 17 of 59 pairs, because its
+# halo was painted in --ground while its ink was chosen against the blur) the halo is painted in the colour the ink was
+# chosen against: the median of the blur's top third, where the lines go (--ground-halo); when the ink is under 7:1
+# against it, that colour is taken toward the far side of the ink, in light, until it is 7:1
+HALO_LOG = []
+
+
+def ph_ink(ground, lqip):
+    import io, base64
+    rgb = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+    cells = np.asarray(Image.open(io.BytesIO(base64.b64decode(lqip.split(',', 1)[1]))).convert('RGB')).astype(float)
+    behind = np.median(cells[:cells.shape[0] // 3].reshape(-1, 3), 0)
+    ink = max(INKS, key=lambda k: _cr(rgb(k), behind))
+    lb, far = _lin(behind), (np.zeros(3) if ink == '#FFFFFF' else np.ones(3))
+    halo, t = [int(round(v)) for v in behind], 0.0
+    while _cr(rgb(ink), halo) < 7 and t < 1:
+        t += 0.02
+        halo = [int(round(v)) for v in _srgb(lb * (1 - t) + far * t)]
+    HALO_LOG.append((ground, ink, _hexc(halo), round(_cr(rgb(ink), halo), 2)))
+    return ink, _hexc(halo)
+
+
 def ph_extra(src):
-    """(M10) a picture's ground (its backdrop: the median of its edges) and its fitted blur, as custom properties."""
+    """(M10) a picture's ground (its backdrop: the median of its edges) and its fitted blur, as custom properties;
+    (K1) the alt text's ink and halo, chosen against each other"""
     g, l = ground_of("studio", src), lqip_fit(src)
-    return f'--ground:{g};--lqip:url({l});--ground-ink:{ground_ink(g, l)}'
+    ink, halo = ph_ink(g, l)
+    return f'--ground:{g};--lqip:url({l});--ground-ink:{ink};--ground-halo:{halo}'
 
 
 def first_extra(prod, src):
