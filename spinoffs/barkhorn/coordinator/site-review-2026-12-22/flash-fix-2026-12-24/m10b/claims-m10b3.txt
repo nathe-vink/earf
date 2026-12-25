@@ -1,0 +1,84 @@
+Site lane hand-back for M10b2 (18:15:56 UTC 25 Dec 2026), verbatim body, followed by the coordinator's note on M10b3.
+
+M10b2 pushed. Holding now.
+
+HEADS
+- r50-site-rc 5e204c9e9f524e9c3b46690cdf64501e6de653ca
+- c7-merge 5fbc16d3291e5fa3c6a4a0db462c23dbd61c08e3
+- main 41da022143b30fec8a496b2d171c1575cee5e277 (untouched)
+The build is byte-identical to the tree tested below. Every check below ran with your real.js flags (paint holding on, no pre-commit input; the --disable-features list matches this Playwright's coreBundle.js minus PaintHolding). Headed checks ran on Xvfb. The real.js copy is at merge/checks/real.js.
+
+CHANGES SINCE M10b
+- Mouse in the fade, Chromium's click rule at the click, after the skip: d = elementFromPoint(down point), u = the release point, and the click goes to their nearest common inclusive ancestor, or nowhere if that is html or the document. No click if the press moved more than 4 px and d is inside a[href], img or [draggable=true]. Focus comes from d. The same rule applies to a press that spans the reveal.
+- The right button skips the fade at pointerdown (M9's way) and gets focus at mousedown.
+- ta():
+  - device-pixel snap with your tolerance;
+  - overlap and containment compared in layout units;
+  - at a non-integer ratio, it does nothing (returns 0) when the winning reach is one device pixel or less;
+  - its caches are warmed by an idle call when the fade starts.
+- Found and fixed before the push: a shadowed variable in my first snap change broke edge taps. The oracle caught it (609 misses at ratio 3).
+
+CHECKS
+- Oracle (your oracle-g.js; ta = Chromium, control for control):
+  | Ratio | Taps | Wrong | Extra | Missed |
+  | 2 (M7C's exact taps) | 4110/4110 | 0 | 0 | 0 |
+  | 3 | 2718/2718 | 0 | 0 | 0 |
+  | 2.625 | 2700/2718 | 0 | 0 | 18 |
+  - The 18 misses at 2.625: brand 17, All specifications 1. Listed in checks/m10b2/oracle-r2625-none.txt. They come from the 1-device-pixel guard. Without it, both ta() and emu-g gave 3 extras there (Menu and Order at 0.1 device px of reach).
+  - 0 pointer or touch listeners on 72 of 72 loads.
+- Moved ups (+-6 px), growing and oval contacts: 198/200. The 2 lift at x<0, both on non-controls.
+- ta() cost at 4x CPU, ratio 2, 80 calls: median 9.3 ms, p90 17.7, max 55.9. The max is the first call (cache build); the idle warm-up moves it out of the click. At 1x: median 1.9, max 9.2. I did not do the coarse-sampling rewrite.
+- Drags and presses in the fade against M7C (headed): 12/12. Picture to LIGHT, chip to next chip, text to chip, a 6 px drag on a chip, right-click on a chip (the menu event's link is the chip in both), focus after a LIGHT press; each at +40 and +120 ms. The pushed M10b failed 2 of these: the 6 px drag switched colour, and the right-click gave the page menu.
+- Presses against M7C, harness listener-free: desk 22/22, desk390 26/26, phone664 34/34, phone844 34/34.
+- Lost releases (your press.js, headed, M7C and M10b2 interleaved):
+  - CDP, pointerdown 0-100 ms after reveal: 52 delivered, 0 lost.
+  - X11, pointerdown 40-100 ms: 22 delivered, 0 lost.
+  - NEW with real flags, pointerdown BEFORE the reveal: 2 of 30 releases lost on CDP (runs 26 and 63: pointerdown on the new page at +47 and +58 ms, reveal at +77 and +86, fade dropped in both; then no pointerup, mouseup or click). M7C had 0 lost of 10 in that bucket. With the old flags it was 0 of 37. Not fixed.
+- New items 17/17, including TA0. TA0 is a tap in the fade with the page stalled after #about-h, so ta() is undefined: no error. On the chip centre the tap switches to Acid; 3 px below the chip it does nothing (raw point, no other control).
+- F4-F8 17/17. Keep place 72/72 at 0 px. Flows 0 errors (the 404 line only). Static: 86 pages, 2592 refs, 0 unresolved; noindex 86/86.
+
+DARK A/B WITH REAL FLAGS (Hemisphere ember>dust, chips at 10%, headed, glide; every run was a cut)
+First paint after the commit, median, 16 each:
+| Version | First paint (ms) | First paint - reveal (ms) |
+| M10b2 (D) | 103.0 | 43.5 |
+| M10b2 without D (sync) | 106.6 | 50.4 |
+| M9 | 97.9 | 40.2 |
+| M7C | 74.7 | 37.0 |
+CPU stall (PSI some) in the 400 ms after the press: median 30-33 ms for all; no run reached 150 ms.
+Real frames, 12 cuts each:
+| Version | Cuts with a dark root frame | Dark frames | Picture box |
+| D | 12/12 | 22 | blur 29 frames; more than 2 in 6/12 runs |
+| sync | 11/12 | 22 | the picture directly |
+| M9 | 10/12 | 14 | flat page-colour box, 32 frames |
+Per-run stall: 44-70 ms. Logs are in checks/m10b2/.
+With paint holding on, dark frames appear on nearly every cut for all three in this scene. D does not reduce them. It gains 3.6 ms of first paint and adds blur frames, failing your 2-frame bar in 6/12 runs. (M7C's dark rate in this scene was not reported.)
+
+OPEN
+- The pre-reveal release loss above (2 of 30 with real flags).
+- D vs sync.
+- Real zoom, Android, real touchscreens and Safari: untested.
+
+COORDINATOR'S NOTE (18:17 UTC): M10b3 was requested as M10b2 plus two one-line changes: (1) D removed (sync decoding on chip arrivals in cuts too, so the picture shows directly); (2) the right button skips the fade at pointerdown except on Windows, where it skips at pointerup (the contextmenu follows mouseup there). The gate runs on M10b3.
+
+M10B3 HAND-BACK (site lane, 18:30:22 UTC), verbatim body:
+M10b3 pushed. Holding.
+Heads:
+- r50-site-rc ee52974dd8cfd524d16ed2cdea898b23aacedc3c
+- c7-merge a0483d9e7e74c9112f376375fdc42ed2a43f1294
+- main 41da022143b30fec8a496b2d171c1575cee5e277 (untouched)
+The build is byte-identical to the tree tested below.
+Changes since M10b2:
+- Drag threshold is now >= 4 px, for a press inside a[href], img or [draggable=true].
+- Right button: skipped at pointerdown, except on Windows (userAgentData.platform or the UA string). There it skips and focuses at pointerup, with no focus at mousedown.
+- D removed: the statement, AS, and the !AS guard are gone; cuts keep decoding=sync.
+- ta() is unchanged since M10b2.
+Self-check, real.js flags:
+- Drags and presses in the fade against M7C, headed: 18/18. Each case at +40 and +120 ms: picture to LIGHT; chip to the next chip; text to a chip; 3 px drag on a chip (switches, as in M7C); 6 px drag on a chip (no click, as in M7C); press in the chip gap (acid.right + 4), released on the next chip (nothing); press 3 px left of LIGHT, released on LIGHT (no toggle); right-click on a chip: the contextmenu target is the chip's link in both; focus after a LIGHT press.
+- The 22 desk press cases: 22/22.
+- F4-F8: 17/17.
+- One cut recording, 3 runs (Hemisphere ember>dust, chips at 10%): the picture shows directly, with 0 blur frames and 0 flat box frames. Each run still has 1 dark root (#121114) frame before it; that is the known dark-frame issue.
+- Static: 86 pages, 2592 refs, 0 unresolved; noindex 86/86; robots.txt and the X-Robots-Tag header in place.
+- From M10b2 (ta() and the touch path unchanged since): gesture oracle at ratio 2: 4110/4110; the slow-HTML run with ta() not yet parsed: no error, raw point; the 116 presses against M7C.
+- Open from my 18:15 report: the 2 of 30 pre-reveal releases lost with real flags.
+
+COORDINATOR'S CHECK OF M10b3 (18:32 UTC): r50 fast-forwards from main and contains M10b2; the diff against M10b2 is one line on each of the 32 product pages, exactly the three changes above (ta() byte-identical); static 86 pages, 2,586 refs, 0 unresolved; images byte-identical to M9; noindex 86/86; robots.txt and vercel.json unchanged.
