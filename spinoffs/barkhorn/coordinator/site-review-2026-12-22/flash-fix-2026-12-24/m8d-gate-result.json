@@ -1,0 +1,365 @@
+{
+ "gate": "M8d (r50 43b8c64ca55d915a3cc98756507a7004d6ced789, c7 890bdd10d2b8a3af1d20b2d0c84f097897b14e00)",
+ "workflow": "wf_2111a4f0-451",
+ "ended_utc": "2026-12-25 06:03",
+ "verdicts": {
+  "code": "fail",
+  "frames": "fail",
+  "rest": "pass",
+  "critic": "NO-GO"
+ },
+ "results": {
+  "code": {
+   "verdict": "fail",
+   "summary": "M8d fixes most of what the M8c gate found, but fails on lost presses during the fade and on one error that is still uncaught. Headless Chromium 158.0.8127.36 with the back/forward cache on (real.js), about 650 browser contexts.\n\nWhat passes: 0 errors in 40 everyday flow runs (76 cache restores). All 15 stopped navigations left the page clean. 60/60 plain second chip presses went on with their own fade. Modified clicks leave no chip record. Every plain case matches M8C and M7C with the cache on and off.\n\nWhat fails:\n(1) Three kinds of press during the fade are lost in NEW but work in M7C:\n- a phone tap on the header's Menu button (a `<summary>`, which `closest(\"a[href],button\")` does not cover): lost 5/5;\n- a real mouse press held 90 ms that starts during the fade and ends after it: lost 9/14. The click is retargeted to `<html>` after `on` has already been removed on `finished`;\n- a finger tap with a 12 px contact area in the 8 px gap between chips: lost 6/6. Exact `elementFromPoint` has no touch adjustment.\n(2) Stalls of 4.5 s and 6 s still throw an uncaught \"InvalidStateError ... Page already revealed\" in every run (10/10). It fires about 4.1 s after the click, while the new document is still empty (0 scripts), so the page's own listener on line 8 can never catch it.\n(3) A Ctrl+click on a chip during the fade navigates the same tab with a fade (4/4), where M7C opens a new tab: `on` ignores modifier keys.\n\nNote: the head script is on line 8 of each product page; line 7 is the @view-transition style.",
+   "checks": [
+    {
+     "name": "A errors, everyday flows, cache on (desktop 1440x900 + phone 390x664 touch)",
+     "result": "pass",
+     "detail": "Ten flows: product-logo-back-fwd; chip-back-fwd-back; piece-other piece-back; family row-back; breadcrumb home-back (footer logo on the phone, where the breadcrumb is hidden); reload-back; a chip chain with backs and forwards; reduced motion; a chip pointed at /hemisphere/nope (href injected at run time); scrolled chip-back-fwd. NEW 40 runs (2 reps x 10 x 2 devices), 76 cache restores. All three instruments showed 0: in-page rejections not prevented by the page 0, in-page errors 0, CDP exceptions 0, CDP console errors 0, Playwright pageerror 0. The only entries: Chromium's 'Failed to load resource: 404' on the 404 page (2 per 404 run; M7C has the same 2), and 4 'ViewTransition opt-in disabled' rejections that 404.html's own listener prevents. M8C: 136 errors in 20 runs. M7C: 0 in 20. Fades in NEW only on chip-to-other-colour landings."
+    },
+    {
+     "name": "B stop after pageswap (CDP Page.stopLoading +0/4/8/12/16 ms, window.stop() in a later pageswap listener, plus history back at +0/+8 ms)",
+     "result": "pass",
+     "detail": "Desktop at scroll 300, phone at 165, /hemisphere/ember with chip Dust. NEW: 32 runs, 15 navigations actually cancelled (9 desktop, 6 phone). In all 15: transform '', overflow-anchor '' on html and body, scroll kept (300/165), no transition running, 0 errors. Pressing the chip again then faded and landed, and back restored the page clean. Stops measured +1 to +17 ms after the page's handler. Later stops often came after commit; those navigations went through, and back restored the page clean. M8C: 7 of 7 cancels left translateY + overflow-anchor none, 93 errors. M7C: no capture window, never cancelled (0/16). One NEW run stopped exactly at commit (+18 ms) and left the new page cut off before <body>: normal Stop behaviour, unrelated to the head script; back restored the left page clean."
+    },
+    {
+     "name": "C second press during the fade, single real clicks/taps (no hold) at +0/40/80/120/200/280 ms after reveal",
+     "result": "pass",
+     "detail": "Chips (desktop 1440x900, phone 390x844, because at 390x664 the chips sit below the fold at the page top): NEW went on 60/60 (49 pressed during the transition), each with exactly one document request and its own fade on the third colour. M7C 24/24. M8C 2/6 (4 lost). LIGHT on Core and Hemisphere toggled exactly once 30/30 (M7C 8/8, M8C 0/4). Logo: one navigation 15/15. Desktop main nav: one navigation 9/9 (M8C lost 1/1). Empty area: nothing 15/15. No double activations. Focus never on <html>; 0 errors across 263 C runs. NEW's natural transition ends up to 291 ms after reveal (M8C up to 328 ms)."
+    },
+    {
+     "name": "C phone Menu button pressed during the fade",
+     "result": "fail",
+     "detail": "The 390x664 header shows details.menu > summary instead of nav links. NEW: 5 of 5 taps during the transition (+33, +50, +95, +131, +213 ms) were lost: the click lands on <html>, elementFromPoint finds the summary, closest('a[href],button') returns null, and the menu stays shut. The tap at +289 ms, after the transition, opened it. M7C opened the menu 2/2; M8C lost 1/1."
+    },
+    {
+     "name": "C realistic mouse press (down, 90 ms, up) straddling the end of the fade",
+     "result": "fail",
+     "detail": "NEW desktop chips: presses wholly inside the fade (+94 to +140) went on 6/6, presses after it 6/6. Presses that went down during the fade (+172 to +212) and came up after it were LOST 6/6. Every one shows mousedown on HTML during the fade, mouseup on the real element after it, then click on HTML (Chromium sends the click to the common ancestor), after `on` had already been removed by t.finished.then(off). Held logo presses lost 2/2, held LIGHT 1/2. M7C 0 lost (10/10). Touch taps with the same 90 ms hold went on 6/6, because a tap's click target is resolved at touch end."
+    },
+    {
+     "name": "C Ctrl+click on a chip during the fade",
+     "result": "fail",
+     "detail": "NEW 4/4 navigated the same tab, with a fade, to that colour. M7C 4/4 opened a new tab. M8C 4/4 nothing. `on` ignores g.ctrlKey/shiftKey/metaKey/altKey/button and calls a.click(), which is a plain click."
+    },
+    {
+     "name": "C focus after a press during the fade",
+     "result": "note",
+     "detail": "Never on <html> (0/263 runs). A LIGHT press during the fade leaves document.activeElement on BODY (NEW 28/28), where M7C focuses the BUTTON (10/10), because a.click() does not move focus."
+    },
+    {
+     "name": "D modified chip clicks, then a scripted visit to that colour within 10 s",
+     "result": "pass",
+     "detail": "NEW, 2 reps each. Ctrl and Shift open a new tab, Alt downloads dust.html, middle fires only auxclick: after each, location.href='/hemisphere/dust' had no fade and did not move the left page (0/8 fades). Meta+click on Linux navigates the same tab; NEW gives it no fade where M8C did fade (harmless plain switch). A plain chip click still fades 2/2, and the next plain chip fades in every run. 0 errors. M8C faded the scripted visit after Ctrl and Shift, moving the body, with 6 errors each."
+    },
+    {
+     "name": "E stalled HTML (headers first, body after 2 / 4.5 / 6 s; top and scrolled)",
+     "result": "fail",
+     "detail": "NEW: 2 s stall faded normally, 0 errors (4/4). 4.5 s and 6 s stalls: every run (8 desktop + 2 phone = 10/10) had one 'InvalidStateError: Transition was aborted because of invalid state. Page already revealed', not prevented. It was seen by the in-page listener, CDP Runtime.exceptionThrown and Playwright pageerror alike. Timing probe (4 runs): it fires at +4068 to +4121 ms after the click, while the new document has readyState=loading, 0 script elements, line 8 not parsed and no #about-h. The page's listener only arrives at +4.5 or +6 s. A 3 s stall faded with no rejection (2/2). Otherwise fine: the page lands, no transform, no stuck overlay, back restores scroll 0/300/165. M8C errored in 6/6; M7C 0/6."
+    },
+    {
+     "name": "F plain cases, cache ON and OFF",
+     "result": "pass",
+     "detail": "Desktop cache on, 21 cases: back, forward, family row, lamps and strip tiles, nav piece, logo, footer logo, breadcrumb, #contact, skip link, reload, home tile, /s/ page by address, 404, current chip, chip chains, back during the fade, reduced motion x2. 84 NEW steps: 0 differences from M8C and M7C in URL and scroll at +100/+400/+1500 ms. 0 samples with a transform or overflow-anchor. NEW 0 errors (M8C 129). Desktop cache off, 6 cases: 0 differences, NEW 0 errors. Phone cache on, 5 cases: 0 differences, NEW 0 errors. Fades only on chip steps to another colour of the same piece, in NEW and M8C; never on M7C, never under reduced motion, never on the current chip. (The back-during-fade step records the chip's own fade.)"
+    },
+    {
+     "name": "G head-script review and break attempts",
+     "result": "fail",
+     "detail": "hush(t) runs first in both handlers, so every rejection from both transition objects is handled; no AbortError leaked anywhere. back() is guarded by mv and runs on pageshow(persisted) and on finished-while-visible; finished fulfilled in all 15 measured cancels, so the move was always undone. No listener leak: `on` is removed on finished either way, and at once if finished throws. No double activation is possible: the original click targets <html>, and stopPropagation keeps the document capture listener from clearing the chip record. Gaps found and measured: (i) <summary> (and any element that is not a link or button) is not re-dispatched; (ii) modifier keys and button are ignored; (iii) presses straddling the end are lost; (iv) no touch adjustment. Gap probe: a finger tap (radiusX/Y 12) at the midpoint of the 8 px Acid/Poison gap snaps to Poison on a settled page in every tree (7/7). During the fade NEW lost it 6/6 (at +86 to +171 ms); M7C went on 6/6; M8C lost 2/2. Theoretical, not measured: a cancel while the tab is hidden would skip back() and leave the body moved, with no later pageshow to undo it."
+    }
+   ],
+   "issues": [
+    {
+     "severity": "blocker",
+     "detail": "Lost press: a phone tap on the header Menu button (details.menu > summary) during the fade does nothing in NEW (menu stays shut), because `on` only re-dispatches to closest('a[href],button'). Suggested direction: call .click() on the element found by elementFromPoint itself. DOM activation then walks up to the nearest summary/link/button/label. This is untested here.",
+     "evidence": "logs/c_phone.log, C/c_phone.json: NEW nav (phone) LOST 5/5 during the transition, opened 1/1 after it; M7C opened 2/2."
+    },
+    {
+     "severity": "blocker",
+     "detail": "Lost press: a normal-length mouse click (90 ms hold) that starts in the last part of the fade and ends after it is lost. Chromium sends the click to <html> (the common ancestor of the mousedown and mouseup targets) after `on` has been removed on t.finished. Affects chips, logo and LIGHT on desktop. A fix needs to keep handling html-targeted clicks briefly after finished, or to track pointerdown during the transition.",
+     "evidence": "logs/c_hold.log, C/c_hold.json: NEW chip LOST 6/6 with mousedown at +172 to +212 ms (sequence: mousedown HTML in the fade, mouseup I after it, click HTML); logo lost 2/2, LIGHT 1/2; M7C 0 lost of 10."
+    },
+    {
+     "severity": "blocker",
+     "detail": "Lost press: during the fade NEW re-aims taps with exact elementFromPoint, which bypasses Chrome's touch adjustment. A finger tap a few px off a chip, which M7C snaps to the chip, does nothing.",
+     "evidence": "logs/g_gap.log, G/g_gap.json: tap with 12 px radius in the 8 px gap: settled page went to /hemisphere/poison 7/7 in all trees; during the fade NEW 0/6 (nothing), M7C 6/6, M8C 0/2."
+    },
+    {
+     "severity": "blocker",
+     "detail": "Uncaught error remains: 'InvalidStateError: Transition was aborted because of invalid state. Page already revealed' on the new page when its HTML stalls past about 4 s. M8d fix 5 (the unhandledrejection listener on line 8) cannot work: the rejection fires about 4.1 s after the click, before any of the new document has been parsed.",
+     "evidence": "logs/e_NEW-desk.log, logs/e_NEW-phone.log, logs/e_timing.log: 10/10 runs at 4.5 s and 6 s stalls, prevented=false, seen by in-page listener + CDP + Playwright; REJ at +4068 to +4121 ms with readyState=loading, scripts=0, line8=false; page script parsed at +4.5 or +6 s. 2 s and 3 s stalls: 0 errors."
+    },
+    {
+     "severity": "should_fix",
+     "detail": "Ctrl, Shift or Meta + click on a chip during the fade is turned into a plain same-tab navigation with a fade, because `on` calls a.click() and ignores the original modifiers and button. M7C opens a new tab.",
+     "evidence": "logs/c_mod.log, C/c_mod.json: NEW SAME-TAB-NAV 4/4 (with fade), M7C NEWTAB 4/4, M8C nothing 4/4."
+    },
+    {
+     "severity": "note",
+     "detail": "A LIGHT press during the fade toggles exactly once, but leaves focus on <body> instead of the button: a.click() does not focus. Focus never lands on <html>.",
+     "evidence": "C/*.json: NEW BODY 28/28 for presses during the fade; M7C BUTTON 10/10."
+    },
+    {
+     "severity": "note",
+     "detail": "Fixes 1, 2 and 4 work as claimed with the back/forward cache on. 0 skip AbortErrors anywhere. Every cancelled chip navigation was undone clean, including window.stop() inside pageswap. No chip record after modified clicks. Every plain case is identical to M8C and M7C with the cache on and off. Meta+click on Linux navigates the same tab with no fade in NEW (M8C faded); this is harmless.",
+     "evidence": "B/b_stop.json (15/15 cancels clean), A/a_errors.json (0/40), D/d_mod.json, F/*.json (0 differences in 95 NEW steps)."
+    },
+    {
+     "severity": "note",
+     "detail": "Scope: all runs headless with real.js (cache ON, paint holding ON; pageshow.persisted===true confirmed: 76 restores in A, P marks in F). The headed :941 display was not used. Phone chip taps used 390x844 because the chips are below the fold at the top of a 390x664 page. The script under review is line 8 of each product page, not line 7.",
+     "evidence": "tools/geom.js output: phone 390x664 chips at y=688-798; lib.js DEV settings."
+    }
+   ],
+   "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e93/gate/m8d-code"
+  },
+  "frames": {
+   "verdict": "fail",
+   "summary": "M8d fails this gate on the restore blink, which it did not fix (item 6). The fade, the alignment and the flash fix all pass.\n\nThe blink, at normal speed, cache on (headed, 60 fps x11grab, every recording steps 16/17 ms, pageshow.persisted true in all 96 analysed runs):\n- NEW phone 390x664 (real ratio 2): 11/20 runs (7 x 1 frame, 3 x 2, 1 x 3), mean 0.8 frames (13 ms), max 3 frames (50 ms).\n- NEW desktop 1280x720 at 300 px: 7/12 runs (3 x 1, 2 x 2, 1 x 4, 1 x 9), mean 1.7 frames (28 ms), max 150 ms. The 9-frame run happened during a restore stall that overlapped my own low-priority analysis process (back->pageshow 85 ms, normally ~20).\n- M8C: 7/12 runs at each size (max 3 frames on the phone, 2 on desktop).\n- M7C: 0/24.\n\nSo 3 of 32 NEW runs went past 2 frames at normal speed (3, 4 and 9 frames). When the machine was quiet (load ~0.5), only 2 of 8 extra runs blinked, 1 frame each.\n\nWith the CPU slowed 4x to stand in for a mid-range phone, NEW blinked in 8/8 phone runs, for 3-7 frames (50-117 ms, mean 5.5 frames = 92 ms). M7C blinked in 0/8.\n\nThe blink's length follows how long the restored page takes to draw its first frame (pageshow to pagereveal). Nothing else ever appeared on back: every frame was the page being left, the page at its top, or the reader's place. NEW had no page errors in any run; M8C threw an AbortError in 24/24 runs.\n\n- B (fade unchanged against M8C): passes. Stepped frames at 0-250 ms and at rest are pixel-identical between NEW and M8C in all 12 cases, so the group rule changes no frame. Real frames follow CSS ease over 200 ms over a still old layer, with no other motion. Ready to finished is 230 ms median for NEW (207-271) against 274 ms for M8C (257-346).\n- C (alignment): passes. The phone old snapshot equals the scroll-0 shot exactly. The 100 ms frame matches a blend of the two page tops (0.47-0.88), not the scrolled view (7.7-10.5).\n- D (forward jump): passes. The old page shows at its top for 3-6 frames on the phone and 4-10 on desktop before the dissolve. No frame of the scrolled old page appears after the jump in any of 80 recordings.\n- E (flash fix under the fade): passes. 32 cold switches showed 0 flat-box frames and 0 dark frames. The first visible change, NEW minus M7C, is about +22 ms on desktop and about -14 ms on the phone (where the jump to the top is the first change). Some frames were flagged as half-built; they come from the browser's link status bubble and from the header globe icon arriving late on a cold load. M7C shows that globe gap too, so the fade did not cause it.",
+   "checks": [
+    {
+     "name": "A restore blink, phone 390x664 real ratio 2, normal speed",
+     "result": "fail",
+     "detail": "Back to /hemisphere/ember after its chip left it at 165 px. Frames showing the page at its top between the page being left and the reader's place: NEW blinked in 11/20 runs, frames per run [0,2,1,3,1,0,0,0,0,0,0,1,1,1,0,0,2,1,2,1]: 7 x 1, 3 x 2, 1 x 3. Mean 0.8 frames (13 ms), max 3 frames (50 ms, run NEW-p-c1-11, a clean run). In the 8 extra runs on a quiet machine (load ~0.5), 2/8 blinked, 1 frame each. M8C: 7/12 runs (5 x 0, 4 x 1, 1 x 2, 2 x 3). M7C: 0/12. No other frame kind appeared after back. pageshow.persisted was true in every run."
+    },
+    {
+     "name": "A restore blink, desktop 1280x720 at 300 px, normal speed",
+     "result": "fail",
+     "detail": "Back to /core/ice after the Smoke chip left it at 300 px. NEW blinked in 7/12 runs: 3 x 1 frame, 2 x 2, 1 x 4 (run 7, clean), 1 x 9 (run 3: a restore stall, back->pageshow 85 ms and pageshow->pagereveal 65 ms against the usual ~20 and ~10; it overlapped my own nice-19 analysis process, so it is flagged). Mean 1.67 frames (28 ms). M8C: 7/12 runs, max 2 frames. M7C: 0/12. No other frame kinds."
+    },
+    {
+     "name": "A restore blink, phone, CPU 4x (Emulation.setCPUThrottlingRate set before the back)",
+     "result": "fail",
+     "detail": "NEW blinked in 8/8 runs, frames per run [4,5,6,6,7,7,3,6]: 3-7 frames (50-117 ms), mean 5.5 frames (92 ms). M7C: 0/8. As a mid-range phone estimate, the blink is visible on every scrolled back."
+    },
+    {
+     "name": "A cause and kind",
+     "result": "note",
+     "detail": "The blink's length follows the restored page's first-frame time. Phone runs with pageshow->pagereveal of 17 ms or more gave 2-3 frames; runs at 6-9 ms gave 0-1. The blink frames are exact copies of the old page at its top (distance 0.0): the moved capture frame. Every back frame was the page being left, the page at its top, or the reader's place. There were no blends, blank or dark frames."
+    },
+    {
+     "name": "B fade unchanged vs M8C (stepped frames)",
+     "result": "pass",
+     "detail": "4 pieces x desktop scroll 0, desktop 300, phone scrolled (real ratio 2). Animations paused when ready, then stepped to 0, 17, ... 200 and 250 ms and grabbed on screen. NEW vs M8C: mean 0.000, 0 px off by more than 8, at every step and at rest, in 12/12 cases (d300-mantle re-run after a harness race of mine). The group rule changes no frame. At ready, NEW has only ::view-transition-new(root) vt-in 200 ms; M8C also has the UA group animation at 250 ms."
+    },
+    {
+     "name": "B fade in real frames and ready->finished",
+     "result": "pass",
+     "detail": "Real-frame opacity per frame matches CSS ease over 200 ms in both trees; median alpha by frame is 0.07, 0.22, 0.40, 0.57, 0.69, 0.80, 0.86, 0.91, 0.95, 0.97. Per-frame blend residual stays at or under 2.35 (the old layer is still and nothing else moves); 0 other frames in 24 recordings. Opacity sampled every animation frame stays within 0.003 of ease in 23/24 cases; the exception, NEW-d0-tropos, had frame hitches, and so did M8C-d0-tropos. Ready->finished: NEW median 230 ms (207-271; above 245 ms only for d0-tropos 271, d300-tropos 250 and d0-core 247.5); M8C median 274 ms (257-346). On the A recordings, M8C usually shows the first fade frame twice; NEW does not."
+    },
+    {
+     "name": "C alignment on scrolled pages",
+     "result": "pass",
+     "detail": "Old snapshot (paused at 0) against a scroll-0 shot of the old page. Phone at real ratio 2: mean 0.000, 0 px off, all 4 pieces. Desktop at 300 px: mean 0.35-0.75; the differing pixels sit in the browser's link status bubble (bottom-left, 178x22 px), plus about 300 scattered px on hemisphere (0.03%), the same in M8C. Against the scrolled view the snapshot is 37.9-51.6 away. The 100 ms frame against a blend of the two page tops: mean 0.47-0.88, p99 1.6-1.9; against a blend with the scrolled view: 7.7-10.5. Fitted alpha 0.796-0.806 against CSS ease 0.802."
+    },
+    {
+     "name": "D forward jump",
+     "result": "pass",
+     "detail": "Real frames of the old page at its top before the dissolve. NEW phone: 3-6 frames (mean 4.2, 70 ms; 20 runs). NEW desktop: 4-10 (mean 5.7, 94 ms; 12 runs). NEW at CPU 4x: 3-6. B warm runs over 4 pieces: 3-5. M8C: 3-12. No frame of the scrolled old page appears after the jump in any of 48 NEW or 32 M8C recordings."
+    },
+    {
+     "name": "E flash fix under the fade",
+     "result": "pass",
+     "detail": "32 cold switches (a fresh profile each time; only the old page loaded), live-like server (gzip, ETag), 1.6 Mbps/150 ms and 10 Mbps, 4 pieces, desktop at scroll 0 and phone scrolled to the chips, NEW and M7C interleaved, headed with paint holding on. Flat-wash picture-box frames: NEW 0, M7C 0. Dark frames: 0 and 0. The box never went uniform (minimum box std 22.5-63 against references of 26-68). First visible change, NEW minus M7C: desktop slow +12..+39 ms (median +22), fast +16..+43 (median +24); phone slow -7..-25 (median -14), fast -10..-29 (median -15). Every NEW run ran its transition (pagereveal, ready, finished), with 0 page errors."
+    },
+    {
+     "name": "E half-built flags outside the picture box",
+     "result": "note",
+     "detail": "My outside-the-box blend test flagged 2-6 fade frames in 4 NEW desktop runs. I traced them to two causes. First, the browser's link status bubble (browser UI, which comes and goes with hover during the fade). Second, on cold hemisphere loads, the new colour's header globe icon (black, for Dust) had not loaded yet. M7C shows the new page without the globe for 8 frames on the slow line and 2 on the fast line. NEW shows the old white globe fading out with nothing under it for 8 frames, then the black globe appears mid-fade. This is cold-load behaviour M7C already has, not something the fade introduced. Evidence: E/header-strips-hemisphere.png and E/resmap-*.png."
+    },
+    {
+     "name": "Recording quality and runtime errors",
+     "result": "note",
+     "detail": "I checked every recording with ffprobe: steps of 16-17 ms. 2 runs had a gap and were re-recorded (NEW-d-c1-10, NEW-p-c4-2). Before each run I waited until the 1-minute load was 3 or less. Page errors: NEW 0 in every A, B and E run. M8C threw an unhandled 'AbortError: Transition was skipped' in 24/24 A runs."
+    }
+   ],
+   "issues": [
+    {
+     "severity": "blocker",
+     "detail": "The restore blink (known residual 6) is worse than 2 frames at normal speed. NEW went past 2 frames in 3 of 32 normal-speed runs: 3 frames on the phone, 4 frames on desktop, and 9 frames on desktop during a restore stall that overlapped my own low-priority analysis process. It blinks in about half of scrolled backs (phone 11/20, desktop 7/12); M7C never does (0/24). With the CPU slowed 4x (mid-range phone estimate) it blinks for 3-7 frames (50-117 ms) in 8/8 runs. M8C behaves about the same (7/12 per size, max 3 frames), so M8d did not make it worse, but it does not meet the 2-frame limit. The blink frames are the old page drawn at its top: the moved capture frame shown first on a back/forward-cache restore. Its length follows the restored page's first-frame time.",
+     "evidence": "A/sumA.json (written by tools/sumA.py); logs/sumA_final.log; sheets: A/sheet-blink-NEW-phone-1frame.jpg (most common), A/sheet-blink-NEW-phone-2frames.jpg (typical), A/sheet-blink-NEW-phone-3frames-run11.jpg, A/sheet-blink-NEW-desktop-4frames-run7.jpg, A/sheet-blink-NEW-phone-cpu4x-7frames.jpg; per-run frame classes in A/runs/<run>/ana.json"
+    },
+    {
+     "severity": "note",
+     "detail": "Ready->finished for NEW has a median of 230 ms (207-271), the top of the expected 200-230 ms. Three cases ran longer: d0-tropos 271 ms (a run with frame hitches; M8C's matching run took 346), d300-tropos 250, d0-core 247.5. M8C has a median of 274 ms, so dropping the group animation saved about 45 ms.",
+     "evidence": "B/runs/anaB.json, logs/anaB.log"
+    },
+    {
+     "severity": "note",
+     "detail": "On cold loads the header globe of the new colour arrives late, and M7C has the same gap. M7C shows a header without the globe for 2-8 frames. In NEW the old globe fades out with nothing under it, then the new globe appears mid-fade. No flat or dark picture-box frames appeared in either tree.",
+     "evidence": "E/header-strips-hemisphere.png, E/resmap-NEW-d-fast-core-ice-smoke-f*.png, E/runs/sumE.json, logs/anaE_all.log"
+    },
+    {
+     "severity": "note",
+     "detail": "Harness caveat: the 9-frame desktop blink (NEW-d-c1-3) was recorded while my own nice-19 analysis was running, so the machine was busier than the load check allowed for. It is kept but flagged. The 3-frame and 4-frame runs were recorded with nothing else of mine running. My first stepped-frame run of M8C-d300-mantle hit a wait race in my tool; I fixed the tool and re-ran it, and the frames are identical to NEW.",
+     "evidence": "logs/A_batch.log, logs/anaA_d_part1.log timestamps, B/runs/M8C-d300-mantle/step"
+    }
+   ],
+   "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e93/gate/m8d-frames"
+  },
+  "rest": {
+   "verdict": "pass",
+   "summary": "M8d (NEW, tree21) matches M8C (tree20) at rest, file for file and pixel for pixel. Only the expected files differ (36 of 488):\n- On the 32 product pages, the head script line and the site.css ?v line. The script is on line 8, not line 7: line 7 is the unchanged @view-transition style.\n- In assets/site.css, the one ::view-transition-group(root){animation:none} rule, plus its 2-line comment.\n- In 404.html, one unhandledrejection listener line plus the ?v line.\n- In index.html and contact.html, the ?v line only.\nAll 395 image, font and media files are byte-identical, and no file is over 5 MB (largest 347,210 B).\n\nAt rest, 608 NEW/M8C screenshot pairs showed 0 pixel differences, every one on the first try. They cover 15 size and ratio combinations, forced colours, the dark scheme and anchor loads. Document sizes, scroll positions and layout also match. The 404's head-element list is one element longer (the added script), but its body layout is the same.\n\nThe failed-picture alt text, with its halo, is identical at 0 px on Tropos Smoke and Haze at 390x844, 390x664 and 360x740 (ratio 3), plus 412x915 at 2.625.\n\nFiles and headers are clean in both trees:\n- 0 unresolved references.\n- The noindex meta is on all 86 HTML pages.\n- robots.txt has Disallow: /.\n- 600 requests to serve.py showed 0 status or header differences and 0 departures from vercel.json.\n\nConsole with the back/forward cache on: across 87 routes x 2 sizes x 2 trees, plain loads gave 0 errors or warnings, apart from the 404 page's own \"Failed to load resource\". All 768 back/forward restores had pageshow.persisted===true. An extra logo/chip back-forward probe reproduced M8c's \"AbortError: Transition was skipped\" (409-413 page errors per size on M8C) and gave 0 on NEW.\n\nI started three servers (PIDs 4826-4828) and three chain scripts. The chains exited by themselves and I stopped the servers by PID. I did not touch the trees or git.",
+   "checks": [
+    {
+     "name": "A. Built files: NEW vs M8C",
+     "result": "pass",
+     "detail": "488 files in each tree, the same paths, no symlinks; 452 identical, 36 differ. Every differing line is one of the expected kinds (tools/filediff.py -> fileA.json, 0 unexpected): (1) 32 product pages: exactly 2 changed lines each, the head script on line 8 and the site.css ?v link. All 32 carry one identical new script (one hash) where they carried one identical old script. Lines 6 (rel=expect #about-h) and 7 (@view-transition style) are unchanged on all 32. (2) assets/site.css: lines 662-664 inserted, a 2-line comment plus '::view-transition-group(root) { animation: none; }'; nothing else changed. (3) 404.html: line 6 inserted (the unhandledrejection listener for 'ViewTransition opt-in disabled') plus the ?v line. (4) index.html and contact.html: the ?v line only. The ?v value is sha1(site.css)[:10] in both trees, b0e53d2cf9 -> 5ffa41f0f9, on all 35 pages that link site.css. No other ?v changed (site.js ?v=28ba393bcf). site.js, vercel.json, robots.txt, the /s/ pages and the redirect stubs are byte-identical. Images: 395 image, font and media files are byte-identical (static.py: 387 images, 0 new, 0 dropped). Largest file 347,210 B (img/globe-spin-light.webp), none over 5 MB. Both new inline scripts parse under node --check."
+    },
+    {
+     "name": "B. At rest, pixel for pixel, full page",
+     "result": "pass",
+     "detail": "rest8d.js, adapted from m8c-rest rest.js. Method: real.js launch (headless, cache on, paint holding on), a fresh context per shot, earf-opened=1, scroll-through, images decoded, the light-switch twin loaded, fonts ready, animations ended, network idle. Full page; tiles of at most 12000 device px at ratio above 1. 38 routes: 32 product pages, /, /contact, /404, /missing-page (a real 404), /s/core-ice and /s/speaker-smoke (which redirect to /core/ice and /tropos/smoke). Sizes: 1440x900, 1280x720, 390x844, 390x664 and 360x740 at ratio 1 and 2, that is 380 pairs; plus an 11-route spot set at 390x844, 390x664 and 360x740 at 2.625 and 3, 66 pairs. Result for all 446 pairs: 0 pixel differences (identical PNG bytes, every one on the first try, no retries). Document height and width are identical, 0 images unloaded and 0 animations running at capture, light-switch twin presence equal, landing URLs equal. Scroll: scrollY right after load is 0 in both trees, the bottom scroll limit and every inner scroller's offsets are equal, 0 differences. Layout fingerprint (every body element's tag, id, class and box to 1/64 px): identical everywhere. The every-element list differs only on /404 and /missing-page, by the one head <script> that M8d added; the body-only check at 1440x900 and 390x844 is identical. Anchor loads (#about-h on 4 product pages, /#family, /lighting) at 1440x900, 390x844 and 390x664, 18 pairs: 0 pixel or layout differences."
+    },
+    {
+     "name": "C. Forced colours (emulated) and dark scheme",
+     "result": "pass",
+     "detail": "35 routes (32 product pages, /, /contact, /missing-page) x {forcedColors active, colorScheme dark} x {1440x900, 390x844}: 140 pairs, 0 pixel, layout or scroll differences, all on the first try. matchMedia inside the pages confirmed forced-colors: active and prefers-color-scheme: dark."
+    },
+    {
+     "name": "D. Failed-picture alt-text halo",
+     "result": "pass",
+     "detail": "altshot8d.js (m8c-rest altshot.js, unchanged method), mode blk: the first picture blocked by CDP Network.setBlockedURLs. Tropos Smoke and Tropos Haze at 390x844, 390x664 and 360x740 (ratio 3, mobile), plus 412x915 at 2.625: 8 pairs. All five shots per pair (as, tr, k, w, as2) are identical NEW vs M8C at 0 px. In both trees the picture really failed (complete, naturalWidth 0) and glyphs are present (for example 33,224 glyph px on Smoke at 390x844 and 18,244 on Haze). The halo text-shadow string, ink, ground ink, box, line boxes, line fragments, icon box, occlusion and clip are identical, and as/as2 are stable."
+    },
+    {
+     "name": "E. References, noindex, robots, headers, redirects",
+     "result": "pass",
+     "detail": "static.py NEW OLD: 86 pages, 2586 internal references, 0 unresolved; its per-page report and visible text are identical to M8C. refs2.py: 70 CSS url(), inline-style and script paths, 0 unresolved. The noindex meta is on 86 of 86 HTML pages in both trees. robots.txt is 'User-agent: *' / 'Disallow: /'. headers.py: 600 requests to serve.py (all 488 file paths, 86 clean routes, 26 extras: each redirect rule with and without a query, missing pages and assets, trailing slashes, .html and /index). 0 differences NEW vs M8C in status, Location, X-Robots-Tag, Cache-Control, Content-Type, X-Content-Type-Options and Referrer-Policy. 0 departures from vercel.json: X-Robots-Tag 'noindex, nofollow' on every response, Cache-Control per /img/, /brand/, /assets/ and /fonts/. All 21 expected redirects behave as listed (308 for /tropos, /mantle, /hemisphere, /core, /colors/:name and /s/colour-*; 307 for /s/:page/(.+) and /lighting -> /#family; .html -> 308 clean; /index -> /; missing -> 404 with 404.html). Bodies differ only on the 36 changed files and on the 404 responses that carry 404.html."
+    },
+    {
+     "name": "F. Console on plain loads, cache on",
+     "result": "pass",
+     "detail": "console8d.js: 87 routes (all 86 HTML routes in their clean form, plus /missing-page) x {1440x900, 390x844} x {NEW, M8C}, a fresh context each, real.js launch with the cache on, earf-opened=1. Load, network idle, scroll-through, 600 ms. NEW and M8C both show 0 unexpected console messages of any type, page errors, failed requests or HTTP errors. The only events are the expected 404 'Failed to load resource' and its HTTP 404 on /missing-page. The 608 rest8d screenshot pairs likewise logged nothing else."
+    },
+    {
+     "name": "Back/forward cache confirmed on",
+     "result": "note",
+     "detail": "In console8d's probes, 384 restores per tree (192 per size) all had pageshow.persisted===true on the expected URL. A launch check (product -> logo -> back -> forward) also gave [false,true]."
+    },
+    {
+     "name": "Extra probe: skip-rejection console (beyond 'at rest')",
+     "result": "note",
+     "detail": "On all 32 product pages at both sizes: logo -> back -> forward -> back, then chip -> back -> forward -> back. M8C threw 'AbortError: Transition was skipped. skipTransition() called' page errors: logo 126 and 128, chip 285 and 283 (d1440, p390). This reproduces the gate's finding 1, so it serves as a positive control. NEW threw 0 in both probes at both sizes. Fixes 2-6 are not covered here; they belong to other checkers."
+    }
+   ],
+   "issues": [
+    {
+     "severity": "note",
+     "detail": "The brief places the head script on line 7 of each product page. It is on line 8 in both trees. Line 6 is the rel=expect link and line 7 is the @view-transition style, both unchanged on all 32 pages.",
+     "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e93/gate/m8d-rest/fileA.json"
+    },
+    {
+     "severity": "note",
+     "detail": "On the home page, the tile image with srcset (red-habitat-600.webp 600w / red-habitat.webp 1200w) sometimes uses the 1200w file that the first picture already loaded. It flips in both directions in both trees (seen at d1440, p360, p390s, p390x2, p390x2625 and p390sx3), and the pixels were identical in every pair. This is a loading race, not an M8d change; index.html differs only by the ?v query.",
+     "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e93/gate/m8d-rest/restsum.json"
+    },
+    {
+     "severity": "note",
+     "detail": "404.html's element list is one element longer in NEW: the listed head <script> listener. The body-only layout fingerprint is identical. The first two sizes (d1440, p390) ran with the every-element fingerprint (tool v1), so the 404 pages were re-run at both sizes with the body-only fingerprint (v2): same.",
+     "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e93/gate/m8d-rest/itemB-404v2"
+    },
+    {
+     "severity": "note",
+     "detail": "In the anchor check, one reading differed: at 390x844, /core/ice#about-h read scrollY 1030 on M8C and 1029 on NEW right after load. Repeated 10 times per tree, alternating: both trees give 1029 six times and 1030 four times. #about-h sits at a fractional offset (about 1029.73) and Chromium rounds the fragment scroll either way depending on timing. This affects both trees equally and is not an M8d difference; pixels and layout were identical.",
+     "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e93/gate/m8d-rest/itemB-anchor/rep/p390-core-ice.json"
+    }
+   ],
+   "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e93/gate/m8d-rest"
+  },
+  "critic": {
+   "go": false,
+   "summary": "NO-GO. M8d does fix the errors and the cancelled-switch cleanup, and the fade itself has not changed. But presses during the fade are still lost, and on desktop a moving pointer drops the fade while the page still jumps to its top.\n\nWhat holds (my own runs: real.js launch, cache on, pageshow.persisted true on every restore):\n- Errors: 0 in 90 everyday-flow runs (15 flows; desktop 1440x900 and phone 390x664 touch; headless twice, headed once with real ratio 2). That covers 198 cache restores. M8C gave 500 errors in 60 runs (control); M7C gave 0. With the cache off: 0 errors. End URL, scroll and transform match M7C in 60/60 cases with the cache on and 18/18 with it off. Fades show only on chip steps to another colour, and never under reduced motion.\n- Stop at pageswap: 19 of 36 attempts cancelled the switch. All 19 left no transform or overflow-anchor and kept the scroll (300 / 165). Pressing again faded, and back restored the page clean. M8C left the page moved in 11/11 cancels.\n- Fade: stepped frames are identical to M8C at 0-199 ms (desktop 4/4 cases, 0 px; phone headed, differing only by the overlay scrollbar). The only animation is vt-in, 200 ms ease, on the new layer; the old layer stays still and lines up with the page top. The transition now ends about 225-265 ms after reveal (M8C 275-310).\n- At rest: 0 px in 28 NEW/M8C pairs. 36 of 488 files differ, all as expected. noindex is on 86/86 pages; headers are in order. Cold switches on a slow network showed no flat-wash or dark frames.\n\nWhat fails:\n1. Lost presses during the fade (condition 3).\n   - Mouse presses that go down during the fade and come up after it are lost: 30 of 81 across chips, LIGHT, logo and nav; confirmed headed. In the fine sweep: 3/16 with a 60 ms hold, 6/16 at 90 ms, 11/16 at 150 ms.\n   - Phone Menu taps (a summary element): 8/8 lost.\n   - Taps a few px off a chip: 15/15 lost, because there is no touch adjustment.\n   - Middle clicks: 6/6 lost.\n   - Ctrl or Shift clicks turn into same-tab navigations with a fade.\n   - M7C honours every one of these.\n2. New finding, condition 5. On desktop, if the pointer moves while the switch commits, Chromium drops the incoming transition, but the leaving page has already been moved. A scrolled page then shows its top for 1-3 frames, then a hard cut with no fade.\n   - Dropped in 5/6 runs with one pointer move 30 ms after the release, 8/8 with a continuous glide, and 4/4 on a 150 ms / 1.6 Mbps network.\n   - The fade held in 10/10 runs with a still pointer. M8C does the same.\n3. The 'Page already revealed' rejection is still uncaught if the HTML holds back its first ~2.6 KB for more than 4 s after the headers. It is caught when the first 3 KB arrive with the headers, so this is not an everyday flow.\n\nThe restore blink is within the limit at normal speed on an idle machine, but it grows under CPU load (see blink).",
+   "refuted": [
+    {
+     "claim": "m8d-frames: the restore blink is worse than 2 frames at normal speed (3, 4 and 9 frames in 3 of 32 runs) and shows in about half of scrolled backs (phone 11/20, desktop 7/12), so it blocks GO on its own.",
+     "why": "Not reproduced at normal speed on an idle machine (load 0.4-1.3, nothing else of mine running). I recorded 34 NEW scrolled backs, headed at 60 fps with x11grab: 22 on the phone at real ratio 2 (core/ice and hemisphere/ember), 12 on desktop 1280x720 at 300 px. Two blinked, 1 frame each, with back to pagereveal at 13-29 ms. Under 4x CPU throttling the blink appears in 14/14 runs at 2-5 frames, and their 9-frame run overlapped their own analysis. So the runs over 2 frames reflect CPU contention, not normal speed. The blink is real and stays an owner decision, but on this evidence it does not exceed 2 frames at normal speed."
+    },
+    {
+     "claim": "m8d-code: 4.5 s and 6 s stalls throw an uncaught 'InvalidStateError ... Page already revealed' in every run, and the line-8 listener can never catch it (blocker).",
+     "why": "This only happens when the body bytes before the head script (about 2.6 KB) are held back for more than 4 s after the headers. Sending headers only, or cutting inside line 8, gave 5/5 unprevented rejections. When the first 3 KB or 12 KB went out with the headers and the rest stalled for 4.5-9 s, the same rejection (at +4.03 s) was prevented by the page's own listener in 8/8 runs on desktop and phone. A static host sends the first ~14 KB with the headers, so this is not an everyday flow. It should be should_fix, not a blocker; fix 5 works once line 8 has been parsed."
+    },
+    {
+     "claim": "m8d-frames: every chip switch in real frames shows the jump to the top and then the 200 ms dissolve (9-11 fade frames in all runs), so the fade and forward checks pass.",
+     "why": "That holds only when the pointer is still. If the pointer moves as the switch commits, Chromium drops the transition: pagereveal has no viewTransition, and no skipTransition call was logged. The leaving page has already been moved by then, so the result is 1-3 frames of the old page's top, then a hard cut. This showed in 3 of my 12 normal-speed desktop recordings, 1 of 4 at 4x CPU, and 17 of 18 targeted desktop probes; M8C behaves the same. Their recorder parked the pointer before the press and never moved it during the switch."
+    }
+   ],
+   "unverified": [
+    "A switch cancelled while the tab is hidden (back() is skipped when finished settles while hidden, so the body would stay moved). I could not make a page hidden on Xvfb: there is no window manager, and both CDP window minimise and a second window left visibilityState 'visible'. A cancel while visible was clean 19/19.",
+    "Android Chrome's predictive back gesture shows a screenshot of the previous page taken when it was left. For a chip that left a scrolled page, that screenshot would likely be the moved frame (page top) for the whole gesture. This cannot be tested here.",
+    "Real-device timing for the restore blink and for the pointer-motion fade drop (GPU raster, a real mid-range phone, real networks). 4x CPU throttling and a 150 ms / 1.6 Mbps emulation are only proxies.",
+    "Whether touch input that arrives between commit and reveal on a slow phone network also drops the fade. On localhost, swipes and holds 30 ms after the tap arrived after the reveal and did not drop it (8/8 faded).",
+    "Safari 18.2+ (cross-document view transitions) and Firefox were not tested; Chromium 158 only.",
+    "Meta+click on macOS during the fade.",
+    "Presses on the 'All specifications' summary during the fade. It is below the fold when the new page opens, but it is the same summary gap as the Menu."
+   ],
+   "issues": [
+    {
+     "severity": "blocker",
+     "detail": "A mouse press that goes down during the fade and comes up after it is lost. mousedown hits <html> during the transition and mouseup hits the real element after it, so Chromium sends the click to their common ancestor, <html>. By then `on` has been removed on t.finished. This hits normal clicks (60-150 ms holds) that start roughly 115-230 ms after the reveal, on chips, LIGHT, the logo and the main nav. Condition 3 fails; M7C honours every press.",
+     "evidence": "logs/c5.log, C/c5.json fine sweep (core/fog to ember, third chip poison): lost 3/16 at 60 ms hold (mousedown +189..+208), 6/16 at 90 ms (+142..+207), 11/16 at 150 ms (+115..+228). logs/c1.log 3/9; logs/c3.log LIGHT 2/8; logs/c4.log logo 1/6, nav 1/6; logs/c6_headed.log headed 3/4. NEW 30 of 81 held presses lost; M7C 0 of 41. Trace pattern: mousedown:HTML* ... mouseup:I click:HTML, no document request."
+    },
+    {
+     "severity": "blocker",
+     "detail": "A phone tap on the header Menu (details.menu > summary) during the fade does nothing: `on` only re-dispatches to closest('a[href],button'), so the menu stays shut. M7C opens it.",
+     "evidence": "logs/c4.log: NEW 5/5 lost (+54..+166 ms after reveal), 3/3 opened after the fade; logs/c6_headed.log headed at real ratio 2: NEW 3/3 lost; M7C 11/11 opened."
+    },
+    {
+     "severity": "blocker",
+     "detail": "During the fade, a finger tap a few px off a chip is lost. The press is re-aimed with exact elementFromPoint, which skips Chrome's touch adjustment; M7C activates the nearest chip.",
+     "evidence": "Taps with a 12 px contact: logs/c2.log (8 px gap ice/haze) NEW 5/5 lost during the fade, 2/2 worked after it; logs/c5.log (gap acid/poison) 5/5 lost; 4 px below the dust chip 5/5 lost. M7C 17/17 activated a chip."
+    },
+    {
+     "severity": "blocker",
+     "detail": "New finding: on desktop, a pointer that moves while the chip switch commits makes Chromium drop the incoming view transition. pagereveal gets no viewTransition and no skipTransition is called. pageswap has already moved the leaving page, so a scrolled page shows its top for 1-3 frames and then cuts hard to the new colour with no fade. M7C goes straight to the new page. This is a navigation without a fade that shows movement (condition 5). M8C has the same behaviour. The fade is also missing on unscrolled pages, which is harmless there.",
+     "evidence": "logs/skip1.log: one pointer move 30 ms after the release, NEW 5/6 no transition, M8C 6/6; still pointer 6/6 faded. logs/skip2.log: continuous glide 4/4 dropped, 4 px nudge 1/4, moves after the reveal 8/8 faded. logs/skip3.log glide NEW 4/4, M8C 4/4. logs/skip4.log, 150 ms / 1.6 Mbps network: glide 640 ms 4/4 dropped, 190 ms 3/4, still 4/4 faded. Real frames: D/runs/NEW-d-c1-1, NEW-d-c1-2, NEW-d-c1-3, NEW-d-c4-0 show TOP x3/x1/x2/x2 then LEFT with 0 fade frames. Sheets: D/sheet-NEW-d-c1-1-fwd-nofade.jpg, E/flash/sheet-NEW-dg.jpg (slow network: 3 frames at top, then a cut) against E/flash/sheet-NEW-ds.jpg (still pointer: fade)."
+    },
+    {
+     "severity": "should_fix",
+     "detail": "A Ctrl+click or Shift+click on a chip during the fade becomes a plain same-tab navigation with a fade, because `on` calls a.click() and ignores the modifiers. M7C opens a new tab or window.",
+     "evidence": "logs/c1.log: Ctrl NEW 7/7 same tab with a fade (d 0-220), 2/2 new tab after the fade, M7C 9/9 new tab. logs/c5.log: Shift NEW 4/4 same tab, M7C 4/4 new window."
+    },
+    {
+     "severity": "should_fix",
+     "detail": "A middle click on a chip during the fade is lost. It fires only auxclick on <html>, and `on` listens to click only. M7C opens the chip in a new tab.",
+     "evidence": "logs/c1.log: NEW 6/6 nothing (d 0-190), 3/3 new tab after the fade; M7C 9/9 new tab."
+    },
+    {
+     "severity": "should_fix",
+     "detail": "The 'InvalidStateError: Transition was aborted because of invalid state. Page already revealed' rejection is still uncaught when the new page's body bytes before line 8 are held back for more than 4 s after the headers. It fires about 4.03 s after pageswap, before the listener exists. It is prevented once line 8 is parsed. Not an everyday flow (it needs a server or network stall between the headers and the first bytes), so fix 5 is only partly done.",
+     "evidence": "logs/e1.log, logs/e2.log, E/e1.json, E/e2.json: split 0 or 1200 with a 4.5-6 s stall gave 5/5 unprevented (desktop and phone, REJ at +4026..+4031 ms with 0-1 scripts parsed). Split 3000 or 12000 gave 8/8 prevented. A 2 s stall gave no rejection. M7C 0 in 14 stalled runs. Landing and back were clean in every run."
+    },
+    {
+     "severity": "note",
+     "detail": "The restore blink (known residual 6) is the moved capture frame (TOP distance 0.0) shown first on a cache restore. No other kind of frame showed on back.",
+     "evidence": "D/sum.txt, D/ana_all.log, D/runs/*/ana.json (92 recordings, 0 frame-step gaps, persisted 92/92, 0 'other' frames on back); D/test/sheet-back.jpg shows a 1-frame blink."
+    },
+    {
+     "severity": "note",
+     "detail": "A LIGHT press during the fade toggles exactly once (no double activation) but leaves focus on BODY instead of the button, because a.click() does not move focus.",
+     "evidence": "logs/c3.log: NEW act=BODY.product for presses during the fade (21 toggles in 23 presses; the 2 misses are the held-press loss), M7C act=BUTTON.light."
+    },
+    {
+     "severity": "note",
+     "detail": "If the page is still scrolling (a finger fling) when pageswap fires, the move uses the scrollY at pageswap, but the snapshot is taken a frame later. The old layer is then off by the extra scroll during the fade. M8C behaves the same.",
+     "evidence": "logs/g_headless2.log, phone scrollBefore NEW: transform translateY(377px) against a restored scrollY of 385 (8 px). M7C also kept flinging after the restore (369 to 427)."
+    },
+    {
+     "severity": "note",
+     "detail": "Fixes 1, 2 and 4 hold, with the cache on, headless and headed: no skip AbortErrors; cancelled switches left clean; modifier clicks leave no chip record; a chip pressed on a restored page, back or reload during the fade, a fast chain, a second chip or the logo before commit, Stop before commit, keyboard Enter / Ctrl+Enter and tab switches all match M7C end states with 0 errors.",
+     "evidence": "A/a_headless.json, A/a_headless_new2.json, A/a_headed.json, A/a_nobf.json; B/b_new.json, B/b_ctl.json; G/g_headless.json, G/g_headless2.json, G/g_headed.json; logs/a_*.log, logs/b_*.log, logs/g_*.log"
+    },
+    {
+     "severity": "note",
+     "detail": "The fade is unchanged against M8C and at rest is 0 px. One Stop landing exactly at commit left the new page cut off before <body>: normal Stop behaviour, not related to the head script. The script is on line 8, not line 7.",
+     "evidence": "G/fade_desk, G/fade_phone, G/*/fade.json, logs/fade_*.log; F/shots/rest.json, logs/f_rest.log (28 pairs, 0 px); B/b_new.json desk cdp16 r0; E/flash/sheet-*.jpg (cold switches: no flat-wash or dark frames)."
+    }
+   ],
+   "blink": {
+    "normal": "Idle machine (load 0.4-1.3), headed, 60 fps x11grab, back via CDP, pageshow.persisted true in 92/92. Phone 390x664 at real ratio 2: NEW blinked on 2 of 22 scrolled backs, 1 frame (17 ms) each (core/ice 1/16, hemisphere/ember 1/6). Desktop 1280x720 at 300 px: NEW 0/12. M8C: phone 1/8, desktop 1/6, 1 frame each. M7C: phone 0/14, desktop 0/6. Back to pagereveal was 13-29 ms. No other kind of frame on back. I could not reproduce more than 1 frame at normal speed; the frames checker's 3-, 4- and 9-frame runs were recorded under higher load.",
+    "throttled": "CPU 4x (Emulation.setCPUThrottlingRate set before the back). Phone: NEW blinked on 10/10 backs for 2-5 frames (33-83 ms), per run [2,3,2,5,3,5,4,3,3,2], mean 3.2; M7C 0/6. Desktop: NEW 4/4 at 2-3 frames, mean 2.75; M7C 0/4. Back to pagereveal was 45-84 ms. 7 of 14 throttled NEW backs went past 2 frames. The blink's length follows how long the restored page takes to draw its first frame.",
+    "verdict": "This is the known residual and the owner's call. At normal speed on an idle machine it stays within the 2-frame limit (at most 1 frame, in 2 of 34 backs), so on my evidence it does not block GO by itself. Under CPU load it grows, and on the mid-range-phone stand-in (4x) it shows on every scrolled back for 2-5 frames, where M7C shows none. It does not change the verdict: M8d is NO-GO because of lost presses during the fade and the fade dropped by pointer motion."
+   },
+   "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e93/gate/m8d-critic"
+  }
+ }
+}
