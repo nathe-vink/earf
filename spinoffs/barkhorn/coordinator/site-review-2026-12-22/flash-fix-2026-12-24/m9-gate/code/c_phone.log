@@ -1,0 +1,137 @@
+cases 66
+NEW  phone844 chip top off0                                     in+106VT pt=329.3,772.7 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@106VT mousedown:I@153 mouseup:I@153 click:I@153 | end focus=BODY.product sy=0
+M7C  phone844 chip top off0                                     in+62 pt=329.3,772.7 on I => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:I@62 mousedown:I@111 mouseup:I@112 click:I@112 | end focus=BODY.product sy=0
+NEW  phone844 chip top off120                                   in+167VT pt=329.3,772.7 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@167VT mousedown:I@210 mouseup:I@211 click:I@211 | end focus=BODY.product sy=0
+M7C  phone844 chip top off120                                   in+140 pt=329.3,772.7 on I => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:I@140 mousedown:I@188 mouseup:I@192 click:I@193 | end focus=BODY.product sy=0
+NEW  phone844 chip top off250                                   in+276 pt=329.3,772.7 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:I@276 mousedown:I@327 mouseup:I@327 click:I@327 | end focus=BODY.product sy=0
+M7C  phone844 chip top off250                                   in+269 pt=329.3,772.7 on I => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:I@269 mousedown:I@321 mouseup:I@321 click:I@321 | end focus=BODY.product sy=0
+NEW  phone844 chip scrolled off0                                in+58VT pt=329.3,607.7 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@58VT mousedown:I@109 mouseup:I@109 click:I@109 | end focus=BODY.product sy=165
+M7C  phone844 chip scrolled off0                                in+61 pt=329.3,607.7 on I => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:I@61 mousedown:I@112 mouseup:I@113 click:I@113 | end focus=BODY.product sy=165
+NEW  phone844 chip scrolled off120                              in+181VT pt=329.3,607.7 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@181VT mousedown:I@247 mouseup:I@249 click:I@249 | end focus=BODY.product sy=165
+M7C  phone844 chip scrolled off120                              in+126 pt=329.3,607.7 on I => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:I@126 mousedown:I@179 mouseup:I@180 click:I@184 | end focus=BODY.product sy=165
+NEW  phone844 chip scrolled off250                              in+272 pt=329.3,607.7 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:I@272 mousedown:I@333 mouseup:I@333 click:I@334 | end focus=BODY.product sy=165
+M7C  phone844 chip scrolled off250                              in+259 pt=329.3,607.7 on I => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:I@259 mousedown:I@310 mouseup:I@311 click:I@311 | end focus=BODY.product sy=165
+NEW  phone844 light-core scrolled off0                          in+92VT pt=302,197.5 on HTML => url=/core/fog docs=- toggles=1 focus=BUTTON.light | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@92VT mousedown:SPAN.light-track@168 mouseup:SPAN.light-track@169 click:SPAN.light-track@170 | end focus=BUTTON.light sy=165
+M7C  phone844 light-core scrolled off0                          in+99 pt=302,197.5 on SPAN.light-track => url=/core/fog docs=- toggles=1 focus=BUTTON.light | fade2=n fade3=n keep3=null err=0
+      pointerdown:SPAN.light-track@99 mousedown:SPAN.light-track@151 mouseup:SPAN.light-track@151 click:SPAN.light-track@151 | end focus=BUTTON.light sy=165
+NEW  phone844 light-core scrolled off150                        in+166VT pt=302,197.5 on HTML => url=/core/fog docs=- toggles=1 focus=BUTTON.light | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@166VT mousedown:SPAN.light-track@217 mouseup:SPAN.light-track@218 click:SPAN.light-track@218 | end focus=BUTTON.light sy=165
+M7C  phone844 light-core scrolled off150                        in+160 pt=302,197.5 on SPAN.light-track => url=/core/fog docs=- toggles=1 focus=BUTTON.light | fade2=n fade3=n keep3=null err=0
+      pointerdown:SPAN.light-track@160 mousedown:SPAN.light-track@210 mouseup:SPAN.light-track@211 click:SPAN.light-track@211 | end focus=BUTTON.light sy=165
+NEW  phone844 light-hemi scrolled off0                          in+null pt=310,-67 on undefined => STEPERR Error: OFFSCREEN target at 310,-67 | fade2=y fade3=n keep3=null err=0
+      
+M7C  phone844 light-hemi scrolled off0                          in+null pt=310,-67 on undefined => STEPERR Error: OFFSCREEN target at 310,-67 | fade2=n fade3=n keep3=null err=0
+      
+NEW  phone844 light-hemi scrolled off150                        in+null pt=310,-67 on undefined => STEPERR Error: OFFSCREEN target at 310,-67 | fade2=y fade3=n keep3=null err=0
+      
+M7C  phone844 light-hemi scrolled off150                        in+null pt=310,-67 on undefined => STEPERR Error: OFFSCREEN target at 310,-67 | fade2=n fade3=n keep3=null err=0
+      
+NEW  phone844 logo top off0                                     in+73VT pt=71.2,32 on HTML => url=/ docs=/ | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@73VT mousedown:svg@122 mouseup:svg@123 click:svg@123 | end focus=BODY.home sy=0
+M7C  phone844 logo top off0                                     in+65 pt=71.2,32 on svg => url=/ docs=/ | fade2=n fade3=n keep3=null err=0
+      pointerdown:svg@65 mousedown:svg@109 mouseup:svg@110 click:svg@110 | end focus=BODY.home sy=0
+NEW  phone844 logo top off150                                   in+167VT pt=71.2,32 on HTML => url=/ docs=/ | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@167VT mousedown:svg@214 mouseup:svg@214 click:svg@214 | end focus=BODY.home sy=0
+M7C  phone844 logo top off150                                   in+170 pt=71.2,32 on svg => url=/ docs=/ | fade2=n fade3=n keep3=null err=0
+      pointerdown:svg@170 mousedown:svg@222 mouseup:svg@225 click:svg@225 | end focus=BODY.home sy=0
+NEW  phone844 menu top off0                                     in+95VT pt=332.9,32 on HTML => url=/core/fog docs=- details=menu:true focus=SUMMARY | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@95VT mousedown:SUMMARY@149 mouseup:SUMMARY@151 click:SUMMARY@151 | end focus=SUMMARY sy=0
+M7C  phone844 menu top off0                                     in+65 pt=332.9,32 on SUMMARY => url=/core/fog docs=- details=menu:true focus=SUMMARY | fade2=n fade3=n keep3=null err=0
+      pointerdown:SUMMARY@65 mousedown:SUMMARY@107 mouseup:SUMMARY@109 click:SUMMARY@109 | end focus=SUMMARY sy=0
+NEW  phone844 menu top off150                                   in+173VT pt=332.9,32 on HTML => url=/core/fog docs=- details=menu:true focus=SUMMARY | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@173VT mousedown:SUMMARY@224 mouseup:SUMMARY@227 click:SUMMARY@227 | end focus=SUMMARY sy=0
+M7C  phone844 menu top off150                                   in+165 pt=332.9,32 on SUMMARY => url=/core/fog docs=- details=menu:true focus=SUMMARY | fade2=n fade3=n keep3=null err=0
+      pointerdown:SUMMARY@165 mousedown:SUMMARY@217 mouseup:SUMMARY@219 click:SUMMARY@219 | end focus=SUMMARY sy=0
+NEW  phone844 logo slight off60                                 in+114VT pt=71.2,22 on HTML => url=/ docs=/ | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@114VT mousedown:svg@167 mouseup:svg@168 click:svg@168 | end focus=BODY.home sy=0
+M7C  phone844 logo slight off60                                 in+70 pt=71.2,22 on svg => url=/ docs=/ | fade2=n fade3=n keep3=null err=0
+      pointerdown:svg@70 mousedown:svg@119 mouseup:svg@120 click:svg@120 | end focus=BODY.home sy=0
+NEW  phone844 menu slight off60                                 in+91VT pt=332.9,22 on HTML => url=/core/fog docs=- details=menu:true focus=SUMMARY | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@91VT mousedown:SUMMARY@141 mouseup:SUMMARY@142 click:SUMMARY@142 | end focus=SUMMARY sy=10
+M7C  phone844 menu slight off60                                 in+77 pt=332.9,22 on SUMMARY => url=/core/fog docs=- details=menu:true focus=SUMMARY | fade2=n fade3=n keep3=null err=0
+      pointerdown:SUMMARY@77 mousedown:SUMMARY@129 mouseup:SUMMARY@129 click:SUMMARY@130 | end focus=SUMMARY sy=10
+NEW  phone844 all deep off60                                    in+124VT pt=195,459.2 on HTML => url=/core/fog docs=- details=all:true focus=SUMMARY | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@124VT mousedown:SUMMARY@191 mouseup:SUMMARY@193 click:SUMMARY@193 | end focus=SUMMARY sy=2124
+M7C  phone844 all deep off60                                    in+78 pt=195,459.2 on SUMMARY => url=/core/fog docs=- details=all:true focus=SUMMARY | fade2=n fade3=n keep3=null err=0
+      pointerdown:SUMMARY@78 mousedown:SUMMARY@130 mouseup:SUMMARY@131 click:SUMMARY@131 | end focus=SUMMARY sy=2124
+NEW  phone844 empty scrolled off60                              in+83VT pt=50,301.4 on HTML => url=/core/fog docs=- focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@83VT mousedown:P.label@141 mouseup:P.label@141 click:P.label@142 | end focus=BODY.product sy=165
+M7C  phone844 empty scrolled off60                              in+79 pt=50,301.4 on P.label => url=/core/fog docs=- focus=BODY.product | fade2=n fade3=n keep3=null err=0
+      pointerdown:P.label@79 mousedown:P.label@127 mouseup:P.label@128 click:P.label@128 | end focus=BODY.product sy=165
+NEW  phone844 chip edge0,-5 r6 scrolled off80                   in+113VT pt=329.3,577.2 on HTML => url=/core/poison docs=/core/poison | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@113VT mousedown:NAV.chips@161 mouseup:NAV.chips@162 click:NAV.chips@162 click(s):A@162 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,-5 r6 scrolled off80                   in+96 pt=329.3,577.2 on NAV.chips => url=/core/poison docs=/core/poison | fade2=n fade3=n keep3=null err=0
+      pointerdown:SPAN.nm@96 mousedown:SPAN.nm@145 mouseup:SPAN.nm@145 click:SPAN.nm@145 | end focus=BODY.product sy=165
+NEW  phone844 chip edge0,6 r6 scrolled off80                    in+99VT pt=329.3,639.2 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@99VT mousedown:DIV.op-main@146 mouseup:DIV.op-main@147 click:DIV.op-main@147 click(s):A@147 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,6 r6 scrolled off80                    in+88 pt=329.3,639.2 on DIV.op-main => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:A@88 mousedown:A@140 mouseup:A@140 click:A@140 | end focus=BODY.product sy=165
+NEW  phone844 chip edge0,-9 r12 scrolled off80                  in+107VT pt=329.3,573.2 on HTML => url=/core/poison docs=/core/poison | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@107VT mousedown:A@155 mouseup:A@155 click:A@155 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,-9 r12 scrolled off80                  in+103 pt=329.3,573.2 on A[poison] => url=/core/poison docs=/core/poison | fade2=n fade3=n keep3=null err=0
+      pointerdown:SPAN.nm@103 mousedown:SPAN.nm@156 mouseup:SPAN.nm@157 click:SPAN.nm@157 | end focus=BODY.product sy=165
+NEW  phone844 chip edge0,12 r20 scrolled off80                  in+97VT pt=329.3,645.2 on HTML => url=/core/fog docs=hello@earf.world focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@97VT mousedown:DIV.op-main@146 mouseup:DIV.op-main@147 click:DIV.op-main@147 click(s):A.btn@147 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,12 r20 scrolled off80                  in+92 pt=329.3,645.2 on DIV.op-main => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:A@92 mousedown:A@143 mouseup:A@143 click:A@143 | end focus=BODY.product sy=165
+NEW  phone844 chip edge-14,0 r20 scrolled off80                 in+102VT pt=274.5,607.7 on HTML => url=/core/fog docs=/core/fog focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@102VT mousedown:I@165 mouseup:I@165 click:I@165 | end focus=BODY.product sy=0
+M7C  phone844 chip edge-14,0 r20 scrolled off80                 in+99 pt=274.5,607.7 on I => url=/core/fog docs=/core/fog focus=BODY.product | fade2=n fade3=n keep3=null err=0
+      pointerdown:I@99 mousedown:I@148 mouseup:I@148 click:I@148 | end focus=BODY.product sy=165
+NEW  phone844 chip edge0,-18 r26 scrolled off80                 in+86VT pt=329.3,564.2 on HTML => url=/core/poison docs=/core/poison | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@86VT mousedown:SPAN.nm@136 mouseup:SPAN.nm@136 click:SPAN.nm@136 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,-18 r26 scrolled off80                 in+87 pt=329.3,564.2 on SPAN.nm => url=/core/poison docs=/core/poison | fade2=n fade3=n keep3=null err=0
+      pointerdown:SPAN.nm@87 mousedown:SPAN.nm@138 mouseup:SPAN.nm@138 click:SPAN.nm@138 | end focus=BODY.product sy=165
+NEW  phone844 gap r6 scrolled off80                             in+87VT pt=284.5,548.7 on HTML => url=/core/poison docs=/core/poison | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@87VT mousedown:NAV.chips@137 mouseup:NAV.chips@138 click:NAV.chips@138 click(s):A@139 | end focus=BODY.product sy=165
+M7C  phone844 gap r6 scrolled off80                             in+89 pt=284.5,548.7 on NAV.chips => url=/core/poison docs=/core/poison | fade2=n fade3=n keep3=null err=0
+      pointerdown:I@89 mousedown:I@139 mouseup:I@140 click:I@140 | end focus=BODY.product sy=165
+NEW  phone844 gap r12 scrolled off80                            in+85VT pt=284.5,548.7 on HTML => url=/core/poison docs=/core/poison | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@85VT mousedown:NAV.chips@135 mouseup:NAV.chips@136 click:NAV.chips@137 click(s):A@137 | end focus=BODY.product sy=165
+M7C  phone844 gap r12 scrolled off80                            in+94 pt=284.5,548.7 on NAV.chips => url=/core/poison docs=/core/poison | fade2=n fade3=n keep3=null err=0
+      pointerdown:I@94 mousedown:I@142 mouseup:I@143 click:I@143 | end focus=BODY.product sy=165
+NEW  phone844 gap r20 scrolled off80                            in+105VT pt=284.5,548.7 on HTML => url=/core/poison docs=/core/poison | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@105VT mousedown:NAV.chips@152 mouseup:NAV.chips@153 click:NAV.chips@153 click(s):A@154 | end focus=BODY.product sy=165
+M7C  phone844 gap r20 scrolled off80                            in+92 pt=284.5,548.7 on NAV.chips => url=/core/poison docs=/core/poison | fade2=n fade3=n keep3=null err=0
+      pointerdown:I@92 mousedown:I@140 mouseup:I@140 click:I@140 | end focus=BODY.product sy=165
+NEW  phone844 light-core dbl scrolled off60                     in+91VT pt=302,197.5 on HTML => url=/core/fog docs=- toggles=2 focus=BUTTON.light | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@91VT mousedown:SPAN.light-track@141 mouseup:SPAN.light-track@141 click:SPAN.light-track@141 pointerdown:SPAN.light-track@258 mousedown:SPAN.light-track@309 mouseup:SPAN.light-track@309 click:SPAN.light-track@309 | end focus=BUTTON.light sy=165
+M7C  phone844 light-core dbl scrolled off60                     in+76 pt=302,197.5 on SPAN.light-track => url=/core/fog docs=- toggles=2 focus=BUTTON.light | fade2=n fade3=n keep3=null err=0
+      pointerdown:SPAN.light-track@76 mousedown:SPAN.light-track@125 mouseup:SPAN.light-track@125 click:SPAN.light-track@125 pointerdown:SPAN.light-track@241 mousedown:SPAN.light-track@293 mouseup:SPAN.light-track@293 click:SPAN.light-track@294 | end focus=BUTTON.light sy=165
+NEW  phone844 chip dbl scrolled off60                           in+91VT pt=329.3,607.7 on HTML => url=/core/smoke docs=/core/smoke,/core/smoke | fade2=y fade3=y keep3=165 err=0
+      pointerdown:HTML@91VT mousedown:I@142 mouseup:I@142 click:I@142 | end focus=BODY.product sy=0
+M7C  phone844 chip dbl scrolled off60                           in+76 pt=329.3,607.7 on I => url=/core/smoke docs=/core/smoke,/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:I@76 mousedown:I@127 mouseup:I@127 click:I@127 | end focus=BODY.product sy=165
+NEW  phone844 chip long800 scrolled off60                       in+76VT pt=329.3,607.7 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@76VT mousedown:I@880 mouseup:I@881 click:I@881 | end focus=BODY.product sy=165
+M7C  phone844 chip long800 scrolled off60                       in+85 pt=329.3,607.7 on I => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:I@85 mousedown:I@889 mouseup:I@889 click:I@889 | end focus=BODY.product sy=165
+NEW  phone844 chip long800 thenEmpty300 scrolled off60          in+78VT pt=329.3,607.7 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@78VT mousedown:I@886 mouseup:I@887 click:I@887 | end focus=BODY.product sy=165
+M7C  phone844 chip long800 thenEmpty300 scrolled off60          in+80 pt=329.3,607.7 on I => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:I@80 mousedown:I@884 mouseup:I@884 click:I@884 | end focus=BODY.product sy=165
+NEW  phone844 chip long800 thenEmpty700 scrolled off60          in+77VT pt=329.3,607.7 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@77VT mousedown:I@882 mouseup:I@882 click:I@882 | end focus=BODY.product sy=165
+M7C  phone844 chip long800 thenEmpty700 scrolled off60          in+73 pt=329.3,607.7 on I => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:I@73 mousedown:I@878 mouseup:I@878 click:I@878 | end focus=BODY.product sy=165
+NEW  phone844 chip hold140 scrolled off120                      in+140VT pt=329.3,607.7 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@140VT mousedown:I@291 mouseup:I@291 click:I@292 | end focus=BODY.product sy=165
+M7C  phone844 chip hold140 scrolled off120                      in+134 pt=329.3,607.7 on I => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:I@134 mousedown:I@285 mouseup:I@286 click:I@286 | end focus=BODY.product sy=165
+DIFF ["phone844","chip","scrolled",80,null,null,null,null,null,null,[0,12],20,null] 
+     NEW url=/core/fog docs=hello@earf.world focus=BODY.product 
+     M7C url=/core/smoke docs=/core/smoke
+PAIRS same=32 diff=1; NEW errors=0 M7C errors=0; NEW presses in VT=29/33

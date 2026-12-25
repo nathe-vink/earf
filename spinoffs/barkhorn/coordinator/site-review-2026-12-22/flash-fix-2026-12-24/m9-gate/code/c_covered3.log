@@ -1,0 +1,16 @@
+cases 4
+NEW  phone844 light-core edge0,-151 r6 top off80                in+96VT pt=302,189.5 on HTML => url=/mantle/fog docs=/mantle/fog | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@96VT mousedown:IMG@146 mouseup:IMG@146 click:IMG@146 click(s):A@146 | end focus=BODY.product sy=0
+M7C  phone844 light-core edge0,-151 r6 top off80                in+99 pt=302,189.5 on IMG => url=/core/fog docs=- focus=BODY.product | fade2=n fade3=n keep3=null err=0
+      pointerdown:IMG@99 mousedown:IMG@151 mouseup:IMG@151 click:IMG@151 | end focus=BODY.product sy=0
+NEW  phone844 light-core edge0,-201 r6 top off80                in+93VT pt=302,139.5 on HTML => url=/tropos/fog docs=/tropos/fog | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@93VT mousedown:IMG@142 mouseup:IMG@142 click:IMG@143 click(s):A@143 | end focus=BODY.product sy=0
+M7C  phone844 light-core edge0,-201 r6 top off80                in+100 pt=302,139.5 on IMG => url=/core/fog docs=- focus=BODY.product | fade2=n fade3=n keep3=null err=0
+      pointerdown:IMG@100 mousedown:IMG@147 mouseup:IMG@147 click:IMG@148 | end focus=BODY.product sy=0
+DIFF ["phone844","light-core","top",80,null,null,null,null,null,null,[0,-151],6,null] 
+     NEW url=/mantle/fog docs=/mantle/fog 
+     M7C url=/core/fog docs=- focus=BODY.product
+DIFF ["phone844","light-core","top",80,null,null,null,null,null,null,[0,-201],6,null] 
+     NEW url=/tropos/fog docs=/tropos/fog 
+     M7C url=/core/fog docs=- focus=BODY.product
+PAIRS same=0 diff=2; NEW errors=0 M7C errors=0; NEW presses in VT=2/2

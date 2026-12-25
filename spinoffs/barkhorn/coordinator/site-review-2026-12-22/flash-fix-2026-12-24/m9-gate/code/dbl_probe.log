@@ -1,0 +1,8 @@
+desk     gap90 NEW  docs=/core/smoke,/core/smoke end=/core/smoke@0 reveals=push:from=/core/ice:vt=true | replace:from=/core/smoke:vt=false err=0
+desk     gap90 M7C  docs=/core/smoke,/core/smoke end=/core/smoke@0 reveals=push:from=/core/ice:vt=false | replace:from=/core/smoke:vt=false err=0
+desk     gap160 NEW  docs=/core/smoke,/core/smoke end=/core/smoke@0 reveals=push:from=/core/ice:vt=true | replace:from=/core/smoke:vt=false err=0
+desk     gap160 M7C  docs=/core/smoke,/core/smoke end=/core/smoke@0 reveals=push:from=/core/ice:vt=false | replace:from=/core/smoke:vt=false err=0
+phone844 gap110 NEW  docs=/core/smoke,/core/smoke end=/core/smoke@0 reveals=push:from=/core/ice:vt=true | replace:from=/core/smoke:vt=false err=0
+phone844 gap110 M7C  docs=/core/smoke,/core/smoke end=/core/smoke@0 reveals=push:from=/core/ice:vt=false | replace:from=/core/smoke:vt=false err=0
+phone844 gap200 NEW  docs=/core/smoke,/core/smoke end=/core/smoke@0 reveals=push:from=/core/ice:vt=true | replace:from=/core/smoke:vt=false err=0
+phone844 gap200 M7C  docs=/core/smoke,/core/smoke end=/core/smoke@0 reveals=push:from=/core/ice:vt=false | replace:from=/core/smoke:vt=false err=0

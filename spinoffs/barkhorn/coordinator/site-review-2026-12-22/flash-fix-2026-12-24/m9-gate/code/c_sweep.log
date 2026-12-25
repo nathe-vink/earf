@@ -1,0 +1,98 @@
+cases 36
+NEW  phone844 chip edge0,3 r12 scrolled off80                   in+99VT pt=329.3,636.2 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@99VT mousedown:DIV.op-main@146 mouseup:DIV.op-main@146 click:DIV.op-main@146 click(s):A@146 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,3 r12 scrolled off80                   in+92 pt=329.3,636.2 on DIV.op-main => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:SPAN.nm@92 mousedown:SPAN.nm@143 mouseup:SPAN.nm@143 click:SPAN.nm@144 | end focus=BODY.product sy=165
+NEW  phone844 chip edge0,7 r12 scrolled off80                   in+139VT pt=329.3,640.2 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@139VT mousedown:DIV.op-main@186 mouseup:DIV.op-main@187 click:DIV.op-main@187 click(s):A@187 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,7 r12 scrolled off80                   in+100 pt=329.3,640.2 on DIV.op-main => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:A@100 mousedown:A@147 mouseup:A@147 click:A@147 | end focus=BODY.product sy=165
+NEW  phone844 chip edge0,10 r12 scrolled off80                  in+122VT pt=329.3,643.2 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@122VT mousedown:DIV.op-main@173 mouseup:DIV.op-main@174 click:DIV.op-main@174 click(s):A@175 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,10 r12 scrolled off80                  in+100 pt=329.3,643.2 on DIV.op-main => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:A@100 mousedown:A@150 mouseup:A@151 click:A@151 | end focus=BODY.product sy=165
+NEW  phone844 chip edge0,12 r12 scrolled off80                  in+98VT pt=329.3,645.2 on HTML => url=/core/fog docs=hello@earf.world focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@98VT mousedown:DIV.op-main@146 mouseup:DIV.op-main@147 click:DIV.op-main@147 click(s):A.btn@148 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,12 r12 scrolled off80                  in+88 pt=329.3,645.2 on DIV.op-main => url=/core/fog docs=- focus=BODY.product | fade2=n fade3=n keep3=null err=0
+      pointerdown:DIV.op-main@88 mousedown:DIV.op-main@140 mouseup:DIV.op-main@140 click:DIV.op-main@140 | end focus=BODY.product sy=165
+NEW  phone844 chip edge0,14 r12 scrolled off80                  in+87VT pt=329.3,647.2 on HTML => url=/core/fog docs=hello@earf.world focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@87VT mousedown:DIV.op-main@137 mouseup:DIV.op-main@137 click:DIV.op-main@137 click(s):A.btn@138 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,14 r12 scrolled off80                  in+100 pt=329.3,647.2 on DIV.op-main => url=/core/fog docs=hello@earf.world focus=A.btn | fade2=n fade3=n keep3=null err=0
+      pointerdown:A.btn@100 mousedown:A.btn@153 mouseup:A.btn@153 click:A.btn@153 | end focus=A.btn sy=165
+NEW  phone844 chip edge0,17 r12 scrolled off80                  in+91VT pt=329.3,650.2 on HTML => url=/core/fog docs=hello@earf.world focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@91VT mousedown:DIV.op-main@141 mouseup:DIV.op-main@142 click:DIV.op-main@142 click(s):A.btn@142 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,17 r12 scrolled off80                  in+85 pt=329.3,650.2 on DIV.op-main => url=/core/fog docs=hello@earf.world focus=A.btn | fade2=n fade3=n keep3=null err=0
+      pointerdown:A.btn@85 mousedown:A.btn@137 mouseup:A.btn@137 click:A.btn@138 | end focus=A.btn sy=165
+NEW  phone844 chip edge0,21 r12 scrolled off80                  in+98VT pt=329.3,654.2 on HTML => url=/core/fog docs=hello@earf.world focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@98VT mousedown:DIV.op-main@150 mouseup:DIV.op-main@150 click:DIV.op-main@150 click(s):A.btn@151 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,21 r12 scrolled off80                  in+103 pt=329.3,654.2 on DIV.op-main => url=/core/fog docs=hello@earf.world focus=A.btn | fade2=n fade3=n keep3=null err=0
+      pointerdown:A.btn@103 mousedown:A.btn@151 mouseup:A.btn@152 click:A.btn@152 | end focus=A.btn sy=165
+NEW  phone844 chip edge0,3 r20 scrolled off80                   in+92VT pt=329.3,636.2 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@92VT mousedown:DIV.op-main@142 mouseup:DIV.op-main@143 click:DIV.op-main@144 click(s):A@144 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,3 r20 scrolled off80                   in+90 pt=329.3,636.2 on DIV.op-main => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:SPAN.nm@90 mousedown:SPAN.nm@141 mouseup:SPAN.nm@141 click:SPAN.nm@141 | end focus=BODY.product sy=165
+NEW  phone844 chip edge0,7 r20 scrolled off80                   in+93VT pt=329.3,640.2 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@93VT mousedown:DIV.op-main@143 mouseup:DIV.op-main@144 click:DIV.op-main@144 click(s):A@144 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,7 r20 scrolled off80                   in+92 pt=329.3,640.2 on DIV.op-main => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:SPAN.nm@92 mousedown:SPAN.nm@143 mouseup:SPAN.nm@144 click:SPAN.nm@144 | end focus=BODY.product sy=165
+NEW  phone844 chip edge0,10 r20 scrolled off80                  in+99VT pt=329.3,643.2 on HTML => url=/core/smoke docs=/core/smoke | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@99VT mousedown:DIV.op-main@158 mouseup:DIV.op-main@158 click:DIV.op-main@158 click(s):A@159 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,10 r20 scrolled off80                  in+92 pt=329.3,643.2 on DIV.op-main => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:SPAN.nm@92 mousedown:SPAN.nm@142 mouseup:SPAN.nm@143 click:SPAN.nm@143 | end focus=BODY.product sy=165
+NEW  phone844 chip edge0,12 r20 scrolled off80                  in+88VT pt=329.3,645.2 on HTML => url=/core/fog docs=hello@earf.world focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@88VT mousedown:DIV.op-main@138 mouseup:DIV.op-main@139 click:DIV.op-main@139 click(s):A.btn@140 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,12 r20 scrolled off80                  in+93 pt=329.3,645.2 on DIV.op-main => url=/core/smoke docs=/core/smoke | fade2=n fade3=n keep3=0 err=0
+      pointerdown:A@93 mousedown:A@143 mouseup:A@144 click:A@144 | end focus=BODY.product sy=165
+NEW  phone844 chip edge0,14 r20 scrolled off80                  in+91VT pt=329.3,647.2 on HTML => url=/core/fog docs=hello@earf.world focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@91VT mousedown:DIV.op-main@139 mouseup:DIV.op-main@140 click:DIV.op-main@140 click(s):A.btn@141 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,14 r20 scrolled off80                  in+95 pt=329.3,647.2 on DIV.op-main => url=/core/fog docs=hello@earf.world focus=A.btn | fade2=n fade3=n keep3=null err=0
+      pointerdown:A.btn@95 mousedown:A.btn@146 mouseup:A.btn@147 click:A.btn@147 | end focus=A.btn sy=165
+NEW  phone844 chip edge0,17 r20 scrolled off80                  in+92VT pt=329.3,650.2 on HTML => url=/core/fog docs=hello@earf.world focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@92VT mousedown:DIV.op-main@142 mouseup:DIV.op-main@143 click:DIV.op-main@143 click(s):A.btn@143 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,17 r20 scrolled off80                  in+91 pt=329.3,650.2 on DIV.op-main => url=/core/fog docs=hello@earf.world focus=A.btn | fade2=n fade3=n keep3=null err=0
+      pointerdown:A.btn@91 mousedown:A.btn@142 mouseup:A.btn@143 click:A.btn@143 | end focus=A.btn sy=165
+NEW  phone844 chip edge0,21 r20 scrolled off80                  in+114VT pt=329.3,654.2 on HTML => url=/core/fog docs=hello@earf.world focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@114VT mousedown:DIV.op-main@158 mouseup:DIV.op-main@158 click:DIV.op-main@159 click(s):A.btn@159 | end focus=BODY.product sy=165
+M7C  phone844 chip edge0,21 r20 scrolled off80                  in+93 pt=329.3,654.2 on DIV.op-main => url=/core/fog docs=hello@earf.world focus=A.btn | fade2=n fade3=n keep3=null err=0
+      pointerdown:A.btn@93 mousedown:A.btn@145 mouseup:A.btn@146 click:A.btn@146 | end focus=A.btn sy=165
+NEW  phone844 light-hemi top off0                               in+60VT pt=310,98 on HTML => url=/hemisphere/dust docs=- toggles=1 focus=BUTTON.light | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@60VT mousedown:SPAN.light-track@124 mouseup:SPAN.light-track@125 click:SPAN.light-track@126 | end focus=BUTTON.light sy=0
+M7C  phone844 light-hemi top off0                               in+38 pt=310,98 on SPAN.light-track => url=/hemisphere/dust docs=- toggles=1 focus=BUTTON.light | fade2=n fade3=n keep3=null err=0
+      pointerdown:SPAN.light-track@38 mousedown:SPAN.light-track@89 mouseup:SPAN.light-track@89 click:SPAN.light-track@89 | end focus=BUTTON.light sy=0
+NEW  phone844 light-hemi top off150                             in+165VT pt=310,98 on HTML => url=/hemisphere/dust docs=- toggles=1 focus=BUTTON.light | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@165VT mousedown:SPAN.light-track@230 mouseup:SPAN.light-track@231 click:SPAN.light-track@231 | end focus=BUTTON.light sy=0
+M7C  phone844 light-hemi top off150                             in+171 pt=310,98 on SPAN.light-track => url=/hemisphere/dust docs=- toggles=1 focus=BUTTON.light | fade2=n fade3=n keep3=null err=0
+      pointerdown:SPAN.light-track@171 mousedown:SPAN.light-track@221 mouseup:SPAN.light-track@222 click:SPAN.light-track@222 | end focus=BUTTON.light sy=0
+NEW  phone844 chiphemi scrolled off60                           in+171VT pt=239.8,555.1 on HTML => url=/hemisphere/acid docs=/hemisphere/acid | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@171VT mousedown:I@219 mouseup:I@219 click:I@219 | end focus=BODY.product sy=165
+M7C  phone844 chiphemi scrolled off60                           in+78 pt=239.8,555.1 on I => url=/hemisphere/acid docs=/hemisphere/acid | fade2=n fade3=n keep3=0 err=0
+      pointerdown:I@78 mousedown:I@128 mouseup:I@128 click:I@129 | end focus=BODY.product sy=165
+NEW  phone844 chiphemi scrolled off200                          in+212VT pt=239.8,555.1 on HTML => url=/hemisphere/acid docs=/hemisphere/acid | fade2=y fade3=y keep3=0 err=0
+      pointerdown:HTML@212VT mousedown:I@263 mouseup:I@264 click:I@264 | end focus=BODY.product sy=165
+M7C  phone844 chiphemi scrolled off200                          in+207 pt=239.8,555.1 on I => url=/hemisphere/acid docs=/hemisphere/acid | fade2=n fade3=n keep3=0 err=0
+      pointerdown:I@207 mousedown:I@258 mouseup:I@259 click:I@259 | end focus=BODY.product sy=165
+DIFF ["phone844","chip","scrolled",80,null,null,null,null,null,null,[0,12],12,null] 
+     NEW url=/core/fog docs=hello@earf.world focus=BODY.product 
+     M7C url=/core/fog docs=- focus=BODY.product
+DIFF ["phone844","chip","scrolled",80,null,null,null,null,null,null,[0,14],12,null] 
+     NEW url=/core/fog docs=hello@earf.world focus=BODY.product 
+     M7C url=/core/fog docs=hello@earf.world focus=A.btn
+DIFF ["phone844","chip","scrolled",80,null,null,null,null,null,null,[0,17],12,null] 
+     NEW url=/core/fog docs=hello@earf.world focus=BODY.product 
+     M7C url=/core/fog docs=hello@earf.world focus=A.btn
+DIFF ["phone844","chip","scrolled",80,null,null,null,null,null,null,[0,21],12,null] 
+     NEW url=/core/fog docs=hello@earf.world focus=BODY.product 
+     M7C url=/core/fog docs=hello@earf.world focus=A.btn
+DIFF ["phone844","chip","scrolled",80,null,null,null,null,null,null,[0,12],20,null] 
+     NEW url=/core/fog docs=hello@earf.world focus=BODY.product 
+     M7C url=/core/smoke docs=/core/smoke
+DIFF ["phone844","chip","scrolled",80,null,null,null,null,null,null,[0,14],20,null] 
+     NEW url=/core/fog docs=hello@earf.world focus=BODY.product 
+     M7C url=/core/fog docs=hello@earf.world focus=A.btn
+DIFF ["phone844","chip","scrolled",80,null,null,null,null,null,null,[0,17],20,null] 
+     NEW url=/core/fog docs=hello@earf.world focus=BODY.product 
+     M7C url=/core/fog docs=hello@earf.world focus=A.btn
+DIFF ["phone844","chip","scrolled",80,null,null,null,null,null,null,[0,21],20,null] 
+     NEW url=/core/fog docs=hello@earf.world focus=BODY.product 
+     M7C url=/core/fog docs=hello@earf.world focus=A.btn
+PAIRS same=10 diff=8; NEW errors=0 M7C errors=0; NEW presses in VT=18/18

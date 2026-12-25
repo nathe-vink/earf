@@ -1,0 +1,30 @@
+cases 8
+NEW  phone844 light-core edge-54,-15 r6 scrolled off80          in+96VT pt=180,160.5 on HTML => url=/core/fog#contact docs=- | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@96VT mousedown:IMG@143 mouseup:IMG@144 click:IMG@144 click(s):A@144 | end focus=BODY.product sy=4463
+M7C  phone844 light-core edge-54,-15 r6 scrolled off80          in+93 pt=180,160.5 on IMG => url=/core/fog docs=- focus=BODY.product | fade2=n fade3=n keep3=null err=0
+      pointerdown:IMG@93 mousedown:IMG@144 mouseup:IMG@144 click:IMG@144 | end focus=BODY.product sy=165
+NEW  phone844 light-core edge-90,-25 r6 scrolled off80          in+88VT pt=144,150.5 on HTML => url=/core/fog#contact docs=- | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@88VT mousedown:IMG@138 mouseup:IMG@138 click:IMG@138 click(s):A@138 | end focus=BODY.product sy=4463
+M7C  phone844 light-core edge-90,-25 r6 scrolled off80          in+104 pt=144,150.5 on IMG => url=/core/fog docs=- focus=BODY.product | fade2=n fade3=n keep3=null err=0
+      pointerdown:IMG@104 mousedown:IMG@154 mouseup:IMG@155 click:IMG@155 | end focus=BODY.product sy=165
+NEW  phone844 light-core edge-54,-15 r3 scrolled off80          in+121VT pt=180,160.5 on HTML => url=/core/fog#contact docs=- | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@121VT mousedown:IMG@169 mouseup:IMG@169 click:IMG@169 click(s):A@170 | end focus=BODY.product sy=4463
+M7C  phone844 light-core edge-54,-15 r3 scrolled off80          in+95 pt=180,160.5 on IMG => url=/core/fog docs=- focus=BODY.product | fade2=n fade3=n keep3=null err=0
+      pointerdown:IMG@95 mousedown:IMG@146 mouseup:IMG@146 click:IMG@146 | end focus=BODY.product sy=165
+NEW  phone844 light-core edge-20,-10 r6 scrolled off80          in+105VT pt=214,165.5 on HTML => url=/core/fog#contact docs=- | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@105VT mousedown:IMG@162 mouseup:IMG@162 click:IMG@162 click(s):A@163 | end focus=BODY.product sy=4463
+M7C  phone844 light-core edge-20,-10 r6 scrolled off80          in+96 pt=214,165.5 on IMG => url=/core/fog docs=- focus=BODY.product | fade2=n fade3=n keep3=null err=0
+      pointerdown:IMG@96 mousedown:IMG@147 mouseup:IMG@147 click:IMG@147 | end focus=BODY.product sy=165
+DIFF ["phone844","light-core","scrolled",80,null,null,null,null,null,null,[-54,-15],6,null] 
+     NEW url=/core/fog#contact docs=- 
+     M7C url=/core/fog docs=- focus=BODY.product
+DIFF ["phone844","light-core","scrolled",80,null,null,null,null,null,null,[-90,-25],6,null] 
+     NEW url=/core/fog#contact docs=- 
+     M7C url=/core/fog docs=- focus=BODY.product
+DIFF ["phone844","light-core","scrolled",80,null,null,null,null,null,null,[-54,-15],3,null] 
+     NEW url=/core/fog#contact docs=- 
+     M7C url=/core/fog docs=- focus=BODY.product
+DIFF ["phone844","light-core","scrolled",80,null,null,null,null,null,null,[-20,-10],6,null] 
+     NEW url=/core/fog#contact docs=- 
+     M7C url=/core/fog docs=- focus=BODY.product
+PAIRS same=0 diff=4; NEW errors=0 M7C errors=0; NEW presses in VT=4/4

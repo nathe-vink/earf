@@ -1,0 +1,55 @@
+cases 16
+NEW  phone844 light-core edge0,-6 r12 scrolled off80            in+148VT pt=302,169.5 on HTML => url=/core/fog#contact docs=- | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@148VT mousedown:IMG@195 mouseup:IMG@195 click:IMG@195 click(s):A@195 | end focus=BODY.product sy=4463
+M7C  phone844 light-core edge0,-6 r12 scrolled off80            in+96 pt=302,169.5 on IMG => url=/core/fog docs=- toggles=1 focus=BUTTON.light | fade2=n fade3=n keep3=null err=0
+      pointerdown:BUTTON.light@96 mousedown:BUTTON.light@146 mouseup:BUTTON.light@146 click:BUTTON.light@147 | end focus=BUTTON.light sy=165
+NEW  phone844 light-core edge-6,0 r12 scrolled off80            in+103VT pt=228,197.5 on HTML => url=/core/fog docs=- toggles=1 focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@103VT mousedown:FIGCAPTION.fn@149 mouseup:FIGCAPTION.fn@150 click:FIGCAPTION.fn@150 click(s):BUTTON.light@150 | end focus=BODY.product sy=165
+M7C  phone844 light-core edge-6,0 r12 scrolled off80            in+97 pt=228,197.5 on FIGCAPTION.fn => url=/core/fog docs=- toggles=1 focus=BUTTON.light | fade2=n fade3=n keep3=null err=0
+      pointerdown:BUTTON.light@97 mousedown:BUTTON.light@140 mouseup:BUTTON.light@141 click:BUTTON.light@141 | end focus=BUTTON.light sy=165
+NEW  phone844 light-core edge0,7 r12 scrolled off80             in+99VT pt=302,226.5 on HTML => url=/core/fog docs=- toggles=1 focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@99VT mousedown:FIGURE.fig@147 mouseup:FIGURE.fig@148 click:FIGURE.fig@148 click(s):BUTTON.light@148 | end focus=BODY.product sy=165
+M7C  phone844 light-core edge0,7 r12 scrolled off80             in+88 pt=302,226.5 on FIGURE.fig => url=/core/fog docs=- toggles=1 focus=BUTTON.light | fade2=n fade3=n keep3=null err=0
+      pointerdown:BUTTON.light@88 mousedown:BUTTON.light@138 mouseup:BUTTON.light@138 click:BUTTON.light@138 | end focus=BUTTON.light sy=165
+NEW  phone844 menu edge0,6 r12 top off80                        in+104VT pt=332.9,60 on HTML => url=/core/fog docs=- details=menu:true focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@104VT mousedown:HEADER.top@152 mouseup:HEADER.top@153 click:HEADER.top@153 click(s):SUMMARY@153 | end focus=BODY.product sy=0
+M7C  phone844 menu edge0,6 r12 top off80                        in+91 pt=332.9,60 on HEADER.top[fog] => url=/core/fog docs=- details=menu:true focus=SUMMARY | fade2=n fade3=n keep3=null err=0
+      pointerdown:SUMMARY@91 mousedown:SUMMARY@142 mouseup:SUMMARY@143 click:SUMMARY@143 | end focus=SUMMARY sy=0
+NEW  phone844 menu edge-6,0 r12 top off80                       in+91VT pt=289.9,32 on HTML => url=/core/fog docs=- details=menu:true focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@91VT mousedown:HEADER.top@142 mouseup:HEADER.top@146 click:HEADER.top@146 click(s):SUMMARY@146 | end focus=BODY.product sy=0
+M7C  phone844 menu edge-6,0 r12 top off80                       in+95 pt=289.9,32 on HEADER.top[fog] => url=/core/fog docs=- details=menu:true focus=SUMMARY | fade2=n fade3=n keep3=null err=0
+      pointerdown:SUMMARY@95 mousedown:SUMMARY@145 mouseup:SUMMARY@146 click:SUMMARY@146 | end focus=SUMMARY sy=0
+NEW  phone844 all edge0,-6 r12 deep off80                       in+100VT pt=195,416.2 on HTML => url=/core/fog docs=- details=all:true focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@100VT mousedown:SECTION.specs@149 mouseup:SECTION.specs@149 click:SECTION.specs@149 click(s):SUMMARY@150 | end focus=BODY.product sy=2124
+M7C  phone844 all edge0,-6 r12 deep off80                       in+89 pt=195,416.2 on SECTION.specs[fog] => url=/core/fog docs=- details=all:true focus=SUMMARY | fade2=n fade3=n keep3=null err=0
+      pointerdown:SUMMARY@89 mousedown:SUMMARY@139 mouseup:SUMMARY@140 click:SUMMARY@140 | end focus=SUMMARY sy=2124
+NEW  phone844 all edge0,6 r12 deep off80                        in+90VT pt=195,502.2 on HTML => url=/core/fog docs=- details=all:true focus=BODY.product | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@90VT mousedown:SECTION.specs@140 mouseup:SECTION.specs@141 click:SECTION.specs@141 click(s):SUMMARY@142 | end focus=BODY.product sy=2124
+M7C  phone844 all edge0,6 r12 deep off80                        in+100 pt=195,502.2 on SECTION.specs[fog] => url=/core/fog docs=- details=all:true focus=SUMMARY | fade2=n fade3=n keep3=null err=0
+      pointerdown:SUMMARY@100 mousedown:SUMMARY@152 mouseup:SUMMARY@153 click:SUMMARY@153 | end focus=SUMMARY sy=2124
+NEW  phone844 light-core edge0,-6 r12 scrolled off80            in+89VT pt=302,169.5 on HTML => url=/core/fog#contact docs=- | fade2=y fade3=n keep3=null err=0
+      pointerdown:HTML@89VT mousedown:IMG@141 mouseup:IMG@141 click:IMG@142 click(s):A@142 | end focus=BODY.product sy=4463
+M7C  phone844 light-core edge0,-6 r12 scrolled off80            in+96 pt=302,169.5 on IMG => url=/core/fog docs=- toggles=1 focus=BUTTON.light | fade2=n fade3=n keep3=null err=0
+      pointerdown:BUTTON.light@96 mousedown:BUTTON.light@146 mouseup:BUTTON.light@146 click:BUTTON.light@146 | end focus=BUTTON.light sy=165
+DIFF ["phone844","light-core","scrolled",80,null,null,null,null,null,null,[0,-6],12,null] 
+     NEW url=/core/fog#contact docs=- 
+     M7C url=/core/fog docs=- toggles=1 focus=BUTTON.light
+DIFF ["phone844","light-core","scrolled",80,null,null,null,null,null,null,[-6,0],12,null] 
+     NEW url=/core/fog docs=- toggles=1 focus=BODY.product 
+     M7C url=/core/fog docs=- toggles=1 focus=BUTTON.light
+DIFF ["phone844","light-core","scrolled",80,null,null,null,null,null,null,[0,7],12,null] 
+     NEW url=/core/fog docs=- toggles=1 focus=BODY.product 
+     M7C url=/core/fog docs=- toggles=1 focus=BUTTON.light
+DIFF ["phone844","menu","top",80,null,null,null,null,null,null,[0,6],12,null] 
+     NEW url=/core/fog docs=- details=menu:true focus=BODY.product 
+     M7C url=/core/fog docs=- details=menu:true focus=SUMMARY
+DIFF ["phone844","menu","top",80,null,null,null,null,null,null,[-6,0],12,null] 
+     NEW url=/core/fog docs=- details=menu:true focus=BODY.product 
+     M7C url=/core/fog docs=- details=menu:true focus=SUMMARY
+DIFF ["phone844","all","deep",80,null,null,null,null,null,null,[0,-6],12,null] 
+     NEW url=/core/fog docs=- details=all:true focus=BODY.product 
+     M7C url=/core/fog docs=- details=all:true focus=SUMMARY
+DIFF ["phone844","all","deep",80,null,null,null,null,null,null,[0,6],12,null] 
+     NEW url=/core/fog docs=- details=all:true focus=BODY.product 
+     M7C url=/core/fog docs=- details=all:true focus=SUMMARY
+PAIRS same=0 diff=7; NEW errors=0 M7C errors=0; NEW presses in VT=8/8

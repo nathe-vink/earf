@@ -1,0 +1,21 @@
+NEW  light   off 80 key=Shift     vtAtPress=true before: BUTTON.light after: BUTTON.light sy=0 toggles=1 err=0
+M7C  light   off 80 key=Shift     vtAtPress=false before: BUTTON.light after: BUTTON.light(fv) sy=0 toggles=1 err=0
+NEW  light   off700 key=Shift     vtAtPress=false before: BUTTON.light after: BUTTON.light(fv) sy=0 toggles=1 err=0
+NEW  light   off 80 key=Space     vtAtPress=true before: BUTTON.light after: BUTTON.light sy=0 toggles=2 err=0
+M7C  light   off 80 key=Space     vtAtPress=false before: BUTTON.light after: BUTTON.light(fv) sy=0 toggles=2 err=0
+NEW  light   off700 key=Space     vtAtPress=false before: BUTTON.light after: BUTTON.light(fv) sy=0 toggles=2 err=0
+NEW  light   off 80 key=ArrowDown vtAtPress=true before: BUTTON.light after: BUTTON.light sy=40 toggles=1 err=0
+M7C  light   off 80 key=ArrowDown vtAtPress=false before: BUTTON.light after: BUTTON.light(fv) sy=40 toggles=1 err=0
+NEW  light   off700 key=ArrowDown vtAtPress=false before: BUTTON.light after: BUTTON.light(fv) sy=40 toggles=1 err=0
+NEW  all     off 80 key=Shift     vtAtPress=true before: SUMMARY after: SUMMARY sy=1970 toggles=0 err=0
+M7C  all     off 80 key=Shift     vtAtPress=false before: SUMMARY after: SUMMARY(fv) sy=1970 toggles=0 err=0
+NEW  all     off700 key=Shift     vtAtPress=false before: SUMMARY after: SUMMARY(fv) sy=1970 toggles=0 err=0
+NEW  chipR   off 80 key=Shift     vtAtPress=true before: A[smoke] after: A[smoke] sy=0 toggles=0 err=0
+M7C  chipR   off 80 key=Shift     vtAtPress=false before: A[smoke] after: A[smoke](fv) sy=0 toggles=0 err=0
+NEW  chipR   off700 key=Shift     vtAtPress=false before: A[smoke] after: A[smoke](fv) sy=0 toggles=0 err=0
+NEW  logoMid off 80 key=Shift     vtAtPress=true before: A.brand after: A.brand sy=0 toggles=0 err=0
+M7C  logoMid off 80 key=Shift     vtAtPress=false before: A.brand after: A.brand(fv) sy=0 toggles=0 err=0
+NEW  logoMid off700 key=Shift     vtAtPress=false before: A.brand after: A.brand(fv) sy=0 toggles=0 err=0
+NEW  light   off 80 key=null      vtAtPress=true before: BUTTON.light after: BUTTON.light sy=0 toggles=1 err=0
+M7C  light   off 80 key=null      vtAtPress=false before: BUTTON.light after: BUTTON.light sy=0 toggles=1 err=0
+NEW  light   off700 key=null      vtAtPress=false before: BUTTON.light after: BUTTON.light sy=0 toggles=1 err=0
