@@ -51,8 +51,10 @@ function ta(x, y, w, h, V) {
     boxCache.set(el, b);
     return b;
   }
-  function meets(q) { return q.r > q.l && q.b > q.t && q.l < cR && cL < q.r && q.t < cB && cT < q.b; }
-  function holds(q) { return q.l <= cL && cR <= q.r && q.t <= cT && cB <= q.b; }
+  // overlap and containment in layout units (device px in 1/64), as Blink compares them; client rects are float-rounded
+  function dv(v) { return Mt.round(v * Z * 64) / 64; }
+  function meets(q) { var l = dv(q.l), t = dv(q.t), r = dv(q.r), b = dv(q.b); return r > l && b > t && l < R && L < r && t < B && T < b; }
+  function holds(q) { var l = dv(q.l), t = dv(q.t), r = dv(q.r), b = dv(q.b); return l <= L && R <= r && t <= T && B <= b; }
   function anyMeets(el) { var b = boxes(el); for (var i = 0; i < b.length; i++) if (meets(b[i])) return b[i]; return null; }
   function anyHolds(el) { var b = boxes(el); for (var i = 0; i < b.length; i++) if (holds(b[i])) return true; return false; }
   var stacks = [], inStack = new Set(), PX = VW - 0.5 - EPS, PY = VH - 0.5 - EPS;
@@ -236,20 +238,21 @@ function ta(x, y, w, h, V) {
     qs.forEach(function (q) { subs.push({ n: n, q: q }); });
   });
   var tw = tR - tL, th = tB - tT, rsq = 0.25 * (tw * tw + th * th);
-  var best = null, bestS = Infinity, sx = 0, sy = 0;
+  var best = null, bestS = Infinity, sx = 0, sy = 0, thin = false;
   subs.forEach(function (s) {
-    var q = s.q, bl = Mt.floor(q.l * Z), bt = Mt.floor(q.t * Z), br = Mt.ceil(q.r * Z), bb = Mt.ceil(q.b * Z);
+    // whole device px, with a tolerance for client rects that are float-rounded (fractional device ratios)
+    var q = s.q, bl = Mt.floor(q.l * Z + 1e-3), bt = Mt.floor(q.t * Z + 1e-3), br = Mt.ceil(q.r * Z - 1e-3), bb = Mt.ceil(q.b * Z - 1e-3);
     var bw = br - bl, bh = bb - bt;
     var px = Mt.min(Mt.max(hx, bl), br), py = Mt.min(Mt.max(hy, bt), bb);
     var dist = ((px - hx) * (px - hx) + (py - hy) * (py - hy)) / rsq;
     var moa = Mt.max(Mt.min(tw, bw) * Mt.min(th, bh), 1);
     var iw = Mt.max(0, Mt.min(br, tR) - Mt.max(bl, tL)), ih = Mt.max(0, Mt.min(bb, tB) - Mt.max(bt, tT));
     var score = (1 - (iw * ih) / moa) + dist;
-    var snap = null;
+    var snap = null, thn = false;
     if (hx >= bl && hx < br && hy >= bt && hy < bb) snap = [hx, hy];
-    else if (bw > 0 && bh > 0 && iw > 0 && ih > 0) { var il = Mt.max(bl, tL), it = Mt.max(bt, tT); snap = [il + Mt.trunc(iw / 2), it + Mt.trunc(ih / 2)]; }
-    if (score < bestS) { if (snap) { best = s.n; bestS = score; sx = snap[0]; sy = snap[1]; } }
-    else if (score - bestS < 1e-6) { if (snap && best && best !== s.n && best.contains(s.n)) { best = s.n; sx = snap[0]; sy = snap[1]; } }
+    else if (bw > 0 && bh > 0 && iw > 0 && ih > 0) { var il = Mt.max(bl, tL), it = Mt.max(bt, tT); snap = [il + Mt.trunc(iw / 2), it + Mt.trunc(ih / 2)]; thn = Mt.min(iw, ih) <= 1; }
+    if (score < bestS) { if (snap) { best = s.n; bestS = score; sx = snap[0]; sy = snap[1]; thin = thn; } }
+    else if (score - bestS < 1e-6) { if (snap && best && best !== s.n && best.contains(s.n)) { best = s.n; sx = snap[0]; sy = snap[1]; thin = thn; } }
   });
   function pointHit(px, py) {
     if (!(px >= 0 && py >= 0 && px < VW && py < VH)) return null;
@@ -263,6 +266,9 @@ function ta(x, y, w, h, V) {
     }
     return r0;
   }
+  // at a fractional device ratio a reach of one device pixel or less is where float-rounded client rects can tip the
+  // result (the coordinator's oracle at 2.625): do nothing rather than guess
+  if (best && thin && Z % 1) return 0;
   var ax = best ? sx / Z : Mt.floor(fr(fr(ux) * Z)) / Z, ay = best ? sy / Z : Mt.floor(fr(fr(uy) * Z)) / Z, res = pointHit(ax, ay);
   return res ? [res, ax, ay] : 0;
 }

@@ -5,7 +5,7 @@
 const { chromium } = require('playwright'); const sleep = ms => new Promise(r => setTimeout(r, ms));
 const PORT = process.env.PORT || 8851, N = +(process.env.N || 240);
 let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-(async () => { const b = await chromium.launch({ channel: 'chromium', args: ['--force-device-scale-factor=2'] });
+(async () => { const b = await chromium.launch(require('./real.js').launchOpts({ extraArgs: ['--force-device-scale-factor=2'] }));
   const ctx = await b.newContext({ viewport: { width: 390, height: 664 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.addInitScript(() => { try { sessionStorage.setItem('earf-opened', '1'); } catch (e) {} });
   const p = await ctx.newPage(); const cdp = await ctx.newCDPSession(p);

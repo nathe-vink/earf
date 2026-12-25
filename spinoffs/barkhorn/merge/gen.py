@@ -604,6 +604,12 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # pictures near the chips go back to decoding as usual (not with the page): the first frame does not wait for them, and
     # their blur shows for a frame or two (the coordinator's option D; first paint on such cuts 83 ms after the commit, as
     # M9's 83.5, against 90.7 with the decode held)
+    # (M10b2, the coordinator's notes of 15:48 and 16:09) a mouse press in the fade is delivered by Chromium's own click
+    # rule at the click: the nearest common ancestor of where it went down and where it came up, and no click when a press on
+    # a link or a picture moved past the 4 px drag threshold (a drag starts instead); the right button skips the fade at
+    # pointerdown, so its menu is the element's. ta() snaps to device pixels with a tolerance, compares overlaps in layout
+    # units, and at a fractional device ratio does nothing where its reach is one device pixel or less; its caches are
+    # warmed when the fade starts (idle), so a tap's click does not pay for them
     if wash:
         cv += ('\n<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>'
                '\n<script>' + HEAD_JS + '</script>')

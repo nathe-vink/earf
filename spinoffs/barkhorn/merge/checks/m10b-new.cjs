@@ -32,8 +32,8 @@ async function click(cdp, x, y, button = 'left', hold = 30) { const B = { left: 
 async function tap(cdp, x, y, r = 6, hold = 40) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, radiusX: r, radiusY: r, force: 1, id: 1 }] }); await sleep(hold); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
 const C = (name, ok, info) => { res.push(`${ok ? 'ok  ' : 'FAIL'} ${name}  ${typeof info === 'string' ? info : JSON.stringify(info)}`); console.log(res[res.length - 1]); };
 (async () => {
-  const b = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'], args: ['--force-device-scale-factor=2'] });
-  const bd = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] });
+  const b = await chromium.launch(require('./real.js').launchOpts({ extraArgs: ['--force-device-scale-factor=2'] }));
+  const bd = await chromium.launch(require('./real.js').launchOpts());
   // R1: stop during a slow arrival (the rest of the page after #about-h stalls 6 s; Stop at reveal + 300 ms)
   if (!ONLY || ONLY.test('R1')) for (const frac of [0.1, 0.4]) { CFG = { cut: 'hemisphere/dust', stall: 6000 };
     const { ctx, p, cdp, errs } = await ctxOf(bd, false); await p.goto(U('hemisphere/ember'), { waitUntil: 'load' }); await sleep(300); await stand(p, frac);
@@ -87,6 +87,18 @@ const C = (name, ok, info) => { res.push(`${ok ? 'ok  ' : 'FAIL'} ${name}  ${typ
     await tap(cdp, L.x, L.y, 6); await sleep(900);
     const v = await p.evaluate(() => location.pathname).catch(() => '?');
     C(`P2 long press in the fade, then the Acid chip ${gap} ms later`, v === '/hemisphere/acid', { vt: rv && rv.vt, after: v, errs: errs.length });
+    await ctx.close(); }
+  // TA0: a tap in the fade before ta() (end of the body) is parsed: the rest of the page after #about-h stalls 4 s; taps on
+  // a chip's centre and 3 px below it: no error, and never a control other than the one under the raw point
+  if (!ONLY || ONLY.test('TA0')) for (const where of ['centre', 'below3']) { CFG = { cut: 'hemisphere/dust', stall: 4000 };
+    const { ctx, p, cdp, errs } = await ctxOf(b, true); await p.goto(U('hemisphere/ember'), { waitUntil: 'load' }); await sleep(300); await stand(p, 0.4);
+    const o = await chipPt(p, 'hemisphere/dust'); await tap(cdp, o.x, o.y); const rv = await waitRev(p, 'hemisphere/dust'); await sleep(30);
+    const st0 = await p.evaluate(() => [typeof ta, document.readyState, !!(window.__rv && window.__rv.fin == null)]);
+    const a = await p.evaluate(w => { const r = document.querySelector('nav.chips a[href="/hemisphere/acid"]').getBoundingClientRect(); return { x: r.left + r.width / 2, y: w === 'centre' ? r.top + r.height / 2 : r.bottom + 3 }; }, where);
+    await tap(cdp, a.x, a.y, 6); await sleep(700);
+    const u = await p.evaluate(() => location.pathname).catch(() => '?');
+    const want = where === 'centre' ? '/hemisphere/acid' : '/hemisphere/dust';
+    C(`TA0 tap in the fade before ta() is parsed (${where})`, st0[0] === 'undefined' && u === want && !errs.length, { ta: st0[0], readyState: st0[1], fading: st0[2], after: u, errs: errs.length });
     await ctx.close(); }
   // P1: a failed About picture's alt text: ink and halo on every placeholder (all 32 product pages, by computed style)
   if (!ONLY || ONLY.test('P1')) { CFG = {}; const { ctx, p } = await ctxOf(bd, false); let n = 0, bad = [];

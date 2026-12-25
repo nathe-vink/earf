@@ -3,10 +3,10 @@
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const { chromium } = require('playwright');
 // (site lane) the gate's launch, re-created here: channel chromium, back/forward cache on, headless
-const launchOpts = ({ headed, extraArgs }) => ({ channel: 'chromium', headless: !headed, ignoreDefaultArgs: ['--disable-back-forward-cache'], args: extraArgs || [] });
+const { launchOpts } = require('../real.js');
 const E = __dirname, PIDS = path.join(E, 'pids.txt'), SERVE = path.join(__dirname, '..', 'srv.cjs');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const OPTS = launchOpts({ headed: false, extraArgs: ['--force-device-scale-factor=2'] });
+const OPTS = launchOpts({ headed: false, extraArgs: ['--force-device-scale-factor=' + (process.env.RATIO || 2)] });
 async function launchPhone(tag) {
   const b = await chromium.launch(OPTS);
   let kids = '';
@@ -15,7 +15,7 @@ async function launchPhone(tag) {
   return b;
 }
 async function phoneCtx(b, w, h, { opened = true } = {}) {
-  const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: +(process.env.RATIO || 2), isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
   if (opened) await ctx.addInitScript(() => { try { sessionStorage.setItem('earf-opened', '1'); } catch (e) {} });
   const p = await ctx.newPage();
   const s = await ctx.newCDPSession(p);

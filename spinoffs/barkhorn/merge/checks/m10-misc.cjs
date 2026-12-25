@@ -3,7 +3,7 @@
 // Cache on. HEAD=file injects a head script (d-inject). Prints one line per case with ok/FAIL.
 const { chromium } = require('playwright'); const inject = require('./d-inject.cjs');
 const U = `http://127.0.0.1:${process.env.PORT || 8821}`, ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
-(async () => { const b = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'], args: ['--force-device-scale-factor=2'] }); const out = [];
+(async () => { const b = await chromium.launch(require('./real.js').launchOpts({ extraArgs: ['--force-device-scale-factor=2'] })); const out = [];
   const mk = async (phone, init) => { const ctx = await b.newContext(phone ? { viewport: { width: 390, height: 664 }, deviceScaleFactor: 2, hasTouch: true } : { viewport: { width: 1280, height: 720 } });
     await ctx.addInitScript(() => { try { sessionStorage.setItem('earf-opened', '1'); } catch (e) {} window.__rv = 0; addEventListener('pagereveal', e => { window.__rv++; window.__vt = !!e.viewTransition; });
       addEventListener('pageswap', () => { try { sessionStorage.setItem('__swaps', String(+(sessionStorage.getItem('__swaps') || 0) + 1)); } catch (e) {} }); });

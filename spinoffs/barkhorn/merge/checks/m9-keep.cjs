@@ -5,7 +5,7 @@ const { chromium } = require('playwright'); const inject = require('./d-inject.c
 const port = process.env.PORT || 8821, PH = !!process.env.PHONE;
 const PIECES = (process.env.PIECES || 'tropos/ember>tropos/dust,mantle/ember>mantle/acid,hemisphere/ember>hemisphere/dust,core/ember>core/dust').split(',');
 (async () => {
-  const b = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'], args: PH ? ['--force-device-scale-factor=2'] : [] });
+  const b = await chromium.launch(require('./real.js').launchOpts({ extraArgs: PH ? ['--force-device-scale-factor=2'] : [] }));
   const rows = [];
   for (const pr of PIECES) for (const frac of (process.env.FRACS || '0.85,0.5,0.1').split(',').map(Number)) {
     const [from, to] = pr.split('>');

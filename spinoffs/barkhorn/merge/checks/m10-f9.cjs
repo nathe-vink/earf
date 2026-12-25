@@ -2,7 +2,7 @@
 // every document log pointerdown/mousedown/mouseup/click (target, time) with pageswap and pagereveal; the press is a
 // mouse click on the LIGHT button's spot at +D ms after the chip's click (pageswap comes about 8 ms after it). M10 (cross-document transition) against M7C (none).
 const { chromium } = require('playwright'); const inject = require('./d-inject.cjs');
-(async () => { const b = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] }); const rows = [];
+(async () => { const b = await chromium.launch(require('./real.js').launchOpts()); const rows = [];
   for (const [site, port] of [['m10', +(process.env.PORT || 8821)], ['m7c', 8824]]) for (const d of (process.env.DELAYS || '0,10,20,30').split(',').map(Number)) for (let rep = 0; rep < +(process.env.REPS || 2); rep++) {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 720 } });
     await ctx.addInitScript(() => { try { sessionStorage.setItem('earf-opened', '1'); } catch (e) {} const L = x => { try { const a = JSON.parse(sessionStorage.getItem('__L') || '[]'); a.push(x); sessionStorage.setItem('__L', JSON.stringify(a)); } catch (e) {} };

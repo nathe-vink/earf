@@ -8,7 +8,7 @@ const OUT = process.env.OUT, port = process.env.PORT || 8821, PH = !!process.env
 const PIECE = process.env.PIECE || 'hemisphere', FROM = process.env.FROM || 'ember', TO = process.env.TO || 'dust', FRAC = +(process.env.FRAC || 0.1);
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
-  const b = await chromium.launch({ headless: false, channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'], args: ['--kiosk', '--window-position=0,0'].concat(PH ? ['--force-device-scale-factor=2'] : []) });
+  const b = await chromium.launch(require('./real.js').launchOpts({ headed: true, display: process.env.DISPLAY, extraArgs: ['--kiosk', '--window-position=0,0'].concat(PH ? ['--force-device-scale-factor=2'] : []) }));
   const ctx = await b.newContext(Object.assign(PH ? { viewport: { width: 390, height: 664 }, deviceScaleFactor: 2, hasTouch: true } : { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 }, MODE === 'rm' ? { reducedMotion: 'reduce' } : {}));
   await ctx.addInitScript(() => { try { sessionStorage.setItem('earf-opened', '1'); } catch (e) {} addEventListener('pagereveal', e => console.log('MARK reveal ' + location.pathname + ' vt=' + !!e.viewTransition + ' ' + Date.now())); });
   await inject(ctx);
@@ -23,7 +23,7 @@ fs.mkdirSync(OUT, { recursive: true });
   const W = PH ? [780, 1328] : [1280, 720], Y0 = PH ? 174 : 87;
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'x11grab', '-framerate', '60', '-video_size', `${W[0]}x${W[1]}`, '-i', `${process.env.DISPLAY}+0,${Y0}`, '-c:v', 'libx264rgb', '-qp', '0', '-preset', 'ultrafast', OUT + '/v.mkv']);
   await p.waitForTimeout(1200); M('ref-old');
-  await p.waitForTimeout(300); M('press');
+  await p.waitForTimeout(300); M('press'); const psi = () => +/some .*total=(\d+)/.exec(fs.readFileSync('/proc/pressure/cpu', 'utf8'))[1]; const ps0 = psi(); let stall = null; setTimeout(() => { stall = (psi() - ps0) / 1000; }, 400);
   if (PH) await p.touchscreen.tap(chip.x, chip.y);
   else { await p.mouse.move(chip.x, chip.y); await p.mouse.down(); await p.mouse.up(); if (MODE === 'cut') for (let i = 0; i < 40; i++) { await p.mouse.move(chip.x + i * 5, chip.y + i * 3); await p.waitForTimeout(8); } }
   await p.waitForURL('**/' + TO, { timeout: 20000 }); await p.waitForTimeout(MODE === 'cold' ? 6000 : 1600); M('ref-new');
@@ -38,4 +38,4 @@ fs.mkdirSync(OUT, { recursive: true });
     await p.goto(U + TO, { waitUntil: 'load' }); await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), sy); await p.waitForTimeout(1500); M('ref-ph');
     await p.addStyleTag({ content: '.fig.ph > img:first-child { background: none !important; color: transparent !important; }' }); await p.waitForTimeout(800); M('ref-flat'); }
   await p.waitForTimeout(300); ff.stdin.write('q'); await new Promise(r => ff.on('close', r));
-  fs.writeFileSync(OUT + '/marks.json', JSON.stringify({ marks, box, sy, PH, MODE, scale: PH ? 2 : 1, W })); await b.close(); })();
+  fs.writeFileSync(OUT + '/marks.json', JSON.stringify({ marks, box, sy, PH, MODE, stall, scale: PH ? 2 : 1, W })); await b.close(); })();

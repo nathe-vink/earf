@@ -49,6 +49,6 @@ for d in sys.argv[1:]:
     nb, nf = lab.count('BLUR'), sum(1 for x in lab if x.startswith('FLAT') and x != 'FLATground'); ng = lab.count('FLATground')
     print(f"{d.split('/')[-1]:30s} {info['MODE']:5s} {b['src'].split('/')[-1]:28s} box {x1-x0}x{y1-y0} picture std {stdN:4.1f} detail {dN:4.1f}  frames {len(lab):3d}  blur {nb:3d}  flat {nf} ground {ng}  | {' '.join(out)}")
     vt = [m[0] for m in info['marks'] if m[0].startswith('reveal')]; vt = vt[-1].split('vt=')[-1] if vt else '?'
-    print('   reveal vt=' + vt)
+    print('   reveal vt=' + vt + ' stall_ms=' + str(info.get('stall')))
     k = (info['MODE'], 'phone' if info['PH'] else 'desk', 'fade' if vt == 'true' else 'cut'); t = tot.setdefault(k, [0, 0, 0, 0, 0]); t[0] += 1; t[1] += nb; t[2] += nf; t[3] = max(t[3], nb); t[4] += 1 if nf else 0
 for k, t in sorted(tot.items()): print(f'{k}: runs {t[0]}, blur (placeholder) frames {t[1]} (at most {t[3]} in a run), flat frames {t[2]} (runs with any: {t[4]})')
