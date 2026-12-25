@@ -1,0 +1,69 @@
+{
+ "chromium": "158.0.8127.36",
+ "note": "KPE = keep-place + ::view-transition{pointer-events:none}, no re-dispatch; KP = keep-place, no re-dispatch; M7C = no fade. Presses 60-180 ms after reveal.",
+ "summary": {
+  "KPE click": {
+   "LOST": 4
+  },
+  "KPE hold": {
+   "LOST": 2
+  },
+  "KPE middle": {
+   "LOST": 2
+  },
+  "KPE ctrl": {
+   "LOST": 2
+  },
+  "KPE menu": {
+   "LOST": 2
+  },
+  "KPE gap": {
+   "LOST": 2
+  },
+  "KPE chiptap": {
+   "LOST": 2
+  },
+  "KP click": {
+   "LOST": 4
+  },
+  "KP hold": {
+   "LOST": 2
+  },
+  "KP middle": {
+   "LOST": 2
+  },
+  "KP ctrl": {
+   "LOST": 2
+  },
+  "KP menu": {
+   "LOST": 2
+  },
+  "KP gap": {
+   "LOST": 2
+  },
+  "KP chiptap": {
+   "LOST": 2
+  },
+  "M7C click": {
+   "went-on": 4
+  },
+  "M7C hold": {
+   "went-on": 2
+  },
+  "M7C middle": {
+   "new-tab": 2
+  },
+  "M7C ctrl": {
+   "new-tab": 2
+  },
+  "M7C menu": {
+   "menu-open": 2
+  },
+  "M7C gap": {
+   "went-on": 2
+  },
+  "M7C chiptap": {
+   "went-on": 2
+  }
+ }
+}
