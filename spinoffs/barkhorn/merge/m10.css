@@ -1,0 +1,8 @@
+
+/* ---------- (M10) placeholders under the pictures that can be in view with the colour chips ---------- */
+/* the picture's ground and a blur of the whole picture, laid out as the picture is (cover, at its object-position), so
+   it lines up with the crop; the picture, opaque, covers it entirely once decoded */
+.fig.ph > img:first-child { background-color: var(--ground, transparent); background-image: var(--lqip, none); background-repeat: no-repeat; background-size: cover; background-position: var(--pos, 50% 50%); }
+@media (max-width: 900px) { .fig.ph > img:first-child { background-position: var(--pos-m, var(--pos, 50% 50%)); } }
+/* the fade waits, at its start (the new page not yet shown), while the pictures in view at the reader's place decode */
+:root.vt-wait::view-transition-new(root) { animation-play-state: paused; }
