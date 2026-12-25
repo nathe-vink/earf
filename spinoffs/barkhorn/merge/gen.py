@@ -382,9 +382,13 @@ def rc_url(f):
     return (RA if f in ADDED else R) + f
 
 
-def fig(src, alt_text, cap=None, cls='', w=None, h=None, lazy=True, ar=None, pos=None, pos_m=None, ar_m=None, srcset=None, sizes=None, sw=None, extra=None):
+def fig(src, alt_text, cap=None, cls='', w=None, h=None, lazy=True, ar=None, pos=None, pos_m=None, ar_m=None, srcset=None, sizes=None, sw=None, extra=None, ph=False):
     a = f' width="{w}" height="{h}"' if w else ''
     ld = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
+    if ph:         # (M10) a picture that can be in view with the colour chips: its ground and blur under it, and marked
+        cls = f'{cls} ph'.strip()                  # for the head script, which loads it at once on a chip arrival
+        extra = f'{extra};{ph_extra(src)}' if extra else ph_extra(src)
+        ld += ' data-near'
     st = ';'.join(f'{k}:{v}' for k, v in (('--ar', ar), ('--pos', pos), ('--pos-m', pos_m), ('--ar-m', ar_m)) if v)
     if extra:      # (M7) appended custom properties (the first picture's ground and blur)
         st = f'{st};{extra}' if st else extra
@@ -539,10 +543,9 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # top-bar tint and showed a wash band under the footer on a page shorter than the window)
     cv = '\n<link rel="expect" href="#about-h" blocking="render">' if wash else ''
     # (M9) the 'Page already revealed' rejection can come before the head script below is parsed (a slow line, the pointer
-    # moving as the switch commits): its listener stands alone, first in the head
-    if wash:
-        cv = ('\n<script>addEventListener("unhandledrejection",function(e){var r=e.reason;'
-              'if(r&&r.name==="InvalidStateError"&&/Page already revealed$/.test(r.message||""))e.preventDefault()})</script>') + cv
+    # moving as the switch commits): its listener stands alone, (M10) the very first thing in the head
+    top = ('\n<script>addEventListener("unhandledrejection",function(e){var r=e.reason;'
+           'if(r&&r.name==="InvalidStateError"&&/Page already revealed$/.test(r.message||""))e.preventDefault()})</script>') if wash else ''
     # (M8, M8b) the short fade between two colors of one piece (the owner, 24 Dec 20:27): only the product pages opt in to a
     # cross-document view transition (never under reduced motion). It runs only when a colour chip is activated (a plain
     # click, tap or Enter) and leads to another colour of the same piece; everything else, back and forward included, is
@@ -563,58 +566,119 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # with its modifier keys and button (a middle or modified click on a link opens it as the browser does), focus moved as
     # a press moves it, a touch that misses by a few pixels given to the nearest control under its contact area, and a
     # press that went down during the fade and comes up after it still delivered; nothing is activated twice
+    # (M10, the gate of 25 Dec) a touch in the fade is re-aimed only as Chromium's own touch adjustment would aim it (Blink's
+    # touch_adjustment.cc, ported as ta(): the touch rect, the list of what it hits front to back down to the first box that
+    # holds it, text boxes included, the innermost responders, whole-pixel boxes and Blink's score), and only in Chromium;
+    # where Chromium's hidden pixel snapping could tip it (two controls within 0.03 of each other, or the aimed point on a
+    # target's last pixels) the press does nothing rather than guess. Focus goes where the press would have put it, its
+    # ring held back until a key is pressed, as after a press. On a chip arrival only, decided here before the body is
+    # parsed, the pictures that can be in view with the chips (data-near) load at once and decode with the page, and the
+    # fade waits at its start (the new page not yet shown) until those in view have decoded, 150 ms at most. A second
+    # press on the colour just chosen, within 600 ms, does nothing; the hold lets go on any scroll it did not make; a
+    # click on the old page that is not on a link leaves a pending switch alone; when the switch cannot be recorded
+    # (storage refused) the fade is skipped and the page opens at its top
     if wash:
         cv += ('\n<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>'
-               '\n<script>(function(){var c=null,bf=0,P=location.pathname,D=document.documentElement,K="earf-keep";'
+               '\n<script>(function(){var c=null,bf=0,P=location.pathname,D=document.documentElement,K="earf-keep",'
+               'CH=!!(navigator.userAgentData&&navigator.userAgentData.brands&&navigator.userAgentData.brands.some(function(b){return /Chromium/.test(b.brand)}));'
                'function nop(){}'
                'function same(f,to){var a=(f||"").split("/"),b=(to||"").split("/");return a.length===3&&b.length===3&&a[1]===b[1]&&f!==to}'
                'function hush(t){try{t.ready["catch"](nop);t.finished["catch"](nop);t.updateCallbackDone["catch"](nop)}catch(x){}}'
                'function ss(){try{return sessionStorage}catch(x){return null}}'
                'function drop(){try{ss().removeItem(K)}catch(x){}}'
-               'document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;'
-               'c=a&&a.closest("nav.chips")&&!e.button&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)?{t:Date.now(),h:a.pathname}:null},true);'
+               'function rec(){try{return JSON.parse(ss().getItem(K))}catch(x){return null}}'
+               'function fresh(r,f){return !!r&&r.p===P&&r.f===f&&Math.abs(Date.now()-r.t)<1e4}'
+               '(function(){try{var N=navigation.activation,ty=N&&N.navigationType;if(!(ty==="push"||ty==="replace")||!fresh(rec(),new URL(N.from.url).pathname))return;'
+               'function go(n){var L=n.matches&&n.matches("img[data-near]")?[n]:n.querySelectorAll?n.querySelectorAll("img[data-near]"):[],i;for(i=0;i<L.length;i++){L[i].loading="eager";L[i].decoding="sync"}}'
+               'var mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++)if(ms[i].addedNodes[j].nodeType===1)go(ms[i].addedNodes[j])});'
+               'mo.observe(D,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){mo.disconnect();go(document)})}catch(x){}})();'
+               'document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;'
+               'c=a.closest("nav.chips")&&!e.button&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)?{t:Date.now(),h:a.pathname}:null},true);'
                'addEventListener("pageshow",function(e){if(e.persisted){bf=1;c=null;drop()}});'
                'addEventListener("pageswap",function(e){var t=e.viewTransition;if(t)hush(t);var k=c;c=null;var A=e.activation,to=k&&k.h;'
                'try{if(A&&A.navigationType==="traverse")k=null;else if(A&&A.entry&&A.entry.url)to=new URL(A.entry.url).pathname}catch(x){}'
                'if(!k||Date.now()-k.t>1e4||to!==k.h||!same(P,to)){drop();if(t)t.skipTransition();return}'
-               'var n=document.querySelector("nav.chips");try{ss().setItem(K,JSON.stringify({f:P,p:to,t:Date.now(),c:n.getBoundingClientRect().top}))}catch(x){drop()}});'
-               'function keep(c){var n=document.querySelector("nav.chips");if(!n)return;var H=1,o=null,I=["wheel","touchstart","keydown","pointerdown"],'
+               'var n=document.querySelector("nav.chips");try{ss().setItem(K,JSON.stringify({f:P,p:to,t:Date.now(),c:n.getBoundingClientRect().top}))}catch(x){drop();if(t)t.skipTransition()}});'
+               'function keep(c){var n=document.querySelector("nav.chips");if(!n)return;var H=1,o=null,ex=0,I=["wheel","touchstart","keydown","pointerdown"],'
                'y=Math.round((n.getBoundingClientRect().top+scrollY-c)*64)/64;if(y<=0)return;'
-               'if(y>D.scrollHeight-D.clientHeight&&document.readyState==="loading"){D.style.minHeight=y+D.clientHeight+"px";document.addEventListener("DOMContentLoaded",function(){D.style.minHeight=""})}'
-               'function pin(){if(!H)return;var d=Math.round((n.getBoundingClientRect().top-c)*64)/64;if(d<-.1||d>.1)scrollTo({top:scrollY+d,left:0,behavior:"instant"})}'
-               'function rel(){if(!H)return;H=0;D.style.overflowAnchor="";if(o)o.disconnect();I.forEach(function(v){removeEventListener(v,rel,true)})}'
+               'function cl(){if(!D.getAttribute("style"))D.removeAttribute("style")}'
+               'if(y>D.scrollHeight-D.clientHeight&&document.readyState==="loading"){D.style.minHeight=y+D.clientHeight+"px";document.addEventListener("DOMContentLoaded",function(){D.style.minHeight="";cl()})}'
+               'function sto(v){scrollTo({top:v,left:0,behavior:"instant"});ex=scrollY}'
+               'function pin(){if(!H)return;var d=Math.round((n.getBoundingClientRect().top-c)*64)/64;if(d<-.1||d>.1)sto(scrollY+d)}'
+               'function sc(){if(H&&Math.abs(scrollY-ex)>.5)rel()}'
+               'function rel(){if(!H)return;H=0;D.style.overflowAnchor="";cl();if(o)o.disconnect();removeEventListener("scroll",sc,true);I.forEach(function(v){removeEventListener(v,rel,true)})}'
                'function late(){pin();(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){pin();rel()},rel)}'
-               'D.style.overflowAnchor="none";scrollTo({top:y,left:0,behavior:"instant"});I.forEach(function(v){addEventListener(v,rel,{capture:true,passive:true})});'
+               'D.style.overflowAnchor="none";sto(y);addEventListener("scroll",sc,true);I.forEach(function(v){addEventListener(v,rel,{capture:true,passive:true})});'
                'try{o=new ResizeObserver(pin);o.observe(D)}catch(x){}if(document.readyState==="complete")late();else addEventListener("load",late)}'
-               'addEventListener("pagereveal",function(e){var t=e.viewTransition;if(t)hush(t);var f="",ty="",tr=bf,r=null;'
-               'try{r=JSON.parse(ss().getItem(K))}catch(x){}drop();'
+               'function dbl(){var t0=Date.now();function g(e){if(Date.now()-t0>600){removeEventListener("click",g,true);return}var a=e.target&&e.target.closest?e.target.closest("nav.chips a[aria-current]"):null;'
+               'if(a&&!e.button&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)){e.preventDefault();e.stopImmediatePropagation()}}addEventListener("click",g,true)}'
+               'function hold(t){var W=[],i,b,im=document.images;for(i=0;i<im.length;i++){b=im[i].getBoundingClientRect();if(b.width&&b.height&&b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth&&!/\\.svg([?#]|$)/.test(im[i].currentSrc||im[i].src))W.push(im[i])}'
+               'if(!W.length)return;var hc=D.hasAttribute("class"),dn=0;function go(){if(dn)return;dn=1;D.classList.remove("vt-wait");if(!hc&&!D.className)D.removeAttribute("class")}'
+               'D.classList.add("vt-wait");Promise.all(W.map(function(x){return x.decode?x.decode()["catch"](nop):0})).then(go,go);setTimeout(go,150);try{t.finished.then(go,go)}catch(x){go()}}'
+               'function ta(x,y,w,h,V){'
+               'V=V||{};var z=devicePixelRatio||1,d=document,R=Math.round,F=Math.floor,C=Math.ceil,M=Math.max,N=Math.min;'
+               'var hx=V.fl?F(x*z):R(x*z),hy=V.fl?F(y*z):R(y*z),mn=V.mn||12.5,hw=N(M(w/2,mn),16),hh=N(M(h/2,mn),16),X0=x-hw,X1=x+hw,Y0=y-hh,Y1=y+hh;'
+               'var tl=F(X0*z),tt=F(Y0*z),tr=C(X1*z),tb=C(Y1*z),tw=tr-tl,th=tb-tt;'
+               'var seen=new Set,L=[],i,j,k,a,e,b,xs=[],ys=[],s=V.st||1;for(i=X0+.01;i<X1;i+=s)xs.push(i);xs.push(X1-.01);for(j=Y0+.01;j<Y1;j+=s)ys.push(j);ys.push(Y1-.01);'
+               'var aft=new Map,ind=new Map;for(i=0;i<xs.length;i++)for(j=0;j<ys.length;j++){a=d.elementsFromPoint(xs[i],ys[j]);'
+               'for(k=0;k<a.length;k++){e=a[k];if(!seen.has(e)){seen.add(e);L.push(e);aft.set(e,new Set);ind.set(e,0)}if(k){b=aft.get(a[k-1]);if(!b.has(e)){b.add(e);ind.set(e,ind.get(e)+1)}}}}'
+               'L.sort(function(p,q){return p===q?0:p.compareDocumentPosition(q)&4?1:-1});var O=[],Z=L.filter(function(n){return !ind.get(n)});'
+               'while(Z.length){e=Z.shift();O.push(e);aft.get(e).forEach(function(n){ind.set(n,ind.get(n)-1);if(!ind.get(n)){Z.push(n);Z.sort(function(p,q){return p.compareDocumentPosition(q)&4?1:-1})}})}'
+               'for(i=0;i<L.length;i++)if(O.indexOf(L[i])<0)O.push(L[i]);L=[];for(i=0;i<O.length;i++){L.push(O[i]);b=O[i].getBoundingClientRect();if(b.left<=X0&&b.top<=Y0&&b.right>=X1&&b.bottom>=Y1)break}'
+               'var QM=new Map,tw_=d.createTreeWalker(d.body,4),tn,pe,pb,rg,rs,q2,st,f,m;'
+               'while((tn=tw_.nextNode())){if(!/\\S/.test(tn.data))continue;pe=tn.parentElement;if(!pe)continue;pb=pe.getBoundingClientRect();if(pb.right<X0-80||pb.left>X1+80||pb.bottom<Y0-80||pb.top>Y1+80)continue;'
+               'rg=d.createRange();rg.selectNodeContents(tn);rs=rg.getClientRects();for(k=0;k<rs.length;k++){q2=rs[k];if(!(q2.right>X0&&q2.left<X1&&q2.bottom>Y0&&q2.top<Y1))continue;'
+               'st=d.elementsFromPoint((M(q2.left,X0)+N(q2.right,X1))/2,(M(q2.top,Y0)+N(q2.bottom,Y1))/2);f=null;for(m=0;m<st.length;m++)if(st[m]===pe||!pe.contains(st[m])){f=st[m];break}'
+               'if(f&&(f===pe||f.contains(pe))&&getComputedStyle(pe).visibility==="visible"){QM.set(tn,rs);for(m=0;m<L.length;m++)if(L[m].contains(tn))break;L.splice(m,0,tn);break}}}'
+               'var H=ta.H;if(!H){H=[];try{[].forEach.call(d.styleSheets,function S(t){[].forEach.call(t.cssRules||[],function(r){if(r.cssRules&&!r.selectorText){if(!r.media||matchMedia(r.media.mediaText).matches)S(r);return}'
+               '(r.selectorText||"").split(",").forEach(function(x){var m=x.search(/:(hover|active)/),n;if(m<0)return;n=x.slice(m).search(/[\\s>+~]/);x=(n<0?x:x.slice(0,m+n)).replace(/::[a-z-]+|:(hover|active)/g,"");if(x.trim())H.push(x.trim())})})})}catch(x){}ta.H=H=H.join(",")||"x-none"}'
+               'function resp(n){if(n===d)return !!ta.D;if(n.nodeType!==1)return false;var t=n.tagName;'
+               'if((t==="A"||t==="AREA")&&n.hasAttribute("href"))return true;if(/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(t))return !n.disabled&&n.type!=="hidden";'
+               'if(t==="LABEL"||t==="IFRAME")return t==="LABEL";if(t==="SUMMARY")return !!(n.parentElement&&n.parentElement.tagName==="DETAILS"&&n.parentElement.querySelector(":scope>summary")===n);'
+               'if(n.hasAttribute("tabindex")||n.isContentEditable||n.hasAttribute("onclick")||(ta.X&&n.matches(ta.X)))return true;try{return n.matches(H)}catch(x){return false}}'
+               'var map=new Map,anc=new Set,cand=[],v,r,u;'
+               'for(i=0;i<L.length;i++){var vis=[];r=null;for(v=L[i];v;v=v.parentNode){if(map.has(v)){r=map.get(v);break}vis.push(v);if(resp(v)){r=v;for(u=v.parentNode;u;u=u.parentNode){if(anc.has(u))break;anc.add(u)}break}}'
+               'if(r){for(j=0;j<vis.length;j++)map.set(vis[j],r);cand.push(L[i])}}'
+               'var best=Infinity,bn=null,bx=0,by=0,bk=0,rad=.25*(tw*tw+th*th),BC=new Map;'
+               'for(i=0;i<cand.length;i++){if(anc.has(map.get(cand[i])))continue;var q=QM.get(cand[i])||cand[i].getClientRects(),cc=cand[i].nodeType===1?cand[i]:cand[i].parentElement;cc=cc.closest("a[href],button,summary,label,input,select,textarea,[tabindex]")||d;'
+               'for(j=0;j<q.length;j++){var l=F(q[j].left*z),t=F(q[j].top*z),rr=C(q[j].right*z),bb=C(q[j].bottom*z),rw=rr-l,rh=bb-t;if(rw<=0||rh<=0)continue;'
+               'var cx=N(M(hx,l),rr),cy=N(M(hy,t),bb),dist=((cx-hx)*(cx-hx)+(cy-hy)*(cy-hy))/rad,mo=M(N(tw,rw)*N(th,rh),1),'
+               'ia=M(0,N(rr,tr)-M(l,tl))*M(0,N(bb,tb)-M(t,tt)),sc=1-ia/mo+dist,px,py,ok;'
+               'if(hx>=l&&hx<rr&&hy>=t&&hy<bb){ok=1;px=hx;py=hy}else if(N(rr,tr)>M(l,tl)&&N(bb,tb)>M(t,tt)){ok=2;var il=M(l,tl),it=M(t,tt);px=il+F((N(rr,tr)-il)/2);py=it+F((N(bb,tb)-it)/2)}else ok=0;'
+               'if(ok&&N(px-l,rr-1-px,py-t,bb-1-py)<(ok===1?(V.e1==null?1:V.e1):(V.edge==null?3:V.edge)))ok=3;'
+               'if(ok&&!(BC.get(cc)<=sc))BC.set(cc,sc);if(sc<best){if(ok){best=sc;bn=cand[i];bx=px;by=py;bk=ok}}else if(sc-best<1e-6&&ok&&bn&&bn!==cand[i]&&bn.contains(cand[i])){bn=cand[i];bx=px;by=py;bk=ok}}}'
+               'if(bn&&BC.size>1){var bc=(bn.nodeType===1?bn:bn.parentElement).closest("a[href],button,summary,label,input,select,textarea,[tabindex]")||d;var amb=V.amb==null?.03:V.amb;var hit=0;'
+               'BC.forEach(function(v,k2){if(k2!==bc&&v-best<amb)hit=1});if(hit)return 0}'
+               'if(!bn)return null;if(bk===3)return 0;var at=d.elementFromPoint(bx/z,by/z);return [at||(bn.nodeType===1?bn:bn.parentElement),bx/z,by/z]}'
+               'ta.D=1;ta.X="details.menu";'
+               'addEventListener("pagereveal",function(e){var t=e.viewTransition;if(t)hush(t);var f="",ty="",tr=bf,r=rec();drop();'
                'try{var N=navigation.activation;ty=N.navigationType;if(ty==="traverse")tr=1;f=new URL(N.from.url).pathname}catch(x){try{f=new URL(document.referrer).pathname}catch(y){}}'
                'try{var T=(performance.getEntriesByType("navigation")[0]||{}).type;if(T==="back_forward")tr=1;if(T==="reload")ty="reload"}catch(z){}'
-               'var ok=!tr&&same(f,P);'
-               'if(ok&&ty!=="reload"&&r&&r.p===P&&r.f===f&&Math.abs(Date.now()-r.t)<1e4)keep(r.c);'
-               'if(!t)return;if(!ok){t.skipTransition();return}'
+               'var ok=!tr&&same(f,P),arr=ok&&ty!=="reload"&&fresh(r,f);if(arr){keep(r.c);dbl()}'
+               'if(!t)return;if(!ok){t.skipTransition();return}if(arr)hold(t);'
                'var Q="a[href],button,summary,label,input,select,textarea,[tabindex]:not([tabindex=\'-1\'])",F="a[href],button,summary,input,select,textarea,[tabindex],[contenteditable]",p=null,fin=0,tm=0;'
                'function act(l){return l&&l.closest?l.closest(Q):null}'
-               'function pick(x,y,w,h){var l=document.elementFromPoint(x,y),L,i,b=null,bd=1e9,R,dx,dy,d;if(act(l)||!(w>1||h>1))return l;'
-               'L=document.querySelectorAll(Q);for(i=0;i<L.length;i++){R=L[i].getBoundingClientRect();if(!R.width||!R.height)continue;'
-               'dx=Math.max(R.left-x,0,x-R.right);dy=Math.max(R.top-y,0,y-R.bottom);if(dx>w/2||dy>h/2)continue;d=dx*dx+dy*dy;if(d<=bd+.01){bd=Math.min(d,bd);b=L[i]}}return b||l}'
                'function skip(){try{t.skipTransition()}catch(x){}}'
+               'function fv(o){o.focus({preventScroll:true,focusVisible:false});function k(e){removeEventListener("keydown",k,true);if(document.activeElement===o)o.focus({preventScroll:true,focusVisible:true})}addEventListener("keydown",k,true)}'
+               'function foc(l){var o=l&&l.closest?l.closest(F):null,v=document.activeElement;if(o)fv(o);else if(v&&v!==document.body&&v.blur)v.blur()}'
                'function off(){if(p)return;removeEventListener("pointerdown",down,true);removeEventListener("mousedown",md,true);removeEventListener("pointerup",up,true);removeEventListener("pointercancel",up,true);removeEventListener("click",clk,true);removeEventListener("auxclick",clk,true)}'
-               'function down(g){if(g.target!==D)return;skip();clearTimeout(tm);var l=pick(g.clientX,g.clientY,g.width,g.height);p={i:g.pointerId,l:l,w:g.width,h:g.height,u:g.pointerType==="touch"}}'
-               'function md(g){if(g.target!==D||!p)return;g.preventDefault();var o=p.l&&p.l.closest?p.l.closest(F):null,v=document.activeElement;if(o)o.focus({preventScroll:true,focusVisible:false});else if(v&&v!==document.body&&v.blur)v.blur()}'
+               'function down(g){if(g.target!==D)return;skip();clearTimeout(tm);var u=g.pointerType==="touch";p={i:g.pointerId,x:g.clientX,y:g.clientY,w:g.width,h:g.height,u:u,l:u?null:document.elementFromPoint(g.clientX,g.clientY)}}'
+               'function md(g){if(g.target!==D||!p||p.u)return;g.preventDefault();foc(p.l)}'
                'function up(g){if(!p||g.pointerId!==p.i)return;clearTimeout(tm);tm=setTimeout(function(){p=null;if(fin)off()},g.type==="pointercancel"?0:1e3)}'
-               'function clk(g){if(g.type==="auxclick"&&g.button===2)return;var q=p,l,h=g.target===D;p=null;clearTimeout(tm);'
-               'if(!h&&q&&q.u&&g.isTrusted&&!act(g.target)&&act(q.l))h=1;'
-               'if(h){skip();g.stopImmediatePropagation();g.preventDefault();'
-               'l=q&&q.u&&act(q.l)?q.l:l||pick(g.clientX,g.clientY,q?q.w:0,q?q.h:0);var o=q&&q.l;if(l&&o&&o!==l&&!o.contains(l)&&!l.contains(o)&&act(o)!==act(l)){while(o&&!o.contains(l))o=o.parentNode;l=o}'
-               'if(l&&l!==D&&l!==document)l.dispatchEvent(new MouseEvent(g.type==="auxclick"&&g.button===1&&l.closest("a[href]")?"click":g.type,{bubbles:true,cancelable:true,composed:true,view:window,detail:g.detail,screenX:g.screenX,screenY:g.screenY,clientX:g.clientX,clientY:g.clientY,ctrlKey:g.ctrlKey,shiftKey:g.shiftKey,altKey:g.altKey,metaKey:g.metaKey,button:g.button,buttons:g.buttons}))}'
+               'function fire(l,g,x,y){l.dispatchEvent(new MouseEvent(g.type==="auxclick"&&g.button===1&&l.closest("a[href]")?"click":g.type,{bubbles:true,cancelable:true,composed:true,view:window,detail:g.detail,screenX:g.screenX,screenY:g.screenY,clientX:x,clientY:y,ctrlKey:g.ctrlKey,shiftKey:g.shiftKey,altKey:g.altKey,metaKey:g.metaKey,button:g.button,buttons:g.buttons}))}'
+               'function stop(g){skip();g.stopImmediatePropagation();g.preventDefault()}'
+               'function clk(g){if(g.type==="auxclick"&&g.button===2)return;var q=p,l,o,a2,nt;p=null;clearTimeout(tm);'
+               'if(q&&q.u){nt=g.target===D?document.elementFromPoint(q.x,q.y):g.target;a2=CH?ta(q.x,q.y,q.w,q.h):null;'
+               'if(a2===0)stop(g);else if(a2&&act(a2[0])!==act(nt)){stop(g);foc(a2[0]);fire(a2[0],g,a2[1],a2[2])}else if(g.target===D){stop(g);if(nt&&nt!==D)fire(nt,g,g.clientX,g.clientY)}}'
+               'else if(g.target===D){stop(g);l=document.elementFromPoint(g.clientX,g.clientY);o=q&&q.l;if(l&&o&&o!==l&&!o.contains(l)&&!l.contains(o)&&act(o)!==act(l)){while(o&&!o.contains(l))o=o.parentNode;l=o}'
+               'if(l&&l!==D&&l!==document)fire(l,g,g.clientX,g.clientY)}'
                'if(fin)off()}'
                'addEventListener("pointerdown",down,true);addEventListener("mousedown",md,true);addEventListener("pointerup",up,true);addEventListener("pointercancel",up,true);addEventListener("click",clk,true);addEventListener("auxclick",clk,true);'
                'function end(){fin=1;off()}try{t.finished.then(end,end)}catch(x){end()}})})()</script>')
     nx = '\n' + CFG['head'](path, title, desc)          # noindex, the icons, the canonical address, the share card
     return f'''<!doctype html>
 <html lang="en">
-<head>
+<head>{top}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">{cv}{nx}
 <title>{title}</title>
@@ -843,30 +907,30 @@ def about_rows(prod, d, cp):
     rows = []
     if prod == 'tropos':
         rows.append(cols([
-            (1, fig(f'{k}-horn-back.webp', alt(f'{k}-horn-back.webp', ''), cap('horn', 'The horn driver: ' + end(s['Horn driver']), ['Horn driver']), ar='5 / 6', pos='52% 50%')),
-            (2, fig(f'{k}-tall.webp', alt(f'{k}-tall.webp', ''), cap('lining', 'The lining: ' + end(lc(s['Lining'])), ['Lining']), ar='5 / 6')),
-            (3, fig(f'plate-{k}.webp', alt(f'plate-{k}.webp', ''), cap('plate', 'Power: ' + end(s['Power']), ['Power']), ar='5 / 6'))]))
+            (1, fig(f'{k}-horn-back.webp', alt(f'{k}-horn-back.webp', ''), cap('horn', 'The horn driver: ' + end(s['Horn driver']), ['Horn driver']), ar='5 / 6', pos='52% 50%', ph=True)),
+            (2, fig(f'{k}-tall.webp', alt(f'{k}-tall.webp', ''), cap('lining', 'The lining: ' + end(lc(s['Lining'])), ['Lining']), ar='5 / 6', ph=True)),
+            (3, fig(f'plate-{k}.webp', alt(f'plate-{k}.webp', ''), cap('plate', 'Power: ' + end(s['Power']), ['Power']), ar='5 / 6', ph=True))]))
     elif prod == 'mantle':
         plinth = s['Plinth'].split('; ')[0]
         rows.append(cols([
-            (1, fig(f'mantle-{c}.webp', alt(f'mantle-{c}.webp', ''), cap('plinth', 'The plinth: ' + end(lc(plinth)), ['Plinth']), ar='3 / 2')),
-            (2, fig(f'mantle-{c}-cover.webp', alt(f'mantle-{c}-cover.webp', ''), cap('cover', cap_cover(s), ['Cover']), ar='3 / 2'))]))
+            (1, fig(f'mantle-{c}.webp', alt(f'mantle-{c}.webp', ''), cap('plinth', 'The plinth: ' + end(lc(plinth)), ['Plinth']), ar='3 / 2', ph=True)),
+            (2, fig(f'mantle-{c}-cover.webp', alt(f'mantle-{c}-cover.webp', ''), cap('cover', cap_cover(s), ['Cover']), ar='3 / 2', ph=True))]))
         if c == 'ember':   # its one room picture is in Ember: on the Ember page only
             high = ', '.join(s['Size'].split(', ')[2:])
-            rows.append(f'<div class="fact-row solo">{fig("mantle-bar.webp", alt("mantle-bar.webp", ""), cap("bar", uc(end(high)), []), ar="2 / 1", pos="50% 58%", ar_m="3 / 2")}</div>')
+            rows.append(f'<div class="fact-row solo">{fig("mantle-bar.webp", alt("mantle-bar.webp", ""), cap("bar", uc(end(high)), []), ar="2 / 1", pos="50% 58%", ar_m="3 / 2", ph=True)}</div>')
     elif prod == 'hemisphere':
-        under = fig(f'hemisphere-{c}-under.webp', alt(f'hemisphere-{c}-under.webp', ''), cap('under', end(s['Shade']), ['Shade']), ar='4 / 5')
+        under = fig(f'hemisphere-{c}-under.webp', alt(f'hemisphere-{c}-under.webp', ''), cap('under', end(s['Shade']), ['Shade']), ar='4 / 5', ph=True)
         if c == 'ember':   # the table scene is in Ember: on the Ember page only
             drop = s['Drop'].replace(': ', '; ', 1)
             rows.append(cols([(1, under), (2, fig('hemisphere-ember-table.webp', alt('hemisphere-ember-table.webp', ''),
-                                                  cap('table', 'The drop: ' + end(drop), ['Drop']), ar='4 / 5', pos='48% 50%'))]))
+                                                  cap('table', 'The drop: ' + end(drop), ['Drop']), ar='4 / 5', pos='48% 50%', ph=True))]))
         else:
             rows.append(f'<div class="fact-row pair"><div class="texts">{text(1)}{text(2)}</div>{under}</div>')
     else:
-        day = fig('core-row-day.webp', 'Eight Cores in a row, unlit, one in each color.', cap('balls', cap_balls(s), ['Balls']), ar='2000 / 500', pos='50% 70%', ar_m='2000 / 620', sw='core-row-day.webp' in SWITCH)
+        day = fig('core-row-day.webp', 'Eight Cores in a row, unlit, one in each color.', cap('balls', cap_balls(s), ['Balls']), ar='2000 / 500', pos='50% 70%', ar_m='2000 / 620', sw='core-row-day.webp' in SWITCH, ph=True)
         rows.append(f'<div class="fact-row pano">{day}<div class="texts">{text(1)}{text(2)}</div></div>')
         if c == 'ember':   # its bar-table picture is in Ember: on the Ember page only
-            rows.append(f'<div class="fact-row solo">{fig("core-bar-table.webp", alt("core-bar-table.webp", ""), cap("bar table", end(s["Weight"]), ["Weight"]), ar="2 / 1", pos="50% 50%", ar_m="3 / 2")}</div>')
+            rows.append(f'<div class="fact-row solo">{fig("core-bar-table.webp", alt("core-bar-table.webp", ""), cap("bar table", end(s["Weight"]), ["Weight"]), ar="2 / 1", pos="50% 50%", ar_m="3 / 2", ph=True)}</div>')
     return '\n  '.join(rows), used
 
 
@@ -957,6 +1021,28 @@ def ground_ink(ground, lqip):
 
 
 INK_LOG = []
+
+
+def lqip_fit(src, cells=180):
+    """(M10) a blur of the whole picture in a grid of about `cells` cells whose shape is the picture's own (within 0.5%),
+    so under object-fit: cover at the picture's own object-position it lines up with the crop; averaged in light."""
+    import io, base64
+    im = Image.open(rc_file(src)).convert('RGB'); W, H = im.size
+    best = min(((w, h) for h in range(4, 40) for w in [max(2, round(h * W / H))] if 0.6 * cells <= w * h <= 1.6 * cells),
+               key=lambda t: abs(t[0] / t[1] - W / H) / (W / H))
+    assert abs(best[0] / best[1] - W / H) / (W / H) < 0.005, (src, best)
+    lin = _lin(np.asarray(im).astype(float))
+    # box-average each cell over its share of the whole picture (no edge cropped)
+    ys = np.linspace(0, H, best[1] + 1).round().astype(int); xs = np.linspace(0, W, best[0] + 1).round().astype(int)
+    cell = np.array([[lin[ys[j]:ys[j + 1], xs[i]:xs[i + 1]].reshape(-1, 3).mean(0) for i in range(best[0])] for j in range(best[1])])
+    buf = io.BytesIO()
+    Image.fromarray(np.uint8(np.round(_srgb(cell))), 'RGB').save(buf, 'WEBP', quality=70, method=6)
+    return 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
+
+
+def ph_extra(src):
+    """(M10) a picture's ground (its backdrop: the median of its edges) and its fitted blur, as custom properties."""
+    return f'--ground:{ground_of("studio", src)};--lqip:url({lqip_fit(src)})'
 
 
 def first_extra(prod, src):
@@ -1148,6 +1234,7 @@ def build_site(dest):
     css += open(os.path.join(HERE, 'm2.css'), encoding='utf-8').read()      # batch M2
     css += open(os.path.join(HERE, 'm7.css'), encoding='utf-8').read()      # batch M7, last
     css += open(os.path.join(HERE, 'm8.css'), encoding='utf-8').read()      # batch M8: the fade
+    css += open(os.path.join(HERE, 'm10.css'), encoding='utf-8').read()     # batch M10: placeholders, the fade's hold
     # the contact page's heading sits in its section label, as the home's "Write to us" does: the same reset
     css += '\n.sec-label h1 { font: inherit; letter-spacing: inherit; text-transform: inherit; }\n'
     # their header stands above the page instead of over a picture: the side margins of the header over a picture
