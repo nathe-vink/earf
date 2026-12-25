@@ -538,6 +538,11 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # (M7) a product page's first paint held until the opener is parsed. (M7b: no html background line: it hid Safari's
     # top-bar tint and showed a wash band under the footer on a page shorter than the window)
     cv = '\n<link rel="expect" href="#about-h" blocking="render">' if wash else ''
+    # (M9) the 'Page already revealed' rejection can come before the head script below is parsed (a slow line, the pointer
+    # moving as the switch commits): its listener stands alone, first in the head
+    if wash:
+        cv = ('\n<script>addEventListener("unhandledrejection",function(e){var r=e.reason;'
+              'if(r&&r.name==="InvalidStateError"&&/Page already revealed$/.test(r.message||""))e.preventDefault()})</script>') + cv
     # (M8, M8b) the short fade between two colors of one piece (the owner, 24 Dec 20:27): only the product pages opt in to a
     # cross-document view transition (never under reduced motion). It runs only when a colour chip is activated (a plain
     # click, tap or Enter) and leads to another colour of the same piece; everything else, back and forward included, is
@@ -569,7 +574,6 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
                'document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;'
                'c=a&&a.closest("nav.chips")&&!e.button&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)?{t:Date.now(),h:a.pathname}:null},true);'
                'addEventListener("pageshow",function(e){if(e.persisted){bf=1;c=null;drop()}});'
-               'addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="InvalidStateError"&&/Page already revealed$/.test(r.message||""))e.preventDefault()});'
                'addEventListener("pageswap",function(e){var t=e.viewTransition;if(t)hush(t);var k=c;c=null;var A=e.activation,to=k&&k.h;'
                'try{if(A&&A.navigationType==="traverse")k=null;else if(A&&A.entry&&A.entry.url)to=new URL(A.entry.url).pathname}catch(x){}'
                'if(!k||Date.now()-k.t>1e4||to!==k.h||!same(P,to)){drop();if(t)t.skipTransition();return}'
