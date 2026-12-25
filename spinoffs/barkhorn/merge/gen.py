@@ -572,8 +572,7 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
     # where Chromium's hidden pixel snapping could tip it (two controls within 0.03 of each other, or the aimed point on a
     # target's last pixels) the press does nothing rather than guess. Focus goes where the press would have put it, its
     # ring held back until a key is pressed, as after a press. On a chip arrival only, decided here before the body is
-    # parsed, the first paint also waits for the About rows (expect #specs-h: on a slow line the kept place is not drawn
-    # half-built), the pictures that can be in view with the chips (data-near) load at once and decode with the page, and the
+    # parsed, the pictures that can be in view with the chips (data-near) load at once and decode with the page, and the
     # fade waits at its start (the new page not yet shown) until those in view, and their blurs, have decoded, 150 ms at
     # most. A second
     # press on the colour just chosen, within 600 ms, does nothing; the hold lets go on any scroll it did not make; a
@@ -601,7 +600,6 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
                'function fire(l,g,x,y){l.dispatchEvent(new MouseEvent(g.type==="auxclick"&&g.button===1&&l.closest("a[href]")?"click":g.type,{bubbles:true,cancelable:true,composed:true,view:window,detail:g.detail,screenX:g.screenX,screenY:g.screenY,clientX:x,clientY:y,ctrlKey:g.ctrlKey,shiftKey:g.shiftKey,altKey:g.altKey,metaKey:g.metaKey,button:g.button,buttons:g.buttons}))}'
                'function pre(e){if(R1)return;e.stopImmediatePropagation();e.preventDefault();if(e.type==="pointerdown")PB={x:e.clientX,y:e.clientY,w:e.width,h:e.height,u:e.pointerType==="touch",g:null};else if((e.type==="click"||e.type==="auxclick")&&PB&&!(e.type==="auxclick"&&e.button===2))PB.g=e}'
                '(function(){try{var N=navigation.activation,ty=N&&N.navigationType;if(!(ty==="push"||ty==="replace")||!fresh(rec(),new URL(N.from.url).pathname))return;'
-               'var lk=document.createElement("link");lk.rel="expect";lk.href="#specs-h";lk.setAttribute("blocking","render");document.head.appendChild(lk);'
                'function go(n){var L=n.matches&&n.matches("img[data-near]")?[n]:n.querySelectorAll?n.querySelectorAll("img[data-near]"):[],i;for(i=0;i<L.length;i++){L[i].loading="eager";L[i].decoding="sync"}}'
                'var mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++)if(ms[i].addedNodes[j].nodeType===1)go(ms[i].addedNodes[j])});'
                'mo.observe(D,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){mo.disconnect();go(document)});'
