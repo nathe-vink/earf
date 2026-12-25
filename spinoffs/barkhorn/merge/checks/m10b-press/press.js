@@ -12,7 +12,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 // (site lane) the gate's launch re-created: channel chromium, back/forward cache on, headed on the given X display
-const launchOpts = ({ headed, display, extraArgs }) => ({ channel: 'chromium', headless: !headed, ignoreDefaultArgs: ['--disable-back-forward-cache'], args: extraArgs || [], env: Object.assign({}, process.env, { DISPLAY: display }) });
+const { launchOpts } = require('../real.js');
 const BATCH = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); const OUT = process.argv[3];
 const DISP = ':901', INPUT = BATCH.input;  // 'cdp' | 'x11'
 const now = () => performance.timeOrigin + performance.now();

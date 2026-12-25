@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'); const inject = require('./d-inject.cjs');
 const port = process.env.PORT || 8821, U = p => `http://127.0.0.1:${port}${p}`;
 const W = process.env.PHONE ? { width: 390, height: 844 } : { width: 1440, height: 900 };
-(async () => { const b = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] }); const out = [];
+(async () => { const b = await chromium.launch(require('./real.js').launchOpts()); const out = [];
   async function run(name, steps, o = {}) {
     const ctx = await b.newContext({ viewport: W, reducedMotion: o.rm ? 'reduce' : 'no-preference', hasTouch: !!process.env.PHONE, isMobile: !!process.env.PHONE });
     await ctx.addInitScript(() => { try { sessionStorage.setItem('earf-opened', '1'); } catch (e) {} addEventListener('pageshow', e => { if (e.persisted) console.log('PERSISTED ' + location.pathname); }); });

@@ -9,6 +9,7 @@ function rec(){try{return JSON.parse(ss().getItem(K))}catch(x){return null}}
 function fresh(r,f){return !!r&&r.p===P&&r.f===f&&Math.abs(Date.now()-r.t)<1e4}
 var Q="a[href],button,summary,label,input,select,textarea,[tabindex]:not([tabindex='-1'])",F="a[href],button,summary,input,select,textarea,[tabindex],[contenteditable]",R1=0,PB=null,PE=["pointerdown","mousedown","pointerup","mouseup","click","auxclick"];
 function act(l){return l&&l.closest?l.closest(Q):null}
+function cat(o,l,dx,dy){if(!o||!l)return l&&l!==D&&l!==document?l:null;if((Math.abs(dx)>4||Math.abs(dy)>4)&&o.closest&&o.closest("a[href],img,[draggable=true]"))return null;while(o&&!o.contains(l))o=o.parentNode;return o&&o!==D&&o!==document?o:null}
 function fv(o){o.focus({preventScroll:true,focusVisible:false});function k(e){removeEventListener("keydown",k,true);if(document.activeElement===o){o.blur();o.focus({preventScroll:true,focusVisible:true})}}addEventListener("keydown",k,true)}
 function foc(l){var o=l&&l.closest?l.closest(F):null,v=document.activeElement;if(o)fv(o);else if(v&&v!==document.body&&v.blur)v.blur()}
 function fire(l,g,x,y){l.dispatchEvent(new MouseEvent(g.type==="auxclick"&&g.button===1&&l.closest("a[href]")?"click":g.type,{bubbles:true,cancelable:true,composed:true,view:window,detail:g.detail,screenX:g.screenX,screenY:g.screenY,clientX:x,clientY:y,ctrlKey:g.ctrlKey,shiftKey:g.shiftKey,altKey:g.altKey,metaKey:g.metaKey,button:g.button,buttons:g.buttons}))}
@@ -50,17 +51,17 @@ R1=1;PE.forEach(function(v){removeEventListener(v,pre,true)});
 var ok=!tr&&same(f,P),arr=ok&&ty!=="reload"&&fresh(r,f);if(arr){keep(r.c);dbl()}
 if(PB&&PB.g){var g0=PB.g,a0=PB.u&&CH&&typeof ta==="function"?ta(PB.x,PB.y,PB.mj,PB.mj,{upX:PB.ux,upY:PB.uy,major:PB.mj}):null,l0=a0===0?null:a0?a0[0]:document.elementFromPoint(PB.ux,PB.uy);PB=null;if(t){t.skipTransition();t=null}
 if(l0&&l0!==D){if(CH)foc(l0);fire(l0,g0,a0?a0[1]:g0.clientX,a0?a0[2]:g0.clientY)}}
-if(PB&&!PB.u){var q0=PB,tt=t,ck=function(g){if(g.pointerId!==q0.i||g.button)return;removeEventListener("click",ck,true);if(tt)try{tt.skipTransition()}catch(x){}g.stopImmediatePropagation();g.preventDefault();var l=document.elementFromPoint(g.clientX,g.clientY),o=document.elementFromPoint(q0.x,q0.y);if(CH)foc(o);if(l&&o&&o!==l&&!o.contains(l)&&!l.contains(o)&&act(o)!==act(l)){while(o&&!o.contains(l))o=o.parentNode;l=o}if(l&&l!==D&&l!==document)fire(l,g,g.clientX,g.clientY)};
+if(PB&&!PB.u){var q0=PB,tt=t,ck=function(g){if(g.pointerId!==q0.i||g.button)return;removeEventListener("click",ck,true);if(tt)try{tt.skipTransition()}catch(x){}g.stopImmediatePropagation();g.preventDefault();var l=document.elementFromPoint(g.clientX,g.clientY),o=document.elementFromPoint(q0.x,q0.y);if(CH)foc(o);l=cat(o,l,g.clientX-q0.x,g.clientY-q0.y);if(l)fire(l,g,g.clientX,g.clientY)};
 addEventListener("click",ck,true);setTimeout(function(){removeEventListener("click",ck,true)},3e3)}PB=null;
 if(!t&&arr){AS=1;[].forEach.call(document.querySelectorAll("img[data-near]"),function(i){i.decoding="async"})}
-if(!t)return;if(!ok){t.skipTransition();return}if(arr)hold(t);
+if(!t)return;if(!ok){t.skipTransition();return}if(arr)hold(t);(window.requestIdleCallback||setTimeout)(function(){if(typeof ta==="function")try{ta(-99,-99,2,2)}catch(x){}});
 var p=null,fin=0,tm=0,tm2=0,EV=["pointerdown","mousedown","pointermove","pointerup","pointercancel","click","auxclick"],FN=[down,md,mv,up,up,clk,clk];
 function skip(){try{t.skipTransition()}catch(x){}}
 function off(){if(p)return;clearTimeout(tm2);EV.forEach(function(v,i){removeEventListener(v,FN[i],true)})}
-function down(g){p=null;clearTimeout(tm);if(g.target!==D)return;var u=g.pointerType==="touch",m=g.pointerType==="mouse";if(!m)skip();p={i:g.pointerId,x:g.clientX,y:g.clientY,ux:g.clientX,uy:g.clientY,mj:Math.max(g.width||0,g.height||0),u:u,m:m,b:g.button}}
-function md(g){if(g.target===D&&p&&p.m)g.preventDefault()}
+function down(g){p=null;clearTimeout(tm);if(g.target!==D)return;var u=g.pointerType==="touch",m=g.pointerType==="mouse";if(!m||g.button===2)skip();p={i:g.pointerId,x:g.clientX,y:g.clientY,ux:g.clientX,uy:g.clientY,mj:Math.max(g.width||0,g.height||0),u:u,m:m,b:g.button,l:m&&g.button===2?document.elementFromPoint(g.clientX,g.clientY):null}}
+function md(g){if(g.target===D&&p&&p.m){g.preventDefault();if(p.b===2&&CH)foc(p.l)}}
 function mv(g){if(p&&p.u&&g.pointerId===p.i){p.mj=Math.max(p.mj,g.width||0,g.height||0);p.ux=g.clientX;p.uy=g.clientY}}
-function up(g){if(!p||g.pointerId!==p.i)return;clearTimeout(tm);if(g.type==="pointerup"){p.ux=g.clientX;p.uy=g.clientY;if(p.m&&p.b===2){skip();if(CH)foc(document.elementFromPoint(p.x,p.y))}}
+function up(g){if(!p||g.pointerId!==p.i)return;clearTimeout(tm);if(g.type==="pointerup"){p.ux=g.clientX;p.uy=g.clientY}
 tm=setTimeout(function(){p=null;if(fin)off()},g.type==="pointercancel"?0:300)}
 function stop(g){skip();g.stopImmediatePropagation();g.preventDefault()}
 function clk(g){if(g.type==="auxclick"&&g.button!==1)return;var q=p&&g.pointerId===p.i?p:null,l,o,a2;if(q){p=null;clearTimeout(tm)}
@@ -68,8 +69,7 @@ if(q&&q.u){a2=CH&&typeof ta==="function"?ta(q.x,q.y,q.mj,q.mj,{upX:q.ux,upY:q.uy
 if(a2===0)stop(g);else if(a2){if(g.target===D||act(a2[0])!==act(g.target)){stop(g);foc(a2[0]);fire(a2[0],g,a2[1],a2[2])}}
 else if(g.target===D){stop(g);l=document.elementFromPoint(q.ux,q.uy);if(l&&l!==D)fire(l,g,g.clientX,g.clientY)}}
 else if(g.target===D){stop(g);l=document.elementFromPoint(g.clientX,g.clientY);o=q?document.elementFromPoint(q.x,q.y):null;if(q&&q.m&&CH)foc(o);
-if(l&&o&&o!==l&&!o.contains(l)&&!l.contains(o)&&act(o)!==act(l)){while(o&&!o.contains(l))o=o.parentNode;l=o}
-if(l&&l!==D&&l!==document)fire(l,g,g.clientX,g.clientY)}
+l=q?cat(o,l,g.clientX-q.x,g.clientY-q.y):l&&l!==D&&l!==document?l:null;if(l)fire(l,g,g.clientX,g.clientY)}
 if(fin)off()}
 EV.forEach(function(v,i){addEventListener(v,FN[i],true)});
 function end(){fin=1;off();if(p)tm2=setTimeout(function(){p=null;off()},1e3)}try{t.finished.then(end,end)}catch(x){end()}})})()

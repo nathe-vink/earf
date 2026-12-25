@@ -41,7 +41,7 @@ const CASES = TOUCH ? [
   ...(SET === 'desk390' ? [['menu', S0, { t: 'click', at: 'center:details.menu > summary', key: 1 }], ['B1-hero-mouse', S0, { t: 'click', at: 'hidden:details.menu nav a' }]] : []),
 ];
 (async () => {
-  const b = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'], args: TOUCH ? ['--force-device-scale-factor=2'] : [] });
+  const b = await chromium.launch(require('./real.js').launchOpts({ extraArgs: TOUCH ? ['--force-device-scale-factor=2'] : [] }));
   const res = {}, LS = {};
   for (const [name, stand, A] of CASES) { if (ONLY && !ONLY.test(name)) continue; for (const d of DELAYS) for (const [site, port] of SITES) {
     const ctx = await b.newContext({ viewport: { width: VP[0], height: VP[1] }, deviceScaleFactor: TOUCH ? 2 : 1, hasTouch: TOUCH });
