@@ -1,0 +1,64 @@
+{
+ "taps": 1272,
+ "emu": {
+  "agree": 1272,
+  "exact": 1272,
+  "ms_median": 2.7,
+  "ms_max": 16.9,
+  "errors": 0
+ },
+ "m9pick": {
+  "extra": 57,
+  "agree": 1172,
+  "missed": 37,
+  "wrongCtl": 6,
+  "exact": 1006,
+  "ms_median": 0.1,
+  "ms_max": 1.8,
+  "errors": 0
+ },
+ "chrome_ctlKind": {
+  "none": 664,
+  "brand": 38,
+  "menu": 33,
+  "light": 24,
+  "chip": 375,
+  "order": 63,
+  "all-specs": 59,
+  "lamp-name": 16
+ },
+ "chrome_noclick": 0,
+ "noclick_by_kind": {},
+ "kinds": {
+  "uniform": 576,
+  "edge": 696
+ },
+ "pdMismatch": 0,
+ "scrollMoved": 0,
+ "pick_missed_by_chrome_kind": {
+  "brand": 6,
+  "light": 2,
+  "menu": 7,
+  "order": 7,
+  "chip": 9,
+  "all-specs": 6
+ },
+ "pick_extra_pairs": {
+  "none->menu-link": 46,
+  "none->menu": 5,
+  "none->brand": 1,
+  "none->lamp-name": 1,
+  "none->all-specs": 2,
+  "none->order": 1,
+  "none->chip": 1
+ },
+ "pick_wrong_pairs": {
+  "light->menu-link": 6
+ },
+ "heroTap": {
+  "n": 0,
+  "emu_agree": 0,
+  "pick_agree": 0,
+  "chrome": {}
+ }
+}

@@ -1,0 +1,895 @@
+{
+ "file": "res-m9-final.json",
+ "tree": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/gate/tree22/spinoffs/barkhorn/site",
+ "browser": "158.0.8127.36",
+ "seconds": 1000,
+ "taps": 5016,
+ "kinds": {
+  "uniform": 2304,
+  "edge": 1320,
+  "repro": 1392
+ },
+ "repro": {
+  "heroTap": 1080,
+  "aboveLight": 24,
+  "gapTap-1": 96,
+  "gapTap": 96,
+  "gapTap+1": 96
+ },
+ "radii": {
+  "3": 652,
+  "6": 1020,
+  "10": 652,
+  "12": 1020,
+  "16": 652,
+  "20": 1020
+ },
+ "viewports": {
+  "390x664": 1812,
+  "390x844": 2004,
+  "360x740": 1200
+ },
+ "pages": 8,
+ "chromeNoClick": 35,
+ "chromeControlKinds": {
+  "none": 3500,
+  "brand": 102,
+  "light": 86,
+  "menu": 71,
+  "order": 182,
+  "chip": 949,
+  "all-specs": 109,
+  "lamp-name": 17
+ },
+ "pointerdown": {
+  "sizeIs2r": 5016,
+  "xyRaw": 5016,
+  "targetIsClickTarget": 4981
+ },
+ "scrollMoved": 0,
+ "byEmu": {
+  "emu": {
+   "agreeCtl": 5016,
+   "agreeExact": 5016,
+   "wrongCtl": 0,
+   "extra": 0,
+   "missed": 0,
+   "errors": 0,
+   "agreeCtlPct": 100.0,
+   "agreeExactPct": 100.0,
+   "msMedian": 2.6,
+   "msMax": 22.6,
+   "disagreeBy": {
+    "kind": {},
+    "radius": {},
+    "viewport": {},
+    "pair chrome->emu": {}
+   },
+   "repro": {
+    "aboveLight": {
+     "n": 24,
+     "agreeCtl": 24,
+     "chrome": {
+      "light": 18,
+      "none": 6
+     },
+     "emu": {
+      "light": 18,
+      "none": 6
+     }
+    },
+    "gapTap": {
+     "n": 96,
+     "agreeCtl": 96,
+     "chrome": {
+      "none": 56,
+      "chip": 32,
+      "order": 8
+     },
+     "emu": {
+      "none": 56,
+      "chip": 32,
+      "order": 8
+     }
+    },
+    "gapTap+1": {
+     "n": 96,
+     "agreeCtl": 96,
+     "chrome": {
+      "none": 66,
+      "order": 30
+     },
+     "emu": {
+      "none": 66,
+      "order": 30
+     }
+    },
+    "gapTap-1": {
+     "n": 96,
+     "agreeCtl": 96,
+     "chrome": {
+      "none": 48,
+      "chip": 48
+     },
+     "emu": {
+      "none": 48,
+      "chip": 48
+     }
+    },
+    "heroTap": {
+     "n": 1080,
+     "agreeCtl": 1080,
+     "chrome": {
+      "none": 1050,
+      "light": 30
+     },
+     "emu": {
+      "none": 1050,
+      "light": 30
+     }
+    }
+   },
+   "exactOnlyDiffs": 0,
+   "examples": {
+    "wrongCtl": [],
+    "extra": [],
+    "missed": [],
+    "exactOnly": []
+   }
+  },
+  "m9pick": {
+   "agreeCtl": 3580,
+   "agreeExact": 3201,
+   "wrongCtl": 72,
+   "extra": 1265,
+   "missed": 99,
+   "errors": 0,
+   "agreeCtlPct": 71.37,
+   "agreeExactPct": 63.82,
+   "msMedian": 0.1,
+   "msMax": 7.4,
+   "disagreeBy": {
+    "kind": {
+     "uniform": 164,
+     "edge": 128,
+     "heroTap": 1080,
+     "aboveLight": 18,
+     "gapTap+1": 18,
+     "gapTap": 28
+    },
+    "radius": {
+     "3": 91,
+     "6": 434,
+     "10": 34,
+     "12": 396,
+     "16": 48,
+     "20": 433
+    },
+    "viewport": {
+     "390x664": 644,
+     "390x844": 707,
+     "360x740": 85
+    },
+    "pair chrome->emu": {
+     "none -> menu-link": 1210,
+     "light -> menu-link": 50,
+     "chip -> none": 42,
+     "none -> order": 25,
+     "all-specs -> none": 16,
+     "chip -> order": 16,
+     "brand -> none": 14,
+     "menu -> none": 13,
+     "none -> chip": 12,
+     "order -> none": 8,
+     "none -> light": 8,
+     "light -> none": 5,
+     "none -> menu": 5,
+     "none -> all-specs": 4,
+     "order -> chip": 4,
+     "chip -> chip": 2,
+     "none -> brand": 1,
+     "lamp-name -> none": 1
+    }
+   },
+   "repro": {
+    "aboveLight": {
+     "n": 24,
+     "agreeCtl": 6,
+     "chrome": {
+      "light": 18,
+      "none": 6
+     },
+     "emu": {
+      "menu-link": 12,
+      "light": 12
+     }
+    },
+    "gapTap": {
+     "n": 96,
+     "agreeCtl": 68,
+     "chrome": {
+      "none": 56,
+      "chip": 32,
+      "order": 8
+     },
+     "emu": {
+      "none": 48,
+      "chip": 24,
+      "order": 24
+     }
+    },
+    "gapTap+1": {
+     "n": 96,
+     "agreeCtl": 78,
+     "chrome": {
+      "none": 66,
+      "order": 30
+     },
+     "emu": {
+      "none": 48,
+      "order": 48
+     }
+    },
+    "gapTap-1": {
+     "n": 96,
+     "agreeCtl": 96,
+     "chrome": {
+      "none": 48,
+      "chip": 48
+     },
+     "emu": {
+      "none": 48,
+      "chip": 48
+     }
+    },
+    "heroTap": {
+     "n": 1080,
+     "agreeCtl": 0,
+     "chrome": {
+      "none": 1050,
+      "light": 30
+     },
+     "emu": {
+      "menu-link": 1080
+     }
+    }
+   },
+   "exactOnlyDiffs": 379,
+   "examples": {
+    "wrongCtl": [
+     {
+      "id": "t22",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "edge",
+      "x": 289.375,
+      "y": 333.8125,
+      "r": 10,
+      "chrome": "button.light <- button.light",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "wrongCtl"
+     },
+     {
+      "id": "t23",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "edge",
+      "x": 226.625,
+      "y": 361.4375,
+      "r": 10,
+      "chrome": "button.light <- button.light",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "wrongCtl"
+     },
+     {
+      "id": "t165",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 158,
+      "kind": "aboveLight",
+      "x": 302,
+      "y": 176.5,
+      "r": 6,
+      "chrome": "button.light <- button.light",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "wrongCtl"
+     },
+     {
+      "id": "t186",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 158,
+      "kind": "aboveLight",
+      "x": 302,
+      "y": 176.5,
+      "r": 12,
+      "chrome": "button.light <- button.light",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "wrongCtl"
+     },
+     {
+      "id": "t198",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 158,
+      "kind": "heroTap",
+      "x": 240,
+      "y": 167,
+      "r": 20,
+      "chrome": "button.light <- button.light",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "wrongCtl"
+     },
+     {
+      "id": "t202",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 158,
+      "kind": "heroTap",
+      "x": 290,
+      "y": 167,
+      "r": 20,
+      "chrome": "button.light <- button.light",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "wrongCtl"
+     },
+     {
+      "id": "t206",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 158,
+      "kind": "heroTap",
+      "x": 340,
+      "y": 167,
+      "r": 20,
+      "chrome": "button.light <- button.light",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "wrongCtl"
+     },
+     {
+      "id": "t207",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 158,
+      "kind": "aboveLight",
+      "x": 302,
+      "y": 176.5,
+      "r": 20,
+      "chrome": "button.light <- button.light",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "wrongCtl"
+     },
+     {
+      "id": "t238",
+      "page": "/core/ice",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "edge",
+      "x": 232.625,
+      "y": 343.25,
+      "r": 6,
+      "chrome": "button.light <- button.light",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "wrongCtl"
+     },
+     {
+      "id": "t240",
+      "page": "/core/ice",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "edge",
+      "x": 229.875,
+      "y": 344.1875,
+      "r": 6,
+      "chrome": "button.light <- button.light",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "wrongCtl"
+     },
+     {
+      "id": "t414",
+      "page": "/core/ice",
+      "vp": "390x664",
+      "sy": 158,
+      "kind": "aboveLight",
+      "x": 302,
+      "y": 176.5,
+      "r": 6,
+      "chrome": "button.light <- button.light",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "wrongCtl"
+     },
+     {
+      "id": "t435",
+      "page": "/core/ice",
+      "vp": "390x664",
+      "sy": 158,
+      "kind": "aboveLight",
+      "x": 302,
+      "y": 176.5,
+      "r": 12,
+      "chrome": "button.light <- button.light",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "wrongCtl"
+     }
+    ],
+    "extra": [
+     {
+      "id": "t2",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "uniform",
+      "x": 274.4375,
+      "y": 324.5,
+      "r": 3,
+      "chrome": "none <- img",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "extra"
+     },
+     {
+      "id": "t9",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "uniform",
+      "x": 255.5625,
+      "y": 170.1875,
+      "r": 6,
+      "chrome": "none <- img",
+      "emu": "a{/mantle/ember} <- a{/mantle/ember}",
+      "class": "extra"
+     },
+     {
+      "id": "t12",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "uniform",
+      "x": 305.1875,
+      "y": 240.25,
+      "r": 6,
+      "chrome": "none <- img",
+      "emu": "a{/hemisphere/ember} <- a{/hemisphere/ember}",
+      "class": "extra"
+     },
+     {
+      "id": "t14",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "edge",
+      "x": 250.6875,
+      "y": 326,
+      "r": 6,
+      "chrome": "none <- img",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "extra"
+     },
+     {
+      "id": "t16",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "edge",
+      "x": 223.5,
+      "y": 351.5,
+      "r": 6,
+      "chrome": "none <- figcaption.fn",
+      "emu": "a{#contact} <- a{#contact}",
+      "class": "extra"
+     },
+     {
+      "id": "t17",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "uniform",
+      "x": 154.6875,
+      "y": 106.375,
+      "r": 10,
+      "chrome": "none <- img",
+      "emu": "a{/tropos/ember} <- a{/tropos/ember}",
+      "class": "extra"
+     },
+     {
+      "id": "t18",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "uniform",
+      "x": 277.25,
+      "y": 175.1875,
+      "r": 10,
+      "chrome": "none <- img",
+      "emu": "a{/mantle/ember} <- a{/mantle/ember}",
+      "class": "extra"
+     },
+     {
+      "id": "t19",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "uniform",
+      "x": 223.25,
+      "y": 223.75,
+      "r": 10,
+      "chrome": "none <- img",
+      "emu": "a{/hemisphere/ember} <- a{/hemisphere/ember}",
+      "class": "extra"
+     },
+     {
+      "id": "t25",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "uniform",
+      "x": 167.1875,
+      "y": 282,
+      "r": 12,
+      "chrome": "none <- img",
+      "emu": "a{/core/ember} <- a{/core/ember}",
+      "class": "extra"
+     },
+     {
+      "id": "t36",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "uniform",
+      "x": 184.25,
+      "y": 203.3125,
+      "r": 16,
+      "chrome": "none <- img",
+      "emu": "a{/mantle/ember} <- a{/mantle/ember}",
+      "class": "extra"
+     },
+     {
+      "id": "t44",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "uniform",
+      "x": 183.5,
+      "y": 284.9375,
+      "r": 20,
+      "chrome": "none <- img",
+      "emu": "a{/core/ember} <- a{/core/ember}",
+      "class": "extra"
+     },
+     {
+      "id": "t93",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 688,
+      "kind": "edge",
+      "x": 388.5,
+      "y": 95.4375,
+      "r": 20,
+      "chrome": "none <- div.op-main",
+      "emu": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+      "class": "extra"
+     }
+    ],
+    "missed": [
+     {
+      "id": "t5",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "edge",
+      "x": 14.1875,
+      "y": 24.0625,
+      "r": 3,
+      "chrome": "a.brand.ink-white{/} <- img",
+      "emu": "none <- header.top.t-wash[ember]",
+      "class": "missed"
+     },
+     {
+      "id": "t6",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "edge",
+      "x": 374.8125,
+      "y": 345.4375,
+      "r": 3,
+      "chrome": "button.light <- button.light",
+      "emu": "none <- img",
+      "class": "missed"
+     },
+     {
+      "id": "t63",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 688,
+      "kind": "edge",
+      "x": 94.6875,
+      "y": 126.5625,
+      "r": 6,
+      "chrome": "a.btn{mailto:hello@earf.world?subject=} <- a.btn{mailto:hello@earf.world?subject=}",
+      "emu": "none <- div.op-main",
+      "class": "missed"
+     },
+     {
+      "id": "t231",
+      "page": "/core/ice",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "edge",
+      "x": 131.4375,
+      "y": 16.625,
+      "r": 3,
+      "chrome": "a.brand.ink-white{/} <- a.brand.ink-white{/}",
+      "emu": "none <- header.top.t-wash[ice]",
+      "class": "missed"
+     },
+     {
+      "id": "t232",
+      "page": "/core/ice",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "edge",
+      "x": 325.1875,
+      "y": 60.875,
+      "r": 3,
+      "chrome": "summary <- summary",
+      "emu": "none <- header.top.t-wash[ice]",
+      "class": "missed"
+     },
+     {
+      "id": "t279",
+      "page": "/core/ice",
+      "vp": "390x664",
+      "sy": 688,
+      "kind": "edge",
+      "x": 14.0625,
+      "y": 27.1875,
+      "r": 3,
+      "chrome": "a[ember]{/core/ember} <- i",
+      "emu": "none <- div.op-main",
+      "class": "missed"
+     },
+     {
+      "id": "t281",
+      "page": "/core/ice",
+      "vp": "390x664",
+      "sy": 688,
+      "kind": "edge",
+      "x": 47.1875,
+      "y": 54.5625,
+      "r": 3,
+      "chrome": "a[ember]{/core/ember} <- span.nm",
+      "emu": "none <- nav.chips",
+      "class": "missed"
+     },
+     {
+      "id": "t350",
+      "page": "/core/ice",
+      "vp": "390x664",
+      "sy": 1992,
+      "kind": "edge",
+      "x": 315.1875,
+      "y": 638.0625,
+      "r": 3,
+      "chrome": "summary <- summary",
+      "emu": "none <- section.specs.t-deep[ice]",
+      "class": "missed"
+     },
+     {
+      "id": "t352",
+      "page": "/core/ice",
+      "vp": "390x664",
+      "sy": 1992,
+      "kind": "edge",
+      "x": 13.5625,
+      "y": 561.1875,
+      "r": 3,
+      "chrome": "summary <- summary",
+      "emu": "none <- section.specs.t-deep[ice]",
+      "class": "missed"
+     },
+     {
+      "id": "t358",
+      "page": "/core/ice",
+      "vp": "390x664",
+      "sy": 1992,
+      "kind": "edge",
+      "x": 364.25,
+      "y": 635.25,
+      "r": 6,
+      "chrome": "summary <- summary",
+      "emu": "none <- section.specs.t-deep[ice]",
+      "class": "missed"
+     },
+     {
+      "id": "t359",
+      "page": "/core/ice",
+      "vp": "390x664",
+      "sy": 1992,
+      "kind": "edge",
+      "x": 12.6875,
+      "y": 610.4375,
+      "r": 6,
+      "chrome": "summary <- summary",
+      "emu": "none <- section.specs.t-deep[ice]",
+      "class": "missed"
+     },
+     {
+      "id": "t360",
+      "page": "/core/ice",
+      "vp": "390x664",
+      "sy": 1992,
+      "kind": "edge",
+      "x": 286.1875,
+      "y": 636.5625,
+      "r": 6,
+      "chrome": "summary <- summary",
+      "emu": "none <- section.specs.t-deep[ice]",
+      "class": "missed"
+     }
+    ],
+    "exactOnly": [
+     {
+      "id": "t46",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "edge",
+      "x": 5.6875,
+      "y": 23,
+      "r": 20,
+      "chrome": "a.brand.ink-white{/} <- img",
+      "emu": "a.brand.ink-white{/} <- a.brand.ink-white{/}",
+      "class": "agree"
+     },
+     {
+      "id": "t48",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 0,
+      "kind": "edge",
+      "x": 130.375,
+      "y": 29.375,
+      "r": 20,
+      "chrome": "a.brand.ink-white{/} <- path",
+      "emu": "a.brand.ink-white{/} <- a.brand.ink-white{/}",
+      "class": "agree"
+     },
+     {
+      "id": "t51",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 688,
+      "kind": "uniform",
+      "x": 302.5,
+      "y": 52.5625,
+      "r": 3,
+      "chrome": "a[poison]{/core/poison} <- span.nm",
+      "emu": "a[poison]{/core/poison} <- a[poison]{/core/poison}",
+      "class": "agree"
+     },
+     {
+      "id": "t53",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 688,
+      "kind": "edge",
+      "x": 197.625,
+      "y": 81.5625,
+      "r": 3,
+      "chrome": "a[fog]{/core/fog} <- i",
+      "emu": "a[fog]{/core/fog} <- a[fog]{/core/fog}",
+      "class": "agree"
+     },
+     {
+      "id": "t54",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 688,
+      "kind": "edge",
+      "x": 191.25,
+      "y": 103.375,
+      "r": 3,
+      "chrome": "a[haze]{/core/haze} <- span.nm",
+      "emu": "a[haze]{/core/haze} <- a[haze]{/core/haze}",
+      "class": "agree"
+     },
+     {
+      "id": "t69",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 688,
+      "kind": "edge",
+      "x": 215.875,
+      "y": 55.4375,
+      "r": 10,
+      "chrome": "a[fog]{/core/fog} <- i",
+      "emu": "a[fog]{/core/fog} <- a[fog]{/core/fog}",
+      "class": "agree"
+     },
+     {
+      "id": "t72",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 688,
+      "kind": "edge",
+      "x": 192.375,
+      "y": 36.6875,
+      "r": 10,
+      "chrome": "a[dust]{/core/dust} <- span.nm",
+      "emu": "a[dust]{/core/dust} <- a[dust]{/core/dust}",
+      "class": "agree"
+     },
+     {
+      "id": "t77",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 688,
+      "kind": "edge",
+      "x": 378,
+      "y": 103.75,
+      "r": 12,
+      "chrome": "a[smoke]{/core/smoke} <- span.nm",
+      "emu": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+      "class": "agree"
+     },
+     {
+      "id": "t78",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 688,
+      "kind": "edge",
+      "x": 30.875,
+      "y": 112.5,
+      "r": 12,
+      "chrome": "a[ice]{/core/ice} <- span.nm",
+      "emu": "a[ice]{/core/ice} <- a[ice]{/core/ice}",
+      "class": "agree"
+     },
+     {
+      "id": "t94",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 688,
+      "kind": "edge",
+      "x": 19.25,
+      "y": 44.75,
+      "r": 20,
+      "chrome": "a[ember]{/core/ember} <- span.nm",
+      "emu": "a[ember]{/core/ember} <- a[ember]{/core/ember}",
+      "class": "agree"
+     },
+     {
+      "id": "t220",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 158,
+      "kind": "gapTap-1",
+      "x": 329.25,
+      "y": 651.25,
+      "r": 16,
+      "chrome": "a[smoke]{/core/smoke} <- span.nm",
+      "emu": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+      "class": "agree"
+     },
+     {
+      "id": "t223",
+      "page": "/core/ember",
+      "vp": "390x664",
+      "sy": 158,
+      "kind": "gapTap-1",
+      "x": 329.25,
+      "y": 651.25,
+      "r": 20,
+      "chrome": "a[smoke]{/core/smoke} <- span.nm",
+      "emu": "a[smoke]{/core/smoke} <- a[smoke]{/core/smoke}",
+      "class": "agree"
+     }
+    ]
+   }
+  }
+ },
+ "edgeFractionOfSampled": 0.3642
+}

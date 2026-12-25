@@ -1,0 +1,7 @@
+{
+ "d-core": { "dev": "d", "piece": "core", "from": "ice", "to": "fog", "S": 300 },
+ "d-hemi": { "dev": "d", "piece": "hemisphere", "from": "haze", "to": "fog", "S": 300 },
+ "p-core": { "dev": "p", "piece": "core", "from": "ice", "to": "fog", "S": 700 },
+ "p-mant": { "dev": "p", "piece": "mantle", "from": "acid", "to": "fog", "S": 686 },
+ "p-trop": { "dev": "p", "piece": "tropos", "from": "haze", "to": "poison", "S": 644 }
+}

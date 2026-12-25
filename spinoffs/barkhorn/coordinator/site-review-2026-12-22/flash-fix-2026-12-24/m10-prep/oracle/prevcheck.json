@@ -1,0 +1,1095 @@
+{
+ "summary": {
+  "n": 60,
+  "same": 60,
+  "diff": []
+ },
+ "rows": [
+  {
+   "id": "t346",
+   "page": "/core/ice",
+   "vp": "390x664",
+   "sy": 1992,
+   "x": 223.875,
+   "y": 614.375,
+   "r": 3,
+   "recorded": "summary",
+   "kind": "all-specs",
+   "expected": "toggle all-specs",
+   "unprevented": "toggle all-specs",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t5",
+   "page": "/core/ember",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 14.1875,
+   "y": 24.0625,
+   "r": 3,
+   "recorded": "a.brand.ink-white{/}",
+   "kind": "brand",
+   "expected": "nav /",
+   "unprevented": "nav /",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t51",
+   "page": "/core/ember",
+   "vp": "390x664",
+   "sy": 688,
+   "x": 302.5,
+   "y": 52.5625,
+   "r": 3,
+   "recorded": "a[poison]{/core/poison}",
+   "kind": "chip",
+   "expected": "nav /core/poison",
+   "unprevented": "nav /core/poison",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/core/poison",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2199",
+   "page": "/core/ice",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 124.6875,
+   "y": 682.3125,
+   "r": 3,
+   "recorded": "a{/core/dust}",
+   "kind": "lamp-name",
+   "expected": "nav /core/dust",
+   "unprevented": "nav /core/dust",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/core/dust",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t6",
+   "page": "/core/ember",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 374.8125,
+   "y": 345.4375,
+   "r": 3,
+   "recorded": "button.light",
+   "kind": "light",
+   "expected": "toggle light",
+   "unprevented": "toggle light",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t8",
+   "page": "/core/ember",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 296.9375,
+   "y": 9.4375,
+   "r": 3,
+   "recorded": "summary",
+   "kind": "menu",
+   "expected": "toggle menu",
+   "unprevented": "toggle menu",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t1",
+   "page": "/core/ember",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 183.75,
+   "y": 504.5,
+   "r": 3,
+   "recorded": "none",
+   "kind": "none",
+   "expected": "none",
+   "unprevented": "none",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t49",
+   "page": "/core/ember",
+   "vp": "390x664",
+   "sy": 688,
+   "x": 25.625,
+   "y": 148.1875,
+   "r": 3,
+   "recorded": "a.btn{mailto:hello@earf.world?subject=}",
+   "kind": "order",
+   "expected": "nav mailto:hello@earf.world?subject=",
+   "unprevented": "nav mailto:hello@earf.world?subject=Core%20in%20Ember&body=Core%20in%20Ember%0D%0AQuantity%3A%20%0D%0ACountry%3A%20%0D%0A",
+   "navs": [
+    {
+     "how": "request",
+     "url": "mailto:hello@earf.world?subject=Core%20in%20Ember&body=Core%20in%20Ember%0D%0AQuantity%3A%20%0D%0ACountry%3A%20%0D%0A",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t374",
+   "page": "/core/ice",
+   "vp": "390x664",
+   "sy": 1992,
+   "x": 10.125,
+   "y": 617.3125,
+   "r": 12,
+   "recorded": "summary",
+   "kind": "all-specs",
+   "expected": "toggle all-specs",
+   "unprevented": "toggle all-specs",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t263",
+   "page": "/core/ice",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 6.5,
+   "y": 15.75,
+   "r": 16,
+   "recorded": "a.brand.ink-white{/}",
+   "kind": "brand",
+   "expected": "nav /",
+   "unprevented": "nav /",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t755",
+   "page": "/hemisphere/ice",
+   "vp": "390x664",
+   "sy": 695,
+   "x": 143.5,
+   "y": 48.375,
+   "r": 3,
+   "recorded": "a[dust]{/hemisphere/dust}",
+   "kind": "chip",
+   "expected": "nav /hemisphere/dust",
+   "unprevented": "nav /hemisphere/dust",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/hemisphere/dust",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2201",
+   "page": "/core/ice",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 108.1875,
+   "y": 706.9375,
+   "r": 3,
+   "recorded": "a{/core/dust}",
+   "kind": "lamp-name",
+   "expected": "nav /core/dust",
+   "unprevented": "nav /core/dust",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/core/dust",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t198",
+   "page": "/core/ember",
+   "vp": "390x664",
+   "sy": 158,
+   "x": 240,
+   "y": 167,
+   "r": 20,
+   "recorded": "button.light",
+   "kind": "light",
+   "expected": "toggle light",
+   "unprevented": "toggle light",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t233",
+   "page": "/core/ice",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 372.875,
+   "y": 46.6875,
+   "r": 3,
+   "recorded": "summary",
+   "kind": "menu",
+   "expected": "toggle menu",
+   "unprevented": "toggle menu",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t409",
+   "page": "/core/ice",
+   "vp": "390x664",
+   "sy": 158,
+   "x": 290,
+   "y": 167,
+   "r": 6,
+   "recorded": "none",
+   "kind": "none",
+   "expected": "none",
+   "unprevented": "none",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t548",
+   "page": "/hemisphere/ember",
+   "vp": "390x664",
+   "sy": 695,
+   "x": 116.125,
+   "y": 176.6875,
+   "r": 12,
+   "recorded": "a.btn{mailto:hello@earf.world?subject=}",
+   "kind": "order",
+   "expected": "nav mailto:hello@earf.world?subject=",
+   "unprevented": "nav mailto:hello@earf.world?subject=Hemisphere%20in%20Ember&body=Hemisphere%20in%20Ember%0D%0AQuantity%3A%20%0D%0ACountry%3A%20%0D%0A",
+   "navs": [
+    {
+     "how": "request",
+     "url": "mailto:hello@earf.world?subject=Hemisphere%20in%20Ember&body=Hemisphere%20in%20Ember%0D%0AQuantity%3A%20%0D%0ACountry%3A%20%0D%0A",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t390",
+   "page": "/core/ice",
+   "vp": "390x664",
+   "sy": 1992,
+   "x": 16.625,
+   "y": 578.4375,
+   "r": 20,
+   "recorded": "summary",
+   "kind": "all-specs",
+   "expected": "toggle all-specs",
+   "unprevented": "toggle all-specs",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t522",
+   "page": "/hemisphere/ember",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 132.1875,
+   "y": 17.1875,
+   "r": 20,
+   "recorded": "a.brand.ink-white{/}",
+   "kind": "brand",
+   "expected": "nav /",
+   "unprevented": "nav /",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t1168",
+   "page": "/tropos/ice",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 101.25,
+   "y": 655.5625,
+   "r": 10,
+   "recorded": "a[ember]{/tropos/ember}",
+   "kind": "chip",
+   "expected": "nav /tropos/ember",
+   "unprevented": "nav /tropos/ember",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/tropos/ember",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2209",
+   "page": "/core/ice",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 84.3125,
+   "y": 746.3125,
+   "r": 6,
+   "recorded": "a{/core/ember}",
+   "kind": "lamp-name",
+   "expected": "nav /core/ember",
+   "unprevented": "nav /core/ember",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/core/ember",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t254",
+   "page": "/core/ice",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 377.375,
+   "y": 341.5,
+   "r": 12,
+   "recorded": "button.light",
+   "kind": "light",
+   "expected": "toggle light",
+   "unprevented": "toggle light",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t488",
+   "page": "/hemisphere/ember",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 326.4375,
+   "y": 57.75,
+   "r": 6,
+   "recorded": "summary",
+   "kind": "menu",
+   "expected": "toggle menu",
+   "unprevented": "toggle menu",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t808",
+   "page": "/hemisphere/ice",
+   "vp": "390x664",
+   "sy": 996,
+   "x": 188.6875,
+   "y": 232.1875,
+   "r": 12,
+   "recorded": "none",
+   "kind": "none",
+   "expected": "none",
+   "unprevented": "none",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t1140",
+   "page": "/tropos/ember",
+   "vp": "390x664",
+   "sy": 158,
+   "x": 329.25,
+   "y": 617,
+   "r": 12,
+   "recorded": "a.btn{mailto:hello@earf.world?subject=}",
+   "kind": "order",
+   "expected": "nav mailto:hello@earf.world?subject=",
+   "unprevented": "nav mailto:hello@earf.world?subject=Tropos%20in%20Ember&body=Tropos%20in%20Ember%0D%0APairs%3A%20%0D%0ACountry%3A%20%0D%0A",
+   "navs": [
+    {
+     "how": "request",
+     "url": "mailto:hello@earf.world?subject=Tropos%20in%20Ember&body=Tropos%20in%20Ember%0D%0APairs%3A%20%0D%0ACountry%3A%20%0D%0A",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t1957",
+   "page": "/core/ember",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 274.5625,
+   "y": 357.375,
+   "r": 12,
+   "recorded": "summary",
+   "kind": "all-specs",
+   "expected": "toggle all-specs",
+   "unprevented": "toggle all-specs",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t944",
+   "page": "/tropos/ember",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 70.1875,
+   "y": 2.6875,
+   "r": 10,
+   "recorded": "a.brand.ink-white{/}",
+   "kind": "brand",
+   "expected": "nav /",
+   "unprevented": "nav /",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t1669",
+   "page": "/mantle/ice",
+   "vp": "390x664",
+   "sy": 695,
+   "x": 17,
+   "y": 19.875,
+   "r": 12,
+   "recorded": "a[ember]{/mantle/ember}",
+   "kind": "chip",
+   "expected": "nav /mantle/ember",
+   "unprevented": "nav /mantle/ember",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/mantle/ember",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2210",
+   "page": "/core/ice",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 98.0625,
+   "y": 703.8125,
+   "r": 6,
+   "recorded": "a{/core/dust}",
+   "kind": "lamp-name",
+   "expected": "nav /core/dust",
+   "unprevented": "nav /core/dust",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/core/dust",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t456",
+   "page": "/core/ice",
+   "vp": "390x664",
+   "sy": 158,
+   "x": 302,
+   "y": 176.5,
+   "r": 20,
+   "recorded": "button.light",
+   "kind": "light",
+   "expected": "toggle light",
+   "unprevented": "toggle light",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t514",
+   "page": "/hemisphere/ember",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 381.25,
+   "y": 31.625,
+   "r": 16,
+   "recorded": "summary",
+   "kind": "menu",
+   "expected": "toggle menu",
+   "unprevented": "toggle menu",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t1185",
+   "page": "/tropos/ice",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 336.25,
+   "y": 632.6875,
+   "r": 16,
+   "recorded": "none",
+   "kind": "none",
+   "expected": "none",
+   "unprevented": "none",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t1439",
+   "page": "/mantle/ember",
+   "vp": "390x664",
+   "sy": 695,
+   "x": 233.25,
+   "y": 192.25,
+   "r": 10,
+   "recorded": "a.btn{mailto:hello@earf.world?subject=}",
+   "kind": "order",
+   "expected": "nav mailto:hello@earf.world?subject=",
+   "unprevented": "nav mailto:hello@earf.world?subject=Mantle%20in%20Ember&body=Mantle%20in%20Ember%0D%0AQuantity%3A%20%0D%0ACountry%3A%20%0D%0A",
+   "navs": [
+    {
+     "how": "request",
+     "url": "mailto:hello@earf.world?subject=Mantle%20in%20Ember&body=Mantle%20in%20Ember%0D%0AQuantity%3A%20%0D%0ACountry%3A%20%0D%0A",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t1979",
+   "page": "/core/ember",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 139.375,
+   "y": 363.4375,
+   "r": 20,
+   "recorded": "summary",
+   "kind": "all-specs",
+   "expected": "toggle all-specs",
+   "unprevented": "toggle all-specs",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t1375",
+   "page": "/mantle/ember",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 131,
+   "y": 30.625,
+   "r": 3,
+   "recorded": "a.brand.ink-white{/}",
+   "kind": "brand",
+   "expected": "nav /",
+   "unprevented": "nav /",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2117",
+   "page": "/core/ice",
+   "vp": "390x844",
+   "sy": 0,
+   "x": 114.875,
+   "y": 748.9375,
+   "r": 20,
+   "recorded": "a[haze]{/core/haze}",
+   "kind": "chip",
+   "expected": "nav /core/haze",
+   "unprevented": "nav /core/haze",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/core/haze",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2212",
+   "page": "/core/ice",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 305.625,
+   "y": 732.25,
+   "r": 6,
+   "recorded": "a{/core/poison}",
+   "kind": "lamp-name",
+   "expected": "nav /core/poison",
+   "unprevented": "nav /core/poison",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/core/poison",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t720",
+   "page": "/hemisphere/ice",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 332.5,
+   "y": 77.375,
+   "r": 10,
+   "recorded": "button.light",
+   "kind": "light",
+   "expected": "toggle light",
+   "unprevented": "toggle light",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t729",
+   "page": "/hemisphere/ice",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 292.875,
+   "y": 35.6875,
+   "r": 12,
+   "recorded": "summary",
+   "kind": "menu",
+   "expected": "toggle menu",
+   "unprevented": "toggle menu",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t1563",
+   "page": "/mantle/ember",
+   "vp": "390x664",
+   "sy": 158,
+   "x": 240,
+   "y": 117,
+   "r": 20,
+   "recorded": "none",
+   "kind": "none",
+   "expected": "none",
+   "unprevented": "none",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t2076",
+   "page": "/core/ember",
+   "vp": "390x844",
+   "sy": 158,
+   "x": 329.25,
+   "y": 653.25,
+   "r": 20,
+   "recorded": "a.btn{mailto:hello@earf.world?subject=}",
+   "kind": "order",
+   "expected": "nav mailto:hello@earf.world?subject=",
+   "unprevented": "nav mailto:hello@earf.world?subject=Core%20in%20Ember&body=Core%20in%20Ember%0D%0AQuantity%3A%20%0D%0ACountry%3A%20%0D%0A",
+   "navs": [
+    {
+     "how": "request",
+     "url": "mailto:hello@earf.world?subject=Core%20in%20Ember&body=Core%20in%20Ember%0D%0AQuantity%3A%20%0D%0ACountry%3A%20%0D%0A",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2708",
+   "page": "/hemisphere/ice",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 187.1875,
+   "y": 684.875,
+   "r": 3,
+   "recorded": "summary",
+   "kind": "all-specs",
+   "expected": "toggle all-specs",
+   "unprevented": "toggle all-specs",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t1407",
+   "page": "/mantle/ember",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 6.875,
+   "y": 37.25,
+   "r": 16,
+   "recorded": "a.brand.ink-white{/}",
+   "kind": "brand",
+   "expected": "nav /",
+   "unprevented": "nav /",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2578",
+   "page": "/hemisphere/ember",
+   "vp": "390x844",
+   "sy": 158,
+   "x": 329.25,
+   "y": 657.625,
+   "r": 20,
+   "recorded": "a[smoke]{/hemisphere/smoke}",
+   "kind": "chip",
+   "expected": "nav /hemisphere/smoke",
+   "unprevented": "nav /hemisphere/smoke",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/hemisphere/smoke",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2217",
+   "page": "/core/ice",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 194,
+   "y": 730,
+   "r": 10,
+   "recorded": "a{/core/dust}",
+   "kind": "lamp-name",
+   "expected": "nav /core/dust",
+   "unprevented": "nav /core/dust",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/core/dust",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2052",
+   "page": "/core/ember",
+   "vp": "390x844",
+   "sy": 0,
+   "x": 290,
+   "y": 325,
+   "r": 20,
+   "recorded": "button.light",
+   "kind": "light",
+   "expected": "toggle light",
+   "unprevented": "toggle light",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t947",
+   "page": "/tropos/ember",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 372.25,
+   "y": 17.5625,
+   "r": 10,
+   "recorded": "summary",
+   "kind": "menu",
+   "expected": "toggle menu",
+   "unprevented": "toggle menu",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t1975",
+   "page": "/core/ember",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 323.5625,
+   "y": 197.5,
+   "r": 20,
+   "recorded": "none",
+   "kind": "none",
+   "expected": "none",
+   "unprevented": "none",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t2396",
+   "page": "/hemisphere/ember",
+   "vp": "390x844",
+   "sy": 695,
+   "x": 12.3125,
+   "y": 167.375,
+   "r": 3,
+   "recorded": "a.btn{mailto:hello@earf.world?subject=}",
+   "kind": "order",
+   "expected": "nav mailto:hello@earf.world?subject=",
+   "unprevented": "nav mailto:hello@earf.world?subject=Hemisphere%20in%20Ember&body=Hemisphere%20in%20Ember%0D%0AQuantity%3A%20%0D%0ACountry%3A%20%0D%0A",
+   "navs": [
+    {
+     "how": "request",
+     "url": "mailto:hello@earf.world?subject=Hemisphere%20in%20Ember&body=Hemisphere%20in%20Ember%0D%0AQuantity%3A%20%0D%0ACountry%3A%20%0D%0A",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2740",
+   "page": "/hemisphere/ice",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 65.125,
+   "y": 671.8125,
+   "r": 16,
+   "recorded": "summary",
+   "kind": "all-specs",
+   "expected": "toggle all-specs",
+   "unprevented": "toggle all-specs",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t1630",
+   "page": "/mantle/ice",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 44.5625,
+   "y": 4.5,
+   "r": 16,
+   "recorded": "a.brand.ink-white{/}",
+   "kind": "brand",
+   "expected": "nav /",
+   "unprevented": "nav /",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2932",
+   "page": "/tropos/ember",
+   "vp": "390x844",
+   "sy": 652,
+   "x": 204.3125,
+   "y": 91.6875,
+   "r": 16,
+   "recorded": "a[fog]{/tropos/fog}",
+   "kind": "chip",
+   "expected": "nav /tropos/fog",
+   "unprevented": "nav /tropos/fog",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/tropos/fog",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2218",
+   "page": "/core/ice",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 18,
+   "y": 693.6875,
+   "r": 10,
+   "recorded": "a{/core/ember}",
+   "kind": "lamp-name",
+   "expected": "nav /core/ember",
+   "unprevented": "nav /core/ember",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/core/ember",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2316",
+   "page": "/core/ice",
+   "vp": "390x844",
+   "sy": 0,
+   "x": 290,
+   "y": 325,
+   "r": 20,
+   "recorded": "button.light",
+   "kind": "light",
+   "expected": "toggle light",
+   "unprevented": "toggle light",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t1373",
+   "page": "/mantle/ember",
+   "vp": "390x664",
+   "sy": 0,
+   "x": 286.0625,
+   "y": 21.0625,
+   "r": 3,
+   "recorded": "summary",
+   "kind": "menu",
+   "expected": "toggle menu",
+   "unprevented": "toggle menu",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t2418",
+   "page": "/hemisphere/ember",
+   "vp": "390x844",
+   "sy": 695,
+   "x": 5.1875,
+   "y": 83.375,
+   "r": 12,
+   "recorded": "none",
+   "kind": "none",
+   "expected": "none",
+   "unprevented": "none",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t2647",
+   "page": "/hemisphere/ice",
+   "vp": "390x844",
+   "sy": 695,
+   "x": 59.4375,
+   "y": 127.125,
+   "r": 10,
+   "recorded": "a.btn{mailto:hello@earf.world?subject=}",
+   "kind": "order",
+   "expected": "nav mailto:hello@earf.world?subject=",
+   "unprevented": "nav mailto:hello@earf.world?subject=Hemisphere%20in%20Ice&body=Hemisphere%20in%20Ice%0D%0AQuantity%3A%20%0D%0ACountry%3A%20%0D%0A",
+   "navs": [
+    {
+     "how": "request",
+     "url": "mailto:hello@earf.world?subject=Hemisphere%20in%20Ice&body=Hemisphere%20in%20Ice%0D%0AQuantity%3A%20%0D%0ACountry%3A%20%0D%0A",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t3697",
+   "page": "/mantle/ice",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 110.4375,
+   "y": 824.8125,
+   "r": 10,
+   "recorded": "summary",
+   "kind": "all-specs",
+   "expected": "toggle all-specs",
+   "unprevented": "toggle all-specs",
+   "navs": [],
+   "match": true
+  },
+  {
+   "id": "t2386",
+   "page": "/hemisphere/ember",
+   "vp": "390x844",
+   "sy": 0,
+   "x": 129.625,
+   "y": 28.6875,
+   "r": 20,
+   "recorded": "a.brand.ink-white{/}",
+   "kind": "brand",
+   "expected": "nav /",
+   "unprevented": "nav /",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t3366",
+   "page": "/mantle/ember",
+   "vp": "390x844",
+   "sy": 0,
+   "x": 197.4375,
+   "y": 792.75,
+   "r": 20,
+   "recorded": "a[fog]{/mantle/fog}",
+   "kind": "chip",
+   "expected": "nav /mantle/fog",
+   "unprevented": "nav /mantle/fog",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/mantle/fog",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  },
+  {
+   "id": "t2220",
+   "page": "/core/ice",
+   "vp": "390x844",
+   "sy": 2532,
+   "x": 357.1875,
+   "y": 748.1875,
+   "r": 10,
+   "recorded": "a{/core/poison}",
+   "kind": "lamp-name",
+   "expected": "nav /core/poison",
+   "unprevented": "nav /core/poison",
+   "navs": [
+    {
+     "how": "request",
+     "url": "http://127.0.0.1:8962/core/poison",
+     "reason": "anchorClick"
+    }
+   ],
+   "match": true
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+[
+ {
+  "test": "reach",
+  "listener": "none",
+  "r": 3,
+  "lastHit": 12.4921875,
+  "firstMiss": 12.50390625
+ },
+ {
+  "test": "reach",
+  "listener": "none",
+  "r": 6,
+  "lastHit": 12.4921875,
+  "firstMiss": 12.50390625
+ },
+ {
+  "test": "reach",
+  "listener": "none",
+  "r": 12,
+  "lastHit": 12.4921875,
+  "firstMiss": 12.50390625
+ },
+ {
+  "test": "gap r12",
+  "listener": "none",
+  "page": "/hemisphere/ice",
+  "click": "smoke"
+ },
+ {
+  "test": "gap r12",
+  "listener": "none",
+  "page": "/core/ice",
+  "click": "NO CLICK"
+ },
+ {
+  "test": "reach",
+  "listener": "pointerdown",
+  "r": 3,
+  "lastHit": 9.99609375,
+  "firstMiss": 10.0078125
+ },
+ {
+  "test": "reach",
+  "listener": "pointerdown",
+  "r": 6,
+  "lastHit": 9.99609375,
+  "firstMiss": 10.0078125
+ },
+ {
+  "test": "reach",
+  "listener": "pointerdown",
+  "r": 12,
+  "lastHit": 11.98828125,
+  "firstMiss": 12
+ },
+ {
+  "test": "gap r12",
+  "listener": "pointerdown",
+  "page": "/hemisphere/ice",
+  "click": "NO CLICK"
+ },
+ {
+  "test": "gap r12",
+  "listener": "pointerdown",
+  "page": "/core/ice",
+  "click": "smoke"
+ },
+ {
+  "test": "reach",
+  "listener": "touchstart-passive",
+  "r": 3,
+  "lastHit": 9.99609375,
+  "firstMiss": 10.0078125
+ },
+ {
+  "test": "reach",
+  "listener": "touchstart-passive",
+  "r": 6,
+  "lastHit": 9.99609375,
+  "firstMiss": 10.0078125
+ },
+ {
+  "test": "reach",
+  "listener": "touchstart-passive",
+  "r": 12,
+  "lastHit": 11.98828125,
+  "firstMiss": 12
+ },
+ {
+  "test": "gap r12",
+  "listener": "touchstart-passive",
+  "page": "/hemisphere/ice",
+  "click": "NO CLICK"
+ },
+ {
+  "test": "gap r12",
+  "listener": "touchstart-passive",
+  "page": "/core/ice",
+  "click": "smoke"
+ },
+ {
+  "test": "reach",
+  "listener": "none",
+  "r": 3,
+  "lastHit": 12.4921875,
+  "firstMiss": 12.50390625
+ },
+ {
+  "test": "reach",
+  "listener": "none",
+  "r": 6,
+  "lastHit": 12.4921875,
+  "firstMiss": 12.50390625
+ },
+ {
+  "test": "reach",
+  "listener": "none",
+  "r": 12,
+  "lastHit": 12.4921875,
+  "firstMiss": 12.50390625
+ },
+ {
+  "test": "gap r12",
+  "listener": "none",
+  "page": "/hemisphere/ice",
+  "click": "smoke"
+ },
+ {
+  "test": "gap r12",
+  "listener": "none",
+  "page": "/core/ice",
+  "click": "NO CLICK"
+ },
+ {
+  "test": "reach",
+  "listener": "pointerdown",
+  "r": 3,
+  "lastHit": 9.99609375,
+  "firstMiss": 10.0078125
+ },
+ {
+  "test": "reach",
+  "listener": "pointerdown",
+  "r": 6,
+  "lastHit": 9.99609375,
+  "firstMiss": 10.0078125
+ },
+ {
+  "test": "reach",
+  "listener": "pointerdown",
+  "r": 12,
+  "lastHit": 11.98828125,
+  "firstMiss": 12
+ },
+ {
+  "test": "gap r12",
+  "listener": "pointerdown",
+  "page": "/hemisphere/ice",
+  "click": "NO CLICK"
+ },
+ {
+  "test": "gap r12",
+  "listener": "pointerdown",
+  "page": "/core/ice",
+  "click": "smoke"
+ }
+]

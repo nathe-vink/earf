@@ -1,0 +1,26 @@
+{
+ "about": "m10-oracle step 1: how CDP Input.dispatchTouchEvent maps to what the page sees and to the rect Chromium adjusts with. Chromium 158.0.8127.36 (channel chromium, gate launch real.js: back/forward cache on, paint holding on), headless, --force-device-scale-factor=2, context 390x664, deviceScaleFactor 2, isMobile, hasTouch, earf-opened init. Page: calib/site/index.html served on 8963 (a #bg div and one 6x6 button #t at x 200-206, y 300-306). Logs: logs/calib1.log (calib1.js), logs/calib2.log (calib2.js), logs/calib3.log (calib3.js).",
+ "pointerdown": {
+  "width_height": "exactly 2 x radiusX and 2 x radiusY in CSS px (radius 0.5..30, also 2.3 -> 4.6 and 7.7 -> 15.4; 4/14 -> 8 x 28). 5016 of 5016 oracle taps: width = height = 2r.",
+  "clientX_clientY": "the CDP x, y as float32 (100.3 -> 100.30000305175781), NOT adjusted: Chromium retargets the pointerdown (its target is the adjusted node, e.g. #t for a tap 5 px left of it) but keeps the raw coordinates. 5016 of 5016 oracle taps: raw float32.",
+  "target": "the adjusted target (calib3: #t for taps 2-12 px off it); 4981 of 5016 oracle taps had pointerdown target == click target; the 35 others had no click (see oracle notes) and pointerdown target html."
+ },
+ "adjust_rect": {
+  "rule": "per axis, width = clamp(2 x radiusX, 20, 32) CSS px and height = clamp(2 x radiusY, 20, 32) CSS px (Blink: clamp 20..32 DIP x device ratio 2 = 40..64 device px; the InspectorDeviceScaleFactorOverride branch does not apply here). Not a square of the larger radius: radii 4/14 reach 10 px sideways and 14 px up.",
+  "measured_half_size_css_px": {"r<=10 (0.5,1,2,3,4,4.5,5,5.5,6,7,8,9,10)": "reach < 10.0 (hit at 9.984, miss at 10.031)", "10.5": 10.5, "11": 11, "12": 12, "13": 13, "14": 14, "15": 15, "15.5": 15.5, "r>=16 (16,17,18,20,24,30)": "reach < 16.0", "rx4 ry14": "left 10, up 14", "rx14 ry4": "left 14, up 10", "rx6 ry12": "left 10, up 12", "rx12 ry6": "left 12, up 10"},
+  "position": "centred on the touch point rounded to 1/64 device px (LayoutUnit); the rect's edges are not rounded before the hit test: a control is reached when the rect's edge passes its edge (strictly), measured at 1/64-px resolution.",
+  "list_hit_test": "rect-based list hit test of that LayoutUnit rect; candidates are scored on enclosing integer device-px rects (touch_rect = enclosing rect of the hit rect)."
+ },
+ "hotspot": {
+  "rule": "the rect centre rounded half up to whole device px = 0.5 CSS px (LayoutUnit::Round).",
+  "evidence": "with a document click listener (everything responds, so every tap is snapped): tap 100.3,100.7 -> click 100.5,100.5 (clientX 100 floored, offsetX 101 rounded); tap 203.25,303.75 -> 203.5,304; tap 203.2,303.4 -> 203,303.5. Without any responder in reach there is no adjustment and the click keeps the raw point (tap 100.3 -> offsetX 100)."
+ },
+ "click_point": {
+  "rule": "SnapTo: the hotspot when the winner's enclosing rect contains it, else the centre (integer division) of the winner's enclosing rect intersected with touch_rect; then a plain point hit test there gives the click target.",
+  "evidence": "tap 195.3,303.2 r10 -> click at 202.5,303 on #t (intersection x 400..411 device px -> 405); 194.1,297.7 r10 -> 202,303; 207.6,309.9 r12 -> 203,303; 190.6,290.6 r16 -> 203,303.",
+  "frame_limit": "the point hit test answers only inside the viewport: when the adjustment moves the point below the fold (a control just under the bottom edge wins), the tap gets pointerdown on html and no click (oracle: 29 taps at the bottom edge, while 3 at 360x740 whose adjusted point stayed in the viewport's last device-pixel row (y 739.5) DO click, on a chip starting just above the bottom edge)."
+ },
+ "mouse_event_coordinates": "MouseEvent clientX/clientY are floored integers, offsetX/offsetY rounded; PointerEvent coordinates are fractional.",
+ "double_tap": "no delay and no double-tap gesture: back-to-back taps 120-400 ms apart each gave one click (mobile viewport width=device-width).",
+ "recording": "see prevcheck.json: replaying a sample with no listener of ours at all (effects only: requested navigations incl. mailto and same-URL loads via CDP Page.frameRequestedNavigation, same-document jumps, details toggles, LIGHT aria-pressed) against the recorded control."
+}
