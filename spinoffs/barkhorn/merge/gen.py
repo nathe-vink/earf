@@ -624,6 +624,10 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
         # holding the old page at about 4 s and shows the root colour); following the current chip again (a same-address
         # 'replace', never a reload) keeps the place, and a keyboard one keeps the focus on the chip
         # (K1f) the deadline's test is 'not yet revealed' (any cause of a held first paint), not 'target not parsed'
+        # (K1g, the coordinator's 07:18 note) the old page records only whether it stood at its top (z); colours differ in
+        # length, so a heading picked from the old layout could lie inside the new window. Away from the top the arrival
+        # holds its first paint for the whole parse (an expect link whose target never exists, released at the end of
+        # 'loading' or by the 3 s deadline); at the top it inserts no link and keeps nothing, as M7C
         # (K1b) a pinch releases the hold only when visualViewport.scale changes; a viewport resize without one (the
         # first frame on a slow cold load, a phone's URL bar) no longer drops it before the title font arrives
         cv += '\n<script>' + HEAD_JS + '</script>'

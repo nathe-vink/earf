@@ -1,0 +1,211 @@
+K1g: keep-place without the fade, the tall-window fix (the coordinator's 07:18 note)
+
+1. CHANGE (keep-head.js, prettier --print-width 100, K1f -> K1g)
+
+--- keep-head.js@K1f
++++ keep-head.js@K1g
+@@ -39,15 +39,14 @@
+         ty = N && N.navigationType,
+         r0 = rec();
+       if (!(ty === "push" || ty === "replace") || !fresh(r0, new URL(N.from.url).pathname)) return;
+-      if (r0.x && r0.x !== "about-h" && /^[a-z]+-h$/.test(r0.x)) {
++      if (!r0.z) {
+         var lk = document.createElement("link");
+         lk.rel = "expect";
+-        lk.href = "#" + r0.x;
++        lk.href = "#earf-parsed";
+         lk.setAttribute("blocking", "render");
+         document.head.appendChild(lk);
+         var nv = performance.getEntriesByType("navigation")[0],
+           t0 = nv && nv.responseStart > 0 ? nv.responseStart : performance.now(),
+-          x0 = r0.x,
+           dl = setTimeout(
+             function () {
+               if (!rv && document.readyState === "loading" && lk.parentNode) {
+@@ -135,19 +134,11 @@
+       drop();
+       return;
+     }
+-    var X = "contact-h",
+-      H2 = ["about-h", "specs-h", "colors-h", "family-h", "contact-h"],
+-      i,
+-      h;
+-    for (i = 0; i < H2.length; i++) {
+-      h = document.getElementById(H2[i]);
+-      if (h && h.getBoundingClientRect().top >= innerHeight) {
+-        X = H2[i];
+-        break;
+-      }
+-    }
+     try {
+-      ss().setItem(K, JSON.stringify({ f: P, p: to, t: Date.now(), c: b.top, x: X, k: !!k.k }));
++      ss().setItem(
++        K,
++        JSON.stringify({ f: P, p: to, t: Date.now(), c: b.top, z: scrollY < 1 ? 1 : 0, k: !!k.k }),
++      );
+     } catch (x) {
+       drop();
+     }
+@@ -256,7 +247,7 @@
+     var ok = !tr && same(f, P),
+       arr = ok && ty !== "reload" && fresh(r, f);
+     if (arr) {
+-      keep(r.c);
++      if (!r.z) keep(r.c);
+       if (r.k) {
+         var ch = document.querySelector("nav.chips a[aria-current]");
+         if (ch)
+
+In words:
+- pageswap records z (1 when the old page stood at scrollY < 1) and no longer picks a heading (x and the list are gone).
+- On a fresh chip arrival with z 0, the head inserts <link rel=expect href="#earf-parsed" blocking=render>. No element
+  has that id (0 of 86 pages), so the first paint waits for the whole parse. The readystatechange removal and the K1f
+  3 s deadline (unchanged) release it.
+- With z 1 no link is inserted and pagereveal skips keep(); the keyboard focus on the current chip still applies when k.
+  A same-address re-activation ('replace') goes through the same code.
+- gen.py: a K1g comment only; the built pages differ from K1f only in the head script.
+
+2. RESULTS (real.js flags: paint holding on, no pre-commit input. Frame checks headed on Xvfb, OS-level input through
+   xdotool, ffmpeg x11grab at 60 fps; phone frame checks with hasTouch. A dark frame is a viewport with colour spread
+   under 3. A half-built frame is one after the reveal with no footer yet and the last element's bottom above the
+   window's bottom.)
+
+a) Tall windows, Ember to another colour (k1g-x11.cjs; stand 'near' = chips 3% of the window below the top, 'f0.1' =
+   10%; inspec = 4.5 s stall inside #specs-h, afterspec = 4.5 s stall right after </h2>, slow = 150 ms / 1.6 Mbps):
+   K1g, 50 runs: dark frames 0 in 50/50, half-built frames 0 in 50/50.
+     slow line (30 runs): place kept in 30/30, reveal 169-187 ms after commit.
+     4.5 s stalls (20 runs): the deadline fires, the page reveals at its top in 20/20 at 3000-3006 ms (as M7C, no
+     dark frame; Chromium's own release is at about 4.08 s).
+     1280x1700:hemisphere:ember:dust  near  inspec     top@3001 dark 0/429 hb 0
+     1280x1700:hemisphere:ember:dust  near  afterspec  top@3000 dark 0/431 hb 0
+     1280x1700:hemisphere:ember:dust  near  slow       kept@172 dark 0/338 hb 0 | kept@178 dark 0/344 hb 0 | kept@176 dark 0/340 hb 0
+     1280x1700:hemisphere:ember:dust  f0.1  inspec     top@3005 dark 0/428 hb 0
+     1280x1700:hemisphere:ember:dust  f0.1  afterspec  top@3000 dark 0/434 hb 0
+     1280x1700:hemisphere:ember:dust  f0.1  slow       kept@182 dark 0/339 hb 0 | kept@170 dark 0/343 hb 0 | kept@174 dark 0/343 hb 0
+     1280x1300:hemisphere:ember:dust  near  inspec     top@3001 dark 0/432 hb 0
+     1280x1300:hemisphere:ember:dust  near  afterspec  top@3006 dark 0/431 hb 0
+     1280x1300:hemisphere:ember:dust  near  slow       kept@171 dark 0/341 hb 0 | kept@187 dark 0/338 hb 0 | kept@176 dark 0/344 hb 0
+     1280x1300:hemisphere:ember:dust  f0.1  inspec     top@3003 dark 0/434 hb 0
+     1280x1300:hemisphere:ember:dust  f0.1  afterspec  top@3001 dark 0/430 hb 0
+     1280x1300:hemisphere:ember:dust  f0.1  slow       kept@175 dark 0/343 hb 0 | kept@173 dark 0/339 hb 0 | kept@171 dark 0/340 hb 0
+     1024x1300:hemisphere:ember:dust  near  inspec     top@3000 dark 0/432 hb 0
+     1024x1300:hemisphere:ember:dust  near  afterspec  top@3001 dark 0/433 hb 0
+     1024x1300:hemisphere:ember:dust  near  slow       kept@171 dark 0/341 hb 0 | kept@174 dark 0/342 hb 0 | kept@176 dark 0/339 hb 0
+     1024x1300:hemisphere:ember:dust  f0.1  inspec     top@3001 dark 0/430 hb 0
+     1024x1300:hemisphere:ember:dust  f0.1  afterspec  top@3001 dark 0/429 hb 0
+     1024x1300:hemisphere:ember:dust  f0.1  slow       kept@175 dark 0/342 hb 0 | kept@174 dark 0/341 hb 0 | kept@176 dark 0/344 hb 0
+     820x1100:core:ember:ice          near  inspec     top@3001 dark 0/432 hb 0
+     820x1100:core:ember:ice          near  afterspec  top@3001 dark 0/432 hb 0
+     820x1100:core:ember:ice          near  slow       kept@178 dark 0/344 hb 0 | kept@176 dark 0/344 hb 0 | kept@170 dark 0/343 hb 0
+     820x1100:core:ember:ice          f0.1  inspec     top@3001 dark 0/433 hb 0
+     820x1100:core:ember:ice          f0.1  afterspec  top@3001 dark 0/434 hb 0
+     820x1100:core:ember:ice          f0.1  slow       kept@171 dark 0/342 hb 0 | kept@169 dark 0/343 hb 0 | kept@171 dark 0/344 hb 0
+     1280x1700:mantle:ember:acid      near  inspec     top@3000 dark 0/433 hb 0
+     1280x1700:mantle:ember:acid      near  afterspec  top@3006 dark 0/434 hb 0
+     1280x1700:mantle:ember:acid      near  slow       kept@184 dark 0/339 hb 0 | kept@181 dark 0/345 hb 0 | kept@177 dark 0/339 hb 0
+     1280x1700:mantle:ember:acid      f0.1  inspec     top@3001 dark 0/429 hb 0
+     1280x1700:mantle:ember:acid      f0.1  afterspec  top@3001 dark 0/434 hb 0
+     1280x1700:mantle:ember:acid      f0.1  slow       kept@183 dark 0/344 hb 0 | kept@187 dark 0/341 hb 0 | kept@183 dark 0/344 hb 0
+   Control, K1f, 1280x1700 Hemisphere ember>dust f0.1 (the failing case):
+     K1f run:1280x1700:hemisphere:ember:dust:f0.1:inspec:4500 path /hemisphere/dust KEPT focus BODY ... dark frames 0/433 half-built frames 270
+     K1f run:1280x1700:hemisphere:ember:dust:f0.1:afterspec:4500 path /hemisphere/dust KEPT focus BODY ... dark frames 0/431 half-built frames 268
+     K1f run:1280x1700:hemisphere:ember:dust:f0.1:slow:0 path /hemisphere/dust KEPT focus BODY ... dark frames 0/338 half-built frames 0
+
+b) The K1f stall set on K1g (k1e-x11.cjs; desktop Core ice>smoke at scrollY 300, phone Tropos ember>dust chips at 40%):
+     K1g stall:desk:2000  path /core/smoke KEPT focus BODY reveals [["/core/smoke",79,"push"],["/core/ice",28,"push"],["/core/smoke",2012,"push"]] dark frames 0/278
+     K1g stall:desk:3500  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveals [["/core/smoke",72,"push"],["/core/ice",28,"push"],["/core/smoke",3001,"push"]] dark frames 0/373
+     K1g stall:desk:4500  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveals [["/core/smoke",94,"push"],["/core/ice",42,"push"],["/core/smoke",3001,"push"]] dark frames 0/428
+     K1g stall:desk:6000  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveals [["/core/smoke",69,"push"],["/core/ice",30,"push"],["/core/smoke",3001,"push"]] dark frames 0/521
+     K1g stall:phone:2000 path /tropos/dust KEPT focus BODY reveals [["/tropos/dust",80,"push"],["/tropos/ember",43,"push"],["/tropos/dust",2013,"push"]] dark frames 0/274
+     K1g stall:phone:3500 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveals [["/tropos/dust",76,"push"],["/tropos/ember",28,"push"],["/tropos/dust",3000,"push"]] dark frames 0/364
+     K1g stall:phone:4500 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveals [["/tropos/dust",71,"push"],["/tropos/ember",37,"push"],["/tropos/dust",3001,"push"]] dark frames 0/424
+     K1g stall:phone:6000 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveals [["/tropos/dust",75,"push"],["/tropos/ember",30,"push"],["/tropos/dust",3001,"push"]] dark frames 0/512
+     K1g stall:desk:4500:inspec path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveals [["/core/smoke",20,"push"],["/core/ice",31,"push"],["/core/smoke",3001,"push"]] dark frames 0/434
+     K1g stall:desk:6000:inspec path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveals [["/core/smoke",66,"push"],["/core/ice",36,"push"],["/core/smoke",3003,"push"]] dark frames 0/520
+     K1g stall:phone:4500:inspec path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveals [["/tropos/dust",27,"push"],["/tropos/ember",35,"push"],["/tropos/dust",3001,"push"]] dark frames 0/423
+     K1g stall:phone:6000:inspec path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveals [["/tropos/dust",86,"push"],["/tropos/ember",35,"push"],["/tropos/dust",3000,"push"]] dark frames 0/514
+     K1g stall:desk:4500:afterspec path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveals [["/core/smoke",77,"push"],["/core/ice",30,"push"],["/core/smoke",3001,"push"]] dark frames 0/434
+     K1g stall:phone:4500:afterspec path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveals [["/tropos/dust",33,"push"],["/tropos/ember",45,"push"],["/tropos/dust",3000,"push"]] dark frames 0/426
+   Against K1f (checks/k1f/abc-stalls.txt): the stalls after #about-h are the same (2 s kept at 2011-2016 ms, longer
+   ones top at 3000-3001 ms). The stalls inside #specs-h and right after it now reveal at the top at 3000-3003 ms where
+   K1f revealed at 20-27 ms with the place kept: K1f showed the kept place before the page below it was parsed, K1g waits
+   for the whole parse and so falls to the deadline. 0 dark frames in 14/14.
+
+c) Top-of-page switches (old page at scrollY 0), K1g vs M7C, 3 runs each (k1g-x11.cjs):
+     K1g  1280x720:core:ice:smoke:top:none:0             sy 0 (as M7C) reveal 38 ms  dark 0/339 hb 0
+     K1g  1280x720:core:ice:smoke:top:none:0             sy 0 (as M7C) reveal 37 ms  dark 0/340 hb 0
+     K1g  1280x720:core:ice:smoke:top:none:0             sy 0 (as M7C) reveal 36 ms  dark 0/340 hb 0
+     K1g  1280x720:core:ice:smoke:top:about:2000         sy 0 (as M7C) reveal 33 ms  dark 0/284 hb 0
+     K1g  1280x720:core:ice:smoke:top:about:2000         sy 0 (as M7C) reveal 24 ms  dark 0/285 hb 0
+     K1g  1280x720:core:ice:smoke:top:about:2000         sy 0 (as M7C) reveal 29 ms  dark 0/284 hb 0
+     M7C  1280x720:core:ice:smoke:top:none:0             sy 0 (as M7C) reveal 36 ms  dark 0/343 hb 0
+     M7C  1280x720:core:ice:smoke:top:none:0             sy 0 (as M7C) reveal 28 ms  dark 0/339 hb 0
+     M7C  1280x720:core:ice:smoke:top:none:0             sy 0 (as M7C) reveal 30 ms  dark 0/342 hb 0
+     M7C  1280x720:core:ice:smoke:top:about:2000         sy 0 (as M7C) reveal 23 ms  dark 0/280 hb 0
+     M7C  1280x720:core:ice:smoke:top:about:2000         sy 0 (as M7C) reveal 20 ms  dark 0/278 hb 0
+     M7C  1280x720:core:ice:smoke:top:about:2000         sy 0 (as M7C) reveal 29 ms  dark 0/278 hb 0
+     K1g  390x844:tropos:ember:dust:top:none:0           sy 0 (as M7C) reveal 31 ms  dark 0/336 hb 0
+     K1g  390x844:tropos:ember:dust:top:none:0           sy 0 (as M7C) reveal 23 ms  dark 0/337 hb 0
+     K1g  390x844:tropos:ember:dust:top:none:0           sy 0 (as M7C) reveal 26 ms  dark 0/333 hb 0
+     K1g  390x844:tropos:ember:dust:top:about:2000       sy 0 (as M7C) reveal 21 ms  dark 0/271 hb 0
+     K1g  390x844:tropos:ember:dust:top:about:2000       sy 0 (as M7C) reveal 21 ms  dark 0/276 hb 0
+     K1g  390x844:tropos:ember:dust:top:about:2000       sy 0 (as M7C) reveal 22 ms  dark 0/271 hb 0
+     M7C  390x844:tropos:ember:dust:top:none:0           sy 0 (as M7C) reveal 26 ms  dark 0/333 hb 0
+     M7C  390x844:tropos:ember:dust:top:none:0           sy 0 (as M7C) reveal 22 ms  dark 0/331 hb 0
+     M7C  390x844:tropos:ember:dust:top:none:0           sy 0 (as M7C) reveal 26 ms  dark 0/332 hb 0
+     M7C  390x844:tropos:ember:dust:top:about:2000       sy 0 (as M7C) reveal 21 ms  dark 0/272 hb 0
+     M7C  390x844:tropos:ember:dust:top:about:2000       sy 0 (as M7C) reveal 26 ms  dark 0/275 hb 0
+     M7C  390x844:tropos:ember:dust:top:about:2000       sy 0 (as M7C) reveal 15 ms  dark 0/271 hb 0
+   ('about:2000' = a 2 s stall right after #about-h.) Both trees reveal when #about-h is inserted (15-38 ms) and stay at
+   scrollY 0; 0 dark and 0 half-built frames in 24/24. The phone runs use 390x844: at 390x664 the chips sit under the
+   window's bottom at scrollY 0, the tap missed in both trees (c-top.txt keeps those 12 runs, no switch happened).
+
+d) Regression (K1g):
+   keep (m9-keep.cjs, off by more than 0.01 px):
+     X=1: off by >0.01px: 0/12
+     PHONE=1: off by >0.01px: 0/12
+     KEY=Enter: off by >0.01px: 0/12
+     RM=1: off by >0.01px: 0/12
+     PHONE=1 RM=1: off by >0.01px: 0/12
+     KEY=Enter PHONE=1: off by >0.01px: 0/12
+   double activation (xdotool; X11 double-click; double tap with CDP touch):
+     K1g enter2:60        path /hemisphere/dust KEPT focus /hemisphere/dust:fv ... dark frames 0/254
+     K1g enter2:600       path /hemisphere/dust KEPT focus /hemisphere/dust:fv ... dark frames 0/283
+     K1g dbl:250          path /hemisphere/dust KEPT focus BODY ... dark frames 0/277
+     K1g tap2:250         path /hemisphere/dust KEPT focus BODY ... dark frames 0/261
+   Stop and keyboard (k1d-checks.cjs):
+     ok   Stop (cdp) between #about-h and the target, K1g  
+     ok   Stop (window.stop) between #about-h and the target, K1g  
+     ok   keyboard arrival enter-tab, K1g  
+     ok   keyboard arrival enter-shifttab, K1g  
+     ok   keyboard arrival mouse-tab, K1g  
+     ok   keyboard arrival touch, K1g  
+     FAIL 0 of 6 (no failures; before the Stop the head held '#about-h #earf-parsed', after it only the static #about-h)
+   reload and typed addresses (k1e-reload.cjs):
+     K1g reload       after the switch sy 300; after reload: sy 300 chips top 190.42 (reload, reload)
+     K1g typed-same   after the switch sy 300; after typed-same: sy 0 chips top 490.42 (replace, navigate)
+     K1g typed-other  after the switch sy 300; after typed-other: sy 0 chips top 490.42 (push, navigate)
+   listeners (k1-listen.cjs):
+     inventories 40, with a pointer or touch listener 0; types seen: click,error,keydown,load,mousedown,pagereveal,pageshow,pageswap,readystatechange,scroll,unhandledrejection,wheel
+   static (m9-static.py):
+     pages 86; local refs 2592, unresolved 0 []; noindex meta 86/86; robots.txt Disallow / True; vercel.json X-Robots-Tag noindex True
+   warm first new frame complete at the kept place (2 s pause after #about-h, k1c-slow.cjs MODE=pause):
+     desk core ice>smoke sy300 still              K1g: half-built frames 0/40 (1 runs), first paint 2099 ms, expect [#about-h]
+     desk hemisphere ember>dust sy300 moving      K1g: half-built frames 0/40 (1 runs), first paint 2115 ms, expect [#about-h]
+     desk hemisphere ember>dust f0.1 still        K1g: half-built frames 0/40 (1 runs), first paint 2105 ms, expect [#about-h]
+     desk core ice>smoke f0.1 moving              K1g: half-built frames 0/40 (1 runs), first paint 2087 ms, expect [#about-h]
+     phone hemisphere ember>dust f0.4 still       K1g: half-built frames 0/40 (1 runs), first paint 2061 ms, expect [#about-h]
+     phone core ice>smoke f0.4 still              K1g: half-built frames 0/40 (1 runs), first paint 2048 ms, expect [#about-h]
+     phone hemisphere ember>dust f0.05 still      K1g: half-built frames 0/40 (1 runs), first paint 2062 ms, expect [#about-h]
+     phone mantle ember>acid f0.05 still          K1g: half-built frames 0/40 (1 runs), first paint 2064 ms, expect [#about-h]
+   ('expect' there lists the links left after the load: the inserted one is gone in 8/8.)
+   first paint after commit on a fast server (m10b-fp.cjs, Core ice>fog, N=12, two passes):
+     K1g   cuts 12/12  first paint 85.9 ms after commit  (reveal 52.5, first paint - reveal 34.4; fcp 85.9)
+     K1f   cuts 12/12  first paint 93.7 ms after commit  (reveal 58.3, first paint - reveal 35.5; fcp 93.7)
+     K1g   cuts 12/12  first paint 86.7 ms after commit  (reveal 52.6, first paint - reveal 35.2; fcp 86.7)
+     K1f   cuts 12/12  first paint 86.5 ms after commit  (reveal 55.6, first paint - reveal 34.9; fcp 86.5)
+     median of the two passes: K1g 85.9 / 86.7 ms, K1f 93.7 / 86.5 ms; difference K1g - K1f -7.8 and +0.2 ms (noise).
+
+3. NOT DONE / NOTES
+- Nothing to main. No deploy, no settings, no share link.
+- A same-address re-activation from scrollY 0 is covered by the same z rule; it was not run as its own frame check.
