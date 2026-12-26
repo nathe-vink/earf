@@ -1,0 +1,448 @@
+[
+ {
+  "verdict": "fail",
+  "summary": "K1b is clean at rest. Pixels, layout, scroll (apart from one known anchor split), forced colours, dark scheme, headers, references, console, bfcache and first-visit requests all match M8D/M7C. A failed About picture, early or late, renders exactly as on M7C. Two things fail the brief's own rules. (1) The failed hero picture: K1b keeps M8c's halo (text-shadow in var(--ground), a site.css change against M7C). On 5 of 32 hero pictures this makes the alt text less legible than M7C's, all Tropos with dark ink: acid, dust, fog, haze and ice. On 2 of those (haze, ice) the worst glyph is also lower. (2) An unexpected file change: 404.html carries an extra head script compared with M7C and with live main 41da022143. It is the old 'ViewTransition opt-in disabled' unhandledrejection line. It does nothing in K1b, but the coordinator's check said these 3 pages differ only by ?v=. Run 22:02-23:20 UTC, 16 load gates all ok (longest wait 160 s); every PID I started was stopped (pids.txt).",
+  "checks": [
+   {
+    "name": "A files vs M7C",
+    "result": "fail",
+    "detail": "488 files each side, 452 identical, 36 differ. 32 product pages: only the lone listener inserted first in head, the keep script right after the expect link, the About-row figures (ph, --ground, --lqip, --ground-ink, --ground-halo, data-near) and ?v=; 32/32 equal to M7C once those are stripped. index and contact: ?v= only. site.css: the hero rule gains the M8c halo, plus a 20-line block (the inert ::view-transition-old/group/new(root) rules and @keyframes vt-in, .fig.ph placeholder rules, 900/1600 px position rules, .ph-x). 404.html: ?v= plus one extra head line (OTHER, see issues). itemA/filediff.txt"
+   },
+   {
+    "name": "A files vs M10b3",
+    "result": "pass",
+    "detail": "36 differ, none unclassified. 32 product pages: lone listener replaced (error listener added), opt-in <style> plus fade script replaced by the keep script, About rows gain --ground-halo, end-of-body ta() removed, ?v=. site.css: 2 hunks (halo now var(--ground-halo,var(--ground)); the vt-wait rule replaced by .ph-x). 3 pages ?v= only"
+   },
+   {
+    "name": "A scripts, hashes, sizes, identity to M9",
+    "result": "pass",
+    "detail": "Lone listener (364 B) and keep script (4,076 B) are identical on 32/32 pages: lone first in head, keep right after the expect link, 3 scripts per page, no ta(), no @view-transition or startViewTransition anywhere. ?v=8849a69a78 = sha1(site.css)[:10] on 35/35 pages. Images/fonts/media 395/395, vercel.json, robots.txt and site.js byte-identical to M9; non-product HTML minus ?v= equals M9 54/54. Nothing over 5 MB (largest 347,210 B). About rows: 59/59 figures ph with all props, data-near only there, lazy/async"
+   },
+   {
+    "name": "A bytes before id=about-h",
+    "result": "note",
+    "detail": "Raw: NEW 15,060-15,742 vs M7C 10,618-11,300 (+4,442 on every page). gzip-6: 5,776-5,984 vs 3,845-4,062 (+1,922..1,931). Whole page: +4,654..5,286 raw, +2,035..2,393 gzip"
+   },
+   {
+    "name": "B at rest vs M8D",
+    "result": "pass",
+    "detail": "38 routes (32 product pages, /, /contact, /404, /missing-page, 2 /s/ pages) at 1920x1080, 1600x900, 1440x900, 1280x720, 390x844, 390x664 and 360x740, ratio 1 and ratio 2 (with --force-device-scale-factor=2), full page: 532/532 pixel-identical on the first try. Spot set at 2.625 and 3: 78/78. Body layout and box fingerprints identical; class differences are only 'ph' on About figures; no inline style or earf-keep at rest; About pictures stay lazy/async. NEW has no pointer, touch or mouse listener (CDP); its only listener difference from M8D is document 'error' (capture). Console: only the 404's own line; 0 page errors"
+   },
+   {
+    "name": "B anchor loads",
+    "result": "note",
+    "detail": "60/60 pixel- and layout-identical. One scroll difference: p390s /core/ice#about-h, scrollY 1029 (NEW) vs 1030 (M8D). Repeat with 12 alternating loads each: NEW 1029 x4 / 1030 x8, M8D 1029 x6 / 1030 x6. This is the same split in both trees seen in the M9 and M10b3 gates (itemB-anchor/rep)"
+   },
+   {
+    "name": "C forced colours and dark scheme",
+    "result": "pass",
+    "detail": "35 routes at 1440x900, 390x844 and 390x664 (ratio 2 with the flag), forced and dark: 210/210 pixel-identical to M8D; layout and scroll identical"
+   },
+   {
+    "name": "D About pictures failed early",
+    "result": "pass",
+    "detail": "All About pictures blocked, 32 pages x 3 phone sizes (ratio 2 with the flag) + 1280x720: 236/236 cases equal to M7C on worst glyph, median of glyphs, per-pixel median, line median and 1-em window, with viewports pixel-identical 236/236. Minimum worst glyph 5.508 (M7C 5.508)"
+   },
+   {
+    "name": "D About pictures failed late",
+    "result": "pass",
+    "detail": "Request held until the placeholder painted (blur seen in 236/236 NEW cases, none on M7C), then failed: .ph-x set with no background and no halo in 236/236. Alt-text lines pixel-identical to M7C 236/236; all metrics equal; minimum 5.508. The rest of the viewport differs only where other held About pictures still show their placeholder"
+   },
+   {
+    "name": "D hero failed (early and late)",
+    "result": "fail",
+    "detail": "NEW = M7C plus the M8c halo (without the halo NEW matches M7C's worst glyph 256/256). NEW is less legible than M7C on 5/32 pictures by median and 2/32 by worst glyph (minimum over configs); per case 27/128 by median, 17/128 by worst glyph; early and late identical. Worst: /tropos/haze glyph 4.436 vs 4.638, median 4.749 vs 5.516; /tropos/ice median 7.08-8.09 vs 9.25-14.12. NEW is better on 111/128 cases. Minimum: NEW glyph 3.588, median 4.749, line median 4.657; M7C 1.787, 4.697, 3.324"
+   },
+   {
+    "name": "D blur under the crop",
+    "result": "pass",
+    "detail": "32 pages x 316 widths (319-2560, every breakpoint +-1) = 18,644 About rows: cover/cover/no-repeat, object-position == background-position in all. Max misalignment 0.533 CSS px (core-bar-table.webp at 2560 px), from the stored 15x10 blur's aspect being 0.06% off; none over 1 px. Hero 0 px"
+   },
+   {
+    "name": "E references, noindex, robots",
+    "result": "pass",
+    "detail": "static.py: 86 pages, 2,586 internal refs, 0 unresolved; its other notes match M7C's own output. refs2: 70 css/style/script URLs, 0 unresolved. noindex meta 86/86. robots.txt 'User-agent: * / Disallow: /'"
+   },
+   {
+    "name": "E headers and redirects vs M8D",
+    "result": "pass",
+    "detail": "605 requests (every file, every clean route, redirect samples, missing paths): 0 differences in status, Location, X-Robots-Tag, Cache-Control, Content-Type, nosniff or Referrer-Policy; 0 vercel.json violations; 0 redirect failures"
+   },
+   {
+    "name": "F console with the cache on",
+    "result": "pass",
+    "detail": "87 routes x 2 sizes (1440x900, 390x844): 0 unexpected console messages, page errors or failed requests on plain loads; logo and chip probes on 32 product pages: 0 events. Only the 404 page's own line. No earf-keep or inline style left after any step"
+   },
+   {
+    "name": "F back/forward restores",
+    "result": "pass",
+    "detail": "357 restores per size, 352 with pageshow.persisted true. The 5 others (/lighting redirect stub, /missing-page 404) are not persisted on M7C either (itemF/ref-M7C)"
+   },
+   {
+    "name": "G first visits, requests",
+    "result": "pass",
+    "detail": "8 pages x 5 runs x 1.6 Mbps/150 ms and 10 Mbps, NEW and M7C interleaved, gzip on (all 160 runs' HTML/CSS/JS gzip): request lists identical in 80/80 pairs; About pictures lazy/async on every first visit (none eager). NEW decodes 1-3 more data: URLs (the inline About blurs; not network requests)"
+   },
+   {
+    "name": "G first contentful paint",
+    "result": "note",
+    "detail": "NEW minus M7C, pooled: slow median +4 ms (mean +7.8, p10 -16, p90 +32); fast median +2 ms (mean -0.8). Per-page medians: slow -12..+20, fast -16..+12. HTML transfer 8,853-9,543 B vs 6,812-7,172 B"
+   },
+   {
+    "name": "Lane and coordinator claims",
+    "result": "note",
+    "detail": "Confirmed: pixels at rest equal M8D; a failed About picture equals M7C (pixel-identical); 0 pointer/touch listeners at rest; static 86 pages, 2,586 refs, 0 unresolved, noindex 86/86; images identical to M9; vercel.json and robots.txt unchanged. Not accurate: the coordinator's 'against main ... the ?v= hash on 3 pages' (404.html also gains a script). The lane's '118/118 per glyph' covers About rows only; the hero is not equal to M7C"
+   }
+  ],
+  "issues": [
+   {
+    "severity": "blocker",
+    "detail": "The failed hero picture's alt text is less legible than M7C's on 5 of 32 hero pictures (by median; 2 of 32 by worst glyph), which fails D's 'at least as legible as M7C per glyph (worst and median) for every pair'. Cause: K1b keeps M8c's hero halo (site.css .op-fig > img:first-child gains text-shadow in var(--ground)). It is absent from M7C and from live main. Behind dark ink (#121114) the mid-tone halo lowers contrast on Tropos acid, dust, fog, haze and ice. Worst: /tropos/haze worst glyph 4.436 vs 4.638, median 4.749 vs 5.516; /tropos/ice median 7.08-8.09 vs 9.25-14.12. Early and late errors are identical. All stay at or above 3:1 per glyph and 4.5:1 per line median, and the halo raises M7C's worst case (1.787 to 3.588) and 111 of 128 cases. To pass the rule as written: drop the hero halo (back to M7C), or change the D bar for the hero.",
+    "evidence": "itemD/dcompare.txt, itemD/dcompare.json (modes hero, hero-late), itemD/hero-less-legible-sheet.png, itemD/hero-late-less-legible-sheet.png, itemD/ana-all.json"
+   },
+   {
+    "severity": "blocker",
+    "detail": "Unexpected file change: 404.html has an extra head line compared with M7C and with live main 41da022143 (main's file read with git show): <script>addEventListener(\"unhandledrejection\",...ViewTransition opt-in disabled$...)</script> at line 6. The coordinator's check said these 3 pages differ only by ?v=. It is the M8d-era line, identical in M8D, M9 and M10b3. It does nothing in K1b (no view transition exists) but is not in the expected change list. Fix: remove it from 404.html, or accept it explicitly.",
+    "evidence": "itemA/filediff.txt (vs M7C: OTHER on 404.html), itemA/main-404.html, gate/tree27/spinoffs/barkhorn/site/404.html line 6"
+   },
+   {
+    "severity": "note",
+    "detail": "site.css still holds the ::view-transition-old/group/new(root) rules and @keyframes vt-in compared with M7C. They are inert (no @view-transition opt-in, no startViewTransition in the tree) and the coordinator already knows about them. Dead CSS worth removing in a later pass.",
+    "evidence": "itemA/filediff.json vs_M7C.site_css_ops"
+   },
+   {
+    "severity": "note",
+    "detail": "One anchor-load scroll difference (p390s /core/ice#about-h, 1029 vs 1030 px). It splits the same way in both trees on repeats, so it is not a K1b change.",
+    "evidence": "itemB-anchor/progress-p390s.log, itemB-anchor/rep/p390s-core-ice.json, logs/anchorrep-p390s.log"
+   },
+   {
+    "severity": "note",
+    "detail": "rest11.js was changed during the d1600 run so the class and box fingerprints cover only the body: M8D's head has an extra <style>, which shifted the all-element lists. d1920 and d1600 at ratio 1 therefore compared all-element class/box lists. Their body layout fingerprints and pixels are identical, and every later run used the body-only lists (0 unexpected class or box differences).",
+    "evidence": "logs/run-main.log NOTE 22:10:12, restsum.json"
+   }
+  ],
+  "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e98/gate/k1-rest"
+ },
+ {
+  "verdict": "fail",
+  "summary": "K1b keeps the reader's place in every case I recorded, and restores from the back/forward cache cleanly. It fails on what a person sees in the first frames on a slow line. With the pictures cached and the page's HTML coming over 150 ms / 1.6 Mbps, the first 1 to 5 frames at the kept place are half-built: the content below #about-h has not been parsed yet. In those frames the About-row picture box shows the flat section colour, the dark root background (#121114) or both, and some of the About text columns are missing. On a desktop run with the pointer moving, the About picture box showed flat page colour in 3 of 4 runs. With the pointer still, 5 of 8 NEW runs had half-built first frames. M7C's first frame in the same cases, at its top, is complete above the fold in 6 of 8. The 2 exceptions are small differences above the fold on phone; nothing below #about-h is in view. The likely cause: `<link rel=expect href=#about-h>` only holds the first paint until #about-h is parsed, and at the kept place the area below #about-h is on screen. With HTML stalls the same thing lasts the whole stall: 2.0 s right after the About heading (phone and desktop) and 0.65 to 0.7 s for body-in-parts. M7C shows a complete top view throughout. Everything else meets the bar. Restore (80 runs): 0 frames that are neither page, persisted 80/80. The cut on a fast local server: NEW 24/24 show the new page at the reader's place, exactly as at rest, from the first new frame (chips within 0.002 px in the page log), with no half-built or dark frames. Cold loads: 26/26 stay at the place on every frame, including 6 runs where the server held the title font 0.9 s past the reveal, the case that broke M10b3. M10b3 still lands 13 px off 4/4 in this harness. overflow-anchor:none holds until readyState complete and fonts loaded, 26/26. A wheel or touch scroll during the hold releases the keep, and the page follows with 0.0 px snap back in all 16 gesture runs. On pictures, warm and reduced-motion switches show 0 non-picture frames, and cold switches show only placeholder or ground until the picture, never flat page colour.",
+  "checks": [
+   {
+    "name": "A restore, phone 390x664 at ratio 2, 1x CPU",
+    "result": "pass",
+    "detail": "NEW 12 / M7C 12 (3 runs per piece): 0 back or forward frames that are neither the page being left nor the reader's place. pageshow persisted on both back and forward in 12/12 and 12/12; scroll restored 12/12. NEW lands at 123/159/165, M7C at 0. 'Near' reader's-place frames: NEW 42 in 10 runs, M7C 52 in 11 runs. The only difference in those frames is inside the tapped chip's box (about x 110-190, y 530-580 CSS px), the chip's own state on the restored page. Same in both trees."
+   },
+   {
+    "name": "A restore, desktop 1280x720 at 300, 1x CPU",
+    "result": "pass",
+    "detail": "NEW 12 / M7C 12: 0 frames that are neither page and 0 near frames; persisted 12/12; scroll restored 12/12 (NEW new page at 300, M7C at 0)."
+   },
+   {
+    "name": "A restore at 4x CPU (set before the back)",
+    "result": "pass",
+    "detail": "Phone NEW 8 / M7C 8 (near frames 47 / 52, the tapped-chip state) and desktop 8 / 8: 0 frames that are neither page; persisted 8/8 everywhere."
+   },
+   {
+    "name": "B the cut (warm, pointer still, fast local server)",
+    "result": "pass",
+    "detail": "4 pieces x desktop top / mid / hi and phone chips / mid / hi. NEW 24/24 show the old page until the first new frame. That frame equals the new page at rest exactly (mean diff 0.0, picture boxes included) at the reader's place: pixel chips dy 0 on every frame, page-log max |chips top - ct0| 0.002 px. 0 frames at another position, 0 half-built, 0 dark. M7C 24/24 clean; it lands at its top by design. First new frame after the press, median: NEW +112.5 ms (desktop 117.2, phone 107.9), M7C +119.6 ms (119.6 / 120.9)."
+   },
+   {
+    "name": "Listener state at every press",
+    "result": "pass",
+    "detail": "258 recordings, raw CDP input only, no locators. CDP DOMDebugger.getEventListeners at press time on window, document, html and body: 0 pointer, touch or mouse listeners in both trees."
+   },
+   {
+    "name": "C pointer motion during the commit (desktop 300, Core ice->fog and Hemisphere haze->fog)",
+    "result": "pass",
+    "detail": "move30, glide, moveSlow, glideSlow; NEW 8 / M7C 8, interleaved. Every NEW frame is the old page, the new page at the reader's place, or a whole-viewport root frame; 0 frames at another position; log chips dev 0.002 px. Whole-viewport root (#121114) frames: NEW 7 in 3 runs (move30 Core 1, glideSlow Core 2, glideSlow Hemisphere 4), M7C 0 in 8. The slow-line NEW runs have half-built first frames (see the slow-line check below)."
+   },
+   {
+    "name": "D cold loads: position",
+    "result": "pass",
+    "detail": "26 plain cold NEW runs on all 4 pieces, desktop at 300 and phone with the chips in view. 16 on 1.6 Mbps / 150 ms, 10 on 10 Mbps, live-like server, cache cleared after the old page loaded. Every frame has the chips at the reader's place: 0 frames with the best chips match off the place, anaPos OFF 0, page-log max dev 0.002 px. Core ice->smoke and Hemisphere ember->dust desktop slow have 3 to 4 runs each. 16 M7C cold runs recorded for reference."
+   },
+   {
+    "name": "D: the title font after the reveal (the M10b3 failure case)",
+    "result": "pass",
+    "detail": "The server held /fonts/instrument-serif-400-latin.woff2 for 900 ms, so it arrived about 0.9 s after the reveal. NEW stayed at the reader's place 6/6 (Core and Hemisphere, desktop slow and fast, phone slow). M10b3 landed 13 px off 4/4 (plain and font-late): its keep released 2 ms after the reveal and the final chips sat at 189.94 vs 176.94 and 203.42 vs 190.42. So the harness reproduces the old bug and K1b fixes it."
+   },
+   {
+    "name": "D: overflow-anchor hold",
+    "result": "pass",
+    "detail": "Logged by a MutationObserver on html's style attribute. In 26/26 runs overflow-anchor:none is set at the reveal and removed only with readyState complete and fonts.status loaded, 0 to 34 ms after complete. No animation-frame sample shows it off before the release."
+   },
+   {
+    "name": "D: reader scrolls during the hold (wheel and touch)",
+    "result": "pass",
+    "detail": "12 runs with the gesture inside the hold: 6 desktop wheel (3 x 100 px), 6 phone touch swipes (150 px). The keep released at the gesture (957-1068 ms after navigation start, vs complete at 1553-2291). The page followed the reader, with 0.0 px snap back in pixels and 0.0 in the page log in all 16 gesture runs. The first 4 runs had the gesture after load because of a harness bug, fixed and re-run."
+   },
+   {
+    "name": "E pictures, warm switches",
+    "result": "pass",
+    "detail": "26 NEW runs with in-view picture boxes (20 from B, 6 c10 cuts with About-row data-near pictures in view): 0 frames that are not the picture."
+   },
+   {
+    "name": "E pictures, reduced motion",
+    "result": "pass",
+    "detail": "8 runs, 6 with in-view boxes: 0 frames that are not the picture."
+   },
+   {
+    "name": "E pictures, cold",
+    "result": "pass",
+    "detail": "Slow line, 16 runs: placeholder 857 frames, ground colour 236, then the picture; 0 flat page colour. Fast line, 10 runs: placeholder 35, ground 20, 0 flat page colour. Classification used the held-pictures placeholder still for each case."
+   },
+   {
+    "name": "Slow line, warm pictures: first frames at the kept place",
+    "result": "fail",
+    "detail": "HTML over 150 ms / 1.6 Mbps, pictures cached. Pointer still (cutSlow, c10 cases): the first new frame is half-built in 3 of 8 NEW runs (d-trop10 1 frame, d-mant10 1, p-core 2). In 2 more runs the About picture box is missing (d-core10 1 frame; p-hemi 5 frames of section colour plus the root background). Every changed row lies below #about-h. Pointer moving (moveSlow / glideSlow): the About-row picture box is flat page colour for 1-2 frames in 3 of 4 runs. M7C's first frame at its top is complete in 6 of 8; the other 2 differ only above the fold, with nothing below #about-h in view. This is a half-built cut frame, and picture-box frames outside the warm bar (0 non-picture frames)."
+   },
+   {
+    "name": "F slow or chunked HTML: chips",
+    "result": "pass",
+    "detail": "10 NEW stall runs (headers late 1.5 s, pause after 3000 B, after the chips row, right after the About heading, body in parts; desktop and phone): every frame has the chips at the reader's place (log dev at most 0.002, 0 frames off the place). For the pre1500, s3000 and chips cases both trees hold the old page until a complete first frame."
+   },
+   {
+    "name": "F slow or chunked HTML: half-built views compared with M7C",
+    "result": "fail",
+    "detail": "NEW at the kept place, content missing below #about-h for the whole stall. Pause right after the About heading: phone Tropos 120 frames (2.0 s; rows 354-661, all below #about-h; the About box flat page colour above a dark root block), desktop Core 118 frames (2.0 s; 85% of changed rows below #about-h; the About picture box absent). Body in parts: desktop Tropos 39 frames (0.65 s), phone Hemisphere 43 frames (0.7 s). M7C's equivalents show a complete top view; the only differences are inside the first picture box (the LIGHT button, which appears when site.js runs) on desktop about (118 frames) and phone parts (41)."
+   },
+   {
+    "name": "Recording integrity",
+    "result": "pass",
+    "detail": "228 recordings plus 16 placeholder stills, all headed Chromium with real.js (back/forward cache on, paint holding on), x11grab at 60 fps lossless. Every kept run has ffprobe frame steps of 8-25 ms. 6 gapped tries were re-recorded, and every case has a gap-free copy. Per-run metric JSON kept for every run; 62 videos kept (failing runs plus 3 per section and tree); 488 MB in total."
+   },
+   {
+    "name": "Load during recording",
+    "result": "note",
+    "detail": "The other checkers kept the 1-minute load between 3 and 6 for most of the session. I waited before each batch until the load was at or below 3.0, but capped that wait at 90 s, so some batches started above 3, and waited at most 10 s before each run. Load at press: median 3.07, max 5.93; 122 of 231 runs started above 3.0; 75 waits ran out (LOADCAP). Every load is in logs/master.log and each run's meta.json."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "blocker",
+    "detail": "On a slow line (150 ms / 1.6 Mbps) with the pictures cached, the first 1 to 5 frames at the kept place are half-built. The About-row picture box shows the flat section colour and/or the dark root background (#121114) instead of the picture or its placeholder, and some About text columns are missing. This happened in 5 of 8 pointer-still runs and in 3 of 4 pointer-moving runs (flat page colour). M7C's equivalent first frame, at its top, is complete above the fold in 6 of 8, with nothing below #about-h in view. Likely cause: the render-blocking <link rel=expect href=#about-h> releases the first paint once #about-h is parsed, but at the kept place the area below #about-h is on screen (desktop c10 / 300, phone hi / c10). This is both a half-built cut frame and picture-box frames outside the bar.",
+    "evidence": "runs/E/NEW-{d-trop10,d-mant10,p-core,p-hemi,d-core10}-cutSlow-0 (anaCut.json, anaPic.json, cap.mkv); runs/C/NEW-d-{core,hemi}-{moveSlow,glideSlow}-0; evidence/ES_NEW-p-hemi-cutSlow-0_f50-55_plus-PH-still.png, evidence/ES_NEW-p-core-cutSlow-0_f49-52.png, evidence/ES_NEW-d-trop10-cutSlow-0_f52-54_lower-half.png, evidence/C_NEW-d-core-moveSlow-0_f52-56_lower-half_about-picture-flat-wash-f54.png; logs/final_E.txt, logs/final_pictures.txt"
+   },
+   {
+    "severity": "should_fix",
+    "detail": "F (artificial HTML stalls), same cause as the blocker. With a 2 s pause right after the About heading, the kept place shows a half-built view for the whole pause: phone Tropos 120 frames, with the About box flat page colour above a dark root block; desktop Core 118 frames. Body in parts gives 39 to 43 frames. M7C at its top shows a complete view in the same cases. Under the picture-box bar, phone Tropos counts 120 flat-page-colour frames.",
+    "evidence": "runs/F/NEW-F-p-about-tropos vs runs/F/M7C-F-p-about-tropos, NEW-F-d-about-core, NEW-F-d-parts-tropos, NEW-F-p-parts-hemisphere (anaCut.json half_frames with rows and share below #about-h); evidence/F_p-about-tropos_NEW-f110_NEW-end_M7C-f110.png; logs/final_F.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "Whole-viewport root (#121114) frames under pointer motion: NEW 7 frames in 3 of 8 runs (move30 Core 1, glideSlow Core 2, glideSlow Hemisphere 4), M7C 0 in 8. The sample is small and the dark-frame checker measures this properly. None in B, D, E or F.",
+    "evidence": "runs/C/*/anaDark.json, logs/final_C.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "Harness fix during the run: recD's wheel and touch mode waited for Playwright's default load event, so the first 4 gestures came after the keep had released. Fixed to waitUntil 'commit' and re-run: 12 gestures inside the hold. Those 4 runs stay in the fail list only so their videos are kept.",
+    "evidence": "tools/recD.js (waitUntil: 'commit'), runs/D/NEW-*-{wheel,touch}-r{1,2}, logs/loadpolicy.txt"
+   },
+   {
+    "severity": "note",
+    "detail": "The automatic picture-bar flags on NEW-F-d-chips-core (1 frame) and NEW-d-hemi10-cutSlow-0 (2 frames) come from the first picture box: the LIGHT button appears when site.js runs (deviation 0.6-3.4). They are not picture loading. The frames that matter are the About-box ones (deviation 60-90).",
+    "evidence": "runs/F/NEW-F-d-chips-core/anaPic.json, runs/E/NEW-d-hemi10-cutSlow-0/anaPic.json"
+   },
+   {
+    "severity": "note",
+    "detail": "First paint: warm cuts show NEW no later than M7C (B medians +112.5 vs +119.6 ms after the press). Paired cold runs show no consistent difference (median +2 ms, wide spread).",
+    "evidence": "evidence/sum_B.json, evidence/sum_D.json"
+   }
+  ],
+  "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e98/gate/k1-frames"
+ },
+ {
+  "verdict": "pass",
+  "summary": "k1-code (code paths and presses, cache ON) on K1b tree27 against M7C tree17. I found nothing that fails the gate. Errors: 0 on 44 everyday flows (22 NEW, 22 M7C), counted three ways; the only error lines are Chromium's own 404 lines, and both trees log the same ones. Keep place: 84/84 chip switches held the chips at 0.000 px on the first frame, through 24 frames, after fonts and at rest (4 pieces x 3 depths x desk 1440x900 and 1280x720, phone 390x664 and 390x844, plus reduced motion, Enter and switches from bfcache-restored pages). Stalled HTML: 30/30 at 0 px with 0 errors and 0 unprevented rejections. The keep never applied where it should not: slow commit over 10 s, a scripted visit at 10.5 s, chips scrolled away by wheel, PageDown, focus+Enter or touch, ctrl/shift/middle-click tabs, storage refused. A pinch (page scale 1.6) released the hold; a viewport resize at scale 1 did not (178 held frames, all on place). No style or listener was left behind; after a Stop the html was clean and the logo still navigated. Listeners: 0 pointer/touch ever, by two methods (an add/remove wrapper and CDP polls) on 14 flows, CDP proofs on 24 oracle loads and on the tap-time proofs of 147 of the 150 phone taps (3 proofs failed because the tap had already navigated), and 0 touch-action. Plain cases equal M7C: 261/261 non-chip steps (desk and phone, bfcache on in full and off on a 13-case subset). Presses: the gesture oracle gave the same control on 4110/4110 taps; phone taps right after reveal were identical on 75/75 pairs. Desktop mouse presses were identical on 22/22 CDP and 21/22 X11 pairs, plus 4/4 summary pairs; in the one differing pair M7C lost the press and NEW did not. In repeats NEW once lost a press that M7C kept in its repeats. Each tree lost 1 of 19 X11 presses at +50 ms and all 4 at +0 ms, and the following press always got through. Notes below: a leftover listener on 404.html; NEW reveals about 16 ms later than M7C; harness limits.",
+  "checks": [
+   {
+    "name": "A errors three ways on everyday flows",
+    "result": "pass",
+    "detail": "a_errors11.js, 11 flows x desk 1440x900 / phone 390x664, NEW 22 runs and M7C 22. Flows: product > logo > back > forward; chip with back/forward; piece to piece; family row; home and back; reload then back; chip chain with backs and forwards, scrolled; reduced motion; chip pointed at /hemisphere/nope at run time; /s/ page. Result: 0 in-page / CDP / Playwright errors, 0 step errors, 0 rejections prevented, 0 old-page style writes after pageswap. The 404 lines (4 per run) appear only on the 404 flow, in both trees. pageshow.persisted=true seen 22 times per tree per device (bfcache ON). Evidence: A/a_main.json, logs/a_main.log"
+   },
+   {
+    "name": "B keep place, positive",
+    "result": "pass",
+    "detail": "b_keep11.js. Grid: 48/48 (4 pieces x 3 depths x desk, desk1280, phone, phone844). Variants: 36/36 (reduced motion, Enter on a focused chip, switch from a bfcache-restored page, pointer moved right after the click). Max |chips - old chips top| = 0.000 px on the first frame, over 24 frames, at load+fonts and at rest. At rest: no style attribute on html/body; MutationObserver and ResizeObserver disconnected; 0 pointer/touch listeners; 0 errors. When the chips were already at the page top (depth 0) the switch lands at 0, as M7C does. Evidence: B/b_keep_grid.json, B/b_keep_var.json"
+   },
+   {
+    "name": "B keep never applies where it should not",
+    "result": "pass",
+    "detail": "Each case landed at the top on both trees, with 0 errors: commit after 11 s; Stop then a scripted visit at 10.5 s; chips scrolled off before pageswap by wheel (desk), PageDown x3 (H), focus + scroll + Enter, and touch drag up (phone, chips at 694 > 664); ctrl / shift / middle click (new tab or window at 0, record null, tab clean); sessionStorage refused (SecurityError). Design control: Stop then a scripted visit at 3 s keeps place (by design). Two b_neg cases hit a Playwright 'context destroyed' error on both trees (offscreen_up desk+phone, offscreen_wheel phone); I re-ran them with raw CDP input in H and they pass. Quota: a filled sessionStorage still had room for the small record, so NEW kept place; the setItem catch path is covered by the storage-refused case. Back/forward, reload, hash links, /s/ and the 404 are in F. Evidence: B/b_neg.json, H/h_attack.json, H/h_attack2.json"
+   },
+   {
+    "name": "B Stop during a slow chip arrival (before and after #about-h)",
+    "result": "pass",
+    "detail": "b_neg11 stop_prereveal (CDP, body cut before #about-h), stop_slow_cdp, stop_slow_wstop (window.stop()) and stop_slow_early (+40 ms), desk and phone. In every case html has no style or class afterwards, the hold's listeners are released, 0 errors, and a CDP click on the logo then navigates to / on both trees. After the stop NEW sits at the truncated page's max scroll (238 on desk, 165 on phone); M7C stays at 0. g_stopx desk: a Stop while render-blocked leaves the page unrevealed and clicks still work, identically on both trees. Its phone part hung in the harness and was stopped; phone is covered by stop_prereveal. Evidence: B/b_neg.json, logs/g_stopx.log"
+   },
+   {
+    "name": "B pinch releases, viewport resize does not",
+    "result": "pass",
+    "detail": "h_attack, phone, body held 3 s after #about-h. Emulation.setPageScaleFactor 1.6 at reveal+300 released the hold at once: overflow-anchor back to auto, style attribute removed, window scroll/wheel/keydown/mousedown/click listeners gone, no jump. A viewport height change 664->600->664 at scale 1 did not release: 178 held frames, all within 0.5 px of the reader's place, released at load. Input.synthesizePinchGesture did not change the scale in this headless build (scale stayed 1, hold kept, which is correct), so the release was proved only with setPageScaleFactor. Evidence: H/h_attack.json"
+   },
+   {
+    "name": "C listener inventory",
+    "result": "pass",
+    "detail": "c_listen11.js: add/removeEventListener wrapper from an init script plus CDP DOMDebugger.getEventListeners polls (about 130 per flow) on window/document/html/body. 14 flows: first visit desk/phone, warm, cold (images held 1.5 s), slow (body held), reduced motion, touch held without release, mouse held, bfcache restores. Pointer/touch listeners: 0 in every poll and every interval. CSS touch-action: 0 elements. NEW adds: document click (capture, the chip recorder); window pageshow/pageswap/pagereveal/unhandledrejection; document error (capture); on a chip arrival document readystatechange and visualViewport resize. During the hold only: window scroll (capture) and wheel/keydown/mousedown/click (capture, passive), e.g. from reveal+1 to +1503 ms on a cold phone arrival, then removed. A MutationObserver and a ResizeObserver are disconnected at rest. Evidence: C/c_listen.json, logs/c_listen.log"
+   },
+   {
+    "name": "D Stop at pageswap",
+    "result": "pass",
+    "detail": "d_stop11.js (binding stop at +0..+16 ms; window.stop() in a later pageswap listener), 24 runs desk/phone. Without a view transition the binding never reaches node before the old document is gone (also on M7C), and window.stop() inside pageswap does not cancel. Every switch committed; old page untouched (0 style writes after pageswap); NEW kept place (300/165), M7C landed at 0; record consumed; 0 errors. D2 (d2_stop.js) stopped instead at +0..+16 ms after Network.responseReceived (40 runs): every switch still committed. window.stop() reached the new document and left it blank in both trees, 0 errors. No stale record was ever left. The new-tab leak path (ctrl+click after a stopped switch) has the record null in the tab and the tab lands at 0. Evidence: D/d_stop.json, D/d2_stop.json"
+   },
+   {
+    "name": "E stalled HTML",
+    "result": "pass",
+    "detail": "e_stall11.js. Headers first, then 0/400/1200/3000 bytes, the rest after 2/4.5/6 s, desk and phone: 24/24. Plus the cut just past #about-h (min-height engaged 1446/1342 px, released when the rest arrived): 6/6. All landed at the reader's place: first frame 0, frames max 0, land 0. 0 errors and 0 unprevented rejections; html clean at the end. Evidence: E/e_new_main.json, E/e_new_deep.json"
+   },
+   {
+    "name": "F plain cases vs M7C, cache ON and OFF",
+    "result": "pass",
+    "detail": "f_plain11.js, re-scored with fana.py (the copied f_plain classification does not recognise K1b's fast-committing chip switches). Compared on non-chip steps: URL + scroll at +100/+400/+1500 ms, html/body style, pageshow.persisted. desk bfcache on 93/93, phone on 76/76, desk off 46/46, phone off 46/46 (off runs: 13-case subset); 0 differences. Covered: back/forward, other links, lamps/strip tiles, family row, menu nav, logo, crumb, hash link, skip link, reload, /s/ pages, 404, current chip, reduced motion, history API, scripted same-piece visit. Chip switches (42) land on the same place as M7C given the same scroll. 5 samples differ only at +100 ms, where one tree had not revealed yet; both agree by +400 ms. Evidence: F/*.json, logs/f_*.log"
+   },
+   {
+    "name": "G1 gesture-path oracle on NEW at rest",
+    "result": "pass",
+    "detail": "oracle-g.js --taps e96/gesture/res-m7c-run1.json on tree27 (4110 taps, 24 loads, listener proof before and after on each). Same control as M7C 4110/4110; same element 4100; same click point 3380. The document click listener makes the document a tap responder (as on M9), so click points snap differently. In 1 tap at the bottom edge (t1171, /mantle/ember 390x664, y=663.94, r20) M7C clicked div.picker (no control) and NEW gave no click; no control either way. Pointer/touch listeners: 0 before and after in 24/24 loads. emu-g agreed with Chromium on 4110/4110. Evidence: G/oracle-new-on-m7c-taps.json, G/oracle-cmp.json"
+   },
+   {
+    "name": "G2 desktop mouse presses after reveal (CDP and X11, headed :941)",
+    "result": "pass",
+    "detail": "sck.js, first activation Enter on the chip; M7C given NEW's keep at reveal by the init script. Presses on chip, LIGHT, empty space and logo at +0/+100/+300 ms; held 60/400/1500 ms on chip and LIGHT; leave-and-return drag at +50/+200; right click on chip and LIGHT (screenshot, Escape); each run then a following press. CDP: 22/22 pairs identical. X11: 21/22. In the differing pair (held-chip-60 at +50) M7C lost its mousedown and NEW delivered it. X11 repeats (12 pairs): NEW lost 1 press at +50 on a slow run (reveal 162 ms after Enter), M7C 0. Overall at +50: 1 of 19 lost per tree. At +0: 4/4 lost in both trees. The following press was delivered in every run. Summary: at 1280x1880 it was out of view (missed in both, identical); at 1280x2300 headless CDP with the chips just above the top (kept), 4/4 identical and details toggled. Evidence: G/out/*.jsonl, logs/sc_*.log"
+   },
+   {
+    "name": "G3 phone taps in the first 300 ms after reveal",
+    "result": "pass",
+    "detail": "g3_phone.js, raw CDP touch only, own click/auxclick/contextmenu capture listeners, 390x664 at a real ratio of 2, M7C given the same scroll at reveal. Taps at +0/+120/+280 ms: chip centre (r6/r20), chip bottom +10.5 (r3/6/12) and +11.75 (r3/12), chip right +9 (r3/r20), Order top -10.5 (r3/12), LIGHT left -10.5 (r3/6/12, Core only; not in view on Hemisphere at S=165). Result: 75/75 pairs identical (54 chip navigations, 9 LIGHT toggles, 6 Order, 6 no click per tree); 15 scenarios not in view were skipped. CDP getEventListeners right after each touchEnd: 0 pointer/touch on 147 proofs; 3 failed because the page was navigating. Evidence: G/g3_phone.json"
+   },
+   {
+    "name": "H read the scripts and try to break them",
+    "result": "pass",
+    "detail": "I read both inline scripts (identical on all 32 product pages). There is no preventDefault and no press interception, every API is guarded by try/catch, and release() restores the style and removes the listeners it added. Attacks: wheel/PageDown/script/touch-drag/scrollbar during a slow-arrival hold and wheel/key/script at reveal+60: no pull-back, html clean. Back at reveal+50 then forward (bfcache): restored at the kept place, html clean. Second chip at reveal+80: keeps relative to the current page. Mouse Back button at +60: goes back. Fonts refetched and held 1.2 s while html min-height was engaged (desk 1440, desk 1280, phone): 0/900 frames off the reader's place; on this layout the late fonts do not move the chips. Fonts held 12 s: the hold stays (overflow-anchor:none + listeners) because load never completes, until a wheel at +5 s releases it; harmless. Evidence: H/*.json, logs/g_attack.log, logs/h_attack*.log, logs/g_scrollbar.log"
+   }
+  ],
+  "issues": [
+   {
+    "severity": "note",
+    "detail": "404.html in K1b (r51 46f93fea99) carries a leftover unhandledrejection guard (prevents an 'InvalidStateError ... ViewTransition opt-in disabled' rejection). Neither main 41da022143 nor M7C has it. It is inert (no page opts into view transitions; the 404 flows behave and log as M7C does). It is not a ?v= change, so the coordinator's note that the non-product diff is only the ?v= hash on 3 pages is not accurate for 404.html. Dead code: function nop(){} in the keep script is unused.",
+    "evidence": "git diff 41da022143 46f93fea99 -- spinoffs/barkhorn/site/404.html; tree27 404.html line 6"
+   },
+   {
+    "severity": "note",
+    "detail": "NEW reveals later than M7C on a warm chip switch: Enter-to-pagereveal median 65.1 ms against 49.2 ms (22 headed CDP runs each, load 3-5). This fits the lane's eager+sync near pictures. Within the first ~100 ms the two trees differ only in timing: in F, five +100 ms samples caught one tree before its reveal. Input is dropped until the new page's first frame: X11 presses at reveal+0 were lost 4/4 in both trees, and at +50 ms 1 of 19 per tree. A later first frame widens that window by construction, but my sample showed no excess loss on NEW. The following press was always delivered.",
+    "evidence": "G/out/main_cdp.jsonl, G/out/main_x11.jsonl, G/out/rep_x11.jsonl; F/f_*_on.json"
+   },
+   {
+    "severity": "note",
+    "detail": "Harness limits. (1) The D binding-based stop at pageswap never runs without a view transition, in either tree. D2 (stop after responseReceived) never cancelled a switch either, so no stale record could be produced that way. (2) Input.synthesizePinchGesture and synthesizeScrollGesture did nothing in this headless build; the pinch was proved with Emulation.setPageScaleFactor only, and a real device pinch was not tested. (3) g_stopx phone hung on a never-revealed page and was stopped (desk part complete; phone covered by b_neg stop_prereveal). (4) The quota test left room for the small record, so only the storage-refused catch path was exercised. (5) At 1280x1880 the summary was out of view; the summary presses were redone at 1280x2300 headless CDP only, not X11.",
+    "evidence": "logs/d_stop.log, logs/d2_stop.log, H/h_attack.json, logs/g_stopx.log, G/out/tall_*.jsonl, G/out/tall2_cdp.jsonl"
+   },
+   {
+    "severity": "note",
+    "detail": "Shared with M7C, not new (M7b's render-blocking expect link): a Stop while the new page is still render-blocked (before #about-h) leaves it unrevealed: no frame for 9 s and screenshots time out. Clicks still work (the brand link navigates). Behaviour is identical in both trees.",
+    "evidence": "logs/g_stopx.log (desk), B/b_neg.json stop_prereveal"
+   },
+   {
+    "severity": "note",
+    "detail": "Inherent to the design: during a slow arrival the keep sets html min-height to exactly y + viewport, so the reader cannot scroll further down until content arrives (wheel, key, script and scrollbar moved 0; M7C likewise stops at the bottom of its partial document). If load never completes (a hanging font or a held near picture), the hold (overflow-anchor:none, window listeners, ResizeObserver) lasts until the reader's first wheel, key, press or scroll releases it.",
+    "evidence": "H/g_attack.json fight_*, H/g_scrollbar.json, H/h_attack2.json fonthang"
+   }
+  ],
+  "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e98/gate/k1-code"
+ },
+ {
+  "verdict": "pass",
+  "summary": "k1-dark: the bar is met. At low machine load, NEW (K1b) and M7C both had 0 dark root frames. I recorded 360 desktop cuts at 1280x720, all warm switches: 288 with the pointer gliding through the commit and 72 plain clicks, with NEW and M7C taking turns run by run over 48 batches. Glide cuts with a dark stretch: d-core NEW 0/48 vs M7C 0/48, d-hemi 0/48 vs 0/48, d-hemi10 0/48 vs 0/48, pooled 0/144 vs 0/144 (Fisher one-sided NEW > M7C, p = 1.0). There were no partly dark frames either. Frames per dark stretch: no stretches in either tree, so nothing to compare. Plain clicks: 0 dark frames in 36 NEW and 36 M7C runs. Every batch started at a 1-minute load of 1.41 or less (range 0.08-1.41; one 20 s wait, no cap hit). Load at the press was 0.06-2.33 (median 0.7). The CPU stall in the 400 ms after the press was 9-30 ms per run, so every run sits in the under-50 ms band; the 50-150 and 150+ bands are empty. To show the setup can see dark frames: with the renderer's CPU slowed 4x through DevTools, 4 of 4 cuts (2 per tree) showed full-screen #121114 frames, 2-3 each, while the machine load stayed at 0.9. My copy of the analysis script also gives exactly the earlier gate's results on 3 of its recordings. Margin note: NEW's first content frame comes later than M7C's. The median gap from reveal to first content is 37.0 vs 27.9 ms (max 47.8 vs 48.2, none at 50 ms or more), the mean time from press to first content is +5.0 ms (p = 0.0005), and the stall is 18.1 vs 15.7 ms. At this load that never gave a dark frame.",
+  "checks": [
+   {
+    "name": "Real-Chrome setup and back/forward cache",
+    "result": "pass",
+    "detail": "Launched with real.js (launchOpts, headed on Xvfb :911): back/forward cache ON, paint holding ON, no --allow-pre-commit-input. The init script sets sessionStorage earf-opened=1 in every context. bfcheck.js does a chip click, then history back: pageshow.persisted is true on /core/ice for both NEW and M7C (logs/bfcheck-NEW.json, logs/bfcheck-M7C.json)."
+   },
+   {
+    "name": "Touch harness rule and listener proof",
+    "result": "pass",
+    "detail": "All mouse input is raw CDP Input.dispatchMouseEvent on my own CDP session. No Playwright mouse, locators, selectors, click/tap, waitForSelector or waitForFunction; boxes come from page.evaluate and the switch is awaited with waitForURL. Just before each press, CDP DOMDebugger.getEventListeners checked window and the whole document tree (depth -1, pierce), and a CSS touch-action check ran too: 0 pointer, touch or mouse listeners and 0 touch-action regions in 360 of 360 runs, both trees. NEW's new page during the hold has only the keep script's mousedown listener (capture, passive) on window, and it is gone by the end of every run (180/180)."
+   },
+   {
+    "name": "Low load condition and per-run CPU stall",
+    "result": "pass",
+    "detail": "48 batches, each one round of 6 glide runs, with 6 clicks added every 4th round. Before each batch the script waited until the 1-minute load was 1.5 or less. Load at batch start was 0.08-1.41, with one 20 s wait and no cap hit (evidence/batch_loads.txt, logs/batch_all.log). Load at the press was 0.06-2.33, median 0.7-0.8. PSI cpu 'some' total was read just before the press and 399-404 ms after it. Stall per run: NEW glide median 18.1 ms (11.3-30.2), M7C 15.7 ms (9.4-24.5); NEW clicks 17.4 (12.3-24.4), M7C 15.1 (11.2-19.6). Per-run values are in evidence/runs.csv and evidence/sumK.json (psi_list). No other processes were running; I ran alone."
+   },
+   {
+    "name": "Recording integrity (ffprobe)",
+    "result": "pass",
+    "detail": "Every recording was checked with ffprobe for frame steps outside 8-25 ms. 360 of 360 recorded on the first try: 90 frames each (1.5 s at 60 fps), 0 gaps, 0 re-recordings, 0 page errors or rejections. The analysis checks the decoded frame count against ffprobe: 0 analysis errors."
+   },
+   {
+    "name": "Glide cuts: Core ice->fog at 300 (d-core)",
+    "result": "pass",
+    "detail": "NEW 0/48 cuts with a dark stretch (0 frames, no durations) vs M7C 0/48; Fisher one-sided p = 1.0. Reveal median 75.0 vs 73.2 ms. Reveal to first content frame: median 26.5 vs 26.9 ms, 50 ms or more 0/48 vs 0/48. Stall median 17.8 (11.8-26.6) vs 15.4 (9.4-24.3) ms. Load median 0.7 (0.08-1.7) vs 0.7 (0.07-1.85)."
+   },
+   {
+    "name": "Glide cuts: Hemisphere haze->fog at 300 (d-hemi)",
+    "result": "pass",
+    "detail": "NEW 0/48 vs M7C 0/48, p = 1.0. Reveal 75.7 vs 74.0 ms. Reveal to first content: median 38.7 vs 28.6 ms, 50 ms or more 0/48 vs 0/48. Stall 18.3 (11.3-30.2) vs 16.2 (10.6-24.5) ms. Load 0.8 (0.06-2.14) vs 0.8 (0.32-2.33)."
+   },
+   {
+    "name": "Glide cuts: Hemisphere ember->dust, chips 10% down (d-hemi10)",
+    "result": "pass",
+    "detail": "NEW 0/48 vs M7C 0/48, p = 1.0. Reveal 74.7 vs 74.2 ms. Reveal to first content: median 38.2 vs 27.8 ms, 50 ms or more 0/48 vs 0/48. Stall 18.1 (11.7-25.3) vs 15.6 (10.6-23.6) ms. Load 0.8 (0.32-1.97) vs 0.8 (0.3-2.14)."
+   },
+   {
+    "name": "Pooled Fisher test and stall bands",
+    "result": "pass",
+    "detail": "Pooled glide: NEW 0/144 vs M7C 0/144, one-sided p = 1.0, so NEW is not more often dark (the bar needs p >= 0.05). Stall bands: under 50 ms NEW 0/144 vs M7C 0/144, p = 1.0; 50-150 ms 0/0 vs 0/0 and 150 ms or more 0/0 vs 0/0 (empty at this load)."
+   },
+   {
+    "name": "Frames per dark stretch (NEW at most M7C + 0.5)",
+    "result": "pass",
+    "detail": "No dark stretches in either tree (0 in 144 NEW and 144 M7C glides), so there is nothing to compare and NEW cannot be higher. No partly dark frames in any run."
+   },
+   {
+    "name": "Plain clicks (pointer still): 0 dark frames in both trees",
+    "result": "pass",
+    "detail": "NEW 0 dark frames in 36 clicks (12 per case), M7C 0 in 36. Reveal to first content: median 37.7 vs 28.2 ms, 50 ms or more 0/36 vs 0/36. Stall 17.4 vs 15.1 ms. Load 0.27-1.49 at the press."
+   },
+   {
+    "name": "The setup can see dark frames (positive control)",
+    "result": "pass",
+    "detail": "Same recorder, plus DevTools CPU throttling 4x on the renderer set just before the press (machine load stayed at 0.87-0.94), on d-hemi10. 4 of 4 cuts were dark (NEW 2 and 3 frames, M7C 2 and 2). The dark stretch is the first changed frame, at 164-182 ms after the press, then content follows (evidence/control.json and the evidence/CTL_*.png strips). My copy of anaDark.py also gives exactly the earlier gate's results on 3 of its F recordings (2 dark, 1 clean)."
+   },
+   {
+    "name": "First content timing, NEW vs M7C (margin, not part of the bar)",
+    "result": "note",
+    "detail": "Time from press to first content frame, glide pooled: NEW mean 110.3 vs M7C 105.3 ms (+5.0 ms, Mann-Whitney p = 0.0005). NEW's first content came one 60 fps frame later (108 ms or more) in 92/144 runs vs 51/144 for M7C. Reveal to first content: median 37.0 vs 27.9 ms (p = 0.002), max 47.8 vs 48.2. CPU stall is higher for NEW (18.1 vs 15.7 ms median, p < 0.001). This fits the lane's claim of a first paint 8-11 ms later because the near pictures load eagerly."
+   },
+   {
+    "name": "Sanity: keep place versus top landing",
+    "result": "pass",
+    "detail": "At rest NEW had the chips row at the same screen height as before the press in 180/180 runs (glides and clicks). M7C landed at the page top in 180/180, as its base behaviour says."
+   }
+  ],
+  "issues": [
+   {
+    "severity": "note",
+    "detail": "NEW leaves less margin before a dark frame than M7C. Its first content frame after the reveal is about 9 ms later at the median (37.0 vs 27.9 ms), +5 ms on average from the press, and one 60 fps frame later in 92/144 vs 51/144 runs. It also causes about 2.4 ms more CPU stall per cut. At low load no run reached the roughly 50 ms point where dark frames start (max 47.8 NEW, 48.2 M7C). Under 4x renderer throttling both trees went dark, NEW with stretches of 2-3 frames and M7C with 2. How this plays out at higher load is the high-load frames checker's question, not settled here.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e98/gate/k1-dark/evidence/runs.csv; /tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e98/gate/k1-dark/evidence/control.json"
+   },
+   {
+    "severity": "note",
+    "detail": "Zero against zero only rules out a large difference. With 144 cuts per tree and none dark, the 95% upper bound on either tree's dark rate at this load is about 2% (3/144). At this load every run's stall was under 30 ms, so the 50-150 ms and 150+ ms band tests are empty and add nothing beyond the pooled test.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e98/gate/k1-dark/evidence/sumK.json"
+   },
+   {
+    "severity": "note",
+    "detail": "Batches started at a load of 1.41 or less as asked, but the 1-minute load rose within a batch from my own runs: up to 2.33 at the press in batch 2 (rounds 32-47), median 0.7-0.8. Because the trees took turns run by run and swapped order every round, both trees saw the same load (medians identical per case).",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e98/gate/k1-dark/logs/batch_all.log"
+   },
+   {
+    "severity": "note",
+    "detail": "Every PID I started is in pids.txt: Xvfb :911, the servers on 9011 (NEW) and 9012 (M7C), both batch shells, and each run's node and ffmpeg. All were stopped by PID or exited on their own. Ports 9011 and 9012 and the X911 socket are closed, and nothing is left running. Ports 9013 and 9014 were not used. No repository or site tree was touched.",
+    "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e98/gate/k1-dark/pids.txt"
+   }
+  ],
+  "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e98/gate/k1-dark"
+ }
+]
