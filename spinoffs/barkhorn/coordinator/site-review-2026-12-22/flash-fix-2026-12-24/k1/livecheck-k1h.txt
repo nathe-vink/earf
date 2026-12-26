@@ -1,0 +1,25 @@
+ok   served files byte for byte: 475/475
+ok   the K1h keep script (line 8, the earf-parsed hold and the blocking guard) on 32/32 live product pages
+ok   404 page answers 404 (404)
+ok   404 body equals the tree's 404.html
+ok   / has the noindex meta
+ok   /core/fog has the noindex meta
+ok   /contact has the noindex meta
+ok   /s/core-dust has the noindex meta
+ok   / X-Robots-Tag: x-robots-tag: noindex, nofollow
+ok   /core/fog X-Robots-Tag: x-robots-tag: noindex, nofollow
+ok   /brand/small/earf-globe-white-32.svg X-Robots-Tag: x-robots-tag: noindex, nofollow
+ok   /img/rc/core-ember.webp X-Robots-Tag: x-robots-tag: noindex, nofollow
+ok   /robots.txt X-Robots-Tag: x-robots-tag: noindex, nofollow
+ok   robots.txt still has Disallow: /
+ok   /brand/ cache-control: public, max-age=3600, must-revalidate
+ok   /img/ cache-control: public, max-age=3600, must-revalidate
+ok   /assets/ cache-control: public, max-age=31536000, immutable
+ok   /colors/acid redirects (308 https://www.earf.world/tropos/acid)
+ok   /tropos redirects (308 https://www.earf.world/tropos/ember)
+ok   /lighting redirects (307 https://www.earf.world/#family)
+ok   /core redirects (308 https://www.earf.world/core/ember)
+ok   /mantle redirects (308 https://www.earf.world/mantle/ember)
+ok   /hemisphere redirects (308 https://www.earf.world/hemisphere/ember)
+ok   /s/colour-ember redirects (308 https://www.earf.world/s/color-ember)
+RESULT ok=24 bad=0
