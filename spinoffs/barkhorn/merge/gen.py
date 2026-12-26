@@ -623,6 +623,7 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
         # started, it comes off and the keep is dropped, so the page reveals at its top as M7C does (Chromium stops
         # holding the old page at about 4 s and shows the root colour); following the current chip again (a same-address
         # 'replace', never a reload) keeps the place, and a keyboard one keeps the focus on the chip
+        # (K1f) the deadline's test is 'not yet revealed' (any cause of a held first paint), not 'target not parsed'
         # (K1b) a pinch releases the hold only when visualViewport.scale changes; a viewport resize without one (the
         # first frame on a slow cold load, a phone's URL bar) no longer drops it before the title font arrives
         cv += '\n<script>' + HEAD_JS + '</script>'

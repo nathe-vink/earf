@@ -10,11 +10,11 @@
 const { chromium } = require('playwright'); const { launchOpts } = require('./real.js'); const http = require('http'); const fs = require('fs');
 const { spawn, execFileSync } = require('child_process'); const sleep = ms => new Promise(r => setTimeout(r, ms));
 const SITE = process.env.SITE, TREE = process.env.TREE || 'T', OUT = process.env.OUT, PORT = +(process.env.PORT || 8990); fs.mkdirSync(OUT, { recursive: true });
-let STALL = 0, TARGET = '';
+let STALL = 0, TARGET = '', SPLIT = 'about';
 http.createServer((q, r) => { let f = q.url.split('?')[0]; if (/^\/(tropos|mantle|hemisphere|core)\/[a-z]+$/.test(f)) f += '.html'; if (f === '/') f = '/index.html'; let buf; try { buf = fs.readFileSync(SITE + f); } catch (e) { r.writeHead(404); return r.end(); }
   const ty = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', webp: 'image/webp', woff2: 'font/woff2', png: 'image/png' }[f.split('.').pop()] || 'application/octet-stream';
   r.writeHead(200, { 'content-type': ty, 'cache-control': f.endsWith('.html') ? 'no-store' : 'max-age=3600' });
-  if (STALL && f === TARGET + '.html') { const i = buf.indexOf('id="about-h"'), c = buf.indexOf('</h2>', i) + 5; r.write(buf.slice(0, c)); setTimeout(() => { try { r.end(buf.slice(c)); } catch (e) {} }, STALL); return; }
+  if (STALL && f === TARGET + '.html') { const i = buf.indexOf(SPLIT === 'about' ? 'id="about-h"' : 'id="specs-h"'), c = SPLIT === 'inspec' ? buf.indexOf('02 &nbsp;Spec', i) + '02 &nbsp;Spec'.length : buf.indexOf('</h2>', i) + 5; r.write(buf.slice(0, c)); setTimeout(() => { try { r.end(buf.slice(c)); } catch (e) {} }, STALL); return; }
   r.end(buf); }).listen(PORT);
 const X = (...a) => execFileSync('xdotool', a.map(String));
 function flat(file, W, H) { const raw = require('child_process').spawnSync('ffmpeg', ['-loglevel', 'error', '-i', file, '-vf', `scale=${W >> 3}:${H >> 3}`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: 1 << 30 }).stdout;
@@ -44,7 +44,7 @@ function flat(file, W, H) { const raw = require('child_process').spawnSync('ffmp
     const o = await p.evaluate(h => { const a = document.querySelector(`nav.chips a[href="${h}"]`).getBoundingClientRect(); return { x: a.left + a.width / 2, y: a.top + a.height / 2, top: +document.querySelector('nav.chips').getBoundingClientRect().top.toFixed(2), sy: scrollY }; }, `/${pc}/${to}`);
     const vw = ph ? 390 : 1280, vh = ph ? 664 : 720, W = Math.round(vw * sc) & ~1, H = Math.round(vh * sc) & ~1;
     const file = `${OUT}/${TREE}-${cs.replace(/:/g, '_')}.mkv`; if (process.env.DBG) console.log('grab', W, H, ox, oy, sc);
-    if (kind === 'stall') STALL = +a2;
+    if (kind === 'stall') { STALL = +a2; SPLIT = cs.split(':')[3] || 'about'; }
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'x11grab', '-framerate', '60', '-video_size', `${W}x${H}`, '-i', `${process.env.DISPLAY}+${Math.round(ox)},${Math.round(oy)}`, '-c:v', 'libx264rgb', '-qp', '0', '-preset', 'ultrafast', file]); const ffDone = new Promise(r => ff.on('close', r));
     await sleep(700);
     const sxy = [Math.round(ox + o.x * sc), Math.round(oy + o.y * sc)];
