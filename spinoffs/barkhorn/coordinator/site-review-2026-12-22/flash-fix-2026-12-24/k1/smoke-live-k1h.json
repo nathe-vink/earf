@@ -1,0 +1,817 @@
+[
+ {
+  "dev": "phone",
+  "pc": "hemisphere",
+  "from": "ember",
+  "to": "dust",
+  "how": "tap",
+  "old": {
+   "sy": 396,
+   "chip": 298.609375,
+   "x": 150.25,
+   "y": 324.109375
+  },
+  "landed": {
+   "u": "/hemisphere/dust",
+   "sy": 396,
+   "chip": 298.609375,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "BODY",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "again": {
+   "u": "/hemisphere/dust",
+   "sy": 396,
+   "chip": 298.609375,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "BODY",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "back": {
+   "u": "/hemisphere/ember",
+   "sy": 396,
+   "chip": 298.609375,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "A",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "logo": {
+   "u": "/",
+   "sy": 0
+  },
+  "log": [
+   {
+    "p": "/hemisphere/ember",
+    "t": 1798288363610,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/hemisphere/ember",
+    "t": 1798288363659,
+    "ev": "raf1",
+    "sy": 0,
+    "chip": 694.609375
+   },
+   {
+    "p": "/hemisphere/ember",
+    "t": 1798288363707,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   },
+   {
+    "p": "/hemisphere/dust",
+    "t": 1798288365113,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/hemisphere/dust",
+    "t": 1798288365115,
+    "ev": "raf1",
+    "sy": 396,
+    "chip": 298.609375
+   },
+   {
+    "p": "/hemisphere/dust",
+    "t": 1798288365126,
+    "ev": "show",
+    "persisted": false,
+    "sy": 396
+   },
+   {
+    "p": "/hemisphere/dust",
+    "t": 1798288367699,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   },
+   {
+    "p": "/hemisphere/dust",
+    "t": 1798288367699,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/hemisphere/dust",
+    "t": 1798288367700,
+    "ev": "raf1",
+    "sy": 396,
+    "chip": 298.609375
+   },
+   {
+    "p": "/hemisphere/ember",
+    "t": 1798288370683,
+    "ev": "show",
+    "persisted": true,
+    "sy": 396
+   },
+   {
+    "p": "/hemisphere/ember",
+    "t": 1798288370693,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/hemisphere/ember",
+    "t": 1798288370694,
+    "ev": "raf1",
+    "sy": 396,
+    "chip": 298.609375
+   },
+   {
+    "p": "/",
+    "t": 1798288402587,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/",
+    "t": 1798288402591,
+    "ev": "raf1",
+    "sy": 0,
+    "chip": null
+   },
+   {
+    "p": "/",
+    "t": 1798288402607,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   }
+  ],
+  "pageErrors": [],
+  "verdict": {
+   "noFade": true,
+   "keptFirstFrame": true,
+   "keptAtRest": true,
+   "focus": true,
+   "againKept": true,
+   "backKept": true,
+   "logoTop": true,
+   "noErrors": true
+  }
+ },
+ {
+  "dev": "phone",
+  "pc": "core",
+  "from": "ice",
+  "to": "smoke",
+  "how": "tap",
+  "old": {
+   "sy": 389,
+   "chip": 299.2578125,
+   "x": 329.25,
+   "y": 383.7578125
+  },
+  "landed": {
+   "u": "/core/smoke",
+   "sy": 389,
+   "chip": 299.2578125,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "BODY",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "again": {
+   "u": "/core/smoke",
+   "sy": 389,
+   "chip": 299.2578125,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "BODY",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "back": {
+   "u": "/core/ice",
+   "sy": 389,
+   "chip": 299.2578125,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "A",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "logo": {
+   "u": "/",
+   "sy": 0
+  },
+  "log": [
+   {
+    "p": "/core/ice",
+    "t": 1798288404476,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/core/ice",
+    "t": 1798288404481,
+    "ev": "raf1",
+    "sy": 0,
+    "chip": 688.2578125
+   },
+   {
+    "p": "/core/ice",
+    "t": 1798288404505,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   },
+   {
+    "p": "/core/smoke",
+    "t": 1798288405880,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/core/smoke",
+    "t": 1798288405880,
+    "ev": "raf1",
+    "sy": 389,
+    "chip": 299.2578125
+   },
+   {
+    "p": "/core/smoke",
+    "t": 1798288405890,
+    "ev": "show",
+    "persisted": false,
+    "sy": 389
+   },
+   {
+    "p": "/core/smoke",
+    "t": 1798288408458,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   },
+   {
+    "p": "/core/smoke",
+    "t": 1798288408459,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/core/smoke",
+    "t": 1798288408459,
+    "ev": "raf1",
+    "sy": 389,
+    "chip": 299.2578125
+   },
+   {
+    "p": "/core/ice",
+    "t": 1798288411441,
+    "ev": "show",
+    "persisted": true,
+    "sy": 389
+   },
+   {
+    "p": "/core/ice",
+    "t": 1798288411442,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/core/ice",
+    "t": 1798288411443,
+    "ev": "raf1",
+    "sy": 389,
+    "chip": 299.2578125
+   },
+   {
+    "p": "/",
+    "t": 1798288443365,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/",
+    "t": 1798288443369,
+    "ev": "raf1",
+    "sy": 0,
+    "chip": null
+   },
+   {
+    "p": "/",
+    "t": 1798288443382,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   }
+  ],
+  "pageErrors": [],
+  "verdict": {
+   "noFade": true,
+   "keptFirstFrame": true,
+   "keptAtRest": true,
+   "focus": true,
+   "againKept": true,
+   "backKept": true,
+   "logoTop": true,
+   "noErrors": true
+  }
+ },
+ {
+  "dev": "desk",
+  "pc": "tropos",
+  "from": "haze",
+  "to": "poison",
+  "how": "click",
+  "old": {
+   "sy": 153,
+   "chip": 323.9375,
+   "x": 287.125,
+   "y": 363.9375
+  },
+  "landed": {
+   "u": "/tropos/poison",
+   "sy": 153,
+   "chip": 323.9375,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "BODY",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "again": {
+   "u": "/tropos/poison",
+   "sy": 153,
+   "chip": 323.9375,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "BODY",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "back": {
+   "u": "/tropos/haze",
+   "sy": 153,
+   "chip": 323.9375,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "A",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "logo": {
+   "u": "/",
+   "sy": 0
+  },
+  "log": [
+   {
+    "p": "/tropos/haze",
+    "t": 1798288445260,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/tropos/haze",
+    "t": 1798288445261,
+    "ev": "raf1",
+    "sy": 0,
+    "chip": 476.9375
+   },
+   {
+    "p": "/tropos/haze",
+    "t": 1798288445295,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   },
+   {
+    "p": "/tropos/poison",
+    "t": 1798288446673,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/tropos/poison",
+    "t": 1798288446675,
+    "ev": "raf1",
+    "sy": 153,
+    "chip": 323.9375
+   },
+   {
+    "p": "/tropos/poison",
+    "t": 1798288446687,
+    "ev": "show",
+    "persisted": false,
+    "sy": 153
+   },
+   {
+    "p": "/tropos/poison",
+    "t": 1798288449254,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   },
+   {
+    "p": "/tropos/poison",
+    "t": 1798288449255,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/tropos/poison",
+    "t": 1798288449256,
+    "ev": "raf1",
+    "sy": 153,
+    "chip": 323.9375
+   },
+   {
+    "p": "/tropos/haze",
+    "t": 1798288452227,
+    "ev": "show",
+    "persisted": true,
+    "sy": 153
+   },
+   {
+    "p": "/tropos/haze",
+    "t": 1798288452240,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/tropos/haze",
+    "t": 1798288452240,
+    "ev": "raf1",
+    "sy": 153,
+    "chip": 323.9375
+   },
+   {
+    "p": "/",
+    "t": 1798288484149,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/",
+    "t": 1798288484153,
+    "ev": "raf1",
+    "sy": 0,
+    "chip": null
+   },
+   {
+    "p": "/",
+    "t": 1798288484182,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   }
+  ],
+  "pageErrors": [],
+  "verdict": {
+   "noFade": true,
+   "keptFirstFrame": true,
+   "keptAtRest": true,
+   "focus": true,
+   "againKept": true,
+   "backKept": true,
+   "logoTop": true,
+   "noErrors": true
+  }
+ },
+ {
+  "dev": "desk",
+  "pc": "mantle",
+  "from": "ember",
+  "to": "fog",
+  "how": "enter",
+  "old": {
+   "sy": 153,
+   "chip": 323.9375,
+   "x": 496.375,
+   "y": 363.9375
+  },
+  "landed": {
+   "u": "/mantle/fog",
+   "sy": 153,
+   "chip": 323.9375,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "current-chip",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "again": {
+   "u": "/mantle/fog",
+   "sy": 153,
+   "chip": 323.9375,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "current-chip",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "back": {
+   "u": "/mantle/ember",
+   "sy": 153,
+   "chip": 323.9375,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "A",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "logo": {
+   "u": "/",
+   "sy": 0
+  },
+  "log": [
+   {
+    "p": "/mantle/ember",
+    "t": 1798288486046,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/mantle/ember",
+    "t": 1798288486046,
+    "ev": "raf1",
+    "sy": 0,
+    "chip": 476.9375
+   },
+   {
+    "p": "/mantle/ember",
+    "t": 1798288486095,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   },
+   {
+    "p": "/mantle/fog",
+    "t": 1798288487481,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/mantle/fog",
+    "t": 1798288487482,
+    "ev": "raf1",
+    "sy": 153,
+    "chip": 323.9375
+   },
+   {
+    "p": "/mantle/fog",
+    "t": 1798288487494,
+    "ev": "show",
+    "persisted": false,
+    "sy": 153
+   },
+   {
+    "p": "/mantle/fog",
+    "t": 1798288490060,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   },
+   {
+    "p": "/mantle/fog",
+    "t": 1798288490073,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/mantle/fog",
+    "t": 1798288490074,
+    "ev": "raf1",
+    "sy": 153,
+    "chip": 323.9375
+   },
+   {
+    "p": "/mantle/ember",
+    "t": 1798288493041,
+    "ev": "show",
+    "persisted": true,
+    "sy": 153
+   },
+   {
+    "p": "/mantle/ember",
+    "t": 1798288493056,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/mantle/ember",
+    "t": 1798288493056,
+    "ev": "raf1",
+    "sy": 153,
+    "chip": 323.9375
+   },
+   {
+    "p": "/",
+    "t": 1798288524959,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/",
+    "t": 1798288524964,
+    "ev": "raf1",
+    "sy": 0,
+    "chip": null
+   },
+   {
+    "p": "/",
+    "t": 1798288524975,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   }
+  ],
+  "pageErrors": [],
+  "verdict": {
+   "noFade": true,
+   "keptFirstFrame": true,
+   "keptAtRest": true,
+   "focus": true,
+   "againKept": true,
+   "backKept": true,
+   "logoTop": true,
+   "noErrors": true
+  }
+ },
+ {
+  "dev": "desk",
+  "pc": "core",
+  "from": "fog",
+  "to": "acid",
+  "how": "click",
+  "old": {
+   "sy": 153,
+   "chip": 323.9375,
+   "x": 217.375,
+   "y": 363.9375
+  },
+  "landed": {
+   "u": "/core/acid",
+   "sy": 153,
+   "chip": 323.9375,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "BODY",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "again": {
+   "u": "/core/acid",
+   "sy": 153,
+   "chip": 323.9375,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "BODY",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "back": {
+   "u": "/core/fog",
+   "sy": 153,
+   "chip": 323.9375,
+   "ma": "",
+   "oa": "",
+   "st": "",
+   "focus": "A",
+   "expect": "#about-h",
+   "rec": null
+  },
+  "logo": {
+   "u": "/",
+   "sy": 0
+  },
+  "log": [
+   {
+    "p": "/core/fog",
+    "t": 1798288526900,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/core/fog",
+    "t": 1798288526901,
+    "ev": "raf1",
+    "sy": 0,
+    "chip": 476.9375
+   },
+   {
+    "p": "/core/fog",
+    "t": 1798288526944,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   },
+   {
+    "p": "/core/acid",
+    "t": 1798288528321,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/core/acid",
+    "t": 1798288528322,
+    "ev": "raf1",
+    "sy": 153,
+    "chip": 323.9375
+   },
+   {
+    "p": "/core/acid",
+    "t": 1798288528344,
+    "ev": "show",
+    "persisted": false,
+    "sy": 153
+   },
+   {
+    "p": "/core/acid",
+    "t": 1798288530912,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   },
+   {
+    "p": "/core/acid",
+    "t": 1798288530912,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/core/acid",
+    "t": 1798288530913,
+    "ev": "raf1",
+    "sy": 153,
+    "chip": 323.9375
+   },
+   {
+    "p": "/core/fog",
+    "t": 1798288533883,
+    "ev": "show",
+    "persisted": true,
+    "sy": 153
+   },
+   {
+    "p": "/core/fog",
+    "t": 1798288533893,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/core/fog",
+    "t": 1798288533893,
+    "ev": "raf1",
+    "sy": 153,
+    "chip": 323.9375
+   },
+   {
+    "p": "/",
+    "t": 1798288565803,
+    "ev": "reveal",
+    "vt": false
+   },
+   {
+    "p": "/",
+    "t": 1798288565803,
+    "ev": "raf1",
+    "sy": 0,
+    "chip": null
+   },
+   {
+    "p": "/",
+    "t": 1798288565823,
+    "ev": "show",
+    "persisted": false,
+    "sy": 0
+   }
+  ],
+  "pageErrors": [],
+  "verdict": {
+   "noFade": true,
+   "keptFirstFrame": true,
+   "keptAtRest": true,
+   "focus": true,
+   "againKept": true,
+   "backKept": true,
+   "logoTop": true,
+   "noErrors": true
+  }
+ }
+]
