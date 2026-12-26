@@ -613,6 +613,9 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
         # (K1, the coordinator's 20:48 note) keep-place only: no cross-document view transition, no hold, no press
         # layer, no ta(): a chip switch cuts straight to the new colour at the reader's place, and every press is the
         # browser's own, as on M7C (keep-head.js: the record at pageswap, keep() at pagereveal, the eager pictures)
+        # (K1c) on a chip arrival the first paint also waits for the first section heading that stood at or below the
+        # window's bottom on the old page (recorded at pageswap; same piece, same layout), so the kept place is never shown
+        # half-built on a slow line; every other load keeps only the #about-h expect link
         # (K1b) a pinch releases the hold only when visualViewport.scale changes; a viewport resize without one (the
         # first frame on a slow cold load, a phone's URL bar) no longer drops it before the title font arrives
         cv += '\n<script>' + HEAD_JS + '</script>'
@@ -1157,14 +1160,9 @@ def not_found():
 </main>
 {footer()}'''
     # no contact section on this page: its header and footer send Contact to the contact page
-    # (M8d) a colour chip that leads here (a missing colour) starts a fade this page does not opt in to; Chromium rejects
-    # it on this page, and only that rejection is kept quiet
-    quiet = ('\n<script>addEventListener("unhandledrejection",function(e){var r=e.reason;'
-             'if(r&&r.name==="InvalidStateError"&&/ViewTransition opt-in disabled$/.test(r.message||""))e.preventDefault()})</script>')
+    # (K1c) no fade on the product pages, so no rejection to quiet here (the M8d listener is gone: 404 as on main)
     out = page('Not found · EARF', 'That page does not exist.', body, 'not-found', head=header('paper', cls='in-flow'), path='/404').replace('href="#contact"', 'href="/contact"')
-    vp = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
-    assert out.count(vp) == 1
-    return out.replace(vp, vp + quiet)
+    return out
 
 
 # ---------------------------------------------------------------- write
