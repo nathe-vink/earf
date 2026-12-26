@@ -616,6 +616,9 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
         # (K1c) on a chip arrival the first paint also waits for the first section heading that stood at or below the
         # window's bottom on the old page (recorded at pageswap; same piece, same layout), so the kept place is never shown
         # half-built on a slow line; every other load keeps only the #about-h expect link
+        # (K1d) the inserted expect link comes off as soon as the document leaves 'loading' (a Stop never leaves the page
+        # unrevealed); after a keyboard switch (a chip click with detail 0) the new page's current chip takes focus, without
+        # a scroll, so Tab carries on from the chips
         # (K1b) a pinch releases the hold only when visualViewport.scale changes; a viewport resize without one (the
         # first frame on a slow cold load, a phone's URL bar) no longer drops it before the title font arrives
         cv += '\n<script>' + HEAD_JS + '</script>'
@@ -991,7 +994,7 @@ def lqip_fit(src, cells=180):
 HALO_LOG = []
 
 
-def ph_ink(ground, lqip):
+def ph_ink(ground, lqip, target=7):
     import io, base64
     rgb = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
     cells = np.asarray(Image.open(io.BytesIO(base64.b64decode(lqip.split(',', 1)[1]))).convert('RGB')).astype(float)
@@ -999,7 +1002,7 @@ def ph_ink(ground, lqip):
     ink = max(INKS, key=lambda k: _cr(rgb(k), behind))
     lb, far = _lin(behind), (np.zeros(3) if ink == '#FFFFFF' else np.ones(3))
     halo, t = [int(round(v)) for v in behind], 0.0
-    while _cr(rgb(ink), halo) < 7 and t < 1:
+    while _cr(rgb(ink), halo) < target and t < 1:
         t += 0.02
         halo = [int(round(v)) for v in _srgb(lb * (1 - t) + far * t)]
     HALO_LOG.append((ground, ink, _hexc(halo), round(_cr(rgb(ink), halo), 2)))
@@ -1015,8 +1018,11 @@ def ph_extra(src):
 
 
 def first_extra(prod, src):
+    # (K1d) the hero's halo as the About rows': painted in the colour its ink was chosen against, taken toward the far
+    # side of the ink until 15:1 (at 7:1 four Tropos heroes on phones still read below M7C's per line)
     g, l = ground_of(prod, src), lqip_of(src)
-    return f'--ground:{g};--lqip:url({l});--ground-ink:{ground_ink(g, l)}'
+    ink, halo = ph_ink(g, l, 15)
+    return f'--ground:{g};--lqip:url({l});--ground-ink:{ink};--ground-halo:{halo}'
 
 
 HERO = {  # the first picture: file, alt, desktop and phone focal points
