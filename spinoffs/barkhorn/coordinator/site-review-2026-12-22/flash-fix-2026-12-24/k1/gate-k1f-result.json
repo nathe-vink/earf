@@ -1,0 +1,448 @@
+{
+ "run": "wf_0f0a62a4-022",
+ "tree": "tree31 (K1f r51 1558d4a9a9 / c8 4194cbfc65)",
+ "agents": {
+  "frames": {
+   "verdict": "fail",
+   "summary": "FAIL, on one point K1f inherits from K1c/K1d's design. K1d's blocker is fixed in every case I ran. On tall windows, the kept place can show a half-built view when the new colour's About section is shorter than the old one's.\n\nFixed: the dark screen on long HTML stalls.\n- Stall right after #about-h: NEW had 0 dark frames in 15 of 15 runs (desktop Core at 300, desktop Hemisphere with the chips 10% down, phone Tropos and Mantle at 40%; 2, 3.5, 4.5 and 6 s).\n  - 2 s: NEW kept the old page about 2.05-2.10 s, then showed the complete page at the kept place (reveal 2010 ms after responseStart).\n  - 3.5 s and longer: the deadline fired 3003-3007 ms after responseStart. The old page was held until about 3.07-3.10 s, then the top view appeared.\n  - That top view equals M7C's top view pixel for pixel: the median share of differing pixels is 0 in all 15 deadline cases (out/cmpTop.json).\n  - K1D (control): 31-32 dark frames at 4.5 s and 120-122 at 6 s. M7C showed its top view 78-135 ms after the press.\n- Deeper target: at 1280x1700, Core at 300, the target is #colors-h. With a stall right before that heading, NEW had 0 dark frames and landed at the top by the deadline at about 3.0 s. K1D had 32 and 122 dark frames.\n- Stall before #about-h, 6 s (pre-existing): NEW 122 dark frames, M7C 121-122. NEW equals M7C.\n\nLane finding confirmed: Chromium 158 satisfies an expect link when the element is inserted. With the HTML held inside #specs-h, NEW revealed at the kept place 20-32 ms after responseStart, with #specs-h holding \"02 Spec\" (K1E 22-30 ms, K1D 19-31 ms). At 1280x720 and on the 390x664 phone the partial heading is below the fold. The only difference from the page at rest is the LIGHT button, which the deferred script adds. It is also missing in M7C's top view during stalls.\n\nThe failure: the old page picks x (the heading the new page waits for) from its own layout. Ember's About section is longer than the other colours' (Hemisphere +424 px, Core and Mantle +720 px at 1280 wide). So after an Ember-to-other switch on a tall window, x can be inside the view in the new page. The first paint is released when x is inserted, so content after x is not parsed yet.\n- 1280x1700, Hemisphere Ember to Dust, chips 10% down:\n  - Stall inside the heading: 268 half-built frames (4.45 s) at the kept place: \"02 SPEC\", the label and the figures missing, a dark band below.\n  - Stall right after the heading's end tag: 267 frames.\n  - Plain slow line, no stall: 1 half-built first frame in 3 of 3 runs.\n  - K1D: the same 267 frames.\n- 1280x1300 (chips 10 px above the top) and 1024x1300 (chips at the top): \"02 SPEC\" cut short for 4.45 s with a stall inside the heading.\n- Probe: affected at 1280x1300, 820x1100, 1024x1300 and 1280x1700. Not affected at 1280x720-1200, 1366x650, 1536x730, 1440x900, 1680x1000, 1920 and 2560 wide windows, or the phones.\n\nEverything else passed:\n- B, double activation: 14 of 14 ended at the kept place, chips at 0.000 px. Each second activation made a same-address replace navigation. 0 dark and 0 half-built frames. Focus was on the current chip with focus ring after all 7 keyboard runs.\n- C: slow line 8 of 8, 2 s pause 4 of 4, warm switches 12 of 12 complete at the place on the first new frame. Cold loads 4 of 4: chips within 0.0004 px through load and fonts, pictures from placeholder to picture, never flat page colour. Back/forward 4 of 4 with 0 frames elsewhere.\n- D, X11 glide: slow line 0 of 10 runs with dark frames against M7C 0 of 10; fast server 0 of 12 against 0 of 12; load 1.5 or less before every run.\n- 191 runs had 0 pointer or touch listeners, 0 errors, and nothing left behind. 195 recordings had 0 timestamp gaps.",
+   "checks": [
+    {
+     "name": "Real-Chrome setup and OS-level input",
+     "result": "pass",
+     "detail": "Headed Chromium 1243 on Xvfb :961 (1600x2400), launched through e93/gate/m8c-critic/tools/real.js: back/forward cache on, paint holding on, no --allow-pre-commit-input. Phone runs used --force-device-scale-factor=2 plus deviceScaleFactor 2 (390x664). The init script sets earf-opened=1 in every context and adds only pageswap, pagereveal, pageshow and readystatechange listeners plus a rAF trace. Desktop presses, double clicks, glides, Enter keys and alt+Left/Right were real X11 input (xdotool). Phone taps were raw CDP touch, sent without moves. There was no Playwright mouse or locator; chips were focused by script for keyboard runs. Server: the k1d-critic's srv.py (vercel.json routing) with NEW tree31 on 8961, K1D tree29 on 8962, M7C tree17 on 8963 and K1E tree30 on 8964. Trees were interleaved run by run in A and D. 60 fps x11grab, lossless."
+    },
+    {
+     "name": "A1 stall right after #about-h (2, 3.5, 4.5, 6 s)",
+     "result": "pass",
+     "detail": "Cases: desktop Core ice>smoke at 300 and Hemisphere ember>dust with the chips 10% down (X11 click); phone Tropos ember>dust and Mantle dust>ember with the chips 40% down (CDP tap). Each tree had 15 runs.\n- NEW: 0 dark frames in 15 of 15.\n  - 2 s: kept place, reveal 2009.6-2010.6 ms after responseStart, old page held 2049-2099 ms.\n  - 3.5/4.5/6 s: the deadline fired 3002.8-3006.8 ms after responseStart. The old page was held until 3065-3100 ms after the press; the first top-view frame came at 3082-3117 ms. The page stayed at the top.\n- K1D (control): 2 s and 3.5 s kept with 0 dark frames. 4.5 s: 31-32 dark frames (4/4). 6 s: 120-122 (4/4). The old page was dropped at 4033-4085 ms.\n- M7C: 0 dark frames; top view 78-135 ms after the press.\nThe only frames that differ from the page at rest during stalls are missing the LIGHT button (rows 660-702 at the top). It appears when parsing ends, in NEW and M7C alike."
+    },
+    {
+     "name": "A deadline reveal equals M7C's top view",
+     "result": "pass",
+     "detail": "For every case where NEW landed at the top (11 about-stalls, 2 pre-colors, 2 pre-about), I compared 36 frames from NEW's first new frame with 36 frames from M7C's first new frame, at full size. The median share of differing pixels was 0 in all 15 cases. The max was 0.0-1.1% (the stall ending inside the window in the 3.5 s cases), except one M7C frame at 1280x1700 where M7C's own About picture was not yet decoded (out/cmpTop.json; shots/A1_d-core-300-stallAbout4500_*)."
+    },
+    {
+     "name": "A2 stall inside the target heading (after \"02 &nbsp;Spec\"), 4.5 and 6 s, 1280x720 and 390x664",
+     "result": "pass",
+     "detail": "NEW revealed at the kept place 19.9-31.6 ms after responseStart, 0 dark frames (4/4). At the reveal, #specs-h text was \"02 Spec\" and both expect links were still in the head with readyState loading. This confirms that Chromium 158 releases an expect link when the element is inserted. K1E: 21.9-29.5 ms. K1D: 19.5-30.9 ms. M7C: top at 14-30 ms. Nothing visible at the kept place was half-built: phone frames equal the page at rest; desktop frames differ only in rows 360-402, the LIGHT button (shots/A2_*). The partial heading was below the fold: new #specs-h top at 1442 px (desktop) and 3004 px (phone) against viewports of 720 and 664."
+    },
+    {
+     "name": "A3 stall right after </h2> of #specs-h, 4.5 s",
+     "result": "pass",
+     "detail": "NEW kept the place and revealed 27.0 ms (desktop) and 20.3 ms (phone) after responseStart. 0 dark frames, nothing half-built in view. K1D was the same; M7C landed at the top."
+    },
+    {
+     "name": "A4 deeper target: x = colors-h, stall right before <h2 id=\"colors-h\">",
+     "result": "pass",
+     "detail": "Probe (logs/probe_x.txt): x is colors-h on a 1280x1700 window at 300 for Core ice/smoke, which have the same layout. 4.5 s and 6 s stalls:\n- NEW: 0 dark frames. The deadline fired 3004-3008 ms after responseStart, and the top view was complete on the first frame.\n- K1D: 32 and 122 dark frames.\n- M7C: top view at 0.10-0.18 s."
+    },
+    {
+     "name": "A5 stall before #about-h, 6 s (pre-existing)",
+     "result": "pass",
+     "detail": "NEW had 122 dark frames on desktop and 122 on the phone; M7C had 121 and 122. Both lost the old page at about 4.05-4.07 s and landed at the top. NEW equals M7C. K1D had 122 dark frames and kept the place."
+    },
+    {
+     "name": "A6/A7 tall windows: target heading inside the view in a shorter new colour",
+     "result": "fail",
+     "detail": "The old page picks x from its own layout. Ember's About section is longer than the other colours', so after an Ember>other switch on a tall window, the new page's #specs-h can be inside the view. The first paint is then released when #specs-h is inserted.\n- 1280x1700, Hemisphere ember>dust, chips 10% down:\n  - Stall inside the heading 4.5 s: 268 half-built frames (134-4584 ms) at the kept place: \"02 SPEC\", the label and the figures row missing, a dark band below (shots/T_NEW-dT2-*).\n  - Stall right after </h2>: 267 frames.\n  - Slow line with no stall: 1 half-built first frame in 3 of 3 runs, the figures row missing (shots/A6_*).\n  - Fast server: 0 of 2.\n  - K1D in the same in-heading stall: 267 frames.\n- 1280x1300, chips top -10 px: \"02 SPEC\" cut short and the label missing for 4.45 s (stall inside the heading). Slow line: 1 of 1 complete.\n- 1024x1300, chips top 0: \"02 SPEC\", the label and the figure tops missing for 4.45 s. Slow line: 2 of 2 complete apart from the LIGHT button (shots/A7_*).\n- At 1280x1700, Core ember>ice and Mantle ember>acid on the slow line were complete (1/1 each).\n- In the reverse direction (dust>ember), x is colors-h, and the deadline gave the top view at 3.0 s with 0 dark frames.\n- Logic probe (logs/probe_edge.txt): affected at 1280x1300 (Hemisphere, chips top -40..7 px), 820x1100 (Core, -40..40), 1024x1300 (Hemisphere -55..85; Core and Mantle narrower) and 1280x1700. Not affected at 1280x720/1000/1200, 1366x650, 1536x730, 1440x900, 1680x1000, 1920x970/1080/1200, 2560x1300/1340, 1440x1300 or the phones.\n- M7C and LIVE land at their top here (no keep)."
+    },
+    {
+     "name": "B double activation",
+     "result": "pass",
+     "detail": "14 of 14 runs ended at the kept place, chips at 0.000 px from the start position. 0 dark and 0 half-built frames.\n- Enter twice by xdotool, 60/150/300/600/1500 ms apart (Hemisphere ember>dust, chips 40%), plus Core at 300 with 300 ms: 6 runs.\n- Triple Enter at 300 ms: 1 run.\n- X11 double click at 250/400 ms (Hemisphere), plus 250 ms on Core: 3 runs.\n- Phone CDP double tap at 120/250/400 ms (Hemisphere), plus 250 ms on Tropos: 4 runs.\nEvery second activation made a real same-address navigation: activation 'replace', 2 reveals (3 for the triple Enter), second reveal 18-52 ms after its responseStart. After all 7 keyboard runs, focus was on the current chip ([aria-current], :focus-visible)."
+    },
+    {
+     "name": "C1 slow line (server trickle 150 ms / 1.6 Mbps, pictures cached)",
+     "result": "pass",
+     "detail": "8 runs: desktop Core ice>fog and Hemisphere haze>fog at 300 (X11 click), phone Tropos haze>poison and Hemisphere ember>dust at 40% (tap), 2 each. In 8 of 8 the first new frame equalled the page at rest at the kept place. 0 half-built frames, 0 flat picture boxes, 0 dark frames. Reveal 87-111 ms after responseStart; the old page was held 283-335 ms after the press."
+    },
+    {
+     "name": "C2 2 s pause after #about-h",
+     "result": "pass",
+     "detail": "4 of 4 (desktop Core 300, desktop Mantle acid>fog 10%, phone Tropos 40%, phone Hemisphere 5%). The old page was held 2049-2116 ms, then the first new frame was the complete page at the place (2066-2133 ms)."
+    },
+    {
+     "name": "C3 warm switches, fast server",
+     "result": "pass",
+     "detail": "12 of 12 (4 pieces x desktop 300, desktop 10%, phone 40%): first new frame complete at the place, 82-116 ms after the press. The page-log chips position stayed within 0.001 px."
+    },
+    {
+     "name": "C4 cold loads (cache cleared after the old page loaded; CDP 150 ms / 1.6 Mbps for every request)",
+     "result": "pass",
+     "detail": "4 of 4 kept (desktop Core 300, desktop Hemisphere 10%, phone Core and Hemisphere 40%). The chips stayed within 0.0004 px on every animation frame for 5.0 s after the reveal (302-303 samples). That window covers load complete at 1862-2270 ms after the press, and fonts. Picture boxes in view (desktop, 5 boxes) went from the blur placeholder or decoding to the picture, never flat page colour (logs/cold.txt). Phone views at 40% had no picture. The X frames are fallback-font text before the web fonts arrive, at the same position (shots/C4_*)."
+    },
+    {
+     "name": "C5 back/forward restore (X11 alt+Left, alt+Right)",
+     "result": "pass",
+     "detail": "4 of 4: 0 frames at any other position and 0 dark frames. Back restored the start page at exactly its scroll and chips position; forward restored the kept page at the kept chips position (logs/bf.txt). On the phone, 1 and 6 frames right after the back showed the start page at its place with the tapped chip still pressed (only the chip-icon rows differ, shift 0)."
+    },
+    {
+     "name": "D dark frames with OS input (X11 glide through the click)",
+     "result": "pass",
+     "detail": "Each glide was 12 approach moves, a press, then 75 moves at 8/12/16 ms, NEW and M7C interleaved.\n- Slow line (Core ice>fog and Hemisphere haze>fog at 300): NEW 0 of 10 runs with dark frames, M7C 0 of 10.\n- Fast server (Hemisphere ember>dust, 10%): NEW 0 of 12, M7C 0 of 12.\nNEW was complete at the kept place on the first new frame in 22 of 22. Every run waited for a 1-minute load of 1.5 or less (max 1.50 at start; logs/load.log). The analysis loop was stopped during D."
+    },
+    {
+     "name": "Listeners, errors, leftovers",
+     "result": "pass",
+     "detail": "All 191 runs: 0 pointer/touch/mouse/gesture listeners on window and the whole document tree (CDP DOMDebugger.getEventListeners, depth -1, pierce) and 0 touch-action elements, right before and after the press. 0 console errors and 0 page errors. At the end of every run: no html style attribute, only the static #about-h expect link, and no earf-keep record."
+    },
+    {
+     "name": "Recording integrity and storage",
+     "result": "pass",
+     "detail": "195 recordings (191 switch videos + 4 back/forward videos), every one ffprobed: frame steps 16.00-17.00 ms, 0 gaps, so no re-records were needed (logs/ffprobe_all.json). Per-run meta.json, ana3.json and frames3.json, plus old/new stills, are kept for every run. Videos kept: 43 flagged plus 63 samples (2 per variant); 85 unflagged videos were removed (logs/prune.json). 358 MB in total."
+    },
+    {
+     "name": "Load and process hygiene",
+     "result": "note",
+     "detail": "Every recording waited until the 1-minute load was at or below 2.5 (D: 1.5); 28 waits were logged, with 0 cap hits. The browser launch pushed the load at the press to about 2.2-3.1 in a few A/A6 runs and one D M7C run (2.17); this is logged per run in meta.json. My PIDs: Xvfb 7348, srv.py 7349, batchA.sh 17597, anaLoop.sh 17759, chain.sh 20560. All are stopped by PID or exited. Ports 8961-8964 refuse connections and /tmp/.X11-unix/X961 is gone (logs/cleanup.txt). Chromium PIDs were not written to pids.txt (Browser.process() is unavailable); each browser was closed by run.js, and no process with DISPLAY :961 remains. No files were written outside the evidence folder; /home/user/super-hot git status is clean."
+    },
+    {
+     "name": "Old-page hold times (notes)",
+     "result": "note",
+     "detail": "Time from the press to the last old-page frame:\n- Warm fast: 66-99 ms.\n- Slow line: 283-335 ms.\n- Double activation: median 69 ms.\n- 2 s pause: 2.05-2.12 s.\n- Stall after #about-h of 3.5 s or more: 3.07-3.10 s (deadline), against K1D 4.03-4.08 s followed by dark frames, and M7C 62-118 ms.\n- In-heading or after-heading stalls: 48-100 ms.\n- Pre-about 6 s: about 4.07 s, then dark, the same in M7C.\nX11 glide (times include about 100-190 ms of approach moves): slow line NEW median 476 ms vs M7C 427 ms; fast 251 vs 243 ms."
+    }
+   ],
+   "issues": [
+    {
+     "severity": "blocker",
+     "detail": "Half-built view at the kept place on tall windows when the new colour's About section is shorter (Ember to another colour in Hemisphere, Core or Mantle). The old page picks x as the first heading at or below the viewport bottom in its own layout. In the new colour the section is 424-720 px shorter at 1280 wide, so x can be inside the view. The inserted expect link releases the first paint when x is inserted, so the content after x that is in view is shown before it is parsed. A stall inside or right after the heading keeps it that way for seconds. The 3 s deadline does not help, because the page has already revealed (at about 20-30 ms).\n- 1280x1700, chips 10% down: 268 and 267 half-built frames (4.45 s). Even a plain slow line gave 1 half-built first frame in 3 of 3 runs.\n- 1280x1300 and 1024x1300: \"02 SPEC\" cut short, label and figures missing for 4.45 s with a stall inside the heading.\n- The same happens in K1D (267 frames), so it dates from K1c/K1d's design; the K1d gate did not test tall windows. LIVE and M7C land at their top here.\n- Probe: about 1280x1300 and taller at 1280 wide, and 820-1024 wide windows 1100-1300 tall (tablet portrait in Chromium) when the chips are near the top.\n- Possible fix: wait for one heading deeper than the first one at or below the fold, or add a margin larger than the longest About difference. The 3 s deadline already bounds the extra hold.",
+     "evidence": "runs/T/NEW-dT2-hemi-c10-inspec4500, runs/T/K1D-dT2-hemi-c10-inspec4500, runs/A6/NEW-dT2-hemi-c10-afterspecs4500, runs/A6/NEW-dT2-hemi-c10-trickle-{1,2,3}, runs/A6/NEW-dT-hemi-tm10-inspec4500, runs/A6/NEW-dI-hemi-t00-inspec4500, logs/tall_edge.txt, logs/probe_edge.txt, logs/probe_x.txt, shots/T_NEW-dT2-1280x1700-hemi-ember-dust-c10-stallInSpec4500_old_halfbuilt-at-1s_rest.png, shots/A6_NEW-dT2-1280x1700-hemi-ember-dust-c10-trickle-1_f52-old_f53-halfbuilt_f55-complete.png, shots/A7_NEW-1024x1300-t0-and-1280x1300-tm10_stallInSpec4500_bottom-rows_stall-vs-rest.png"
+    },
+    {
+     "severity": "note",
+     "detail": "The K1d blocker is fixed in every case I tested.\n- NEW: 0 dark frames in all 15 stall-after-#about-h runs and both deeper-target runs, where K1D had 31-32 dark frames at 4.5 s and 120-123 at 6 s.\n- The deadline fired 3003-3008 ms after responseStart. The reveal is M7C's top view pixel for pixel (median 0 differing pixels in 15 of 15 cases).\n- The lane's claims a)-c) reproduce: 2 s kept at 2010 ms after responseStart; 3.5/4.5/6 s top at about 3.0 s; in-heading kept at 20-32 ms with #specs-h holding \"02 Spec\".",
+     "evidence": "out/summary.json, logs/summary.txt, out/cmpTop.json, shots/A1_d-core-300-stallAbout4500_NEW-old-2.9s_NEW-top-3.3s_M7C-top-0.3s_K1D-dark-4.3s.png"
+    },
+    {
+     "severity": "note",
+     "detail": "Pre-existing behaviour, the same in M7C:\n- A stall before #about-h of 6 s gives about 122 dark frames in NEW and M7C alike.\n- During any stall the hero's LIGHT button is missing until parsing ends (deferred site.js), in NEW at the kept place and in M7C at its top.\n- On tall windows M7C's top view shows its About picture undecoded (flat page colour) for 1-4 frames.\n- On the phone, a back/forward restore shows the tapped chip pressed for 1-6 frames at the right position.",
+     "evidence": "runs/A/*-preabout6000, shots/A1_M7C-d-core-top-view-during-stall_vs_rest_rows560-718_LIGHT-button.png, runs/A6/M7C-dT2-hemi-c10-trickle-1, logs/bf.txt"
+    },
+    {
+     "severity": "note",
+     "detail": "Harness notes.\n- Two 1280x1300 runs at chips top -30 px clicked above the viewport, because the chip icon's centre was off screen, and no switch happened. I kept them as runs/A6/*-tm30-*-fail9 (INVALID.txt) and replaced them with chips top -10 px.\n- Frame classes: O old; o old with the tapped or hovered chip (under 3% of pixels); N page at rest; n near rest (1-2% of pixels, normally the LIGHT button); D dark (98% of pixels within 6 of #121114, status-bubble zone masked); X other. At 1280x1300 and 1024x1300 the cut-short heading fell into n. I caught it from the differing rows and confirmed it in stills.\n- The first-frame picture-box check first flagged 5 D runs, because Chromium's link status bubble lay over a box. I masked that zone in the box check and re-ran every analysis; 0 runs are flagged now.",
+     "evidence": "tools/ana3.py, tools/run.js, tools/lib.sh, logs/ana3_final.log, runs/A6/NEW-dT-hemi-tm30-inspec4500-fail9/INVALID.txt"
+    }
+   ],
+   "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e99/gate/k1f-frames"
+  },
+  "code": {
+   "verdict": "pass",
+   "summary": "k1f-code: K1f passes. I found no regression against K1D apart from the two intended changes, no deadline misfire, no keep after a plain reload, typed address or back/forward, no inserted link outside a chip arrival, and nothing left behind. Over 481 runs there were 0 errors (apart from Chromium's 404 line on the 404 page) and 0 link-audit failures, apart from my own deliberate #zzz-h tampering.\n\nCode: the token diff of line 8 matches the lane's claims exactly. Against K1E there are three edits: `rv=0`; the deadline condition `!rv && readyState==='loading' && lk.parentNode` (the getElementById(x0) check is gone, and x0 is now unused); and `rv=1` at the top of the pagereveal handler. One script sits on all 32 product pages, and nothing else differs from K1E.\n\nDeadline (CDP input, srv.py cuts):\n- It fired 32 times, always 3000-3004 ms after responseStart, and never after a reveal. With the response delayed by 0, 500 or 1500 ms it stayed 3000-3004 ms after responseStart.\n- HTML that was complete 2.0 or 2.8 s after responseStart never triggered it, even with a 1500 ms response delay (3.5 and 4.3 s after the press). Those pages kept the place.\n- When it fires it removes only the inserted link (the static #about-h link stays) and drops the record. The page then reveals at its top, as M7C does: 3004-3007 ms with the stall after #about-h; when #about-h arrives with the stall before it. Focus goes to body after both clicks and Enter, as in M7C.\n- The lane's finding holds. With the HTML held inside #specs-h (after \"02 &nbsp;Spec\") or right after its end tag, K1f, K1E and K1D all reveal at the kept place 22-45 ms after responseStart, with \"02  Spec\" half parsed. At that first frame the partial heading sits far below the window (top 1647 px in a 900 px desktop window, 3004 px in a 664 px phone window), so nothing half-built is visible.\n- Stop before the deadline is identical to K1D: the page is revealed at the Stop and usable (the logo works after scrolling up), with no style or record left. On desktop it lands at 238 instead of 300 because the cut document is too short; K1D does the same. Stop after the deadline: the page is already revealed at its top, as M7C.\n\nSame-page keep:\n- K1f keeps the place 60/60: Enter twice (150 and 700 ms apart), Enter three times, mouse double-click, CDP double-tap, and the current chip pressed or Entered again, on desktop and phone, at 2-3 depths, 0.000 px. K1E kept 12/12. Each extra activation creates a 'replace'/'navigate' document. Focus is on the current chip (with :focus-visible) after keyboard runs and on body after mouse or touch. K1D and M7C land at the top in the same runs.\n- A real reload stays a reload ('reload'/'reload': no record, no inserted link, no keep style). I checked Page.reload, and F5 and Ctrl+R by xdotool in a headed browser.\n- A typed same address (Page.navigate typed, and the real omnibox by xdotool) comes in as 'replace'/'navigate' and lands at the top, as K1D and M7C.\n- Back/forward after a same-page keep are bfcache traversals ('traverse'/'navigate') with no keep.\n- A non-chip link to the same page (the breadcrumb) with the chips in view lands at the top, as K1D and M7C.\n\nK1d's regression set is unchanged:\n- Inserted links appear only on chip arrivals. None on first visits, typed addresses, reloads, back/forward with and without bfcache, lamps links, scripted visits (plain and after 10.5 s), refused storage, or 11 s header and body stalls.\n- Keep place 72/72 at 0.000 px on the first frame, through 24 frames, after fonts and at rest.\n- Enter then Tab/Shift+Tab move between chips with scrollY unchanged; mouse and touch switches set no focus.\n- 26 everyday flows with 0 errors.\n- 16 listener flows: 0 pointer or touch listeners and no touch-action. At rest: no style on html, no keep listener, only #about-h.\n\nNotes:\n1. The general \"not revealed by 3 s\" rule drops the keep when site.css is slow and the HTML is still loading at 3 s. K1f then lands at the top at 3.52 s, like M7C, while K1E and K1D keep the place. With the HTML complete, a slow site.css (3.5 s, cold cache) still keeps the place at 3.53 s; M7C lands at the top at the same moment.\n2. Control: a typed same address 400 ms after a held press on the current chip keeps the place in K1f; K1D lands at the top. This is the same-page form of K1D's existing behaviour, where a typed address after a held chip press to another colour also keeps.\n3. I could not make a tab hidden in this harness, so the hidden-tab case is unverified. The outcome follows from the code and the slow-site.css case.\n4. OS-input frames with a slow first byte (response delayed 1.5 s, then a 6 s stall after #about-h): 0 flat frames. The old page stays up 4.54 s after the click (M7C 1.58 s).",
+   "checks": [
+    {
+     "name": "A0 script diff K1f vs K1E and K1D",
+     "result": "pass",
+     "detail": "Token diff of the minified line 8 (src/keep-tree31.min.js vs tree30 and tree29) matches the lane's diff exactly. Against K1E: (1) rv=0 added to the var list; (2) deadline condition now `!rv && document.readyState===\"loading\" && lk.parentNode` (the `!document.getElementById(x0)` check is removed, and x0=r0.x stays declared but unused); (3) `rv=1` is the first statement of the pagereveal handler. Carried over from K1E against K1D: same() no longer requires f!==to; t0 = navigation responseStart (performance.now() if 0) with a timer at max(0, 3000-(now-t0)); readystatechange clears the timer and removes the link once readyState leaves 'loading'; pageswap drops the record when to===P unless the activation is 'replace'. The 32 product pages carry one script (sha1 7624387111 with the newline) and differ from K1E only in line 8. e99/k1f-keep.pretty.js is a faithful formatting of line 8 (only semicolons, trailing commas and .1->0.1 differ). Paths I reasoned through: a normal arrival clears the timer at 'interactive'. A stall with the target unparsed fires at responseStart+3 s and drops the record, so pagereveal finds no record and lands at the top with no focus. A stall inside or after the target reveals at insertion, so rv=1 makes the deadline a no-op. A stall before #about-h fires at 3 s, and the static link then holds the page until #about-h arrives, ending at the top. Stop sets readyState to 'complete', which clears the timer. A page that is still loading and unrevealed at 3 s for any other reason (slow CSS, hidden tab) drops the keep. A reload is excluded three ways (head IIFE type, pagereveal type, pageswap replace rule). Traversals are excluded (traverse, and pageshow.persisted). A non-chip click sets c=null."
+    },
+    {
+     "name": "A deadline timing vs responseStart (lat 0, 500, 1500)",
+     "result": "pass",
+     "detail": "Over 32 firings across the A sets the deadline fired 3000-3004 ms after the new document's responseStart: lat 0 (responseStart 50-70 ms after the press), lat 500 (553 ms) and lat 1500 (1554 ms), desktop and phone, click and Enter. Reveal followed 1-8 ms later. Normal arrivals never triggered it: HTML complete 2.0 or 2.8 s after responseStart with lat 0, and with lat 1500 (3.5 and 4.3 s after the press), all kept the place at 2007-2818 ms with the link removed at 'interactive'. A plain lat 1500 arrival was also kept. So the deadline is anchored to responseStart, not to the navigation start. Evidence: A/a_main.table.txt, logs/a_main.log."
+    },
+    {
+     "name": "A stall position: before #about-h, after #about-h, inside and after the target",
+     "result": "pass",
+     "detail": "Before #about-h, 4.5 s: K1f and K1E fire at 3000 with nothing parsed; the record is dropped; the page reveals at 4515 ms at its top, as M7C (4508). K1D kept the place at 4513. After #about-h, 4.5 and 6 s: K1f and K1E fire at 3000-3001 and reveal at 3005-3008 at the top; M7C reveals at 30 ms at the top; K1D kept at 4514. Inside the target heading (after '02 &nbsp;Spec'), 4.5 and 6 s: K1f, K1E and K1D reveal at 22-45 ms at the kept place with #specs-h holding '02  Spec' and both expect links still in the head. The deadline does not fire (rv=1; link removed at 'interactive' at 4.50-6.01 s). After </h2> of the target: reveal at 26-32 ms, kept, no firing. First-frame geometry for the inside-heading case: desktop window 900 px, scrollY 300, #specs-h top 1647 px (747 px below the fold), document 2125 px tall, no min-height needed; phone window 664 px, scrollY 386, #specs-h top 3004 px. The last parsed element is the H2 itself, so nothing half-built is in view. The lane's 'satisfied at insertion' finding is confirmed, and K1D behaves the same in that case."
+    },
+    {
+     "name": "A what the deadline removes, the record, landing, focus",
+     "result": "pass",
+     "detail": "In every firing the inserted link was removed while readyState was 'loading' and unrevealed. The record was gone at that moment (it was present at the link's insertion). The static #about-h link was never removed. Pagereveal then saw no record, so no keep ran (no html style), and the page landed at scrollY 0 with the chips where M7C has them. Focus: body after an Enter arrival whose deadline fired (M7C: body); the current chip with :focus-visible after an Enter arrival that revealed at the kept place. At rest: only #about-h, no html style, no record, 0 errors in all 120 A runs."
+    },
+    {
+     "name": "A Stop before and after the deadline (Page.stopLoading and window.stop)",
+     "result": "pass",
+     "detail": "HTML held 8 s after #about-h. Stop at +1.5 s (before the deadline) on K1f, K1E and K1D alike: revealed at the Stop (1510-1516 ms) with readyState 'complete' and the timer cleared. Desktop lands at scrollY 238 (the cut document is too short for 300); phone is kept at 386. A scroll gesture then a logo press navigates home in every run. No style, record or extra link remains. Stop at +3.5 s (after the deadline): the deadline already fired at 3000-3002 and the page revealed at the top at 3005-3007, as M7C. The logo works. Stop before #about-h: K1f and M7C both stay unrevealed (pre-existing static link) and the logo press still navigates. The K1f record stays only if the Stop came before 3 s, as in K1D; it is dropped by the deadline after 3 s. Stop inside the target: already revealed at the kept place. 26 runs, 0 errors. Evidence: A/a_stop.table.txt, logs/a_stop.log."
+    },
+    {
+     "name": "A slow site.css (cold cache, held 3.5 s)",
+     "result": "note",
+     "detail": "HTML complete, site.css held 3.5 s, cache cleared and disabled before the press. K1f keeps the place at 3529 ms (desktop) and 3527 ms (phone); readyState was 'interactive', so the timer had been cleared. M7C reveals at the top at 3529/3535 ms, at the same moment; K1E and K1D also keep. The same with the HTML also held 2 s after #about-h: K1f keeps at 3529. With the HTML still loading at 3 s (cut after </h2> of #specs-h, held 4.5 s) plus the slow site.css: K1f fires at 3000 with the target already parsed but unrevealed (render-blocked by site.css). The record is dropped and the page reveals at the top at 3521 ms, like M7C (3518). K1E (3523) and K1D (3531) keep the place. This is the lane's intended 'not revealed by 3 s' rule: no dark frame, same reveal time as M7C, but the keep is lost where K1E/K1D kept it. Evidence: A/a_css.table.txt."
+    },
+    {
+     "name": "A tab hidden during the hold",
+     "result": "note",
+     "detail": "Unverified: I could not make the page hidden in this harness. In headless, and headed on Xvfb :965 without a window manager, document.visibilityState stayed 'visible' in every attempt: a second page brought to the front, a second tab in the same window via Target.createTarget plus Target.activateTarget, window minimize via Browser.setWindowBounds, and an xdotool windowunmap (logs/hideprobe.log). So A/a_hide*.json are equivalent to visible runs (the same results as A main). The code gives this outcome: while hidden there is no rendering, so no pagereveal. If the HTML is still loading at responseStart+3 s (later in real Chrome, where hidden-tab timers are aligned to 1 s), K1f drops the keep even when the target is already parsed, and the page reveals at its top when shown, like M7C. K1E would keep when the target was parsed. If the HTML completed before 3 s, the timer is cleared and the place is kept when shown. The measured analog is the slow-site.css case above."
+    },
+    {
+     "name": "A extra: very slow first byte with OS-level input (frames)",
+     "result": "pass",
+     "detail": "Headed on Xvfb :965, desktop 1440x900, Core ice>smoke at 300, xdotool click, 60 fps x11grab, 600 frames each, 0 gaps, load 0.14-0.54. lat 1500 plus a 6 s stall after #about-h, NEW/M7C interleaved twice. K1f: the deadline fires 3000 ms after responseStart (1505 ms after navigation start) and the first changed frame comes 4542-4544 ms after the click. 0 flat frames, so Chromium still held the old page (its new-content timeout runs from the commit). M7C: first change at 1576-1577 ms, 0 flat frames. Videos without flat frames were deleted. Evidence: A/x11/x11_lat1500_hold6000.json, logs/x11_lat.log."
+    },
+    {
+     "name": "A tampered or missing target id",
+     "result": "pass",
+     "detail": "Record x='zzz-h' (valid pattern, id absent): with the HTML complete in 2 s the parse end unblocks and the place is kept at 2010 ms; with a 4.5 s stall the deadline fires at 3000 and the page lands at the top. K1E is identical. With no stall: kept. 0 errors. Other tamper shapes (about-h, bad characters, uppercase, missing x, number) insert nothing, as K1D (C/c_link.json)."
+    },
+    {
+     "name": "B same-page keep (Enter x2/x3, double-click, double-tap, again by press/Enter)",
+     "result": "pass",
+     "detail": "K1f: Hemisphere ember>dust and Core ice>haze at 2-3 depths (desktop 0/281/561 and 0/273/546; phone 151/684 and 145/678). Enter twice 150 and 700 ms apart, Enter three times, CDP double-click 250 ms, CDP double-tap 250 ms, and a switch followed by the current chip pressed or Entered again: 60/60 kept at 0.000 px. Desktop depth 0 is the top, where the keep is a no-op; I added the middle depth for that reason. Each extra activation creates a 'replace'/'navigate' document with a dust>dust record (k=true for keys), and the expect link is inserted on the replace arrival. Focus: the current chip with :focus-visible after every keyboard run; body after mouse and touch. K1E: 12/12 identical. Controls: K1D lands at the top whenever the start depth is non-zero (the K1d should-fix, now fixed); M7C lands at the top, and one M7C double-click hit the logo. 0 errors. Evidence: B/b_summary.txt, B/b_same_new.json, B/b_same_mid.json, B/b_same_ctl.json, B/b_same_mid_ctl.json."
+    },
+    {
+     "name": "B real reload after a same-page keep (Page.reload, F5, Ctrl+R)",
+     "result": "pass",
+     "detail": "Page.reload (headless) and F5 / Ctrl+R by xdotool in a headed browser on :965. All give navigation.activation 'reload' with navigation entry 'reload'. No inserted link, no keep style on html, no record (pageswap wrote none). scrollY is Chromium's own reload restore (561/546/300/151, as before the reload), and focus is body. K1D and M7C reload the same way (their pre-reload state was the top). A reload 400 ms after a held press on the current chip also stays a reload. Evidence: B/b_x11.json, logs/b_x11.log, B/b_then*.json, C/c_link_v2.json."
+    },
+    {
+     "name": "B typed same address after a same-page keep",
+     "result": "pass",
+     "detail": "Both Page.navigate with transitionType 'typed' and the real omnibox (xdotool Ctrl+L, type, Delete, Return) come in as 'replace'/'navigate' in this Chromium (158.0.8127.36). They land at scrollY 0 with no record and no inserted link, on desktop (561/546/300) and phone (151), the same as K1D and M7C."
+    },
+    {
+     "name": "B back/forward after a same-page keep",
+     "result": "pass",
+     "detail": "Back goes to the old page ('traverse'/'navigate', bfcache restore at its own position); forward returns to the kept page ('traverse'/'navigate', restored as it was, including focus). No inserted link and no keep on either traversal, as K1D and M7C (which restore their own states)."
+    },
+    {
+     "name": "B non-chip link to the same page",
+     "result": "pass",
+     "detail": "Desktop at depth 150, chips and breadcrumb both in view, right after a chip switch: the breadcrumb press (/hemisphere/dust on /hemisphere/dust) gives 'replace'/'navigate'. It lands at scrollY 0, with no record and no inserted link on the replace document, the same as K1D and M7C. On the phone, the breadcrumb and lamps-row links have a zero-size box, so those phone runs pressed nothing. The desktop lamps-row run at depth 2826 also landed at the top (chips not in view). Evidence: B/b_nonchip.json, logs/b_nonchip.log."
+    },
+    {
+     "name": "C inserted link only on a chip arrival",
+     "result": "pass",
+     "detail": "c_link (NEW and K1D, 38 cases; shaped cases re-run in v2). No link on first visits (desktop, phone), typed address, reload and reload with an injected fresh record (other page and same page), typed with an injected same-page record, bfcache and non-bfcache back/forward with injected records, lamps link, CDP click on a lamps link in a 2400 px window, plain scripted visit, scripted visit 10.5 s after a stopped chip press, refused storage (desktop, phone), 11 s header stall, 11 s body stall. Chip arrivals insert '#'+X: #specs-h, #colors-h at 1440x2400, #contact-h at 3600/9000, #family-h in a 3000 px window. The audit over 481 runs found 0 failures apart from my #zzz-h tamperings. No link was ever added after a reveal, and every link came off at 'interactive' except the deadline removals. Controls match K1D: an address typed 400 ms after a held chip press, and a scripted visit 3 s after a stopped press, both keep."
+    },
+    {
+     "name": "C keyboard: Enter then Tab/Shift+Tab; mouse/touch set no focus",
+     "result": "pass",
+     "detail": "c_key, desktop and phone, 2 pieces x 2 depths. K1f is identical to K1D in 8/8 Enter runs: at reveal the current chip is focused with :focus-visible (2px solid outline, 4px offset); Tab goes to the next chip, Shift+Tab to the current, Shift+Tab to the previous, Tab to the current; scrollY never moves. Mouse click and touch tap: focus on body, and Tab then goes to the skip link and the page to 0 (as K1D and M7C). 0 pointer/touch listeners by CDP before and after."
+    },
+    {
+     "name": "C keep place 72 switches",
+     "result": "pass",
+     "detail": "c_keep: 4 pieces x 3 depths x {CDP click or tap, reduced motion, CDP Enter} on desktop 1440x900 and phone 390x664 (DSF 2): 72/72 ok. Max |chip delta| 0.000 px on the first frame after pagereveal, through 24 frames, after load and fonts, and at rest. X matched the independent measurement; the link was removed at 'interactive'. Focus: Enter gives the current chip with :focus-visible (24/24); click, tap and reduced motion give body (48/48). At rest: no html style, only #about-h, 0 errors."
+    },
+    {
+     "name": "C errors three ways on 26 everyday flows; 404",
+     "result": "pass",
+     "detail": "d_errors: 13 flows x desktop and phone, cache on. 0 errors (in-page, CDP and Playwright), 0 step errors, 50 bfcache restores, 12 inserted links, all passing the audit. The 404 page (typed /nope and /hemisphere/nope, and reached by a chip) logs only Chromium's 'Failed to load resource: 404' line, the same as M7C."
+    },
+    {
+     "name": "C listeners at every press; nothing left behind",
+     "result": "pass",
+     "detail": "e_listen: 16 flows (first visit, warm, cold, slow with the link pending, reduced motion, Enter, mouse held, touch never released, bfcache restore; desktop and phone). About 1,900 CDP DOMDebugger polls from the press to +3 s: 0 pointer/touch listeners, and no touch-action. keep()'s window listeners (scroll, wheel, keydown, mousedown, click; capture) exist only during the hold, from 1-15 ms (warm) up to 1535 ms (cold) or 2641 ms (slow), and are then removed. At rest on every arrival the only input listeners are the page's own: document click capture, BUTTON.light click, DETAILS.menu click, window keydown. No html style; only the static #about-h link."
+    },
+    {
+     "name": "Harness, load and processes",
+     "result": "note",
+     "detail": "Ports 8965-8968: one srv.py (K1d critic copy) serving K1f, K1E, K1D and M7C. Xvfb :965 was started only for the headed runs. One browser at a time, through chain runners. Load waits are logged in logs/load.log (another checker's video analysis pushed the load to 7.8 around 06:52; the logic runs waited up to 5 min). The X11 frame runs ran at load 0.14-0.54. Every PID is in pids.txt and was stopped by PID; ports were free at the end; no files were written outside the evidence folder and no git repository was touched. CDP input was used for the logic checks; OS input (xdotool) for the frame check, the F5/Ctrl+R reloads and the omnibox typing."
+    }
+   ],
+   "issues": [
+    {
+     "severity": "note",
+     "detail": "The general rule 'not revealed 3 s after responseStart' also drops the keep when the inserted link is not what holds the first paint. With site.css slow (3.5 s, cold cache) and the HTML still loading at 3 s (stall after the target), K1f fires with the target already parsed, drops the record, and reveals at the top at 3521 ms, like M7C (3518 ms). K1E (3523) and K1D (3531) keep the place. There is no dark frame and the reveal time is unchanged, but a keep that was safe is lost. With the HTML complete, the slow CSS still keeps the place (3529 ms; M7C lands at the top at 3529 ms). This is by design per the lane, and it also applies to a hidden tab.",
+     "evidence": "A/a_css.table.txt (css3500-aX4500 rows), logs/a_css.log"
+    },
+    {
+     "severity": "note",
+     "detail": "Control: an address typed for the current page (Page.navigate typed) 400 ms after a held press on the current chip keeps the place in K1f. The typed 'replace' navigation's pageswap uses the press's click record (under 10 s old). K1D lands at the top. This is the same-page form of K1D's existing behaviour: in K1D a typed address 400 ms after a held press on another colour also keeps (typed_after_click, which K1f does the same way). A plain typed same address with no press pending lands at the top in K1f. A reload in the same held-press situation stays a reload.",
+     "evidence": "C/c_link_v2.json, logs/c_link_v2.log (typed_same_after_current_click, reload_after_current_click, typed_after_click)"
+    },
+    {
+     "severity": "note",
+     "detail": "I could not hide a tab in this harness, so the hidden-tab behaviour is unverified. visibilityState stayed 'visible' headless and headed (Xvfb, no window manager) with a second page in front, a second tab in the same window via Target.createTarget/activateTarget, window minimize and an X11 unmap. From the code: if the HTML is still loading 3 s after responseStart while the tab is hidden, K1f drops the keep (even with the target parsed) and reveals at its top when shown, like M7C. Real Chrome may run the timer up to about 1 s late in a background tab. If the HTML completed earlier, the place is kept. K1E would keep whenever the target was parsed.",
+     "evidence": "logs/hideprobe.log, tools/hideprobe.js, A/a_hide.json, A/a_hide_headed.json (equivalent to visible runs)"
+    },
+    {
+     "severity": "note",
+     "detail": "Hold time with a slow first byte: the deadline counts from responseStart, so with a response delayed by L the old page can stay up for about L+3 s after the press. Measured with OS input at lat 1500 plus a 6 s stall after #about-h: first new frame 4.54 s after the click in K1f versus 1.58 s in M7C, with 0 flat frames in 600 (Chromium's paint holding runs from the commit). Accepted design per the brief; reported as a hold time.",
+     "evidence": "A/x11/x11_lat1500_hold6000.json, logs/x11_lat.log"
+    },
+    {
+     "severity": "note",
+     "detail": "Stop between #about-h and the target on desktop reveals at the cut document's end: scrollY 238, chips 62 px lower than the kept place. K1E and K1D are identical. On the phone the place was kept (386). This is pre-existing and was noted in the K1d gate.",
+     "evidence": "A/a_stop.table.txt"
+    },
+    {
+     "severity": "note",
+     "detail": "Method corrections, all re-measured. (1) My first c_link pass never set the tree for the stall shim, so its shaped cases ran without the stall. Those cases were re-run as c_link v2 (23 shaped responses served); the v1 file is kept only for its unshaped cases. (2) The desktop 'lo' depth is 0, where keep() does nothing, so the same-page set was repeated at the middle depth (281/273) and the reload/typed/back-forward set at 561/546. (3) On phones the breadcrumb and lamps-row links have a zero-size box, so the non-chip same-page check was done on desktop at depth 150 with both the breadcrumb and the chips in view. (4) The x0 variable in the head script is now unused, which is harmless.",
+     "evidence": "tools/c_link.v1.js vs tools/c_link.js, C/c_link_v2.json, B/b_same_mid.json, B/b_then_desk2.json, B/b_nonchip.json"
+    }
+   ],
+   "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e99/gate/k1f-code"
+  },
+  "rest": {
+   "verdict": "pass",
+   "summary": "k1f-rest checked K1f (tree31) on items A to D, using only my own evidence folder, ports 8969-8972 and headless Chromium 158.0.8127.36. All four items pass.\n\nA. Against K1D, only line 8 of the 32 product pages differs. The script on that line is identical on all 32 pages; its sha1, counting the newline, is 76243871113a5f..., which matches the coordinator's 7624387111. The other 456 files are byte-identical. Against K1E the result is the same. The K1E-to-K1f change is exactly the four edits listed in claims-k1f:\n- `rv` is declared.\n- The deadline condition gains `!rv&&`.\n- `&&!document.getElementById(x0)` is removed.\n- `rv=1;` is set first thing in the pagereveal handler.\n\nAgainst LIVE, exactly 36 files differ: the 32 product pages, site.css, and index, contact and 404. Those three pages differ only by the site.css ?v= value (9b9b10032a becomes 9613e764ec). Everything else is byte-identical: 387 images, 8 fonts, vercel.json, robots.txt, site.js, the 51 other HTML pages and the 3 OFL text files. The product pages match LIVE once the K1d gate's known K1 additions are removed. Each product page has exactly one static expect link, #about-h.\n\nB. Pixels at rest against M8D are 0 px on 18 of 18 pairs. That covers 6 product pages across the 4 pieces (/tropos/smoke, /mantle/dust, /mantle/fog, /hemisphere/acid, /core/ice, /core/ember), plus /, /missing-page (status 404) and /404, at two sizes: 1280x720 and 390x664 at ratio 2 with the phone flag. Every pair matched on the first try. Layout, box and scroll fingerprints are equal. NEW has no pointer, touch or mouse listeners (read by CDP on 18 of 18), no page errors and no earf-keep record at rest.\n\nC. Static checks: 86 pages, 2586 internal refs, 0 unresolved; 70 CSS, style and script URLs, 0 unresolved. The noindex meta is on 86 of 86 pages. robots.txt reads 'User-agent: * / Disallow: /'. static.py gives the same output on NEW and LIVE apart from site.css's size, and the visible text of all 86 pages is identical. Through serve.py, 606 requests to NEW and LIVE gave 0 header or status differences and 0 vercel.json violations, with every expected redirect correct. The 51 response bodies that differ are all accounted for: 5 are site.css (with various ?v= values), 9 are 404 responses (they serve 404.html, which differs by ?v=), and 37 are clean routes of changed pages. None is unexpected.\n\nD. First visits: 6 pages, 3 runs each, NEW and M7C interleaved, on a 1.6 Mbps / 150 ms line, 390x664 at ratio 2 with the phone flag. All 36 runs completed with 0 errors. Over 18 pairs the requests are identical, including type and status, once ?v= is removed; the only ?v= that differs is site.css, since site.js has the same ?v= in both. In 18 of 18 NEW and 18 of 18 M7C runs the head holds exactly one expect link (#about-h, blocking render), added by the parser while loading and never removed. It is also the only one at DOMContentLoaded, at pagereveal and at the end. No link was ever inserted. earf-keep is null at DOMContentLoaded, pagereveal, load and the end in every run and is never written; the only sessionStorage action on it is K1f's own removeItem at pagereveal. The activation type is push and the html element gets no style attribute.\n\nThe whole run took about 06:03 to 06:11 UTC. The 1-minute load stayed at or below 1.66, and every load check passed without waiting. All my servers were stopped by PID and ports 8969-8972 are free. Nothing was written outside the evidence folder, and no git repository was touched.",
+   "checks": [
+    {
+     "name": "A1 NEW vs K1D: only line 8 of the 32 product pages differs",
+     "result": "pass",
+     "detail": "488 files on both sides, same list. 32 differ, all of them product pages; 456 are byte-identical. Each product page has the same line count and only line 8 (index 7) differs. There is one change pattern in total."
+    },
+    {
+     "name": "A2 one identical head script on all 32 pages",
+     "result": "pass",
+     "detail": "Line 8 is one text on all 32 pages, 5132 chars. sha1 with its newline is 76243871113a5fddd6445ee1655950c3733af6d3, matching the coordinator's 7624387111. K1D's line 8 is also a single text, sha1 8dc3d9cfd8."
+    },
+    {
+     "name": "A3 NEW vs K1E: only line 8; edits match claims-k1f",
+     "result": "pass",
+     "detail": "32 product pages differ, on line 8 only; 456 files are identical. The edits are exactly four: insert '=0,rv'; insert '!rv&&'; delete '&&!document.getElementById(x0)'; insert 'rv=1;' at the start of the pagereveal handler. The K1D-to-NEW edits also include the K1e changes: f!==to dropped from same(), the 3e3 deadline from responseStart, clearTimeout on readystatechange, and the replace-only same-page condition in pageswap."
+    },
+    {
+     "name": "A4 NEW vs LIVE: changed set exactly 32 product + site.css + index/contact/404",
+     "result": "pass",
+     "detail": "36 differ and 452 are identical. index, contact and 404 differ only by site.css ?v= (9b9b10032a becomes 9613e764ec, which equals sha1(site.css)[:10]). Byte-identical: images, fonts and media (395, of which 387 images), vercel.json, robots.txt, site.js, the 51 other HTML pages, and the 3 fonts/OFL-*.txt files. site.css and index, contact and 404 are identical in NEW, K1D and K1E."
+    },
+    {
+     "name": "A5 product pages vs LIVE after the K1d gate's strip",
+     "result": "pass",
+     "detail": "32 of 32 are equal after removing the head listener line, the keep script, ?v=, the hero ink and halo, and the About-row placeholders. Exactly one static expect link (#about-h) on 32 of 32 pages in both NEW and LIVE."
+    },
+    {
+     "name": "B pixels at rest vs M8D, 1280x720",
+     "result": "pass",
+     "detail": "9 routes: /tropos/smoke, /mantle/dust, /mantle/fog, /hemisphere/acid, /core/ice, /core/ember, /, /missing-page (404) and /404. 0 px on all, first try. Body layout, box and scroll identical. The only class differences are 11 'ph' classes on About-row figures. NEW has no pointer, touch or mouse listeners (read on 9 of 9), 0 page errors and no earf-keep."
+    },
+    {
+     "name": "B pixels at rest vs M8D, 390x664 at ratio 2 with the phone flag",
+     "result": "pass",
+     "detail": "Same 9 routes, using --force-device-scale-factor=2 plus deviceScaleFactor 2 and full-page tiles. 0 px on all, first try. Layout, box and scroll identical. No pointer, touch or mouse listeners (9 of 9). 0 page errors."
+    },
+    {
+     "name": "C static references",
+     "result": "pass",
+     "detail": "static.py: 86 pages, 2586 internal refs, 0 unresolved. refs2: 70 CSS, style and script URLs, 0 unresolved. Output equals LIVE's apart from site.css bytes, and the visible text of all 86 pages is identical to LIVE."
+    },
+    {
+     "name": "C noindex and robots.txt",
+     "result": "pass",
+     "detail": "noindex meta on 86 of 86 HTML pages. robots.txt is 'User-agent: *\\nDisallow: /\\n', byte-identical to LIVE."
+    },
+    {
+     "name": "C headers through serve.py vs LIVE",
+     "result": "pass",
+     "detail": "606 requests: 488 files, 86 clean routes and the extras. 0 header or status differences. 0 vercel.json violations for X-Robots-Tag, nosniff, Referrer-Policy and Cache-Control. 0 redirect failures. Status counts are equal (200:484, 308:107, 404:9, 307:6). Of the 51 differing bodies, 5 are site.css (any ?v=), 9 are 404 responses serving the ?v=-changed 404.html, and 37 are clean routes of changed pages; 0 are unexpected."
+    },
+    {
+     "name": "D first visits: requests",
+     "result": "pass",
+     "detail": "6 pages x 3 runs x 2 trees = 36 runs, 0 errors. Across 18 interleaved pairs: 0 request-list differences by path, and 0 when type, status and failure are included. The only ?v= that differs is site.css; site.js has ?v=28ba393bcf in both. All HTML, CSS and JS are gzip in both trees."
+    },
+    {
+     "name": "D first visits: expect link, no inserted link",
+     "result": "pass",
+     "detail": "In 18 of 18 NEW and 18 of 18 M7C runs, a MutationObserver logged a single event: the parser adding #about-h (blocking render) in the head while loading, at about 166 ms. No other link was added or removed at any time. At DOMContentLoaded, at pagereveal and at the end the head holds exactly [#about-h], and the document holds 1 expect link."
+    },
+    {
+     "name": "D first visits: no keep record",
+     "result": "pass",
+     "detail": "earf-keep is null at DOMContentLoaded, pagereveal, load and the end in 36 of 36 runs. setItem('earf-keep') was called 0 times. NEW's only touch of it is K1f's removeItem at pagereveal (18 of 18 runs). The activation is push from=null on all runs and the html style attribute is never set."
+    },
+    {
+     "name": "Load and process hygiene",
+     "result": "pass",
+     "detail": "Every load check passed without waiting; the highest 1-minute load was 1.66. One browser at a time. All PIDs are in pids.txt, all stopped by PID, ports 8969-8972 confirmed free. Another checker's node a_deadline.js (PID 16149, k1f-code) was not mine and was left alone. No writes outside the evidence folder; git status is clean in both repositories."
+    },
+    {
+     "name": "Home at 390x664x2: lazy srcset candidate differs from M8D",
+     "result": "note",
+     "detail": "The lazy img with srcset 600w/1200w picked red-habitat.webp (1200w, already in the cache from the hero preload) in NEW and red-habitat-600.webp in M8D. Pixels are equal and naturalWidth is 195 in both. The K1d gate saw the same thing. index.html is identical in K1f, K1e and K1d and differs from LIVE only by ?v=."
+    },
+    {
+     "name": "First-visit timing (not a pass criterion)",
+     "result": "note",
+     "detail": "First contentful paint, NEW minus M7C, pooled median +10 ms (mean +11.8, p10 -8, p90 +28, n=18); the largest page median is /tropos/smoke at +24. This is in line with the larger gzipped HTML (9.2-9.9 KB against 6.8-7.2 KB, from the K1 additions) and comparable to the K1d gate's phone-flag runs (+4 median, p10 -16, p90 +36). The number of data: URLs differs (2-4 against 1) because of the inline About-row placeholders; these are not network requests, and the K1d gate saw the same."
+    }
+   ],
+   "issues": [
+    {
+     "severity": "note",
+     "detail": "First visits were served by the k1d-rest gzip copy of serve.py (servegz.py: serve.py plus gzip level 6 for text types, because the live host compresses), matching the K1d gate so its numbers are comparable. Pixels and headers used scratchpad/serve.py itself.",
+     "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e99/gate/k1f-rest/tools/servegz.py; itemD/fvsum.txt (encodings: Document, Stylesheet and Script gzip 18/18 in each tree)"
+    },
+    {
+     "severity": "note",
+     "detail": "x0=r0.x is still declared in the K1f head script but is no longer used. The lane says this in claims-k1f. It is harmless.",
+     "evidence": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e99/gate/k1f-rest/itemA/acheck.txt (edits K1E to NEW)"
+    },
+    {
+     "severity": "note",
+     "detail": "Not covered by k1f-rest: the lane's finding that an expect link is satisfied as soon as its target is inserted (reveal 20-37 ms with the HTML held inside #specs-h), and whether anything visible is half-built at the kept place in that case. That needs held HTML and chip switches, so it falls outside this checker's files-and-rest scope (A to D) and is left to the frames, code and critic checkers.",
+     "evidence": "Task scope: YOUR JOB items A-D"
+    }
+   ],
+   "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e99/gate/k1f-rest"
+  },
+  "critic": {
+   "go": false,
+   "summary": "NO-GO for publishing K1f (r51 1558d4a9a9) over the live site (M7b). tree31 matches r51's site tree blob for blob (488/488), and tree16 matches main 41da022143.\n\nK1d's blocker is fixed, and the same-page keep works. One GO condition still fails: \"no half-built frames\". With my own X11-click runs I reproduced the k1f-frames blocker, and I found it on more window sizes and outside Ember. It comes from K1c/K1d's design, not from K1f's two changes.\n\n**How it fails.** The old page picks the heading the new page waits for (x) from its own layout. Some new colours have a shorter About section: Ember to any other colour in Hemisphere, Core and Mantle, and any Tropos colour to Fog or Smoke. On tall windows, x then lands inside the new page's view. Chromium 158 releases the first paint as soon as x is inserted, so the content after x appears before it is parsed. If the HTML stalls inside or right after x, that half-built view stays for the whole stall. The 3 s deadline cannot help, because the page was already revealed 20-40 ms after responseStart.\n\n**Measured cases** (4.5 s stall inside #specs-h unless noted):\n- **800x1280** (Android tablet portrait), Core Ember to Ice, chips 128 px down: 269 frames (0.12-4.59 s) show \"02 SPEC\" cut short, with the \"CORE IN ICE\" label and the figure tops missing. M7C shows its whole top view; only the LIGHT button is missing, as in every stall.\n- **1280x1700**, Hemisphere Ember to Dust: 268 frames show \"02 SPEC\" with no label, no figures and a dark band. K1D shows 269. M7C shows 1 frame, then its whole view.\n- **1024x1300**, Hemisphere Ember to Dust: 268 frames show the heading cut at the bottom. M7C shows 2 frames, then its whole view.\n- **1280x1700**, Tropos Acid to Fog: 265 frames show the heading cut and its label missing.\n- **Plain slow line at 1280x1700:** 1 half-built first frame in 2 of 3 runs. M7C's own top view there has 2-4 frames with a flat About picture in 3 of 3 runs. So on a slow line alone K1f is not worse than M7C; with a stall it is.\n- **Layout probe:** affected at 1280x1300, 1024x1300, 820x1100, 800x1280, 768x1024, 1024x1366, 1280x1700 and 1080x1920. Not affected at 1280x720, 1440x900, 1366x1024, 1920x1080, 2560x1440, or on 390, 412 and 430 px phones.\n\n**Everything else I re-measured held:**\n- **Stalls (desktop X11 click and phone tap):** 0 dark frames for stalls of 3.5, 4.5 and 6 s after #about-h, and before a deeper target (x = colors-h at 1280x1700). The deadline revealed the top view 3003-3006 ms after responseStart, and that view equals M7C's. The K1D control had 32 dark frames at 4.5 s and 121-122 at 6 s. A 6 s stall before #about-h gives 122 dark frames against M7C's 121; that is pre-existing.\n- **The lane's finding is confirmed:** with the HTML held inside #specs-h, the page is revealed 21-37 ms after responseStart with the heading reading \"02 Spec\". At 1280x720 and 390x664 that partial heading is below the fold.\n- **Double activation:** 9 of 9 runs kept the place at 0.000 px with 0 dark or half-built frames (Enter twice and three times, double click, double tap). After the keyboard runs, focus was on the current chip with the focus ring. K1D and M7C land at the top.\n- **First frames:** on a slow line (4/4) and with a 2 s pause (3/3), the first new frame was complete at the kept place.\n- **X11 glides:** 0 of 12 NEW runs and 0 of 12 M7C runs had dark frames, at a load of 0.73-1.38 at the press.\n- **Logic checks:**\n  - Keeping the place: 32/32 warm and cold (fonts held 900 ms) at 0.000 px for 6 s.\n  - Same-page keep: 17/17. Reload stays a reload; a typed address lands at the top.\n  - Deadline: timed from responseStart.\n  - Stop: the page reveals and can be used.\n  - Tab and Shift+Tab stay on the chips.\n  - Presses and taps right after a switch follow their links, with 0 pointer or touch listeners.\n- **No errors and no files or rest-pixel differences:** 0 errors other than Chromium's 404 line. Files, headers, noindex 86/86 and robots.txt are in order. 12/12 pages are 0 px against M8D, and first visits make the same requests as M7C.",
+   "refuted": [
+    {
+     "claim": "Lane (claims-k1f FINDING) and the brief: with the HTML held inside the target heading, nothing visible at the kept place is half-built, because the old page picks x as the first heading at or below its fold, so the partial heading is below the new page's fold.",
+     "why": "This only holds when both colours have the same layout above x. When the new colour's About section is shorter, x moves up into the view on tall windows. At the reveal (22-37 ms after responseStart), #specs-h held '02 Spec' at:\n- 1179 px in a 1280 px view: 800x1280, Core Ember>Ice\n- 1457 of 1700: 1280x1700, Hemisphere Ember>Dust\n- 1255 of 1300: 1024x1300\n- 1641 of 1700: 1280x1700, Tropos Acid>Fog\nIt stayed half-built for 4.4-4.5 s. At 1280x720 and 390x664 the claim holds (partial heading at 1438 and 3004 px). Evidence: runs/T/*-I4500, runs/X/X-NEW-1700-tropos-px150-I4500, rvHx in logs/T.log and logs/X.log."
+    },
+    {
+     "claim": "k1f-code check A: 'With the HTML held inside #specs-h ... nothing half-built is visible' (the partial heading far below the window).",
+     "why": "True only for the windows it measured (1440x900, 390x664). It is false on tall windows: see the blocker. Evidence: shots/T_NEW-800x1280-core-ember-ice-c10-stallInSpec4500_f42-f200_bottom-rows-vs-rest.png."
+    },
+    {
+     "claim": "K1c/K1d design premise, carried into K1f: the first paint waits until everything visible at the kept place is parsed (the old page stays until the kept view is complete).",
+     "why": "On tall windows the first paint is released when x is inserted while content after x is in view. That gives 265-269 half-built frames with a stall inside or after x, and 1 half-built first frame in 2 of 3 plain slow-line runs at 1280x1700 (figures row missing). Evidence: runs/T/T-NEW-1700-hemi-c10-T-2 and T-3 (frames 54 and 53), shots/T_NEW-1700-hemi-ember-dust-c10-trickle-2_f53-f54-f55.png."
+    },
+    {
+     "claim": "K1d gate result that must still hold: 0 half-built first frames at the kept place on a slow line.",
+     "why": "Holds at 1280x720 and on phones: 4/4 slow-line runs plus 12/12 glide runs on desktop. Fails at 1280x1700, Hemisphere Ember>Dust: 2 of 3 runs. M7C's top view on that window is not clean either: 2-4 frames with the About picture box flat, in 3 of 3 runs."
+    }
+   ],
+   "unverified": [
+    "Hidden tabs. There is no window manager on this machine, so I could not make a page hidden (the k1f-code checker could not either). From the code: if the tab is hidden and the HTML is still loading 3 s after responseStart, the deadline drops the keep and the page reveals at its top when shown, like M7C. If the HTML finished earlier, the place is kept.",
+    "Real GPU, Windows, macOS, Android tablets and phones. All frame runs were headed Chromium 158 on Linux Xvfb with software compositing. iOS and iPadOS browsers use WebKit, where expect links may not apply at all.",
+    "OS-level touch input. Phone taps were CDP touch only; phone frame runs used isMobile plus hasTouch.",
+    "How likely a multi-second stall inside or right after the target heading is under Vercel's compressed HTTP/2 or HTTP/3. My server sends uncompressed HTTP/1.1.",
+    "Failed-picture alt text. I did not re-measure it. I verified that K1f differs from K1D only in the line-8 script, which touches no picture or alt styling, so the K1d gate's measurement carries over.",
+    "Back/forward restores and cold loads were checked with position traces and flows, not with video recordings.",
+    "Window sizes, browser zoom and text scaling outside my probe set (16 sizes). Whether other Chromium builds have the same 4 s paint-holding limit.",
+    "Lane claims I did not re-run: the K1e and K1d listener inventories (40 inventories) and the m9-static ref count (2592 refs). I re-checked files, noindex, robots, headers on 22 URLs, rest pixels and first-visit requests instead."
+   ],
+   "issues": [
+    {
+     "severity": "blocker",
+     "detail": "Half-built view at the kept place on tall windows. It is inherited from K1c/K1d, not caused by K1f's two changes.\n\nThe old page picks x as the first heading at or below its own fold. When the new colour's About section is shorter, x is inside the new view. This applies to Ember to any colour in Hemisphere, Core and Mantle, and to any Tropos colour to Fog or Smoke. Chromium 158 releases the first paint when x is inserted, so the content after x appears before it is parsed. A stall inside or right after x keeps that view for the whole stall. The 3 s deadline does not apply, because the page is already revealed 20-40 ms after responseStart.\n\nWith X11 clicks and a 4.5 s stall inside #specs-h:\n- 800x1280, Core Ember>Ice, chips 128 px down: 269 frames (0.12-4.59 s) with '02 SPEC' cut short and the 'CORE IN ICE' label and figure tops missing. M7C's top view is complete apart from the LIGHT button.\n- 1280x1700, Hemisphere Ember>Dust, chips 170 px down: 268 frames with '02 SPEC', no label, no figures and a dark band. K1D: 269. M7C: 1 frame, then complete.\n- 1024x1300, Hemisphere Ember>Dust: 268 frames with the heading cut at the bottom. M7C: 2 frames, then complete.\n- 1280x1700, Tropos Acid>Fog: 265 frames with the heading cut and its label missing.\n\nOn a plain slow line at 1280x1700: 1 half-built first frame in 2 of 3 runs. M7C has 2-4 flat-picture frames there in 3 of 3, so the stall is what makes K1f worse than M7C.\n\nLayout probe: affected at 1280x1300, 1024x1300, 820x1100, 800x1280, 768x1024, 1024x1366, 1280x1700 and 1080x1920. Not affected at 1280x720, 1440x900, 1366x1024, 1920x1080, 2560x1440 or on 390, 412 and 430 px phones.\n\nA margin-based fix would need to be large: Hemisphere's Ember/Dust About difference is 1034 px at 800 px wide.",
+     "evidence": "runs/T/T-NEW-800-core-c10-I4500, runs/T/T-M7C-800-core-c10-I4500, runs/T/T-NEW-1700-hemi-c10-I4500, runs/T/T-K1D-1700-hemi-c10-I4500, runs/T/T-M7C-1700-hemi-c10-I4500, runs/T/T-NEW-1024-hemi-px40-I4500, runs/T/T-M7C-1024-hemi-px40-I4500, runs/X/X-NEW-1700-tropos-px150-I4500, runs/X/X-M7C-1700-tropos-px150-I4500, runs/T/T-*-1700-hemi-c10-T-{1,2,3}; logs/T.reana.log, logs/T.ana.log, logs/X.ana.log; shots/T_NEW-800x1280-core-ember-ice-c10-stallInSpec4500_f42-f200_bottom-rows-vs-rest.png, shots/T_NEW-1280x1700-hemi-ember-dust-c10-stallInSpec4500_f42-f200_rows1380-1700-vs-rest.png, shots/X_NEW-1280x1700-tropos-acid-fog-px150-stallInSpec4500_f60-bottom-rows-vs-rest.png, shots/T_NEW-1700-hemi-ember-dust-c10-trickle-2_f53-f54-f55.png, shots/T_M7C-800x1280-core-ember-ice-c10-stallInSpec4500_f45-band-rows-vs-rest.png; out/layout_new.json, tools/risk.py, logs/risk_new.txt"
+    },
+    {
+     "severity": "note",
+     "detail": "K1d's blocker is fixed. I reproduced it with OS-level input.\n- Desktop 1280x720, Core at 300, X11 click, stall after #about-h of 3.5, 4.5 or 6 s: NEW 0 dark frames. The deadline revealed the top view 3004-3005 ms after responseStart; the old page was held to 3.10-3.11 s. That view equals M7C's, with only the LIGHT button missing in both. K1D: 32 dark frames at 4.5 s and 122 at 6 s.\n- Phone Tropos at 40%, tap: NEW 0 dark frames (3004-3005 ms); K1D 121 at 6 s; M7C showed its top view after 0.12 s.\n- Deeper target (1280x1700, x = colors-h), 4.5 and 6 s: NEW 0 dark frames (3004-3006 ms); K1D 32 and 122.\n- Logic runs: the deadline fired 3000-3001 ms after responseStart in 10/10 stalled cases, with the response delayed 0, 1.5 or 5 s. It removed only the inserted link and dropped the record. HTML that was complete within 2.0-2.8 s kept the place; a 5 s delay with no stall kept it 30-33 ms after responseStart. K1E behaves the same; M7C shows its top 19-28 ms after responseStart.\n- A 6 s stall before #about-h: NEW 122 dark frames, M7C 121 (pre-existing).",
+     "evidence": "runs/F/F-{NEW,K1D,M7C}-d-core-A*, runs/F/F-*-p-tropos-A*, runs/F/F-*-1700-core-C*, runs/F/F-*-P6000; out/logic_deadline.json, logs/logic_deadline.log; shots/F_NEW-d-core-ice-smoke-300-stallAbout4500_f219-f220-f300.png, shots/F_K1D-d-core-ice-smoke-300-stallAbout4500_f278-f279-f300-f312.png"
+    },
+    {
+     "severity": "note",
+     "detail": "Other GO items held in my runs.\n- Double activation: 9/9 runs (X11 Enter x2 at 150, 300 and 600 ms; Enter x3; X11 double click at 250 and 400 ms; phone double tap at 120 and 250 ms) kept the place at 0.000 px with 2-3 reveals and 0 dark or half-built frames. After keyboard runs, focus was on the current chip with :focus-visible. Logic: same-page keep 17/17; then reload is 'reload' (Chromium's scroll restore, no inserted link or record), a typed address is 'replace' and lands at the top, and back/forward are traversal restores.\n- Slow line (1280x720 and phone): 4/4 first new frames complete at the place. 2 s pause: 3/3.\n- X11 glides: 0/12 vs 0/12 runs with dark frames. NEW was complete at the place on the first new frame in 12/12.\n- Keep place, warm and cold (cache cleared, 150 ms / 1.6 Mbps, fonts held 900 ms): 32/32 at 0.000 px for about 362 animation frames. Nothing was left behind.\n- Keyboard: after Enter, focus is on the current chip; Tab and Shift+Tab move along the chips with scroll unchanged.\n- Presses and taps 0 and 250 ms after a reveal: 8/8 followed their link, with 0 pointer, touch or mouse listeners and 0 touch-action (raw CDP input).\n- Errors: 0 in 91 recordings and 4 flows, apart from Chromium's 404 line.\n- Files: only line 8 of 32 product pages differs from K1E/K1D (sha1 7624387111). Images match LIVE 387/387; noindex 86/86; robots.txt and vercel.json identical; headers identical on 22 URLs.\n- Rest: 12/12 full pages 0 px against M8D.\n- First visits: request lists identical to M7C's on 3 pages.",
+     "evidence": "runs/B/*, runs/C/*, runs/G/*; out/logic_keep.json, out/logic_same.json, out/logic_tab.json, out/logic_press.json, out/logic_flows.json, out/rest.json; logs/files.txt, logs/headers.txt, out/r51-site-tree.txt, out/tree31-hash.txt"
+    },
+    {
+     "severity": "note",
+     "detail": "Pre-existing on tall windows, in M7C too (and so on the live site, which has no keep). The static #about-h link releases the top view while the About content is still unparsed.\n- At 1280x1700 with a 4.5 s stall after #about-h, M7C shows a half-built top view (About content missing, dark band) from 0.15 s to 4.65 s.\n- K1f is no worse there: it holds the old page until the deadline at 3.1 s, then shows the same view until 4.65 s.\n- On the slow line, M7C's top view shows the About picture box flat for 2-4 frames.\n- During every stall, the hero's LIGHT button is missing until parsing ends, in all trees.",
+     "evidence": "runs/T/T-M7C-1700-hemi-c10-A4500, runs/T/T-NEW-1700-hemi-c10-A4500, runs/T/T-M7C-1700-hemi-c10-T-*; shots/T_M7C-1700-hemi-ember-dust-c10-stallAbout4500_f41-f100-f290.png, shots/T_NEW-1700-hemi-ember-dust-c10-stallAbout4500_f150-f219-f230-f290.png, shots/T_M7C-1700-hemi-ember-dust-c10-trickle-1_f51-f52-f55-f56.png"
+    },
+    {
+     "severity": "note",
+     "detail": "A typed address keeps the place when it matches a chip press that is still pending. The server held the response for 3 s, and the address was typed 400 ms after the press.\n- Same address after a press on the current chip: K1f keeps the place; K1D and M7C land at the top.\n- Target address after a press on another chip: K1f and K1D keep; M7C lands at the top.\n- A different colour typed, or a reload: no keep, the same as M7C.\nThis is a non-chip navigation that keeps, but it completes the switch the reader started. K1D already did this for other colours; K1f extends it to the same page.",
+     "evidence": "out/logic_held.json, logs/logic_held.log"
+    },
+    {
+     "severity": "note",
+     "detail": "Narrow cases where the 3 s rule drops a keep.\n- Slow site.css: site.css held 3.5 s (cold) while the HTML is still loading at 3 s. K1f drops the keep and reveals at the top 3524-3533 ms after responseStart, like M7C (3533); K1E keeps (3521). With the HTML complete, K1f keeps at 3524-5033 ms. This is by design, with no visual defect.\n- Stop before #about-h: the page stays unrevealed in K1f and M7C alike, and phone taps are not acknowledged in either. K1f leaves its keep record, which expires after 10 s.\n- Stop between #about-h and the target: on desktop the page reveals 22 px short of the place (scrollY 278, because the cut document is shorter), as in K1D. On the phone the place is kept.",
+     "evidence": "out/logic_css.json, logs/logic_css.log, logs/logic_stop.part1.log, out/logic_stop2.json"
+    },
+    {
+     "severity": "note",
+     "detail": "Hold times: time from the press to the last old-page frame (accepted design).\n- X11 click, fast server: NEW 50-101 ms, M7C 49-101 ms.\n- Slow line: NEW 317-334 ms, M7C 283-300 ms.\n- Glides (including about 150 ms of approach moves): slow line 467-501 vs 416-450 ms; fast server 250-269 vs 231-251 ms.\n- 2 s pause: 2.10-2.12 s.\n- Stall after #about-h of 3.5 s or more: 3.09-3.11 s, against M7C's 0.12-0.15 s.\n- Response delayed 3 s plus a 6 s stall: 6.09 s against M7C's 3.11 s. The deadline counts from responseStart. There were 0 dark frames in both, because Chromium's paint holding counts from the commit.",
+     "evidence": "runs/X/X-{NEW,M7C}-d-core-L3000A6000, logs/sum outputs via tools/sum.py"
+    },
+    {
+     "severity": "note",
+     "detail": "Harness and method notes.\n- Every recording waited for a 1-minute load of 2.5 or less (glides: 1.5). Load at the press was 0.12-2.41; 0 timestamp gaps in 91 recordings.\n- Early bugs, each fixed and re-run:\n  - ffmpeg in ana.py read the batch spec from stdin.\n  - Phone frames failed to locate the viewport until I switched them to isMobile (taps stay CDP).\n  - My first press run used waitForFunction, which added Playwright's own window listeners. I discarded it (out/logic_press.v1-playwright-listeners.json) and re-ran it with raw CDP and polling.\n  - The flows' bfcache back/forward waits needed waitUntil 'commit'.\n  - Two logic runs hung on input to an unrevealed page; I stopped them by PID and re-ran the remaining cases with an input timeout.\n- The dN<1% frame classes miss small text losses, so I added row-band segments to the analysis.\n- One echo wrote a stray pids.txt into /home/user/super-hot. I moved its line into my pids.txt and removed the file; git status there is clean.\n- I also removed 4 Playwright temp dirs that my two force-stopped runs left in /tmp.\n- All my processes are stopped by PID. Ports 8975-8979 and display :975 are free.",
+     "evidence": "pids.txt, logs/load.log, logs/T.try1.log, tools/*.js, tools/ana.py, tools/batch.sh, tools/chain*.sh"
+    }
+   ],
+   "evidence_dir": "/tmp/claude-0/-home-user-super-hot/f4a25b5c-7cd5-585d-b4f3-c7ba36b6c676/scratchpad/e99/gate/k1f-critic"
+  }
+ }
+}
