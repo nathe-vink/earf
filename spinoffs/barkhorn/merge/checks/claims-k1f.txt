@@ -1,0 +1,94 @@
+claims-k1f.txt: K1f against K1e (site lane, 26 Dec 2026)
+
+c8-keep K1f = one commit on 4d08e556e5 (K1e); r51-keep-rc K1f = merge of it into d70c018e22 plus the build. The built site
+differs from K1e only in the head script of the 32 product pages (32 files; no other file changed).
+
+1. THE EXACT SCRIPT DIFF (keep-head.js, prettier 3, print width 100)
+
+--- keep-head.js@K1e
++++ keep-head.js@K1f
+@@ -1,6 +1,7 @@
+ (function () {
+   var c = null,
+     bf = 0,
++    rv = 0,
+     P = location.pathname,
+     D = document.documentElement,
+     K = "earf-keep";
+@@ -49,11 +50,7 @@
+           x0 = r0.x,
+           dl = setTimeout(
+             function () {
+-              if (
+-                document.readyState === "loading" &&
+-                !document.getElementById(x0) &&
+-                lk.parentNode
+-              ) {
++              if (!rv && document.readyState === "loading" && lk.parentNode) {
+                 lk.parentNode.removeChild(lk);
+                 drop();
+               }
+@@ -235,6 +232,7 @@
+     else document.addEventListener("readystatechange", rs);
+   }
+   addEventListener("pagereveal", function () {
++    rv = 1;
+     var f = "",
+       ty = "",
+       tr = bf,
+
+
+(x0 = r0.x stays declared and is now unused; left as is to keep the change to the one condition.)
+
+2. RESULTS (real.js flags; frame checks headed on Xvfb, xdotool clicks and keys on desktop, CDP taps on phone (hasTouch,
+   no isMobile, as in K1e); dark frame = the whole viewport flat at 60 fps; reveal = pagereveal after responseStart)
+
+FINDING: in this Chromium (158), an expect link is satisfied when its element is inserted, not at its end tag. With the
+HTML held inside the target heading (after "02 &nbsp;Spec"), the page reveals at about 20-37 ms at the kept place, in
+K1f and in K1e alike; at the reveal #specs-h holds "02  Spec" and both expect links are still in the head
+(k1f-inspec.cjs: K1f {"t":29,"specs":"02  Spec","links":"#about-h #specs-h","rs":"loading"} scrollY 300; K1e t 28, the
+same). So the stall inside the heading does not block the first paint here and K1e does not go dark there. The new
+condition (not revealed 3 s after the response started) is the more general rule and covers any other cause of a held
+first paint; it changes nothing in the runs below.
+
+a) Stall inside the target heading, 4.5 and 6 s; b) stall right after </h2> of #specs-h, 4.5 s; c) the K1e stall set
+   (2, 3.5, 4.5, 6 s right after #about-h); desktop Core ice>smoke at 300 (X11 click), phone Tropos ember>dust chips 40%:
+
+   K1f stall:desk:4500:inspec path /core/smoke KEPT focus BODY reveal 20 ms after responseStart; dark frames 0/428
+   K1f stall:desk:6000:inspec path /core/smoke KEPT focus BODY reveal 27 ms after responseStart; dark frames 0/521
+   K1f stall:phone:4500:inspec path /tropos/dust KEPT focus BODY reveal 21 ms after responseStart; dark frames 0/424
+   K1f stall:phone:6000:inspec path /tropos/dust KEPT focus BODY reveal 22 ms after responseStart; dark frames 0/513
+   K1f stall:desk:4500:afterspec path /core/smoke KEPT focus BODY reveal 21 ms after responseStart; dark frames 0/429
+   K1f stall:phone:4500:afterspec path /tropos/dust KEPT focus BODY reveal 22 ms after responseStart; dark frames 0/423
+   K1f stall:desk:2000  path /core/smoke KEPT focus BODY reveal 2011 ms after responseStart; dark frames 0/281
+   K1f stall:desk:3500  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveal 3001 ms after responseStart; dark frames 0/369
+   K1f stall:desk:4500  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveal 3001 ms after responseStart; dark frames 0/432
+   K1f stall:desk:6000  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveal 3001 ms after responseStart; dark frames 0/518
+   K1f stall:phone:2000 path /tropos/dust KEPT focus BODY reveal 2016 ms after responseStart; dark frames 0/272
+   K1f stall:phone:3500 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveal 3000 ms after responseStart; dark frames 0/365
+   K1f stall:phone:4500 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveal 3000 ms after responseStart; dark frames 0/427
+   K1f stall:phone:6000 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveal 3000 ms after responseStart; dark frames 0/514
+   K1e stall:desk:4500:inspec path /core/smoke KEPT focus BODY reveal 22 ms after responseStart; dark frames 0/435
+   K1e stall:desk:6000:inspec path /core/smoke KEPT focus BODY reveal 22 ms after responseStart; dark frames 0/521
+   K1e stall:phone:4500:inspec path /tropos/dust KEPT focus BODY reveal 37 ms after responseStart; dark frames 0/424
+   K1e stall:phone:6000:inspec path /tropos/dust KEPT focus BODY reveal 17 ms after responseStart; dark frames 0/515
+   K1f: 0 dark frames in 14/14. a) and b): the page at the kept place at 20-27 ms (no deadline needed). c) as in K1e:
+   2 s kept, reveal 2011-2016 ms; 3.5/4.5/6 s the top view at 3000-3001 ms. K1e on a): 0 dark frames, kept place at 17-37 ms.
+
+d) Short regression on K1f:
+   K1f enter2:60        path /hemisphere/dust KEPT focus /hemisphere/dust:fv reveal 15 ms after responseStart; dark frames 0/244
+   K1f enter2:600       path /hemisphere/dust KEPT focus /hemisphere/dust:fv reveal 31 ms after responseStart; dark frames 0/280
+   K1f dbl:250          path /hemisphere/dust KEPT focus BODY reveal 29 ms after responseStart; dark frames 0/275
+   K1f tap2:250         path /hemisphere/dust KEPT focus BODY reveal 18 ms after responseStart; dark frames 0/258
+   X=1: off by >0.01px: 0/12
+   PHONE=1: off by >0.01px: 0/12
+   KEY=Enter: off by >0.01px: 0/12
+   RM=1: off by >0.01px: 0/12
+   PHONE=1 RM=1: off by >0.01px: 0/12
+   KEY=Enter PHONE=1: off by >0.01px: 0/12
+   K1f reload       after the switch sy 300; after reload: sy 300 chips top 190.42 (reload, reload)
+   K1f typed-same   after the switch sy 300; after typed-same: sy 0 chips top 490.42 (replace, navigate)
+   K1f typed-other  after the switch sy 300; after typed-other: sy 0 chips top 490.42 (push, navigate)
+   inventories 40, with a pointer or touch listener 0; types seen: click,error,keydown,load,mousedown,pagereveal,pageshow,pageswap,readystatechange,scroll,unhandledrejection,wheel
+   pages 86; local refs 2592, unresolved 0 []; noindex meta 86/86; robots.txt Disallow / True; vercel.json X-Robots-Tag noindex True
+   404, index and contact, robots.txt and vercel.json unchanged against K1e.
