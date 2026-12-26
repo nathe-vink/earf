@@ -5,7 +5,8 @@ function ss(){try{return sessionStorage}catch(x){return null}}
 function drop(){try{ss().removeItem(K)}catch(x){}}
 function rec(){try{return JSON.parse(ss().getItem(K))}catch(x){return null}}
 function fresh(r,f){return !!r&&r.p===P&&r.f===f&&Math.abs(Date.now()-r.t)<1e4}
-(function(){try{var N=navigation.activation,ty=N&&N.navigationType;if(!(ty==="push"||ty==="replace")||!fresh(rec(),new URL(N.from.url).pathname))return;
+(function(){try{var N=navigation.activation,ty=N&&N.navigationType,r0=rec();if(!(ty==="push"||ty==="replace")||!fresh(r0,new URL(N.from.url).pathname))return;
+if(r0.x&&r0.x!=="about-h"&&/^[a-z]+-h$/.test(r0.x)){var lk=document.createElement("link");lk.rel="expect";lk.href="#"+r0.x;lk.setAttribute("blocking","render");document.head.appendChild(lk)}
 function go(n){var L=n.matches&&n.matches("img[data-near]")?[n]:n.querySelectorAll?n.querySelectorAll("img[data-near]"):[],i;for(i=0;i<L.length;i++){L[i].loading="eager";L[i].decoding="sync"}}
 var mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++)if(ms[i].addedNodes[j].nodeType===1)go(ms[i].addedNodes[j])});
 mo.observe(D,{childList:true,subtree:true});document.addEventListener("readystatechange",function(){if(document.readyState!=="loading"){mo.disconnect();go(document)}});
@@ -17,7 +18,8 @@ addEventListener("pageswap",function(e){var k=c;c=null;var A=e.activation,to=k&&
 try{if(A&&A.navigationType==="traverse")k=null;else if(A&&A.entry&&A.entry.url)to=new URL(A.entry.url).pathname}catch(x){}
 if(!k||Date.now()-k.t>1e4||to!==k.h||!same(P,to)){drop();return}
 var n=document.querySelector("nav.chips"),b=n&&n.getBoundingClientRect();if(!b||b.bottom<=0||b.top>=innerHeight){drop();return}
-try{ss().setItem(K,JSON.stringify({f:P,p:to,t:Date.now(),c:b.top}))}catch(x){drop()}});
+var X="contact-h",H2=["about-h","specs-h","colors-h","family-h","contact-h"],i,h;for(i=0;i<H2.length;i++){h=document.getElementById(H2[i]);if(h&&h.getBoundingClientRect().top>=innerHeight){X=H2[i];break}}
+try{ss().setItem(K,JSON.stringify({f:P,p:to,t:Date.now(),c:b.top,x:X}))}catch(x){drop()}});
 function keep(c){var n=document.querySelector("nav.chips");if(!n)return;var H=1,o=null,ex=0,I=["wheel","keydown","mousedown","click"],VV=window.visualViewport,s0=VV?VV.scale:1,lt=0,
 y=Math.round((n.getBoundingClientRect().top+scrollY-c)*64)/64;if(y<=0)return;
 function cl(){if(!D.getAttribute("style"))D.removeAttribute("style")}
