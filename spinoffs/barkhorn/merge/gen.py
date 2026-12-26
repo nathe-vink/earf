@@ -628,6 +628,10 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
         # length, so a heading picked from the old layout could lie inside the new window. Away from the top the arrival
         # holds its first paint for the whole parse (an expect link whose target never exists, released at the end of
         # 'loading' or by the 3 s deadline); at the top it inserts no link and keeps nothing, as M7C
+        # (K1h, the coordinator's 09:07 note) the keep runs only where the first paint can be held: pageswap writes no
+        # record unless "blocking" is on HTMLLinkElement.prototype and blocking.supports("render") (Safari 26 has neither,
+        # so it switches as M7C); and at pagereveal a keep away from the top is skipped (no keep, no focus) when the
+        # inserted link is still attached while the document is 'loading', i.e. the browser did not honour the hold
         # (K1b) a pinch releases the hold only when visualViewport.scale changes; a viewport resize without one (the
         # first frame on a slow cold load, a phone's URL bar) no longer drops it before the title font arrives
         cv += '\n<script>' + HEAD_JS + '</script>'

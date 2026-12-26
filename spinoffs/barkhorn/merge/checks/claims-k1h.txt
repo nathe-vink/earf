@@ -1,0 +1,165 @@
+K1h: keep-place only where the first paint can be held (the coordinator's 09:07 note; fast-forward from K1g)
+
+1. CHANGE (keep-head.js, prettier --print-width 100, K1g -> K1h)
+
+--- keep-head.js@K1g
++++ keep-head.js@K1h
+@@ -2,6 +2,7 @@
+   var c = null,
+     bf = 0,
+     rv = 0,
++    LK = null,
+     P = location.pathname,
+     D = document.documentElement,
+     K = "earf-keep";
+@@ -45,6 +46,7 @@
+         lk.href = "#earf-parsed";
+         lk.setAttribute("blocking", "render");
+         document.head.appendChild(lk);
++        LK = lk;
+         var nv = performance.getEntriesByType("navigation")[0],
+           t0 = nv && nv.responseStart > 0 ? nv.responseStart : performance.now(),
+           dl = setTimeout(
+@@ -134,6 +136,18 @@
+       drop();
+       return;
+     }
++    var hold = false;
++    try {
++      hold =
++        "blocking" in HTMLLinkElement.prototype &&
++        document.createElement("link").blocking.supports("render") === true;
++    } catch (x) {
++      hold = false;
++    }
++    if (!hold) {
++      drop();
++      return;
++    }
+     try {
+       ss().setItem(
+         K,
+@@ -246,6 +260,7 @@
+     } catch (z) {}
+     var ok = !tr && same(f, P),
+       arr = ok && ty !== "reload" && fresh(r, f);
++    if (arr && !r.z && LK && LK.parentNode && document.readyState === "loading") arr = false;
+     if (arr) {
+       if (!r.z) keep(r.c);
+       if (r.k) {
+
+In words:
+- API gate, in pageswap before the record is written: hold = "blocking" in HTMLLinkElement.prototype &&
+  document.createElement("link").blocking.supports("render") === true, inside try/catch (an exception means false).
+  If !hold: drop() and return. With no record the arrival inserts no link, does not keep and does not focus: M7C.
+- Behaviour check, at pagereveal: for a keep away from the top (record with z 0), if the inserted link (outer LK) is
+  still attached while document.readyState is "loading", the browser revealed without honouring the hold: no keep, no
+  focus. The record is already dropped at the top of the handler; the readystatechange removal and the deadline are
+  unchanged, so the link still comes off. z 1 is unchanged.
+- gen.py: a K1h comment only. The built pages differ from K1g only in the head script (32 product pages).
+- The first test in your 09:05 note (relList.supports("expect")) is false in Chromium 158; not used (see a).
+
+2. RESULTS (real.js flags; frame checks headed on Xvfb, OS-level input through xdotool, CDP touch on phone, ffmpeg
+   x11grab at 60 fps. 'pagereveal [path, readyState, #earf-parsed attached, keep record present]' is logged by an init
+   script before the page's own pagereveal listener. 'record-after' and 'links-after' are read at the end of the run.)
+
+a) Chromium 158, the gate's parts (k1h-detect.cjs):
+     headless {"ua":"Chrome/158.0.0.0","blockingInProto":true,"supportsRender":true,"hold":true,"relListSupportsExpect":false}
+     headed   {"ua":"Chrome/158.0.0.0","blockingInProto":true,"supportsRender":true,"hold":true,"relListSupportsExpect":false}
+   Keep arrivals, warm / slow line (150 ms, 1.6 Mbps) / 2 s stall after #about-h, desktop Core ice>smoke at 300 and
+   phone Tropos ember>dust chips at 40%, 4 rounds (24 arrivals): readyState at pagereveal 'complete' 15, 'interactive'
+   9, 'loading' 0; #earf-parsed attached at pagereveal 0 of 24; place kept 24/24; 0 dark, 0 half-built, 0 errors.
+   With the on-path runs in d) (slow line 1280x1700, 2 s stall, Enter twice, double-click, top): 29 arrivals with a keep record,
+   never 'loading' with the link attached. Check 2 never fired in Chromium with the hold working.
+     K1h run:1280x720:core:ice:smoke:sy300:none:0 path /core/smoke KEPT focus BODY dark frames 0/343 half-built frames 0 pagereveal ["/core/smoke","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:390x664:tropos:ember:dust:f0.4:none:0 path /tropos/dust KEPT focus BODY dark frames 0/337 half-built frames 0 pagereveal ["/tropos/dust","interactive",false,true] errors 0 record-after null links-after 0
+     K1h run:1280x720:core:ice:smoke:sy300:slow:0 path /core/smoke KEPT focus BODY dark frames 0/345 half-built frames 0 pagereveal ["/core/smoke","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:390x664:tropos:ember:dust:f0.4:slow:0 path /tropos/dust KEPT focus BODY dark frames 0/336 half-built frames 0 pagereveal ["/tropos/dust","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:1280x720:core:ice:smoke:sy300:about:2000 path /core/smoke KEPT focus BODY dark frames 0/281 half-built frames 0 pagereveal ["/core/smoke","interactive",false,true] errors 0 record-after null links-after 0
+     K1h run:390x664:tropos:ember:dust:f0.4:about:2000 path /tropos/dust KEPT focus BODY dark frames 0/276 half-built frames 0 pagereveal ["/tropos/dust","interactive",false,true] errors 0 record-after null links-after 0
+     K1h run:1280x720:core:ice:smoke:sy300:none:0 path /core/smoke KEPT focus BODY dark frames 0/343 half-built frames 0 pagereveal ["/core/smoke","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:390x664:tropos:ember:dust:f0.4:none:0 path /tropos/dust KEPT focus BODY dark frames 0/334 half-built frames 0 pagereveal ["/tropos/dust","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:1280x720:core:ice:smoke:sy300:slow:0 path /core/smoke KEPT focus BODY dark frames 0/344 half-built frames 0 pagereveal ["/core/smoke","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:390x664:tropos:ember:dust:f0.4:slow:0 path /tropos/dust KEPT focus BODY dark frames 0/335 half-built frames 0 pagereveal ["/tropos/dust","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:1280x720:core:ice:smoke:sy300:about:2000 path /core/smoke KEPT focus BODY dark frames 0/280 half-built frames 0 pagereveal ["/core/smoke","interactive",false,true] errors 0 record-after null links-after 0
+     K1h run:390x664:tropos:ember:dust:f0.4:about:2000 path /tropos/dust KEPT focus BODY dark frames 0/272 half-built frames 0 pagereveal ["/tropos/dust","interactive",false,true] errors 0 record-after null links-after 0
+     K1h run:1280x720:core:ice:smoke:sy300:none:0 path /core/smoke KEPT focus BODY dark frames 0/341 half-built frames 0 pagereveal ["/core/smoke","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:390x664:tropos:ember:dust:f0.4:none:0 path /tropos/dust KEPT focus BODY dark frames 0/334 half-built frames 0 pagereveal ["/tropos/dust","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:1280x720:core:ice:smoke:sy300:slow:0 path /core/smoke KEPT focus BODY dark frames 0/345 half-built frames 0 pagereveal ["/core/smoke","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:390x664:tropos:ember:dust:f0.4:slow:0 path /tropos/dust KEPT focus BODY dark frames 0/337 half-built frames 0 pagereveal ["/tropos/dust","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:1280x720:core:ice:smoke:sy300:about:2000 path /core/smoke KEPT focus BODY dark frames 0/284 half-built frames 0 pagereveal ["/core/smoke","interactive",false,true] errors 0 record-after null links-after 0
+     K1h run:390x664:tropos:ember:dust:f0.4:about:2000 path /tropos/dust KEPT focus BODY dark frames 0/277 half-built frames 0 pagereveal ["/tropos/dust","interactive",false,true] errors 0 record-after null links-after 0
+     K1h run:1280x720:core:ice:smoke:sy300:none:0 path /core/smoke KEPT focus BODY dark frames 0/341 half-built frames 0 pagereveal ["/core/smoke","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:390x664:tropos:ember:dust:f0.4:none:0 path /tropos/dust KEPT focus BODY dark frames 0/333 half-built frames 0 pagereveal ["/tropos/dust","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:1280x720:core:ice:smoke:sy300:slow:0 path /core/smoke KEPT focus BODY dark frames 0/341 half-built frames 0 pagereveal ["/core/smoke","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:390x664:tropos:ember:dust:f0.4:slow:0 path /tropos/dust KEPT focus BODY dark frames 0/336 half-built frames 0 pagereveal ["/tropos/dust","complete",false,true] errors 0 record-after null links-after 0
+     K1h run:1280x720:core:ice:smoke:sy300:about:2000 path /core/smoke KEPT focus BODY dark frames 0/285 half-built frames 0 pagereveal ["/core/smoke","interactive",false,true] errors 0 record-after null links-after 0
+     K1h run:390x664:tropos:ember:dust:f0.4:about:2000 path /tropos/dust KEPT focus BODY dark frames 0/275 half-built frames 0 pagereveal ["/tropos/dust","interactive",false,true] errors 0 record-after null links-after 0
+
+b) OFF PATH 1 (init script: delete HTMLLinkElement.prototype.blocking) against M7C, same cases:
+     K1h-noblock run:1280x720:core:ice:smoke:sy300:none:0 path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY dark frames 0/343 half-built frames 0 pagereveal ["/core/smoke","complete",false,false] errors 0 record-after null links-after 0
+     K1h-noblock run:390x664:tropos:ember:dust:f0.4:none:0 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY dark frames 0/336 half-built frames 0 pagereveal ["/tropos/dust","complete",false,false] errors 0 record-after null links-after 0
+     K1h-noblock enter1:0         path /hemisphere/dust top 490.42 (old 190.42) sy 0 focus BODY dark frames 0/248 half-built frames 0 pagereveal ["/hemisphere/dust","complete",false,false] errors 0 record-after null links-after 0
+     K1h-noblock enter2:60        path /hemisphere/dust top 490.42 (old 190.42) sy 0 focus BODY dark frames 0/252 half-built frames 0 pagereveal ["/hemisphere/dust","complete",false,false] errors 0 record-after null links-after 0
+     K1h-noblock dbl:250          path /hemisphere/dust top 490.42 (old 190.42) sy 0 focus BODY dark frames 0/279 half-built frames 0 pagereveal ["/hemisphere/dust","complete",false,false] errors 0 record-after null links-after 0
+     K1h-noblock tap2:250         path /hemisphere/dust top 701.45 (old 265.45) sy 0 focus BODY dark frames 0/262 half-built frames 0 pagereveal ["/hemisphere/dust","complete",false,false] errors 0 record-after null links-after 0
+     K1h-noblock run:1280x720:core:ice:smoke:top:none:0 path /core/smoke KEPT focus BODY dark frames 0/345 half-built frames 0 pagereveal ["/core/smoke","complete",false,false] errors 0 record-after null links-after 0
+     K1h-noblock run:390x844:tropos:ember:dust:top:none:0 path /tropos/dust KEPT focus BODY dark frames 0/334 half-built frames 0 pagereveal ["/tropos/dust","complete",false,false] errors 0 record-after null links-after 0
+     M7C run:1280x720:core:ice:smoke:sy300:none:0 path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY dark frames 0/340 half-built frames 0 pagereveal ["/core/smoke","complete",false,false] errors 0 record-after null links-after 0
+     M7C run:390x664:tropos:ember:dust:f0.4:none:0 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY dark frames 0/337 half-built frames 0 pagereveal ["/tropos/dust","complete",false,false] errors 0 record-after null links-after 0
+     M7C enter1:0         path /hemisphere/dust top 490.42 (old 190.42) sy 0 focus BODY dark frames 0/248 half-built frames 0 pagereveal ["/hemisphere/dust","complete",false,false] errors 0 record-after null links-after 0
+     M7C enter2:60        path /hemisphere/dust top 490.42 (old 190.42) sy 0 focus BODY dark frames 0/250 half-built frames 0 pagereveal ["/hemisphere/dust","complete",false,false] errors 0 record-after null links-after 0
+     M7C dbl:250          path /hemisphere/dust top 490.42 (old 190.42) sy 0 focus BODY dark frames 0/276 half-built frames 0 pagereveal ["/hemisphere/dust","complete",false,false] errors 0 record-after null links-after 0
+     M7C tap2:250         path /hemisphere/dust top 701.45 (old 265.45) sy 0 focus BODY dark frames 0/259 half-built frames 0 pagereveal ["/hemisphere/dust","complete",false,false] errors 0 record-after null links-after 0
+     M7C run:1280x720:core:ice:smoke:top:none:0 path /core/smoke KEPT focus BODY dark frames 0/342 half-built frames 0 pagereveal ["/core/smoke","complete",false,false] errors 0 record-after null links-after 0
+     M7C run:390x844:tropos:ember:dust:top:none:0 path /tropos/dust KEPT focus BODY dark frames 0/332 half-built frames 0 pagereveal ["/tropos/dust","interactive",false,false] errors 0 record-after null links-after 0
+   8/8 equal to M7C: the same final chips top and scrollY 0 in every case (top switches stay at the top in both), focus
+   on BODY (no chip focus after Enter), no keep record at pagereveal (4th field false), no inserted link, 0 errors,
+   0 dark frames.
+
+c) OFF PATH 2 (init script: the inserted #earf-parsed link loses its blocking attribute as it is appended, so Chromium
+   does not hold), desktop at 300 and phone at 40%:
+     K1h-strip run:1280x720:core:ice:smoke:sy300:slow:0 path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY dark frames 0/345 half-built frames 0 pagereveal ["/core/smoke","loading",true,true] errors 0 record-after null links-after 0
+     K1h-strip run:1280x720:core:ice:smoke:sy300:slow:0 path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY dark frames 0/340 half-built frames 0 pagereveal ["/core/smoke","loading",true,true] errors 0 record-after null links-after 0
+     K1h-strip run:1280x720:core:ice:smoke:sy300:slow:0 path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY dark frames 0/343 half-built frames 0 pagereveal ["/core/smoke","loading",true,true] errors 0 record-after null links-after 0
+     K1h-strip run:1280x720:core:ice:smoke:sy300:about:2000 path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY dark frames 0/283 half-built frames 0 pagereveal ["/core/smoke","loading",true,true] errors 0 record-after null links-after 0
+     K1h-strip run:1280x720:core:ice:smoke:sy300:about:2000 path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY dark frames 0/284 half-built frames 0 pagereveal ["/core/smoke","loading",true,true] errors 0 record-after null links-after 0
+     K1h-strip run:1280x720:core:ice:smoke:sy300:about:2000 path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY dark frames 0/282 half-built frames 0 pagereveal ["/core/smoke","loading",true,true] errors 0 record-after null links-after 0
+     K1h-strip run:390x664:tropos:ember:dust:f0.4:slow:0 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY dark frames 0/333 half-built frames 1 pagereveal ["/tropos/dust","loading",true,true] errors 0 record-after null links-after 0
+     K1h-strip run:390x664:tropos:ember:dust:f0.4:about:2000 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY dark frames 0/273 half-built frames 0 pagereveal ["/tropos/dust","loading",true,true] errors 0 record-after null links-after 0
+   Check 2 fired 8/8 (pagereveal: 'loading', link attached, record present): the page landed at its top as M7C does,
+   focus on BODY, record gone, link removed by the end of the parse, 0 errors, 0 dark frames. No frame at a kept place.
+   The phone slow-line run had 1 half-built frame at the top of the page; M7C does the same on that line (1 of 3 runs
+   below), and two more K1h-strip runs gave 0 and 1:
+     M7C run:390x664:tropos:ember:dust:f0.4:slow:0 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY dark frames 0/336 half-built frames 0 pagereveal ["/tropos/dust","loading",false,false] errors 0 record-after null links-after 0
+     M7C run:390x664:tropos:ember:dust:f0.4:slow:0 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY dark frames 0/333 half-built frames 0 pagereveal ["/tropos/dust","loading",false,false] errors 0 record-after null links-after 0
+     M7C run:390x664:tropos:ember:dust:f0.4:slow:0 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY dark frames 0/338 half-built frames 1 pagereveal ["/tropos/dust","loading",false,false] errors 0 record-after null links-after 0
+     K1h-strip run:390x664:tropos:ember:dust:f0.4:slow:0 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY dark frames 0/333 half-built frames 0 pagereveal ["/tropos/dust","loading",true,true] errors 0 record-after null links-after 0
+     K1h-strip run:390x664:tropos:ember:dust:f0.4:slow:0 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY dark frames 0/335 half-built frames 1 pagereveal ["/tropos/dust","loading",true,true] errors 0 record-after null links-after 0
+
+d) ON PATH, short form:
+     K1h run:1280x1700:hemisphere:ember:dust:f0.1:inspec:4500 path /hemisphere/dust top 610.42 (old 170.42) sy 0 focus BODY dark frames 0/430 half-built frames 0 pagereveal ["/hemisphere/dust","loading",false,false] errors 0 record-after null links-after 0
+     K1h run:1280x1700:hemisphere:ember:dust:f0.1:slow:0 path /hemisphere/dust KEPT focus BODY dark frames 0/340 half-built frames 0 pagereveal ["/hemisphere/dust","complete",false,true] errors 0 record-after null links-after 0
+     K1h stall:desk:2000  path /core/smoke KEPT focus BODY dark frames 0/283 half-built frames 0 pagereveal ["/core/smoke","interactive",false,true] errors 0 record-after null links-after 0
+     K1h stall:desk:4500  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY dark frames 0/432 half-built frames 0 pagereveal ["/core/smoke","loading",false,false] errors 0 record-after null links-after 0
+     K1h run:1280x720:core:ice:smoke:top:none:0 path /core/smoke KEPT focus BODY dark frames 0/339 half-built frames 0 pagereveal ["/core/smoke","complete",false,true] errors 0 record-after null links-after 0
+     K1h enter2:60        path /hemisphere/dust KEPT focus /hemisphere/dust:fv dark frames 0/252 half-built frames 0 pagereveal ["/hemisphere/dust","complete",false,true] errors 0 record-after null links-after 0
+     K1h dbl:250          path /hemisphere/dust KEPT focus BODY dark frames 0/279 half-built frames 0 pagereveal ["/hemisphere/dust","complete",false,true] errors 0 record-after null links-after 0
+     M7C run:1280x720:core:ice:smoke:top:none:0 path /core/smoke KEPT focus BODY dark frames 0/339 half-built frames 0 pagereveal ["/core/smoke","complete",false,false] errors 0 record-after null links-after 0
+   As K1g: 1280x1700 Hemisphere ember>dust, 4.5 s stall inside #specs-h: deadline, top at about 3 s (the deadline had
+   removed the link and dropped the record before pagereveal, so check 2 is not involved); slow line: kept. Stall after
+   #about-h 2 s kept, 4.5 s top. Top switch equal to M7C. Enter twice kept with focus on the chip; X11 double-click kept.
+   0 dark frames, 0 half-built frames, 0 errors.
+   keep (m9-keep.cjs, off by more than 0.01 px):
+     X=1: off by >0.01px: 0/12
+     PHONE=1: off by >0.01px: 0/12
+     KEY=Enter: off by >0.01px: 0/12
+     RM=1: off by >0.01px: 0/12
+     PHONE=1 RM=1: off by >0.01px: 0/12
+     KEY=Enter PHONE=1: off by >0.01px: 0/12
+   static (m9-static.py):
+     pages 86; local refs 2592, unresolved 0 []; noindex meta 86/86; robots.txt Disallow / True; vercel.json X-Robots-Tag noindex True
+
+3. NOT DONE / NOTES
+- WebKit and Firefox were not run (not available here); b) and c) simulate their two failure shapes in Chromium.
+- Nothing to main. No deploy, no settings, no share link.
