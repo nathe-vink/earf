@@ -12,12 +12,12 @@ const PIECES = ['tropos', 'mantle', 'hemisphere', 'core'], COLS = ['ember', 'poi
       const p = await ctx.newPage();
       for (const pc of PIECES) for (const c of COLS) {
         const html = fs.readFileSync(`${SRC}/${pc}/${c}.html`, 'utf8');
-        const srcs = [...html.matchAll(/<figure class="fig[^"]*\bph\b[^"]*"[^>]*>\s*(?:<[^>]+>\s*)*?<img[^>]*?src="([^"]+)"/g)].map(m => m[1]);
+        const srcs = [...html.matchAll(process.env.HERO ? /<figure class="fig[^"]*\bop-fig\b[^"]*"[^>]*>\s*(?:<[^>]+>\s*)*?<img[^>]*?src="([^"]+)"/g : /<figure class="fig[^"]*\bph\b[^"]*"[^>]*>\s*(?:<[^>]+>\s*)*?<img[^>]*?src="([^"]+)"/g)].map(m => m[1]);
         if (!srcs.length) continue;
         await p.unrouteAll(); await p.route(u => srcs.some(s => u.pathname === s), r => r.abort());
         await p.goto(`http://127.0.0.1:${port}/${pc}/${c}`, { waitUntil: 'load' }); await p.waitForTimeout(150);
         for (const s of srcs) {
-          const r = await p.evaluate(s => { const i = [...document.images].find(x => x.getAttribute('src') === s); if (!i) return null; i.scrollIntoView({ block: 'center' }); const b = i.getBoundingClientRect(), cs = getComputedStyle(i), f = getComputedStyle(i.parentElement);
+          const r = await p.evaluate(s => { const i = [...document.images].find(x => x.getAttribute('src') === s); if (!i) return null; i.scrollIntoView({ block: i.getBoundingClientRect().height > innerHeight - 100 ? 'start' : 'center' }); if (i.getBoundingClientRect().top < 70) scrollBy(0, -70); const b = i.getBoundingClientRect(), cs = getComputedStyle(i), f = getComputedStyle(i.parentElement);
             return { x: b.left, y: b.top, w: b.width, h: b.height, ink: cs.color, halo: (f.getPropertyValue('--ground-halo') || f.getPropertyValue('--ground')).trim(), alt: i.alt.slice(0, 40), broken: i.complete && !i.naturalWidth }; }, s);
           if (!r || !r.w) { rec.push({ tree, vp, page: `${pc}/${c}`, src: s, missing: true }); continue; }
           await p.waitForTimeout(80);
