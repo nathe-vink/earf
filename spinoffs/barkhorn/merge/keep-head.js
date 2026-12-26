@@ -1,12 +1,13 @@
 (function(){var c=null,bf=0,P=location.pathname,D=document.documentElement,K="earf-keep";
 function nop(){}
-function same(f,to){var a=(f||"").split("/"),b=(to||"").split("/");return a.length===3&&b.length===3&&a[1]===b[1]&&f!==to}
+function same(f,to){var a=(f||"").split("/"),b=(to||"").split("/");return a.length===3&&b.length===3&&a[1]===b[1]}
 function ss(){try{return sessionStorage}catch(x){return null}}
 function drop(){try{ss().removeItem(K)}catch(x){}}
 function rec(){try{return JSON.parse(ss().getItem(K))}catch(x){return null}}
 function fresh(r,f){return !!r&&r.p===P&&r.f===f&&Math.abs(Date.now()-r.t)<1e4}
 (function(){try{var N=navigation.activation,ty=N&&N.navigationType,r0=rec();if(!(ty==="push"||ty==="replace")||!fresh(r0,new URL(N.from.url).pathname))return;
-if(r0.x&&r0.x!=="about-h"&&/^[a-z]+-h$/.test(r0.x)){var lk=document.createElement("link");lk.rel="expect";lk.href="#"+r0.x;lk.setAttribute("blocking","render");document.head.appendChild(lk);document.addEventListener("readystatechange",function(){if(document.readyState!=="loading"&&lk.parentNode)lk.parentNode.removeChild(lk)})}
+if(r0.x&&r0.x!=="about-h"&&/^[a-z]+-h$/.test(r0.x)){var lk=document.createElement("link");lk.rel="expect";lk.href="#"+r0.x;lk.setAttribute("blocking","render");document.head.appendChild(lk);var nv=performance.getEntriesByType("navigation")[0],t0=nv&&nv.responseStart>0?nv.responseStart:performance.now(),x0=r0.x,dl=setTimeout(function(){if(document.readyState==="loading"&&!document.getElementById(x0)&&lk.parentNode){lk.parentNode.removeChild(lk);drop()}},Math.max(0,3e3-(performance.now()-t0)));
+document.addEventListener("readystatechange",function(){if(document.readyState!=="loading"){clearTimeout(dl);if(lk.parentNode)lk.parentNode.removeChild(lk)}})}
 function go(n){var L=n.matches&&n.matches("img[data-near]")?[n]:n.querySelectorAll?n.querySelectorAll("img[data-near]"):[],i;for(i=0;i<L.length;i++){L[i].loading="eager";L[i].decoding="sync"}}
 var mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++)if(ms[i].addedNodes[j].nodeType===1)go(ms[i].addedNodes[j])});
 mo.observe(D,{childList:true,subtree:true});document.addEventListener("readystatechange",function(){if(document.readyState!=="loading"){mo.disconnect();go(document)}});
@@ -16,7 +17,7 @@ c=a.closest("nav.chips")&&!e.button&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKe
 addEventListener("pageshow",function(e){if(e.persisted){bf=1;c=null;drop()}});
 addEventListener("pageswap",function(e){var k=c;c=null;var A=e.activation,to=k&&k.h;
 try{if(A&&A.navigationType==="traverse")k=null;else if(A&&A.entry&&A.entry.url)to=new URL(A.entry.url).pathname}catch(x){}
-if(!k||Date.now()-k.t>1e4||to!==k.h||!same(P,to)){drop();return}
+if(!k||Date.now()-k.t>1e4||to!==k.h||!same(P,to)||(to===P&&!(A&&A.navigationType==="replace"))){drop();return}
 var n=document.querySelector("nav.chips"),b=n&&n.getBoundingClientRect();if(!b||b.bottom<=0||b.top>=innerHeight){drop();return}
 var X="contact-h",H2=["about-h","specs-h","colors-h","family-h","contact-h"],i,h;for(i=0;i<H2.length;i++){h=document.getElementById(H2[i]);if(h&&h.getBoundingClientRect().top>=innerHeight){X=H2[i];break}}
 try{ss().setItem(K,JSON.stringify({f:P,p:to,t:Date.now(),c:b.top,x:X,k:!!k.k}))}catch(x){drop()}});

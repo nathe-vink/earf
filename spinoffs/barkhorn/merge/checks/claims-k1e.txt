@@ -1,0 +1,170 @@
+claims-k1e.txt: K1e against K1d (site lane, 26 Dec 2026)
+
+Heads: see the hand-back message. c8-keep K1e = one commit on a89582738d (K1d); r51-keep-rc K1e = merge of it into 895fb959ee
+plus the build. The built site differs from K1d only in the head script of the 32 product pages (checked: every other
+byte of every product page identical; no other file changed).
+
+1. THE EXACT SCRIPT DIFF (keep-head.js, prettier 3, print width 100)
+
+--- keep-head.js@K1d
++++ keep-head.js@K1e
+@@ -8,7 +8,7 @@
+   function same(f, to) {
+     var a = (f || "").split("/"),
+       b = (to || "").split("/");
+-    return a.length === 3 && b.length === 3 && a[1] === b[1] && f !== to;
++    return a.length === 3 && b.length === 3 && a[1] === b[1];
+   }
+   function ss() {
+     try {
+@@ -44,8 +44,27 @@
+         lk.href = "#" + r0.x;
+         lk.setAttribute("blocking", "render");
+         document.head.appendChild(lk);
++        var nv = performance.getEntriesByType("navigation")[0],
++          t0 = nv && nv.responseStart > 0 ? nv.responseStart : performance.now(),
++          x0 = r0.x,
++          dl = setTimeout(
++            function () {
++              if (
++                document.readyState === "loading" &&
++                !document.getElementById(x0) &&
++                lk.parentNode
++              ) {
++                lk.parentNode.removeChild(lk);
++                drop();
++              }
++            },
++            Math.max(0, 3e3 - (performance.now() - t0)),
++          );
+         document.addEventListener("readystatechange", function () {
+-          if (document.readyState !== "loading" && lk.parentNode) lk.parentNode.removeChild(lk);
++          if (document.readyState !== "loading") {
++            clearTimeout(dl);
++            if (lk.parentNode) lk.parentNode.removeChild(lk);
++          }
+         });
+       }
+       function go(n) {
+@@ -103,7 +122,13 @@
+       if (A && A.navigationType === "traverse") k = null;
+       else if (A && A.entry && A.entry.url) to = new URL(A.entry.url).pathname;
+     } catch (x) {}
+-    if (!k || Date.now() - k.t > 1e4 || to !== k.h || !same(P, to)) {
++    if (
++      !k ||
++      Date.now() - k.t > 1e4 ||
++      to !== k.h ||
++      !same(P, to) ||
++      (to === P && !(A && A.navigationType === "replace"))
++    ) {
+       drop();
+       return;
+     }
+
+
+2. RESULTS (real.js flags: paint holding on, no pre-commit input; frame checks headed on Xvfb with OS-level input:
+   xdotool for desktop clicks and keys, CDP touch for phone taps; isMobile off in those phone runs so the X11
+   calibration gets mouse events; dark frame = the whole viewport flat, colour spread under 3 levels, 60 fps)
+
+a) Stall right after #about-h (local server holds the rest of the HTML), desktop Core ice>smoke at 300 (X11 click) and
+   phone Tropos ember>dust chips 40% (CDP tap). reveal = pagereveal after the new page's responseStart.
+
+   K1e stall:desk:2000  path /core/smoke KEPT focus BODY reveal 2005 ms dark frames 0/285
+   K1e stall:desk:3500  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveal 3001 ms dark frames 0/369
+   K1e stall:desk:4500  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveal 3000 ms dark frames 0/433
+   K1e stall:desk:6000  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveal 3001 ms dark frames 0/525
+   K1e stall:phone:2000 path /tropos/dust KEPT focus BODY reveal 2012 ms dark frames 0/275
+   K1e stall:phone:3500 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveal 3001 ms dark frames 0/361
+   K1e stall:phone:4500 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveal 3001 ms dark frames 0/422
+   K1e stall:phone:6000 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveal 3000 ms dark frames 0/512
+   M7C stall:desk:2000  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveal 22 ms dark frames 0/280
+   M7C stall:desk:3500  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveal 22 ms dark frames 0/370
+   M7C stall:desk:4500  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveal 24 ms dark frames 0/432
+   M7C stall:desk:6000  path /core/smoke top 476.94 (old 176.94) sy 0 focus BODY reveal 23 ms dark frames 0/521
+   M7C stall:phone:2000 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveal 20 ms dark frames 0/275
+   M7C stall:phone:3500 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveal 18 ms dark frames 0/363
+   M7C stall:phone:4500 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveal 19 ms dark frames 0/424
+   M7C stall:phone:6000 path /tropos/dust top 640.73 (old 265.73) sy 0 focus BODY reveal 17 ms dark frames 0/515
+   K1d stall:desk:2000  path /core/smoke KEPT focus BODY reveal 2006 ms dark frames 0/279
+   K1d stall:desk:3500  path /core/smoke KEPT focus BODY reveal 3505 ms dark frames 0/374
+   K1d stall:desk:4500  path /core/smoke KEPT focus BODY reveal 4506 ms dark frames 31/433
+   K1d stall:desk:6000  path /core/smoke KEPT focus BODY reveal 6011 ms dark frames 121/521
+   K1d stall:phone:2000 path /tropos/dust KEPT focus BODY reveal 2014 ms dark frames 0/273
+   K1d stall:phone:3500 path /tropos/dust KEPT focus BODY reveal 3504 ms dark frames 0/367
+   K1d stall:phone:4500 path /tropos/dust KEPT focus BODY reveal 4506 ms dark frames 31/427
+   K1d stall:phone:6000 path /tropos/dust KEPT focus BODY reveal 6007 ms dark frames 122/511
+   K1e: 0 dark frames in 8/8. 2 s: kept place, reveal 2005-2012 ms. 3.5/4.5/6 s: the deadline fires at 3000-3001 ms,
+   the page reveals at its top (scrollY 0, chips where M7C has them), complete above the fold as M7C (M7C reveals at
+   17-155 ms at the same top). K1d (control): 31 dark frames at 4.5 s and 121-122 at 6 s, kept place.
+
+b) Double activation (Hemisphere ember>dust, chips 40%): Enter twice (xdotool keys) 60/150/300/600/1500 ms apart, X11 double
+   click 250/400 ms, CDP double tap 120/250/400 ms.
+
+   K1e enter2:60        path /hemisphere/dust KEPT focus /hemisphere/dust:fv reveal 33 ms dark frames 0/245
+   K1e enter2:150       path /hemisphere/dust KEPT focus /hemisphere/dust:fv reveal 29 ms dark frames 0/257
+   K1e enter2:300       path /hemisphere/dust KEPT focus /hemisphere/dust:fv reveal 34 ms dark frames 0/265
+   K1e enter2:600       path /hemisphere/dust KEPT focus /hemisphere/dust:fv reveal 29 ms dark frames 0/282
+   K1e enter2:1500      path /hemisphere/dust KEPT focus /hemisphere/dust:fv reveal 33 ms dark frames 0/340
+   K1e dbl:250          path /hemisphere/dust KEPT focus BODY reveal 31 ms dark frames 0/272
+   K1e dbl:400          path /hemisphere/dust KEPT focus BODY reveal 34 ms dark frames 0/296
+   K1e tap2:120         path /hemisphere/dust KEPT focus BODY reveal 16 ms dark frames 0/255
+   K1e tap2:250         path /hemisphere/dust KEPT focus BODY reveal 24 ms dark frames 0/260
+   K1e tap2:400         path /hemisphere/dust KEPT focus BODY reveal 18 ms dark frames 0/271
+   K1d enter2:60        path /hemisphere/dust top 490.42 (old 190.42) sy 0 focus BODY reveal 21 ms dark frames 0/252
+   K1d enter2:150       path /hemisphere/dust top 490.42 (old 190.42) sy 0 focus BODY reveal 37 ms dark frames 0/258
+   K1d enter2:300       path /hemisphere/dust top 490.42 (old 190.42) sy 0 focus BODY reveal 28 ms dark frames 0/265
+   K1d enter2:600       path /hemisphere/dust top 490.42 (old 190.42) sy 0 focus BODY reveal 33 ms dark frames 0/281
+   K1d enter2:1500      path /hemisphere/dust top 490.42 (old 190.42) sy 0 focus BODY reveal 31 ms dark frames 0/333
+   K1d dbl:250          path /hemisphere/dust KEPT focus BODY reveal 37 ms dark frames 0/273
+   K1d dbl:400          path /hemisphere/dust KEPT focus BODY reveal 29 ms dark frames 0/293
+   K1d tap2:120         path /hemisphere/dust top 701.45 (old 265.45) sy 0 focus BODY reveal 20 ms dark frames 0/251
+   K1d tap2:250         path /hemisphere/dust top 701.45 (old 265.45) sy 0 focus BODY reveal 23 ms dark frames 0/263
+   K1d tap2:400         path /hemisphere/dust top 701.45 (old 265.45) sy 0 focus BODY reveal 16 ms dark frames 0/266
+   K1e: 10/10 at the kept place (chips within 0.1 px), keyboard runs with focus on the current chip and :focus-visible,
+   0 dark frames in all 10 (X11 and CDP). K1d (control): Enter twice and double taps land at the top (8/10); X11
+   double clicks keep in both (the second click lands on the old page before the commit). Chromium reports the second
+   activation as navigation.activation 'replace' with a 'navigate' performance entry; a real reload is 'reload'/'reload'.
+
+c) After a chip switch (desktop, at 300):
+
+   K1e reload       after the switch sy 300; after reload: sy 300 chips top 190.42 (reload, reload)
+   K1e typed-same   after the switch sy 300; after typed-same: sy 0 chips top 490.42 (replace, navigate)
+   K1e typed-other  after the switch sy 300; after typed-other: sy 0 chips top 490.42 (push, navigate)
+   K1d reload       after the switch sy 300; after reload: sy 300 chips top 190.42 (reload, reload)
+   K1d typed-same   after the switch sy 300; after typed-same: sy 0 chips top 490.42 (replace, navigate)
+   K1d typed-other  after the switch sy 300; after typed-other: sy 0 chips top 490.42 (push, navigate)
+   Identical in K1e and K1d (the reload keeps the browser's own scroll; typed addresses land at the top).
+
+d) K1d's regression set on K1e:
+   keep place (4 pieces x 3 depths, desk, phone, reduced motion, Enter):
+     X=1: off by >0.01px: 0/12
+     PHONE=1: off by >0.01px: 0/12
+     KEY=Enter: off by >0.01px: 0/12
+     RM=1: off by >0.01px: 0/12
+     PHONE=1 RM=1: off by >0.01px: 0/12
+     KEY=Enter PHONE=1: off by >0.01px: 0/12
+   Stop safety and keyboard focus (k1d-checks.cjs):
+     ok   Stop (cdp) between #about-h and the target, K1e  {"before":["loading",false,"#about-h #specs-h"],"after":{"readyState":"complete","revealed":true,"style":null,"expect":"#about-h","painted":true,"
+     ok   Stop (window.stop) between #about-h and the target, K1e  {"before":["loading",false,"#about-h #specs-h"],"after":{"readyState":"complete","revealed":true,"style":null,"expect":"#about-h","painted
+     ok   keyboard arrival enter-tab, K1e  {"afterArrival":["/hemisphere/dust",true,202.5],"afterKey":["/hemisphere/acid",true,202.5]}
+     ok   keyboard arrival enter-shifttab, K1e  {"afterArrival":["/hemisphere/dust",true,202.5],"afterKey":["/hemisphere/ember",true,202.5]}
+     ok   keyboard arrival mouse-tab, K1e  {"afterArrival":["BODY",false,202.5],"afterKey":["#main",true,0]}
+     ok   keyboard arrival touch, K1e  {"afterArrival":["BODY",false,429],"afterKey":null}
+     FAIL 0 of 6
+   warm first new frame complete at the kept place (2 s pause after #about-h, k1c-slow.cjs MODE=pause):
+     desk core ice>smoke sy300 still              K1e: half-built frames 0/40 (1 runs), first paint 2062 ms, expect [#about-h]
+     desk hemisphere ember>dust sy300 moving      K1e: half-built frames 0/40 (1 runs), first paint 2062 ms, expect [#about-h]
+     desk hemisphere ember>dust f0.1 still        K1e: half-built frames 0/40 (1 runs), first paint 2066 ms, expect [#about-h]
+     desk core ice>smoke f0.1 moving              K1e: half-built frames 0/40 (1 runs), first paint 2069 ms, expect [#about-h]
+     phone hemisphere ember>dust f0.4 still       K1e: half-built frames 0/40 (1 runs), first paint 2029 ms, expect [#about-h]
+     phone core ice>smoke f0.4 still              K1e: half-built frames 0/40 (1 runs), first paint 2039 ms, expect [#about-h]
+     phone hemisphere ember>dust f0.05 still      K1e: half-built frames 0/40 (1 runs), first paint 2027 ms, expect [#about-h]
+     phone mantle ember>acid f0.05 still          K1e: half-built frames 0/40 (1 runs), first paint 2027 ms, expect [#about-h]
+   hero alt text per glyph, 32 heroes x desk 1280x720 and phone 390x844, picture blocked (k1-alt.cjs HERO=1):
+     64 pairs, K1e worse than M7C on 0 (worst glyph) and 0 (median); worst median K1e 9.98, M7C 5.41
+   listeners (k1-listen.cjs, window + document subtree by CDP, 4 pieces x desk/phone x 5 moments of a switch):
+     inventories 40, with a pointer or touch listener 0; types seen: click,error,keydown,load,mousedown,pagereveal,pageshow,pageswap,readystatechange,scroll,unhandledrejection,wheel
+   static (m9-static.py):
+     pages 86; local refs 2592, unresolved 0 []; noindex meta 86/86; robots.txt Disallow / True; vercel.json X-Robots-Tag noindex True
+     404, index and contact unchanged against K1d (and against main only the ?v= hash); robots.txt and vercel.json unchanged.

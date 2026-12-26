@@ -619,6 +619,10 @@ def page(title, desc, body, cls='', head='', pre_head='', pre_body='', path='/',
         # (K1d) the inserted expect link comes off as soon as the document leaves 'loading' (a Stop never leaves the page
         # unrevealed); after a keyboard switch (a chip click with detail 0) the new page's current chip takes focus, without
         # a scroll, so Tab carries on from the chips
+        # (K1e) the inserted expect link has a deadline: if its heading is not parsed 3 s after this page's response
+        # started, it comes off and the keep is dropped, so the page reveals at its top as M7C does (Chromium stops
+        # holding the old page at about 4 s and shows the root colour); following the current chip again (a same-address
+        # 'replace', never a reload) keeps the place, and a keyboard one keeps the focus on the chip
         # (K1b) a pinch releases the hold only when visualViewport.scale changes; a viewport resize without one (the
         # first frame on a slow cold load, a phone's URL bar) no longer drops it before the title font arrives
         cv += '\n<script>' + HEAD_JS + '</script>'
