@@ -1,0 +1,7 @@
+ok   Stop (cdp) between #about-h and the target, K1e  {"before":["loading",false,"#about-h #specs-h"],"after":{"readyState":"complete","revealed":true,"style":null,"expect":"#about-h","painted":true,"sy":278},"logo":"/","errs":0}
+ok   Stop (window.stop) between #about-h and the target, K1e  {"before":["loading",false,"#about-h #specs-h"],"after":{"readyState":"complete","revealed":true,"style":null,"expect":"#about-h","painted":true,"sy":278},"logo":"/","errs":0}
+ok   keyboard arrival enter-tab, K1e  {"afterArrival":["/hemisphere/dust",true,202.5],"afterKey":["/hemisphere/acid",true,202.5]}
+ok   keyboard arrival enter-shifttab, K1e  {"afterArrival":["/hemisphere/dust",true,202.5],"afterKey":["/hemisphere/ember",true,202.5]}
+ok   keyboard arrival mouse-tab, K1e  {"afterArrival":["BODY",false,202.5],"afterKey":["#main",true,0]}
+ok   keyboard arrival touch, K1e  {"afterArrival":["BODY",false,429],"afterKey":null}
+FAIL 0 of 6
