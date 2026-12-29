@@ -1,0 +1,12 @@
+ok   as built: empty key, date placeholder (exit 1)
+ok   a UUID key in gen.py and every form, a real date (exit 0)
+ok   an empty key (exit 1)
+ok   YOUR_ACCESS_KEY_HERE (exit 1)
+ok   the date TBD (exit 1)
+ok   privacy.html missing (exit 1)
+ok   a stale build (built key differs from gen.py) (exit 1)
+ok   one page with an empty key (exit 1)
+ok   RETENTION not one of the two (exit 1)
+ok   another form posting to Web3Forms (exit 1)
+ok   33 data-form forms (exit 1)
+selftest PASS

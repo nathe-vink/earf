@@ -82,9 +82,9 @@
     const GONE = [0.7, 0.85];
     let finished = false, landed = false;
     const KEYS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
-    // (F1) keys typed into a field are the visitor's: the opening never swallows them
+    // (F1) keys typed into a field are the visitor's: the opening never swallows them (but PageUp and PageDown, which scroll)
     const typing = t => !!(t && t.closest && (t.closest('input, textarea, select') || t.isContentEditable));
-    const hold = e => { if (e.type === 'keydown' && typing(e.target)) return; if (e.type !== 'keydown' || KEYS.includes(e.key)) e.preventDefault(); };
+    const hold = e => { if (e.type === 'keydown' && typing(e.target) && e.key !== 'PageUp' && e.key !== 'PageDown') return; if (e.type !== 'keydown' || KEYS.includes(e.key)) e.preventDefault(); };
     const done = () => { if (finished) return; finished = true;
       if (splash) splash.remove(); if (flyer) flyer.remove();
       if (night) { const tc = document.querySelector('meta[name="theme-color"][data-intro]'); if (tc) tc.remove(); }

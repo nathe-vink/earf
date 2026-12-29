@@ -82,9 +82,9 @@
     const GONE = [0.7, 0.85];
     let finished = false, landed = false;
     const KEYS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
-    // (F1) keys typed into a field are the visitor's: the opening never swallows them
+    // (F1) keys typed into a field are the visitor's: the opening never swallows them (but PageUp and PageDown, which scroll)
     const typing = t => !!(t && t.closest && (t.closest('input, textarea, select') || t.isContentEditable));
-    const hold = e => { if (e.type === 'keydown' && typing(e.target)) return; if (e.type !== 'keydown' || KEYS.includes(e.key)) e.preventDefault(); };
+    const hold = e => { if (e.type === 'keydown' && typing(e.target) && e.key !== 'PageUp' && e.key !== 'PageDown') return; if (e.type !== 'keydown' || KEYS.includes(e.key)) e.preventDefault(); };
     const done = () => { if (finished) return; finished = true;
       if (splash) splash.remove(); if (flyer) flyer.remove();
       if (night) { const tc = document.querySelector('meta[name="theme-color"][data-intro]'); if (tc) tc.remove(); }
@@ -184,8 +184,8 @@
 // Web3Forms and comes back to /sent. Success only when the answer is ok and says success: anything else (a 429, a
 // network error, a timeout, success: false) keeps what was typed and says so. The provider's own text is never shown.
 (() => {
-  const SAY = { busy: 'Sending\u2026', sent: 'Sent. Thank you; we\u2019ll write back by email.',
-    fail: 'That didn\u2019t go through. Your message is still here; please try again in a minute.' };
+  const SAY = { busy: 'Sending\u2026', sent: 'Sent. Thank you. We\u2019ll write back by email.',
+    fail: 'That didn\u2019t go through. Your message is still here; please try again later.' };
   document.querySelectorAll('form[data-form]').forEach(f => {
     const st = f.querySelector('.f-status'), btn = f.querySelector('button[type="submit"]');
     let busy = false;
@@ -200,18 +200,23 @@
       busy = true; btn.setAttribute('aria-disabled', 'true'); say(SAY.busy, 'busy');
       const data = Object.fromEntries(new FormData(f));
       delete data.redirect;
-      let ok = false;
+      // what was sent, field by field: on success only a field that still holds it is cleared (typing during "Sending" stays)
+      const typed = [...f.querySelectorAll('input[type="text"], input[type="email"], textarea')].map(x => [x, x.value]);
+      const picked = [...f.querySelectorAll('input[type="radio"]')].map(x => [x, x.checked]);
+      let ok = false, timer = 0;
       try {
         const opt = { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) };
         if (window.AbortSignal && AbortSignal.timeout) opt.signal = AbortSignal.timeout(15000);
+        else if (window.AbortController) { const ac = new AbortController(); opt.signal = ac.signal; timer = setTimeout(() => ac.abort(), 15000); }   // iOS 15
         const r = await fetch(f.action, opt);
         const j = await r.json().catch(() => null);
         ok = r.ok && !!j && j.success === true;
       } catch (x) { ok = false; }
+      clearTimeout(timer);
       busy = false; btn.removeAttribute('aria-disabled');
       if (ok) {
-        f.querySelectorAll('input[type="text"], input[type="email"], textarea').forEach(x => { x.value = ''; });
-        f.querySelectorAll('input[type="radio"]').forEach(x => { x.checked = false; });
+        typed.forEach(([x, v]) => { if (x.value === v) x.value = ''; });
+        if (picked.every(([x, c]) => x.checked === c)) picked.forEach(([x]) => { x.checked = false; });
       }
       say(ok ? SAY.sent : SAY.fail, ok ? 'sent' : 'fail');
       st.focus();

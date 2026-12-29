@@ -11,14 +11,23 @@ button.btn[aria-disabled="true"] { cursor: progress; }
   background: transparent; color: var(--fg); font: 400 17px/1.45 var(--sans); -webkit-appearance: none; appearance: none; }
 .mailform textarea { min-height: calc(5 * 1.45em + 22px); resize: vertical; }
 .mailform input:focus-visible, .mailform textarea:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
-.mailform [aria-invalid="true"] { border-width: 2px; }
+.mailform input[aria-invalid="true"], .mailform textarea[aria-invalid="true"] { border-width: 2px; }
+.mailform input[name="botcheck"] { display: none; }          /* also inline: hidden under a future CSP too */
+/* autofill keeps the section's ink and ground */
+.mailform input:-webkit-autofill, .mailform input:-webkit-autofill:hover, .mailform input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--fg); caret-color: var(--fg); -webkit-box-shadow: inset 0 0 0 100px var(--tone-bg); box-shadow: inset 0 0 0 100px var(--tone-bg); }
+.f-note, .f-status { text-wrap: balance; }
 .mailform .f-about { padding-bottom: 12px; border-bottom: 1px solid var(--fg); }
 .f-topics { margin: 0; padding: 0; border: 0; min-width: 0; }
 .f-topics legend { padding: 0; margin-bottom: 8px; }
 .f-opts { display: flex; flex-wrap: wrap; gap: 10px; }
 .f-topic { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px 0 12px; border: 1px solid var(--fg); font: 400 14.5px/1.2 var(--mono); cursor: pointer; }
-.f-topic input { width: 18px; height: 18px; margin: 0; accent-color: var(--fg); }
-.f-topic:has(input:checked) { box-shadow: inset 0 0 0 1px var(--fg); }
+/* (F1b) the radios in the site's style: a 16 px ring, the checked dot a radial gradient; a checked box takes the button's colors */
+.f-topic input { flex: none; color: inherit; width: 16px; height: 16px; margin: 0; border: 1px solid currentColor; border-radius: 50%; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.f-topic input:checked { background: radial-gradient(circle, currentColor 0 4px, transparent 4.5px); }
+.f-topic:has(input:checked) { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+@media (max-width: 600px) { .f-opts { flex-direction: column; } .f-topic { width: 100%; } }
+@media (forced-colors: active) { .f-topic input { -webkit-appearance: auto; appearance: auto; } }
 .f-topic:has(input:focus-visible) { outline: 2px solid var(--fg); outline-offset: 3px; }
 .f-topic input:focus-visible { outline: 0; }
 .f-send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
@@ -31,9 +40,35 @@ button.btn[aria-disabled="true"] { cursor: progress; }
   .mailform .btn { width: 100%; }
 }
 
+/* (F1b) the focus ring of a button in the section's ink, not the button's text color (that was 1.2-2.5:1 on the washes) */
+.btn:focus-visible { outline-color: var(--fg); }
+
+/* (F1b, the critic's v2) the Write section: the stand line leads, level with Tell us; the form under it, 44 px down. At
+   900 px and below: the lead, Tell us, the form */
+.write .write-lead { grid-column: 1 / 9; grid-row: 2; max-width: 27em; }
+.write .write-side { grid-row: 2 / 4; }
+.write .write-main { grid-row: 3; margin-top: 44px; }
+@media (max-width: 1180px) { .write .write-lead { grid-column: 1 / 8; } }
+@media (max-width: 900px) {
+  .write .write-lead, .write .write-side, .write .write-main { grid-column: 1 / -1; grid-row: auto; }
+  .write .write-side { margin-top: 36px; }
+  .write .write-main { margin-top: 44px; }
+}
+
+/* (F1b) the footer's Privacy link sits in its legal row: the five links above stay on one line */
+.foot-small > span:first-child { margin-right: auto; }
+.foot-small .foot-privacy { font: inherit; }
+
 /* /sent and /privacy: the 404's parts (the header in the flow, the section head on paper) */
 .doc .sec-head { padding-bottom: 56px; }
 .doc-text { padding: 0 var(--m) 104px; }
-.doc-text p { max-width: 38em; font: 400 17px/1.55 var(--sans); padding: 14px 0; border-top: 1px solid var(--line); }
-.doc-text p:last-child { border-bottom: 1px solid var(--line); }
-@media (min-width: 901px) { .doc-text { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); } .doc-text p { grid-column: 1 / 9; } }
+/* (F1b) the notice in the spec sheet's rows: a mono label, the text, 1 px rules */
+.doc-rows { border-top: 1px solid var(--line); }
+.doc-rows .row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.doc-rows dt { padding-top: 4px; }
+.doc-rows dd { margin: 0; max-width: 38em; font: 400 17px/1.55 var(--sans); }
+@media (min-width: 901px) { .doc-text { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); } .doc-rows { grid-column: 1 / 10; } }
+@media (max-width: 900px) { .doc-rows .row { grid-template-columns: 1fr; gap: 6px; } }
+/* the page fills the window, so the color bar sits at its bottom */
+body.sent, body.privacy { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+body.sent > main, body.privacy > main { flex: 1 0 auto; background: var(--paper); }

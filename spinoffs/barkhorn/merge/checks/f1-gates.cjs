@@ -37,7 +37,7 @@ const COLORS = ['ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke'
         labels: ['name', 'email', 'message'].map(n => { const e = f.querySelector(`[name="${n}"]`); return e.labels[0] && e.labels[0].textContent; }),
         line: (document.querySelector('.f-about') || {}).textContent || null, btn: f.querySelector('button[type="submit"].btn').textContent, privacy: !!f.querySelector('a[href="/privacy"]'),
         opener: (document.querySelector('.ask .btn') || {}).getAttribute ? document.querySelector('.ask .btn').getAttribute('href') : null, sideBtn: document.querySelectorAll('.write-side .btn').length }; });
-    const want = { product: { subject: 'EARF: Core in Ember', about: 'Core in Ember', line: 'About: Core in Ember', opener: '#contact' }, home: { subject: 'EARF: From the home page', about: null, line: null, opener: null },
+    const want = { product: { subject: 'EARF: Core in Ember', about: 'Core in Ember', line: 'About: Core in Ember', opener: '#contact' }, home: { subject: 'EARF: Home page', about: null, line: null, opener: null },
       contact: { subject: ['EARF: A quote', 'EARF: Trade and dealers', 'EARF: Press', 'EARF: Something else'], about: null, line: null, opener: null } }[kind];
     const okF = f.forms === 1 && f.action === API && f.method === 'post' && f.from_name === 'EARF site' && f.redirect === 'https://www.earf.world/sent' && f.access_key === '' && f.bot && f.req
       && f.email === 'email/email' && f.labels.join() === 'Name,Email,Message' && JSON.stringify(f.subject) === JSON.stringify(want.subject) && f.about === want.about && f.line === want.line
@@ -74,9 +74,9 @@ const COLORS = ['ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke'
     const r = await send(path, ans, label); const ok = label === 'success';
     const okR = r.n === 1 && r.mid[0] === 'Sending\u2026' && r.mid[1] === 'true' && r.st.focus && r.st.role === 'status' && r.st.btn === null && !r.errs.length
       && r.hdr['content-type'] === 'application/json' && r.hdr.accept === 'application/json' && !('redirect' in r.j) && r.j.name === 'Test Name' && r.j.from_name === 'EARF site'
-      && (path === '/core/ember' ? r.j.about === 'Core in Ember' && r.j.subject === 'EARF: Core in Ember' : path === '/contact' ? r.j.subject === 'EARF: A quote' : r.j.subject === 'EARF: From the home page')
-      && (ok ? r.st.text.startsWith('Sent.') && r.st.vals.every(v => v === '') && r.st.radio === null
-             : r.st.text.startsWith('That didn\u2019t go through.') && !/provider|Invalid|Too many/.test(r.st.text) && r.st.vals.join('|') === 'Test Name|test@example.com|Two pairs, to Oregon.' && (path !== '/contact' || r.st.radio === 'EARF: A quote'));
+      && (path === '/core/ember' ? r.j.about === 'Core in Ember' && r.j.subject === 'EARF: Core in Ember' : path === '/contact' ? r.j.subject === 'EARF: A quote' : r.j.subject === 'EARF: Home page')
+      && (ok ? r.st.text === 'Sent. Thank you. We\u2019ll write back by email.' && r.st.vals.every(v => v === '') && r.st.radio === null
+             : r.st.text === 'That didn\u2019t go through. Your message is still here; please try again later.' && !/provider|Invalid|Too many/.test(r.st.text) && r.st.vals.join('|') === 'Test Name|test@example.com|Two pairs, to Oregon.' && (path !== '/contact' || r.st.radio === 'EARF: A quote'));
     C(`js ${path} ${label}: one request, status line, focus, values ${ok ? 'cleared' : 'kept'}`, okR, { requests: r.n, mid: r.mid, status: r.st.text, focus: r.st.focus, kept: r.st.vals, json: Object.keys(r.j), errs: r.errs }); }
   // invalid: the browser refuses, nothing is sent, the field is marked
   { const ctx = await b.newContext(DESK); await opened(ctx); const p = await ctx.newPage(); let n = 0; await p.route(API, r => { n++; r.fulfill(OK); });
@@ -123,6 +123,55 @@ const COLORS = ['ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke'
         button: +cr(rgb(btn.backgroundColor), bg).toFixed(2), buttonText: +cr(rgb(btn.color), rgb(btn.backgroundColor)).toFixed(2), lineVar: getComputedStyle(document.querySelector('.tell')).borderTopColor }; }, path)); }
   await ctxc.close();
   for (const r of rows) C(`contrast ${r.path}: field border ${r.border}, text ${r.text}, labels ${r.label}, note ${r.note}; button ${r.button} on the ground, its text ${r.buttonText}`, r.border >= 3 && r.text >= 4.5 && r.label >= 4.5 && r.note >= 4.5);
+  // ---- (F1b) success clears only what was sent: text typed while "Sending" stays
+  { const ctx = await b.newContext(DESK); await opened(ctx); const p = await ctx.newPage(); await p.route(API, async r => { await sleep(700); r.fulfill(OK); });
+    await p.goto(B + '/core/ember', { waitUntil: 'load' }); await p.fill('#f-name', 'Test Name'); await p.fill('#f-email', 'test@example.com'); await p.fill('#f-message', 'First.');
+    await p.click('button[type="submit"]'); await sleep(150); await p.fill('#f-message', 'First. And a second thought.');
+    await p.waitForFunction(() => document.querySelector('.f-status').dataset.k === 'sent', null, { timeout: 8000 });
+    const v = await p.evaluate(() => ['#f-name', '#f-email', '#f-message'].map(s => document.querySelector(s).value));
+    C('js success clears only the fields still holding what was sent', v[0] === '' && v[1] === '' && v[2] === 'First. And a second thought.', v); await ctx.close(); }
+  // ---- (F1b) the timeout without AbortSignal.timeout (iOS 15): AbortController and setTimeout (15 s shortened to 1.5 s here)
+  { const ctx = await b.newContext(DESK); await opened(ctx); await ctx.addInitScript(() => { delete AbortSignal.timeout; window.__to = []; const st = window.setTimeout; window.setTimeout = (f, ms, ...a) => { if (ms === 15000) window.__to.push(ms); return st(f, ms === 15000 ? 1500 : ms, ...a); }; });
+    const p = await ctx.newPage(); await p.route(API, async r => { await sleep(4000); r.fulfill(OK).catch(() => {}); });
+    await p.goto(B + '/core/ember', { waitUntil: 'load' }); await p.fill('#f-name', 'T'); await p.fill('#f-email', 't@example.com'); await p.fill('#f-message', 'M');
+    const t0 = Date.now(); await p.click('button[type="submit"]'); await p.waitForFunction(() => /sent|fail/.test(document.querySelector('.f-status').dataset.k || ''), null, { timeout: 10000 });
+    const ms = Date.now() - t0; const r = await p.evaluate(() => [document.querySelector('.f-status').dataset.k, window.__to.length, document.querySelector('#f-message').value]);
+    C('js timeout fallback: no AbortSignal.timeout, the AbortController aborts, values kept', r[0] === 'fail' && r[1] === 1 && r[2] === 'M' && ms < 3900, { state: r[0], timers: r[1], ms }); await ctx.close(); }
+  // ---- (F1b) the opening still holds PageUp/PageDown in a field
+  { const ctx = await b.newContext(DESK); const p = await ctx.newPage(); await p.goto(B + '/', { waitUntil: 'domcontentloaded' }); await sleep(250);
+    const r = await p.evaluate(() => { const t = document.querySelector('#f-message'); const out = {}; for (const k of ['PageDown', 'PageUp', ' ', 'ArrowLeft', 'Home']) { const e = new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }); t.dispatchEvent(e); out[k] = e.defaultPrevented; } return [document.documentElement.classList.contains('intro') || document.documentElement.classList.contains('opening'), out]; });
+    C('kbd home during the opening, in a field: PageUp/PageDown held, other keys not', r[0] && r[1].PageDown && r[1].PageUp && !r[1][' '] && !r[1].ArrowLeft && !r[1].Home, r); await ctx.close(); }
+  // ---- (F1b) the button focus ring in the section's ink, on every wash (opener and form)
+  { const ctx = await b.newContext(DESK); await opened(ctx); const p = await ctx.newPage(); const out = [];
+    for (const c of COLORS) { await p.goto(B + `/core/${c}`, { waitUntil: 'load' });
+      out.push(await p.evaluate(c => { const rgb = s => s.match(/[\d.]+/g).slice(0, 3).map(Number); const L = x => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; const [r, g, b] = x.map(f); return .2126 * r + .7152 * g + .0722 * b; };
+        const cr = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }; const res = { c };
+        for (const [k, sel, gsel] of [['opener', '.ask .btn', '.op-field'], ['form', '.mailform .btn', '#contact']]) { const e = document.querySelector(sel); e.focus({ focusVisible: true }); const s = getComputedStyle(e);
+          res[k] = +cr(rgb(s.outlineColor), rgb(getComputedStyle(document.querySelector(gsel)).backgroundColor)).toFixed(2); res[k + 'Style'] = s.outlineStyle; }
+        return res; }, c)); }
+    C(`focus ring of the buttons on the washes (opener/form): ${out.map(o => `${o.c} ${o.opener}/${o.form}`).join(', ')}`, out.every(o => o.opener >= 3 && o.form >= 3 && o.openerStyle === 'solid' && o.formStyle === 'solid')); await ctx.close(); }
+  // ---- (F1b) the footer: the five links on one row, Privacy in the legal row, clean wraps
+  for (const w of [360, 375, 390, 414, 430, 768, 1440]) { const ctx = await b.newContext({ viewport: { width: w, height: 900 } }); await opened(ctx); const p = await ctx.newPage(); const res = [];
+    for (const path of ['/core/ember', '/', '/privacy']) { await p.goto(B + path, { waitUntil: 'load' });
+      res.push(await p.evaluate(() => { const nav = [...document.querySelectorAll('.foot .nav a')]; const tops = new Set(nav.map(a => Math.round(a.getBoundingClientRect().top)));
+        const row = document.querySelector('.foot-small'), kids = [...row.children], pr = row.querySelector('a[href="/privacy"]');
+        const lines = kids.map(k => { const r = k.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.left), Math.round(r.right), k.getClientRects().length]; });
+        return { links: nav.map(a => a.textContent).join(','), navRows: tops.size, privacyInLegal: !!pr, privacyFont: !!pr && getComputedStyle(pr).fontFamily.includes('Plex'), lines, overflow: lines.some(l => l[2] > innerWidth) }; })); }
+    const okF = res.every(r => r.links === 'Tropos,Mantle,Hemisphere,Core,Contact' && r.navRows === 1 && r.privacyInLegal && r.privacyFont && !r.overflow && r.lines.every(l => l[3] === 1));
+    C(`footer at ${w}: five links on one row, Privacy in the legal row (mono), each legal item whole on its line`, okF, res[0].lines); await ctx.close(); }
+  // ---- (F1b) /sent and /privacy fill the window: the color bar at the bottom
+  for (const [w, h, ph] of [[1440, 900], [1600, 1200], [390, 844, 1]]) for (const path of ['/sent', '/privacy']) {
+    const ctx = await b.newContext(ph ? PHONE : { viewport: { width: w, height: h } }); await opened(ctx); const p = await ctx.newPage(); await p.goto(B + path, { waitUntil: 'load' });
+    const r = await p.evaluate(() => { const bar = document.querySelector('.colorbar').getBoundingClientRect(); const H = Math.max(innerHeight, document.documentElement.scrollHeight); return { barBottom: Math.round(bar.bottom + scrollY), page: H, gap: H - Math.round(bar.bottom + scrollY) }; });
+    C(`${path} at ${w}x${ph ? 844 : h}: the color bar ends at the page's bottom`, Math.abs(r.gap) <= 1, r); await ctx.close(); }
+  // ---- (F1b) the Write section: lead above the form, Tell us; "Which piece" dropped beside the About line; message described by Tell us
+  { const ctx = await b.newContext(DESK); await opened(ctx); const p = await ctx.newPage(); const r = [];
+    for (const path of ['/core/ember', '/', '/contact']) { await p.goto(B + path, { waitUntil: 'load' });
+      r.push(await p.evaluate(() => ({ items: [...document.querySelectorAll('#tell-list li')].map(l => l.textContent), desc: document.querySelector('#f-message').getAttribute('aria-describedby'),
+        leadTop: Math.round(document.querySelector('.write-lead').getBoundingClientRect().top), tellTop: Math.round(document.querySelector('.write-side').getBoundingClientRect().top),
+        gap: Math.round(document.querySelector('.write-main').getBoundingClientRect().top - document.querySelector('.write-lead').getBoundingClientRect().bottom) }))); }
+    C('Write sections: the lead level with Tell us, the form 40+ px under it; product Tell us drops "Which piece"; the message described by Tell us',
+      r[0].items[0] === 'How many' && r[1].items[0].startsWith('Which piece') && r[2].items.slice(-1)[0] === 'For press: outlet and deadline' && r.every(x => x.desc === 'tell-list' && Math.abs(x.leadTop - x.tellTop) <= 10 && x.gap >= 40), r); await ctx.close(); }
   // ---- layout
   for (const [dn, dev] of [['390', PHONE], ['1440', DESK]]) for (const path of ['/', '/contact', '/core/ember', '/core/fog', '/tropos/smoke', '/privacy', '/sent', '/404']) {
     const ctx = await b.newContext(dev); await opened(ctx); const p = await ctx.newPage(); await p.goto(B + path, { waitUntil: 'load' }); await sleep(200);

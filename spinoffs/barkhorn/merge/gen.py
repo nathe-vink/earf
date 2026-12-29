@@ -364,10 +364,10 @@ def header(ground, current=None, c=None, phone=False, cls=''):
 
 
 def footer(c=None):
-    nav = ''.join(f'<a href="{h}">{t}</a>' for h, t, _ in links(c)) + '<a href="#contact">Contact</a><a href="/privacy">Privacy</a>'
+    nav = ''.join(f'<a href="{h}">{t}</a>' for h, t, _ in links(c)) + '<a href="#contact">Contact</a>'
     bar = ''.join(f'<i data-c="{d["c"]}"></i>' for d in COLORS)
     return (f'<footer class="foot t-night">{mark("night")}<nav class="nav" aria-label="Footer">{nav}</nav>'
-            f'<div class="foot-small cap"><span>Designed in San Francisco. &copy; 2026 EARF</span><span>Pictures are renders. Nothing is built&nbsp;yet.</span></div></footer>\n'
+            f'<div class="foot-small cap"><span>Designed in San Francisco. &copy; 2026 EARF</span><span>Pictures are renders. Nothing is built&nbsp;yet.</span><a class="foot-privacy" href="/privacy">Privacy</a></div></footer>\n'
             f'<div class="colorbar" aria-hidden="true">{bar}</div>')
 
 
@@ -675,12 +675,12 @@ FORM_KEY = ''              # Web3Forms' access key: public by design (it only na
                            # checks/f1-release.py fails while it is empty
 FORM_ACTION = 'https://api.web3forms.com/submit'
 SENT_URL = 'https://www.earf.world/sent'
-SAME = 'Designers, dealers and press: same form, same people.'     # the .stand line's second sentence (was "the same address")
+SAME = 'Designers, dealers and press: the same form.'     # the .stand line's second sentence (was "the same address")
 LEAD = 'Everything is made to order, so we quote each piece instead of listing prices. ' + SAME
-HOME_LEAD = 'We quote each piece instead of listing prices. ' + SAME
-HOME_SUBJECT = 'EARF: From the home page'
+HOME_WRITE_LEAD = 'We quote each piece instead of listing prices. ' + SAME     # (F1b: not HOME_LEAD, the cover's kicker)
+HOME_SUBJECT = 'EARF: Home page'
 TOPICS = ['A quote', 'Trade and dealers', 'Press', 'Something else']
-PRESS_TELL = 'For press: your publication and deadline'
+PRESS_TELL = 'For press: outlet and deadline'
 
 
 def form(subject=None, about=None, topics=False):
@@ -704,26 +704,36 @@ def form(subject=None, about=None, topics=False):
       {top}
       <div class="f-row"><label class="label" for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
       <div class="f-row"><label class="label" for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="f-row"><label class="label" for="f-message">Message</label><textarea id="f-message" name="message" rows="5" required></textarea></div>
+      <div class="f-row"><label class="label" for="f-message">Message</label><textarea id="f-message" name="message" rows="5" required aria-describedby="tell-list"></textarea></div>
       <div class="f-send"><button class="btn" type="submit">Make first contact</button><p class="f-status" role="status" tabindex="-1"></p></div>
       <p class="f-note cap">We use what you send only to answer you. <a href="/privacy">Privacy</a></p>
     </form>'''
 
 
-def contact(c, lead=None, n=None, subject=None, about=None):
-    lead = lead or LEAD
-    tell = ''.join(f'<li>{t}</li>' for t in TELL)
-    ground = f'data-c="{c}" class="write t-wash"' if c else 'class="write t-paper"'
+def tell_block(items):
+    return f'<div class="tell"><p class="label">Tell us</p><ul id="tell-list">{"".join(f"<li>{t}</li>" for t in items)}</ul></div>'
+
+
+def write_section(head, lead, form_html, tell_items, ground):
+    """(F1b, the critic's v2) the stand line leads (level with Tell us); the form under it. On a phone: lead, Tell us,
+    form; the DOM order is the same (Tell us has no links, so the tab order does not change)."""
     return f'''<section {ground} id="contact" aria-labelledby="contact-h">
-  <div class="sec-label label" id="write"><h2 id="contact-h">{n} &nbsp;Write to us</h2></div>
-  <div class="write-main">
-    {form(subject, about)}
-    <p class="stand">{lead}</p>
-  </div>
+  {head}
+  <p class="stand write-lead">{lead}</p>
   <div class="write-side">
-    <div class="tell"><p class="label">Tell us</p><ul>{tell}</ul></div>
+    {tell_block(tell_items)}
+  </div>
+  <div class="write-main">
+    {form_html}
   </div>
 </section>'''
+
+
+def contact(c, lead=None, n=None, subject=None, about=None):
+    ground = f'data-c="{c}" class="write t-wash"' if c else 'class="write t-paper"'
+    items = TELL[1:] if about and TELL and TELL[0].startswith('Which piece') else TELL      # the About line says which
+    return write_section(f'<div class="sec-label label" id="write"><h2 id="contact-h">{n} &nbsp;Write to us</h2></div>',
+                         lead or LEAD, form(subject, about), items, ground)
 
 
 def lamps(prod, current=None, href=True):
@@ -871,7 +881,7 @@ def home():
   <p class="about-text">{ABOUT}</p>
 </section>
 
-{contact('dust', lead=HOME_LEAD, n='05', subject=HOME_SUBJECT)}
+{contact('dust', lead=HOME_WRITE_LEAD, n='05', subject=HOME_SUBJECT)}
 </main>
 {footer()}'''
     pre_head, pre_body = opening()
@@ -1174,21 +1184,11 @@ def product(prod, d):
 # made only of the mockup's parts: the header, a color wash, the type, the caption block, the contact section, the
 # strip, the footer
 def contact_page():
-    tell = ''.join(f'<li>{t}</li>' for t in TELL + [PRESS_TELL])
     body = f'''<main id="main">
-<section data-c="dust" class="write t-wash" id="contact" aria-labelledby="contact-h">
-  <div class="sec-label label" id="write"><h1 id="contact-h">Contact</h1><span>Write to us</span></div>
-  <div class="write-main">
-    {form(topics=True)}
-    <p class="stand">{LEAD}</p>
-  </div>
-  <div class="write-side">
-    <div class="tell"><p class="label">Tell us</p><ul>{tell}</ul></div>
-  </div>
-</section>
+{write_section('<div class="sec-label label" id="write"><h1 id="contact-h">Contact</h1><span>Write to us</span></div>', LEAD, form(topics=True), TELL + [PRESS_TELL], 'data-c="dust" class="write t-wash"')}
 </main>
 {footer()}'''
-    return page('Contact · EARF', LEAD + ' Write to us with the form on this page.', body, 'contact', head=header('dust', 'Contact', cls='in-flow'), path='/contact')
+    return page('Contact · EARF', LEAD, body, 'contact', head=header('dust', 'Contact', cls='in-flow'), path='/contact')
 
 
 def sent_page():
@@ -1197,8 +1197,8 @@ def sent_page():
 <section class="doc" aria-labelledby="sent-h">
   <div class="sec-head t-paper">
     <p class="sec-label label"><span>Contact</span><span>Sent</span></p>
-    <h1 class="title" id="sent-h">Sent.</h1>
-    <p class="stand">Thank you. We&rsquo;ll write back by email. Meanwhile, the <a href="/">home page</a> is where you left it, and so is <a href="/contact">the form</a>.</p>
+    <h1 class="title" id="sent-h">First contact made.</h1>
+    <p class="stand">Thank you. We&rsquo;ll write back by email.</p>
   </div>
 </section>
 </main>
@@ -1206,30 +1206,32 @@ def sent_page():
     return page('Sent · EARF', 'Your message is on its way.', body, 'sent', head=header('paper', cls='in-flow'), path='/sent').replace('href="#contact"', 'href="/contact"')
 
 
-# (F1) DRAFT for the owner's approval, adapted from launch/policies-draft.md section 4 for the contact form
+# (F1) DRAFT for the owner's approval (the coordinator's wording of 29 Dec), from launch/policies-draft.md section 4
+RETENTIONS = ('up to three years', '30 days')    # Web3Forms keeps a submission 1,095 days by default; the owner may shorten it
+RETENTION = RETENTIONS[0]
+PRIVACY_DATE = '[EFFECTIVE DATE]'        # 'December 29, 2026' style; checks/f1-release.py fails while the placeholder stands
 PRIVACY = [
-    ('What we collect', 'What you type into the contact form: your name, your email address and your message, with the piece or topic it is about. Nothing else is asked for.'),
-    ('Why', 'Only to answer you. We don&rsquo;t add you to a list, and we don&rsquo;t sell, rent or swap what you send.'),
-    ('Who holds it', 'Web3Forms delivers the form to us by email and stores the message on its servers. Vercel hosts this site and, like any host, logs the address your browser connects from, for security.'),
-    ('No cookies, no analytics', 'The site sets no cookies and runs no analytics or advertising trackers. Nothing loads from another company until you press send.'),
-    ('Seeing what we hold', 'To see, correct or delete what we hold, write to us through the <a href="/contact">form</a>; we&rsquo;ll do it within 30 days.'),
-    ('Do Not Track', 'We track no one across sites, so a browser&rsquo;s Do Not Track signal changes nothing here: there is nothing for it to turn off.'),
-    ('Children', 'This site is not meant for anyone under 16, and we don&rsquo;t knowingly keep their messages.'),
+    ('What we collect', 'What you type into the contact form: your name, your email address and your message, with the piece or topic it is about. When you send it, your IP address, browser type and the time go with it. We ask for nothing else.'),
+    ('Why', 'Only to answer you. We don&rsquo;t add you to a list, and we don&rsquo;t sell, rent or trade what you send.'),
+    ('Who holds it', f'Web3Forms, the service behind the form, emails your message to us and keeps a copy for {RETENTION}. The email itself stays in our inbox, with our email provider. Vercel hosts this site and, like any host, logs your IP address and browser type, for security.'),
+    ('No cookies, no analytics', 'The site sets no cookies and runs no analytics or advertising trackers. Nothing loads from anyone but our host until you press send.'),
+    ('Seeing or deleting it', 'To see, correct or delete what you sent, write to us through the <a href="/contact">form</a> using the same email address; we&rsquo;ll answer there within 30 days.'),
+    ('Do Not Track', 'We don&rsquo;t track anyone across sites, and no other company does it here, so the site works the same with Do Not Track on or off.'),
+    ('Children', 'The form is not meant for anyone under 16; if we learn a message came from someone younger, we delete it.'),
     ('Changes', 'If this notice changes, the new one goes here with its date.'),
 ]
-PRIVACY_DATE = '[EFFECTIVE DATE]'        # placeholder: checks/f1-release.py fails while it stands
 
 
 def privacy_page():
-    paras = ''.join(f'<p><strong>{h}.</strong> {t}</p>' for h, t in PRIVACY)
+    rows = ''.join(f'<div class="row"><dt class="label">{h}</dt><dd>{t}</dd></div>' for h, t in PRIVACY)
     body = f'''<main id="main">
 <section class="doc" aria-labelledby="privacy-h">
   <div class="sec-head t-paper">
-    <p class="sec-label label"><span>Privacy</span><span>In effect from {PRIVACY_DATE}</span></p>
+    <p class="sec-label label"><span>Privacy</span><span>Effective {PRIVACY_DATE}</span></p>
     <h1 class="title" id="privacy-h">Privacy</h1>
     <p class="stand">Short, because we keep very little.</p>
   </div>
-  <div class="doc-text t-paper">{paras}</div>
+  <div class="doc-text t-paper"><dl class="doc-rows">{rows}</dl></div>
 </section>
 </main>
 {footer()}'''
