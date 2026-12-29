@@ -64,7 +64,7 @@ def desc_for(site):
 
 def head_for(site):
     def head(path, title, desc):
-        f, c7 = c7_page(site, path)
+        f, c7 = c7_page(site, path) if path not in ('/sent', '/privacy') else (None, '')     # (F1) pages C7 never had
         g = lambda pat: (re.search(pat, c7) or [None, ''])[1]
         image, alt = g(r'<meta property="og:image" content="([^"]*)"'), g(r'<meta property="og:image:alt" content="([^"]*)"')
         t, d = html.escape(title, quote=True), html.escape(desc, quote=True)
@@ -75,6 +75,8 @@ def head_for(site):
             '\n<link rel="preload" href="/fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>' if path == '/' else '')
         if path == '/404':       # as C7's: no address of its own, no share card
             return f'<meta name="robots" content="noindex, nofollow">\n{icons}\n{fonts}'
+        if path in ('/sent', '/privacy'):     # (F1) their own address, no share card
+            return f'<meta name="robots" content="noindex, nofollow">\n{icons}\n{fonts}\n<link rel="canonical" href="{ORIGIN}{path}">'
         assert image and alt, f'site_merge: C7 {f} has no share picture'
         return f'''<meta name="robots" content="noindex, nofollow">
 {icons}
@@ -138,5 +140,5 @@ def build(web, first):
         open(vp, 'w').write(json.dumps(cfg, indent=2))
     for line in g['SWITCH_LOG']:
         print('site_merge:', line)
-    print(f'site_merge: home, {g["COUNT"]} product pages, contact and 404; {len(g["CHECKED"])} captions and figures checked; '
+    print(f'site_merge: home, {g["COUNT"]} product pages, contact, 404, sent and privacy; {len(g["CHECKED"])} captions and figures checked; '
           f'switches: {len(g["SWITCH_CHECKED"])}; Core files as recorded: {n_core}')

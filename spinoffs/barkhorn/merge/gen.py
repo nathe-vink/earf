@@ -109,9 +109,9 @@ def parse(prod, c):
     spec.update({t: paras[0] for t, rows, paras in groups if paras and not rows})  # a group that is one paragraph ("In the box", "Care")
     d = dict(kicker=g(r'<p class="kicker">(.*?)</p>'), name=g(r'<h1>(.*?)</h1>'), line=g(r'<p class="line">(.*?)</p>'),
              size=g(r'<p class="size">(.*?)</p>'), note=g(r'<p class="ask-note">(.*?)</p>'),
-             mail=g(r'id="ask" href="(mailto:[^"]*)"'), facts=facts, groups=groups, spec=spec,
+             facts=facts, groups=groups, spec=spec,
              fine=g(r'</div><p class="note">(.*?)</p>'))
-    for k in ('kicker', 'name', 'line', 'size', 'note', 'mail', 'fine'):
+    for k in ('kicker', 'name', 'line', 'size', 'fine'):       # (F1) C7's mailto and its note are no longer used
         assert d[k], f'{prod}/{c}.html: the {k} came back empty (the live page changed shape)'
     assert len(facts) >= 2 and all(facts), f'{prod}/{c}.html: the About facts came back empty'
     assert groups and all(v for v in spec.values()), f'{prod}/{c}.html: a specification came back empty'
@@ -364,7 +364,7 @@ def header(ground, current=None, c=None, phone=False, cls=''):
 
 
 def footer(c=None):
-    nav = ''.join(f'<a href="{h}">{t}</a>' for h, t, _ in links(c)) + '<a href="#contact">Contact</a>'
+    nav = ''.join(f'<a href="{h}">{t}</a>' for h, t, _ in links(c)) + '<a href="#contact">Contact</a><a href="/privacy">Privacy</a>'
     bar = ''.join(f'<i data-c="{d["c"]}"></i>' for d in COLORS)
     return (f'<footer class="foot t-night">{mark("night")}<nav class="nav" aria-label="Footer">{nav}</nav>'
             f'<div class="foot-small cap"><span>Designed in San Francisco. &copy; 2026 EARF</span><span>Pictures are renders. Nothing is built&nbsp;yet.</span></div></footer>\n'
@@ -667,20 +667,60 @@ def opening():
     return pre_head, pre_body
 
 
-def contact(c, mail=None, note=None, lead=None, n=None):
-    mailto = mail or 'mailto:hello@earf.world'
-    lead = lead or 'Everything is made to order, so we quote each piece instead of listing prices. Designers, dealers and press: the same address.'
+# ---------------------------------------------------------------- (F1) the contact form, in place of the address
+# (the owner, 28 Dec: "a contact form that goes to my email"). A plain form that posts to Web3Forms and, without scripts,
+# comes back to /sent; site.js sends it with fetch instead and says how it went in the form's status line. Nothing loads
+# from Web3Forms before the visitor presses send: no script, no captcha (its botcheck field is the honeypot).
+FORM_KEY = ''              # Web3Forms' access key: public by design (it only names where messages go). The owner sends it;
+                           # checks/f1-release.py fails while it is empty
+FORM_ACTION = 'https://api.web3forms.com/submit'
+SENT_URL = 'https://www.earf.world/sent'
+SAME = 'Designers, dealers and press: same form, same people.'     # the .stand line's second sentence (was "the same address")
+LEAD = 'Everything is made to order, so we quote each piece instead of listing prices. ' + SAME
+HOME_LEAD = 'We quote each piece instead of listing prices. ' + SAME
+HOME_SUBJECT = 'EARF: From the home page'
+TOPICS = ['A quote', 'Trade and dealers', 'Press', 'Something else']
+PRESS_TELL = 'For press: your publication and deadline'
+
+
+def form(subject=None, about=None, topics=False):
+    """One form per page (its ids are the page's). subject: the hidden subject (the contact page's topic radios set it
+    instead); about: a product page's piece and color, shown above the fields and sent as a field of its own."""
+    e = lambda t: html.escape(t, quote=True)
+    hid = [('access_key', FORM_KEY), ('from_name', 'EARF site')]
+    if subject:
+        hid.append(('subject', subject))
+    if about:
+        hid.append(('about', about))
+    hid.append(('redirect', SENT_URL))
+    hidden = ''.join(f'<input type="hidden" name="{k}" value="{e(v)}">' for k, v in hid)
+    top = f'<p class="label f-about">About: {html.escape(about)}</p>' if about else ''
+    if topics:
+        radios = ''.join(f'<label class="f-topic"><input type="radio" name="subject" value="{e("EARF: " + t)}"{" required" if i == 0 else ""}>'
+                         f'<span>{t}</span></label>' for i, t in enumerate(TOPICS))
+        top = f'<fieldset class="f-topics"><legend class="label">About</legend><div class="f-opts">{radios}</div></fieldset>'
+    return f'''<form class="mailform" method="post" action="{FORM_ACTION}" data-form>
+      {hidden}<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      {top}
+      <div class="f-row"><label class="label" for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="f-row"><label class="label" for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f-row"><label class="label" for="f-message">Message</label><textarea id="f-message" name="message" rows="5" required></textarea></div>
+      <div class="f-send"><button class="btn" type="submit">Make first contact</button><p class="f-status" role="status" tabindex="-1"></p></div>
+      <p class="f-note cap">We use what you send only to answer you. <a href="/privacy">Privacy</a></p>
+    </form>'''
+
+
+def contact(c, lead=None, n=None, subject=None, about=None):
+    lead = lead or LEAD
     tell = ''.join(f'<li>{t}</li>' for t in TELL)
     ground = f'data-c="{c}" class="write t-wash"' if c else 'class="write t-paper"'
-    btn = f'<a class="btn" href="{mailto}">Make first contact</a>' if note else ''      # (M6) no note beside it: the label says what it does
     return f'''<section {ground} id="contact" aria-labelledby="contact-h">
   <div class="sec-label label" id="write"><h2 id="contact-h">{n} &nbsp;Write to us</h2></div>
   <div class="write-main">
-    <a class="mail" href="mailto:hello@earf.world">hello@earf.world</a>
+    {form(subject, about)}
     <p class="stand">{lead}</p>
   </div>
   <div class="write-side">
-    {btn}
     <div class="tell"><p class="label">Tell us</p><ul>{tell}</ul></div>
   </div>
 </section>'''
@@ -831,7 +871,7 @@ def home():
   <p class="about-text">{ABOUT}</p>
 </section>
 
-{contact('dust', lead='We quote each piece instead of listing prices. Designers, dealers and press: the same address.', n='05')}
+{contact('dust', lead=HOME_LEAD, n='05', subject=HOME_SUBJECT)}
 </main>
 {footer()}'''
     pre_head, pre_body = opening()
@@ -1088,7 +1128,7 @@ def product(prod, d):
       <h1 class="op-name" id="name-h">{NAME[prod]}</h1>
       <div class="op-facts"><p class="stand">{cp["line"]}</p><p class="cap">{cp["size"]}</p></div>
       <div class="picker"><p class="row label"><span>Color</span><span>{n}</span></p><nav class="chips" aria-label="Colors">{chips}</nav></div>
-      <div class="ask"><a class="btn" href="{cp["mail"]}">Make first contact</a></div>
+      <div class="ask"><a class="btn" href="#contact">Make first contact</a></div>
     </div>
     <div class="op-foot"><p class="cap">Pictures are renders. Nothing is built yet.</p></div>
   </div>
@@ -1123,7 +1163,7 @@ def product(prod, d):
   </div>
 </section>
 
-{contact(c, cp["mail"], cp["note"], n='05')}
+{contact(c, n='05', subject=f'EARF: {NAME[prod]} in {n}', about=f'{NAME[prod]} in {n}')}
 </main>
 {footer(c)}'''
     return page(f'{NAME[prod]} in {n} · EARF', f'{NAME[prod]}: {html.unescape(re.sub("<[^>]+>", "", cp["line"]))} Shown in {n}.', body, f'product {prod} chips-swatches',
@@ -1133,34 +1173,68 @@ def product(prod, d):
 # ---------------------------------------------------------------- CONTACT and 404 (C7 has them, the mockup did not):
 # made only of the mockup's parts: the header, a color wash, the type, the caption block, the contact section, the
 # strip, the footer
-QUOTE = ('mailto:hello@earf.world?subject=A%20quote&amp;body=Product%3A%20%0D%0AColor%3A%20%0D%0AQuantity%3A%20%0D%0ACountry%3A%20')
-TRADE = ('mailto:hello@earf.world?subject=Trade%20and%20dealers&amp;body=Studio%20or%20shop%3A%20%0D%0AProduct%3A%20%0D%0AColor%3A%20'
-         '%0D%0AQuantity%3A%20%0D%0ACountry%3A%20')
-PRESS = 'mailto:hello@earf.world?subject=Press&amp;body=Publication%3A%20%0D%0ADeadline%3A%20'
-LEAD = 'Everything is made to order, so we quote each piece instead of listing prices. Designers, dealers and press: the same address.'
-
-
 def contact_page():
-    for m in (QUOTE, TRADE, PRESS):      # C7's three emails, word for word
-        assert m in CONTACT, f'contact: C7 no longer has {m}'
-    about = ('<div class="tell"><p class="label">Email us about</p><ul>'
-             f'<li><a href="{QUOTE}">A quote</a></li><li><a href="{TRADE}">Trade and dealers</a></li><li><a href="{PRESS}">Press</a></li></ul></div>')
-    tell = ''.join(f'<li>{t}</li>' for t in TELL)
+    tell = ''.join(f'<li>{t}</li>' for t in TELL + [PRESS_TELL])
     body = f'''<main id="main">
 <section data-c="dust" class="write t-wash" id="contact" aria-labelledby="contact-h">
   <div class="sec-label label" id="write"><h1 id="contact-h">Contact</h1><span>Write to us</span></div>
   <div class="write-main">
-    <a class="mail" href="mailto:hello@earf.world">hello@earf.world</a>
+    {form(topics=True)}
     <p class="stand">{LEAD}</p>
   </div>
   <div class="write-side">
-    {about}
     <div class="tell"><p class="label">Tell us</p><ul>{tell}</ul></div>
   </div>
 </section>
 </main>
 {footer()}'''
-    return page('Contact · EARF', LEAD + ' hello@earf.world', body, 'contact', head=header('dust', 'Contact', cls='in-flow'), path='/contact')
+    return page('Contact · EARF', LEAD + ' Write to us with the form on this page.', body, 'contact', head=header('dust', 'Contact', cls='in-flow'), path='/contact')
+
+
+def sent_page():
+    """(F1) Where the form comes back to without scripts."""
+    body = f'''<main id="main">
+<section class="doc" aria-labelledby="sent-h">
+  <div class="sec-head t-paper">
+    <p class="sec-label label"><span>Contact</span><span>Sent</span></p>
+    <h1 class="title" id="sent-h">Sent.</h1>
+    <p class="stand">Thank you. We&rsquo;ll write back by email. Meanwhile, the <a href="/">home page</a> is where you left it, and so is <a href="/contact">the form</a>.</p>
+  </div>
+</section>
+</main>
+{footer()}'''
+    return page('Sent · EARF', 'Your message is on its way.', body, 'sent', head=header('paper', cls='in-flow'), path='/sent').replace('href="#contact"', 'href="/contact"')
+
+
+# (F1) DRAFT for the owner's approval, adapted from launch/policies-draft.md section 4 for the contact form
+PRIVACY = [
+    ('What we collect', 'What you type into the contact form: your name, your email address and your message, with the piece or topic it is about. Nothing else is asked for.'),
+    ('Why', 'Only to answer you. We don&rsquo;t add you to a list, and we don&rsquo;t sell, rent or swap what you send.'),
+    ('Who holds it', 'Web3Forms delivers the form to us by email and stores the message on its servers. Vercel hosts this site and, like any host, logs the address your browser connects from, for security.'),
+    ('No cookies, no analytics', 'The site sets no cookies and runs no analytics or advertising trackers. Nothing loads from another company until you press send.'),
+    ('Seeing what we hold', 'To see, correct or delete what we hold, write to us through the <a href="/contact">form</a>; we&rsquo;ll do it within 30 days.'),
+    ('Do Not Track', 'We track no one across sites, so a browser&rsquo;s Do Not Track signal changes nothing here: there is nothing for it to turn off.'),
+    ('Children', 'This site is not meant for anyone under 16, and we don&rsquo;t knowingly keep their messages.'),
+    ('Changes', 'If this notice changes, the new one goes here with its date.'),
+]
+PRIVACY_DATE = '[EFFECTIVE DATE]'        # placeholder: checks/f1-release.py fails while it stands
+
+
+def privacy_page():
+    paras = ''.join(f'<p><strong>{h}.</strong> {t}</p>' for h, t in PRIVACY)
+    body = f'''<main id="main">
+<section class="doc" aria-labelledby="privacy-h">
+  <div class="sec-head t-paper">
+    <p class="sec-label label"><span>Privacy</span><span>In effect from {PRIVACY_DATE}</span></p>
+    <h1 class="title" id="privacy-h">Privacy</h1>
+    <p class="stand">Short, because we keep very little.</p>
+  </div>
+  <div class="doc-text t-paper">{paras}</div>
+</section>
+</main>
+{footer()}'''
+    return page('Privacy · EARF', 'What the contact form collects, who holds it and how to have it deleted. No cookies, no analytics.', body, 'privacy',
+                head=header('paper', cls='in-flow'), path='/privacy').replace('href="#contact"', 'href="/contact"')
 
 
 def not_found():
@@ -1218,12 +1292,14 @@ def build_site(dest):
     css += open(os.path.join(HERE, 'm7.css'), encoding='utf-8').read()      # batch M7, last
     css += open(os.path.join(HERE, 'm8.css'), encoding='utf-8').read()      # batch M8: the fade
     css += open(os.path.join(HERE, 'm10.css'), encoding='utf-8').read()     # batch M10: placeholders, the fade's hold
+    css += open(os.path.join(HERE, 'f1.css'), encoding='utf-8').read()      # (F1) the contact form, /sent and /privacy
     # the contact page's heading sits in its section label, as the home's "Write to us" does: the same reset
     css += '\n.sec-label h1 { font: inherit; letter-spacing: inherit; text-transform: inherit; }\n'
     # their header stands above the page instead of over a picture: the side margins of the header over a picture
     css += '.top.in-flow { padding: 0 var(--m); }\n'
     js = open(os.path.join(HERE, 'site.js'), encoding='utf-8').read().replace('{{SPIN}}', json.dumps(SPIN))
     js += open(os.path.join(HERE, 'menu.js'), encoding='utf-8').read()     # batch M2
+    js += open(os.path.join(HERE, 'form.js'), encoding='utf-8').read()     # (F1) the contact form
     css, js = fill(css), fill(js)
     v = lambda t: hashlib.sha1(t.encode()).hexdigest()[:10]
     CSS_HREF, JS_HREF = f'/assets/site.css?v={v(css)}', f'/assets/site.js?v={v(js)}'
@@ -1236,6 +1312,8 @@ def build_site(dest):
             write(dest, f'{p}/{d["c"]}.html', product(p, d)); count += 1
     write(dest, 'contact.html', contact_page())
     write(dest, '404.html', not_found())
+    write(dest, 'sent.html', sent_page())          # (F1)
+    write(dest, 'privacy.html', privacy_page())    # (F1)
     return count
 
 

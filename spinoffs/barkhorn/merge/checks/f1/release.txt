@@ -1,0 +1,14 @@
+f1-release: 34 forms, 0 with a key; FAIL
+   gen.py: FORM_KEY is empty
+   contact.html: a form with an empty access_key
+   index.html: a form with an empty access_key
+   privacy.html: the privacy notice has no effective date
+   mantle/acid.html: a form with an empty access_key
+   mantle/poison.html: a form with an empty access_key
+   mantle/haze.html: a form with an empty access_key
+   mantle/ember.html: a form with an empty access_key
+   mantle/dust.html: a form with an empty access_key
+   mantle/fog.html: a form with an empty access_key
+   mantle/smoke.html: a form with an empty access_key
+   mantle/ice.html: a form with an empty access_key
+   ... and 24 more

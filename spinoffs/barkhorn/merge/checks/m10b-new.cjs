@@ -61,13 +61,12 @@ const C = (name, ok, info) => { res.push(`${ok ? 'ok  ' : 'FAIL'} ${name}  ${typ
     const { ctx, p, cdp, errs } = await ctxOf(b, true, { reducedMotion: rm }); await p.goto(U('hemisphere/ember'), { waitUntil: 'load' }); await sleep(300); await stand(p, 0.4);
     const o = await chipPt(p, 'hemisphere/dust'); await tap(cdp, o.x, o.y); const rv = await waitRev(p, 'hemisphere/dust'); await sleep(600);
     const ls = await winListeners(cdp), rs = await p.evaluate(() => document.readyState);
-    let nav = null; p.on('request', q => { if (/^mailto:/.test(q.url())) nav = q.url(); });
     const bt = await p.evaluate(() => { const r = document.querySelector('.ask .btn').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.bottom + 11, vis: r.bottom + 11 < innerHeight }; });
     const href0 = await p.evaluate(() => location.href);
-    await p.evaluate(() => { window.__hit = null; addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); window.__hit = a ? a.getAttribute('href').slice(0, 7) : 'none:' + e.target.tagName; e.preventDefault(); }, { capture: true, once: true }); });
+    await p.evaluate(() => { window.__hit = null; addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); window.__hit = a ? a.getAttribute('href') : 'none:' + e.target.tagName; e.preventDefault(); }, { capture: true, once: true }); });
     if (bt.vis) await tap(cdp, bt.x, bt.y, 6); await sleep(200);
     const hit = await p.evaluate(() => window.__hit);
-    C(`K1 after the fade, before load (${rm})`, rs !== 'complete' && !ls.some(t => /^(pointer|touch)/.test(t)) && (!bt.vis || hit === 'mailto:'), { vt: rv && rv.vt, readyState: rs, ls: ls.join(','), tap11below: bt.vis ? hit : 'off-screen', errs: errs.length });
+    C(`K1 after the fade, before load (${rm})`, rs !== 'complete' && !ls.some(t => /^(pointer|touch)/.test(t)) && (!bt.vis || hit === '#contact')   /* (F1) the opener's button goes to the form */, { vt: rv && rv.vt, readyState: rs, ls: ls.join(','), tap11below: bt.vis ? hit : 'off-screen', errs: errs.length });
     await ctx.close(); }
   // P6: the mouse Back button in the fade goes back
   if (!ONLY || ONLY.test('P6')) for (const d of [20, 60, 120]) { CFG = {};
