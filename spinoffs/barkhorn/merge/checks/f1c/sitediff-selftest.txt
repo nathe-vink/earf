@@ -1,0 +1,6 @@
+ok   as built (exit 0)
+ok   an old CSS rule changed (.btn display) (exit 1)
+       FAIL assets/site.css: 1 old line(s) removed or changed: .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 56px; padding: 0 28px;
+ok   an old JS line changed (the opening's KEYS) (exit 1)
+       FAIL assets/site.js: 1 old line(s) removed or changed: const KEYS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
+sitediff selftest PASS

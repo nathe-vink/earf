@@ -7,7 +7,9 @@
     fail: 'That didn\u2019t go through. Your message is still here; please try again later.' };
   document.querySelectorAll('form[data-form]').forEach(f => {
     const st = f.querySelector('.f-status'), btn = f.querySelector('button[type="submit"]');
-    let busy = false;
+    let busy = false, edited = false;
+    // someone still typing while it sends keeps their focus: the status line announces the result without taking it
+    f.addEventListener('input', () => { if (busy) edited = true; });
     const say = (t, k) => { st.textContent = t; st.dataset.k = k; };
     // a field the browser refused is marked invalid until it is fixed (the browser itself says why)
     f.addEventListener('invalid', e => { const t = e.target; t.setAttribute('aria-invalid', 'true'); }, true);
@@ -16,7 +18,7 @@
     f.addEventListener('submit', async e => {
       e.preventDefault();
       if (busy) return;
-      busy = true; btn.setAttribute('aria-disabled', 'true'); say(SAY.busy, 'busy');
+      busy = true; edited = false; btn.setAttribute('aria-disabled', 'true'); say(SAY.busy, 'busy');
       const data = Object.fromEntries(new FormData(f));
       delete data.redirect;
       // what was sent, field by field: on success only a field that still holds it is cleared (typing during "Sending" stays)
@@ -38,7 +40,7 @@
         if (picked.every(([x, c]) => x.checked === c)) picked.forEach(([x]) => { x.checked = false; });
       }
       say(ok ? SAY.sent : SAY.fail, ok ? 'sent' : 'fail');
-      st.focus();
+      if (!edited) st.focus();
     });
   });
 })();

@@ -1211,7 +1211,7 @@ RETENTIONS = ('up to three years', '30 days')    # Web3Forms keeps a submission 
 RETENTION = RETENTIONS[0]
 PRIVACY_DATE = '[EFFECTIVE DATE]'        # 'December 29, 2026' style; checks/f1-release.py fails while the placeholder stands
 PRIVACY = [
-    ('What we collect', 'What you type into the contact form: your name, your email address and your message, with the piece or topic it is about. When you send it, your IP address, browser type and the time go with it. We ask for nothing else.'),
+    ('What we collect', 'What you type into the contact form: your name, your email address and your message, with the piece or topic it is about. We ask for nothing else. When you send it, your IP address, browser type and the time go with it.'),
     ('Why', 'Only to answer you. We don&rsquo;t add you to a list, and we don&rsquo;t sell, rent or trade what you send.'),
     ('Who holds it', f'Web3Forms, the service behind the form, emails your message to us and keeps a copy for {RETENTION}. The email itself stays in our inbox, with our email provider. Vercel hosts this site and, like any host, logs your IP address and browser type, for security.'),
     ('No cookies, no analytics', 'The site sets no cookies and runs no analytics or advertising trackers. Nothing loads from anyone but our host until you press send.'),

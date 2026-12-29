@@ -172,6 +172,38 @@ const COLORS = ['ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke'
         gap: Math.round(document.querySelector('.write-main').getBoundingClientRect().top - document.querySelector('.write-lead').getBoundingClientRect().bottom) }))); }
     C('Write sections: the lead level with Tell us, the form 40+ px under it; product Tell us drops "Which piece"; the message described by Tell us',
       r[0].items[0] === 'How many' && r[1].items[0].startsWith('Which piece') && r[2].items.slice(-1)[0] === 'For press: outlet and deadline' && r.every(x => x.desc === 'tell-list' && Math.abs(x.leadTop - x.tellTop) <= 10 && x.gap >= 40), r); await ctx.close(); }
+  // ---- (F1c) typing while it sends keeps the focus; the status line still announces the result
+  for (const [ans, label, k] of [[OK, 'success', 'sent'], [R429, '429', 'fail']]) { const ctx = await b.newContext(DESK); await opened(ctx); const p = await ctx.newPage();
+    await p.route(API, async r => { await sleep(800); r.fulfill(ans); });
+    await p.goto(B + '/core/ember', { waitUntil: 'load' }); await p.fill('#f-name', 'Test Name'); await p.fill('#f-email', 'test@example.com'); await p.fill('#f-message', 'First.');
+    await p.click('button[type="submit"]'); await sleep(150); await p.focus('#f-message'); await p.keyboard.type(' Still typing');
+    await p.waitForFunction(k => document.querySelector('.f-status').dataset.k === k, k, { timeout: 8000 }); await sleep(100);
+    const r = await p.evaluate(() => [document.activeElement.id, document.querySelector('.f-status').textContent, document.querySelector('#f-message').value, document.querySelector('#f-name').value]);
+    // and a send without typing still focuses the status line
+    await p.fill('#f-name', 'Test Name'); await p.fill('#f-email', 'test@example.com'); await p.fill('#f-message', 'Again.'); await p.click('button[type="submit"]'); await p.waitForFunction(() => document.querySelector('.f-status').textContent !== 'Sending\u2026' && document.activeElement === document.querySelector('.f-status'), null, { timeout: 8000 }).catch(() => {});
+    const r2 = await p.evaluate(() => document.activeElement === document.querySelector('.f-status'));
+    C(`js ${label} while typing: focus stays in the message, the status says it, the typing kept; a send without typing focuses the status`, r[0] === 'f-message' && r[1].length > 10 && r[2] === 'First. Still typing' && r2 && (label === 'success' ? r[3] === '' : r[3] === 'Test Name'), { focus: r[0], status: r[1], message: r[2], name: r[3], statusFocusedNext: r2 }); await ctx.close(); }
+  // ---- (F1c) the footer's Privacy is never alone at the left of a line
+  for (const w of [694, 695, 696, 768, 774, 775]) { const ctx = await b.newContext({ viewport: { width: w, height: 900 } }); await opened(ctx); const p = await ctx.newPage(); await p.goto(B + '/core/ember', { waitUntil: 'load' });
+    const r = await p.evaluate(() => { const row = document.querySelector('.foot-small'), rr = row.getBoundingClientRect(); const items = [...row.children].map(e => { const b = e.getBoundingClientRect(); return { t: e.textContent.slice(0, 12), top: Math.round(b.top), left: Math.round(b.left - rr.left), right: Math.round(rr.right - b.right) }; });
+      const pv = items[2], alone = !items.slice(0, 2).some(i => i.top === pv.top) && pv.left < 2; return { items, alone }; });
+    C(`footer legal row at ${w}: Privacy not alone at the left`, !r.alone, r.items.map(i => `${i.t}@${i.top}/${i.left}`)); await ctx.close(); }
+  // ---- (F1c) the contact topics: 2 + 2 where four in a row would wrap, one row where they fit, one column at 600 and below
+  { const res = []; for (const w of [360, 600, 601, 640, 680, 681, 768, 901, 1024, 1100, 1180, 1181, 1440]) { const ctx = await b.newContext({ viewport: { width: w, height: 900 } }); const p = await ctx.newPage(); await p.goto(B + '/contact', { waitUntil: 'load' });
+      const rows = await p.evaluate(() => { const t = [...document.querySelectorAll('.f-topic')].map(e => Math.round(e.getBoundingClientRect().top)); const u = [...new Set(t)]; return u.map(y => t.filter(x => x === y).length).join('+'); });
+      const want = w <= 600 ? '1+1+1+1' : (w <= 680 || (w >= 901 && w <= 1180)) ? '2+2' : '4'; res.push([w, rows, want]); await ctx.close(); }
+    C('contact topics: 2+2 at 601-680 and 901-1180, one row at 681-900 and 1181+, one column at 600 and below', res.every(([w, g, x]) => g === x), res.map(([w, g]) => `${w}:${g}`).join(' ')); }
+  // ---- (F1c) an invalid field keeps its height: nothing below moves
+  for (const dev of [DESK, PHONE]) { const ctx = await b.newContext(dev); await opened(ctx); const p = await ctx.newPage(); await p.goto(B + '/core/ember', { waitUntil: 'load' });
+    const pos = () => p.evaluate(() => ['#f-name', '#f-email', '#f-message', '.mailform .btn', '.f-note'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round((r.top + scrollY) * 100) / 100, Math.round(r.height * 100) / 100]; }));
+    const a = await pos(); await p.click('button[type="submit"]'); await sleep(200); const inv = await p.evaluate(() => [...document.querySelectorAll('[aria-invalid="true"]')].length); const b2 = await pos();
+    C(`invalid fields keep their height (${dev === DESK ? 1440 : 390}): ${inv} marked, nothing below moves`, inv === 3 && JSON.stringify(a) === JSON.stringify(b2), { before: a, after: b2 }); await ctx.close(); }
+  // ---- (F1c) text-wrap: balance on the lead changes no line count (against OLDPORT, the F1b build)
+  if (process.env.OLDPORT) { const res = []; for (const [w, dev] of [[390, PHONE], [1440, DESK]]) for (const path of ['/core/ember', '/core/smoke', '/tropos/dust', '/', '/contact']) {
+      const n = []; for (const port of [process.env.OLDPORT, PORT]) { const ctx = await b.newContext(dev); await opened(ctx); const p = await ctx.newPage(); await p.goto(`http://127.0.0.1:${port}${path}`, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+        n.push(await p.evaluate(() => { const e = document.querySelector('.write-lead'); return Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)); })); await ctx.close(); }
+      res.push([`${w}${path}`, n[0], n[1]]); }
+    C('the lead line counts, F1b vs F1c (balance)', res.every(([, a, b]) => a === b), res.map(([k, a, b]) => `${k} ${a}/${b}`).join(', ')); }
   // ---- layout
   for (const [dn, dev] of [['390', PHONE], ['1440', DESK]]) for (const path of ['/', '/contact', '/core/ember', '/core/fog', '/tropos/smoke', '/privacy', '/sent', '/404']) {
     const ctx = await b.newContext(dev); await opened(ctx); const p = await ctx.newPage(); await p.goto(B + path, { waitUntil: 'load' }); await sleep(200);

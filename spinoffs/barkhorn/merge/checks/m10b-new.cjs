@@ -111,4 +111,4 @@ const C = (name, ok, info) => { res.push(`${ok ? 'ok  ' : 'FAIL'} ${name}  ${typ
     await p.goto(U('hemisphere/fog'), { waitUntil: 'domcontentloaded' });
     const r = await p.evaluate(() => [...document.querySelectorAll('.fact-row.pair > .fig.ph > img:first-child')].map(i => [getComputedStyle(i).objectPosition, getComputedStyle(i).backgroundPosition]));
     C(`1600 Hemisphere pair blur at ${w} px`, r.length > 0 && r.every(([o, bp]) => o === bp || (o === '50% 50%' && /^(50% 50%|48% 50%)$/.test(bp))), r); await ctx.close(); } }
-  console.log(`FAIL ${res.filter(x => x.startsWith('FAIL')).length} of ${res.length}`); await b.close(); await bd.close(); srv.close(); })();
+  { const nf = res.filter(x => x.startsWith('FAIL')).length; console.log(nf ? `FAIL ${nf} of ${res.length}` : `ALL OK (${res.length})`); } await b.close(); await bd.close(); srv.close(); })();

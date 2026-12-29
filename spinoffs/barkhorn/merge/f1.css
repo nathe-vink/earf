@@ -11,7 +11,7 @@ button.btn[aria-disabled="true"] { cursor: progress; }
   background: transparent; color: var(--fg); font: 400 17px/1.45 var(--sans); -webkit-appearance: none; appearance: none; }
 .mailform textarea { min-height: calc(5 * 1.45em + 22px); resize: vertical; }
 .mailform input:focus-visible, .mailform textarea:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
-.mailform input[aria-invalid="true"], .mailform textarea[aria-invalid="true"] { border-width: 2px; }
+.mailform input[aria-invalid="true"], .mailform textarea[aria-invalid="true"] { border-width: 2px; padding: 9px 11px; }   /* the same height */
 .mailform input[name="botcheck"] { display: none; }          /* also inline: hidden under a future CSP too */
 /* autofill keeps the section's ink and ground */
 .mailform input:-webkit-autofill, .mailform input:-webkit-autofill:hover, .mailform input:-webkit-autofill:focus {
@@ -27,6 +27,8 @@ button.btn[aria-disabled="true"] { cursor: progress; }
 .f-topic input:checked { background: radial-gradient(circle, currentColor 0 4px, transparent 4.5px); }
 .f-topic:has(input:checked) { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
 @media (max-width: 600px) { .f-opts { flex-direction: column; } .f-topic { width: 100%; } }
+/* (F1c) two by two where four in a row would wrap 3 + 1 */
+@media (min-width: 601px) and (max-width: 680px), (min-width: 901px) and (max-width: 1180px) { .f-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (forced-colors: active) { .f-topic input { -webkit-appearance: auto; appearance: auto; } }
 .f-topic:has(input:focus-visible) { outline: 2px solid var(--fg); outline-offset: 3px; }
 .f-topic input:focus-visible { outline: 0; }
@@ -45,7 +47,7 @@ button.btn[aria-disabled="true"] { cursor: progress; }
 
 /* (F1b, the critic's v2) the Write section: the stand line leads, level with Tell us; the form under it, 44 px down. At
    900 px and below: the lead, Tell us, the form */
-.write .write-lead { grid-column: 1 / 9; grid-row: 2; max-width: 27em; }
+.write .write-lead { grid-column: 1 / 9; grid-row: 2; max-width: 27em; text-wrap: balance; }
 .write .write-side { grid-row: 2 / 4; }
 .write .write-main { grid-row: 3; margin-top: 44px; }
 @media (max-width: 1180px) { .write .write-lead { grid-column: 1 / 8; } }
@@ -58,6 +60,7 @@ button.btn[aria-disabled="true"] { cursor: progress; }
 /* (F1b) the footer's Privacy link sits in its legal row: the five links above stay on one line */
 .foot-small > span:first-child { margin-right: auto; }
 .foot-small .foot-privacy { font: inherit; }
+@media (min-width: 696px) and (max-width: 774.98px) { .foot-small .foot-privacy { margin-left: auto; } }   /* (F1c) not alone at the left */
 
 /* /sent and /privacy: the 404's parts (the header in the flow, the section head on paper) */
 .doc .sec-head { padding-bottom: 56px; }

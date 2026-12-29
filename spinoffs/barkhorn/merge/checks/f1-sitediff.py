@@ -2,7 +2,8 @@
 """(F1b) The whole-site diff gate: every file of OLD (main's site) against NEW. Fails on any change outside: the assets'
 ?v= hashes and their two files, the Write section (#contact), the opener's button href, the footer's Privacy link, the
 contact page's description/og/twitter description; and on any file added but /sent and /privacy, or removed.
-Usage: python3 f1-sitediff.py OLD NEW"""
+In the two asset files (F1c) only lines may be added: an old line removed or changed fails, except the opening's
+old key hold in site.js. Usage: python3 f1-sitediff.py OLD NEW"""
 import os, re, sys, difflib
 old, new = sys.argv[1], sys.argv[2]
 def files(d):
@@ -22,6 +23,7 @@ def norm(s, rel):
     if rel == 'contact.html':
         s = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*(")', r'\1*\2', s)
     return s
+ALLOWED_GONE = "const hold = e => { if (e.type !== 'keydown' || KEYS.includes(e.key)) e.preventDefault(); };"
 same = changed = 0
 for rel in sorted(O & N):
     a, b = open(os.path.join(old, rel), 'rb').read(), open(os.path.join(new, rel), 'rb').read()
@@ -29,6 +31,11 @@ for rel in sorted(O & N):
         same += 1; continue
     changed += 1
     if rel in ('assets/site.css', 'assets/site.js'):
+        # (F1c) the assets may only gain lines: any old line removed or changed fails, but the opening's old key hold
+        gone = [l[2:] for l in difflib.ndiff(a.decode().splitlines(), b.decode().splitlines()) if l.startswith('- ')]
+        gone = [l for l in gone if l.strip() != ALLOWED_GONE]
+        if gone:
+            bad.append(f'{rel}: {len(gone)} old line(s) removed or changed: ' + ' | '.join(t.strip()[:120] for t in gone[:3]))
         continue
     if not rel.endswith('.html'):
         bad.append(f'{rel}: changed'); continue
