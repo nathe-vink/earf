@@ -1,3 +1,4 @@
 ok   K1 after the fade, before load (no-preference)  {"vt":false,"readyState":"interactive","ls":"click/p,keydown,keydown/p,load,mousedown/p,pagereveal,pagereveal,pageshow,pageswap,scroll,unhandledrejection,wheel/p","tap11below":"#contact","errs":0}
 ok   K1 after the fade, before load (reduce)  {"vt":false,"readyState":"interactive","ls":"click/p,keydown,keydown/p,load,mousedown/p,pagereveal,pagereveal,pageshow,pageswap,scroll,unhandledrejection,wheel/p","tap11below":"#contact","errs":0}
 FAIL 0 of 2
+(F1d note) This file's last line predates the summary fix: both cases above pass. The current run is checks/f1c/new-k1.txt, ending "ALL OK (2)".

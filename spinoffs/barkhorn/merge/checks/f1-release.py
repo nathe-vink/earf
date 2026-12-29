@@ -42,6 +42,8 @@ for root, _, files in os.walk(site):
         ours = re.findall(r'<form\b[^>]*\bdata-form\b.*?</form>', s, re.S)
         forms += len(ours)
         for form in ours:
+            if 'method="post"' not in form[:form.find('>') + 1]:
+                fails.append(f'{rel}: a form without method="post"')
             if 'action="https://api.web3forms.com/submit"' not in form[:form.find('>') + 1]:
                 fails.append(f'{rel}: a form that does not post to https://api.web3forms.com/submit')
             if 'name="redirect" value="https://www.earf.world/sent"' not in form:

@@ -1,0 +1,5 @@
+f1-release: 34 forms; FAIL
+   gen.py: FORM_KEY is not a UUID ('')
+   gen.py: PRIVACY_DATE '[EFFECTIVE DATE]' is not a date like "December 29, 2026"
+   privacy.html: no "Effective <Month> <D>, <YYYY>"
+   privacy.html: a "[" placeholder is left

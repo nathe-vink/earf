@@ -204,6 +204,16 @@ const COLORS = ['ember', 'dust', 'acid', 'poison', 'ice', 'haze', 'fog', 'smoke'
         n.push(await p.evaluate(() => { const e = document.querySelector('.write-lead'); return Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)); })); await ctx.close(); }
       res.push([`${w}${path}`, n[0], n[1]]); }
     C('the lead line counts, F1b vs F1c (balance)', res.every(([, a, b]) => a === b), res.map(([k, a, b]) => `${k} ${a}/${b}`).join(', ')); }
+  // ---- (F1d) /contact sent with text but no topic: the radios stay 16 x 16, the topic rows and everything below stay put
+  for (const w of [1440, 1024, 768, 390]) { const ctx = await b.newContext({ viewport: { width: w, height: 900 } }); await opened(ctx); const p = await ctx.newPage(); let n = 0; await p.route(API, r => { n++; r.fulfill(OK); });
+    await p.goto(B + '/contact', { waitUntil: 'load' }); await p.fill('#f-name', 'Test Name'); await p.fill('#f-email', 'test@example.com'); await p.fill('#f-message', 'No topic chosen.');
+    const pos = () => p.evaluate(() => ({ radios: [...document.querySelectorAll('.f-topic input')].map(e => { const r = e.getBoundingClientRect(); return `${Math.round(r.width * 100) / 100}x${Math.round(r.height * 100) / 100}`; }),
+      rows: (() => { const t = [...document.querySelectorAll('.f-topic')].map(e => Math.round(e.getBoundingClientRect().top + scrollY)); return [...new Set(t)].map(y => t.filter(x => x === y).length).join('+'); })(),
+      boxes: [...document.querySelectorAll('.f-topic')].map(e => Math.round(e.getBoundingClientRect().height * 100) / 100),
+      below: ['#f-name', '#f-email', '#f-message', '.mailform .btn', '.f-note'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return Math.round((r.top + scrollY) * 100) / 100; }) }));
+    const a = await pos(); await p.click('button[type="submit"]'); await sleep(250);
+    const inv = await p.evaluate(() => [...document.querySelectorAll('.f-topic input[aria-invalid="true"]')].length); const z = await pos();
+    C(`/contact at ${w}, sent with no topic: radios 16x16, rows ${z.rows}, nothing below moves, nothing sent`, n === 0 && inv === 4 && z.radios.every(r => r === '16x16') && JSON.stringify(a) === JSON.stringify(z), { invalidRadios: inv, before: a, after: z }); await ctx.close(); }
   // ---- layout
   for (const [dn, dev] of [['390', PHONE], ['1440', DESK]]) for (const path of ['/', '/contact', '/core/ember', '/core/fog', '/tropos/smoke', '/privacy', '/sent', '/404']) {
     const ctx = await b.newContext(dev); await opened(ctx); const p = await ctx.newPage(); await p.goto(B + path, { waitUntil: 'load' }); await sleep(200);

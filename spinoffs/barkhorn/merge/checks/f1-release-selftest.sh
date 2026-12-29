@@ -25,4 +25,5 @@ mk; good; sed -i 's|<input type="hidden" name="redirect" value="https://www.earf
 mk; good; sed -i 's|value="https://www.earf.world/sent"|value="https://earf.world/sent"|' $T/s/core/ember.html; t 1 "the apex redirect"
 mk; good; sed -i "s/^PRIVACY_DATE = '[^']*'/PRIVACY_DATE = 'February 31, 2027'/" $T/gen.py; sed -i 's/Effective December 29, 2026/Effective February 31, 2027/' $T/s/privacy.html; t 1 "February 31, 2027"
 mk; good; sed -i "s/^RETENTION = RETENTIONS\[0\]/RETENTION = RETENTIONS[1]/" $T/gen.py; sed -i 's/keeps a copy for up to three years\./keeps a copy for 30 days./' $T/s/privacy.html; t 0 "30 days, rebuilt (control)"
+mk; good; sed -i 's|<form class="mailform" method="post"|<form class="mailform" method="get"|' $T/s/core/ember.html; t 1 "a form with method get"
 rm -rf $T; [ $bad = 0 ] && echo "selftest PASS" || { echo "selftest FAIL"; exit 1; }
